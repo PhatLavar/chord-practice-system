@@ -34,7 +34,7 @@ Mở `timeline.svg` trong thư mục đầu ra để xem phạm vi các khoảng
 
 Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle event P2. Xem [kế hoạch Stage B](baselines/BASELINE_AND_CORPUS_PLAN.md), [đánh giá baseline](baselines/FRAME_EVENT_BASELINE_REVIEW.md) và [nhật ký nghiên cứu](baselines/BASELINE_RESEARCH_LOG.md). B0 chốt protocol và tính tương thích, B1 đánh giá riêng từng corpus, B2 kiểm tra chuyển corpus và train đa corpus, B3 tổng hợp chính sách teacher. Giữ lại dữ liệu, code, checkpoint và kết quả âm; reset kế hoạch không làm mất lịch sử sử dụng validation. P3/student trong kế hoạch gốc vẫn là các mốc riêng và chưa được hoàn thành bởi việc tổ chức lại này.
 
-Đã kiểm tra tương thích cục bộ cho BTC của tác giả và template TE-DS. Xem [hướng dẫn B0 BTC](baselines/B0_BTC_INSTRUCTION.md) và [hướng dẫn B0 TE-DS](baselines/B0_TE_DS_INSTRUCTION.md) để đọc kiểm chứng source, vocabulary và khả năng học trên các đoạn train nhỏ. [Giao thức BTC B1](baselines/B1_BTC_PROTOCOL.md) đã chốt lượt sàng lọc GuitarSet đầu tiên; chưa triển khai trainer/notebook B1 hay chạy full training. TE-DS dùng quy tắc tự sinh chuỗi đã điều chỉnh và còn cần audit OOV/lưới thời gian trên toàn bộ crop trước event B1.
+Đã kiểm tra tương thích cục bộ cho BTC của tác giả và template TE-DS. Xem [hướng dẫn B0 BTC](baselines/B0_BTC_INSTRUCTION.md) và [hướng dẫn B0 TE-DS](baselines/B0_TE_DS_INSTRUCTION.md) để đọc kiểm chứng source, vocabulary và khả năng học trên các đoạn train nhỏ. [Giao thức BTC B1](baselines/B1_BTC_PROTOCOL.md) và [hướng dẫn B1](baselines/B1_BTC_INSTRUCTION.md) mô tả [notebook Kaggle b01 đã triển khai](../notebooks/baselines/b01_btc_guitarset.ipynb). Đã kiểm tra đường chạy CPU; chưa đo GPU hay chạy full screening. TE-DS dùng quy tắc tự sinh chuỗi đã điều chỉnh và còn cần audit OOV/lưới thời gian trên toàn bộ crop trước event B1.
 
 ## Bố cục
 
@@ -46,6 +46,7 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 | `src/acr/data/`, `models/`, `training/`, `evaluation/` | Tách reader/dataset, kiến trúc model, vòng tối ưu và phần đánh giá theo trách nhiệm. |
 | `src/acr/experiments/` | Bộ điều khiển repeat/ablation và kiểm tra B0; import qua package acr đã cài. |
 | `notebooks/p0/`, `p1/`, `p2/` | Notebook theo giai đoạn/corpus, gọi module chung thay vì sao chép implementation. |
+| `notebooks/baselines/` | Thí nghiệm Stage B, bắt đầu bằng notebook BTC trên GuitarSet. |
 | `configs/p1/`, `p2/`, `baselines/`, `splits/` | Cấu hình chia theo giai đoạn; manifest bài hát/người chơi cố định vẫn ở splits. |
 | `data/raw/`, `data/processed/` | Dữ liệu gốc và cache cục bộ. |
 | `runs/<run_id>/` | Cấu hình, Git commit, phiên bản dữ liệu, metrics, hình và checkpoint của một lần chạy. |

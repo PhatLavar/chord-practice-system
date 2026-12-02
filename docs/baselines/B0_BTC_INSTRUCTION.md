@@ -1,6 +1,6 @@
 # B0 BTC source compatibility and I/O contract
 
-Status: author source pinned and adapter implemented. This document covers local compatibility and a training-only fitting diagnostic, not B1 benchmark training. The separate [TE-DS compatibility check](B0_TE_DS_INSTRUCTION.md) now passes locally. The [BTC B1 protocol](B1_BTC_PROTOCOL.md) defines the next screening; its trainer/notebook and GPU run remain to be implemented. Admission of additional raw-audio corpora continues separately.
+Status: author source pinned and adapter implemented. This document covers local compatibility and a training-only fitting diagnostic, not B1 benchmark training. The separate [TE-DS compatibility check](B0_TE_DS_INSTRUCTION.md) now passes locally. The [BTC B1 protocol](B1_BTC_PROTOCOL.md) and [execution guide](B1_BTC_INSTRUCTION.md) describe the implemented trainer/notebook; its GPU profile and full screening remain unexecuted. Admission of additional raw-audio corpora continues separately.
 
 ## Source and architecture
 

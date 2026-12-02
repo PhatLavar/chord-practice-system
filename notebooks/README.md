@@ -9,7 +9,8 @@ Notebooks are grouped by phase and source. Import the desired file into Kaggle a
 | p2/billboard/ | Oracle event teacher and sampling/seed studies |
 | p2/jaah/ | Auxiliary-source F/E experiments |
 | p2/guitarset/ | Audio CQT, player split, augmentation and repeats |
+| baselines/ | Stage B literature-baseline screening |
 
-The latest historical repeat notebook is [02k](p2/guitarset/02k_guitarset_transposition_repeats.ipynb); its results are already verified. Current baseline development is Stage B and has not introduced a new GPU notebook. See [the structure guide](../docs/architecture/PROJECT_STRUCTURE.md) and [Stage B instructions](../docs/baselines/BASELINE_AND_CORPUS_PLAN.md).
+The latest historical repeat notebook is [02k](p2/guitarset/02k_guitarset_transposition_repeats.ipynb); its results are already verified. Current Stage B uses [b01 BTC](baselines/b01_btc_guitarset.ipynb): CPU smoke, GPU profile, one-seed GuitarSet screening and export. Read [B1 instructions](../docs/baselines/B1_BTC_INSTRUCTION.md) before running it; GPU/full-screening results do not exist yet. See [the structure guide](../docs/architecture/PROJECT_STRUCTURE.md) and [Stage B plan](../docs/baselines/BASELINE_AND_CORPUS_PLAN.md).
 
 Setup pulls current source and installs the acr package. Project CLI calls use python -m acr..., while reusable implementations stay under src/acr/. Historical run data/config hashes are not rewritten during the file migration.

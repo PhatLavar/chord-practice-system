@@ -1,6 +1,6 @@
 # B1 BTC on GuitarSet: first screening protocol
 
-Prespecified on 3 December 2026, before observing a BTC validation score. Status: protocol frozen for implementation; trainer/notebook and GPU execution still to be implemented. This condition is a **GuitarSet adaptation of the author BTC architecture**, not a reproduction of the published commercial-audio benchmark.
+Prespecified on 3 December 2026, before observing a BTC validation score. Trainer/notebook are now implemented under this protocol and have passed local CPU checks. GPU profiling and full screening remain unexecuted. Follow [B1 BTC instructions](B1_BTC_INSTRUCTION.md). This condition is a **GuitarSet adaptation of the author BTC architecture**, not a reproduction of the published commercial-audio benchmark.
 
 ## Scientific question and fixed inputs
 
@@ -50,6 +50,6 @@ The verified F-natural TCN results are historical context on this input/split, n
 
 ## Launch and multi-corpus boundary
 
-The next implementation is a B-specific frame trainer and b01_ notebook with data validation, CPU smoke, GPU profile, one-seed screening and complete artifact export. No command for an unimplemented full trainer is advertised by this document. Do not reuse or overwrite the P2 notebooks/runs for this experiment.
+The implemented path uses src/acr/training/btc.py and [b01_btc_guitarset.ipynb](../../notebooks/baselines/b01_btc_guitarset.ipynb), with data validation, CPU smoke, a required matching profile, one-seed screening and artifact export. Local checks exercise the CPU path; the CUDA execution gate and full screening still need to run on Kaggle. Do not reuse or overwrite the P2 notebooks/runs for this experiment.
 
 GuitarSet remains the only admitted raw-audio corpus. Keep auditing a second matched audio/annotation source alongside B1, then execute the per-source/cross-source/A+B matrix already specified in Stage B. Do not reshape the existing Billboard/JAAH chroma into CQT or silently mix incompatible feature recipes. No second raw-audio source is claimed to have been admitted by this protocol.

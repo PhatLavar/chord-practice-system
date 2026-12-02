@@ -1,10 +1,14 @@
 """Project I/O for the pinned author BTC, retaining its flat 170-label output."""
 
+import hashlib
+import json
+from pathlib import Path
+
 import torch
 from torch import nn
 from torch.nn import functional as F
 
-from acr.vocabulary import QUALITIES
+from acr.vocabulary import QUALITIES, chord_label
 from acr.vendor.btc.btc_model import BTC_model
 
 BTC_QUALITIES = (
@@ -25,6 +29,23 @@ BTC_QUALITIES = (
 )
 BTC_UNKNOWN = 168
 BTC_N = 169
+
+
+def verify_vendor():
+    folder = Path(__file__).resolve().parents[1] / "vendor/btc"
+    manifest = json.loads((folder / "UPSTREAM.json").read_text(encoding="utf-8"))
+    for name, record in manifest["files"].items():
+        content = (folder / name).read_bytes().replace(b"\r\n", b"\n")
+        if hashlib.sha256(content).hexdigest() != record["vendored_sha256_lf"]:
+            raise ValueError("Vendored BTC source changed: " + name)
+    return manifest
+
+
+def btc_symbols(labels):
+    """Export unknown as X; prediction IDs never define scoring eligibility."""
+    if labels.ndim != 1:
+        raise ValueError("Expected a one-dimensional BTC prediction sequence")
+    return ["X" if value < 0 else chord_label(value) for value in btc_to_project(labels).tolist()]
 
 
 def project_to_btc(labels):

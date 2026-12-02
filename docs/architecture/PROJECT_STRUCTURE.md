@@ -20,7 +20,7 @@ src/acr/
     components.py        # Factor targets, losses and constrained decoding
     transformer.py       # Historical compact project Transformer
     btc.py               # Project adapter for the pinned author BTC
-  training/              # Frame, event and GuitarSet optimizer loops
+  training/              # Frame, event, GuitarSet TCN and BTC optimizer loops
   evaluation/            # Interval metrics, saved-logit diagnostics and train-fit checks
   experiments/
     billboard/           # Repeat controllers, mixture comparisons, frozen reference
@@ -48,6 +48,7 @@ notebooks/
   p0/
   p1/
   p2/{billboard,jaah,guitarset}/
+  baselines/             # Stage B model/corpus screening entry points
 docs/
   architecture/          # This guide
   evaluation/            # Common metric contract
