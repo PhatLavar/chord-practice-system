@@ -1,0 +1,33 @@
+{
+  "review_date": "2026-12-03",
+  "repository": "https://github.com/KimLeekyung/ACR_seq2seq",
+  "commit": "96f5d8c15eacff7da7f24eff61252393f205e5d6",
+  "license_observation": "No root license file or license declaration found at this pin; no upstream code is vendored or redistributed by this project.",
+  "file_sha256_lf": {
+    "base/audio_processor.py": "9df812d9af2e7a8fdc8b1d3d1ebb21d17c204cb201d5a3cbd7a526cd85e509e5",
+    "base/datamodules.py": "418b2508c47565746dd45c994ab0f60acdf4f8131d92139093717d85fa9fff18",
+    "base/dataset.py": "1b4f16d7597b7766503e09e8927037ef08eabfe5cd175ea5e6434243e61d01f0",
+    "base/hparams.py": "7e030c4d6270f82932dc4b00d8bdcfeed593d11cf4230c4f2dd22618eb643de3",
+    "base/logger.py": "3ffc20920da50bab7a3d8f929f89cba86f6ccb83b6768589d923988175f1527f",
+    "base/metrics.py": "a65083895d22294dbe4e897a30aba190972725e28e6de3aaee09fbae44f580be",
+    "base/modules.py": "dc8839d2ba8fd28de1dc702bc776177a10a6046f2b5bce4aca7264579cd42567",
+    "base/run.py": "bfe8d417b85526536f1bec6fc50ddd15788376b112de684b71862751b2996a0e",
+    "base/signal_processor.py": "e8f615e403181e7835c40541d8998f2ead6a9bc64730488263439517ed124fe6",
+    "base/transformer_layers.py": "fbe704f1bb5769f373d3895503c52180b2ec86dbaa8a3bbea284d3d1382f8abb",
+    "base/utils.py": "2ae84305a15c9295052d414722e97efc9b5a1e8a949d7fe99c061e44f52b1c27",
+    "full_train/datamodules.py": "af2103803eb0cd917cf1ce1d4992827ea3d330ddc666954c89e3504979056fab",
+    "full_train/dataset.py": "bebba3c900092f810fbecb3e2640f0cdd73d2a8604dfe7ed06049580b1bd1690",
+    "full_train/hparams.yaml": "b8c0d2f73258073edb9c4a205222be4e5c919d9035742a73fce1c23f70f28150",
+    "full_train/model.py": "17e2b79cb9e603da591d57e64592a35840c0570d63999a4067fbbcc674a1494b",
+    "full_train/modules.py": "51cf789bf1b6168f2009aae5657b051e230c997a61ea1fd9af34793d94206d01",
+    "full_train/run.py": "a16bd72e90fc3e5827aa551bfabdfb8d99ab4153e88831428b0967d78674882d",
+    "full_train/utils.py": "7ba260277f063f8a9785bc4f6fa6b650952baa1a0a14a996f1d45b4ca4153cb8",
+    "pre_train/datamodules.py": "f3b928404c058fc328d2d8e582963024785895f22e2e68faec253b60f5b73e52",
+    "pre_train/dataset.py": "c76a4a2d49b627626f4d7233e7cd1ea4d672a699a6db28f802f11d653eef138f",
+    "pre_train/hparams.yaml": "82d3d9418d606998ce3c72b12e5fab5904a3e7362086bb39e77573870b99d07e",
+    "pre_train/model.py": "1f4143d25ea61a00f3e6712ab0ff87cab9dd0454e0143ffe8ba53eb9a90d44ca",
+    "pre_train/modules.py": "9ced8b3342da208c9aafaf9d15e922ef3774d47ff8704063e1d347015783754a",
+    "pre_train/run.py": "8fd120fc00c219ee68cfeecebf8c7431212ec45e48300e2c572c4d4b9f3589e0",
+    "README.md": "ca7074e04e0129419e73bd9296ed953febca816439c015f1572a2ee7ca114966"
+  }
+}

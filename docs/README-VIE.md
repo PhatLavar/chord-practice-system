@@ -34,7 +34,7 @@ Mở `timeline.svg` trong thư mục đầu ra để xem phạm vi các khoảng
 
 Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle event P2. Xem [kế hoạch Stage B](baselines/BASELINE_AND_CORPUS_PLAN.md), [đánh giá baseline](baselines/FRAME_EVENT_BASELINE_REVIEW.md) và [nhật ký nghiên cứu](baselines/BASELINE_RESEARCH_LOG.md). B0 chốt protocol và tính tương thích, B1 đánh giá riêng từng corpus, B2 kiểm tra chuyển corpus và train đa corpus, B3 tổng hợp chính sách teacher. Giữ lại dữ liệu, code, checkpoint và kết quả âm; reset kế hoạch không làm mất lịch sử sử dụng validation. P3/student trong kế hoạch gốc vẫn là các mốc riêng và chưa được hoàn thành bởi việc tổ chức lại này.
 
-Đã cố định source BTC của tác giả và có adapter I/O cho project. Xem [hướng dẫn B0 BTC](baselines/B0_BTC_INSTRUCTION.md) để chạy kiểm tra tương thích và học trên tập nhỏ bằng CPU. Đây chưa phải full training B1; phần tương thích TE-DS vẫn là công việc riêng.
+Đã kiểm tra tương thích cục bộ cho BTC của tác giả và template TE-DS. Xem [hướng dẫn B0 BTC](baselines/B0_BTC_INSTRUCTION.md) và [hướng dẫn B0 TE-DS](baselines/B0_TE_DS_INSTRUCTION.md) để đọc kiểm chứng source, vocabulary và khả năng học trên các đoạn train nhỏ. [Giao thức BTC B1](baselines/B1_BTC_PROTOCOL.md) đã chốt lượt sàng lọc GuitarSet đầu tiên; chưa triển khai trainer/notebook B1 hay chạy full training. TE-DS dùng quy tắc tự sinh chuỗi đã điều chỉnh và còn cần audit OOV/lưới thời gian trên toàn bộ crop trước event B1.
 
 ## Bố cục
 

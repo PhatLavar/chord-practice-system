@@ -1,6 +1,6 @@
 # B0 BTC source compatibility and I/O contract
 
-Status: author source pinned and adapter implemented. This document covers local compatibility and a training-only fitting diagnostic, not B1 benchmark training. TE-DS compatibility and admission of additional raw-audio corpora remain separate B0 work.
+Status: author source pinned and adapter implemented. This document covers local compatibility and a training-only fitting diagnostic, not B1 benchmark training. The separate [TE-DS compatibility check](B0_TE_DS_INSTRUCTION.md) now passes locally. The [BTC B1 protocol](B1_BTC_PROTOCOL.md) defines the next screening; its trainer/notebook and GPU run remain to be implemented. Admission of additional raw-audio corpora continues separately.
 
 ## Source and architecture
 
@@ -41,7 +41,7 @@ Requires the existing full data/processed/guitarset-cqt-player cache. Output def
 
 Train from seed 20261119 with the full BTC, original dropout settings and Adam 0.0001, at most 300 updates. Score clean selected-frame complete-chord accuracy every ten updates (and after the first); stop at the first checked value ≥95%. Ignore cache −100 targets in cross entropy; an all-ignored loss is zero rather than NaN. Check finite gradients and full-track tiling on one selected training recording. Save the diagnostic checkpoint, history, source/cache hashes and selection metadata. This is deliberately concentrated memorization, not natural full-corpus training or a validation checkpoint-selection rule.
 
-No B1 learning rate, stopping schedule, corpus mixture or GPU-memory claim follows from this diagnostic. No Kaggle training notebook is needed until the remaining B0 model/input gates are specified.
+No B1 learning rate, stopping schedule, corpus mixture or GPU-memory claim follows from this diagnostic. B1 choices are prespecified separately in the linked protocol; they are not inferred from the 95% fitting result.
 
 ## Verified local result — 21 November 2026
 

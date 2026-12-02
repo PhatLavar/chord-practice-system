@@ -1,0 +1,282 @@
+{
+  "stage": "B0",
+  "upstream_commit": "96f5d8c15eacff7da7f24eff61252393f205e5d6",
+  "config": {
+    "stage": "B0",
+    "seed": 20261119,
+    "upstream": "runs/external/ACR_seq2seq",
+    "model": {
+      "d_src_enc": 144,
+      "d_emb_enc": 512,
+      "max_len_enc": 257,
+      "n_layers_enc": 4,
+      "n_head_enc": 8,
+      "d_k_enc": 64,
+      "d_v_enc": 64,
+      "d_inner_enc": 1024,
+      "d_emb_dec": 512,
+      "max_len_dec": 512,
+      "n_layers_dec": 4,
+      "n_head_dec": 8,
+      "d_k_dec": 64,
+      "d_v_dec": 64,
+      "d_inner_dec": 1024,
+      "dropout": 0.1,
+      "attn_dropout": 0.1,
+      "n_labels": 288
+    },
+    "audio": {
+      "sample_rate": 44100,
+      "hop_length": 4410,
+      "n_bins": 144,
+      "bins_per_octave": 24,
+      "apply_log": true
+    },
+    "diagnostic": {
+      "clip_seconds": 2.0,
+      "clips": 2,
+      "max_updates": 100,
+      "learning_rate": 1e-05,
+      "check_every": 10
+    }
+  },
+  "parameters": 21376064,
+  "elapsed_seconds": 21.82537079998292,
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "vocabulary_size": 288,
+  "paper_vocabulary_size": 289,
+  "features_shape": [
+    2,
+    21,
+    144
+  ],
+  "feature_times_seconds": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0
+  ],
+  "full_geometry_logits_shape": [
+    1,
+    7,
+    288
+  ],
+  "full_geometry_forward_backward_passed": true,
+  "source_sha256": {
+    "annotation.zip": "8daa02e6417ccca1685feb44b135e95928ad7037e5032ecb326b5791856fda99",
+    "audio_mono-mic.zip": "237cdc58353d25c3c9683f4565a0f1cf2db30a9051abca545a919f8f1296dc28"
+  },
+  "manifest_sha256": "e8b704fb2cb7a8f6b9b89a691ee588912b2f8918a8005c0d69d91b81c26b7073",
+  "clips": [
+    {
+      "recording": "00_BN1-129-Eb_comp",
+      "partition": "train",
+      "start_seconds": 13.8,
+      "duration_seconds": 2.0,
+      "events": [
+        [
+          0.0,
+          53
+        ],
+        [
+          1.0837209302325572,
+          141
+        ]
+      ],
+      "symbols": [
+        "D#:maj7/1",
+        "A#:maj/1"
+      ],
+      "pcm_sha256": "22adcd06c09e0f62d302421b03c54b6b3c26255e167cf9dffc1c63318da69661"
+    },
+    {
+      "recording": "00_BN2-166-Ab_comp",
+      "partition": "train",
+      "start_seconds": 0.4,
+      "duration_seconds": 2.0,
+      "events": [
+        [
+          0.0,
+          22
+        ],
+        [
+          1.0457831325301203,
+          93
+        ]
+      ],
+      "symbols": [
+        "C#:min6/1",
+        "F#:7/1"
+      ],
+      "pcm_sha256": "cdd765e64eab7208190a6d3e449d82d1724f5ded4c8e5256a60cf9c37f9ef408"
+    }
+  ],
+  "native_decoder_probe": {
+    "controlled_batch2_tokens": [
+      [
+        285,
+        257,
+        286
+      ],
+      [
+        285,
+        257,
+        286
+      ]
+    ],
+    "controlled_batch2_valid": false,
+    "native_SOS_allows_EOS": true,
+    "native_N_root_allows_major_quality": true,
+    "scope": "Actual native decoding/mask functions, scripted logits rather than a learned-model accuracy result."
+  },
+  "fit_passed": true,
+  "history": [
+    {
+      "update": 1,
+      "teacher_forced_loss": 5.933444976806641,
+      "free_running_exact_matches": 0,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 10,
+      "teacher_forced_loss": 4.261227607727051,
+      "free_running_exact_matches": 0,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 20,
+      "teacher_forced_loss": 3.218543529510498,
+      "free_running_exact_matches": 0,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 30,
+      "teacher_forced_loss": 2.490842342376709,
+      "free_running_exact_matches": 0,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 40,
+      "teacher_forced_loss": 1.92483389377594,
+      "free_running_exact_matches": 2,
+      "clips": 2,
+      "passed": true
+    }
+  ],
+  "generated": [
+    {
+      "tokens": [
+        285,
+        0,
+        260,
+        274,
+        11,
+        267,
+        270,
+        286
+      ],
+      "forced_stop": false,
+      "expected": [
+        285,
+        0,
+        260,
+        274,
+        11,
+        267,
+        270,
+        286
+      ],
+      "exact_match": true,
+      "intervals": [
+        [
+          0.0,
+          1.1,
+          53
+        ],
+        [
+          1.1,
+          2.0,
+          141
+        ]
+      ]
+    },
+    {
+      "tokens": [
+        285,
+        0,
+        258,
+        281,
+        10,
+        263,
+        276,
+        286
+      ],
+      "forced_stop": false,
+      "expected": [
+        285,
+        0,
+        258,
+        281,
+        10,
+        263,
+        276,
+        286
+      ],
+      "exact_match": true,
+      "intervals": [
+        [
+          0.0,
+          1.0,
+          22
+        ],
+        [
+          1.0,
+          2.0,
+          93
+        ]
+      ]
+    }
+  ],
+  "checkpoint_sha256": "aa4dc547329fc8b94512f5c139277ff802ead8126ee69668f7e235d4f6ba3d49",
+  "git_revision": "3b9806b58cc7bfc21497d88f25e5505c80142ccf",
+  "git_dirty": true,
+  "source_code_sha256": {
+    "src/acr/experiments/baselines/ted_check.py": "44141a7b8b809e44d02c48cda0ccc28cce60dcdc333373c1f27f3bc723ffe45a",
+    "src/acr/models/ted.py": "7b59e6bf68374f9a6444a95698dca791ae23a7a55a87aa3aae16d2a5169a1a30",
+    "src/acr/data/event_tokens.py": "68966197bd4f516918069b98086668fab80e6edbd65b4bdd474fb8f83f7afa62"
+  },
+  "protocol": "Unchanged pinned author template architecture; real train-only 2-second CQT clips, paper log amplitude, no pretrained weights. Project strict greedy grammar; batch-one decode; no gold prefix. Short fitting and synthetic full-size forward/backward only, not B1 validation or paper reproduction.",
+  "post_run_checks": {
+    "date": "2026-12-03",
+    "unit_tests": 76,
+    "failures": 0,
+    "errors": 0,
+    "notebooks_compiled": 17,
+    "configs_checked": 20,
+    "local_documentation_links": 237,
+    "new_python_black_check": true,
+    "recorded_source_hashes_match": true
+  }
+}

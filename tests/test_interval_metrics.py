@@ -22,6 +22,19 @@ class IntervalMetrics(unittest.TestCase):
         self.assertEqual(result["excluded_seconds"], 2)
         self.assertEqual(result["score"], 1)
 
+    def test_predicted_unknown_remains_an_error_on_labeled_reference(self):
+        result = score(
+            [[0, 1], [1, 2]],
+            ["C:maj", "C:min"],
+            [[0, 1], [1, 2]],
+            ["X", "C:min"],
+        )["metrics"]
+
+        for metric in result.values():
+            self.assertEqual(metric["eligible_seconds"], 2)
+            self.assertEqual(metric["excluded_seconds"], 0)
+            self.assertEqual(metric["score"], 0.5)
+
     def test_reduction_and_wrong_root(self):
         result = score([[0, 1]], ["C:maj7"], [[0, 1]], ["C:maj"])["metrics"]
         self.assertEqual(result["triads"]["score"], 1)

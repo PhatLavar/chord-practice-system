@@ -1,0 +1,129 @@
+"""Load reviewed local TE-DS author source; no upstream implementation is vendored."""
+
+import ast
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+from types import ModuleType, SimpleNamespace
+
+import torch
+
+from acr.data.event_tokens import LABELS, ROOTS, TOKEN_QUALITIES, SOS, EOS, allowed_next
+
+
+def verify_source(checkout):
+    checkout = Path(checkout)
+    manifest = json.loads(Path("reports/baselines/ted-source.json").read_text(encoding="utf-8"))
+    revision = subprocess.check_output(
+        ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True
+    ).strip()
+    if revision != manifest["commit"]:
+        raise ValueError("TE-DS checkout is not the pinned author revision")
+
+    for name, expected in manifest["file_sha256_lf"].items():
+        raw = (checkout / name).read_bytes().replace(b"\r\n", b"\n")
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError("TE-DS source changed: " + name)
+
+    return manifest
+
+
+def load_author(checkout):
+    """Keep model computations intact; isolate model imports from legacy data/Lightning."""
+    checkout = Path(checkout)
+    manifest = verify_source(checkout)
+    dataset = ast.parse((checkout / "full_train/dataset.py").read_text(encoding="utf-8"))
+    names = {"TIME_CLASS", "NOTE_CLASS", "QUALITY_CLASS", "LABEL_CLASS", "LABEL_DICT", "NOTE_DICT"}
+    constants = ast.Module(
+        body=[
+            node
+            for node in dataset.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id in names for target in node.targets)
+        ],
+        type_ignores=[],
+    )
+    vocabulary = {}
+    exec(compile(constants, str(checkout / "full_train/dataset.py"), "exec"), vocabulary)
+    if (
+        vocabulary["LABEL_CLASS"] != LABELS
+        or vocabulary["NOTE_CLASS"] != ROOTS
+        or vocabulary["QUALITY_CLASS"] != TOKEN_QUALITIES
+    ):
+        raise ValueError("Project token ordering differs from the pinned template")
+
+    layers = ModuleType("acr_external_ted_layers")
+    layer_path = checkout / "base/transformer_layers.py"
+    exec(compile(layer_path.read_text(encoding="utf-8"), str(layer_path), "exec"), layers.__dict__)
+
+    model_path = checkout / "full_train/model.py"
+    tree = ast.parse(model_path.read_text(encoding="utf-8"))
+    tree.body = [
+        node
+        for node in tree.body
+        if not (
+            isinstance(node, ast.ImportFrom)
+            and node.module in {"base.transformer_layers", "full_train.dataset"}
+        )
+    ]
+    model = ModuleType("acr_external_ted_model")
+    model.__dict__.update({name: value for name, value in vocabulary.items() if name in names})
+    for name in ("PositionalEmbedding", "TransformerLayer", "Decoder_layer"):
+        model.__dict__[name] = getattr(layers, name)
+    exec(compile(tree, str(model_path), "exec"), model.__dict__)
+
+    signal_path = checkout / "base/signal_processor.py"
+    signal_tree = ast.parse(signal_path.read_text(encoding="utf-8"))
+    signal_tree.body = [
+        node
+        for node in signal_tree.body
+        if not (isinstance(node, ast.ImportFrom) and node.module == "base.utils")
+        and not (isinstance(node, ast.ClassDef) and node.name == "SignalProcessor")
+    ]
+    signal = ModuleType("acr_external_ted_signal")
+    exec(compile(signal_tree, str(signal_path), "exec"), signal.__dict__)
+
+    return SimpleNamespace(
+        ChordTransformer=model.ChordTransformer, CqtLayer=signal.CqtLayer, manifest=manifest
+    )
+
+
+@torch.no_grad()
+def greedy_tokens(model, features, duration, max_tokens=512):
+    """Decode without reference tokens, using project grammar instead of native masks."""
+    if (
+        features.ndim != 3
+        or features.shape[0] != 1
+        or features.shape[2] != 144
+        or not 1 <= features.shape[1] <= 257
+        or not features.is_floating_point()
+        or not torch.isfinite(features).all()
+    ):
+        raise ValueError("Expected one finite BxTx144 clip with 1..257 frames")
+    if not 5 <= max_tokens <= model.position_emb_dec.pos_table.shape[1]:
+        raise ValueError("Invalid decoder token budget")
+
+    previous_mode = model.training
+    model.eval()
+    prefix = [SOS]
+    forced = False
+    try:
+        memory = model._encoding(model.enc_embedding(spec_seq=features))
+        while prefix[-1] != EOS:
+            allowed = allowed_next(prefix, duration)
+            if len(prefix) >= max_tokens - 3 and EOS in allowed:
+                prefix.append(EOS)
+                forced = True
+                break
+
+            tokens = torch.tensor([prefix], dtype=torch.long, device=features.device)
+            _, logits = model._decoding(memory, model.dec_embedding(dec_seq=tokens))
+            if not torch.isfinite(logits[:, -1]).all():
+                raise ValueError("Nonfinite decoder logits")
+            chosen = int(logits[0, -1, allowed].argmax())
+            prefix.append(allowed[chosen])
+    finally:
+        model.train(previous_mode)
+
+    return dict(tokens=prefix, forced_stop=forced)

@@ -1,6 +1,6 @@
 # Selecting stronger frame and event audio baselines
 
-Review date: 21 November 2026. Stage: B0, literature baselines and corpus generalization. Status: paper and source-code review completed; upstream models have not been installed, executed or trained locally. Findings support a reproduction plan, not a claim that either model improves GuitarSet. See [the new stage plan](BASELINE_AND_CORPUS_PLAN.md).
+Review snapshot: 21 November 2026, before upstream execution. Stage: B0, literature baselines and corpus generalization. Findings support a reproduction plan, not a claim that either model improves GuitarSet. Subsequent local runtime results are recorded separately in [B0 BTC](B0_BTC_INSTRUCTION.md) and [B0 TE-DS](B0_TE_DS_INSTRUCTION.md). See [the stage plan](BASELINE_AND_CORPUS_PLAN.md) for current status.
 
 ## Recommendation
 

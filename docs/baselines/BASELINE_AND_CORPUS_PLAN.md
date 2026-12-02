@@ -1,6 +1,6 @@
 # Stage B: Literature baselines and corpus generalization
 
-Established: 21 November 2026, following the user's request to separate the new direction from P2. Status: B0 compatibility work in progress; author BTC source and I/O adapter are implemented. Only local training-window diagnostics are run; full B1 baseline training has not started. See [B0 BTC instructions](B0_BTC_INSTRUCTION.md).
+Established: 21 November 2026, following the user's request to separate the new direction from P2. Updated 3 December 2026: local source/interface and small-set learning checks pass for author BTC and the TE-DS template. Full B1 baseline training has not started. See [B0 BTC instructions](B0_BTC_INSTRUCTION.md), [B0 TE-DS instructions](B0_TE_DS_INSTRUCTION.md) and the prespecified [BTC B1 protocol](B1_BTC_PROTOCOL.md). TE-DS full-corpus OOV/time-grid admission and the event B1 recipe remain pending.
 
 ## Research scope
 
@@ -73,4 +73,4 @@ Run the matrix independently for frame and event systems, keeping oracle-event c
 
 Do not create empty placeholder trees or rename historical run folders merely for cosmetic consistency. Future B artifacts should carry stage, model family, corpus condition, split version and seed in metadata. New notebooks can use b01_, b02_, etc.; names will follow actual implemented experiments.
 
-Immediate B0 work: pin and check BTC/TE-DS author code; specify common symbol/time interfaces and known-answer tests; audit matching-audio availability in parallel. Start B1 with the admitted GuitarSet source once compatibility checks pass. Plan B2 explicitly now, but launch it only when two corpus input contracts and clean grouping rules exist. No training or data deletion is performed in this documentation reset.
+Next implementation: the BTC B1 frame trainer and B-specific Kaggle notebook under the frozen screening protocol. Continue TE-DS crop/OOV/time-grid admission and the free-running full-recording recipe alongside it. The author TE-DS source remains an ignored external checkout with pinned hashes; the project does not redistribute its unlicensed source. Continue matching-audio admission for a second corpus alongside B1. Launch B2 only when two corpus input contracts and clean grouping rules exist. B0 fitting results do not establish held-out recognition or teacher reliability.
