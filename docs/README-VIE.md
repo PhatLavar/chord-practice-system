@@ -53,6 +53,8 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 Xem [hướng dẫn cấu trúc](architecture/PROJECT_STRUCTURE.md) để biết trách nhiệm từng module, đường dẫn mới và cách kiểm tra notebook. Sau khi cài, chạy lệnh từ thư mục gốc, ví dụ python -m acr.training.frame --help. Cần import notebook mới vào Kaggle; draft cũ dùng đường dẫn script phẳng phải được cập nhật. Metadata và checkpoint của các lượt cũ được giữ nguyên lịch sử.
 
+Cell setup Kaggle cũng kích hoạt đường dẫn source trong kernel đang chạy sau khi cài editable. Nếu draft cũ báo `No module named acr`, xem [cách sửa import trong kernel](baselines/B1_BTC_INSTRUCTION.md#fixing-a-missing-acr-import-in-an-existing-draft).
+
 ## Các mốc triển khai
 
 1. **P0 · Kiểm dữ liệu.** Ghép annotation với `bothchroma.csv` theo recording ID và timestamp trên một bản thu. Vẽ timeline để kiểm tra căn chỉnh trước khi chạy toàn bộ corpus. Gom các bản trùng theo bài, cố định split, rồi đếm số event, thời lượng và số bài độc lập của từng quality trên train trước augmentation. Dùng kết quả để chốt vocabulary và tiêu chí hiếm.

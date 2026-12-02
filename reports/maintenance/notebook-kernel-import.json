@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-03",
+  "editable_install_returncode": 0,
+  "active_kernel_missing_acr_after_install": true,
+  "actual_notebook_bootstrap_import_passed": true,
+  "actual_btc_helpers_imported": true,
+  "package_origin": "C:\\Users\\ADMIN\\Desktop\\chord-practice-system\\src\\acr\\__init__.py",
+  "method": "Isolated Python process with project src removed; real no-deps editable pip reinstall in child; actual notebook activation statements executed in the same parent process.",
+  "unit_tests": {
+    "count": 87,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 15.607
+  },
+  "kaggle_setup_cells_exercised": 17,
+  "isolated_fixture_control_without_activation_failed_as_expected": true,
+  "isolated_fixture_pip_git_and_ML_dependencies_stubbed": true,
+  "limitations": [
+    "No remote Kaggle execution",
+    "No CUDA profiling or full training replay",
+    "Real pip check used existing local build dependencies and no network"
+  ],
+  "static_checks": {
+    "code_cells_compile": true,
+    "local_documentation_links": 257,
+    "configs_checked": 21,
+    "notebooks": 18
+  }
+}

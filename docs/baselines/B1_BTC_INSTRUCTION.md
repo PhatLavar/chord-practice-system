@@ -24,6 +24,21 @@ The B1 config refers to the existing configs/p2/p2-guitarset-cqt-player.json for
 
 Run All includes the GPU profile and the full-screening cell. A complete stage is reused only after its identity and recorded artifacts are verified. A failed/partial or incompatible stage is preserved and rejected. There is no resume mode for a partially trained model; use a fresh tag rather than deleting files to bypass the checks. The best checkpoint and completed-epoch histories are saved while training, even before the final export.
 
+## Fixing a missing acr import in an existing draft
+
+Editable installation runs in a subprocess. Its .pth file is normally processed at interpreter startup, so installing successfully does not add the source directory to an already running notebook kernel. A subprocess test can therefore pass while the next notebook cell fails with ModuleNotFoundError: No module named acr. The updated setup explicitly activates project/src with site.addsitedir, invalidates import caches and prints the imported acr package path before continuing.
+
+If setup has completed in an older Kaggle draft, run this once before the failing import cell:
+
+```python
+import site
+site.addsitedir("/kaggle/working/chord-practice-system/src")
+
+from acr.training.btc import identity, validate_complete
+```
+
+This activates the checkout in the current kernel; the editable install remains necessary for subprocess CLI calls. Reimport the updated notebook for future sessions, because git pull does not replace cells in a saved Kaggle draft. The regression was reproduced with a real editable pip install in a child process, then fixed using the actual notebook bootstrap in the same parent process. Tests also exercise every Kaggle setup cell in a fresh isolated kernel fixture. Model code, features and optimization settings are unchanged.
+
 ## Loss, selection and interpretation
 
 Global batch 128 is processed through microbatches, normally eight passes of 16. Sum supervised-frame cross entropy and divide by the total supervised frames in that actual global batch. Do not average microbatch means when their masks contain unequal counts. The final partial global/microbatch uses its actual counts. Unit tests compare the accumulated update with one global valid-frame loss and exercise ignored frames and a partial microbatch.

@@ -53,6 +53,8 @@ Local compatibility checks now pass for author BTC and the TE-DS template. Follo
 
 Read [the structure guide](docs/architecture/PROJECT_STRUCTURE.md) for module ownership, migration and notebook verification. After installation, run commands from the repository root, for example `python -m acr.training.frame --help`. Import updated notebooks into Kaggle; old saved drafts with flat script paths require updating. Historical run metadata and checkpoints are preserved rather than rewritten to appear current.
 
+Kaggle setup also activates the source path in the running kernel after editable installation. If an older draft reports `No module named acr`, use the [kernel import fix](docs/baselines/B1_BTC_INSTRUCTION.md#fixing-a-missing-acr-import-in-an-existing-draft).
+
 ## Implementation milestones
 
 1. **P0 · Data audit.** Pair annotations with `bothchroma.csv` by recording ID and timestamp. Plot one recording to check alignment before processing the corpus. Group duplicate songs and freeze the split. For each chord quality, count events, total duration, and distinct songs in the training set before augmentation. Use the audit to define the vocabulary and the criterion for rarity.
