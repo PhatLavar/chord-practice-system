@@ -1,0 +1,6 @@
+{
+  "protocol": "btc-guitarset-player-paired-seeds-v1",
+  "seeds": [20261120, 20261121],
+  "batch128_config": "configs/baselines/btc-b1-guitarset.json",
+  "batch16_config": "configs/baselines/btc-b11-guitarset-batch16.json"
+}

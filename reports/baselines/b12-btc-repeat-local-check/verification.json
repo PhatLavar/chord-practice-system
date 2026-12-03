@@ -1,0 +1,176 @@
+{
+  "notebook": "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+  "actual_notebook_cells_executed": [
+    3,
+    4,
+    6
+  ],
+  "amendment": "Local project scope and isolated RUN_TAG only; remote setup, full GPU jobs and GPU export cell not executed.",
+  "local_output": "runs/b12-btc-repeat-local-check",
+  "jobs": [
+    {
+      "seed": 20261120,
+      "method": "batch128",
+      "epochs": 2,
+      "profile_and_training_initialization_match": true,
+      "monitoring": false,
+      "effective": {
+        "epochs": 2,
+        "global_batch": 5,
+        "microbatch": 2,
+        "max_global_batches_per_epoch": 2
+      }
+    },
+    {
+      "seed": 20261120,
+      "method": "batch16",
+      "epochs": 2,
+      "profile_and_training_initialization_match": true,
+      "monitoring": true,
+      "effective": {
+        "epochs": 2,
+        "global_batch": 5,
+        "microbatch": 2,
+        "max_global_batches_per_epoch": 2
+      }
+    },
+    {
+      "seed": 20261121,
+      "method": "batch128",
+      "epochs": 2,
+      "profile_and_training_initialization_match": true,
+      "monitoring": false,
+      "effective": {
+        "epochs": 2,
+        "global_batch": 5,
+        "microbatch": 2,
+        "max_global_batches_per_epoch": 2
+      }
+    },
+    {
+      "seed": 20261121,
+      "method": "batch16",
+      "epochs": 2,
+      "profile_and_training_initialization_match": true,
+      "monitoring": true,
+      "effective": {
+        "epochs": 2,
+        "global_batch": 5,
+        "microbatch": 2,
+        "max_global_batches_per_epoch": 2
+      }
+    }
+  ],
+  "paired_initializations": {
+    "20261120": "8266ae91b5b47ff45904bcaae7e40d328895466f879eda9140943387c440b0ec",
+    "20261121": "8fe52b6a5df004227b38c12bda69c86acb953f5283fe9b13d59f6ff48f4eb1d7"
+  },
+  "different_seed_initializations_are_distinct": true,
+  "completed_group_reuse_left_all_file_mtimes_unchanged": true,
+  "group_and_child_artifact_integrity_verified": true,
+  "smoke_includes_historical": false,
+  "summary_additional_seeds": [
+    20261120,
+    20261121
+  ],
+  "smoke_summary_has_no_three_seed_mean": true,
+  "archive_integrity_verified": true,
+  "archive_members": 98,
+  "elapsed_seconds": 164.95776669995394,
+  "limits": [
+    "All four real model runs are two-epoch CPU smoke with batch/microbatch overrides 5/2.",
+    "Full-mode coordinator lifecycle/aggregation is additionally covered with fixtures, not GPU training.",
+    "No new full-data seed result or statistical/teacher upgrade claim."
+  ],
+  "executed_cell_asts_unchanged_after_export_guard": true,
+  "source_hashes_match_final_source": true,
+  "source_files_verified": 58,
+  "local_runtime": {
+    "cache_metadata_sha256": "79552d36301efcfe7d879080c40da180c386403bf5cca59f6a23ab4fd4d51ff8",
+    "data_config_sha256": "0495fb7c6b3c929ed61983d1b815df08e273e68c834253d4b007f226824baff6",
+    "source_sha256": {
+      "src/acr/__init__.py": "535bd04e0cb252f9ac9ba5600bc87aad1224fcc9bf6e5bd4078ca07448234d96",
+      "src/acr/data/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/data/augmentation.py": "aefa54ecdc7bb1d6d414f2042f25cf6d5024041d0ca048e1b9061f355bdef596",
+      "src/acr/data/billboard/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/data/billboard/audit.py": "91bccfb7fdff9b21b60ac1575b098c646b93d4af618f94db6384cdbbc279ff38",
+      "src/acr/data/billboard/corpus.py": "a1311b5c6693906f9adf9796c1b3f2616115fb770a960dd768de92b3fc285d63",
+      "src/acr/data/billboard/prepare.py": "a9a602b0f3364477a59faa5a989188de2dd0fb58d451d7403c3b5af33d15ee84",
+      "src/acr/data/event_tokens.py": "68966197bd4f516918069b98086668fab80e6edbd65b4bdd474fb8f83f7afa62",
+      "src/acr/data/events.py": "6ef929046d271c54451c331c64682d2f634455ecafb0a1671535f156f72a46d9",
+      "src/acr/data/guitarset/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/data/guitarset/audit.py": "7ca84a02f21ddc23442d4c89d53514c965e99cd5e0575f024a560cd0d1376acc",
+      "src/acr/data/guitarset/cqt.py": "57b28eaf33e94deb3d9c089827c1a3ce643f9736d4c0733ff2318fb0875d1f28",
+      "src/acr/data/guitarset/labels.py": "6c02a0a3c612c128a34f865d4f3a70e33662fb966ee06076800833ab8a230516",
+      "src/acr/data/jaah.py": "2c78f1e3c215aedb10583389f15bf6f427b700fa653b99782233f7532c79f3f7",
+      "src/acr/data/windows.py": "dbe5f1c37756e3844922c9e8ca0255c799018918d4329ba69e7d25b7985a5efc",
+      "src/acr/evaluation/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/evaluation/btc.py": "4f618a6588ef5aff6f78cf64e26ea01f2455ed12e5845343950a7c125a8e26d9",
+      "src/acr/evaluation/confidence.py": "e2aed46fd55000667cc6975c57e2c56d959ac59513e2cf016e184cbd57ffd567",
+      "src/acr/evaluation/exposure.py": "0de2878dd603188ab4f62152442b621eb5ab1f7ce1877065d4e7f2f078c2e5bc",
+      "src/acr/evaluation/frame.py": "4e00baa19e1b476dbb4284f758cc66d043505286b1760da2146eef9770aa0190",
+      "src/acr/evaluation/guitarset.py": "67c69679fea548b49642cc6e752a6f9a25965386691d4b93d8d5c1c9495feaf2",
+      "src/acr/evaluation/intervals.py": "9a24476e73f6678811b11e63a2ca67d90340e36b63ee1fa7d67be493a860e154",
+      "src/acr/evaluation/training_fit.py": "c8dc88f33d0591e891f642d473733c438df21d5fdbeb47fc75ceb7bea1da09f2",
+      "src/acr/experiments/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/experiments/baselines/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/experiments/baselines/btc_check.py": "dcc0f1ac4a38730e01058547c016b36ce1f6092dc86b3aec9a53810f228a1660",
+      "src/acr/experiments/baselines/btc_repeat.py": "09232abb189056072e55f13e135e83445d7c98e000da4c9becc5d534a24376c5",
+      "src/acr/experiments/baselines/ted_check.py": "44141a7b8b809e44d02c48cda0ccc28cce60dcdc333373c1f27f3bc723ffe45a",
+      "src/acr/experiments/billboard/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/experiments/billboard/mixtures.py": "1ae181d1d36af43cc68420d2984d33c07eaf014f4872d450423a66c6514e3b57",
+      "src/acr/experiments/billboard/reference.py": "34de9288e62ff5dc10711de47cea547c2213940cdc40e6de9ddc176e4f894225",
+      "src/acr/experiments/billboard/repeat_event.py": "f75ff608799dff14e65524ff33fd0a2cc49fb9d967271d172faab213f0fe8546",
+      "src/acr/experiments/billboard/repeat_frame.py": "068288e12840399f9f2e17292cf9ed6dc1a39fbcd87b64e772aae890d4b6a263",
+      "src/acr/experiments/guitarset/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/experiments/guitarset/memorization.py": "cf1e7b31bec004d3381a3546a2e32b7db9905cddb70473abb6f7d5c52a7ab21f",
+      "src/acr/experiments/guitarset/repeat.py": "5353a33d6078860fe246d303e2f57dd324b3d11666736517075d7533917469af",
+      "src/acr/experiments/jaah/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/experiments/jaah/event.py": "180be898ddfa186701f75f73ec895dbcacce2cdd9add2b15722c4440bce3039c",
+      "src/acr/experiments/jaah/frame.py": "395798b1283a54ba71a0c73a012173281501302fa88e0e293e6a0cca4a1f4b64",
+      "src/acr/experiments/jaah/pairs.py": "46b9d089d39b5455945ca48d1917123d535af13cb9ead9b10e8d3b1aae1b48d4",
+      "src/acr/models/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/models/btc.py": "2dbbfa06d992b14aad0dc7b77c0904c2709576ca07e0c9e21fc90c61e2f991a4",
+      "src/acr/models/components.py": "0380d49ac450d0291ecbd0a475ce4f0de4cbf99a70b4bd99c31e1aa742b55423",
+      "src/acr/models/tcn.py": "8357558cf79a87b47280eaa4db33c4aed88f924fd453a2591d9af32964df9864",
+      "src/acr/models/ted.py": "7b59e6bf68374f9a6444a95698dca791ae23a7a55a87aa3aae16d2a5169a1a30",
+      "src/acr/models/transformer.py": "9b3147b453d8ee5686695b47ff43fb6b1a5a3cdf6f691b38094d3255a8696149",
+      "src/acr/provenance.py": "70fb9f168a1e68dcc1cb0e206703d69fde74974a7d35d9f59bb1cd0bb1fbb11e",
+      "src/acr/training/__init__.py": "2c8795636db757a532bbab1d794e9cbc7bbd804be90ac5cd0ddf1a80e8983248",
+      "src/acr/training/btc.py": "f1bd4cc09ad11fb92cbfb6b8f33903f8bf7f9bba4da217e5bf7e7bf56ec9ebf0",
+      "src/acr/training/event.py": "d8c7405544afd55be50f093c061815bd331823046d431df894b20f6f89b7c627",
+      "src/acr/training/frame.py": "7ce796debfc00981a1156d5c1811bf2d3ecf4deba7c81eaa5d8f8ea45cc606c3",
+      "src/acr/training/guitarset.py": "22e891c2451128375c92bc8c69507f050e814998c374d270e762a0ddae006efd",
+      "src/acr/vendor/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+      "src/acr/vendor/btc/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+      "src/acr/vendor/btc/btc_model.py": "a0cd0d4bc67ad1174d0306c399324065ea03fd174ad0b1ea6ebbeabd4a40c809",
+      "src/acr/vendor/btc/utils/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+      "src/acr/vendor/btc/utils/transformer_modules.py": "628d6f3a82cd6b464b13807d2eb18d1085b654a94b6918b3b158f10c2f62cd35",
+      "src/acr/vocabulary.py": "433206f35e37c1a3355a5e7a77fdcad83fe24ed920d11a7d852b47d72c3ad8ed"
+    },
+    "git_revision": "8421015902e6d61dc11fb22835df3dade4b9d434",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+    "mir_eval": "0.8.2",
+    "device": {
+      "type": "cpu",
+      "cuda": null
+    },
+    "smoke": true
+  },
+  "tests": {
+    "full_suite_passed": 94,
+    "full_suite_seconds": 16.27,
+    "focused_repeat_tests_after_export_guard_passed": 4,
+    "focused_repeat_seconds": 0.815
+  },
+  "static_validation": {
+    "notebooks": 20,
+    "code_cells_compile": true,
+    "notebook_cli_modules": 15,
+    "local_documentation_links": 306,
+    "configs_checked": 23
+  },
+  "formatting_checked": true
+}

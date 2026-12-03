@@ -38,6 +38,8 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 [B1.1, BTC global batch 16](baselines/B1_1_BTC_OPTIMIZATION.md), dùng [b02_btc_guitarset_batch16.ipynb](../notebooks/baselines/b02_btc_guitarset_batch16.ipynb), đã được kiểm chứng trên Kaggle: **24,08% Tetrads validation và 39,22% Tetrads train**, tăng 6,20 điểm phần trăm validation so với batch 128 trên một seed. Hai lượt BTC có cùng đầu vào GuitarSet và trọng số khởi tạo. Kết quả gần TCN GuitarSet trước đây đạt 24,45%, với kiến trúc/ngân sách tối ưu khác nhau; chưa có xác nhận qua nhiều seed. b01 vẫn là cấu hình gốc.
 
+Bước tiếp theo đã chuẩn bị là [B1.2 xác nhận bằng các cặp seed](baselines/B1_2_BTC_SEED_REPEATS.md), dùng [b03_btc_guitarset_seed_repeat.ipynb](../notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb). Notebook chạy cả hai cấu hình batch với seed 20261120/20261121, báo cáo riêng hai seed mới và phần tổng hợp mô tả cả ba seed, đồng thời giữ profile/checkpoint của từng lượt. Chưa chạy các lượt GPU trên toàn bộ dữ liệu.
+
 ## Bố cục
 
 | Đường dẫn | Nội dung |

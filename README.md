@@ -38,6 +38,8 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 [B1.1, BTC global batch 16](docs/baselines/B1_1_BTC_OPTIMIZATION.md), using [b02_btc_guitarset_batch16.ipynb](notebooks/baselines/b02_btc_guitarset_batch16.ipynb), is now verified on Kaggle: **24.08% validation Tetrads and 39.22% train Tetrads**, a 6.20-point validation gain over batch 128 for one seed. Both BTC runs use matching GuitarSet inputs and initialization. This is near the historical GuitarSet TCN's 24.45%, with different architecture/optimization budgets; matched seed confirmation remains pending. The old b01 remains the original condition.
 
+The prepared next step is [B1.2 paired seed confirmation](docs/baselines/B1_2_BTC_SEED_REPEATS.md), using [b03_btc_guitarset_seed_repeat.ipynb](notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb). It runs both batch recipes for seeds 20261120/20261121, reports the new-only paired comparison separately from the descriptive historical three-seed summary, and preserves per-job profiles/checkpoints. Full-data GPU repeats have not run.
+
 ## Project layout
 
 | Path | Purpose |
