@@ -84,6 +84,6 @@ Retain the historical TCN control and this BTC result. This condition does not j
 
 The next BTC experiment should first specify an optimization/source-fit diagnostic with fixed data, vocabulary and architecture, explicit update/example budgets and a declared development selection rule. Diagnose the label-coverage constraint separately; do not silently reduce raw references, turn OOV into N, or add reweighting, augmentation and another corpus in the same comparison. No amended training condition was run during this verification.
 
-Following that decision, [B1.1](B1_1_BTC_OPTIMIZATION.md) now specifies a global-batch-16 candidate with clean train monitoring. Its new config and b02 notebook are separate from this control; GPU candidate training remains pending.
+Following that decision, [B1.1](B1_1_BTC_OPTIMIZATION.md) tested global batch 16 with clean train monitoring. The returned single-seed result is now verified: 24.08% validation and 39.22% train Tetrads. Its config, b02 notebook and sealed run remain separate from this batch-128 control; matched seed confirmation is pending.
 
 Continue TE-DS full-corpus event admission and admission of a second matched audio corpus alongside this diagnosis. The single-source/cross-source/A+B matrix in the [Stage B plan](BASELINE_AND_CORPUS_PLAN.md) remains applicable, but neither a second audio corpus nor a successful event B1 is established by this archive.

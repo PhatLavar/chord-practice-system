@@ -1,0 +1,367 @@
+{
+  "scope": "Read-only post-hoc CPU inference of the returned selected checkpoint; no optimizer updates or reselection.",
+  "selected_epoch": 49,
+  "selected_optimizer_updates": 2303,
+  "parameters": 3036842,
+  "local_environment": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "mir_eval": "0.8.2"
+  },
+  "input_scope": "Same source/audio hashes, recording roles, labels/timestamps and feature recipe. Local CQT normalized using recorded Kaggle mean/std; raw local feature bytes are not claimed identical to Kaggle.",
+  "normalization_absolute_difference": {
+    "mean": 2.1998152632818346e-08,
+    "std": 1.2353826761568598e-07
+  },
+  "validation_frames": 19714,
+  "argmax_disagreements_vs_saved_cuda": 1,
+  "affected_recordings": [
+    {
+      "recording": "05_BN1-147-Gb_solo",
+      "frames": 1
+    }
+  ],
+  "max_absolute_logit_difference_vs_saved_cuda": 0.00024688243865966797,
+  "metric_score_deltas_vs_saved_cuda": {
+    "validation": {
+      "root": 5.08075103566874e-05,
+      "majmin": 0.0,
+      "triads": 0.0,
+      "tetrads": 0.0
+    },
+    "training": {
+      "root": 0.0,
+      "majmin": 0.0,
+      "triads": 0.0,
+      "tetrads": 0.0
+    }
+  },
+  "state_hash_before": "d96811af7a71dda0237190a7e6d49922f25997c394a684f372b832fe070a74b6",
+  "state_hash_after": "d96811af7a71dda0237190a7e6d49922f25997c394a684f372b832fe070a74b6",
+  "validation": {
+    "metrics": {
+      "root": {
+        "correct_seconds": 806.7680334120121,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.44132165451495076
+      },
+      "majmin": {
+        "correct_seconds": 580.4098520699072,
+        "eligible_seconds": 1172.5197923621452,
+        "excluded_seconds": 655.5529060505531,
+        "score": 0.4950107075809953
+      },
+      "triads": {
+        "correct_seconds": 583.7534401718144,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.3193272705115384
+      },
+      "tetrads": {
+        "correct_seconds": 440.284494805052,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.24084628252172358
+      }
+    },
+    "supported_reference_events": 434,
+    "scored_supported_events": 434,
+    "supported_events_without_frames": 0,
+    "supported_oracle_event_accuracy": 0.3248847926267281,
+    "unknown_supported_event_predictions": 0,
+    "quality_supported_scope": {
+      "N": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "maj": {
+        "events": 194,
+        "correct": 111,
+        "predicted": 319,
+        "recall": 0.5721649484536082,
+        "precision": 0.34796238244514105
+      },
+      "min": {
+        "events": 58,
+        "correct": 23,
+        "predicted": 71,
+        "recall": 0.39655172413793105,
+        "precision": 0.323943661971831
+      },
+      "dim": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "aug": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "sus2": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "sus4": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "maj6": {
+        "events": 22,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "min6": {
+        "events": 12,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "7": {
+        "events": 26,
+        "correct": 0,
+        "predicted": 14,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "min7": {
+        "events": 36,
+        "correct": 5,
+        "predicted": 14,
+        "recall": 0.1388888888888889,
+        "precision": 0.35714285714285715
+      },
+      "maj7": {
+        "events": 52,
+        "correct": 1,
+        "predicted": 15,
+        "recall": 0.019230769230769232,
+        "precision": 0.06666666666666667
+      },
+      "minmaj7": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "hdim7": {
+        "events": 32,
+        "correct": 1,
+        "predicted": 1,
+        "recall": 0.03125,
+        "precision": 1.0
+      },
+      "dim7": {
+        "events": 2,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "X": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      }
+    },
+    "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+  },
+  "training": {
+    "metrics": {
+      "root": {
+        "correct_seconds": 3898.602513737746,
+        "eligible_seconds": 7312.290481632654,
+        "excluded_seconds": 0.00031201814060466404,
+        "score": 0.5331575001745943
+      },
+      "majmin": {
+        "correct_seconds": 3073.346923231486,
+        "eligible_seconds": 5011.68651022124,
+        "excluded_seconds": 2300.604283429556,
+        "score": 0.6132360667339135
+      },
+      "triads": {
+        "correct_seconds": 3087.3219842862113,
+        "eligible_seconds": 7312.290481632654,
+        "excluded_seconds": 0.00031201814060466404,
+        "score": 0.4222099753888454
+      },
+      "tetrads": {
+        "correct_seconds": 2867.8935824068885,
+        "eligible_seconds": 7312.290481632654,
+        "excluded_seconds": 0.00031201814060466404,
+        "score": 0.39220181277133276
+      }
+    },
+    "supported_reference_events": 1894,
+    "scored_supported_events": 1894,
+    "supported_events_without_frames": 0,
+    "supported_oracle_event_accuracy": 0.5263991552270327,
+    "unknown_supported_event_predictions": 0,
+    "quality_supported_scope": {
+      "N": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "maj": {
+        "events": 1026,
+        "correct": 708,
+        "predicted": 1260,
+        "recall": 0.6900584795321637,
+        "precision": 0.5619047619047619
+      },
+      "min": {
+        "events": 326,
+        "correct": 166,
+        "predicted": 329,
+        "recall": 0.50920245398773,
+        "precision": 0.5045592705167173
+      },
+      "dim": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "aug": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "sus2": {
+        "events": 28,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "sus4": {
+        "events": 12,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "maj6": {
+        "events": 32,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "min6": {
+        "events": 2,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "7": {
+        "events": 176,
+        "correct": 33,
+        "predicted": 53,
+        "recall": 0.1875,
+        "precision": 0.6226415094339622
+      },
+      "min7": {
+        "events": 126,
+        "correct": 30,
+        "predicted": 82,
+        "recall": 0.23809523809523808,
+        "precision": 0.36585365853658536
+      },
+      "maj7": {
+        "events": 126,
+        "correct": 55,
+        "predicted": 165,
+        "recall": 0.4365079365079365,
+        "precision": 0.3333333333333333
+      },
+      "minmaj7": {
+        "events": 2,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "hdim7": {
+        "events": 38,
+        "correct": 5,
+        "predicted": 5,
+        "recall": 0.13157894736842105,
+        "precision": 1.0
+      },
+      "dim7": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "X": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      }
+    },
+    "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+  },
+  "elapsed_seconds": 66.28362570004538,
+  "changed_frame_details": [
+    {
+      "recording": "05_BN1-147-Gb_solo",
+      "frame": 99,
+      "time": 9.195102040816327,
+      "raw_reference": [
+        "B:sus4(*5)/1"
+      ],
+      "cuda_top2_labels": [
+        "G#:min",
+        "B:maj"
+      ],
+      "cuda_top2_logits": [
+        3.864230155944824,
+        3.8642265796661377
+      ],
+      "cuda_top2_margin": 3.5762786865234375e-06,
+      "cpu_top2_labels": [
+        "B:maj",
+        "G#:min"
+      ],
+      "cpu_top2_logits": [
+        3.8642542362213135,
+        3.8642115592956543
+      ],
+      "cpu_top2_margin": 4.267692565917969e-05
+    }
+  ],
+  "replay_interpretation": "One near-tie frame changes across CPU/local-feature and CUDA/Kaggle replay. Primary Tetrads and train metrics are unchanged; authoritative results use independently rescored exported CUDA predictions."
+}

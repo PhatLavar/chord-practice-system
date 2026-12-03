@@ -1,0 +1,452 @@
+{
+  "archive": "runs/imports/b11-btc-guitarset-batch16-results.zip",
+  "archive_sha256": "ad18b53253e04df02c79ff5415d7e216abb54fe6e45fefb81d1769f5547fbefa",
+  "run": "runs/b11-btc-guitarset-batch16-seed20261119",
+  "git_revision": "31ca3a49567c8d5f9bc39c5dbebe8f3b46f8e904",
+  "sealed_artifacts_verified": {
+    "profile": 3,
+    "screening": 129,
+    "smoke": 13
+  },
+  "source_files_lf_sha256_verified": 57,
+  "configuration_matches_prespecified_batch16_condition": true,
+  "profile_and_fresh_initialization_match": true,
+  "history_and_validation_only_selection_replayed": true,
+  "checkpoint_metadata_verified": true,
+  "selected_train_and_validation_match_epoch_history": true,
+  "comparison_recomputed": true,
+  "control_report_sha256_verified_with_lf_normalization": true,
+  "paired_conditions": {
+    "same_seed": true,
+    "same_recording_ids": true,
+    "same_recorded_cache_metadata_semantics_and_file_hashes": true,
+    "same_raw_reference_events": true,
+    "same_initial_weights": true,
+    "same_runtime_and_gpu": true,
+    "source_difference_from_control": [
+      "src/acr/training/btc.py"
+    ]
+  },
+  "train_recordings": 240,
+  "validation_recordings": 60,
+  "outer_test_records_loaded": 0,
+  "epochs": 59,
+  "selected_epoch": 49,
+  "selected_optimizer_updates": 2303,
+  "total_optimizer_updates": 2773,
+  "windows_per_epoch": 740,
+  "supervised_frames_per_epoch": 53702,
+  "window_presentations_total": 43660,
+  "stopping_reason": "patience_10",
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "mir_eval": "0.8.2",
+    "device": {
+      "type": "cuda",
+      "name": "Tesla T4",
+      "total_memory": 15636037632,
+      "cuda": "13.0",
+      "cudnn": 92700
+    }
+  },
+  "validation": {
+    "metrics": {
+      "root": {
+        "correct_seconds": 806.6751535934179,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.44127084700459407
+      },
+      "majmin": {
+        "correct_seconds": 580.4098520699072,
+        "eligible_seconds": 1172.5197923621452,
+        "excluded_seconds": 655.5529060505531,
+        "score": 0.4950107075809953
+      },
+      "triads": {
+        "correct_seconds": 583.7534401718144,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.3193272705115384
+      },
+      "tetrads": {
+        "correct_seconds": 440.284494805052,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.24084628252172358
+      }
+    },
+    "supported_reference_events": 434,
+    "scored_supported_events": 434,
+    "supported_events_without_frames": 0,
+    "supported_oracle_event_accuracy": 0.3248847926267281,
+    "unknown_supported_event_predictions": 0,
+    "quality_supported_scope": {
+      "N": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "maj": {
+        "events": 194,
+        "correct": 111,
+        "predicted": 319,
+        "recall": 0.5721649484536082,
+        "precision": 0.34796238244514105
+      },
+      "min": {
+        "events": 58,
+        "correct": 23,
+        "predicted": 71,
+        "recall": 0.39655172413793105,
+        "precision": 0.323943661971831
+      },
+      "dim": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "aug": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "sus2": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "sus4": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "maj6": {
+        "events": 22,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "min6": {
+        "events": 12,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "7": {
+        "events": 26,
+        "correct": 0,
+        "predicted": 14,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "min7": {
+        "events": 36,
+        "correct": 5,
+        "predicted": 14,
+        "recall": 0.1388888888888889,
+        "precision": 0.35714285714285715
+      },
+      "maj7": {
+        "events": 52,
+        "correct": 1,
+        "predicted": 15,
+        "recall": 0.019230769230769232,
+        "precision": 0.06666666666666667
+      },
+      "minmaj7": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "hdim7": {
+        "events": 32,
+        "correct": 1,
+        "predicted": 1,
+        "recall": 0.03125,
+        "precision": 1.0
+      },
+      "dim7": {
+        "events": 2,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "X": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      }
+    },
+    "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask.",
+    "stage": "B1",
+    "model": "BTC",
+    "smoke": false,
+    "seed": 20261119,
+    "best_epoch": 49,
+    "evaluation_partition": "validation",
+    "optimizer_updates": 2773,
+    "parameters": 3036842,
+    "elapsed_seconds": 1743.7202275130003,
+    "peak_cuda_allocated": 449722880,
+    "peak_cuda_reserved": 503316480
+  },
+  "selected_training": {
+    "metrics": {
+      "root": {
+        "correct_seconds": 3898.602513737746,
+        "eligible_seconds": 7312.290481632654,
+        "excluded_seconds": 0.00031201814060466404,
+        "score": 0.5331575001745943
+      },
+      "majmin": {
+        "correct_seconds": 3073.346923231486,
+        "eligible_seconds": 5011.68651022124,
+        "excluded_seconds": 2300.604283429556,
+        "score": 0.6132360667339135
+      },
+      "triads": {
+        "correct_seconds": 3087.3219842862113,
+        "eligible_seconds": 7312.290481632654,
+        "excluded_seconds": 0.00031201814060466404,
+        "score": 0.4222099753888454
+      },
+      "tetrads": {
+        "correct_seconds": 2867.8935824068885,
+        "eligible_seconds": 7312.290481632654,
+        "excluded_seconds": 0.00031201814060466404,
+        "score": 0.39220181277133276
+      }
+    },
+    "supported_reference_events": 1894,
+    "scored_supported_events": 1894,
+    "supported_events_without_frames": 0,
+    "supported_oracle_event_accuracy": 0.5263991552270327,
+    "unknown_supported_event_predictions": 0,
+    "quality_supported_scope": {
+      "N": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "maj": {
+        "events": 1026,
+        "correct": 708,
+        "predicted": 1260,
+        "recall": 0.6900584795321637,
+        "precision": 0.5619047619047619
+      },
+      "min": {
+        "events": 326,
+        "correct": 166,
+        "predicted": 329,
+        "recall": 0.50920245398773,
+        "precision": 0.5045592705167173
+      },
+      "dim": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "aug": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "sus2": {
+        "events": 28,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "sus4": {
+        "events": 12,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "maj6": {
+        "events": 32,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "min6": {
+        "events": 2,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "7": {
+        "events": 176,
+        "correct": 33,
+        "predicted": 53,
+        "recall": 0.1875,
+        "precision": 0.6226415094339622
+      },
+      "min7": {
+        "events": 126,
+        "correct": 30,
+        "predicted": 82,
+        "recall": 0.23809523809523808,
+        "precision": 0.36585365853658536
+      },
+      "maj7": {
+        "events": 126,
+        "correct": 55,
+        "predicted": 165,
+        "recall": 0.4365079365079365,
+        "precision": 0.3333333333333333
+      },
+      "minmaj7": {
+        "events": 2,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "hdim7": {
+        "events": 38,
+        "correct": 5,
+        "predicted": 5,
+        "recall": 0.13157894736842105,
+        "precision": 1.0
+      },
+      "dim7": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "X": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      }
+    },
+    "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask.",
+    "evaluation_partition": "training",
+    "best_epoch": 49,
+    "optimizer_updates": 2303,
+    "elapsed_seconds": 21.002882369000417
+  },
+  "comparison": {
+    "scope": "Single-seed development recipe comparison; same GuitarSet split/CQT/model/labels, global batch 128 versus 16. Not a matched-update/compute architecture ablation.",
+    "control_archive_sha256": "af0bb3d2c0af58c3355e6e9b0bfeb1e07dcc260f9908b88678844b4dc4bf7b20",
+    "control_report_sha256": "c4f02f8c295332ea03c05036be3fa2a9da84eeb9b380e43580c554fa82f135cd",
+    "control_revision": "ce1c0d3971a6263aa729ca43a4873d90d62174b1",
+    "candidate_revision": "31ca3a49567c8d5f9bc39c5dbebe8f3b46f8e904",
+    "initial_weights_match_control": true,
+    "environment_matches_control": {
+      "torch": true,
+      "numpy": true,
+      "python": true,
+      "mir_eval": true
+    },
+    "control_epochs": 55,
+    "candidate_epochs": 59,
+    "control_selected_updates": 270,
+    "candidate_selected_updates": 2303,
+    "control_total_updates": 330,
+    "candidate_total_updates": 2773,
+    "control_total_window_presentations": 40700,
+    "candidate_total_window_presentations": 43660,
+    "candidate_train_monitor_seconds": 1215.1430227489998,
+    "metrics": {
+      "root": {
+        "control_validation": 0.3289386268713698,
+        "batch16_validation": 0.44127084700459407,
+        "delta_percentage_points": 11.233222013322425,
+        "control_selected_train": 0.37121671906722936,
+        "batch16_selected_train": 0.5331575001745943
+      },
+      "majmin": {
+        "control_validation": 0.3629037125612572,
+        "batch16_validation": 0.4950107075809953,
+        "delta_percentage_points": 13.21069950197381,
+        "control_selected_train": 0.41167096716299273,
+        "batch16_selected_train": 0.6132360667339135
+      },
+      "triads": {
+        "control_validation": 0.23276525284032246,
+        "batch16_validation": 0.3193272705115384,
+        "delta_percentage_points": 8.656201767121596,
+        "control_selected_train": 0.28215042030439796,
+        "batch16_selected_train": 0.4222099753888454
+      },
+      "tetrads": {
+        "control_validation": 0.1788697256912951,
+        "batch16_validation": 0.24084628252172358,
+        "delta_percentage_points": 6.197655683042846,
+        "control_selected_train": 0.2440857487462149,
+        "batch16_selected_train": 0.39220181277133276
+      }
+    }
+  },
+  "train_monitor_seconds": 1215.1430227489998,
+  "train_monitor_fraction_of_reported_elapsed": 0.6968681119689198,
+  "reused_test_evidence": {
+    "revision": "31ca3a49567c8d5f9bc39c5dbebe8f3b46f8e904",
+    "tests_passed": 90,
+    "note": "Existing matching-source implementation proof; test suite was not rerun during this read-only verification."
+  },
+  "independent_saved_prediction_scoring_verified": true,
+  "checkpoint_replay_summary": {
+    "validation_frames": 19714,
+    "argmax_disagreements_vs_saved_cuda": 1,
+    "max_absolute_logit_difference_vs_saved_cuda": 0.00024688243865966797,
+    "metric_score_deltas_vs_saved_cuda": {
+      "validation": {
+        "root": 5.08075103566874e-05,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0
+      },
+      "training": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0
+      }
+    }
+  },
+  "static_validation": {
+    "notebooks": 19,
+    "code_cells_compile": true,
+    "notebook_cli_modules": 14,
+    "local_documentation_links": 291,
+    "configs_checked": 22
+  }
+}
