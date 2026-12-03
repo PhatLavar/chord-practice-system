@@ -1,0 +1,663 @@
+{
+  "rows": [
+    {
+      "method": "batch128",
+      "seed": 20261120,
+      "validation_recordings": 60,
+      "validation_frames": 19714,
+      "all_npz_logits_argmax_mapping_lab_and_reference_checks_pass": true,
+      "independently_rescored_metrics": {
+        "root": {
+          "correct_seconds": 588.781411003559,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.3220776923359307
+        },
+        "majmin": {
+          "correct_seconds": 420.67740551878876,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.3587806434135298
+        },
+        "triads": {
+          "correct_seconds": 420.67740551878876,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.23012072979073553
+        },
+        "tetrads": {
+          "correct_seconds": 329.6358187496089,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.18031877676501135
+        }
+      },
+      "oracle_events": 434,
+      "oracle_correct": 90,
+      "oracle_accuracy": 0.2073732718894009,
+      "oracle_csv_and_quality_counts_recomputed": true,
+      "predicted_frame_quality_counts": {
+        "min": 2170,
+        "maj7": 185,
+        "maj": 17333,
+        "min7": 22,
+        "7": 4
+      },
+      "predicted_major_fraction": 0.8792228872882216,
+      "complete_chord_quality_results": {
+        "N": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj": {
+          "events": 194,
+          "correct": 81,
+          "predicted": 392,
+          "recall": 0.4175257731958763,
+          "precision": 0.2066326530612245
+        },
+        "min": {
+          "events": 58,
+          "correct": 9,
+          "predicted": 38,
+          "recall": 0.15517241379310345,
+          "precision": 0.23684210526315788
+        },
+        "dim": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "aug": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus2": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus4": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj6": {
+          "events": 22,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "min6": {
+          "events": 12,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "7": {
+          "events": 26,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "min7": {
+          "events": 36,
+          "correct": 0,
+          "predicted": 1,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "maj7": {
+          "events": 52,
+          "correct": 0,
+          "predicted": 3,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "minmaj7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "hdim7": {
+          "events": 32,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "dim7": {
+          "events": 2,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "X": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        }
+      }
+    },
+    {
+      "method": "batch16",
+      "seed": 20261120,
+      "validation_recordings": 60,
+      "validation_frames": 19714,
+      "all_npz_logits_argmax_mapping_lab_and_reference_checks_pass": true,
+      "independently_rescored_metrics": {
+        "root": {
+          "correct_seconds": 807.5284721239635,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.4417376329085124
+        },
+        "majmin": {
+          "correct_seconds": 588.0891977618884,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.5015601455879312
+        },
+        "triads": {
+          "correct_seconds": 601.2409971483096,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.32889338773317844
+        },
+        "tetrads": {
+          "correct_seconds": 457.0701760243381,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.2500284567044638
+        }
+      },
+      "oracle_events": 434,
+      "oracle_correct": 152,
+      "oracle_accuracy": 0.35023041474654376,
+      "oracle_csv_and_quality_counts_recomputed": true,
+      "predicted_frame_quality_counts": {
+        "maj": 11192,
+        "sus4": 77,
+        "7": 2636,
+        "maj7": 1545,
+        "min": 3499,
+        "min7": 513,
+        "hdim7": 252
+      },
+      "predicted_major_fraction": 0.5677183727300396,
+      "complete_chord_quality_results": {
+        "N": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj": {
+          "events": 194,
+          "correct": 106,
+          "predicted": 261,
+          "recall": 0.5463917525773195,
+          "precision": 0.4061302681992337
+        },
+        "min": {
+          "events": 58,
+          "correct": 31,
+          "predicted": 82,
+          "recall": 0.5344827586206896,
+          "precision": 0.3780487804878049
+        },
+        "dim": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "aug": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus2": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus4": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 1,
+          "recall": null,
+          "precision": 0.0
+        },
+        "maj6": {
+          "events": 22,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "min6": {
+          "events": 12,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "7": {
+          "events": 26,
+          "correct": 0,
+          "predicted": 38,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "min7": {
+          "events": 36,
+          "correct": 4,
+          "predicted": 10,
+          "recall": 0.1111111111111111,
+          "precision": 0.4
+        },
+        "maj7": {
+          "events": 52,
+          "correct": 5,
+          "predicted": 34,
+          "recall": 0.09615384615384616,
+          "precision": 0.14705882352941177
+        },
+        "minmaj7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "hdim7": {
+          "events": 32,
+          "correct": 6,
+          "predicted": 8,
+          "recall": 0.1875,
+          "precision": 0.75
+        },
+        "dim7": {
+          "events": 2,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "X": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        }
+      }
+    },
+    {
+      "method": "batch128",
+      "seed": 20261121,
+      "validation_recordings": 60,
+      "validation_frames": 19714,
+      "all_npz_logits_argmax_mapping_lab_and_reference_checks_pass": true,
+      "independently_rescored_metrics": {
+        "root": {
+          "correct_seconds": 558.7689766081077,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.3056601638086721
+        },
+        "majmin": {
+          "correct_seconds": 392.55967644007245,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.3348000426067232
+        },
+        "triads": {
+          "correct_seconds": 392.55967644007245,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.21473965096223782
+        },
+        "tetrads": {
+          "correct_seconds": 303.5316855205998,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.1660391836363857
+        }
+      },
+      "oracle_events": 434,
+      "oracle_correct": 86,
+      "oracle_accuracy": 0.19815668202764977,
+      "oracle_csv_and_quality_counts_recomputed": true,
+      "predicted_frame_quality_counts": {
+        "maj": 17694,
+        "min": 1604,
+        "maj7": 247,
+        "min7": 1,
+        "7": 168
+      },
+      "predicted_major_fraction": 0.8975347468803896,
+      "complete_chord_quality_results": {
+        "N": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj": {
+          "events": 194,
+          "correct": 81,
+          "predicted": 398,
+          "recall": 0.4175257731958763,
+          "precision": 0.20351758793969849
+        },
+        "min": {
+          "events": 58,
+          "correct": 4,
+          "predicted": 26,
+          "recall": 0.06896551724137931,
+          "precision": 0.15384615384615385
+        },
+        "dim": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "aug": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus2": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus4": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj6": {
+          "events": 22,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "min6": {
+          "events": 12,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "7": {
+          "events": 26,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "min7": {
+          "events": 36,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "maj7": {
+          "events": 52,
+          "correct": 1,
+          "predicted": 10,
+          "recall": 0.019230769230769232,
+          "precision": 0.1
+        },
+        "minmaj7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "hdim7": {
+          "events": 32,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "dim7": {
+          "events": 2,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "X": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        }
+      }
+    },
+    {
+      "method": "batch16",
+      "seed": 20261121,
+      "validation_recordings": 60,
+      "validation_frames": 19714,
+      "all_npz_logits_argmax_mapping_lab_and_reference_checks_pass": true,
+      "independently_rescored_metrics": {
+        "root": {
+          "correct_seconds": 762.7589730040764,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.4172476325550849
+        },
+        "majmin": {
+          "correct_seconds": 548.7808671642603,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.4680354828456179
+        },
+        "triads": {
+          "correct_seconds": 561.8062955174197,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.30732165081712254
+        },
+        "tetrads": {
+          "correct_seconds": 457.064589050224,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.25002540049430466
+        }
+      },
+      "oracle_events": 434,
+      "oracle_correct": 155,
+      "oracle_accuracy": 0.35714285714285715,
+      "oracle_csv_and_quality_counts_recomputed": true,
+      "predicted_frame_quality_counts": {
+        "sus4": 351,
+        "maj7": 3366,
+        "maj": 8962,
+        "min7": 2255,
+        "min": 2818,
+        "maj6": 4,
+        "7": 1747,
+        "sus2": 12,
+        "hdim7": 199
+      },
+      "predicted_major_fraction": 0.45460079131581616,
+      "complete_chord_quality_results": {
+        "N": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj": {
+          "events": 194,
+          "correct": 103,
+          "predicted": 221,
+          "recall": 0.5309278350515464,
+          "precision": 0.4660633484162896
+        },
+        "min": {
+          "events": 58,
+          "correct": 28,
+          "predicted": 69,
+          "recall": 0.4827586206896552,
+          "precision": 0.4057971014492754
+        },
+        "dim": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "aug": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus2": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus4": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 4,
+          "recall": null,
+          "precision": 0.0
+        },
+        "maj6": {
+          "events": 22,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "min6": {
+          "events": 12,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "7": {
+          "events": 26,
+          "correct": 0,
+          "predicted": 32,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "min7": {
+          "events": 36,
+          "correct": 8,
+          "predicted": 34,
+          "recall": 0.2222222222222222,
+          "precision": 0.23529411764705882
+        },
+        "maj7": {
+          "events": 52,
+          "correct": 11,
+          "predicted": 67,
+          "recall": 0.21153846153846154,
+          "precision": 0.16417910447761194
+        },
+        "minmaj7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "hdim7": {
+          "events": 32,
+          "correct": 5,
+          "predicted": 7,
+          "recall": 0.15625,
+          "precision": 0.7142857142857143
+        },
+        "dim7": {
+          "events": 2,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "X": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        }
+      }
+    }
+  ],
+  "total_validation_timelines_rescored": 240,
+  "total_frame_predictions_checked": 78856,
+  "per_recording_tetrads_changes": [
+    {
+      "seed": 20261120,
+      "improved": 29,
+      "tied": 22,
+      "worse": 9
+    },
+    {
+      "seed": 20261121,
+      "improved": 31,
+      "tied": 21,
+      "worse": 8
+    }
+  ],
+  "scope": "Independent scoring from returned CUDA prediction files. Each run uses the same 60 development recordings; 240 timelines are not 240 unique songs. Gold-interval counts are complete-chord oracle diagnostics, not teacher E or independent event detection."
+}

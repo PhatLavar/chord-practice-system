@@ -150,4 +150,4 @@ Evidence is grouped under `reports/baselines/b11-btc-batch16/`: [verification](.
 
 Decision: retain batch 16 as the promising BTC recipe for confirmation. The result supports investigating optimization as a material factor in this adaptation, but one seed does not establish a reliable upgrade or superiority over TCN. The next confirmation gate is matched seeds 20261120/20261121 for both BTC batch recipes, with actual updates/exposure and monitoring cost reported. Those repeats are not implemented or run by this result verification. Keep event-model and second-corpus admission work separate; neither is completed by this archive.
 
-The subsequent [B1.2 implementation and execution guide](B1_2_BTC_SEED_REPEATS.md) now provides the four-job coordinator and b03 notebook. It has separate local pipeline proof; full-data GPU confirmation remains pending.
+The subsequent [B1.2 confirmation](B1_2_BTC_SEED_REPEATS.md) now verifies all four GPU jobs. Both new seeds favor batch 16, with mean Tetrads 25.00% versus 17.32%; retain batch 16 as the current BTC recipe for subsequent Stage B comparisons.

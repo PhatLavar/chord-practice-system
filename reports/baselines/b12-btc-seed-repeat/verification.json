@@ -1,0 +1,523 @@
+{
+  "archive": "runs/imports/b12-btc-guitarset-seed-repeat-results.zip",
+  "archive_sha256": "af4dab9ba41c49ec2ccda9fa1bd0fee96a913135cf09fa30af21ade14d84b39a",
+  "git_revision": "8191057f5090e4066b23d9bb2e8afc24875e88cb",
+  "groups": {
+    "smoke": {
+      "sealed_files": 78,
+      "child_stages": 8,
+      "summary_independently_recomputed": true
+    },
+    "repeats": {
+      "sealed_files": 542,
+      "child_stages": 8,
+      "summary_independently_recomputed": true
+    }
+  },
+  "source_files_lf_sha256_verified": 58,
+  "all_generated_configs_verified": true,
+  "all_profiles_fresh_initializations_and_checkpoint_metadata_verified": true,
+  "all_lr_selection_and_early_stopping_histories_replayed": true,
+  "all_summary_rows_csv_means_sample_std_and_paired_deltas_recomputed": true,
+  "same_recorded_full_cache_metadata_as_historical_control": true,
+  "paired_initializations": {
+    "20261120": "ba2c00ea63e1d939f4a56c56fd6e891e77a5a54ee392ae636a52ca3a958a8dd0",
+    "20261121": "ac8461c3eba7f8fb9deaf2b8a955ef06b8a0f72903c41dcc44dad00181c011ae"
+  },
+  "distinct_new_seed_initializations": true,
+  "outer_test_recordings_loaded": 0,
+  "new_jobs": [
+    {
+      "method": "batch128",
+      "seed": 20261120,
+      "epochs": 46,
+      "best_epoch": 36,
+      "selected_updates": 216,
+      "total_updates": 276,
+      "windows": 34040,
+      "initial_state_sha256": "ba2c00ea63e1d939f4a56c56fd6e891e77a5a54ee392ae636a52ca3a958a8dd0",
+      "checkpoint_sha256": "884604357c88c631ab7c1df3f5aa02109e4254eeb10870f293fc4ee73eb7b358",
+      "validation": {
+        "root": 0.3220776923359307,
+        "majmin": 0.3587806434135298,
+        "triads": 0.23012072979073553,
+        "tetrads": 0.18031877676501135
+      },
+      "oracle_event_accuracy": 0.2073732718894009,
+      "selected_train_tetrads": null,
+      "elapsed_seconds": 436.72442205000004,
+      "train_monitor_seconds": 0,
+      "peak_cuda_allocated": 463837184
+    },
+    {
+      "method": "batch16",
+      "seed": 20261120,
+      "epochs": 76,
+      "best_epoch": 66,
+      "selected_updates": 3102,
+      "total_updates": 3572,
+      "windows": 56240,
+      "initial_state_sha256": "ba2c00ea63e1d939f4a56c56fd6e891e77a5a54ee392ae636a52ca3a958a8dd0",
+      "checkpoint_sha256": "4655ae6897a25fa7f3e688c07c1e27cf9440a7976d2f956c5ecb4f3e4dcacfb5",
+      "validation": {
+        "root": 0.4417376329085124,
+        "majmin": 0.5015601455879312,
+        "triads": 0.32889338773317844,
+        "tetrads": 0.2500284567044638
+      },
+      "oracle_event_accuracy": 0.35023041474654376,
+      "selected_train_tetrads": 0.4380614253323129,
+      "elapsed_seconds": 2592.380036429,
+      "train_monitor_seconds": 1800.429448581,
+      "peak_cuda_allocated": 449722880
+    },
+    {
+      "method": "batch128",
+      "seed": 20261121,
+      "epochs": 48,
+      "best_epoch": 38,
+      "selected_updates": 228,
+      "total_updates": 288,
+      "windows": 35520,
+      "initial_state_sha256": "ac8461c3eba7f8fb9deaf2b8a955ef06b8a0f72903c41dcc44dad00181c011ae",
+      "checkpoint_sha256": "8c7443d785384624e6b88fe01787541bfaa6922fd0b4b8bc5fe9b0feb709a813",
+      "validation": {
+        "root": 0.3056601638086721,
+        "majmin": 0.3348000426067232,
+        "triads": 0.21473965096223782,
+        "tetrads": 0.1660391836363857
+      },
+      "oracle_event_accuracy": 0.19815668202764977,
+      "selected_train_tetrads": null,
+      "elapsed_seconds": 462.26079892000007,
+      "train_monitor_seconds": 0,
+      "peak_cuda_allocated": 463837184
+    },
+    {
+      "method": "batch16",
+      "seed": 20261121,
+      "epochs": 77,
+      "best_epoch": 67,
+      "selected_updates": 3149,
+      "total_updates": 3619,
+      "windows": 56980,
+      "initial_state_sha256": "ac8461c3eba7f8fb9deaf2b8a955ef06b8a0f72903c41dcc44dad00181c011ae",
+      "checkpoint_sha256": "7a2581ffe865b3f3ff0b314628bfa312d19ce1b6921cc0106db40e96076a4bc8",
+      "validation": {
+        "root": 0.4172476325550849,
+        "majmin": 0.4680354828456179,
+        "triads": 0.30732165081712254,
+        "tetrads": 0.25002540049430466
+      },
+      "oracle_event_accuracy": 0.35714285714285715,
+      "selected_train_tetrads": 0.43746459724988296,
+      "elapsed_seconds": 2467.136388019,
+      "train_monitor_seconds": 1715.8350082300021,
+      "peak_cuda_allocated": 449722880
+    }
+  ],
+  "summary": {
+    "smoke": false,
+    "protocol": "btc-guitarset-player-paired-seeds-v1",
+    "rows": [
+      {
+        "method": "batch128",
+        "seed": 20261119,
+        "root": 0.3289386268713698,
+        "majmin": 0.3629037125612572,
+        "triads": 0.23276525284032246,
+        "tetrads": 0.1788697256912951,
+        "oracle_event_accuracy": 0.2073732718894009,
+        "source": "historical_verified",
+        "best_epoch": 45,
+        "epochs": 55,
+        "selected_updates": 270,
+        "total_updates": 330,
+        "window_presentations": 40700
+      },
+      {
+        "method": "batch16",
+        "seed": 20261119,
+        "root": 0.44127084700459407,
+        "majmin": 0.4950107075809953,
+        "triads": 0.3193272705115384,
+        "tetrads": 0.24084628252172358,
+        "oracle_event_accuracy": 0.3248847926267281,
+        "source": "historical_verified",
+        "best_epoch": 49,
+        "epochs": 59,
+        "selected_updates": 2303,
+        "total_updates": 2773,
+        "window_presentations": 43660
+      },
+      {
+        "method": "batch128",
+        "seed": 20261120,
+        "root": 0.3220776923359307,
+        "majmin": 0.3587806434135298,
+        "triads": 0.23012072979073553,
+        "tetrads": 0.18031877676501135,
+        "oracle_event_accuracy": 0.2073732718894009,
+        "source": "new_repeat",
+        "best_epoch": 36,
+        "epochs": 46,
+        "selected_updates": 216,
+        "total_updates": 276,
+        "window_presentations": 34040
+      },
+      {
+        "method": "batch16",
+        "seed": 20261120,
+        "root": 0.4417376329085124,
+        "majmin": 0.5015601455879312,
+        "triads": 0.32889338773317844,
+        "tetrads": 0.2500284567044638,
+        "oracle_event_accuracy": 0.35023041474654376,
+        "source": "new_repeat",
+        "best_epoch": 66,
+        "epochs": 76,
+        "selected_updates": 3102,
+        "total_updates": 3572,
+        "window_presentations": 56240
+      },
+      {
+        "method": "batch128",
+        "seed": 20261121,
+        "root": 0.3056601638086721,
+        "majmin": 0.3348000426067232,
+        "triads": 0.21473965096223782,
+        "tetrads": 0.1660391836363857,
+        "oracle_event_accuracy": 0.19815668202764977,
+        "source": "new_repeat",
+        "best_epoch": 38,
+        "epochs": 48,
+        "selected_updates": 228,
+        "total_updates": 288,
+        "window_presentations": 35520
+      },
+      {
+        "method": "batch16",
+        "seed": 20261121,
+        "root": 0.4172476325550849,
+        "majmin": 0.4680354828456179,
+        "triads": 0.30732165081712254,
+        "tetrads": 0.25002540049430466,
+        "oracle_event_accuracy": 0.35714285714285715,
+        "source": "new_repeat",
+        "best_epoch": 67,
+        "epochs": 77,
+        "selected_updates": 3149,
+        "total_updates": 3619,
+        "window_presentations": 56980
+      }
+    ],
+    "additional_only": {
+      "seeds": [
+        20261120,
+        20261121
+      ],
+      "n": 2,
+      "methods": {
+        "batch128": {
+          "root": {
+            "mean": 0.3138689280723014,
+            "sample_std": 0.011608945751948138
+          },
+          "majmin": {
+            "mean": 0.34679034301012646,
+            "sample_std": 0.01695684544742053
+          },
+          "triads": {
+            "mean": 0.22243019037648668,
+            "sample_std": 0.010876065141595568
+          },
+          "tetrads": {
+            "mean": 0.17317898020069852,
+            "sample_std": 0.01009719713383602
+          },
+          "oracle_event_accuracy": {
+            "mean": 0.20276497695852536,
+            "sample_std": 0.006517113190659416
+          }
+        },
+        "batch16": {
+          "root": {
+            "mean": 0.42949263273179866,
+            "sample_std": 0.017317045321169545
+          },
+          "majmin": {
+            "mean": 0.48479781421677454,
+            "sample_std": 0.023705516362081697
+          },
+          "triads": {
+            "mean": 0.31810751927515046,
+            "sample_std": 0.015253521455315312
+          },
+          "tetrads": {
+            "mean": 0.25002692859938425,
+            "sample_std": 2.1610669282404543e-06
+          },
+          "oracle_event_accuracy": {
+            "mean": 0.35368663594470046,
+            "sample_std": 0.004887834892994586
+          }
+        }
+      },
+      "paired_delta": {
+        "root": {
+          "mean": 0.11562370465949726,
+          "sample_std": 0.005708099569221408,
+          "values": [
+            0.11965994057258172,
+            0.11158746874641279
+          ],
+          "positive_seeds": 2,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        "majmin": {
+          "mean": 0.13800747120664805,
+          "sample_std": 0.006748670914661168,
+          "values": [
+            0.14277950217440138,
+            0.13323544023889472
+          ],
+          "positive_seeds": 2,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        "triads": {
+          "mean": 0.09567732889866382,
+          "sample_std": 0.0043774563137197455,
+          "values": [
+            0.09877265794244292,
+            0.09258199985488472
+          ],
+          "positive_seeds": 2,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        "tetrads": {
+          "mean": 0.0768479483986857,
+          "sample_std": 0.010095036066907781,
+          "values": [
+            0.06970967993945243,
+            0.08398621685791896
+          ],
+          "positive_seeds": 2,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        "oracle_event_accuracy": {
+          "mean": 0.1509216589861751,
+          "sample_std": 0.011404948083654002,
+          "values": [
+            0.14285714285714285,
+            0.15898617511520738
+          ],
+          "positive_seeds": 2,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        }
+      }
+    },
+    "including_historical": {
+      "seeds": [
+        20261119,
+        20261120,
+        20261121
+      ],
+      "n": 3,
+      "methods": {
+        "batch128": {
+          "root": {
+            "mean": 0.3188921610053242,
+            "sample_std": 0.011961706317831585
+          },
+          "majmin": {
+            "mean": 0.3521614661938367,
+            "sample_std": 0.01517610610557339
+          },
+          "triads": {
+            "mean": 0.22587521119776527,
+            "sample_std": 0.009733904759100749
+          },
+          "tetrads": {
+            "mean": 0.1750758953642307,
+            "sample_std": 0.007859488303489504
+          },
+          "oracle_event_accuracy": {
+            "mean": 0.2043010752688172,
+            "sample_std": 0.005321200637692396
+          }
+        },
+        "batch16": {
+          "root": {
+            "mean": 0.4334187041560638,
+            "sample_std": 0.014006503482775915
+          },
+          "majmin": {
+            "mean": 0.48820211200484814,
+            "sample_std": 0.017769172273522187
+          },
+          "triads": {
+            "mean": 0.3185141030206131,
+            "sample_std": 0.010808833860324878
+          },
+          "tetrads": {
+            "mean": 0.246966713240164,
+            "sample_std": 0.005300448704546347
+          },
+          "oracle_event_accuracy": {
+            "mean": 0.3440860215053763,
+            "sample_std": 0.016984135474267276
+          }
+        }
+      },
+      "paired_delta": {
+        "root": {
+          "mean": 0.11452654315073958,
+          "sample_std": 0.004461220738202833,
+          "values": [
+            0.11233222013322425,
+            0.11965994057258172,
+            0.11158746874641279
+          ],
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        "majmin": {
+          "mean": 0.1360406458110114,
+          "sample_std": 0.005863231700006456,
+          "values": [
+            0.1321069950197381,
+            0.14277950217440138,
+            0.13323544023889472
+          ],
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        "triads": {
+          "mean": 0.09263889182284786,
+          "sample_std": 0.0061055189362036535,
+          "values": [
+            0.08656201767121596,
+            0.09877265794244292,
+            0.09258199985488472
+          ],
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        "tetrads": {
+          "mean": 0.07189081787593328,
+          "sample_std": 0.011165764893409463,
+          "values": [
+            0.061976556830428464,
+            0.06970967993945243,
+            0.08398621685791896
+          ],
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        },
+        "oracle_event_accuracy": {
+          "mean": 0.13978494623655913,
+          "sample_std": 0.020907308124141634,
+          "values": [
+            0.11751152073732718,
+            0.14285714285714285,
+            0.15898617511520738
+          ],
+          "positive_seeds": 3,
+          "negative_seeds": 0,
+          "tied_seeds": 0
+        }
+      }
+    },
+    "interpretation": "Additional seeds are the prospective confirmation set. Historical seed 20261119 informed recipe choice; the three-seed summary is descriptive. Values are proportions; multiply deltas by 100 for percentage points. No significance claim."
+  },
+  "historical_tcn_context": {
+    "source": "reports/p2/guitarset-cqt/transposition/repeats/comparison.json",
+    "same_seeds": true,
+    "tetrads": {
+      "mean": 0.2466563217213135,
+      "sample_std": 0.0030892805750134525
+    },
+    "btc_minus_tcn_mean_percentage_points": 0.03103915188505113,
+    "scope": "Same GuitarSet split/CQT and seeds; different model/loss/context/optimizer budgets. Descriptive near-parity, not architecture superiority."
+  },
+  "reused_implementation_test_evidence": {
+    "revision": "8191057f5090e4066b23d9bb2e8afc24875e88cb",
+    "tests_passed": 94,
+    "note": "Matching-source implementation evidence; suite not rerun in this result verification."
+  },
+  "independent_prediction_rescoring": {
+    "report": "reports/baselines/b12-btc-seed-repeat/diagnostics.json",
+    "validation_timelines": 240,
+    "frame_predictions": 78856,
+    "all_saved_metrics_and_event_counts_reproduced": true,
+    "scope": "Four predictions of the same 60 validation recordings; not 240 independent songs."
+  },
+  "selected_checkpoint_cpu_replay": {
+    "report": "reports/baselines/b12-btc-seed-repeat/checkpoint-replay.json",
+    "checkpoints": 4,
+    "validation_frames": 78856,
+    "argmax_disagreements": 0,
+    "all_validation_score_deltas_zero": true,
+    "all_model_states_unchanged": true,
+    "distinct_selected_state_hashes": 4,
+    "max_absolute_logit_difference": 0.0003310739994049072,
+    "scope": "Read-only CPU replay of all four selected checkpoints. No training/optimizer step or checkpoint reselection. All training scores are post-hoc; batch128 jobs had no original train-monitor export.",
+    "not_bitwise_reproduction_across_environments": true
+  },
+  "static_verification": {
+    "notebooks": [
+      "notebooks/baselines/b01_btc_guitarset.ipynb",
+      "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+      "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+      "notebooks/p0/00_data_audit.ipynb",
+      "notebooks/p1/01_teacher_f.ipynb",
+      "notebooks/p1/01b_teacher_f_weighted.ipynb",
+      "notebooks/p1/01c_teacher_f_balanced.ipynb",
+      "notebooks/p1/01d_teacher_f_seed_repeat.ipynb",
+      "notebooks/p1/01e_teacher_f_transformer.ipynb",
+      "notebooks/p2/billboard/02_teacher_e_oracle.ipynb",
+      "notebooks/p2/billboard/02b_teacher_e_natural.ipynb",
+      "notebooks/p2/billboard/02c_teacher_e_seed_repeat.ipynb",
+      "notebooks/p2/billboard/02d_teacher_e_mixture25.ipynb",
+      "notebooks/p2/billboard/02e_teacher_e_mixture25_repeat.ipynb",
+      "notebooks/p2/guitarset/02h_guitarset_cqt_teachers.ipynb",
+      "notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb",
+      "notebooks/p2/guitarset/02j_guitarset_transposition_teachers.ipynb",
+      "notebooks/p2/guitarset/02k_guitarset_transposition_repeats.ipynb",
+      "notebooks/p2/jaah/02f_teacher_e_jaah_pilot.ipynb",
+      "notebooks/p2/jaah/02g_teachers_fe_jaah_pilot.ipynb"
+    ],
+    "code_cells_compile": true,
+    "notebook_cli_modules": [
+      "acr.data.billboard.prepare",
+      "acr.data.guitarset.cqt",
+      "acr.data.jaah",
+      "acr.evaluation.frame",
+      "acr.experiments.baselines.btc_repeat",
+      "acr.experiments.billboard.mixtures",
+      "acr.experiments.billboard.repeat_event",
+      "acr.experiments.billboard.repeat_frame",
+      "acr.experiments.guitarset.repeat",
+      "acr.experiments.jaah.event",
+      "acr.experiments.jaah.pairs",
+      "acr.training.btc",
+      "acr.training.event",
+      "acr.training.frame",
+      "acr.training.guitarset"
+    ],
+    "local_documentation_links": 312,
+    "configs_checked": 23
+  },
+  "git_diff_whitespace_check_passed": true,
+  "static_check_invocation": "runpy.run_path(tools/verify_structure.py)[check_static]() with src explicitly inserted into sys.path",
+  "verification_scope": "Documentation and reports only. No product code, model, config, notebook, split, training, or checkpoint selection changes."
+}
