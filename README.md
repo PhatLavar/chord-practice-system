@@ -50,6 +50,8 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 [TE-DS B1.1 budget result](docs/baselines/B1_1_TE_DS_BUDGET.md#verified-gpu-result) is verified: **23.04% validation Tetrads**, +3.52 points over the exactly reproduced epoch-100 control. CE selects epoch 128; patience stops training at 138, leaving 200/300 explicitly unreached. It remains below same-seed BTC batch 16 (24.08%) and is a single-seed event candidate, not a final teacher. [b05](notebooks/baselines/b05_ted_budget300.ipynb) preserves the condition.
 
+[SWD event diagnostics](docs/baselines/TE_DS_SWD_DIAGNOSTIC.md) find weak conditional chord labeling as well as temporal continuation. A fresh full-length train-only fitting gate reaches 3/4 exact sequences at the fixed 300-update cap, so it remains failed. The next [b07 LR comparison](notebooks/baselines/b07_ted_swd_long_fit_lr.ipynb) tests 1e-5 versus 3e-5 on the same four train crops and budget, with fresh paired GPU runs; it does not measure validation improvement.
+
 ## Project layout
 
 | Path | Purpose |

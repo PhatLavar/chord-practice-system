@@ -1,0 +1,889 @@
+{
+  "checkpoint_sha256": "b4f5f7a8c7f8e6e73e65283265e21e3793cc0d7534dffe57b7cf528b91f971d9",
+  "selected_epoch": 93,
+  "scope": "Frozen SWD checkpoint; teacher forcing uses reference prefixes. Oracle-onset classification receives reference times/count only and predicts all roots/qualities autoregressively. These conditional diagnostics are not end-to-end results.",
+  "source_cache": "data/processed/swd-ted",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "teacher_forced": {
+    "train": {
+      "crops": 259,
+      "groups": {
+        "initial_time": {
+          "tokens": 259,
+          "ce_sum": 3.5203667874448,
+          "raw_top1_correct": 259,
+          "grammar_top1_correct": 259,
+          "ce": 0.013592149758474132,
+          "raw_top1_accuracy": 1.0,
+          "grammar_top1_accuracy": 1.0
+        },
+        "root": {
+          "tokens": 3416,
+          "ce_sum": 5869.563006088138,
+          "raw_top1_correct": 1474,
+          "grammar_top1_correct": 1474,
+          "ce": 1.7182561493232253,
+          "raw_top1_accuracy": 0.4314988290398126,
+          "grammar_top1_accuracy": 0.4314988290398126
+        },
+        "quality": {
+          "tokens": 3416,
+          "ce_sum": 3286.161076917546,
+          "raw_top1_correct": 2284,
+          "grammar_top1_correct": 2284,
+          "ce": 0.9619909475753939,
+          "raw_top1_accuracy": 0.6686182669789227,
+          "grammar_top1_accuracy": 0.6686182669789227
+        },
+        "next_time": {
+          "tokens": 3157,
+          "ce_sum": 15218.067495584488,
+          "raw_top1_correct": 132,
+          "grammar_top1_correct": 190,
+          "ce": 4.8204204927413645,
+          "raw_top1_accuracy": 0.041811846689895474,
+          "grammar_top1_accuracy": 0.060183718720304084
+        },
+        "eos": {
+          "tokens": 259,
+          "ce_sum": 419.4538541510701,
+          "raw_top1_correct": 254,
+          "grammar_top1_correct": 257,
+          "ce": 1.6195129503902321,
+          "raw_top1_accuracy": 0.9806949806949807,
+          "grammar_top1_accuracy": 0.9922779922779923
+        }
+      },
+      "extra": {
+        "gold_prefix_early_eos_top1": 1781.0,
+        "gold_prefix_eos_probability_sum": 421.77924469850404,
+        "gold_prefix_continuation_mass_greater_than_eos": 2948.0,
+        "non_eos_time_predictions": 1376.0,
+        "time_absolute_error_seconds_sum": 2987.4999999999973,
+        "time_within_100ms": 246.0,
+        "events": 3416.0,
+        "gold_prefix_root_and_quality_correct": 1085.0
+      },
+      "aggregate_ce": 2.3600233938830004
+    },
+    "validation": {
+      "crops": 64,
+      "groups": {
+        "initial_time": {
+          "tokens": 64,
+          "ce_sum": 0.8748907195404172,
+          "raw_top1_correct": 64,
+          "grammar_top1_correct": 64,
+          "ce": 0.013670167492819019,
+          "raw_top1_accuracy": 1.0,
+          "grammar_top1_accuracy": 1.0
+        },
+        "root": {
+          "tokens": 814,
+          "ce_sum": 1584.8865767717361,
+          "raw_top1_correct": 289,
+          "grammar_top1_correct": 289,
+          "ce": 1.9470351065991844,
+          "raw_top1_accuracy": 0.35503685503685506,
+          "grammar_top1_accuracy": 0.35503685503685506
+        },
+        "quality": {
+          "tokens": 814,
+          "ce_sum": 1039.6876195555087,
+          "raw_top1_correct": 391,
+          "grammar_top1_correct": 391,
+          "ce": 1.2772575178814602,
+          "raw_top1_accuracy": 0.48034398034398035,
+          "grammar_top1_accuracy": 0.48034398034398035
+        },
+        "next_time": {
+          "tokens": 750,
+          "ce_sum": 4140.354022979736,
+          "raw_top1_correct": 6,
+          "grammar_top1_correct": 7,
+          "ce": 5.520472030639649,
+          "raw_top1_accuracy": 0.008,
+          "grammar_top1_accuracy": 0.009333333333333334
+        },
+        "eos": {
+          "tokens": 64,
+          "ce_sum": 119.5841608196497,
+          "raw_top1_correct": 62,
+          "grammar_top1_correct": 62,
+          "ce": 1.8685025128070265,
+          "raw_top1_accuracy": 0.96875,
+          "grammar_top1_accuracy": 0.96875
+        }
+      },
+      "extra": {
+        "gold_prefix_early_eos_top1": 418.0,
+        "gold_prefix_eos_probability_sum": 124.74242985989258,
+        "gold_prefix_continuation_mass_greater_than_eos": 668.0,
+        "non_eos_time_predictions": 332.0,
+        "time_absolute_error_seconds_sum": 649.8999999999997,
+        "time_within_100ms": 21.0,
+        "events": 814.0,
+        "gold_prefix_root_and_quality_correct": 152.0
+      },
+      "aggregate_ce": 2.7475607625084484
+    }
+  },
+  "conditional_validation": {
+    "crops": 64,
+    "audio_crops_in_full_validation": 66,
+    "policy": "Only 64 encodable crops support oracle-time token comparison; official free-running result continues to use all 66 audio crops.",
+    "conditions": {
+      "free_same_subset": {
+        "root": {
+          "correct_seconds": 610.4130612244898,
+          "eligible_seconds": 1503.7489795918364,
+          "excluded_seconds": 28.387800453514735,
+          "score": 0.40592749821195195
+        },
+        "majmin": {
+          "correct_seconds": 352.9930612244897,
+          "eligible_seconds": 1348.048979591837,
+          "excluded_seconds": 184.08780045351472,
+          "score": 0.2618547742466814
+        },
+        "triads": {
+          "correct_seconds": 352.9930612244897,
+          "eligible_seconds": 1503.7489795918364,
+          "excluded_seconds": 28.387800453514735,
+          "score": 0.2347420121410841
+        },
+        "tetrads": {
+          "correct_seconds": 297.5930612244897,
+          "eligible_seconds": 1503.7489795918364,
+          "excluded_seconds": 28.387800453514735,
+          "score": 0.19790075688381553
+        }
+      },
+      "oracle_onsets_predicted_labels": {
+        "root": {
+          "correct_seconds": 579.0730612244897,
+          "eligible_seconds": 1503.7489795918364,
+          "excluded_seconds": 28.387800453514735,
+          "score": 0.3850862538119015
+        },
+        "majmin": {
+          "correct_seconds": 354.89306122448966,
+          "eligible_seconds": 1348.048979591837,
+          "excluded_seconds": 184.08780045351472,
+          "score": 0.26326421858347043
+        },
+        "triads": {
+          "correct_seconds": 354.89306122448966,
+          "eligible_seconds": 1503.7489795918364,
+          "excluded_seconds": 28.387800453514735,
+          "score": 0.23600552089539475
+        },
+        "tetrads": {
+          "correct_seconds": 306.5930612244898,
+          "eligible_seconds": 1503.7489795918364,
+          "excluded_seconds": 28.387800453514735,
+          "score": 0.20388579835160292
+        }
+      },
+      "gold_token_reconstruction": {
+        "root": {
+          "correct_seconds": 1386.728979591837,
+          "eligible_seconds": 1503.7489795918364,
+          "excluded_seconds": 28.387800453514735,
+          "score": 0.9221811608266147
+        },
+        "majmin": {
+          "correct_seconds": 1288.3289795918363,
+          "eligible_seconds": 1348.048979591837,
+          "excluded_seconds": 184.08780045351472,
+          "score": 0.9556989390562924
+        },
+        "triads": {
+          "correct_seconds": 1358.5489795918365,
+          "eligible_seconds": 1503.7489795918364,
+          "excluded_seconds": 28.387800453514735,
+          "score": 0.9034413309863648
+        },
+        "tetrads": {
+          "correct_seconds": 1358.2089795918366,
+          "eligible_seconds": 1503.7489795918364,
+          "excluded_seconds": 28.387800453514735,
+          "score": 0.903215229419804
+        }
+      }
+    }
+  },
+  "state_and_checkpoint_unchanged": true,
+  "no_optimizer_updates": true,
+  "elapsed_seconds": 61.33068779995665,
+  "self_generated_prefix_termination": {
+    "crops": 64,
+    "fewer_events_than_reference": 52,
+    "eos_with_reference_onsets_still_after_last_predicted_tick": 61,
+    "continuation_mass_exceeds_eos": 62,
+    "mean_eos_probability": 0.08893729036208242,
+    "first_exact_prefix_divergence": {
+      "time": 11,
+      "root": 46,
+      "quality": 6,
+      "eos": 0,
+      "exact": 1
+    },
+    "records": [
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 0,
+        "predicted_events": 8,
+        "reference_events": 22,
+        "eos_probability_given_allowed": 0.0756450966000557,
+        "continuation_probability_given_allowed": 0.9243549704551697,
+        "available_later_ticks": 63,
+        "remaining_reference_onsets_after_last_predicted_time": 7
+      },
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 1,
+        "predicted_events": 8,
+        "reference_events": 17,
+        "eos_probability_given_allowed": 0.04320837929844856,
+        "continuation_probability_given_allowed": 0.9567916393280029,
+        "available_later_ticks": 63,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 2,
+        "predicted_events": 9,
+        "reference_events": 16,
+        "eos_probability_given_allowed": 0.11184271425008774,
+        "continuation_probability_given_allowed": 0.8881573677062988,
+        "available_later_ticks": 30,
+        "remaining_reference_onsets_after_last_predicted_time": 1
+      },
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 3,
+        "predicted_events": 9,
+        "reference_events": 22,
+        "eos_probability_given_allowed": 0.08704034984111786,
+        "continuation_probability_given_allowed": 0.9129597544670105,
+        "available_later_ticks": 53,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 4,
+        "predicted_events": 7,
+        "reference_events": 28,
+        "eos_probability_given_allowed": 0.09064995497465134,
+        "continuation_probability_given_allowed": 0.9093499779701233,
+        "available_later_ticks": 93,
+        "remaining_reference_onsets_after_last_predicted_time": 7
+      },
+      {
+        "recording": "Schubert_D911-08_SC06",
+        "crop": 0,
+        "predicted_events": 9,
+        "reference_events": 21,
+        "eos_probability_given_allowed": 0.044125840067863464,
+        "continuation_probability_given_allowed": 0.9558740854263306,
+        "available_later_ticks": 77,
+        "remaining_reference_onsets_after_last_predicted_time": 8
+      },
+      {
+        "recording": "Schubert_D911-08_SC06",
+        "crop": 1,
+        "predicted_events": 9,
+        "reference_events": 18,
+        "eos_probability_given_allowed": 0.050281722098588943,
+        "continuation_probability_given_allowed": 0.9497182369232178,
+        "available_later_ticks": 93,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-08_SC06",
+        "crop": 2,
+        "predicted_events": 9,
+        "reference_events": 20,
+        "eos_probability_given_allowed": 0.043597057461738586,
+        "continuation_probability_given_allowed": 0.9564029574394226,
+        "available_later_ticks": 93,
+        "remaining_reference_onsets_after_last_predicted_time": 8
+      },
+      {
+        "recording": "Schubert_D911-08_SC06",
+        "crop": 4,
+        "predicted_events": 4,
+        "reference_events": 17,
+        "eos_probability_given_allowed": 0.04303237795829773,
+        "continuation_probability_given_allowed": 0.9569675922393799,
+        "available_later_ticks": 88,
+        "remaining_reference_onsets_after_last_predicted_time": 7
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 0,
+        "predicted_events": 5,
+        "reference_events": 12,
+        "eos_probability_given_allowed": 0.029628966003656387,
+        "continuation_probability_given_allowed": 0.9703710079193115,
+        "available_later_ticks": 107,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 1,
+        "predicted_events": 7,
+        "reference_events": 13,
+        "eos_probability_given_allowed": 0.0202386025339365,
+        "continuation_probability_given_allowed": 0.97976154088974,
+        "available_later_ticks": 188,
+        "remaining_reference_onsets_after_last_predicted_time": 9
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 2,
+        "predicted_events": 8,
+        "reference_events": 7,
+        "eos_probability_given_allowed": 0.03296799957752228,
+        "continuation_probability_given_allowed": 0.9670319557189941,
+        "available_later_ticks": 134,
+        "remaining_reference_onsets_after_last_predicted_time": 3
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 3,
+        "predicted_events": 7,
+        "reference_events": 11,
+        "eos_probability_given_allowed": 0.07480732351541519,
+        "continuation_probability_given_allowed": 0.9251927733421326,
+        "available_later_ticks": 64,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 4,
+        "predicted_events": 7,
+        "reference_events": 14,
+        "eos_probability_given_allowed": 0.054544322192668915,
+        "continuation_probability_given_allowed": 0.9454556107521057,
+        "available_later_ticks": 107,
+        "remaining_reference_onsets_after_last_predicted_time": 6
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 5,
+        "predicted_events": 8,
+        "reference_events": 9,
+        "eos_probability_given_allowed": 0.05645553767681122,
+        "continuation_probability_given_allowed": 0.9435443878173828,
+        "available_later_ticks": 64,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 6,
+        "predicted_events": 7,
+        "reference_events": 8,
+        "eos_probability_given_allowed": 0.029721232131123543,
+        "continuation_probability_given_allowed": 0.9702788591384888,
+        "available_later_ticks": 145,
+        "remaining_reference_onsets_after_last_predicted_time": 6
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 7,
+        "predicted_events": 1,
+        "reference_events": 5,
+        "eos_probability_given_allowed": 0.11627703905105591,
+        "continuation_probability_given_allowed": 0.8837228417396545,
+        "available_later_ticks": 164,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 0,
+        "predicted_events": 9,
+        "reference_events": 13,
+        "eos_probability_given_allowed": 0.10695067793130875,
+        "continuation_probability_given_allowed": 0.8930493593215942,
+        "available_later_ticks": 76,
+        "remaining_reference_onsets_after_last_predicted_time": 5
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 1,
+        "predicted_events": 8,
+        "reference_events": 13,
+        "eos_probability_given_allowed": 0.06709307432174683,
+        "continuation_probability_given_allowed": 0.9329069256782532,
+        "available_later_ticks": 64,
+        "remaining_reference_onsets_after_last_predicted_time": 3
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 2,
+        "predicted_events": 9,
+        "reference_events": 8,
+        "eos_probability_given_allowed": 0.09328226745128632,
+        "continuation_probability_given_allowed": 0.9067177772521973,
+        "available_later_ticks": 76,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 3,
+        "predicted_events": 8,
+        "reference_events": 12,
+        "eos_probability_given_allowed": 0.042254429310560226,
+        "continuation_probability_given_allowed": 0.9577456712722778,
+        "available_later_ticks": 93,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 4,
+        "predicted_events": 9,
+        "reference_events": 13,
+        "eos_probability_given_allowed": 0.0641697496175766,
+        "continuation_probability_given_allowed": 0.935830295085907,
+        "available_later_ticks": 76,
+        "remaining_reference_onsets_after_last_predicted_time": 3
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 5,
+        "predicted_events": 9,
+        "reference_events": 7,
+        "eos_probability_given_allowed": 0.0912555381655693,
+        "continuation_probability_given_allowed": 0.9087443351745605,
+        "available_later_ticks": 66,
+        "remaining_reference_onsets_after_last_predicted_time": 0
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 6,
+        "predicted_events": 8,
+        "reference_events": 11,
+        "eos_probability_given_allowed": 0.06722670048475266,
+        "continuation_probability_given_allowed": 0.9327734708786011,
+        "available_later_ticks": 99,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 7,
+        "predicted_events": 1,
+        "reference_events": 2,
+        "eos_probability_given_allowed": 0.8003604412078857,
+        "continuation_probability_given_allowed": 0.1996394395828247,
+        "available_later_ticks": 17,
+        "remaining_reference_onsets_after_last_predicted_time": 1
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 0,
+        "predicted_events": 8,
+        "reference_events": 16,
+        "eos_probability_given_allowed": 0.0693763941526413,
+        "continuation_probability_given_allowed": 0.9306235909461975,
+        "available_later_ticks": 63,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 1,
+        "predicted_events": 9,
+        "reference_events": 29,
+        "eos_probability_given_allowed": 0.0697554424405098,
+        "continuation_probability_given_allowed": 0.9302445650100708,
+        "available_later_ticks": 54,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 2,
+        "predicted_events": 7,
+        "reference_events": 13,
+        "eos_probability_given_allowed": 0.029467066749930382,
+        "continuation_probability_given_allowed": 0.9705328941345215,
+        "available_later_ticks": 126,
+        "remaining_reference_onsets_after_last_predicted_time": 7
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 3,
+        "predicted_events": 7,
+        "reference_events": 7,
+        "eos_probability_given_allowed": 0.02915949374437332,
+        "continuation_probability_given_allowed": 0.9708404541015625,
+        "available_later_ticks": 126,
+        "remaining_reference_onsets_after_last_predicted_time": 3
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 4,
+        "predicted_events": 7,
+        "reference_events": 9,
+        "eos_probability_given_allowed": 0.034844301640987396,
+        "continuation_probability_given_allowed": 0.9651557803153992,
+        "available_later_ticks": 126,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 5,
+        "predicted_events": 7,
+        "reference_events": 14,
+        "eos_probability_given_allowed": 0.05180152505636215,
+        "continuation_probability_given_allowed": 0.9481985569000244,
+        "available_later_ticks": 84,
+        "remaining_reference_onsets_after_last_predicted_time": 5
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 6,
+        "predicted_events": 8,
+        "reference_events": 28,
+        "eos_probability_given_allowed": 0.073716901242733,
+        "continuation_probability_given_allowed": 0.9262833595275879,
+        "available_later_ticks": 38,
+        "remaining_reference_onsets_after_last_predicted_time": 1
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 7,
+        "predicted_events": 7,
+        "reference_events": 11,
+        "eos_probability_given_allowed": 0.06246728077530861,
+        "continuation_probability_given_allowed": 0.9375327825546265,
+        "available_later_ticks": 126,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 8,
+        "predicted_events": 7,
+        "reference_events": 8,
+        "eos_probability_given_allowed": 0.043207067996263504,
+        "continuation_probability_given_allowed": 0.9567928910255432,
+        "available_later_ticks": 104,
+        "remaining_reference_onsets_after_last_predicted_time": 3
+      },
+      {
+        "recording": "Schubert_D911-11_HU33",
+        "crop": 9,
+        "predicted_events": 6,
+        "reference_events": 5,
+        "eos_probability_given_allowed": 0.04810728132724762,
+        "continuation_probability_given_allowed": 0.9518928527832031,
+        "available_later_ticks": 133,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 0,
+        "predicted_events": 6,
+        "reference_events": 16,
+        "eos_probability_given_allowed": 0.034556202590465546,
+        "continuation_probability_given_allowed": 0.9654439091682434,
+        "available_later_ticks": 138,
+        "remaining_reference_onsets_after_last_predicted_time": 9
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 1,
+        "predicted_events": 7,
+        "reference_events": 30,
+        "eos_probability_given_allowed": 0.05077126994729042,
+        "continuation_probability_given_allowed": 0.9492285847663879,
+        "available_later_ticks": 126,
+        "remaining_reference_onsets_after_last_predicted_time": 15
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 2,
+        "predicted_events": 5,
+        "reference_events": 13,
+        "eos_probability_given_allowed": 0.048208195716142654,
+        "continuation_probability_given_allowed": 0.9517917037010193,
+        "available_later_ticks": 147,
+        "remaining_reference_onsets_after_last_predicted_time": 7
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 3,
+        "predicted_events": 5,
+        "reference_events": 8,
+        "eos_probability_given_allowed": 0.03882801905274391,
+        "continuation_probability_given_allowed": 0.9611719846725464,
+        "available_later_ticks": 147,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 4,
+        "predicted_events": 6,
+        "reference_events": 9,
+        "eos_probability_given_allowed": 0.04818718135356903,
+        "continuation_probability_given_allowed": 0.9518129229545593,
+        "available_later_ticks": 138,
+        "remaining_reference_onsets_after_last_predicted_time": 5
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 5,
+        "predicted_events": 7,
+        "reference_events": 26,
+        "eos_probability_given_allowed": 0.07268192619085312,
+        "continuation_probability_given_allowed": 0.9273180961608887,
+        "available_later_ticks": 99,
+        "remaining_reference_onsets_after_last_predicted_time": 14
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 6,
+        "predicted_events": 5,
+        "reference_events": 21,
+        "eos_probability_given_allowed": 0.0322808176279068,
+        "continuation_probability_given_allowed": 0.9677191376686096,
+        "available_later_ticks": 147,
+        "remaining_reference_onsets_after_last_predicted_time": 8
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 7,
+        "predicted_events": 6,
+        "reference_events": 9,
+        "eos_probability_given_allowed": 0.04293674975633621,
+        "continuation_probability_given_allowed": 0.9570632576942444,
+        "available_later_ticks": 138,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 8,
+        "predicted_events": 4,
+        "reference_events": 6,
+        "eos_probability_given_allowed": 0.02780013345181942,
+        "continuation_probability_given_allowed": 0.9721999168395996,
+        "available_later_ticks": 213,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-11_SC06",
+        "crop": 9,
+        "predicted_events": 1,
+        "reference_events": 1,
+        "eos_probability_given_allowed": 0.46820202469825745,
+        "continuation_probability_given_allowed": 0.5317980647087097,
+        "available_later_ticks": 72,
+        "remaining_reference_onsets_after_last_predicted_time": 0
+      },
+      {
+        "recording": "Schubert_D911-14_HU33",
+        "crop": 0,
+        "predicted_events": 6,
+        "reference_events": 7,
+        "eos_probability_given_allowed": 0.0185965895652771,
+        "continuation_probability_given_allowed": 0.9814034104347229,
+        "available_later_ticks": 142,
+        "remaining_reference_onsets_after_last_predicted_time": 3
+      },
+      {
+        "recording": "Schubert_D911-14_HU33",
+        "crop": 1,
+        "predicted_events": 7,
+        "reference_events": 10,
+        "eos_probability_given_allowed": 0.055997271090745926,
+        "continuation_probability_given_allowed": 0.9440028071403503,
+        "available_later_ticks": 99,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-14_HU33",
+        "crop": 2,
+        "predicted_events": 8,
+        "reference_events": 11,
+        "eos_probability_given_allowed": 0.0584581159055233,
+        "continuation_probability_given_allowed": 0.9415419101715088,
+        "available_later_ticks": 99,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-14_HU33",
+        "crop": 3,
+        "predicted_events": 6,
+        "reference_events": 9,
+        "eos_probability_given_allowed": 0.031041095033288002,
+        "continuation_probability_given_allowed": 0.9689589738845825,
+        "available_later_ticks": 138,
+        "remaining_reference_onsets_after_last_predicted_time": 3
+      },
+      {
+        "recording": "Schubert_D911-14_HU33",
+        "crop": 4,
+        "predicted_events": 7,
+        "reference_events": 7,
+        "eos_probability_given_allowed": 0.05291030555963516,
+        "continuation_probability_given_allowed": 0.9470896124839783,
+        "available_later_ticks": 82,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-14_HU33",
+        "crop": 5,
+        "predicted_events": 7,
+        "reference_events": 9,
+        "eos_probability_given_allowed": 0.024144954979419708,
+        "continuation_probability_given_allowed": 0.9758549928665161,
+        "available_later_ticks": 139,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      },
+      {
+        "recording": "Schubert_D911-14_HU33",
+        "crop": 6,
+        "predicted_events": 7,
+        "reference_events": 6,
+        "eos_probability_given_allowed": 0.05933505669236183,
+        "continuation_probability_given_allowed": 0.9406649470329285,
+        "available_later_ticks": 84,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-14_HU33",
+        "crop": 7,
+        "predicted_events": 1,
+        "reference_events": 1,
+        "eos_probability_given_allowed": 0.735309898853302,
+        "continuation_probability_given_allowed": 0.2646901309490204,
+        "available_later_ticks": 40,
+        "remaining_reference_onsets_after_last_predicted_time": 0
+      },
+      {
+        "recording": "Schubert_D911-14_SC06",
+        "crop": 0,
+        "predicted_events": 9,
+        "reference_events": 8,
+        "eos_probability_given_allowed": 0.07578666508197784,
+        "continuation_probability_given_allowed": 0.924213171005249,
+        "available_later_ticks": 76,
+        "remaining_reference_onsets_after_last_predicted_time": 3
+      },
+      {
+        "recording": "Schubert_D911-14_SC06",
+        "crop": 1,
+        "predicted_events": 8,
+        "reference_events": 14,
+        "eos_probability_given_allowed": 0.03213997185230255,
+        "continuation_probability_given_allowed": 0.9678601026535034,
+        "available_later_ticks": 104,
+        "remaining_reference_onsets_after_last_predicted_time": 6
+      },
+      {
+        "recording": "Schubert_D911-14_SC06",
+        "crop": 2,
+        "predicted_events": 5,
+        "reference_events": 11,
+        "eos_probability_given_allowed": 0.045891471207141876,
+        "continuation_probability_given_allowed": 0.9541085362434387,
+        "available_later_ticks": 190,
+        "remaining_reference_onsets_after_last_predicted_time": 9
+      },
+      {
+        "recording": "Schubert_D911-14_SC06",
+        "crop": 3,
+        "predicted_events": 6,
+        "reference_events": 6,
+        "eos_probability_given_allowed": 0.02540472336113453,
+        "continuation_probability_given_allowed": 0.9745952486991882,
+        "available_later_ticks": 151,
+        "remaining_reference_onsets_after_last_predicted_time": 3
+      },
+      {
+        "recording": "Schubert_D911-14_SC06",
+        "crop": 4,
+        "predicted_events": 9,
+        "reference_events": 10,
+        "eos_probability_given_allowed": 0.11234961450099945,
+        "continuation_probability_given_allowed": 0.8876503705978394,
+        "available_later_ticks": 40,
+        "remaining_reference_onsets_after_last_predicted_time": 1
+      },
+      {
+        "recording": "Schubert_D911-14_SC06",
+        "crop": 5,
+        "predicted_events": 9,
+        "reference_events": 9,
+        "eos_probability_given_allowed": 0.14612910151481628,
+        "continuation_probability_given_allowed": 0.8538708686828613,
+        "available_later_ticks": 34,
+        "remaining_reference_onsets_after_last_predicted_time": 2
+      },
+      {
+        "recording": "Schubert_D911-19_HU33",
+        "crop": 1,
+        "predicted_events": 8,
+        "reference_events": 18,
+        "eos_probability_given_allowed": 0.27164503931999207,
+        "continuation_probability_given_allowed": 0.7283549904823303,
+        "available_later_ticks": 13,
+        "remaining_reference_onsets_after_last_predicted_time": 1
+      },
+      {
+        "recording": "Schubert_D911-19_HU33",
+        "crop": 2,
+        "predicted_events": 3,
+        "reference_events": 13,
+        "eos_probability_given_allowed": 0.07989479601383209,
+        "continuation_probability_given_allowed": 0.9201052188873291,
+        "available_later_ticks": 160,
+        "remaining_reference_onsets_after_last_predicted_time": 8
+      },
+      {
+        "recording": "Schubert_D911-19_SC06",
+        "crop": 0,
+        "predicted_events": 7,
+        "reference_events": 15,
+        "eos_probability_given_allowed": 0.036501914262771606,
+        "continuation_probability_given_allowed": 0.9634979963302612,
+        "available_later_ticks": 95,
+        "remaining_reference_onsets_after_last_predicted_time": 6
+      },
+      {
+        "recording": "Schubert_D911-19_SC06",
+        "crop": 1,
+        "predicted_events": 7,
+        "reference_events": 18,
+        "eos_probability_given_allowed": 0.03221314772963524,
+        "continuation_probability_given_allowed": 0.967786967754364,
+        "available_later_ticks": 95,
+        "remaining_reference_onsets_after_last_predicted_time": 7
+      },
+      {
+        "recording": "Schubert_D911-19_SC06",
+        "crop": 2,
+        "predicted_events": 7,
+        "reference_events": 14,
+        "eos_probability_given_allowed": 0.08522418141365051,
+        "continuation_probability_given_allowed": 0.9147758483886719,
+        "available_later_ticks": 95,
+        "remaining_reference_onsets_after_last_predicted_time": 4
+      }
+    ],
+    "scope": "Post-hoc logits on already generated prefixes; EOS remains highest individual valid token. Probability mass is not calibrated and supplies no acceptance threshold or causal proof."
+  },
+  "input_identity": {
+    "checkpoint_sha256": "b4f5f7a8c7f8e6e73e65283265e21e3793cc0d7534dffe57b7cf528b91f971d9",
+    "cache_metadata_sha256": "b509d8a3de09240faab4ecfa7c56e6423ac030c7ab910d5b3a4e457e60d65c01",
+    "exported_index_sha256": "52404d8532cceaefa050b56e642872915740025bf23a3e89350ccd84d32f99e1",
+    "raw_references_sha256": "2750af49b08e1d8efeb760112efcf8f7a4ef80fcbb4c4ff78cd44132dc4197b4",
+    "config_sha256": "804ee5b6d4ebd4161acfa7e1ad3173b6ff24363cfc9d58dbbbfab3dd841d275c",
+    "analysis_script_sha256": "275054621adb1fe56c2b0f0fbafc3750cd09073f236f165486231a86132a17c7"
+  },
+  "reviewed_upstream_commit": "96f5d8c15eacff7da7f24eff61252393f205e5d6",
+  "inference": "Weak temporal continuation and weak conditional chord labeling coexist. The oracle-onset comparison does not support a boundary-only explanation. No particular training hyperparameter has been established as the cause."
+}
