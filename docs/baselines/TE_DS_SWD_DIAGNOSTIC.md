@@ -49,7 +49,7 @@ The local CPU run reaches the fixed cap with **3/4 exact sequences**, so the gat
 
 This is evidence that the full architecture can memorize several realistic sequences, while the prespecified complete gate remains unmet. It does not prove that the architecture is incapable of fitting the fourth clip or that LR is the cause. Preserve the failed 300-update result; no adaptive extension or teacher promotion follows. [Long-fit evidence](../../reports/baselines/b1-swd-fe/long-fit.json) retains all selected targets, histories and outcomes.
 
-## Next bounded experiment: training-only LR comparison
+## Bounded experiment: training-only LR comparison
 
 Use [b07_ted_swd_long_fit_lr.ipynb](../../notebooks/baselines/b07_ted_swd_long_fit_lr.ipynb). Run **both** control and candidate afresh on the same Kaggle GPU/runtime; do not compare a new GPU arm only against the local CPU fit. Configs are the existing long-fit control and [LR 3e-5 candidate](../../configs/baselines/ted-swd-long-fit-lr3e5.json). They differ only in learning_rate. Same four train crops, initialization seed, full architecture, dropout, weighted CE, global batch 4/microbatch 2, maximum 300 updates and check every 25 remain fixed.
 
@@ -57,7 +57,24 @@ The question is whether a larger step size reaches the exact fitting gate sooner
 
 The notebook downloads/prepares SWD automatically, launches two isolated fitting subprocesses, checks matching fresh initial weights and identical training selection, and exports both checkpoints/histories/outcomes. A cap failure deliberately returns CLI status 1 after writing evidence; the notebook recognizes only that complete expected outcome and continues to the other arm. Other errors/incomplete folders stop execution. Download **swd-ted-long-fit-lr-seed20261119-results.zip** to local runs/imports/.
 
-The paired GPU runs are **not yet executed**. Local verification covers the real 300-update control, fresh checkpoint replay and tests for selection, full 512-token decoding, preserving a failed arm, independent candidate execution and export integrity. Mocked positive test fixtures are software checks, not evidence that LR 3e-5 succeeds.
+The paired GPU runs are now verified below. Original setup verification covers the real 300-update CPU control, fresh checkpoint replay and tests for selection, full 512-token decoding, preserving a failed arm, independent candidate execution and export integrity. Mocked positive test fixtures remain software checks, separate from the returned empirical GPU result.
+
+## Verified paired GPU result
+
+The returned swd-ted-long-fit-lr-seed20261119-results.zip runs commit 9dba1c1 on a Tesla T4 with Torch 2.11.0+cu130 / NumPy 2.1.3. CRC, all 11 export hashes, the exact 12-file inventory, 66 source hashes, pinned configs, fixed selection, all history checks, checkpoint tensors/state hashes and comparison output pass verification. Both arms use the exact same Kaggle cache metadata as the already verified full SWD screen. Source and runtime are matched between arms; their initial weights and first-step loss are exactly identical. The only config difference is training.learning_rate.
+
+| Arm | First scheduled 4/4 check | Final exact sequences | Gate | GPU screening elapsed |
+|---|---:|---:|---|---:|
+| LR 1e-5 control | Not reached within 300 updates | 3/4 at 300 | Failed at cap | 35.08 s |
+| LR 3e-5 candidate | 125 updates | 4/4 at 125 | Passed | 15.41 s |
+
+The control reaches 1/4 at 225, 2/4 at 250 and 3/4 at 275/300. The candidate reaches 3/4 at 100 and 4/4 at 125, with no earlier passing scheduled check. Neither arm has forced termination in its saved final predictions. The candidate reproduces all 58 target events across the four clips, including mapped X targets. Checkpoint reload and independent CPU replay reproduce all eight final sequences exactly, despite locally regenerated feature bytes/runtime differing from Kaggle. No optimizer update or reselection occurs during verification. A pass could have occurred between observation points; 125 is the first observed passing check, not a measurement of the exact first possible update.
+
+The control's expected cap-failure traceback did not abort the notebook: its complete failed outcome and the independently initialized candidate are both present in the ZIP. No cap, clip, seed or passing criterion was changed. The four clips are training data, so this establishes improved fitting within this small-task budget, not better unseen-recording recognition, a stable multi-seed effect or a final-teacher configuration. In particular, the fitting global batch is 4 while the full SWD recipe uses 32; the LR effect need not transfer unchanged.
+
+Decision: preserve both results. LR 3e-5 is a justified candidate for a **separately declared full-SWD validation-controlled comparison**, keeping split, feature recipe, seed, model, global/microbatch, optimizer settings other than LR, scheduler, patience and evaluation unchanged. Start fresh rather than continuing either memorized checkpoint; retain the original LR 1e-5 full-corpus control. No full-corpus LR 3e-5, cross-source/mixture or student experiment has run during this verification.
+
+[Paired-fit verification and replay](../../reports/baselines/b1-swd-fe/lr-fit-verification.json) retains exact counts, histories, configurations, target/predicted sequences, hashes and limits. The matching-source 130-test setup proof is reused; no model/trainer/config/notebook changes are made during import. Documentation/static checks are recorded separately.
 
 ## Sources and evidence
 
@@ -65,4 +82,4 @@ The [pinned author model](https://github.com/KimLeekyung/ACR_seq2seq/blob/96f5d8
 
 [Frozen-checkpoint diagnostic](../../reports/baselines/b1-swd-fe/event-diagnostic.json) retains phase counts, conditional score denominators and termination cases. Local raw diagnostic work is under ignored runs/swd-event-diagnostic/. No mixture, student, new validation-selected teacher or architecture replacement is claimed.
 
-All 130 project tests pass; 24 notebooks compile and 31 configs pass static reference checks. The actual b07 source/cache/selection preparation cell executes locally. Only the paired GPU fitting remains for Kaggle.
+The setup's 130-test proof, 24 compiled notebooks and 31 config checks remain preserved in the long-fit evidence. Paired GPU fitting and fresh CPU checkpoint replay are now complete; full-corpus validation at the candidate LR remains unrun.
