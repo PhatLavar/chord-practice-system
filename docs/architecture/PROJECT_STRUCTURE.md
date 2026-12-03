@@ -10,23 +10,25 @@ src/acr/
   provenance.py          # Historical config-path resolution
   data/
     billboard/           # Audit, corpus manifest and feature-cache preparation
-    guitarset/           # Release audit, label mapping and CQT/cache time alignment
+    guitarset/           # Release audit, label mapping, CQT/cache and event crop admission
     jaah.py              # Jazz source reader/preparation
     events.py            # Event dataset and collation
     windows.py           # Frame windows and balanced sampling
     augmentation.py      # CQT/root transposition
+    event_tokens.py      # Explicit template-288 and unknown-289 TE-DS codecs
   models/
     tcn.py               # FrameTeacher + EventTeacher sharing the TCN family
     components.py        # Factor targets, losses and constrained decoding
     transformer.py       # Historical compact project Transformer
     btc.py               # Project adapter for the pinned author BTC
+    ted.py               # Verified external TE-DS loading and project greedy grammar
   training/              # Frame, event, GuitarSet TCN and BTC optimizer loops
   evaluation/            # Interval metrics, saved-logit diagnostics and train-fit checks
   experiments/
     billboard/           # Repeat controllers, mixture comparisons, frozen reference
     jaah/                # Frame/event auxiliary-source experiments and pair analysis
     guitarset/           # Memorization and seed-repeat orchestration
-    baselines/           # B0 BTC compatibility/learning diagnostic
+    baselines/           # BTC diagnostics/repeats and TE-DS compatibility/admission
   vendor/btc/            # Pinned upstream code and MIT/provenance files, unchanged
 ```
 

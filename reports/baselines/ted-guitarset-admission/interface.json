@@ -1,0 +1,121 @@
+{
+  "upstream_commit": "96f5d8c15eacff7da7f24eff61252393f205e5d6",
+  "vocabulary_size": 289,
+  "special_ids": {
+    "SOS": 286,
+    "EOS": 287,
+    "PAD": 288,
+    "X_quality": 285,
+    "shared_N_X_root": 269
+  },
+  "parameters": 21377089,
+  "native_padding_index": 288,
+  "features_shape": [
+    2,
+    257,
+    144
+  ],
+  "logits_shape": [
+    2,
+    28,
+    289
+  ],
+  "finite_forward_backward": true,
+  "cross_entropy": 5.89139461517334,
+  "unknown_embedding_gradient_l1": 0.4732605516910553,
+  "padding_embedding_gradient_l1": 0.0,
+  "clips": [
+    {
+      "recording": "00_BN2-131-B_comp",
+      "start": 0.0,
+      "duration": 25.6,
+      "right_padding_samples": 0,
+      "target_tokens": [
+        286,
+        0,
+        269,
+        285,
+        37,
+        259,
+        274,
+        55,
+        264,
+        274,
+        73,
+        269,
+        285,
+        110,
+        268,
+        275,
+        147,
+        261,
+        275,
+        165,
+        269,
+        285,
+        202,
+        264,
+        274,
+        220,
+        269,
+        285,
+        287
+      ],
+      "feature_shape": [
+        1,
+        257,
+        144
+      ],
+      "padded_pcm_sha256": "234f345afefe11224de42e5bfb9c2c661ecf0c2a46858a3933261edc5e6c23ce",
+      "feature_sha256": "e6352e1d5eaca2f8879496e2fbedc897de6dcd8c092eb179bcbe92264557ff95"
+    },
+    {
+      "recording": "00_Rock3-148-C_comp",
+      "start": 25.6,
+      "duration": 0.34079365079364976,
+      "right_padding_samples": 1113931,
+      "target_tokens": [
+        286,
+        0,
+        264,
+        270,
+        287
+      ],
+      "feature_shape": [
+        1,
+        257,
+        144
+      ],
+      "padded_pcm_sha256": "eea8b7855912c834185e9c846df23b02c958a071715ca40ad31052c48924f586",
+      "feature_sha256": "7bbf0c793ced8196daa33276a54d9f49d72c5e70707682f98642a95e05c4713a"
+    }
+  ],
+  "untrained_greedy": {
+    "tokens": [
+      286,
+      0,
+      260,
+      274,
+      1,
+      257,
+      276,
+      287
+    ],
+    "forced_stop": true,
+    "decoded": [
+      [
+        0.0,
+        0.1,
+        53
+      ],
+      [
+        0.1,
+        0.34079365079364976,
+        9
+      ]
+    ]
+  },
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "scope": "Real train-only full and shortest accepted tail crops, native log CQT and full 21M-parameter unknown-289 model. Finite backward and grammar checks only; no optimizer step, fitting, validation accuracy or GPU measurement."
+}

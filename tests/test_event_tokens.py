@@ -7,11 +7,71 @@ from unittest.mock import patch
 import torch
 from torch import nn
 
-from acr.data.event_tokens import LABELS, SOS, EOS, PAD, encode_events, decode_events
+from acr.data.event_tokens import LABELS, SOS, EOS, PAD, allowed_next, vocabulary
+from acr.data.event_tokens import encode_events, decode_events
 from acr.models.ted import greedy_tokens, verify_source
 
 
 class EventTokenContract(unittest.TestCase):
+    def test_unknown289_is_explicit_and_preserves_template288(self):
+        labels, sos, eos, pad = vocabulary(289)
+        self.assertEqual((len(labels), sos, eos, pad), (289, 286, 287, 288))
+        self.assertEqual(labels[285], "<quality>X")
+        self.assertEqual(vocabulary(288), (LABELS, SOS, EOS, PAD))
+        for label in [-100, *range(169)]:
+            tokens = encode_events([(0.0, label)], 1.0, vocabulary_size=289)
+            self.assertEqual(
+                decode_events(tokens + [pad], 1.0, vocabulary_size=289), [(0.0, 1.0, label)]
+            )
+        self.assertEqual(
+            encode_events([(0.0, -100)], 1, vocabulary_size=289), [286, 0, 269, 285, 287]
+        )
+        with self.assertRaises(ValueError):
+            encode_events([(0.0, -100)], 1.0)
+        with self.assertRaises(ValueError):
+            vocabulary(True)
+        for size in (287, 290):
+            with self.assertRaises(ValueError):
+                vocabulary(size)
+        for root, quality in ((257, 285), (269, 270)):
+            with self.assertRaises(ValueError):
+                decode_events([286, 0, root, quality, 287], 1, vocabulary_size=289)
+
+    def test_unknown289_greedy_uses_matching_ids_and_no_gold_prefix(self):
+        target = encode_events([(0.0, -100), (0.4, 0)], 1.0, vocabulary_size=289)
+        self.assertEqual(allowed_next([286, 0, 269], 1, vocabulary_size=289), [284, 285])
+        self.assertNotIn(285, allowed_next([286, 0, 257], 1, vocabulary_size=289))
+
+        class Scripted(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.n_labels = 289
+                self.position_emb_dec = SimpleNamespace(pos_table=torch.zeros(1, 512, 1))
+                self.prefixes = []
+
+            def enc_embedding(self, spec_seq):
+                return spec_seq
+
+            def _encoding(self, features):
+                return features
+
+            def dec_embedding(self, dec_seq):
+                self.prefixes.append(dec_seq.tolist()[0])
+                return dec_seq
+
+            def _decoding(self, memory, prefix):
+                logits = torch.zeros(1, prefix.shape[1], 289)
+                logits[0, -1, 288] = 1000
+                logits[0, -1, target[prefix.shape[1]]] = 100
+                return prefix, logits
+
+        model = Scripted()
+        result = greedy_tokens(model, torch.ones(1, 11, 144), 1.0, vocabulary_size=289)
+        self.assertEqual(result, dict(tokens=target, forced_stop=False))
+        self.assertEqual(model.prefixes[0], [286])
+        with self.assertRaisesRegex(ValueError, "vocabulary sizes differ"):
+            greedy_tokens(model, torch.ones(1, 11, 144), 1.0)
+
     def test_changed_external_source_is_rejected_before_execution(self):
         manifest = json.loads(Path("reports/baselines/ted-source.json").read_text(encoding="utf-8"))
         with patch("acr.models.ted.subprocess.check_output", return_value="wrong-revision"):

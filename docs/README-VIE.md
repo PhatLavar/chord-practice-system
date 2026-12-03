@@ -40,6 +40,10 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 [B1.2 xác nhận bằng các cặp seed](baselines/B1_2_BTC_SEED_REPEATS.md), dùng [b03_btc_guitarset_seed_repeat.ipynb](../notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb), đã được kiểm chứng: batch 16 tăng Tetrads ở cả hai seed mới, trung bình **25,00% so với 17,32%** (+7,68 điểm phần trăm). Tổng hợp mô tả ba seed đạt **24,70% ± 0,53 điểm**, gần TCN GuitarSet trước đây đạt 24,67%. Giữ batch 16 làm công thức BTC hiện tại; chưa hoàn tất việc đánh giá teacher cuối cùng, baseline event hay bổ sung corpus audio thứ hai.
 
+[B0.1 kiểm tra dữ liệu cho TE-DS](baselines/B0_1_TE_DS_ADMISSION.md) đã xét toàn bộ 500 crop GuitarSet của split development. Giao diện 289 token có unknown giữ được **99,70% thời lượng train**, so với 20,44% nếu lọc bằng template 288 token, và đã qua kiểm tra audio thật/model gốc. Checkpoint 288 token trước đây vẫn replay đúng. Bước triển khai tiếp theo là trainer B1 cho event và notebook Kaggle; hiện chưa có điểm nhận diện event để báo cáo.
+
+[Kiểm kê SWD](baselines/SWD_CORPUS_ADMISSION.md) đã xác minh 48 cặp audio/annotation thuộc 24 tác phẩm để làm ứng viên corpus thứ hai. Cần hoàn tất split theo tác phẩm, xử lý vùng trống/sai lệch cuối nhãn và admission riêng cho từng model trước khi train từng corpus hoặc kết hợp nhiều corpus.
+
 ## Bố cục
 
 | Đường dẫn | Nội dung |

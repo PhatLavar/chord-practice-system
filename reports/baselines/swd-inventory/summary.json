@@ -1,0 +1,70 @@
+{
+  "release": "https://zenodo.org/records/10839767",
+  "version": "2.1",
+  "archive": "Schubert_Winterreise_Dataset_v2-1.zip",
+  "archive_bytes": 517380038,
+  "archive_md5": "591c377c6d3db522fd159b8b70180978",
+  "archive_sha256": "774b9b874a82af042ee76f38260acab16bf6ef275c6d67363f96ce63167b99f5",
+  "audio_recordings": 48,
+  "matched_annotation_files": 48,
+  "annotation_files_without_bundled_audio": 168,
+  "compositions": 24,
+  "performances": [
+    "HU33",
+    "SC06"
+  ],
+  "totals": {
+    "column_pitch_set_disagreement_events": 12,
+    "audio_seconds": 8123.506938775511,
+    "annotation_events": 4328,
+    "unannotated_gap_seconds": 153.03020408163272,
+    "overlap_seconds": 0.0,
+    "annotation_beyond_audio_seconds": 0.08326530612244198,
+    "column_pitch_set_disagreement_seconds": 31.120000000000015
+  },
+  "quality_seconds": {
+    "shorthand": {
+      "min": 2574.119999999996,
+      "dim7": 186.60000000000002,
+      "min7": 50.60000000000005,
+      "maj": 2796.9799999999905,
+      "hdim7": 218.70000000000005,
+      "7": 1455.3599999999985,
+      "OOV": 627.4599999999997,
+      "dim": 24.640000000000022,
+      "aug": 28.660000000000025,
+      "maj7": 2.9800000000000026,
+      "sus4": 3.860000000000001,
+      "maj6": 0.6000000000000014
+    },
+    "extended": {
+      "min": 2561.639999999996,
+      "dim7": 186.60000000000002,
+      "min7": 50.60000000000005,
+      "maj": 2785.1399999999903,
+      "hdim7": 218.70000000000005,
+      "7": 1452.9199999999985,
+      "OOV": 642.3799999999995,
+      "dim": 24.640000000000022,
+      "aug": 40.50000000000004,
+      "maj7": 2.9800000000000026,
+      "sus4": 3.860000000000001,
+      "maj6": 0.6000000000000014
+    }
+  },
+  "parse_failures": [],
+  "license_and_readme_sha256": {
+    "README.txt": "1d0385821cbbb106dfc6fe7af8f5fa5be33f26ef9ca35c852a57366e9f43d75a",
+    "03_ExtraMaterial/license_HU33.txt": "e4c1ab870a2ba89c70ce7a78a0eda142129f3c6ee312aa16dc30cc5535ab65b0",
+    "03_ExtraMaterial/license_SC06.txt": "03a7e9e576489cfb598a790994ea9e8f1ad3403d4919d94be58581d92e2bf89a"
+  },
+  "status": "Paired source inventory only; no split, features, training admission or baseline score.",
+  "decisions": [
+    "Group both performances of a composition together before any split; there are 24 composition groups, not 48 independent songs.",
+    "Use normalized extended labels as the conservative candidate; shorthand and extended pitch sets differ, so never silently substitute the majmin reduction or shorthand.",
+    "Real unannotated margins are X, not N; timing checks and event-grid admission remain required.",
+    "Audio is 22050-Hz mono. Any 44100-Hz TE-DS resampling must be declared and cannot restore absent bandwidth.",
+    "The bundled HU33 song 01 includes an artificial repeat documented in README; use the bundled matching annotation without reconstructing the original recording.",
+    "Archive stays ignored locally. Record CC-BY-3.0 attribution and the stated SC06 restriction on redistribution of modified audio before any release."
+  ]
+}

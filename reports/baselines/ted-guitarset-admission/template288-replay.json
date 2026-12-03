@@ -1,0 +1,87 @@
+{
+  "condition": "original-template288",
+  "verified_date": "2026-12-04",
+  "checkpoint_sha256": "aa4dc547329fc8b94512f5c139277ff802ead8126ee69668f7e235d4f6ba3d49",
+  "checkpoint_unchanged": true,
+  "native_padding_index": 287,
+  "exact_sequences": 2,
+  "generated": [
+    {
+      "tokens": [
+        285,
+        0,
+        260,
+        274,
+        11,
+        267,
+        270,
+        286
+      ],
+      "forced_stop": false,
+      "expected": [
+        285,
+        0,
+        260,
+        274,
+        11,
+        267,
+        270,
+        286
+      ],
+      "exact_match": true,
+      "intervals": [
+        [
+          0.0,
+          1.1,
+          53
+        ],
+        [
+          1.1,
+          2.0,
+          141
+        ]
+      ]
+    },
+    {
+      "tokens": [
+        285,
+        0,
+        258,
+        281,
+        10,
+        263,
+        276,
+        286
+      ],
+      "forced_stop": false,
+      "expected": [
+        285,
+        0,
+        258,
+        281,
+        10,
+        263,
+        276,
+        286
+      ],
+      "exact_match": true,
+      "intervals": [
+        [
+          0.0,
+          1.0,
+          22
+        ],
+        [
+          1.0,
+          2.0,
+          93
+        ]
+      ]
+    }
+  ],
+  "source_sha256_lf": {
+    "src/acr/data/event_tokens.py": "76064b7e8d6b4323dcaa9e29aa8af4f50d206af7051820c3bb8805bf3aeaa714",
+    "src/acr/models/ted.py": "b1daa25517511ce411fb0f9ae40e6bd951fd1456d09d11ed0c1d6704b91f2ba0"
+  },
+  "scope": "Read-only replay of the existing B0 checkpoint and original two event-changing train clips under the final current source. No retraining or reselection."
+}

@@ -9,7 +9,8 @@ from types import ModuleType, SimpleNamespace
 
 import torch
 
-from acr.data.event_tokens import LABELS, ROOTS, TOKEN_QUALITIES, SOS, EOS, allowed_next
+from acr.data.event_tokens import LABELS, ROOTS, TOKEN_QUALITIES, allowed_next
+from acr.data.event_tokens import vocabulary as token_vocabulary
 
 
 def verify_source(checkout):
@@ -29,7 +30,7 @@ def verify_source(checkout):
     return manifest
 
 
-def load_author(checkout):
+def load_author(checkout, *, vocabulary_size=288):
     """Keep model computations intact; isolate model imports from legacy data/Lightning."""
     checkout = Path(checkout)
     manifest = verify_source(checkout)
@@ -52,6 +53,16 @@ def load_author(checkout):
         or vocabulary["QUALITY_CLASS"] != TOKEN_QUALITIES
     ):
         raise ValueError("Project token ordering differs from the pinned template")
+
+    labels, _, _, _ = token_vocabulary(vocabulary_size)
+    if vocabulary_size == 289:
+        # The explicit adaptation changes bindings, never the pinned external files.
+        vocabulary_constants = dict(
+            LABEL_CLASS=labels,
+            LABEL_DICT={label: index for index, label in enumerate(labels)},
+            QUALITY_CLASS=TOKEN_QUALITIES + ["<quality>X"],
+        )
+        vocabulary.update(vocabulary_constants)
 
     layers = ModuleType("acr_external_ted_layers")
     layer_path = checkout / "base/transformer_layers.py"
@@ -90,7 +101,7 @@ def load_author(checkout):
 
 
 @torch.no_grad()
-def greedy_tokens(model, features, duration, max_tokens=512):
+def greedy_tokens(model, features, duration, max_tokens=512, *, vocabulary_size=288):
     """Decode without reference tokens, using project grammar instead of native masks."""
     if (
         features.ndim != 3
@@ -104,16 +115,20 @@ def greedy_tokens(model, features, duration, max_tokens=512):
     if not 5 <= max_tokens <= model.position_emb_dec.pos_table.shape[1]:
         raise ValueError("Invalid decoder token budget")
 
+    _, sos, eos, _ = token_vocabulary(vocabulary_size)
+    if hasattr(model, "n_labels") and model.n_labels != vocabulary_size:
+        raise ValueError("Model and decoder vocabulary sizes differ")
+
     previous_mode = model.training
     model.eval()
-    prefix = [SOS]
+    prefix = [sos]
     forced = False
     try:
         memory = model._encoding(model.enc_embedding(spec_seq=features))
-        while prefix[-1] != EOS:
-            allowed = allowed_next(prefix, duration)
-            if len(prefix) >= max_tokens - 3 and EOS in allowed:
-                prefix.append(EOS)
+        while prefix[-1] != eos:
+            allowed = allowed_next(prefix, duration, vocabulary_size=vocabulary_size)
+            if len(prefix) >= max_tokens - 3 and eos in allowed:
+                prefix.append(eos)
                 forced = True
                 break
 

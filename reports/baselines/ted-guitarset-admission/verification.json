@@ -1,0 +1,74 @@
+{
+  "status": "complete",
+  "git_revision": "3920b550e84fe619c92fa6df2ac0d3a86d7e3774",
+  "git_dirty": true,
+  "elapsed_seconds": 12.771463799988851,
+  "source_sha256_lf": {
+    "src/acr/experiments/baselines/ted_admission.py": "f5317249dcea9b8da9d5d41b761cfe73c029c54951da52bab1997eaf51479996",
+    "src/acr/data/guitarset/event_crops.py": "3f7bed9778db923e1c9ba59ff7cdddb424be2d19dbbfa3ff0e7222f100982485",
+    "src/acr/data/event_tokens.py": "76064b7e8d6b4323dcaa9e29aa8af4f50d206af7051820c3bb8805bf3aeaa714",
+    "src/acr/models/ted.py": "b1daa25517511ce411fb0f9ae40e6bd951fd1456d09d11ed0c1d6704b91f2ba0"
+  },
+  "artifact_sha256": {
+    "crops.json": "fe7a051bb6a0fd82837b3ffb4448926db3d760c07579d048096db7c0cd8e7339",
+    "interface.json": "5279821e85621b145a3389bf41eb2866d2983de117c9f2aed113798a20156021",
+    "summary.json": "18c158d91081f796ce93bade968799160ae3e370bf2746b1a1bcaab65e34ae79"
+  },
+  "verified_date": "2026-12-04",
+  "tests": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests",
+    "passed": 104,
+    "elapsed_seconds": 11.579
+  },
+  "static_verification": {
+    "notebooks": [
+      "notebooks/baselines/b01_btc_guitarset.ipynb",
+      "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+      "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+      "notebooks/p0/00_data_audit.ipynb",
+      "notebooks/p1/01_teacher_f.ipynb",
+      "notebooks/p1/01b_teacher_f_weighted.ipynb",
+      "notebooks/p1/01c_teacher_f_balanced.ipynb",
+      "notebooks/p1/01d_teacher_f_seed_repeat.ipynb",
+      "notebooks/p1/01e_teacher_f_transformer.ipynb",
+      "notebooks/p2/billboard/02_teacher_e_oracle.ipynb",
+      "notebooks/p2/billboard/02b_teacher_e_natural.ipynb",
+      "notebooks/p2/billboard/02c_teacher_e_seed_repeat.ipynb",
+      "notebooks/p2/billboard/02d_teacher_e_mixture25.ipynb",
+      "notebooks/p2/billboard/02e_teacher_e_mixture25_repeat.ipynb",
+      "notebooks/p2/guitarset/02h_guitarset_cqt_teachers.ipynb",
+      "notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb",
+      "notebooks/p2/guitarset/02j_guitarset_transposition_teachers.ipynb",
+      "notebooks/p2/guitarset/02k_guitarset_transposition_repeats.ipynb",
+      "notebooks/p2/jaah/02f_teacher_e_jaah_pilot.ipynb",
+      "notebooks/p2/jaah/02g_teachers_fe_jaah_pilot.ipynb"
+    ],
+    "code_cells_compile": true,
+    "notebook_cli_modules": [
+      "acr.data.billboard.prepare",
+      "acr.data.guitarset.cqt",
+      "acr.data.jaah",
+      "acr.evaluation.frame",
+      "acr.experiments.baselines.btc_repeat",
+      "acr.experiments.billboard.mixtures",
+      "acr.experiments.billboard.repeat_event",
+      "acr.experiments.billboard.repeat_frame",
+      "acr.experiments.guitarset.repeat",
+      "acr.experiments.jaah.event",
+      "acr.experiments.jaah.pairs",
+      "acr.training.btc",
+      "acr.training.event",
+      "acr.training.frame",
+      "acr.training.guitarset"
+    ],
+    "local_documentation_links": 336,
+    "configs_checked": 23
+  },
+  "source_and_sealed_artifact_checks_passed": true,
+  "independent_crop_duration_and_count_conservation_passed": true,
+  "template288_read_only_replay_report": "template288-replay.json",
+  "all_validation_crops_retained": true,
+  "no_existing_notebook_or_btc_config_changed": true,
+  "scope": "Full raw-source development crop audit, opt-in unknown-289 native interface, original template replay. No event B1 training, prepared full feature cache, GPU run or second admitted corpus.",
+  "template288_replay_sha256": "2b0731fa8e5b61a00e3aed7876963bbf04bd9060ceb3e403f11b2d60b306f861"
+}

@@ -40,6 +40,10 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 [B1.2 paired seed confirmation](docs/baselines/B1_2_BTC_SEED_REPEATS.md), using [b03_btc_guitarset_seed_repeat.ipynb](notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb), is verified: batch 16 improves Tetrads on both new seeds, averaging **25.00% versus 17.32%** (+7.68 points). The descriptive three-seed result is **24.70% ± 0.53 points**, near the historical GuitarSet TCN's 24.67%. Keep batch 16 as the current BTC recipe; final teacher qualification, event-baseline screening and second-corpus admission remain pending.
 
+[B0.1 TE-DS corpus admission](docs/baselines/B0_1_TE_DS_ADMISSION.md) audits all 500 GuitarSet development crops. The explicit unknown-289 interface retains **99.70% of train duration**, versus 20.44% with template-288 filtering, and passes native real-audio/full-model checks. The original 288-token checkpoint still replays exactly. Event B1 training and its Kaggle notebook are the next implementation gate; no event recognition score is claimed yet.
+
+[SWD inventory](docs/baselines/SWD_CORPUS_ADMISSION.md) now verifies 48 bundled audio/annotation pairs across 24 compositions as the second-source candidate. Composition grouping, timing-gap handling and model-specific admission remain required before single-source/cross-source/multi-source training.
+
 ## Project layout
 
 | Path | Purpose |

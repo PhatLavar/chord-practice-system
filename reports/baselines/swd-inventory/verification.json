@@ -1,0 +1,24 @@
+{
+  "verified_date": "2026-12-04",
+  "archive_published_md5_passed": true,
+  "all_2317_zip_file_crc_passed": true,
+  "pairs_and_composition_groups_verified": true,
+  "independent_count_and_quality_duration_aggregates_passed": true,
+  "parse_failures": 0,
+  "source_sha256_lf": {
+    "src/acr/data/swd.py": "23f9d9f1a0ad25fa8498726954505e8d7367446d3b3253c7878370e6bbc0b370",
+    "src/acr/data/guitarset/labels.py": "1aa156e311b2244e15f68ada6d92bdc8de9de95ef6d377687127b135ae095567",
+    "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187"
+  },
+  "artifact_sha256": {
+    "recordings.json": "17747cca884c0b22d16a38ba3c82041d95858f8ed1805f27809f3f18e4ac935b",
+    "summary.json": "a349efe0bcd423b7cdbb1c579141af34a09d3365150821753796b487df202fb0",
+    "symbols.json": "b2316009eb38722c3e2e9cecbc98781c5b55d63b011ef8dad25c8ab8ae3ec44c"
+  },
+  "runtime": {
+    "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+    "mir_eval": "0.8.2",
+    "soundfile": "0.13.1"
+  },
+  "scope": "Pinned paired inventory and exact bass-notation conversion only; no timing repairs, split, features, training admission or model result."
+}
