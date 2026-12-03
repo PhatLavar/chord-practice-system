@@ -1,0 +1,57 @@
+{
+  "seed": 20261119,
+  "validation_recordings": 60,
+  "primary_raw_reference_metrics": {
+    "root": {
+      "TE_DS": 0.29948569625297305,
+      "BTC_batch16": 0.44127084700459407,
+      "delta_percentage_points": -14.178515075162101
+    },
+    "majmin": {
+      "TE_DS": 0.35214295303229765,
+      "BTC_batch16": 0.4950107075809953,
+      "delta_percentage_points": -14.286775454869765
+    },
+    "triads": {
+      "TE_DS": 0.22586333691657895,
+      "BTC_batch16": 0.3193272705115384,
+      "delta_percentage_points": -9.346393359495947
+    },
+    "tetrads": {
+      "TE_DS": 0.19527456584829816,
+      "BTC_batch16": 0.24084628252172358,
+      "delta_percentage_points": -4.557171667342541
+    }
+  },
+  "posthoc_mapped_label_diagnostics": {
+    "TE-DS": {
+      "counts": {
+        "audio_seconds": 1828.0726984126945,
+        "mapped_target_equal_seconds": 669.0239427051131,
+        "unknown_target_seconds": 662.5499150832707,
+        "unknown_target_predicted_X_seconds": 333.05235092024367,
+        "supported_reference_seconds": 1165.5227833294311,
+        "supported_reference_predicted_X_seconds": 408.95397561036805,
+        "supported_tetrads_eligible_seconds": 1165.5227833294311,
+        "supported_tetrads_correct_seconds": 335.97159178486936
+      },
+      "supported_reference_tetrads": 0.28825827910899626,
+      "mapped_target_duration_accuracy": 0.3659722850661371
+    },
+    "BTC batch16": {
+      "counts": {
+        "audio_seconds": 1828.0726984133814,
+        "mapped_target_equal_seconds": 427.46034778188226,
+        "unknown_target_seconds": 662.5499150833251,
+        "unknown_target_predicted_X_seconds": 0.0,
+        "supported_reference_seconds": 1165.5227833297538,
+        "supported_reference_predicted_X_seconds": 0.0,
+        "supported_tetrads_eligible_seconds": 1165.5227833297538,
+        "supported_tetrads_correct_seconds": 427.46034778188226
+      },
+      "supported_reference_tetrads": 0.36675417580485314,
+      "mapped_target_duration_accuracy": 0.23383115351642367
+    }
+  },
+  "scope": "Same GuitarSet development recordings/raw-reference denominators. Different native front ends, training objectives, OOV supervision, decoder and selection/budgets. Post-hoc mapped-target/support-only measures do not replace primary raw-reference WCSR, select checkpoints or demonstrate architecture superiority."
+}

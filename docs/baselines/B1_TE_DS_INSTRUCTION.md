@@ -1,6 +1,6 @@
 # B1: TE-DS unknown-289 GuitarSet screening
 
-Implemented and checked locally on 4 December 2026. This runs the [prespecified B1 recipe](../../configs/baselines/ted-b1-guitarset.json) after [admission](B0_1_TE_DS_ADMISSION.md) and [unknown-aware fitting](B0_2_TE_DS_UNKNOWN_FIT.md). Full native features, CPU profiling, actual notebook smoke cells and integrity/selection/export checks pass locally. **CUDA profiling and full B1 training have not run.**
+Implemented and checked locally on 4 December 2026. This runs the [prespecified B1 recipe](../../configs/baselines/ted-b1-guitarset.json) after [admission](B0_1_TE_DS_ADMISSION.md) and [unknown-aware fitting](B0_2_TE_DS_UNKNOWN_FIT.md). Full native features, CPU profiling, actual notebook smoke cells and integrity/selection/export checks pass locally. The subsequently returned [Kaggle run is now verified](B1_TE_DS_RESULTS.md): 19.53% validation Tetrads at the 100-epoch cap. Read the results before launching another condition.
 
 ## What this experiment measures
 
@@ -62,4 +62,4 @@ Segmentation reports per-song mir_eval.chord.overseg/underseg, after merging ide
 
 Prepared all 494 native feature crops and retained all 500 decisions locally. Executed the actual notebook preparation/smoke cells against the installed project, original archives and pinned checkout, with only project location/RUN_TAG redirected. Full native CPU profiling also checks the full-cache longest-token microbatch geometry. Local smoke verifies selection/reload, free-running timelines, sealed artifacts, profile linkage and matching fresh initialization. Fixture tests exercise full-mode selection/earliest ties/early stopping/reuse, corrupt/partial artifacts and positive/incomplete export paths.
 
-Machine evidence is under [reports/baselines/b1-ted-local-check](../../reports/baselines/b1-ted-local-check/verification.json). Local CPU smoke uses two validation recordings and short decoding; its scores are not corpus results. The CPU profile is not a VRAM measurement. Remote clone/install, CUDA/cuDNN behavior, full training duration, the 100-epoch budget and full-validation free-running quality await the Kaggle run.
+Machine evidence is under [reports/baselines/b1-ted-local-check](../../reports/baselines/b1-ted-local-check/verification.json). Local CPU smoke uses two validation recordings and short decoding; its scores are not corpus results. The CPU profile is not a VRAM measurement. The returned Kaggle archive now provides verified T4 profile, full screening and prediction evidence under e7d2125; see [results and limits](B1_TE_DS_RESULTS.md). Other GPU environments and any amended budget remain untested.
