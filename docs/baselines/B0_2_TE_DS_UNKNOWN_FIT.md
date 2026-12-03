@@ -20,7 +20,7 @@ Raw model artifacts remain under runs/b0-ted-unknown289-fit/. The shared selecto
 
 ## Prespecified B1 recipe
 
-[ted-b1-guitarset.json](../../configs/baselines/ted-b1-guitarset.json) records the initial development-screen recipe before any event B1 validation result. It is a **protocol config awaiting its trainer**, not a command to pass to the B0 fitting CLI.
+[ted-b1-guitarset.json](../../configs/baselines/ted-b1-guitarset.json) records the initial development-screen recipe before any event B1 validation result. It is not a command to pass to the B0 fitting CLI. The subsequent [B1 implementation](B1_TE_DS_INSTRUCTION.md) now provides its cache, trainer, evaluator and notebook; full GPU results remain pending.
 
 - Full native unknown-289 model and the admitted GuitarSet split: 394 encodable train crops, all 100 validation audio crops; fixed 25.6-second crops with declared right-padded tails, no augmentation/pretraining/scalar normalization.
 - Global batch 32, proposed microbatch 4 subject to an isolated GPU profile. Accumulate summed CE and normalize by the actual non-PAD target-token count per global batch, including X and EOS; keep the final partial batch.

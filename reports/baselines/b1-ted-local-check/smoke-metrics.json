@@ -1,0 +1,55 @@
+{
+  "metrics": {
+    "root": {
+      "correct_seconds": 23.561608395296098,
+      "eligible_seconds": 44.64879818594104,
+      "excluded_seconds": 0.0,
+      "score": 0.5277098007694001
+    },
+    "majmin": {
+      "correct_seconds": 3.719747930179821,
+      "eligible_seconds": 14.881356325475922,
+      "excluded_seconds": 29.767441860465116,
+      "score": 0.24996027571840698
+    },
+    "triads": {
+      "correct_seconds": 3.719747930179821,
+      "eligible_seconds": 44.64879818594104,
+      "excluded_seconds": 0.0,
+      "score": 0.08331126662556151
+    },
+    "tetrads": {
+      "correct_seconds": 3.719747930179821,
+      "eligible_seconds": 44.64879818594104,
+      "excluded_seconds": 0.0,
+      "score": 0.08331126662556151
+    }
+  },
+  "quality_tetrads": {
+    "OOV": {
+      "reference_seconds": 37.206937720824754,
+      "eligible_seconds": 37.206937720824754,
+      "correct_seconds": 3.719747930179821
+    },
+    "7": {
+      "reference_seconds": 7.44186046511628,
+      "eligible_seconds": 7.44186046511628,
+      "correct_seconds": 0.0
+    }
+  },
+  "segmentation_duration_weighted": {
+    "over": 0.9722901992305999,
+    "under": 0.41666225332511225
+  },
+  "validation_recordings": 2,
+  "validation_crops": 2,
+  "forced_stops": 2,
+  "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+  "best_epoch": 2,
+  "epochs": 2,
+  "selected_updates": 2,
+  "total_updates": 2,
+  "selected_validation_token_ce": 5.675717544555664,
+  "selected_state_sha256": "2667ce2df30c892b6f9facafbf1dd31906a95d5e4d42aa16d812551c96ab59c8",
+  "profile_manifest_sha256": "b377efcbc4a7397caf344f6d4e1b9a89a4a7f1043b381922de5f3b47bbabc3d0"
+}

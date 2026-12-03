@@ -40,11 +40,13 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 [B1.2 xác nhận bằng các cặp seed](baselines/B1_2_BTC_SEED_REPEATS.md), dùng [b03_btc_guitarset_seed_repeat.ipynb](../notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb), đã được kiểm chứng: batch 16 tăng Tetrads ở cả hai seed mới, trung bình **25,00% so với 17,32%** (+7,68 điểm phần trăm). Tổng hợp mô tả ba seed đạt **24,70% ± 0,53 điểm**, gần TCN GuitarSet trước đây đạt 24,67%. Giữ batch 16 làm công thức BTC hiện tại; chưa hoàn tất việc đánh giá teacher cuối cùng, baseline event hay bổ sung corpus audio thứ hai.
 
-[B0.1 kiểm tra dữ liệu cho TE-DS](baselines/B0_1_TE_DS_ADMISSION.md) đã xét toàn bộ 500 crop GuitarSet của split development. Giao diện 289 token có unknown giữ được **99,70% thời lượng train**, so với 20,44% nếu lọc bằng template 288 token, và đã qua kiểm tra audio thật/model gốc. Checkpoint 288 token trước đây vẫn replay đúng. Bước triển khai tiếp theo là trainer B1 cho event và notebook Kaggle; hiện chưa có điểm nhận diện event để báo cáo.
+[B0.1 kiểm tra dữ liệu cho TE-DS](baselines/B0_1_TE_DS_ADMISSION.md) đã xét toàn bộ 500 crop GuitarSet của split development. Giao diện 289 token có unknown giữ được **99,70% thời lượng train**, so với 20,44% nếu lọc bằng template 288 token, và đã qua kiểm tra audio thật/model gốc. Checkpoint 288 token trước đây vẫn replay đúng. Đường chạy B1 cho event và notebook Kaggle đã được triển khai bên dưới; hiện chưa có điểm nhận diện toàn corpus để báo cáo.
 
 [Kiểm kê SWD](baselines/SWD_CORPUS_ADMISSION.md) đã xác minh 48 cặp audio/annotation thuộc 24 tác phẩm để làm ứng viên corpus thứ hai. Cần hoàn tất split theo tác phẩm, xử lý vùng trống/sai lệch cuối nhãn và admission riêng cho từng model trước khi train từng corpus hoặc kết hợp nhiều corpus.
 
-[B0.2 fitting có unknown](baselines/B0_2_TE_DS_UNKNOWN_FIT.md) đã sinh đúng cả hai chuỗi ở update 70; checkpoint template cũ vẫn replay đúng. Đã ghi cấu hình dự kiến cho B1 event; trainer/evaluator toàn corpus và notebook Kaggle chưa được triển khai.
+[B0.2 fitting có unknown](baselines/B0_2_TE_DS_UNKNOWN_FIT.md) đã sinh đúng cả hai chuỗi ở update 70; checkpoint template cũ vẫn replay đúng. Cấu hình và đường chạy B1 event đã được triển khai bên dưới; chưa có kết quả train toàn corpus trên GPU.
+
+[B1 event TE-DS](baselines/B1_TE_DS_INSTRUCTION.md) đã có đường chạy Kaggle qua [b04](../notebooks/baselines/b04_ted_guitarset.ipynb). Đã chuẩn bị feature toàn corpus và kiểm tra profile/smoke trên CPU; chưa chạy profile hoặc train toàn corpus trên CUDA.
 
 ## Bố cục
 
