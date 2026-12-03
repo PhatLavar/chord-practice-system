@@ -1,0 +1,645 @@
+{
+  "verified_date": "2026-12-04",
+  "actual_notebook_cells_executed": [
+    2,
+    4
+  ],
+  "notebook_adjustments": "Only project scope and RUN_TAG redirected; no remote setup or CUDA execution.",
+  "native_stage_records": {
+    "smoke-profile": {
+      "status": "complete",
+      "identity": {
+        "config": {
+          "stage": "B1",
+          "seed": 20261119,
+          "upstream": "runs/external/ACR_seq2seq",
+          "model": {
+            "d_src_enc": 144,
+            "d_emb_enc": 512,
+            "max_len_enc": 257,
+            "n_layers_enc": 4,
+            "n_head_enc": 8,
+            "d_k_enc": 64,
+            "d_v_enc": 64,
+            "d_inner_enc": 1024,
+            "d_emb_dec": 512,
+            "max_len_dec": 512,
+            "n_layers_dec": 4,
+            "n_head_dec": 8,
+            "d_k_dec": 64,
+            "d_v_dec": 64,
+            "d_inner_dec": 1024,
+            "dropout": 0.1,
+            "attn_dropout": 0.1,
+            "n_labels": 289
+          },
+          "audio": {
+            "sample_rate": 44100,
+            "hop_length": 4410,
+            "n_bins": 144,
+            "bins_per_octave": 24,
+            "apply_log": true
+          },
+          "vocabulary_size": 289,
+          "protocol": "ted-unknown289-guitarset-budget300-v1",
+          "data": {
+            "folds_path": "splits/guitarset-player-v1.csv",
+            "fold": 0,
+            "crop_samples": 1128960,
+            "right_pad_audio_tails": true,
+            "training_crops": "all encodable train crops; expected 394",
+            "validation_crops": "all audio crops; expected 100; never filter inputs by targets",
+            "augmentation": "none",
+            "scalar_normalization": false
+          },
+          "training": {
+            "global_batch": 32,
+            "microbatch": 4,
+            "max_epochs": 300,
+            "patience": 10,
+            "learning_rate": 1e-05,
+            "betas": [
+              0.9,
+              0.98
+            ],
+            "eps": 1e-09,
+            "weight_decay": 0,
+            "selection": "earliest strict minimum validation token cross entropy",
+            "scheduler": {
+              "name": "ReduceLROnPlateau",
+              "mode": "min",
+              "factor": 0.5,
+              "patience": 3,
+              "threshold": 0.0,
+              "min_lr": 1e-06
+            },
+            "loss": "summed cross entropy divided by actual non-PAD target tokens per global batch; include X and EOS"
+          },
+          "inference": {
+            "max_tokens": 512,
+            "decoder": "project strict greedy; SOS alone; clip by original audio duration",
+            "evaluation": "selected checkpoint only; full free-running raw-reference timelines and segmentation",
+            "stitching": "offset nonoverlapping crop intervals; merge adjacent equal symbols"
+          },
+          "diagnostics": {
+            "epochs": [
+              100,
+              200,
+              300
+            ]
+          }
+        },
+        "cache_metadata_sha256": "adb5d3b68ffddb13adb258301cec6886c4ee3cf51176eea724e37db2e2c3d34d",
+        "source_sha256_lf": {
+          "src/acr/__init__.py": "94730edc7b35356811e1400b0667bdc2e2ebc1fcce170ca2fdb77a845c1770b2",
+          "src/acr/data/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/data/augmentation.py": "38202ed48e1ad874129c8cc8bfa37b9d25aed903038e2a95cb04ea1776faf746",
+          "src/acr/data/billboard/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/data/billboard/audit.py": "69a2e604d2ddbb328824e0a1bdf021edfaac130804ccc69b2ca0205fb8b1615e",
+          "src/acr/data/billboard/corpus.py": "18f4ed25532d0c1f94330e6e1498eac83a3bd8e60364b747fc090fe6939261a7",
+          "src/acr/data/billboard/prepare.py": "49f7cea25ffb75a9b6a192206bd5409ac1c6f96fcaa9faee4549bba80caf10ec",
+          "src/acr/data/event_tokens.py": "76064b7e8d6b4323dcaa9e29aa8af4f50d206af7051820c3bb8805bf3aeaa714",
+          "src/acr/data/events.py": "d53819d21a5657a14b4bb1f505d129230327f067c40038a471048c55f395deb5",
+          "src/acr/data/guitarset/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/data/guitarset/audit.py": "189eeb8c6859c0c34d227f7cf309faa78dc63bf5e1dc6b997b75ab7b5610e33d",
+          "src/acr/data/guitarset/cqt.py": "37f0985028cd54e9d0be6a168d841fe1f73b419ad1e1f60657cf7ac9d51b9af8",
+          "src/acr/data/guitarset/event_crops.py": "3f7bed9778db923e1c9ba59ff7cdddb424be2d19dbbfa3ff0e7222f100982485",
+          "src/acr/data/guitarset/labels.py": "1aa156e311b2244e15f68ada6d92bdc8de9de95ef6d377687127b135ae095567",
+          "src/acr/data/guitarset/ted_cache.py": "8a2b017f2160df12f3d6b73bf53bb517a164e1fa79a63e8ed1a2ab48089f609c",
+          "src/acr/data/jaah.py": "c2dbe8ed9c931ff57d1e581e101c7c69fe70c5f9700a2252af8165047bd49812",
+          "src/acr/data/swd.py": "23f9d9f1a0ad25fa8498726954505e8d7367446d3b3253c7878370e6bbc0b370",
+          "src/acr/data/windows.py": "352798ae2a312eef9e86ed304ce85ee053d40cb4b9bdb3db59e85e86e522c4fb",
+          "src/acr/evaluation/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/evaluation/btc.py": "9b18efbc1ca5a3a0bb88ea0a22faa9e27a12e69c39f081cf810c65c431b01053",
+          "src/acr/evaluation/confidence.py": "77aca92e16c0d38ee49c7c2c676b651f04ea0cd4bd27dd5d20b2d6f57c860fe2",
+          "src/acr/evaluation/exposure.py": "421d76c1dbc8b69d5a9c048b49a77cf09dba72d777fc9b04480fa334f855da56",
+          "src/acr/evaluation/frame.py": "bed80f0e6d9cf95574d0d1d5bb761572119fbbef05adfee63e248396d5c3ab58",
+          "src/acr/evaluation/guitarset.py": "197c121ed229b44bbb0e6094a96b24d38fdb88b29b61059104e7bb7c0b0f8e72",
+          "src/acr/evaluation/intervals.py": "332735d7409577ec18dda8336a19ea73232563ddaf6982193acff88e8150f66a",
+          "src/acr/evaluation/ted.py": "20d6415f684f762e5ac7b646899d4fa303807cfefd94fb93aae87ade8216ea2e",
+          "src/acr/evaluation/training_fit.py": "e7157517f679d44a0932b8c97b69d6b5513cf3c30f269ff8c51c26ec82a1d420",
+          "src/acr/experiments/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/baselines/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/baselines/btc_check.py": "c807afe89a73b5f7bbf151a5190b770c617b29374d0b2bac21479a0fbc6a1b3b",
+          "src/acr/experiments/baselines/btc_repeat.py": "05bd29f0c7ae8e41b3bb307c8536777ae8ad52aa5597593e2791afe04b71b2e5",
+          "src/acr/experiments/baselines/ted_admission.py": "f5317249dcea9b8da9d5d41b761cfe73c029c54951da52bab1997eaf51479996",
+          "src/acr/experiments/baselines/ted_check.py": "745b8bb276c160abaffb8128f4fe06b288169b920e73ac2f07dad2810a245c9c",
+          "src/acr/experiments/billboard/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/billboard/mixtures.py": "4722ad4e7cf7c862a14f22e656166cb20b9562af774545045b761e3ad9603ee2",
+          "src/acr/experiments/billboard/reference.py": "ea98a14147c50ee5fa59265b59ae9b203ab9beb1961920e913ff355e8930aa49",
+          "src/acr/experiments/billboard/repeat_event.py": "17103f51a84c79c6ba59ef19fb661cac67bd61dbb39a5dc1972ddec38b8d8926",
+          "src/acr/experiments/billboard/repeat_frame.py": "b0e985e8ec6a285d45b0e41f45704ad15a6c5f16254906c827fe7c6371b436f7",
+          "src/acr/experiments/guitarset/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/guitarset/memorization.py": "645744d6d4a65bbfda28db042bb699ddfdb9c901b876f625df3601ec8b6881fc",
+          "src/acr/experiments/guitarset/repeat.py": "54db4f3f59dfbca9838c48042341b814efd6b19436dfdb0742904f812f42a9b9",
+          "src/acr/experiments/jaah/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/jaah/event.py": "c8e89a663346e593a9c8a3dd2a69b8c6bc0241424eccc23faf5043ba547faac5",
+          "src/acr/experiments/jaah/frame.py": "7438d877e14b15fff065ab51c107ee32686cf8294bc77cabe26c380061cc16d5",
+          "src/acr/experiments/jaah/pairs.py": "788e067d3fd274a779f47d2de582a5c7d49f952a2464c67395f8e078f2af1165",
+          "src/acr/models/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/models/btc.py": "586b6d258cc1ca0d7a9666a8915818681924073dc0f6ba3e5cea24516a265efb",
+          "src/acr/models/components.py": "f6619891daf1d0da8779e091353575de658016a5ae222d0f0fbd1fdd655fb6c6",
+          "src/acr/models/tcn.py": "5b7b019110f2fb6d25bb4d0b599537404f84da902e3fb35cf146f65ed59a89eb",
+          "src/acr/models/ted.py": "b1daa25517511ce411fb0f9ae40e6bd951fd1456d09d11ed0c1d6704b91f2ba0",
+          "src/acr/models/transformer.py": "41f9e2db5bf169657cdbfd61ab34f69d7a2af18973193427b7d34c12bebfb991",
+          "src/acr/provenance.py": "bd48e31ce977c8b45aa4709b9a879747324823c16b4a8ede5b500339379641a0",
+          "src/acr/training/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/training/btc.py": "32dd19f7baf1fc1e89a3d5ad8783aa9a236e843a5d0d589985ff8f8ed5713d2d",
+          "src/acr/training/event.py": "8cefb835959ec8192668b7738541977b915fc4cddf538a4a6576c5390ce83450",
+          "src/acr/training/frame.py": "8a4cfe70d79bd73ff7cde45551a7164f294d0b13c832e2037ed1120003f1f441",
+          "src/acr/training/guitarset.py": "9546c80df431122a7fed5d70eb9902187d639f2619bafe07deb2ac81c4b9e41d",
+          "src/acr/training/ted.py": "b512f6e5077fdd4e8548da7a61c69cc009d705551756f0706017e32f72f2a5ec",
+          "src/acr/vendor/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+          "src/acr/vendor/btc/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+          "src/acr/vendor/btc/btc_model.py": "a0cd0d4bc67ad1174d0306c399324065ea03fd174ad0b1ea6ebbeabd4a40c809",
+          "src/acr/vendor/btc/utils/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+          "src/acr/vendor/btc/utils/transformer_modules.py": "628d6f3a82cd6b464b13807d2eb18d1085b654a94b6918b3b158f10c2f62cd35",
+          "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187"
+        },
+        "revision": "547ca0272bfbf7b6fc4965e58b1461d17d880007",
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.5",
+        "mir_eval": "0.8.2",
+        "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+        "device": {
+          "type": "cpu",
+          "cuda": null
+        },
+        "smoke": true,
+        "effective": {
+          "global_batch": 5,
+          "microbatch": 2,
+          "max_epochs": 2,
+          "max_tokens": 8,
+          "milestone_epochs": [
+            1,
+            2
+          ]
+        },
+        "control100_sha256": "cd321f5e6dbc275bef524a82071083fa3c97dc06e42a2f2b39bff8591253dccc"
+      },
+      "kind": "profile",
+      "initial_state_sha256": "9af2773ddc946699a4d8f99e0beccb3080d79067942931092f82619be7a6d156",
+      "profile": {
+        "loss": 5.872932434082031,
+        "tokens": 32,
+        "updates": 1,
+        "examples": 2,
+        "frames": 257,
+        "max_target_tokens": 17
+      },
+      "elapsed_seconds": 0.9577341000549495,
+      "peak_cuda_bytes": null,
+      "artifact_sha256": {}
+    },
+    "smoke": {
+      "status": "complete",
+      "identity": {
+        "config": {
+          "stage": "B1",
+          "seed": 20261119,
+          "upstream": "runs/external/ACR_seq2seq",
+          "model": {
+            "d_src_enc": 144,
+            "d_emb_enc": 512,
+            "max_len_enc": 257,
+            "n_layers_enc": 4,
+            "n_head_enc": 8,
+            "d_k_enc": 64,
+            "d_v_enc": 64,
+            "d_inner_enc": 1024,
+            "d_emb_dec": 512,
+            "max_len_dec": 512,
+            "n_layers_dec": 4,
+            "n_head_dec": 8,
+            "d_k_dec": 64,
+            "d_v_dec": 64,
+            "d_inner_dec": 1024,
+            "dropout": 0.1,
+            "attn_dropout": 0.1,
+            "n_labels": 289
+          },
+          "audio": {
+            "sample_rate": 44100,
+            "hop_length": 4410,
+            "n_bins": 144,
+            "bins_per_octave": 24,
+            "apply_log": true
+          },
+          "vocabulary_size": 289,
+          "protocol": "ted-unknown289-guitarset-budget300-v1",
+          "data": {
+            "folds_path": "splits/guitarset-player-v1.csv",
+            "fold": 0,
+            "crop_samples": 1128960,
+            "right_pad_audio_tails": true,
+            "training_crops": "all encodable train crops; expected 394",
+            "validation_crops": "all audio crops; expected 100; never filter inputs by targets",
+            "augmentation": "none",
+            "scalar_normalization": false
+          },
+          "training": {
+            "global_batch": 32,
+            "microbatch": 4,
+            "max_epochs": 300,
+            "patience": 10,
+            "learning_rate": 1e-05,
+            "betas": [
+              0.9,
+              0.98
+            ],
+            "eps": 1e-09,
+            "weight_decay": 0,
+            "selection": "earliest strict minimum validation token cross entropy",
+            "scheduler": {
+              "name": "ReduceLROnPlateau",
+              "mode": "min",
+              "factor": 0.5,
+              "patience": 3,
+              "threshold": 0.0,
+              "min_lr": 1e-06
+            },
+            "loss": "summed cross entropy divided by actual non-PAD target tokens per global batch; include X and EOS"
+          },
+          "inference": {
+            "max_tokens": 512,
+            "decoder": "project strict greedy; SOS alone; clip by original audio duration",
+            "evaluation": "selected checkpoint only; full free-running raw-reference timelines and segmentation",
+            "stitching": "offset nonoverlapping crop intervals; merge adjacent equal symbols"
+          },
+          "diagnostics": {
+            "epochs": [
+              100,
+              200,
+              300
+            ]
+          }
+        },
+        "cache_metadata_sha256": "adb5d3b68ffddb13adb258301cec6886c4ee3cf51176eea724e37db2e2c3d34d",
+        "source_sha256_lf": {
+          "src/acr/__init__.py": "94730edc7b35356811e1400b0667bdc2e2ebc1fcce170ca2fdb77a845c1770b2",
+          "src/acr/data/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/data/augmentation.py": "38202ed48e1ad874129c8cc8bfa37b9d25aed903038e2a95cb04ea1776faf746",
+          "src/acr/data/billboard/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/data/billboard/audit.py": "69a2e604d2ddbb328824e0a1bdf021edfaac130804ccc69b2ca0205fb8b1615e",
+          "src/acr/data/billboard/corpus.py": "18f4ed25532d0c1f94330e6e1498eac83a3bd8e60364b747fc090fe6939261a7",
+          "src/acr/data/billboard/prepare.py": "49f7cea25ffb75a9b6a192206bd5409ac1c6f96fcaa9faee4549bba80caf10ec",
+          "src/acr/data/event_tokens.py": "76064b7e8d6b4323dcaa9e29aa8af4f50d206af7051820c3bb8805bf3aeaa714",
+          "src/acr/data/events.py": "d53819d21a5657a14b4bb1f505d129230327f067c40038a471048c55f395deb5",
+          "src/acr/data/guitarset/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/data/guitarset/audit.py": "189eeb8c6859c0c34d227f7cf309faa78dc63bf5e1dc6b997b75ab7b5610e33d",
+          "src/acr/data/guitarset/cqt.py": "37f0985028cd54e9d0be6a168d841fe1f73b419ad1e1f60657cf7ac9d51b9af8",
+          "src/acr/data/guitarset/event_crops.py": "3f7bed9778db923e1c9ba59ff7cdddb424be2d19dbbfa3ff0e7222f100982485",
+          "src/acr/data/guitarset/labels.py": "1aa156e311b2244e15f68ada6d92bdc8de9de95ef6d377687127b135ae095567",
+          "src/acr/data/guitarset/ted_cache.py": "8a2b017f2160df12f3d6b73bf53bb517a164e1fa79a63e8ed1a2ab48089f609c",
+          "src/acr/data/jaah.py": "c2dbe8ed9c931ff57d1e581e101c7c69fe70c5f9700a2252af8165047bd49812",
+          "src/acr/data/swd.py": "23f9d9f1a0ad25fa8498726954505e8d7367446d3b3253c7878370e6bbc0b370",
+          "src/acr/data/windows.py": "352798ae2a312eef9e86ed304ce85ee053d40cb4b9bdb3db59e85e86e522c4fb",
+          "src/acr/evaluation/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/evaluation/btc.py": "9b18efbc1ca5a3a0bb88ea0a22faa9e27a12e69c39f081cf810c65c431b01053",
+          "src/acr/evaluation/confidence.py": "77aca92e16c0d38ee49c7c2c676b651f04ea0cd4bd27dd5d20b2d6f57c860fe2",
+          "src/acr/evaluation/exposure.py": "421d76c1dbc8b69d5a9c048b49a77cf09dba72d777fc9b04480fa334f855da56",
+          "src/acr/evaluation/frame.py": "bed80f0e6d9cf95574d0d1d5bb761572119fbbef05adfee63e248396d5c3ab58",
+          "src/acr/evaluation/guitarset.py": "197c121ed229b44bbb0e6094a96b24d38fdb88b29b61059104e7bb7c0b0f8e72",
+          "src/acr/evaluation/intervals.py": "332735d7409577ec18dda8336a19ea73232563ddaf6982193acff88e8150f66a",
+          "src/acr/evaluation/ted.py": "20d6415f684f762e5ac7b646899d4fa303807cfefd94fb93aae87ade8216ea2e",
+          "src/acr/evaluation/training_fit.py": "e7157517f679d44a0932b8c97b69d6b5513cf3c30f269ff8c51c26ec82a1d420",
+          "src/acr/experiments/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/baselines/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/baselines/btc_check.py": "c807afe89a73b5f7bbf151a5190b770c617b29374d0b2bac21479a0fbc6a1b3b",
+          "src/acr/experiments/baselines/btc_repeat.py": "05bd29f0c7ae8e41b3bb307c8536777ae8ad52aa5597593e2791afe04b71b2e5",
+          "src/acr/experiments/baselines/ted_admission.py": "f5317249dcea9b8da9d5d41b761cfe73c029c54951da52bab1997eaf51479996",
+          "src/acr/experiments/baselines/ted_check.py": "745b8bb276c160abaffb8128f4fe06b288169b920e73ac2f07dad2810a245c9c",
+          "src/acr/experiments/billboard/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/billboard/mixtures.py": "4722ad4e7cf7c862a14f22e656166cb20b9562af774545045b761e3ad9603ee2",
+          "src/acr/experiments/billboard/reference.py": "ea98a14147c50ee5fa59265b59ae9b203ab9beb1961920e913ff355e8930aa49",
+          "src/acr/experiments/billboard/repeat_event.py": "17103f51a84c79c6ba59ef19fb661cac67bd61dbb39a5dc1972ddec38b8d8926",
+          "src/acr/experiments/billboard/repeat_frame.py": "b0e985e8ec6a285d45b0e41f45704ad15a6c5f16254906c827fe7c6371b436f7",
+          "src/acr/experiments/guitarset/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/guitarset/memorization.py": "645744d6d4a65bbfda28db042bb699ddfdb9c901b876f625df3601ec8b6881fc",
+          "src/acr/experiments/guitarset/repeat.py": "54db4f3f59dfbca9838c48042341b814efd6b19436dfdb0742904f812f42a9b9",
+          "src/acr/experiments/jaah/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/experiments/jaah/event.py": "c8e89a663346e593a9c8a3dd2a69b8c6bc0241424eccc23faf5043ba547faac5",
+          "src/acr/experiments/jaah/frame.py": "7438d877e14b15fff065ab51c107ee32686cf8294bc77cabe26c380061cc16d5",
+          "src/acr/experiments/jaah/pairs.py": "788e067d3fd274a779f47d2de582a5c7d49f952a2464c67395f8e078f2af1165",
+          "src/acr/models/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/models/btc.py": "586b6d258cc1ca0d7a9666a8915818681924073dc0f6ba3e5cea24516a265efb",
+          "src/acr/models/components.py": "f6619891daf1d0da8779e091353575de658016a5ae222d0f0fbd1fdd655fb6c6",
+          "src/acr/models/tcn.py": "5b7b019110f2fb6d25bb4d0b599537404f84da902e3fb35cf146f65ed59a89eb",
+          "src/acr/models/ted.py": "b1daa25517511ce411fb0f9ae40e6bd951fd1456d09d11ed0c1d6704b91f2ba0",
+          "src/acr/models/transformer.py": "41f9e2db5bf169657cdbfd61ab34f69d7a2af18973193427b7d34c12bebfb991",
+          "src/acr/provenance.py": "bd48e31ce977c8b45aa4709b9a879747324823c16b4a8ede5b500339379641a0",
+          "src/acr/training/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+          "src/acr/training/btc.py": "32dd19f7baf1fc1e89a3d5ad8783aa9a236e843a5d0d589985ff8f8ed5713d2d",
+          "src/acr/training/event.py": "8cefb835959ec8192668b7738541977b915fc4cddf538a4a6576c5390ce83450",
+          "src/acr/training/frame.py": "8a4cfe70d79bd73ff7cde45551a7164f294d0b13c832e2037ed1120003f1f441",
+          "src/acr/training/guitarset.py": "9546c80df431122a7fed5d70eb9902187d639f2619bafe07deb2ac81c4b9e41d",
+          "src/acr/training/ted.py": "b512f6e5077fdd4e8548da7a61c69cc009d705551756f0706017e32f72f2a5ec",
+          "src/acr/vendor/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+          "src/acr/vendor/btc/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+          "src/acr/vendor/btc/btc_model.py": "a0cd0d4bc67ad1174d0306c399324065ea03fd174ad0b1ea6ebbeabd4a40c809",
+          "src/acr/vendor/btc/utils/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+          "src/acr/vendor/btc/utils/transformer_modules.py": "628d6f3a82cd6b464b13807d2eb18d1085b654a94b6918b3b158f10c2f62cd35",
+          "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187"
+        },
+        "revision": "547ca0272bfbf7b6fc4965e58b1461d17d880007",
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.5",
+        "mir_eval": "0.8.2",
+        "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+        "device": {
+          "type": "cpu",
+          "cuda": null
+        },
+        "smoke": true,
+        "effective": {
+          "global_batch": 5,
+          "microbatch": 2,
+          "max_epochs": 2,
+          "max_tokens": 8,
+          "milestone_epochs": [
+            1,
+            2
+          ]
+        },
+        "control100_sha256": "cd321f5e6dbc275bef524a82071083fa3c97dc06e42a2f2b39bff8591253dccc"
+      },
+      "kind": "train",
+      "initial_state_sha256": "9af2773ddc946699a4d8f99e0beccb3080d79067942931092f82619be7a6d156",
+      "elapsed_seconds": 5.3329201999586076,
+      "peak_cuda_bytes": null,
+      "artifact_sha256": {
+        "best.pt": "6a7b619654158fda5cbd060774ac2e20b1cc0a9564513aa040b49b74ee32805c",
+        "history.json": "51b9a6c51aa46381bbd405e6e277ee63d48670b956fcf507820a90ec6add7bce",
+        "metrics.json": "0b7f5c529268a33cb51077431654439dd9c5cc35cee5628b52973de5630b3410",
+        "milestones/epoch1/metrics.json": "8ef0b0bc7cc4c10a589870e76d076734585dd9257a272912374fbdd2cdac27e1",
+        "milestones/epoch1/model.pt": "7a8a4582674695e99940e5e46007c931094bfe393dde7735f768871dc1b741a2",
+        "milestones/epoch1/validation/05_BN1-129-Eb_comp.lab": "81497abf49adeafcb178a30fb68945a76119995997e9a37aa1d16a642758e95a",
+        "milestones/epoch1/validation/05_BN1-129-Eb_solo.lab": "18b0bdb38478fcf58529641afb77c5fbd421e58c25e58bcec961496a6524de5e",
+        "milestones/epoch1/validation/crops.json": "bccb9209564d48cde4bf976a59f15a5a4e0f928b1ba2db4670877de120e59c11",
+        "milestones/epoch1/validation/per_song.json": "63005fc7fd75d16c1816b3f5df5446a4b858a8cff3650b9a2c363d4e588009f9",
+        "milestones/epoch2/metrics.json": "c9ffcb9ed9ebbfa4081ad12bdcfad10749572c188a3c4ce17d219a0dab848621",
+        "milestones/epoch2/model.pt": "86dc8c354b9d708fa8e6cfe7aa1e5f6c14435784f39d2b5261b73ac0967ea684",
+        "milestones/epoch2/validation/05_BN1-129-Eb_comp.lab": "03f285a28d97207fdecc25b9479c90cb15f591f480392d6796012a51575b15cc",
+        "milestones/epoch2/validation/05_BN1-129-Eb_solo.lab": "2754389f9949c554ae4b14bc8c8edfe27b9c18e3cd0af14703ff2e2f70cc90dd",
+        "milestones/epoch2/validation/crops.json": "6dce74ae1a489551c415254db10f9cf67d3d61d508abbd3b55f53d8f9d708632",
+        "milestones/epoch2/validation/per_song.json": "f2f0f482d29d53d8d7943ab67fbef32c12ae25666339326b52f9c70887c961d3",
+        "milestones.json": "a16082333b5a06929d38323db1bfacec3ebbe983aba5e3706369e6016871ad96",
+        "validation/05_BN1-129-Eb_comp.lab": "03f285a28d97207fdecc25b9479c90cb15f591f480392d6796012a51575b15cc",
+        "validation/05_BN1-129-Eb_solo.lab": "2754389f9949c554ae4b14bc8c8edfe27b9c18e3cd0af14703ff2e2f70cc90dd",
+        "validation/crops.json": "6dce74ae1a489551c415254db10f9cf67d3d61d508abbd3b55f53d8f9d708632",
+        "validation/per_song.json": "f2f0f482d29d53d8d7943ab67fbef32c12ae25666339326b52f9c70887c961d3"
+      }
+    }
+  },
+  "smoke_metrics": {
+    "metrics": {
+      "root": {
+        "correct_seconds": 23.561608395296098,
+        "eligible_seconds": 44.64879818594104,
+        "excluded_seconds": 0.0,
+        "score": 0.5277098007694001
+      },
+      "majmin": {
+        "correct_seconds": 3.719747930179821,
+        "eligible_seconds": 14.881356325475922,
+        "excluded_seconds": 29.767441860465116,
+        "score": 0.24996027571840698
+      },
+      "triads": {
+        "correct_seconds": 3.719747930179821,
+        "eligible_seconds": 44.64879818594104,
+        "excluded_seconds": 0.0,
+        "score": 0.08331126662556151
+      },
+      "tetrads": {
+        "correct_seconds": 3.719747930179821,
+        "eligible_seconds": 44.64879818594104,
+        "excluded_seconds": 0.0,
+        "score": 0.08331126662556151
+      }
+    },
+    "quality_tetrads": {
+      "OOV": {
+        "reference_seconds": 37.206937720824754,
+        "eligible_seconds": 37.206937720824754,
+        "correct_seconds": 3.719747930179821
+      },
+      "7": {
+        "reference_seconds": 7.44186046511628,
+        "eligible_seconds": 7.44186046511628,
+        "correct_seconds": 0.0
+      }
+    },
+    "segmentation_duration_weighted": {
+      "over": 0.9722901992305999,
+      "under": 0.41666225332511225
+    },
+    "validation_recordings": 2,
+    "validation_crops": 2,
+    "forced_stops": 2,
+    "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+    "best_epoch": 2,
+    "epochs": 2,
+    "selected_updates": 2,
+    "total_updates": 2,
+    "selected_validation_token_ce": 5.675717544555664,
+    "selected_state_sha256": "2667ce2df30c892b6f9facafbf1dd31906a95d5e4d42aa16d812551c96ab59c8",
+    "profile_manifest_sha256": "ccff1adeebb9ac280c3cda4f27d9b117512daab4055c660c721c241480a8bcf7",
+    "selected_clean_training_token_ce": {
+      "loss": 5.453042507171631,
+      "tokens": 32,
+      "updates": 0
+    },
+    "milestone_epochs_reached": [
+      1,
+      2
+    ],
+    "milestone_epochs_unreached": [],
+    "milestone_monitor_seconds": 1.7999981999164447
+  },
+  "milestones": [
+    {
+      "epoch": 1,
+      "optimizer_updates": 1,
+      "state_sha256": "df6ebdd2b7b0177a5d0675b77d39394e72c8fd3236fea90eac36e5f27be16c57",
+      "clean_training_token_ce": {
+        "loss": 5.6637678146362305,
+        "tokens": 32,
+        "updates": 0
+      },
+      "validation": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 15.97906976744186,
+            "eligible_seconds": 44.64879818594104,
+            "excluded_seconds": 0.0,
+            "score": 0.3578835358769708
+          },
+          "majmin": {
+            "correct_seconds": 0.0,
+            "eligible_seconds": 14.881356325475922,
+            "excluded_seconds": 29.767441860465116,
+            "score": 0.0
+          },
+          "triads": {
+            "correct_seconds": 0.0,
+            "eligible_seconds": 44.64879818594104,
+            "excluded_seconds": 0.0,
+            "score": 0.0
+          },
+          "tetrads": {
+            "correct_seconds": 0.0,
+            "eligible_seconds": 44.64879818594104,
+            "excluded_seconds": 0.0,
+            "score": 0.0
+          }
+        },
+        "quality_tetrads": {
+          "OOV": {
+            "reference_seconds": 37.206937720824754,
+            "eligible_seconds": 37.206937720824754,
+            "correct_seconds": 0.0
+          },
+          "7": {
+            "reference_seconds": 7.44186046511628,
+            "eligible_seconds": 7.44186046511628,
+            "correct_seconds": 0.0
+          }
+        },
+        "segmentation_duration_weighted": {
+          "over": 0.9691129476386199,
+          "under": 0.4968227484080199
+        },
+        "validation_recordings": 2,
+        "validation_crops": 2,
+        "forced_stops": 2,
+        "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+      },
+      "elapsed_seconds": 0.8660986999748275,
+      "scope": "Current epoch, not CE-selected weights; diagnostics never select or tune training."
+    },
+    {
+      "epoch": 2,
+      "optimizer_updates": 2,
+      "state_sha256": "2667ce2df30c892b6f9facafbf1dd31906a95d5e4d42aa16d812551c96ab59c8",
+      "clean_training_token_ce": {
+        "loss": 5.453042507171631,
+        "tokens": 32,
+        "updates": 0
+      },
+      "validation": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 23.561608395296098,
+            "eligible_seconds": 44.64879818594104,
+            "excluded_seconds": 0.0,
+            "score": 0.5277098007694001
+          },
+          "majmin": {
+            "correct_seconds": 3.719747930179821,
+            "eligible_seconds": 14.881356325475922,
+            "excluded_seconds": 29.767441860465116,
+            "score": 0.24996027571840698
+          },
+          "triads": {
+            "correct_seconds": 3.719747930179821,
+            "eligible_seconds": 44.64879818594104,
+            "excluded_seconds": 0.0,
+            "score": 0.08331126662556151
+          },
+          "tetrads": {
+            "correct_seconds": 3.719747930179821,
+            "eligible_seconds": 44.64879818594104,
+            "excluded_seconds": 0.0,
+            "score": 0.08331126662556151
+          }
+        },
+        "quality_tetrads": {
+          "OOV": {
+            "reference_seconds": 37.206937720824754,
+            "eligible_seconds": 37.206937720824754,
+            "correct_seconds": 3.719747930179821
+          },
+          "7": {
+            "reference_seconds": 7.44186046511628,
+            "eligible_seconds": 7.44186046511628,
+            "correct_seconds": 0.0
+          }
+        },
+        "segmentation_duration_weighted": {
+          "over": 0.9722901992305999,
+          "under": 0.41666225332511225
+        },
+        "validation_recordings": 2,
+        "validation_crops": 2,
+        "forced_stops": 2,
+        "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+      },
+      "elapsed_seconds": 0.9338994999416173,
+      "scope": "Current epoch, not CE-selected weights; diagnostics never select or tune training."
+    }
+  ],
+  "old_B1_smoke_final_state_and_entire_loss_history_identical": true,
+  "milestone_snapshot_state_hashes_verified": true,
+  "completed_reuse_changed_no_artifact_mtimes": true,
+  "local_smoke_archive_crc_passed": true,
+  "source_code_matches_native_records": true,
+  "scope": "Full native CPU smoke and monitoring invariance only. Full-mode endpoints, early-stop/unreached behavior, comparison/export tested with fixtures. No longer-budget CUDA result or guaranteed runtime.",
+  "tests": {
+    "passed": 120,
+    "elapsed_seconds": 19.573,
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests"
+  },
+  "static_verification": {
+    "notebooks": [
+      "notebooks/baselines/b01_btc_guitarset.ipynb",
+      "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+      "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+      "notebooks/baselines/b04_ted_guitarset.ipynb",
+      "notebooks/baselines/b05_ted_budget300.ipynb",
+      "notebooks/p0/00_data_audit.ipynb",
+      "notebooks/p1/01_teacher_f.ipynb",
+      "notebooks/p1/01b_teacher_f_weighted.ipynb",
+      "notebooks/p1/01c_teacher_f_balanced.ipynb",
+      "notebooks/p1/01d_teacher_f_seed_repeat.ipynb",
+      "notebooks/p1/01e_teacher_f_transformer.ipynb",
+      "notebooks/p2/billboard/02_teacher_e_oracle.ipynb",
+      "notebooks/p2/billboard/02b_teacher_e_natural.ipynb",
+      "notebooks/p2/billboard/02c_teacher_e_seed_repeat.ipynb",
+      "notebooks/p2/billboard/02d_teacher_e_mixture25.ipynb",
+      "notebooks/p2/billboard/02e_teacher_e_mixture25_repeat.ipynb",
+      "notebooks/p2/guitarset/02h_guitarset_cqt_teachers.ipynb",
+      "notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb",
+      "notebooks/p2/guitarset/02j_guitarset_transposition_teachers.ipynb",
+      "notebooks/p2/guitarset/02k_guitarset_transposition_repeats.ipynb",
+      "notebooks/p2/jaah/02f_teacher_e_jaah_pilot.ipynb",
+      "notebooks/p2/jaah/02g_teachers_fe_jaah_pilot.ipynb"
+    ],
+    "code_cells_compile": true,
+    "notebook_cli_modules": [
+      "acr.data.billboard.prepare",
+      "acr.data.guitarset.cqt",
+      "acr.data.guitarset.ted_cache",
+      "acr.data.jaah",
+      "acr.evaluation.frame",
+      "acr.experiments.baselines.btc_repeat",
+      "acr.experiments.billboard.mixtures",
+      "acr.experiments.billboard.repeat_event",
+      "acr.experiments.billboard.repeat_frame",
+      "acr.experiments.guitarset.repeat",
+      "acr.experiments.jaah.event",
+      "acr.experiments.jaah.pairs",
+      "acr.training.btc",
+      "acr.training.event",
+      "acr.training.frame",
+      "acr.training.guitarset",
+      "acr.training.ted"
+    ],
+    "local_documentation_links": 394,
+    "configs_checked": 26
+  },
+  "control100_contents_match_verified_Kaggle_archive": true,
+  "full_budget_run_executed": false,
+  "original_b04_and_original_B1_config_unchanged": true
+}

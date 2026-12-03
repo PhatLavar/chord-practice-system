@@ -48,6 +48,8 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 [Kết quả B1 event TE-DS](baselines/B1_TE_DS_RESULTS.md) đã được kiểm chứng: **19,53% Tetrads validation**, so với BTC batch 16 cùng seed đạt 24,08%. Cả 100 crop validation kết thúc tự nhiên. Lượt train chạm giới hạn 100 epoch khi token CE vẫn giảm, chưa hết patience. Giữ kết quả này làm baseline và kiểm tra ngân sách/source-fit cùng hiện tượng gộp đoạn quá dài trước khi chốt teacher hoặc lặp nguyên cấu hình. [b04](../notebooks/baselines/b04_ted_guitarset.ipynb) vẫn giữ điều kiện gốc.
 
+[B1.1 kiểm tra ngân sách TE-DS](baselines/B1_1_TE_DS_BUDGET.md) đã có [b05](../notebooks/baselines/b05_ted_budget300.ipynb): train mới từ cùng seed, trần 300 epoch, giữ nguyên chọn checkpoint theo CE/early stopping và đo ở 100/200/300 nếu đạt tới. Chưa chạy lượt GPU với ngân sách mới.
+
 ## Bố cục
 
 | Đường dẫn | Nội dung |

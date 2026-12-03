@@ -30,8 +30,21 @@ def load_settings(path):
         or t["scheduler"]["name"] != "ReduceLROnPlateau"
     ):
         raise ValueError("Unsupported selection/scheduler policy")
-    if cfg["protocol"] != "ted-unknown289-guitarset-screen-v1" or cfg["model"]["n_labels"] != 289:
+    protocols = {"ted-unknown289-guitarset-screen-v1", "ted-unknown289-guitarset-budget300-v1"}
+    if cfg["protocol"] not in protocols or cfg["model"]["n_labels"] != 289:
         raise ValueError("Expected the admitted TE-DS B1 protocol")
+    if cfg["protocol"] == "ted-unknown289-guitarset-budget300-v1":
+        baseline = json.loads(Path("configs/baselines/ted-b1-guitarset.json").read_text())
+        control = json.loads(Path("reports/baselines/b1-ted-guitarset/control100.json").read_text())
+        if baseline != control["identity"]["config"]:
+            raise ValueError("Baseline config differs from the verified 100-epoch control")
+        baseline["protocol"] = cfg["protocol"]
+        baseline["training"]["max_epochs"] = 300
+        baseline["diagnostics"] = dict(epochs=[100, 200, 300])
+        if cfg != baseline:
+            raise ValueError("Budget condition may change only epoch cap and declared monitoring")
+    elif "diagnostics" in cfg:
+        raise ValueError("Original B1 has no milestone monitoring")
     for key in ("global_batch", "microbatch", "max_epochs", "patience"):
         if type(t[key]) is not int or t[key] < 1:
             raise ValueError("Invalid training setting: " + key)
@@ -47,7 +60,7 @@ def load_settings(path):
 
 
 def identity(cfg, cache, device, smoke):
-    return dict(
+    result = dict(
         config=cfg,
         cache_metadata_sha256=digest(cache / "metadata.json"),
         source_sha256_lf={
@@ -68,6 +81,12 @@ def identity(cfg, cache, device, smoke):
             max_tokens=8 if smoke else cfg["inference"]["max_tokens"],
         ),
     )
+    if "diagnostics" in cfg:
+        result["control100_sha256"] = digest(
+            Path("reports/baselines/b1-ted-guitarset/control100.json")
+        )
+        result["effective"]["milestone_epochs"] = [1, 2] if smoke else cfg["diagnostics"]["epochs"]
+    return result
 
 
 def complete(output, expected, kind):
@@ -154,6 +173,56 @@ def token_loss(model, features, rows, device, microbatch, optimizer=None, global
     return dict(loss=total_loss / total_tokens, tokens=total_tokens, updates=updates)
 
 
+def milestone(model, features, train, index, references, device, output, epoch, updates, effective):
+    """Observe current weights without changing training weights, mode or RNG streams."""
+    previous_mode = model.training
+    rng = (
+        random.getstate(),
+        np.random.get_state(),
+        torch.get_rng_state(),
+        torch.cuda.get_rng_state_all() if device == "cuda" else None,
+    )
+    before = state_hash(model)
+    started = time.perf_counter()
+    output.mkdir(parents=True)
+    try:
+        clean_train = token_loss(model, features, train, device, effective["microbatch"])
+        recognition = evaluate(
+            model,
+            features,
+            index,
+            references,
+            device,
+            output / "validation",
+            max_tokens=effective["max_tokens"],
+        )
+        if state_hash(model) != before:
+            raise ValueError("Milestone observation changed model state")
+        torch.save(
+            dict(state_dict=model.state_dict(), epoch=epoch, updates=updates), output / "model.pt"
+        )
+        if device == "cuda":
+            torch.cuda.synchronize()
+        result = dict(
+            epoch=epoch,
+            optimizer_updates=updates,
+            state_sha256=before,
+            clean_training_token_ce=clean_train,
+            validation=recognition,
+            elapsed_seconds=time.perf_counter() - started,
+            scope="Current epoch, not CE-selected weights; diagnostics never select or tune training.",
+        )
+        write_json(output / "metrics.json", result)
+        return result
+    finally:
+        model.train(previous_mode)
+        random.setstate(rng[0])
+        np.random.set_state(rng[1])
+        torch.set_rng_state(rng[2])
+        if rng[3] is not None:
+            torch.cuda.set_rng_state_all(rng[3])
+
+
 def run(cfg, cache, output, device, smoke, stage, profile=None):
     if stage not in ("profile", "train"):
         raise ValueError("Expected profile or train stage")
@@ -197,13 +266,14 @@ def run(cfg, cache, output, device, smoke, stage, profile=None):
             **result,
             examples=len(rows),
             frames=257,
-            max_target_tokens=max(len(r["tokens"]) for r in rows)
+            max_target_tokens=max(len(r["tokens"]) for r in rows),
         )
     else:
         schedule = dict(cfg["training"]["scheduler"])
         schedule.pop("name")
         scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, **schedule)
         best, best_epoch, stale, updates, history = math.inf, 0, 0, 0, []
+        milestones = []
         for epoch in range(1, effective["max_epochs"] + 1):
             order = torch.randperm(len(train)).tolist()
             lr = optimizer.param_groups[0]["lr"]
@@ -246,6 +316,21 @@ def run(cfg, cache, output, device, smoke, stage, profile=None):
             history.append(row)
             write_json(output / "history.json", history)
             print(json.dumps(row), flush=True)
+            if epoch in effective.get("milestone_epochs", []):
+                observed = milestone(
+                    model,
+                    features,
+                    train,
+                    index,
+                    references,
+                    device,
+                    output / "milestones" / f"epoch{epoch}",
+                    epoch,
+                    updates,
+                    effective,
+                )
+                milestones.append(observed)
+                write_json(output / "milestones.json", milestones)
             if stale >= cfg["training"]["patience"]:
                 break
         saved = torch.load(output / "best.pt", map_location=device, weights_only=True)
@@ -268,6 +353,15 @@ def run(cfg, cache, output, device, smoke, stage, profile=None):
             selected_state_sha256=state_hash(model),
             profile_manifest_sha256=digest(profile / "run.json"),
         )
+        if "diagnostics" in cfg:
+            result["selected_clean_training_token_ce"] = token_loss(
+                model, features, train, device, effective["microbatch"]
+            )
+            result["milestone_epochs_reached"] = [row["epoch"] for row in milestones]
+            result["milestone_epochs_unreached"] = [
+                e for e in effective["milestone_epochs"] if e > len(history)
+            ]
+            result["milestone_monitor_seconds"] = sum(row["elapsed_seconds"] for row in milestones)
         write_json(output / "metrics.json", result)
     if device == "cuda":
         torch.cuda.synchronize()
