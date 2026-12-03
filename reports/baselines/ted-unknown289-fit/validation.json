@@ -1,0 +1,60 @@
+{
+  "verified_date": "2026-12-04",
+  "tests_passed": 107,
+  "test_command": ".venv/Scripts/python.exe -m unittest discover -s tests",
+  "test_elapsed_seconds": 25.881,
+  "static_verification": {
+    "notebooks": [
+      "notebooks/baselines/b01_btc_guitarset.ipynb",
+      "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+      "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+      "notebooks/p0/00_data_audit.ipynb",
+      "notebooks/p1/01_teacher_f.ipynb",
+      "notebooks/p1/01b_teacher_f_weighted.ipynb",
+      "notebooks/p1/01c_teacher_f_balanced.ipynb",
+      "notebooks/p1/01d_teacher_f_seed_repeat.ipynb",
+      "notebooks/p1/01e_teacher_f_transformer.ipynb",
+      "notebooks/p2/billboard/02_teacher_e_oracle.ipynb",
+      "notebooks/p2/billboard/02b_teacher_e_natural.ipynb",
+      "notebooks/p2/billboard/02c_teacher_e_seed_repeat.ipynb",
+      "notebooks/p2/billboard/02d_teacher_e_mixture25.ipynb",
+      "notebooks/p2/billboard/02e_teacher_e_mixture25_repeat.ipynb",
+      "notebooks/p2/guitarset/02h_guitarset_cqt_teachers.ipynb",
+      "notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb",
+      "notebooks/p2/guitarset/02j_guitarset_transposition_teachers.ipynb",
+      "notebooks/p2/guitarset/02k_guitarset_transposition_repeats.ipynb",
+      "notebooks/p2/jaah/02f_teacher_e_jaah_pilot.ipynb",
+      "notebooks/p2/jaah/02g_teachers_fe_jaah_pilot.ipynb"
+    ],
+    "code_cells_compile": true,
+    "notebook_cli_modules": [
+      "acr.data.billboard.prepare",
+      "acr.data.guitarset.cqt",
+      "acr.data.jaah",
+      "acr.evaluation.frame",
+      "acr.experiments.baselines.btc_repeat",
+      "acr.experiments.billboard.mixtures",
+      "acr.experiments.billboard.repeat_event",
+      "acr.experiments.billboard.repeat_frame",
+      "acr.experiments.guitarset.repeat",
+      "acr.experiments.jaah.event",
+      "acr.experiments.jaah.pairs",
+      "acr.training.btc",
+      "acr.training.event",
+      "acr.training.frame",
+      "acr.training.guitarset"
+    ],
+    "local_documentation_links": 351,
+    "configs_checked": 25
+  },
+  "final_source_hashes_match_fitted_run": true,
+  "fresh_process_replay_passed": true,
+  "original_template288_replay_passed": true,
+  "old_notebook_cells_changed": false,
+  "artifact_sha256": {
+    "replay.json": "9c3b704fbd8bec256f1f444d9c493bca7b772daf3b99b3f28a488ccd84a4fb09",
+    "verification.json": "deb6eace5ea528c6b49478cba7db2081ce7f965a4c17bcc660d852fd7be897b5"
+  },
+  "scope": "Training-only two-clip fit and checkpoint replay, not event B1 or GPU training. B1 JSON is a prespecified recipe awaiting trainer implementation.",
+  "b1_protocol_sha256_lf": "0b4f56bcac44208a0721dcdb57bb9530a4e53ea8c63c5a20bf8fcedd5d541804"
+}

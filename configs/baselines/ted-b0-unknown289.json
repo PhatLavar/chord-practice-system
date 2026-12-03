@@ -1,0 +1,40 @@
+{
+  "stage": "B0.2",
+  "seed": 20261119,
+  "upstream": "runs/external/ACR_seq2seq",
+  "model": {
+    "d_src_enc": 144,
+    "d_emb_enc": 512,
+    "max_len_enc": 257,
+    "n_layers_enc": 4,
+    "n_head_enc": 8,
+    "d_k_enc": 64,
+    "d_v_enc": 64,
+    "d_inner_enc": 1024,
+    "d_emb_dec": 512,
+    "max_len_dec": 512,
+    "n_layers_dec": 4,
+    "n_head_dec": 8,
+    "d_k_dec": 64,
+    "d_v_dec": 64,
+    "d_inner_dec": 1024,
+    "dropout": 0.1,
+    "attn_dropout": 0.1,
+    "n_labels": 289
+  },
+  "audio": {
+    "sample_rate": 44100,
+    "hop_length": 4410,
+    "n_bins": 144,
+    "bins_per_octave": 24,
+    "apply_log": true
+  },
+  "diagnostic": {
+    "clip_seconds": 2.0,
+    "clips": 2,
+    "max_updates": 100,
+    "learning_rate": 1e-05,
+    "check_every": 10
+  },
+  "vocabulary_size": 289
+}

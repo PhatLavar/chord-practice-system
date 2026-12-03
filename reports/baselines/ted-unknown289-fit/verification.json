@@ -1,0 +1,276 @@
+{
+  "stage": "B0",
+  "upstream_commit": "96f5d8c15eacff7da7f24eff61252393f205e5d6",
+  "config": {
+    "stage": "B0.2",
+    "seed": 20261119,
+    "upstream": "runs/external/ACR_seq2seq",
+    "model": {
+      "d_src_enc": 144,
+      "d_emb_enc": 512,
+      "max_len_enc": 257,
+      "n_layers_enc": 4,
+      "n_head_enc": 8,
+      "d_k_enc": 64,
+      "d_v_enc": 64,
+      "d_inner_enc": 1024,
+      "d_emb_dec": 512,
+      "max_len_dec": 512,
+      "n_layers_dec": 4,
+      "n_head_dec": 8,
+      "d_k_dec": 64,
+      "d_v_dec": 64,
+      "d_inner_dec": 1024,
+      "dropout": 0.1,
+      "attn_dropout": 0.1,
+      "n_labels": 289
+    },
+    "audio": {
+      "sample_rate": 44100,
+      "hop_length": 4410,
+      "n_bins": 144,
+      "bins_per_octave": 24,
+      "apply_log": true
+    },
+    "diagnostic": {
+      "clip_seconds": 2.0,
+      "clips": 2,
+      "max_updates": 100,
+      "learning_rate": 1e-05,
+      "check_every": 10
+    },
+    "vocabulary_size": 289
+  },
+  "parameters": 21377089,
+  "elapsed_seconds": 24.732603399897926,
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "vocabulary_size": 289,
+  "paper_vocabulary_size": 289,
+  "features_shape": [
+    2,
+    21,
+    144
+  ],
+  "feature_times_seconds": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0
+  ],
+  "full_geometry_logits_shape": [
+    1,
+    7,
+    289
+  ],
+  "full_geometry_forward_backward_passed": true,
+  "source_sha256": {
+    "annotation.zip": "8daa02e6417ccca1685feb44b135e95928ad7037e5032ecb326b5791856fda99",
+    "audio_mono-mic.zip": "237cdc58353d25c3c9683f4565a0f1cf2db30a9051abca545a919f8f1296dc28"
+  },
+  "manifest_sha256": "e8b704fb2cb7a8f6b9b89a691ee588912b2f8918a8005c0d69d91b81c26b7073",
+  "clips": [
+    {
+      "recording": "00_BN1-129-Eb_comp",
+      "partition": "train",
+      "start_seconds": 10.1,
+      "duration_seconds": 2.0,
+      "events": [
+        [
+          0.0,
+          -100
+        ],
+        [
+          1.0627906976744192,
+          53
+        ]
+      ],
+      "symbols": [
+        "G#:maj6(*5)/1",
+        "D#:maj7/1"
+      ],
+      "pcm_sha256": "0e6ab3f47a22f99e4f46120efbdcab8634cc835018e7b70c3210774e6e56b9ef"
+    },
+    {
+      "recording": "00_BN1-129-Eb_comp",
+      "partition": "train",
+      "start_seconds": 15.7,
+      "duration_seconds": 2.0,
+      "events": [
+        [
+          0.0,
+          141
+        ],
+        [
+          1.04418604651163,
+          -100
+        ]
+      ],
+      "symbols": [
+        "A#:maj/1",
+        "G#:maj6(2,b5,*5)/1"
+      ],
+      "pcm_sha256": "77ce980b64e5436c7c717b473a31b460220fac14c48b59205e7446f6e424475f"
+    }
+  ],
+  "native_decoder_probe": null,
+  "fit_passed": true,
+  "history": [
+    {
+      "update": 1,
+      "teacher_forced_loss": 5.98384952545166,
+      "free_running_exact_matches": 0,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 10,
+      "teacher_forced_loss": 4.109764575958252,
+      "free_running_exact_matches": 0,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 20,
+      "teacher_forced_loss": 2.85811448097229,
+      "free_running_exact_matches": 0,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 30,
+      "teacher_forced_loss": 2.2548668384552,
+      "free_running_exact_matches": 0,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 40,
+      "teacher_forced_loss": 1.7283573150634766,
+      "free_running_exact_matches": 0,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 50,
+      "teacher_forced_loss": 1.3753937482833862,
+      "free_running_exact_matches": 1,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 60,
+      "teacher_forced_loss": 1.0110867023468018,
+      "free_running_exact_matches": 1,
+      "clips": 2,
+      "passed": false
+    },
+    {
+      "update": 70,
+      "teacher_forced_loss": 0.7278718948364258,
+      "free_running_exact_matches": 2,
+      "clips": 2,
+      "passed": true
+    }
+  ],
+  "generated": [
+    {
+      "tokens": [
+        286,
+        0,
+        269,
+        285,
+        11,
+        260,
+        274,
+        287
+      ],
+      "forced_stop": false,
+      "expected": [
+        286,
+        0,
+        269,
+        285,
+        11,
+        260,
+        274,
+        287
+      ],
+      "exact_match": true,
+      "intervals": [
+        [
+          0.0,
+          1.1,
+          -100
+        ],
+        [
+          1.1,
+          2.0,
+          53
+        ]
+      ]
+    },
+    {
+      "tokens": [
+        286,
+        0,
+        267,
+        270,
+        10,
+        269,
+        285,
+        287
+      ],
+      "forced_stop": false,
+      "expected": [
+        286,
+        0,
+        267,
+        270,
+        10,
+        269,
+        285,
+        287
+      ],
+      "exact_match": true,
+      "intervals": [
+        [
+          0.0,
+          1.0,
+          141
+        ],
+        [
+          1.0,
+          2.0,
+          -100
+        ]
+      ]
+    }
+  ],
+  "checkpoint_sha256": "44b292cf288137d38a929aea158a19139d5111b2e7ae19d5508bc9e8f5b274e3",
+  "git_revision": "9214f1587655c1f0dc970e628c9bf26d4ee446b2",
+  "git_dirty": true,
+  "source_code_sha256": {
+    "src/acr/experiments/baselines/ted_check.py": "ee0d2a858d05601ffbe1541f599fc4cf269c32a904d8b59b3d4ef626345f05c1",
+    "src/acr/models/ted.py": "23c10fca54414982ba9389b62355a4bb6b62dcdb4464472813b0a722335083a8",
+    "src/acr/data/event_tokens.py": "6620e3f73f32fb71398b7863deeb2689a7a407a5f6826eb4e7137bb9085b6e82"
+  },
+  "protocol": "Pinned native encoder/decoder with explicitly declared 288/289 vocabulary; real train-only 2-second CQT clips, log amplitude, no pretrained weights. Project strict greedy grammar; batch-one decode; SOS alone, no gold prefix. Short fitting and synthetic full-size forward/backward only, not B1 validation or paper reproduction."
+}

@@ -44,6 +44,8 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 [Kiểm kê SWD](baselines/SWD_CORPUS_ADMISSION.md) đã xác minh 48 cặp audio/annotation thuộc 24 tác phẩm để làm ứng viên corpus thứ hai. Cần hoàn tất split theo tác phẩm, xử lý vùng trống/sai lệch cuối nhãn và admission riêng cho từng model trước khi train từng corpus hoặc kết hợp nhiều corpus.
 
+[B0.2 fitting có unknown](baselines/B0_2_TE_DS_UNKNOWN_FIT.md) đã sinh đúng cả hai chuỗi ở update 70; checkpoint template cũ vẫn replay đúng. Đã ghi cấu hình dự kiến cho B1 event; trainer/evaluator toàn corpus và notebook Kaggle chưa được triển khai.
+
 ## Bố cục
 
 | Đường dẫn | Nội dung |

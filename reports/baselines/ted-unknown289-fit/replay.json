@@ -1,0 +1,254 @@
+{
+  "fresh_process": true,
+  "passed": true,
+  "replays": [
+    {
+      "vocabulary_size": 289,
+      "checkpoint_sha256": "44b292cf288137d38a929aea158a19139d5111b2e7ae19d5508bc9e8f5b274e3",
+      "checkpoint_unchanged": true,
+      "clips": [
+        {
+          "recording": "00_BN1-129-Eb_comp",
+          "partition": "train",
+          "start_seconds": 10.1,
+          "duration_seconds": 2.0,
+          "events": [
+            [
+              0.0,
+              -100
+            ],
+            [
+              1.0627906976744192,
+              53
+            ]
+          ],
+          "symbols": [
+            "G#:maj6(*5)/1",
+            "D#:maj7/1"
+          ],
+          "pcm_sha256": "0e6ab3f47a22f99e4f46120efbdcab8634cc835018e7b70c3210774e6e56b9ef"
+        },
+        {
+          "recording": "00_BN1-129-Eb_comp",
+          "partition": "train",
+          "start_seconds": 15.7,
+          "duration_seconds": 2.0,
+          "events": [
+            [
+              0.0,
+              141
+            ],
+            [
+              1.04418604651163,
+              -100
+            ]
+          ],
+          "symbols": [
+            "A#:maj/1",
+            "G#:maj6(2,b5,*5)/1"
+          ],
+          "pcm_sha256": "77ce980b64e5436c7c717b473a31b460220fac14c48b59205e7446f6e424475f"
+        }
+      ],
+      "generated": [
+        {
+          "tokens": [
+            286,
+            0,
+            269,
+            285,
+            11,
+            260,
+            274,
+            287
+          ],
+          "forced_stop": false,
+          "expected": [
+            286,
+            0,
+            269,
+            285,
+            11,
+            260,
+            274,
+            287
+          ],
+          "exact_match": true,
+          "intervals": [
+            [
+              0.0,
+              1.1,
+              -100
+            ],
+            [
+              1.1,
+              2.0,
+              53
+            ]
+          ]
+        },
+        {
+          "tokens": [
+            286,
+            0,
+            267,
+            270,
+            10,
+            269,
+            285,
+            287
+          ],
+          "forced_stop": false,
+          "expected": [
+            286,
+            0,
+            267,
+            270,
+            10,
+            269,
+            285,
+            287
+          ],
+          "exact_match": true,
+          "intervals": [
+            [
+              0.0,
+              1.0,
+              141
+            ],
+            [
+              1.0,
+              2.0,
+              -100
+            ]
+          ]
+        }
+      ],
+      "padding_index": 288
+    },
+    {
+      "vocabulary_size": 288,
+      "checkpoint_sha256": "aa4dc547329fc8b94512f5c139277ff802ead8126ee69668f7e235d4f6ba3d49",
+      "checkpoint_unchanged": true,
+      "clips": [
+        {
+          "recording": "00_BN1-129-Eb_comp",
+          "partition": "train",
+          "start_seconds": 13.8,
+          "duration_seconds": 2.0,
+          "events": [
+            [
+              0.0,
+              53
+            ],
+            [
+              1.0837209302325572,
+              141
+            ]
+          ],
+          "symbols": [
+            "D#:maj7/1",
+            "A#:maj/1"
+          ],
+          "pcm_sha256": "22adcd06c09e0f62d302421b03c54b6b3c26255e167cf9dffc1c63318da69661"
+        },
+        {
+          "recording": "00_BN2-166-Ab_comp",
+          "partition": "train",
+          "start_seconds": 0.4,
+          "duration_seconds": 2.0,
+          "events": [
+            [
+              0.0,
+              22
+            ],
+            [
+              1.0457831325301203,
+              93
+            ]
+          ],
+          "symbols": [
+            "C#:min6/1",
+            "F#:7/1"
+          ],
+          "pcm_sha256": "cdd765e64eab7208190a6d3e449d82d1724f5ded4c8e5256a60cf9c37f9ef408"
+        }
+      ],
+      "generated": [
+        {
+          "tokens": [
+            285,
+            0,
+            260,
+            274,
+            11,
+            267,
+            270,
+            286
+          ],
+          "forced_stop": false,
+          "expected": [
+            285,
+            0,
+            260,
+            274,
+            11,
+            267,
+            270,
+            286
+          ],
+          "exact_match": true,
+          "intervals": [
+            [
+              0.0,
+              1.1,
+              53
+            ],
+            [
+              1.1,
+              2.0,
+              141
+            ]
+          ]
+        },
+        {
+          "tokens": [
+            285,
+            0,
+            258,
+            281,
+            10,
+            263,
+            276,
+            286
+          ],
+          "forced_stop": false,
+          "expected": [
+            285,
+            0,
+            258,
+            281,
+            10,
+            263,
+            276,
+            286
+          ],
+          "exact_match": true,
+          "intervals": [
+            [
+              0.0,
+              1.0,
+              22
+            ],
+            [
+              1.0,
+              2.0,
+              93
+            ]
+          ]
+        }
+      ],
+      "padding_index": 287
+    }
+  ]
+}

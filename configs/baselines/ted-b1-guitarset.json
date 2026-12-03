@@ -1,0 +1,73 @@
+{
+  "stage": "B1",
+  "seed": 20261119,
+  "upstream": "runs/external/ACR_seq2seq",
+  "model": {
+    "d_src_enc": 144,
+    "d_emb_enc": 512,
+    "max_len_enc": 257,
+    "n_layers_enc": 4,
+    "n_head_enc": 8,
+    "d_k_enc": 64,
+    "d_v_enc": 64,
+    "d_inner_enc": 1024,
+    "d_emb_dec": 512,
+    "max_len_dec": 512,
+    "n_layers_dec": 4,
+    "n_head_dec": 8,
+    "d_k_dec": 64,
+    "d_v_dec": 64,
+    "d_inner_dec": 1024,
+    "dropout": 0.1,
+    "attn_dropout": 0.1,
+    "n_labels": 289
+  },
+  "audio": {
+    "sample_rate": 44100,
+    "hop_length": 4410,
+    "n_bins": 144,
+    "bins_per_octave": 24,
+    "apply_log": true
+  },
+  "vocabulary_size": 289,
+  "protocol": "ted-unknown289-guitarset-screen-v1",
+  "data": {
+    "folds_path": "splits/guitarset-player-v1.csv",
+    "fold": 0,
+    "crop_samples": 1128960,
+    "right_pad_audio_tails": true,
+    "training_crops": "all encodable train crops; expected 394",
+    "validation_crops": "all audio crops; expected 100; never filter inputs by targets",
+    "augmentation": "none",
+    "scalar_normalization": false
+  },
+  "training": {
+    "global_batch": 32,
+    "microbatch": 4,
+    "max_epochs": 100,
+    "patience": 10,
+    "learning_rate": 1e-05,
+    "betas": [
+      0.9,
+      0.98
+    ],
+    "eps": 1e-09,
+    "weight_decay": 0,
+    "selection": "earliest strict minimum validation token cross entropy",
+    "scheduler": {
+      "name": "ReduceLROnPlateau",
+      "mode": "min",
+      "factor": 0.5,
+      "patience": 3,
+      "threshold": 0.0,
+      "min_lr": 1e-06
+    },
+    "loss": "summed cross entropy divided by actual non-PAD target tokens per global batch; include X and EOS"
+  },
+  "inference": {
+    "max_tokens": 512,
+    "decoder": "project strict greedy; SOS alone; clip by original audio duration",
+    "evaluation": "selected checkpoint only; full free-running raw-reference timelines and segmentation",
+    "stitching": "offset nonoverlapping crop intervals; merge adjacent equal symbols"
+  }
+}

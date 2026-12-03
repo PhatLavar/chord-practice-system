@@ -44,6 +44,8 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 [SWD inventory](docs/baselines/SWD_CORPUS_ADMISSION.md) now verifies 48 bundled audio/annotation pairs across 24 compositions as the second-source candidate. Composition grouping, timing-gap handling and model-specific admission remain required before single-source/cross-source/multi-source training.
 
+[B0.2 unknown-aware fitting](docs/baselines/B0_2_TE_DS_UNKNOWN_FIT.md) passes both complete sequences at update 70 and preserves the original template checkpoint replay. The event B1 recipe is prespecified; its full trainer/evaluator and Kaggle notebook are not yet implemented.
+
 ## Project layout
 
 | Path | Purpose |

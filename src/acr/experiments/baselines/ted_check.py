@@ -18,13 +18,23 @@ import soundfile as sf
 import torch
 from torch.nn import functional as F
 
-from acr.data.event_tokens import LABELS, SOS, EOS, PAD, encode_events, decode_events
+from acr.data.event_tokens import SOS, EOS, encode_events, decode_events, vocabulary
 from acr.data.guitarset.cqt import digest
 from acr.data.guitarset.labels import map_symbol
 from acr.models.ted import load_author, greedy_tokens
 
 
-def select_clips(raw, settings):
+def fitting_pair(pair, vocabulary_size):
+    """Require both X transition directions in 289 mode; preserve the original 288 gate."""
+    if vocabulary_size == 289:
+        return -100 in pair and any(label > 0 for label in pair)
+    return min(pair) > 0 and (pair[0] - 1) % 14 != (pair[1] - 1) % 14
+
+
+def select_clips(raw, settings, *, vocabulary_size=288):
+    vocabulary(vocabulary_size)
+    if vocabulary_size == 289 and settings["clips"] != 2:
+        raise ValueError("Unknown fitting requires exactly two transition directions")
     inventory = json.loads(Path("reports/p2/guitarset-inventory/summary.json").read_text())
     for name, expected in inventory["source_sha256"].items():
         if digest(raw / name) != expected:
@@ -67,12 +77,12 @@ def select_clips(raw, settings):
             events = layers[0]["data"]
             for first, second in zip(events, events[1:]):
                 pair = tuple(map_symbol(event["value"])["complete"] for event in (first, second))
+                key = tuple(label == -100 for label in pair) if vocabulary_size == 289 else pair
                 boundary = second["time"]
                 start = math.floor((boundary - seconds / 2) * 10) / 10
                 if (
-                    min(pair) <= 0
-                    or (pair[0] - 1) % 14 == (pair[1] - 1) % 14
-                    or pair in observed
+                    not fitting_pair(pair, vocabulary_size)
+                    or key in observed
                     or abs(first["time"] + first["duration"] - boundary) > 1e-6
                     or start < first["time"] + 0.1
                     or start + seconds > boundary + second["duration"] - 0.1
@@ -99,7 +109,7 @@ def select_clips(raw, settings):
                         pcm_sha256=hashlib.sha256(clip.tobytes()).hexdigest(),
                     )
                 )
-                observed.add(pair)
+                observed.add(key)
                 if len(clips) == settings["clips"]:
                     return torch.from_numpy(np.stack(clips)), metadata, inventory["source_sha256"]
 
@@ -140,11 +150,17 @@ def native_mask_probe(author):
 
 
 @torch.no_grad()
-def fitted_sequences(model, features, expected, duration):
+def fitted_sequences(model, features, expected, duration, *, vocabulary_size=288):
     results = []
     for index, sequence in enumerate(expected):
-        generated = greedy_tokens(model, features[index : index + 1], duration, max_tokens=32)
-        intervals = decode_events(generated["tokens"], duration)
+        generated = greedy_tokens(
+            model,
+            features[index : index + 1],
+            duration,
+            max_tokens=32,
+            vocabulary_size=vocabulary_size,
+        )
+        intervals = decode_events(generated["tokens"], duration, vocabulary_size=vocabulary_size)
         results.append(
             dict(
                 **generated,
@@ -160,14 +176,18 @@ def run(config, raw, output):
     if output.exists():
         raise FileExistsError("Use a fresh TE-DS diagnostic output directory")
     cfg = json.loads(config.read_text())
+    size = cfg.get("vocabulary_size", 288)
+    labels, _, _, pad = vocabulary(size)
+    if cfg["model"]["n_labels"] != size:
+        raise ValueError("Config model/token vocabulary mismatch")
     started = time.perf_counter()
     random.seed(cfg["seed"])
     np.random.seed(cfg["seed"])
     torch.manual_seed(cfg["seed"])
     torch.set_num_threads(4)
 
-    author = load_author(Path(cfg["upstream"]))
-    waveform, clips, source_hashes = select_clips(raw, cfg["diagnostic"])
+    author = load_author(Path(cfg["upstream"]), vocabulary_size=size)
+    waveform, clips, source_hashes = select_clips(raw, cfg["diagnostic"], vocabulary_size=size)
     audio = cfg["audio"]
     extractor = author.CqtLayer(
         sr=audio["sample_rate"],
@@ -183,12 +203,15 @@ def run(config, raw, output):
         raise ValueError("Author CQT/time contract failed")
 
     model = author.ChordTransformer(**cfg["model"])
-    sequences = [encode_events(clip["events"], clip["duration_seconds"]) for clip in clips]
+    sequences = [
+        encode_events(clip["events"], clip["duration_seconds"], vocabulary_size=size)
+        for clip in clips
+    ]
     tokens = torch.tensor(sequences, dtype=torch.long)
 
     # Full 25.6-second input geometry is separate from the short real-audio fit.
     geometry = model(spec_seq=torch.randn(1, 257, 144), dec_seq=tokens[:1, :-1])["logits"]
-    geometry_loss = F.cross_entropy(geometry.transpose(1, 2), tokens[:1, 1:], ignore_index=PAD)
+    geometry_loss = F.cross_entropy(geometry.transpose(1, 2), tokens[:1, 1:], ignore_index=pad)
     geometry_loss.backward()
     gradient = model.enc_emb.weight.grad
     if (
@@ -200,8 +223,8 @@ def run(config, raw, output):
         raise ValueError("Full-size model forward/backward failed")
 
     output.mkdir(parents=True)
-    probe = native_mask_probe(author)
-    if probe["controlled_batch2_valid"]:
+    probe = native_mask_probe(author) if size == 288 else None
+    if probe is not None and probe["controlled_batch2_valid"]:
         raise ValueError("Native-mask source observation changed; review the pinned contract")
 
     optimizer = torch.optim.Adam(
@@ -213,7 +236,7 @@ def run(config, raw, output):
         model.train()
         optimizer.zero_grad()
         logits = model(spec_seq=features, dec_seq=tokens[:, :-1])["logits"]
-        loss = F.cross_entropy(logits.transpose(1, 2), tokens[:, 1:], ignore_index=PAD)
+        loss = F.cross_entropy(logits.transpose(1, 2), tokens[:, 1:], ignore_index=pad)
         if not torch.isfinite(loss):
             raise ValueError("Nonfinite TE-DS training loss")
         loss.backward()
@@ -227,7 +250,7 @@ def run(config, raw, output):
 
         if update == 1 or update % cfg["diagnostic"]["check_every"] == 0:
             generated = fitted_sequences(
-                model, features, sequences, cfg["diagnostic"]["clip_seconds"]
+                model, features, sequences, cfg["diagnostic"]["clip_seconds"], vocabulary_size=size
             )
             passed = all(item["exact_match"] and not item["forced_stop"] for item in generated)
             row = dict(
@@ -246,7 +269,9 @@ def run(config, raw, output):
     torch.save(dict(state_dict=model.state_dict(), config=cfg, update=update), checkpoint)
     saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
     model.load_state_dict(saved["state_dict"])
-    generated = fitted_sequences(model, features, sequences, cfg["diagnostic"]["clip_seconds"])
+    generated = fitted_sequences(
+        model, features, sequences, cfg["diagnostic"]["clip_seconds"], vocabulary_size=size
+    )
     if passed and not all(item["exact_match"] and not item["forced_stop"] for item in generated):
         raise ValueError("Checkpoint reload changed free-running fitting result")
 
@@ -258,7 +283,7 @@ def run(config, raw, output):
         elapsed_seconds=time.perf_counter() - started,
         torch=torch.__version__,
         numpy=np.__version__,
-        vocabulary_size=len(LABELS),
+        vocabulary_size=len(labels),
         paper_vocabulary_size=289,
         features_shape=list(features.shape),
         feature_times_seconds=[
@@ -286,7 +311,7 @@ def run(config, raw, output):
                 Path("src/acr/data/event_tokens.py"),
             )
         },
-        protocol="Unchanged pinned author template architecture; real train-only 2-second CQT clips, paper log amplitude, no pretrained weights. Project strict greedy grammar; batch-one decode; no gold prefix. Short fitting and synthetic full-size forward/backward only, not B1 validation or paper reproduction.",
+        protocol="Pinned native encoder/decoder with explicitly declared 288/289 vocabulary; real train-only 2-second CQT clips, log amplitude, no pretrained weights. Project strict greedy grammar; batch-one decode; SOS alone, no gold prefix. Short fitting and synthetic full-size forward/backward only, not B1 validation or paper reproduction.",
     )
     (output / "verification.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
