@@ -1,0 +1,139 @@
+{
+  "archive": "runs/imports/b-swd-fe-seed20261119-results.zip",
+  "archive_bytes": 194548440,
+  "archive_sha256": "11a9117b2796bc5a73a488ffbbcd9349cca02a1701f7d2622354199f890c800f",
+  "source_revision": "5b44e48a1557175ad5618b3395471772b32d1625",
+  "zip_members": 96,
+  "crc_and_all_export_hashes_verified": true,
+  "export_hashes": 95,
+  "stages": {
+    "btc/smoke-profile": {
+      "status": "verified",
+      "files": 4,
+      "source_files": 65,
+      "smoke": true
+    },
+    "btc/smoke": {
+      "status": "verified",
+      "files": 14,
+      "source_files": 65,
+      "smoke": true
+    },
+    "btc/profile": {
+      "status": "verified",
+      "files": 4,
+      "source_files": 65,
+      "smoke": false
+    },
+    "btc/screening": {
+      "status": "verified",
+      "files": 30,
+      "source_files": 65,
+      "smoke": false
+    },
+    "ted/smoke-profile": {
+      "status": "verified",
+      "files": 1,
+      "source_files": 65,
+      "smoke": true
+    },
+    "ted/smoke": {
+      "status": "verified",
+      "files": 8,
+      "source_files": 65,
+      "smoke": true
+    },
+    "ted/profile": {
+      "status": "verified",
+      "files": 1,
+      "source_files": 65,
+      "smoke": false
+    },
+    "ted/screening": {
+      "status": "verified",
+      "files": 16,
+      "source_files": 65,
+      "smoke": false
+    }
+  },
+  "scope": "Post-hoc verification only. No training updates or reselection.",
+  "histories_checkpoints_profiles_and_input_contracts_verified": true,
+  "independent_output_rescoring_verified": true,
+  "date": "2026-12-04",
+  "checkpoint_replay": {
+    "btc_validation_argmax_frames_exact": true,
+    "ted_matching_token_sequences": 66,
+    "ted_validation_sequences": 66,
+    "all_four_validation_scores_exact_for_both": true,
+    "model_and_checkpoint_hashes_unchanged": true,
+    "no_optimizer_updates": true,
+    "input_features_byte_identical": false
+  },
+  "reused_regression_proof": {
+    "path": "reports/baselines/swd-admission/verification.json",
+    "source_revision": "5b44e48a1557175ad5618b3395471772b32d1625",
+    "tests": 127,
+    "reason": "All source/config/notebook files remain identical to the verified setup; this turn changes reports/docs only."
+  },
+  "documentation_static_check": {
+    "notebooks": [
+      "notebooks/baselines/b01_btc_guitarset.ipynb",
+      "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+      "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+      "notebooks/baselines/b04_ted_guitarset.ipynb",
+      "notebooks/baselines/b05_ted_budget300.ipynb",
+      "notebooks/baselines/b06_swd_fe.ipynb",
+      "notebooks/p0/00_data_audit.ipynb",
+      "notebooks/p1/01_teacher_f.ipynb",
+      "notebooks/p1/01b_teacher_f_weighted.ipynb",
+      "notebooks/p1/01c_teacher_f_balanced.ipynb",
+      "notebooks/p1/01d_teacher_f_seed_repeat.ipynb",
+      "notebooks/p1/01e_teacher_f_transformer.ipynb",
+      "notebooks/p2/billboard/02_teacher_e_oracle.ipynb",
+      "notebooks/p2/billboard/02b_teacher_e_natural.ipynb",
+      "notebooks/p2/billboard/02c_teacher_e_seed_repeat.ipynb",
+      "notebooks/p2/billboard/02d_teacher_e_mixture25.ipynb",
+      "notebooks/p2/billboard/02e_teacher_e_mixture25_repeat.ipynb",
+      "notebooks/p2/guitarset/02h_guitarset_cqt_teachers.ipynb",
+      "notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb",
+      "notebooks/p2/guitarset/02j_guitarset_transposition_teachers.ipynb",
+      "notebooks/p2/guitarset/02k_guitarset_transposition_repeats.ipynb",
+      "notebooks/p2/jaah/02f_teacher_e_jaah_pilot.ipynb",
+      "notebooks/p2/jaah/02g_teachers_fe_jaah_pilot.ipynb"
+    ],
+    "code_cells_compile": true,
+    "notebook_cli_modules": [
+      "acr.data.billboard.prepare",
+      "acr.data.guitarset.cqt",
+      "acr.data.guitarset.ted_cache",
+      "acr.data.jaah",
+      "acr.data.swd_cache",
+      "acr.evaluation.frame",
+      "acr.experiments.baselines.btc_repeat",
+      "acr.experiments.billboard.mixtures",
+      "acr.experiments.billboard.repeat_event",
+      "acr.experiments.billboard.repeat_frame",
+      "acr.experiments.guitarset.repeat",
+      "acr.experiments.jaah.event",
+      "acr.experiments.jaah.pairs",
+      "acr.training.btc",
+      "acr.training.event",
+      "acr.training.frame",
+      "acr.training.guitarset",
+      "acr.training.ted"
+    ],
+    "local_documentation_links": 421,
+    "configs_checked": 29
+  },
+  "reports_sha256": {
+    "diagnostics.json": "e1a2c2e0f14002f37de7a86925a15befef17d445b0b668d12108f2d108f1047c",
+    "checkpoint-replay.json": "0f420da8d063ea1a979650957da2c6ec6dcb37e363f832fe77a1c3a1a6e8504e"
+  },
+  "limits": [
+    "Single development fold/seed; five held-out compositions, not ten independent works.",
+    "No multi-corpus training, cross-source transfer or student experiment performed.",
+    "Locally regenerated features differ in bytes/runtime; validation decisions/tokens and scores nevertheless reproduce exactly.",
+    "No new training, threshold tuning or checkpoint reselection."
+  ],
+  "btc_independent_raw_lab_per_song_rescoring_verified": 10
+}

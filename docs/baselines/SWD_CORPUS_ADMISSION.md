@@ -1,6 +1,6 @@
 # SWD: composition admission and single-corpus F/E screen
 
-Admission prepared on 4 December 2026. SWD is the second paired-audio source for the Stage B development screen: **BTC for frame F and native TE-DS for event E**. Use [b06_swd_fe.ipynb](../../notebooks/baselines/b06_swd_fe.ipynb). No full SWD recognition result or multi-corpus benefit is claimed before the Kaggle export is checked.
+Admission and first GPU result verified on 4 December 2026. SWD is the second paired-audio source for the Stage B development screen: **BTC for frame F and native TE-DS for event E**. [b06_swd_fe.ipynb](../../notebooks/baselines/b06_swd_fe.ipynb) preserves the executed condition. The [verified result](#verified-swd-result) is a single-corpus development comparison, not evidence of multi-corpus benefit.
 
 ## Source and observed pairs
 
@@ -67,7 +67,7 @@ Import **b06_swd_fe.ipynb** into a new Kaggle notebook, enable Internet and a GP
 4. Prepare both full caches; profile each on CUDA, then train in fresh subprocesses. A completed matching stage can be verified/reused; incomplete or changed stages require a fresh run tag/path, not partial optimizer resume.
 5. Verify all eight stages, profile linkage and metadata, then export **b-swd-fe-seed20261119-results.zip**. Download it to local runs/imports/ for review. The ZIP contains model-output NPZ/checkpoints and metadata, not input CQT/audio or external author code.
 
-Local CPU smoke and full-cache checks are recorded in [verification](../../reports/baselines/swd-admission/verification.json). They do not prove a Kaggle/CUDA run; that remains the next user execution. Keep the old notebooks as historical conditions, and use b06 for this new source.
+Local CPU smoke and full-cache setup checks remain recorded in [admission verification](../../reports/baselines/swd-admission/verification.json). The returned Kaggle/CUDA run is verified separately below; the setup record is preserved as historical evidence. Keep the old notebooks as separate conditions.
 
 Retain Stage B controls: GuitarSet-only, SWD-only and a declared mixture for each model, with per-source evaluation and matched budgets where possible. This inventory does not show that mixing improves recognition.
 
@@ -90,4 +90,34 @@ python -m acr.data.swd_cache --model btc --config configs/baselines/btc-swd.json
 python -m acr.data.swd_cache --model ted --config configs/baselines/ted-swd.json --cache data/processed/swd-ted
 ```
 
-Only after the SWD-only results and source fit are reviewed should B2 add cross-source and declared mixture conditions for **both** F and E. Their per-corpus validation timelines must remain fixed. Additional seeds/folds test different uncertainties; one fold/seed cannot establish general improvement.
+Before B2 adds cross-source and declared mixture conditions for **both** F and E, review the SWD-only result and source-fit limitations below. Their per-corpus validation timelines must remain fixed. Additional seeds/folds test different uncertainties; one fold/seed cannot establish general improvement.
+
+## Verified SWD result
+
+The returned b-swd-fe-seed20261119-results.zip runs the prescribed commit 5b44e48, fold 0 and seed 20261119 on a Tesla T4. ZIP CRC, all 95 export hashes, eight exact stage inventories, 65 source hashes per stage, frozen composition roles, detailed references, target index and profile/training initialization links pass verification. Configurations match the prespecified Git snapshots. The archive and checkpoints stay under ignored runs/; no original audio or upstream source is republished.
+
+| Validation metric / selection | BTC frame F | TE-DS event E |
+|---|---:|---:|
+| Root | 63.24% | 40.80% |
+| MajMin | 60.03% | 25.77% |
+| Triads | 53.92% | 23.14% |
+| Tetrads | **47.32%** | **19.51%** |
+| Selected epoch | 37 | 93 |
+| Early-stop epoch | 47 | 103 |
+| Selected / total optimizer updates | 1,517 / 1,927 | 837 / 927 |
+
+Both stop after ten consecutive non-improving epochs. BTC selects by validation Tetrads; TE-DS selects by minimum token CE (2.74756071), with LR reductions after epochs 97 and 101. All 66 event validation crops are decoded, including the two whose targets cannot be encoded; checkpoint CE still uses 64 targets / 96.766% duration. There are zero forced stops. The event model receives no gold boundaries during inference.
+
+The scoring pool is the same 10 recordings / 1,583.337 seconds. Root/Triads/Tetrads exclude 28.588 X-reference seconds; MajMin excludes 187.148 seconds according to its reduction. Project OOV chords are not automatically excluded by mir_eval: some remain eligible under a metric reduction. Report both eligibility and per-quality support. BTC's separate gold-interval diagnostic is 48.94% over 756 supported events; it is not the full-timeline Tetrads score.
+
+Independent rescoring reproduces all exported BTC argmax labels, supported-event decisions and quality metrics, and all TE-DS token-derived LABs, raw-reference metrics, per-song results and segmentation. E predicts 242 merged segments versus 812 reference segments, with duration-weighted over/under scores 0.89828/0.35595: successful EOS termination has not solved undersegmentation. Both systems remain weak on complex qualities; E has zero correct duration on dim/aug/min7/hdim7/dim7. BTC has zero supported-event successes for those qualities, though frame scoring gives a small 0.186 correct hdim7 seconds.
+
+Time-aligned complementarity gives an oracle-union Tetrads of 52.70%: E adds 83.65 eligible seconds beyond F, about 5.38 percentage points. This assumes access to correctness and is not an implemented fusion or student score. Unfiltered exact-symbol agreement covers 23.95% of eligible duration with only 58.99% Tetrads precision. The pair is not qualified for automatic pseudo-labeling by agreement alone.
+
+Read-only CPU replay uses locally regenerated features because input CQT arrays were not exported. Cache hashes differ across Torch/NumPy/platform environments; no byte-identical-input claim is made. Despite that, all BTC validation argmax frames and all 66 TE-DS token sequences match Kaggle exactly, reproducing all four scores. Selected BTC training Tetrads is 64.99%, a 17.67-point train–validation gap. TE-DS reaches only 26.16% on full training audio, a 6.65-point gap; its clean train/validation token CE is 2.36002/2.74756. All 38 train recordings / 274 audio crops are included, with 15 target-excluded crops featurized solely for post-hoc inference. No targets, optimizer updates or checkpoint reselection are added. Both model-state/checkpoint hashes remain unchanged. Low event accuracy already on training audio indicates a source-fit/free-running limitation alongside generalization; these observations do not isolate its cause.
+
+T4 screening elapsed time is 1,097.82 seconds for BTC and 369.78 seconds for TE-DS, with peak allocated memory 449,722,880 / 671,069,696 bytes. BTC includes per-epoch full-train recognition monitoring, while TE-DS uses per-epoch token CE and selected-checkpoint free-running evaluation. These times are not matched optimizer-throughput measurements.
+
+Decision: retain the SWD source and both recorded baselines, including the negative event result. Do not promote TE-DS as a final teacher, force further epochs after valid early stopping, or infer a GuitarSet benefit from these SWD-only scores. Diagnose the event model's source fit and autoregressive segmentation before an unchanged event repeat or expensive mixture sweep. A later B2 experiment must compare fixed GuitarSet-only / SWD-only / mixture controls on both fixed evaluation domains and report updates/exposure; these results cannot establish dataset or architecture superiority.
+
+Evidence: [archive and protocol verification](../../reports/baselines/b1-swd-fe/verification.json), [independent diagnostics and complementarity](../../reports/baselines/b1-swd-fe/diagnostics.json), [checkpoint replay and source fit](../../reports/baselines/b1-swd-fe/checkpoint-replay.json). The matching-source 127-test setup proof is reused; this verification changes no model, trainer, configuration or notebook.

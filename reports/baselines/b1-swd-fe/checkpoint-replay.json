@@ -1,0 +1,537 @@
+{
+  "scope": "Read-only CPU inference with locally regenerated features; no optimizer updates, tuning or checkpoint reselection.",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "librosa": "0.11.0"
+  },
+  "feature_caveat": "Kaggle features were not exported. Local cache files have different hashes across NumPy/Torch/platform versions; compare replay outcomes explicitly rather than assuming byte-identical model inputs.",
+  "btc": {
+    "validation": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 983.2095238095237,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.6323911684236272
+        },
+        "majmin": {
+          "correct_seconds": 838.136961451247,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.6003033784840995
+        },
+        "triads": {
+          "correct_seconds": 838.3227210884352,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.5392013322359712
+        },
+        "tetrads": {
+          "correct_seconds": 735.7307936507937,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.4732151641893617
+        }
+      },
+      "supported_reference_events": 756,
+      "scored_supported_events": 756,
+      "supported_events_without_frames": 0,
+      "supported_oracle_event_accuracy": 0.4894179894179894,
+      "unknown_supported_event_predictions": 0,
+      "quality_supported_scope": {
+        "N": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj": {
+          "events": 254,
+          "correct": 183,
+          "predicted": 373,
+          "recall": 0.7204724409448819,
+          "precision": 0.4906166219839142
+        },
+        "min": {
+          "events": 254,
+          "correct": 134,
+          "predicted": 281,
+          "recall": 0.5275590551181102,
+          "precision": 0.47686832740213525
+        },
+        "dim": {
+          "events": 2,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "aug": {
+          "events": 4,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "sus2": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus4": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj6": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "min6": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "7": {
+          "events": 200,
+          "correct": 53,
+          "predicted": 88,
+          "recall": 0.265,
+          "precision": 0.6022727272727273
+        },
+        "min7": {
+          "events": 8,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "maj7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "minmaj7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "hdim7": {
+          "events": 18,
+          "correct": 0,
+          "predicted": 14,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "dim7": {
+          "events": 16,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "X": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+    },
+    "training": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 4685.617959183674,
+          "eligible_seconds": 6415.727755102042,
+          "excluded_seconds": 124.44240362811793,
+          "score": 0.730333040621539
+        },
+        "majmin": {
+          "correct_seconds": 4372.8013605442175,
+          "eligible_seconds": 5813.947755102041,
+          "excluded_seconds": 726.2224036281178,
+          "score": 0.7521225756985617
+        },
+        "triads": {
+          "correct_seconds": 4471.231383219954,
+          "eligible_seconds": 6415.727755102042,
+          "excluded_seconds": 124.44240362811793,
+          "score": 0.6969172561389085
+        },
+        "tetrads": {
+          "correct_seconds": 4169.871927437642,
+          "eligible_seconds": 6415.727755102042,
+          "excluded_seconds": 124.44240362811793,
+          "score": 0.6499452730240297
+        }
+      },
+      "supported_reference_events": 3246,
+      "scored_supported_events": 3246,
+      "supported_events_without_frames": 0,
+      "supported_oracle_event_accuracy": 0.6142945163277881,
+      "unknown_supported_event_predictions": 0,
+      "quality_supported_scope": {
+        "N": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj": {
+          "events": 1262,
+          "correct": 907,
+          "predicted": 1452,
+          "recall": 0.7187004754358162,
+          "precision": 0.6246556473829201
+        },
+        "min": {
+          "events": 974,
+          "correct": 822,
+          "predicted": 1391,
+          "recall": 0.8439425051334702,
+          "precision": 0.590941768511862
+        },
+        "dim": {
+          "events": 26,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "aug": {
+          "events": 32,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "sus2": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus4": {
+          "events": 2,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "maj6": {
+          "events": 2,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "min6": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "7": {
+          "events": 704,
+          "correct": 221,
+          "predicted": 335,
+          "recall": 0.31392045454545453,
+          "precision": 0.6597014925373135
+        },
+        "min7": {
+          "events": 36,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "maj7": {
+          "events": 4,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "minmaj7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "hdim7": {
+          "events": 96,
+          "correct": 37,
+          "predicted": 58,
+          "recall": 0.3854166666666667,
+          "precision": 0.6379310344827587
+        },
+        "dim7": {
+          "events": 108,
+          "correct": 7,
+          "predicted": 10,
+          "recall": 0.06481481481481481,
+          "precision": 0.7
+        },
+        "X": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+    },
+    "changed_validation_argmax_frames": 0,
+    "maximum_validation_logit_error": 7.092952728271484e-05,
+    "normalization": "Exported Kaggle train-only scalar statistics applied to local raw log-CQT",
+    "checkpoint_sha256": "973f6a7de51d307e6999f01233acac732df23ee925a58d9f958b515c3832a897",
+    "model_state_sha256": "0f8961aac81e12bc8ebef3476fb46d0cead5b7a80672ef4b919e3f93ffa2f0eb",
+    "state_and_checkpoint_unchanged": true,
+    "elapsed_seconds": 26.556236500036903,
+    "replay_minus_export_metric_points": {
+      "root": 0.0,
+      "majmin": 0.0,
+      "triads": 0.0,
+      "tetrads": 0.0
+    }
+  },
+  "ted": {
+    "validation": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 634.3530612244897,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.4080099550160337
+        },
+        "majmin": {
+          "correct_seconds": 359.8130612244897,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.25771085897675383
+        },
+        "triads": {
+          "correct_seconds": 359.8130612244897,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.23142839516058097
+        },
+        "tetrads": {
+          "correct_seconds": 303.2930612244897,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.19507525986871027
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.587800453514745,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.6759183673468,
+          "eligible_seconds": 488.6759183673468,
+          "correct_seconds": 125.77999999999993
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244894,
+          "eligible_seconds": 541.8930612244894,
+          "correct_seconds": 161.41306122448975
+        },
+        "7": {
+          "reference_seconds": 336.26,
+          "eligible_seconds": 336.26,
+          "correct_seconds": 13.580000000000005
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999994,
+          "eligible_seconds": 105.27999999999994,
+          "correct_seconds": 2.519999999999996
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8982806940398783,
+        "under": 0.355947810897712
+      },
+      "validation_recordings": 10,
+      "validation_crops": 66,
+      "forced_stops": 0,
+      "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+    },
+    "clean_training_token_ce": {
+      "loss": 2.360023389616418,
+      "tokens": 10507,
+      "updates": 0
+    },
+    "clean_validation_token_ce": {
+      "loss": 2.7475607918437155,
+      "tokens": 2506,
+      "updates": 0
+    },
+    "matching_validation_token_sequences": 66,
+    "validation_token_sequences": 66,
+    "training": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 2405.883265306122,
+          "eligible_seconds": 6415.727755102042,
+          "excluded_seconds": 124.44240362811793,
+          "score": 0.37499771766232887
+        },
+        "majmin": {
+          "correct_seconds": 1912.7432653061226,
+          "eligible_seconds": 5813.947755102041,
+          "excluded_seconds": 726.2224036281178,
+          "score": 0.32899216605921355
+        },
+        "triads": {
+          "correct_seconds": 1916.9632653061226,
+          "eligible_seconds": 6415.727755102042,
+          "excluded_seconds": 124.44240362811793,
+          "score": 0.29879124215981223
+        },
+        "tetrads": {
+          "correct_seconds": 1678.1632653061229,
+          "eligible_seconds": 6415.727755102042,
+          "excluded_seconds": 124.44240362811793,
+          "score": 0.2615702114185847
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 124.44240362811792,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 2072.9142857142824,
+          "eligible_seconds": 2072.9142857142824,
+          "correct_seconds": 814.8832653061226
+        },
+        "dim7": {
+          "reference_seconds": 155.66000000000003,
+          "eligible_seconds": 155.66000000000003,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 41.90000000000005,
+          "eligible_seconds": 41.90000000000005,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 2243.2134693877438,
+          "eligible_seconds": 2243.2134693877438,
+          "correct_seconds": 661.2399999999993
+        },
+        "hdim7": {
+          "reference_seconds": 188.08000000000004,
+          "eligible_seconds": 188.08000000000004,
+          "correct_seconds": 4.220000000000027
+        },
+        "7": {
+          "reference_seconds": 1116.66,
+          "eligible_seconds": 1116.66,
+          "correct_seconds": 148.56
+        },
+        "OOV": {
+          "reference_seconds": 537.0999999999998,
+          "eligible_seconds": 537.0999999999998,
+          "correct_seconds": 49.259999999999884
+        },
+        "dim": {
+          "reference_seconds": 17.66000000000002,
+          "eligible_seconds": 17.66000000000002,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 35.10000000000005,
+          "eligible_seconds": 35.10000000000005,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 2.9800000000000026,
+          "eligible_seconds": 2.9800000000000026,
+          "correct_seconds": 0.0
+        },
+        "sus4": {
+          "reference_seconds": 3.860000000000001,
+          "eligible_seconds": 3.860000000000001,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 0.6000000000000014,
+          "eligible_seconds": 0.6000000000000014,
+          "correct_seconds": 0.0
+        }
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9111766229469492,
+        "under": 0.374702948640057
+      },
+      "validation_recordings": 38,
+      "validation_crops": 274,
+      "forced_stops": 0,
+      "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+    },
+    "extra_inference_only_crops": 15,
+    "training_scope": "All 38 train recordings / 274 audio crops; 15 target-excluded crops get post-hoc features, never targets or updates",
+    "checkpoint_sha256": "b4f5f7a8c7f8e6e73e65283265e21e3793cc0d7534dffe57b7cf528b91f971d9",
+    "model_state_sha256": "a67bb6ba0ca24eca7877b51a8a72c7fcc58b50bbae09c33783e2565c7a17847c",
+    "state_and_checkpoint_unchanged": true,
+    "elapsed_seconds": 138.05525129998568,
+    "replay_minus_export_metric_points": {
+      "root": 0.0,
+      "majmin": 0.0,
+      "triads": 0.0,
+      "tetrads": 0.0
+    }
+  }
+}
