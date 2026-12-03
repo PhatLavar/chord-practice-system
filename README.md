@@ -48,7 +48,7 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 [TE-DS event B1 results](docs/baselines/B1_TE_DS_RESULTS.md) are verified: **19.53% validation Tetrads**, versus same-seed BTC batch 16 at 24.08%. All 100 validation crops terminate naturally. The run reaches epoch 100 while token CE is still improving; it has not reached its patience limit. Preserve this event baseline and investigate budget/source-fit and free-running undersegmentation before teacher promotion or unchanged repeats. [b04](notebooks/baselines/b04_ted_guitarset.ipynb) retains the original condition.
 
-[TE-DS B1.1 budget diagnostic](docs/baselines/B1_1_TE_DS_BUDGET.md) is prepared in [b05](notebooks/baselines/b05_ted_budget300.ipynb): fresh same-seed training with a 300-epoch cap, unchanged CE selection/early stopping and diagnostic snapshots at 100/200/300 if reached. The longer-budget GPU run has not executed.
+[TE-DS B1.1 budget result](docs/baselines/B1_1_TE_DS_BUDGET.md#verified-gpu-result) is verified: **23.04% validation Tetrads**, +3.52 points over the exactly reproduced epoch-100 control. CE selects epoch 128; patience stops training at 138, leaving 200/300 explicitly unreached. It remains below same-seed BTC batch 16 (24.08%) and is a single-seed event candidate, not a final teacher. [b05](notebooks/baselines/b05_ted_budget300.ipynb) preserves the condition.
 
 ## Project layout
 

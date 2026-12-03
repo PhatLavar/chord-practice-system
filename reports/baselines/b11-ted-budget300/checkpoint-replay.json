@@ -1,0 +1,232 @@
+{
+  "local_torch": "2.15.0+cpu",
+  "local_numpy": "2.5.5",
+  "epoch100_weights_bit_identical_to_original_B1": true,
+  "checkpoint_sha256": "4eb7af8ea51889b3ff8626473be6ae9af087e5fd69c0313b737b3d8892f00958",
+  "selected_state_sha256": "e37d678a367741caa826831c94fca16c5649a039706c6f8750665b99c6616278",
+  "selected_epoch": 128,
+  "selected_updates": 1664,
+  "clean_token_ce": {
+    "train": {
+      "loss": 0.3993563207493553,
+      "tokens": 7900,
+      "updates": 0
+    },
+    "validation": {
+      "loss": 1.3153430472390975,
+      "tokens": 1906,
+      "updates": 0
+    }
+  },
+  "validation": {
+    "metrics": {
+      "root": {
+        "correct_seconds": 639.123738675843,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.3496161648836153
+      },
+      "majmin": {
+        "correct_seconds": 483.87818371518625,
+        "eligible_seconds": 1172.5197923621452,
+        "excluded_seconds": 655.5529060505531,
+        "score": 0.4126823162109449
+      },
+      "triads": {
+        "correct_seconds": 483.87818371518625,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.2646930862118313
+      },
+      "tetrads": {
+        "correct_seconds": 421.26664591297475,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.230443058557989
+      }
+    },
+    "quality_tetrads": {
+      "OOV": {
+        "reference_seconds": 662.5498370787355,
+        "eligible_seconds": 662.5498370787355,
+        "correct_seconds": 16.521073044602453
+      },
+      "7": {
+        "reference_seconds": 57.8437837196624,
+        "eligible_seconds": 57.8437837196624,
+        "correct_seconds": 0.0
+      },
+      "X": {
+        "reference_seconds": 7.800453515116601e-05,
+        "eligible_seconds": 0.0,
+        "correct_seconds": 0.0
+      },
+      "hdim7": {
+        "reference_seconds": 67.03639943363558,
+        "eligible_seconds": 67.03639943363558,
+        "correct_seconds": 0.0
+      },
+      "maj7": {
+        "reference_seconds": 92.5657236236035,
+        "eligible_seconds": 92.5657236236035,
+        "correct_seconds": 0.0
+      },
+      "min6": {
+        "reference_seconds": 33.9777447329545,
+        "eligible_seconds": 33.9777447329545,
+        "correct_seconds": 0.0
+      },
+      "maj6": {
+        "reference_seconds": 73.8536472183375,
+        "eligible_seconds": 73.8536472183375,
+        "correct_seconds": 0.0
+      },
+      "min7": {
+        "reference_seconds": 89.06372614063025,
+        "eligible_seconds": 89.06372614063025,
+        "correct_seconds": 3.7324020517297836
+      },
+      "maj": {
+        "reference_seconds": 589.543176765505,
+        "eligible_seconds": 589.543176765505,
+        "correct_seconds": 321.6634045426782
+      },
+      "dim7": {
+        "reference_seconds": 4.033613445378151,
+        "eligible_seconds": 4.033613445378151,
+        "correct_seconds": 0.0
+      },
+      "min": {
+        "reference_seconds": 157.60496824972148,
+        "eligible_seconds": 157.60496824972148,
+        "correct_seconds": 79.34976627396432
+      }
+    },
+    "segmentation_duration_weighted": {
+      "over": 0.9235017354619283,
+      "under": 0.5821331482694458
+    },
+    "validation_recordings": 60,
+    "validation_crops": 100,
+    "forced_stops": 0,
+    "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+  },
+  "validation_score_deltas_vs_cuda": {
+    "root": 0.0,
+    "majmin": 0.0,
+    "triads": 0.0,
+    "tetrads": 0.0
+  },
+  "validation_crop_token_mismatches": [],
+  "scope": "Read-only CPU replay on local native CQT; no optimizer update or reselection. Epoch100 reuses the already verified B1 state after exact tensor identity and input/token checks.",
+  "training": {
+    "metrics": {
+      "root": {
+        "correct_seconds": 3914.1035247747163,
+        "eligible_seconds": 7312.290481632654,
+        "excluded_seconds": 0.00031201814060466404,
+        "score": 0.5352773572940437
+      },
+      "majmin": {
+        "correct_seconds": 3536.3626837565785,
+        "eligible_seconds": 5011.68651022124,
+        "excluded_seconds": 2300.604283429556,
+        "score": 0.7056232820118006
+      },
+      "triads": {
+        "correct_seconds": 3579.2021680318535,
+        "eligible_seconds": 7312.290481632654,
+        "excluded_seconds": 0.00031201814060466404,
+        "score": 0.48947756889886385
+      },
+      "tetrads": {
+        "correct_seconds": 3376.954897377477,
+        "eligible_seconds": 7312.290481632654,
+        "excluded_seconds": 0.00031201814060466404,
+        "score": 0.4618190300097989
+      }
+    },
+    "quality_tetrads": {
+      "OOV": {
+        "reference_seconds": 2336.0159209388066,
+        "eligible_seconds": 2336.0159209388066,
+        "correct_seconds": 20.111331199146328
+      },
+      "maj7": {
+        "reference_seconds": 286.8984563115835,
+        "eligible_seconds": 286.8984563115835,
+        "correct_seconds": 177.5766771524738
+      },
+      "maj": {
+        "reference_seconds": 2754.4075990947717,
+        "eligible_seconds": 2754.4075990947717,
+        "correct_seconds": 2096.088363119092
+      },
+      "X": {
+        "reference_seconds": 0.00031201814060466404,
+        "eligible_seconds": 0.0,
+        "correct_seconds": 0.0
+      },
+      "min7": {
+        "reference_seconds": 300.3887645546801,
+        "eligible_seconds": 300.3887645546801,
+        "correct_seconds": 125.86481657456432
+      },
+      "min": {
+        "reference_seconds": 870.351661365572,
+        "eligible_seconds": 870.351661365572,
+        "correct_seconds": 629.3318909245369
+      },
+      "min6": {
+        "reference_seconds": 2.891566265060241,
+        "eligible_seconds": 2.891566265060241,
+        "correct_seconds": 0.0
+      },
+      "7": {
+        "reference_seconds": 465.6605103706405,
+        "eligible_seconds": 465.6605103706405,
+        "correct_seconds": 271.0322500987713
+      },
+      "hdim7": {
+        "reference_seconds": 78.8749282346242,
+        "eligible_seconds": 78.8749282346242,
+        "correct_seconds": 35.348857255236695
+      },
+      "maj6": {
+        "reference_seconds": 87.61301246276551,
+        "eligible_seconds": 87.61301246276551,
+        "correct_seconds": 14.110084033613445
+      },
+      "sus2": {
+        "reference_seconds": 83.19613199125803,
+        "eligible_seconds": 83.19613199125803,
+        "correct_seconds": 7.490627020038794
+      },
+      "sus4": {
+        "reference_seconds": 41.958316597491844,
+        "eligible_seconds": 41.958316597491844,
+        "correct_seconds": 0.0
+      },
+      "minmaj7": {
+        "reference_seconds": 4.033613445378151,
+        "eligible_seconds": 4.033613445378151,
+        "correct_seconds": 0.0
+      }
+    },
+    "segmentation_duration_weighted": {
+      "over": 0.9526531249011093,
+      "under": 0.7284665452433173
+    },
+    "forced_stops": 0,
+    "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+    "evaluation_partition": "training",
+    "recordings": 240,
+    "crops": 400
+  },
+  "extra_audio_only_features_for_excluded_train_targets": 6,
+  "model_state_unchanged": true,
+  "checkpoint_unchanged": true,
+  "elapsed_seconds": 323.13256419997197,
+  "train_validation_tetrads_gap": 0.2313759714518099,
+  "input_scope": "Matching original audio/labels/recipe; local Torch 2.15 native CQT differs in feature-file bytes from Kaggle Torch 2.11. Exact token/score agreement checked, not bitwise feature reproduction."
+}

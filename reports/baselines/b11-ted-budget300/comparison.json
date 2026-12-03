@@ -1,0 +1,89 @@
+{
+  "seed": 20261119,
+  "epochs": {
+    "original_cap": 100,
+    "new_cap": 300,
+    "selected": 128,
+    "stopped": 138,
+    "reached": [
+      100
+    ],
+    "unreached": [
+      200,
+      300
+    ]
+  },
+  "metrics": {
+    "root": {
+      "original_B1": 0.29948569625297305,
+      "budget_selected": 0.3496161648836153,
+      "delta_percentage_points": 5.013046863064225,
+      "BTC_batch16_same_seed": 0.44127084700459407,
+      "delta_vs_BTC_percentage_points": -9.165468212097878
+    },
+    "majmin": {
+      "original_B1": 0.35214295303229765,
+      "budget_selected": 0.4126823162109449,
+      "delta_percentage_points": 6.053936317864728,
+      "BTC_batch16_same_seed": 0.4950107075809953,
+      "delta_vs_BTC_percentage_points": -8.232839137005039
+    },
+    "triads": {
+      "original_B1": 0.22586333691657895,
+      "budget_selected": 0.2646930862118313,
+      "delta_percentage_points": 3.8829749295252345,
+      "BTC_batch16_same_seed": 0.3193272705115384,
+      "delta_vs_BTC_percentage_points": -5.463418429970712
+    },
+    "tetrads": {
+      "original_B1": 0.19527456584829816,
+      "budget_selected": 0.230443058557989,
+      "delta_percentage_points": 3.516849270969083,
+      "BTC_batch16_same_seed": 0.24084628252172358,
+      "delta_vs_BTC_percentage_points": -1.0403223963734582
+    }
+  },
+  "segmentation": {
+    "original": {
+      "over": 0.9214767237827428,
+      "under": 0.5335571724362621
+    },
+    "budget": {
+      "over": 0.9235017354619283,
+      "under": 0.5821331482694458
+    }
+  },
+  "validation_token_ce": {
+    "original": 1.4182651065454153,
+    "budget": 1.3153430302270688
+  },
+  "clean_training_token_ce": {
+    "original": 0.6480225523815879,
+    "budget": 0.399356325578086
+  },
+  "lr_changes": [
+    {
+      "epoch": 117,
+      "before": 1e-05,
+      "after": 5e-06
+    },
+    {
+      "epoch": 132,
+      "before": 5e-06,
+      "after": 2.5e-06
+    },
+    {
+      "epoch": 136,
+      "before": 2.5e-06,
+      "after": 1.25e-06
+    }
+  ],
+  "scope": "One matched-seed budget path, exact repeated 100-epoch endpoint. Selected checkpoints use CE, not recognition. Milestones are correlated, not independent seeds. BTC differs in front end/loss/OOV/selection; no architecture-only or unseen benchmark claim.",
+  "posthoc_training_tetrads": {
+    "original": 0.34065444466919803,
+    "budget": 0.4618190300097989,
+    "original_gap": 0.14537987882089987,
+    "budget_gap": 0.2313759714518099,
+    "scope": "CPU full training-audio diagnostics, no new training or selection."
+  }
+}
