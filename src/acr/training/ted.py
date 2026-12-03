@@ -30,7 +30,11 @@ def load_settings(path):
         or t["scheduler"]["name"] != "ReduceLROnPlateau"
     ):
         raise ValueError("Unsupported selection/scheduler policy")
-    protocols = {"ted-unknown289-guitarset-screen-v1", "ted-unknown289-guitarset-budget300-v1"}
+    protocols = {
+        "ted-unknown289-guitarset-screen-v1",
+        "ted-unknown289-guitarset-budget300-v1",
+        "ted-unknown289-swd-screen-v1",
+    }
     if cfg["protocol"] not in protocols or cfg["model"]["n_labels"] != 289:
         raise ValueError("Expected the admitted TE-DS B1 protocol")
     if cfg["protocol"] == "ted-unknown289-guitarset-budget300-v1":
@@ -226,7 +230,12 @@ def milestone(model, features, train, index, references, device, output, epoch, 
 def run(cfg, cache, output, device, smoke, stage, profile=None):
     if stage not in ("profile", "train"):
         raise ValueError("Expected profile or train stage")
-    features, index, references, _ = load_cache(cache, cfg, smoke)
+    if cfg["protocol"] == "ted-unknown289-swd-screen-v1":
+        from acr.data.swd_cache import load_cache as load_swd
+
+        features, index, references, _ = load_swd(cache, cfg, smoke)
+    else:
+        features, index, references, _ = load_cache(cache, cfg, smoke)
     expected = identity(cfg, cache, device, smoke)
     if stage == "train":
         if profile is None:
@@ -240,9 +249,9 @@ def run(cfg, cache, output, device, smoke, stage, profile=None):
                 raise ValueError("Training/profile linkage changed")
         return record
     train = [r for r in index if r["partition"] == "train" and r["tokens"] is not None]
-    validation = [r for r in index if r["partition"] == "validation"]
-    if not train or not validation or any(r["tokens"] is None for r in validation):
-        raise ValueError("Incomplete training/validation targets")
+    validation, coverage = validation_targets(index, cfg)
+    if not train:
+        raise ValueError("Incomplete training targets")
     effective = expected["effective"]
     output.mkdir(parents=True)
     record = dict(status="running", identity=expected, kind=stage)
@@ -352,6 +361,7 @@ def run(cfg, cache, output, device, smoke, stage, profile=None):
             selected_validation_token_ce=best,
             selected_state_sha256=state_hash(model),
             profile_manifest_sha256=digest(profile / "run.json"),
+            validation_ce_coverage=coverage,
         )
         if "diagnostics" in cfg:
             result["selected_clean_training_token_ce"] = token_loss(
@@ -369,6 +379,28 @@ def run(cfg, cache, output, device, smoke, stage, profile=None):
     record["peak_cuda_bytes"] = torch.cuda.max_memory_allocated() if device == "cuda" else None
     finish(output, record)
     return complete(output, expected, stage)
+
+
+def validation_targets(index, cfg):
+    """CE needs representable tokens; inference always receives the complete index."""
+    audio = [r for r in index if r["partition"] == "validation"]
+    selected = [r for r in audio if r["tokens"] is not None]
+    if not selected or any(r["feature"] is None for r in audio):
+        raise ValueError("Incomplete validation audio/targets")
+    if len(selected) != len(audio) and (
+        cfg["protocol"] != "ted-unknown289-swd-screen-v1"
+        or cfg["data"].get("validation_ce")
+        != "encodable crops only; all audio for free-running evaluation"
+    ):
+        raise ValueError("Incomplete validation targets without a declared CE subset policy")
+    seconds = sum(r.get("duration", 0.0) for r in audio)
+    return selected, dict(
+        crops=len(selected),
+        audio_crops=len(audio),
+        seconds=sum(r.get("duration", 0.0) for r in selected),
+        audio_seconds=seconds,
+        scope="CE selection only; all validation audio retained for free-running scoring",
+    )
 
 
 if __name__ == "__main__":

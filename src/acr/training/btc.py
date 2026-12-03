@@ -200,7 +200,12 @@ class ValidationPolicy:
 def inputs(cfg, cache, smoke):
     verify_vendor()
     data_config = json.loads(Path(cfg["data_config"]).read_text(encoding="utf-8"))
-    songs, references, metadata = load_cache(cache, data_config, smoke)
+    if data_config.get("corpus") == "swd":
+        from acr.data.swd_cache import load_cache as load_swd
+
+        songs, references, metadata = load_swd(cache, cfg, smoke, family="btc")
+    else:
+        songs, references, metadata = load_cache(cache, data_config, smoke)
     train = {key: song for key, song in songs.items() if metadata["recordings"][key] == "train"}
     validation = {
         key: song for key, song in songs.items() if metadata["recordings"][key] == "validation"

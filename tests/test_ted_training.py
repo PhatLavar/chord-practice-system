@@ -257,6 +257,42 @@ class TEDTraining(unittest.TestCase):
         with self.assertRaises(ValueError):
             merge_timeline([[0, 1], [1.1, 2]], ["C:maj", "C:maj"])
 
+    def test_long_sample_aligned_timeline_snaps_only_roundoff_to_reference_domain(self):
+        frames = 2720768
+        duration = frames / 22050
+        rows = [
+            dict(
+                recording="long",
+                partition="validation",
+                feature=i,
+                crop=i,
+                start=begin / 22050,
+                duration=min(564480, frames - begin) / 22050,
+                tokens=None,
+            )
+            for i, begin in enumerate(range(0, frames, 564480))
+        ]
+        self.assertNotEqual(rows[-1]["start"] + rows[-1]["duration"], duration)
+        features = np.zeros((len(rows), 257, 144), dtype=np.float32)
+        refs = dict(
+            long=dict(duration=duration, events=[dict(time=0.0, duration=duration, value="C:maj")])
+        )
+        generated = dict(
+            tokens=encode_events([(0.0, 1)], 25.6, vocabulary_size=289), forced_stop=False
+        )
+        with tempfile.TemporaryDirectory() as directory, patch(
+            "acr.evaluation.ted.greedy_tokens", return_value=generated
+        ):
+            result = evaluate(None, features, rows, refs, "cpu", Path(directory) / "valid")
+            self.assertEqual(result["validation_crops"], len(rows))
+            self.assertEqual(result["metrics"]["tetrads"]["score"], 1.0)
+            self.assertEqual(result["metrics"]["tetrads"]["eligible_seconds"], duration)
+            rows[-1]["duration"] += 0.001
+            with self.assertRaisesRegex(ValueError, "complete audio"):
+                evaluate(None, features, rows, refs, "cpu", Path(directory) / "invalid")
+        intervals, _ = merge_timeline([[0.0, 25.6], [25.60000000000001, 30.0]], ["C:maj", "G:maj"])
+        self.assertEqual(intervals[0, 1], intervals[1, 0])
+
 
 if __name__ == "__main__":
     unittest.main()

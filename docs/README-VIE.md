@@ -42,7 +42,7 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 [B0.1 kiểm tra dữ liệu cho TE-DS](baselines/B0_1_TE_DS_ADMISSION.md) đã xét toàn bộ 500 crop GuitarSet của split development. Giao diện 289 token có unknown giữ được **99,70% thời lượng train**, so với 20,44% nếu lọc bằng template 288 token, và đã qua kiểm tra audio thật/model gốc. Checkpoint 288 token trước đây vẫn replay đúng. Đường chạy B1 cho event và kết quả đầu tiên đã được ghi bên dưới.
 
-[Kiểm kê SWD](baselines/SWD_CORPUS_ADMISSION.md) đã xác minh 48 cặp audio/annotation thuộc 24 tác phẩm để làm ứng viên corpus thứ hai. Cần hoàn tất split theo tác phẩm, xử lý vùng trống/sai lệch cuối nhãn và admission riêng cho từng model trước khi train từng corpus hoặc kết hợp nhiều corpus.
+[Admission SWD](baselines/SWD_CORPUS_ADMISSION.md) đã cố định split theo tác phẩm và nhãn chi tiết cho 48 cặp audio/annotation. Notebook tiếp theo [b06_swd_fe.ipynb](../notebooks/baselines/b06_swd_fe.ipynb) chạy **cả BTC frame F và TE-DS event E riêng trên SWD**, seed 20261119, fold 0 (38 bản thu train / 10 validation). CE của TE-DS dùng 64 target validation mã hóa được; đánh giá dự đoán tự do vẫn giữ đủ 66 crop audio. Đây chưa phải kết quả five-fold hay multi-corpus.
 
 [B0.2 fitting có unknown](baselines/B0_2_TE_DS_UNKNOWN_FIT.md) đã sinh đúng cả hai chuỗi ở update 70; checkpoint template cũ vẫn replay đúng. Cấu hình và kết quả GPU B1 event đầu tiên đã được ghi bên dưới.
 

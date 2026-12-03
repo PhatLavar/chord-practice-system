@@ -1,0 +1,10 @@
+{
+  "corpus": "swd",
+  "fold": 0,
+  "folds_path": "splits/swd-composition-v1.csv",
+  "sample_rate": 22050,
+  "hop_length": 2048,
+  "n_bins": 144,
+  "bins_per_octave": 24,
+  "fmin": 32.70319566257483
+}

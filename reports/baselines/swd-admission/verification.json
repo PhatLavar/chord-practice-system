@@ -1,0 +1,529 @@
+{
+  "date": "2026-12-04",
+  "status": "Local input, native model and notebook checks; full Kaggle training not run",
+  "base_revision": "f225cfdab93d90c41e23c54540c7bf505f1545a6",
+  "source_sha256_lf": {
+    "src/acr/__init__.py": "94730edc7b35356811e1400b0667bdc2e2ebc1fcce170ca2fdb77a845c1770b2",
+    "src/acr/data/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/data/augmentation.py": "38202ed48e1ad874129c8cc8bfa37b9d25aed903038e2a95cb04ea1776faf746",
+    "src/acr/data/billboard/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/data/billboard/audit.py": "69a2e604d2ddbb328824e0a1bdf021edfaac130804ccc69b2ca0205fb8b1615e",
+    "src/acr/data/billboard/corpus.py": "18f4ed25532d0c1f94330e6e1498eac83a3bd8e60364b747fc090fe6939261a7",
+    "src/acr/data/billboard/prepare.py": "49f7cea25ffb75a9b6a192206bd5409ac1c6f96fcaa9faee4549bba80caf10ec",
+    "src/acr/data/event_tokens.py": "76064b7e8d6b4323dcaa9e29aa8af4f50d206af7051820c3bb8805bf3aeaa714",
+    "src/acr/data/events.py": "d53819d21a5657a14b4bb1f505d129230327f067c40038a471048c55f395deb5",
+    "src/acr/data/guitarset/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/data/guitarset/audit.py": "189eeb8c6859c0c34d227f7cf309faa78dc63bf5e1dc6b997b75ab7b5610e33d",
+    "src/acr/data/guitarset/cqt.py": "37f0985028cd54e9d0be6a168d841fe1f73b419ad1e1f60657cf7ac9d51b9af8",
+    "src/acr/data/guitarset/event_crops.py": "3f7bed9778db923e1c9ba59ff7cdddb424be2d19dbbfa3ff0e7222f100982485",
+    "src/acr/data/guitarset/labels.py": "1aa156e311b2244e15f68ada6d92bdc8de9de95ef6d377687127b135ae095567",
+    "src/acr/data/guitarset/ted_cache.py": "8a2b017f2160df12f3d6b73bf53bb517a164e1fa79a63e8ed1a2ab48089f609c",
+    "src/acr/data/jaah.py": "c2dbe8ed9c931ff57d1e581e101c7c69fe70c5f9700a2252af8165047bd49812",
+    "src/acr/data/swd.py": "fd076b523aa7f20a2b1b8d6feeeb049dc6b9818bc0d79bb08efb38a3070ccb75",
+    "src/acr/data/swd_cache.py": "d4d2352e8c38c264df9c542875bdb86bc22d91b14d9b5dead0a83d303fdb6a34",
+    "src/acr/data/windows.py": "352798ae2a312eef9e86ed304ce85ee053d40cb4b9bdb3db59e85e86e522c4fb",
+    "src/acr/evaluation/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/evaluation/btc.py": "9b18efbc1ca5a3a0bb88ea0a22faa9e27a12e69c39f081cf810c65c431b01053",
+    "src/acr/evaluation/confidence.py": "77aca92e16c0d38ee49c7c2c676b651f04ea0cd4bd27dd5d20b2d6f57c860fe2",
+    "src/acr/evaluation/exposure.py": "421d76c1dbc8b69d5a9c048b49a77cf09dba72d777fc9b04480fa334f855da56",
+    "src/acr/evaluation/frame.py": "bed80f0e6d9cf95574d0d1d5bb761572119fbbef05adfee63e248396d5c3ab58",
+    "src/acr/evaluation/guitarset.py": "197c121ed229b44bbb0e6094a96b24d38fdb88b29b61059104e7bb7c0b0f8e72",
+    "src/acr/evaluation/intervals.py": "332735d7409577ec18dda8336a19ea73232563ddaf6982193acff88e8150f66a",
+    "src/acr/evaluation/ted.py": "f908442b23620cb98d335480b72e92ea80bf310539e7cdfd81e33a2c288a9023",
+    "src/acr/evaluation/training_fit.py": "e7157517f679d44a0932b8c97b69d6b5513cf3c30f269ff8c51c26ec82a1d420",
+    "src/acr/experiments/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/experiments/baselines/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/experiments/baselines/btc_check.py": "c807afe89a73b5f7bbf151a5190b770c617b29374d0b2bac21479a0fbc6a1b3b",
+    "src/acr/experiments/baselines/btc_repeat.py": "05bd29f0c7ae8e41b3bb307c8536777ae8ad52aa5597593e2791afe04b71b2e5",
+    "src/acr/experiments/baselines/ted_admission.py": "f5317249dcea9b8da9d5d41b761cfe73c029c54951da52bab1997eaf51479996",
+    "src/acr/experiments/baselines/ted_check.py": "745b8bb276c160abaffb8128f4fe06b288169b920e73ac2f07dad2810a245c9c",
+    "src/acr/experiments/billboard/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/experiments/billboard/mixtures.py": "4722ad4e7cf7c862a14f22e656166cb20b9562af774545045b761e3ad9603ee2",
+    "src/acr/experiments/billboard/reference.py": "ea98a14147c50ee5fa59265b59ae9b203ab9beb1961920e913ff355e8930aa49",
+    "src/acr/experiments/billboard/repeat_event.py": "17103f51a84c79c6ba59ef19fb661cac67bd61dbb39a5dc1972ddec38b8d8926",
+    "src/acr/experiments/billboard/repeat_frame.py": "b0e985e8ec6a285d45b0e41f45704ad15a6c5f16254906c827fe7c6371b436f7",
+    "src/acr/experiments/guitarset/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/experiments/guitarset/memorization.py": "645744d6d4a65bbfda28db042bb699ddfdb9c901b876f625df3601ec8b6881fc",
+    "src/acr/experiments/guitarset/repeat.py": "54db4f3f59dfbca9838c48042341b814efd6b19436dfdb0742904f812f42a9b9",
+    "src/acr/experiments/jaah/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/experiments/jaah/event.py": "c8e89a663346e593a9c8a3dd2a69b8c6bc0241424eccc23faf5043ba547faac5",
+    "src/acr/experiments/jaah/frame.py": "7438d877e14b15fff065ab51c107ee32686cf8294bc77cabe26c380061cc16d5",
+    "src/acr/experiments/jaah/pairs.py": "788e067d3fd274a779f47d2de582a5c7d49f952a2464c67395f8e078f2af1165",
+    "src/acr/models/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/models/btc.py": "586b6d258cc1ca0d7a9666a8915818681924073dc0f6ba3e5cea24516a265efb",
+    "src/acr/models/components.py": "f6619891daf1d0da8779e091353575de658016a5ae222d0f0fbd1fdd655fb6c6",
+    "src/acr/models/tcn.py": "5b7b019110f2fb6d25bb4d0b599537404f84da902e3fb35cf146f65ed59a89eb",
+    "src/acr/models/ted.py": "b1daa25517511ce411fb0f9ae40e6bd951fd1456d09d11ed0c1d6704b91f2ba0",
+    "src/acr/models/transformer.py": "41f9e2db5bf169657cdbfd61ab34f69d7a2af18973193427b7d34c12bebfb991",
+    "src/acr/provenance.py": "bd48e31ce977c8b45aa4709b9a879747324823c16b4a8ede5b500339379641a0",
+    "src/acr/training/__init__.py": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+    "src/acr/training/btc.py": "b371bccd914a893578575681dfa08fdddda37b8059a90c9c468f345a824764e7",
+    "src/acr/training/event.py": "8cefb835959ec8192668b7738541977b915fc4cddf538a4a6576c5390ce83450",
+    "src/acr/training/frame.py": "8a4cfe70d79bd73ff7cde45551a7164f294d0b13c832e2037ed1120003f1f441",
+    "src/acr/training/guitarset.py": "9546c80df431122a7fed5d70eb9902187d639f2619bafe07deb2ac81c4b9e41d",
+    "src/acr/training/ted.py": "3a0eeaa1a2444e4e639323369aee7cb34eef6fb0d9f31598ac04881025e4df84",
+    "src/acr/vendor/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+    "src/acr/vendor/btc/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+    "src/acr/vendor/btc/btc_model.py": "a0cd0d4bc67ad1174d0306c399324065ea03fd174ad0b1ea6ebbeabd4a40c809",
+    "src/acr/vendor/btc/utils/__init__.py": "9fdecefa7c113d50ab88f4d2eed3186e52aefd985a78036f97bf6fbedabbafea",
+    "src/acr/vendor/btc/utils/transformer_modules.py": "628d6f3a82cd6b464b13807d2eb18d1085b654a94b6918b3b158f10c2f62cd35",
+    "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187"
+  },
+  "checks": {
+    "btc_full_cache": {
+      "recordings": 48,
+      "train_recordings": 38,
+      "validation_recordings": 10,
+      "normalization": {
+        "mean": -5.023375638029556,
+        "std": 1.9604975527908004,
+        "values": 10141488,
+        "fit_partition": "train",
+        "train_ids": [
+          "Schubert_D911-01_HU33",
+          "Schubert_D911-01_SC06",
+          "Schubert_D911-02_HU33",
+          "Schubert_D911-02_SC06",
+          "Schubert_D911-03_HU33",
+          "Schubert_D911-03_SC06",
+          "Schubert_D911-04_HU33",
+          "Schubert_D911-04_SC06",
+          "Schubert_D911-05_HU33",
+          "Schubert_D911-05_SC06",
+          "Schubert_D911-06_HU33",
+          "Schubert_D911-06_SC06",
+          "Schubert_D911-07_HU33",
+          "Schubert_D911-07_SC06",
+          "Schubert_D911-09_HU33",
+          "Schubert_D911-09_SC06",
+          "Schubert_D911-12_HU33",
+          "Schubert_D911-12_SC06",
+          "Schubert_D911-13_HU33",
+          "Schubert_D911-13_SC06",
+          "Schubert_D911-15_HU33",
+          "Schubert_D911-15_SC06",
+          "Schubert_D911-16_HU33",
+          "Schubert_D911-16_SC06",
+          "Schubert_D911-17_HU33",
+          "Schubert_D911-17_SC06",
+          "Schubert_D911-18_HU33",
+          "Schubert_D911-18_SC06",
+          "Schubert_D911-20_HU33",
+          "Schubert_D911-20_SC06",
+          "Schubert_D911-21_HU33",
+          "Schubert_D911-21_SC06",
+          "Schubert_D911-22_HU33",
+          "Schubert_D911-22_SC06",
+          "Schubert_D911-23_HU33",
+          "Schubert_D911-23_SC06",
+          "Schubert_D911-24_HU33",
+          "Schubert_D911-24_SC06"
+        ]
+      },
+      "metadata_sha256": "7fc9e74dfa07dac857b8061eb21038cbf552d624066b766ef5e950425cefc7be"
+    },
+    "btc_smoke-profile": {
+      "complete": true,
+      "run_manifest_sha256": "c561dca4d1857d863f91d26dfa0c1bcd384678cadc55ab35e8f43c5c5a12865a",
+      "initial_state_sha256": "c2750d472f6922ca4ee106b76b0d49dd640512b80ffced88355f3fd5d2be229a"
+    },
+    "btc_smoke": {
+      "complete": true,
+      "run_manifest_sha256": "7baccad3f25097025e5d4792cf93f94ab17d788769e5ffb6ecf3f062458b7f4a",
+      "initial_state_sha256": "c2750d472f6922ca4ee106b76b0d49dd640512b80ffced88355f3fd5d2be229a"
+    },
+    "btc_smoke_metrics": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 23.96,
+          "eligible_seconds": 50.08,
+          "excluded_seconds": 1.12,
+          "score": 0.4784345047923323
+        },
+        "majmin": {
+          "correct_seconds": 5.900000000000006,
+          "eligible_seconds": 50.08,
+          "excluded_seconds": 1.12,
+          "score": 0.1178115015974442
+        },
+        "triads": {
+          "correct_seconds": 5.900000000000006,
+          "eligible_seconds": 50.08,
+          "excluded_seconds": 1.12,
+          "score": 0.1178115015974442
+        },
+        "tetrads": {
+          "correct_seconds": 5.900000000000006,
+          "eligible_seconds": 50.08,
+          "excluded_seconds": 1.12,
+          "score": 0.1178115015974442
+        }
+      },
+      "supported_reference_events": 41,
+      "scored_supported_events": 41,
+      "supported_events_without_frames": 0,
+      "supported_oracle_event_accuracy": 0.12195121951219512,
+      "unknown_supported_event_predictions": 0,
+      "quality_supported_scope": {
+        "N": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj": {
+          "events": 14,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "min": {
+          "events": 21,
+          "correct": 5,
+          "predicted": 41,
+          "recall": 0.23809523809523808,
+          "precision": 0.12195121951219512
+        },
+        "dim": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "aug": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus2": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "sus4": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj6": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "min6": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "7": {
+          "events": 6,
+          "correct": 0,
+          "predicted": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "min7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "maj7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "minmaj7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "hdim7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "dim7": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        },
+        "X": {
+          "events": 0,
+          "correct": 0,
+          "predicted": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask.",
+      "stage": "B1",
+      "model": "BTC",
+      "smoke": true,
+      "seed": 20261119,
+      "best_epoch": 1,
+      "evaluation_partition": "validation_subset_smoke",
+      "optimizer_updates": 4,
+      "parameters": 3036842,
+      "elapsed_seconds": 14.18552720011212,
+      "peak_cuda_allocated": null,
+      "peak_cuda_reserved": null
+    },
+    "ted_full_cache": {
+      "decisions": 340,
+      "features": 325,
+      "geometry": [
+        325,
+        257,
+        144
+      ],
+      "train_encodable": 259,
+      "validation_ce": {
+        "crops": 64,
+        "audio_crops": 66,
+        "seconds": 1532.1367800453515,
+        "audio_seconds": 1583.3367800453516,
+        "scope": "CE selection only; all validation audio retained for free-running scoring"
+      },
+      "unencodable_validation_audio_retained": [
+        {
+          "recording": "Schubert_D911-08_SC06",
+          "crop": 3,
+          "feature": 122
+        },
+        {
+          "recording": "Schubert_D911-19_HU33",
+          "crop": 0,
+          "feature": 246
+        }
+      ],
+      "metadata_sha256": "b509d8a3de09240faab4ecfa7c56e6423ac030c7ab910d5b3a4e457e60d65c01"
+    },
+    "ted_encodable_quality_seconds": {
+      "train": {
+        "X": 121.77913832199543,
+        "min": 1950.6142857142845,
+        "dim7": 142.26000000000008,
+        "min7": 41.90000000000005,
+        "maj": 2124.8534693877464,
+        "hdim7": 177.57999999999996,
+        "7": 1064.1999999999994,
+        "OOV": 490.96000000000004,
+        "dim": 17.66000000000002,
+        "aug": 31.160000000000036,
+        "maj7": 2.9800000000000026,
+        "sus4": 3.860000000000001,
+        "maj6": 0.6000000000000014
+      },
+      "validation": {
+        "X": 28.387800453514693,
+        "min": 480.55591836734686,
+        "maj": 515.2930612244901,
+        "7": 325.5400000000003,
+        "dim7": 30.939999999999987,
+        "hdim7": 27.76000000000003,
+        "OOV": 102.75999999999993,
+        "min7": 8.52000000000001,
+        "dim": 6.980000000000004,
+        "aug": 5.3999999999999915
+      }
+    },
+    "ted_smoke-profile": {
+      "complete": true,
+      "run_manifest_sha256": "a0b4f844b7e396a0a90c5a9713121d9432b1b57e19cc53b9f284bbd564ac38ba",
+      "initial_state_sha256": "9af2773ddc946699a4d8f99e0beccb3080d79067942931092f82619be7a6d156"
+    },
+    "ted_smoke": {
+      "complete": true,
+      "run_manifest_sha256": "0cad4e3ba01fe3ca446ba1942735f19ce2e4504ac04664dee9abd548c328584c",
+      "initial_state_sha256": "9af2773ddc946699a4d8f99e0beccb3080d79067942931092f82619be7a6d156"
+    },
+    "ted_smoke_metrics": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 13.520000000000003,
+          "eligible_seconds": 50.08,
+          "excluded_seconds": 1.12,
+          "score": 0.2699680511182109
+        },
+        "majmin": {
+          "correct_seconds": 4.500000000000004,
+          "eligible_seconds": 50.08,
+          "excluded_seconds": 1.12,
+          "score": 0.08985623003194898
+        },
+        "triads": {
+          "correct_seconds": 4.500000000000004,
+          "eligible_seconds": 50.08,
+          "excluded_seconds": 1.12,
+          "score": 0.08985623003194898
+        },
+        "tetrads": {
+          "correct_seconds": 4.500000000000004,
+          "eligible_seconds": 50.08,
+          "excluded_seconds": 1.12,
+          "score": 0.08985623003194898
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 1.12,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 28.340000000000007,
+          "eligible_seconds": 28.340000000000007,
+          "correct_seconds": 4.500000000000004
+        },
+        "maj": {
+          "reference_seconds": 14.980000000000002,
+          "eligible_seconds": 14.980000000000002,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 6.759999999999996,
+          "eligible_seconds": 6.759999999999996,
+          "correct_seconds": 0.0
+        }
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.99140625,
+        "under": 0.07617187500000006
+      },
+      "validation_recordings": 2,
+      "validation_crops": 2,
+      "forced_stops": 2,
+      "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+      "best_epoch": 2,
+      "epochs": 2,
+      "selected_updates": 2,
+      "total_updates": 2,
+      "selected_validation_token_ce": 5.448778924141221,
+      "selected_state_sha256": "3247cb5b41df6245483674ec1d1469d4710d63bc74cf5cdc0c7cb73eac1933de",
+      "profile_manifest_sha256": "a0b4f844b7e396a0a90c5a9713121d9432b1b57e19cc53b9f284bbd564ac38ba",
+      "validation_ce_coverage": {
+        "crops": 2,
+        "audio_crops": 2,
+        "seconds": 51.2,
+        "audio_seconds": 51.2,
+        "scope": "CE selection only; all validation audio retained for free-running scoring"
+      }
+    },
+    "same_full_canonical_references_for_both_models": true,
+    "notebook_execution": {
+      "path": "notebooks/baselines/b06_swd_fe.ipynb",
+      "executed_code_cells": [
+        2,
+        4
+      ],
+      "scope": "Actual local preparation and CPU smoke cells; setup/remote install and full CUDA cells not executed"
+    },
+    "static": {
+      "notebooks": [
+        "notebooks/baselines/b01_btc_guitarset.ipynb",
+        "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+        "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+        "notebooks/baselines/b04_ted_guitarset.ipynb",
+        "notebooks/baselines/b05_ted_budget300.ipynb",
+        "notebooks/baselines/b06_swd_fe.ipynb",
+        "notebooks/p0/00_data_audit.ipynb",
+        "notebooks/p1/01_teacher_f.ipynb",
+        "notebooks/p1/01b_teacher_f_weighted.ipynb",
+        "notebooks/p1/01c_teacher_f_balanced.ipynb",
+        "notebooks/p1/01d_teacher_f_seed_repeat.ipynb",
+        "notebooks/p1/01e_teacher_f_transformer.ipynb",
+        "notebooks/p2/billboard/02_teacher_e_oracle.ipynb",
+        "notebooks/p2/billboard/02b_teacher_e_natural.ipynb",
+        "notebooks/p2/billboard/02c_teacher_e_seed_repeat.ipynb",
+        "notebooks/p2/billboard/02d_teacher_e_mixture25.ipynb",
+        "notebooks/p2/billboard/02e_teacher_e_mixture25_repeat.ipynb",
+        "notebooks/p2/guitarset/02h_guitarset_cqt_teachers.ipynb",
+        "notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb",
+        "notebooks/p2/guitarset/02j_guitarset_transposition_teachers.ipynb",
+        "notebooks/p2/guitarset/02k_guitarset_transposition_repeats.ipynb",
+        "notebooks/p2/jaah/02f_teacher_e_jaah_pilot.ipynb",
+        "notebooks/p2/jaah/02g_teachers_fe_jaah_pilot.ipynb"
+      ],
+      "code_cells_compile": true,
+      "notebook_cli_modules": [
+        "acr.data.billboard.prepare",
+        "acr.data.guitarset.cqt",
+        "acr.data.guitarset.ted_cache",
+        "acr.data.jaah",
+        "acr.data.swd_cache",
+        "acr.evaluation.frame",
+        "acr.experiments.baselines.btc_repeat",
+        "acr.experiments.billboard.mixtures",
+        "acr.experiments.billboard.repeat_event",
+        "acr.experiments.billboard.repeat_frame",
+        "acr.experiments.guitarset.repeat",
+        "acr.experiments.jaah.event",
+        "acr.experiments.jaah.pairs",
+        "acr.training.btc",
+        "acr.training.event",
+        "acr.training.frame",
+        "acr.training.guitarset",
+        "acr.training.ted"
+      ],
+      "local_documentation_links": 415,
+      "configs_checked": 29
+    },
+    "admission_reproduces_byte_for_byte": true,
+    "full_timeline_inference": {
+      "btc": {
+        "recordings": 48,
+        "validation_recordings": 10,
+        "normalization_train_recordings": 38,
+        "scope": "Untrained weights: full-timeline plumbing only; no recognition performance claim"
+      },
+      "ted": {
+        "audio_crops": 66,
+        "ce_targets": 64,
+        "features": 325,
+        "validation_seconds": 1583.3367800453516,
+        "scope": "Untrained weights, decode budget 8: full-timeline plumbing only; no recognition performance claim"
+      }
+    },
+    "regression_suite": {
+      "tests": 127,
+      "passed": true,
+      "seconds": 47.092,
+      "command": "python -m unittest discover -s tests"
+    },
+    "formatted_notebook_export_and_swd_tests": {
+      "tests": 8,
+      "passed": true,
+      "seconds": 14.74
+    },
+    "notebook_sha256": "d09c3ac26fec06263d11b86401773b6c5355782f262322901a1ca1fe44b36cff"
+  },
+  "limits": [
+    "No CUDA profile or full SWD training performed locally.",
+    "One prescribed development composition fold and one seed, not a five-fold benchmark.",
+    "Exact WAV hash overlap only; no near-duplicate or music-similarity search.",
+    "CE validation subset excludes two unencodable targets; free-running audio evaluation must include them."
+  ]
+}

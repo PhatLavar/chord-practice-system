@@ -19,6 +19,8 @@ def merge_timeline(intervals, labels):
     for (start, end), label in zip(intervals, labels):
         if merged and abs(merged[-1][1] - start) > 1e-8:
             raise ValueError("Predicted crop timeline has a gap/overlap")
+        if merged:
+            start = merged[-1][1]
         if symbols and label == symbols[-1]:
             merged[-1][1] = end
         else:
@@ -60,6 +62,9 @@ def evaluate(model, features, index, references, device, output, max_tokens=512)
         ref = references[rid]
         if abs(estimated[0, 0]) > 1e-8 or abs(estimated[-1, 1] - ref["duration"]) > 1e-8:
             raise ValueError("Prediction does not cover the complete audio")
+        # mir_eval requires exactly equal domains; offset + sample duration can differ by an ulp.
+        estimated[0, 0] = 0.0
+        estimated[-1, 1] = ref["duration"]
         original, symbols = timeline(
             ref["events"], ref["duration"], [event["value"] for event in ref["events"]], "X"
         )
