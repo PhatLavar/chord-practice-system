@@ -1,0 +1,132 @@
+{
+  "notebook": "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+  "config": "configs/baselines/btc-b11-guitarset-batch16.json",
+  "local_run": "runs/b11-btc-batch16-local-check",
+  "actual_notebook_cells_executed": [
+    3,
+    4,
+    6
+  ],
+  "only_cell_amendment": "RUN_TAG redirected to isolated local output; project scope set to local checkout. Remote setup and CUDA cells were not executed.",
+  "cpu_smoke": {
+    "epochs": 2,
+    "global_batch": 5,
+    "microbatch": 2,
+    "selected_epoch": 1,
+    "monitoring_enabled": true,
+    "selected_train_metrics_sealed": true
+  },
+  "full_cache_cpu_profile": {
+    "loss": 5.268888048102094,
+    "loss_sum": 5031.7880859375,
+    "scored_frames": 955,
+    "windows": 16,
+    "microbatches": 1,
+    "status": "passed",
+    "initial_state_sha256": "c2750d472f6922ca4ee106b76b0d49dd640512b80ffced88355f3fd5d2be229a",
+    "microbatch": 16,
+    "selected_windows": [
+      [
+        "00_BN1-129-Eb_comp",
+        108
+      ],
+      [
+        "00_BN1-129-Eb_comp",
+        216
+      ],
+      [
+        "00_BN1-129-Eb_solo",
+        108
+      ],
+      [
+        "00_BN1-129-Eb_solo",
+        216
+      ],
+      [
+        "00_BN1-147-Gb_comp",
+        0
+      ],
+      [
+        "00_BN1-147-Gb_comp",
+        108
+      ],
+      [
+        "00_BN1-147-Gb_solo",
+        0
+      ],
+      [
+        "00_BN1-147-Gb_solo",
+        108
+      ],
+      [
+        "00_BN2-131-B_comp",
+        0
+      ],
+      [
+        "00_BN2-131-B_comp",
+        108
+      ],
+      [
+        "00_BN2-131-B_comp",
+        216
+      ],
+      [
+        "00_BN2-131-B_solo",
+        0
+      ],
+      [
+        "00_BN2-131-B_solo",
+        108
+      ],
+      [
+        "00_BN2-131-B_solo",
+        216
+      ],
+      [
+        "00_BN2-166-Ab_comp",
+        0
+      ],
+      [
+        "00_BN2-166-Ab_comp",
+        108
+      ]
+    ],
+    "seconds": 3.2469879999989644,
+    "peak_cuda_allocated": null,
+    "peak_cuda_reserved": null,
+    "scope": "One real training microbatch including Adam state allocation. No validation inference; full screening starts in a separate process from fresh weights/RNG."
+  },
+  "profile_and_smoke_initial_state_match": true,
+  "archive_integrity_verified": true,
+  "archive_members": 23,
+  "elapsed_seconds": 76.07258339994587,
+  "limits": [
+    "No B1.1 CUDA profiling or full-source training was executed.",
+    "CPU smoke overrides global/microbatch to 5/2; the independent full-cache CPU profile exercises one real 16-window update.",
+    "No candidate validation improvement, seed-repeat result or second-corpus admission is claimed."
+  ],
+  "notebook_formatting_preserves_executed_ast": true,
+  "static_validation": {
+    "notebooks": 19,
+    "code_cells_compile": true,
+    "notebook_cli_modules": 14,
+    "local_documentation_links": 284,
+    "configs_checked": 22
+  },
+  "owned_python_formatting_checked": true,
+  "source_hashes_match_final_source": true,
+  "environment": {
+    "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "mir_eval": "0.8.2"
+  },
+  "full_test_suite": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests",
+    "passed": 90,
+    "seconds": 39.728
+  },
+  "notebook_setup_scope": "Every editable-install setup cell is exercised in an isolated stubbed kernel fixture; real remote pip/Git/CUDA setup is not part of that fixture.",
+  "comparison_cell_fixture_verified": true,
+  "training_monitoring_rng_and_trajectory_regression_passed": true
+}

@@ -1,0 +1,302 @@
+{
+  "archive": "runs/imports/b1-btc-guitarset-results.zip",
+  "archive_sha256": "af0bb3d2c0af58c3355e6e9b0bfeb1e07dcc260f9908b88678844b4dc4bf7b20",
+  "run": "runs/b1-btc-guitarset-seed20261119",
+  "git_revision": "ce1c0d3971a6263aa729ca43a4873d90d62174b1",
+  "sealed_artifacts_verified": {
+    "profile": 3,
+    "screening": 128,
+    "smoke": 12
+  },
+  "source_files_lf_sha256_verified": 57,
+  "profile_identity_and_initialization_match": true,
+  "configuration_matches_protocol": true,
+  "history_policy_replayed": true,
+  "checkpoint_metadata_verified": true,
+  "train_recordings": 240,
+  "validation_recordings": 60,
+  "outer_test_records_loaded": 0,
+  "training_windows_per_epoch": 740,
+  "supervised_frames_per_epoch": 53702,
+  "global_batches_per_epoch": 6,
+  "epochs": 55,
+  "best_epoch": 45,
+  "checkpoint_optimizer_updates": 270,
+  "total_optimizer_updates": 330,
+  "stopped_by": "patience_10",
+  "gpu": {
+    "type": "cuda",
+    "name": "Tesla T4",
+    "total_memory": 15636037632,
+    "cuda": "13.0",
+    "cudnn": 92700
+  },
+  "profile": {
+    "loss": 5.291186395615183,
+    "loss_sum": 5053.0830078125,
+    "scored_frames": 955,
+    "windows": 16,
+    "microbatches": 1,
+    "status": "passed",
+    "initial_state_sha256": "af43a65ff2bb80ec35ef7934da662cf6f6f7ebc22f9df813cde8d704a0a8c5b5",
+    "microbatch": 16,
+    "selected_windows": [
+      [
+        "00_BN1-129-Eb_comp",
+        108
+      ],
+      [
+        "00_BN1-129-Eb_comp",
+        216
+      ],
+      [
+        "00_BN1-129-Eb_solo",
+        108
+      ],
+      [
+        "00_BN1-129-Eb_solo",
+        216
+      ],
+      [
+        "00_BN1-147-Gb_comp",
+        0
+      ],
+      [
+        "00_BN1-147-Gb_comp",
+        108
+      ],
+      [
+        "00_BN1-147-Gb_solo",
+        0
+      ],
+      [
+        "00_BN1-147-Gb_solo",
+        108
+      ],
+      [
+        "00_BN2-131-B_comp",
+        0
+      ],
+      [
+        "00_BN2-131-B_comp",
+        108
+      ],
+      [
+        "00_BN2-131-B_comp",
+        216
+      ],
+      [
+        "00_BN2-131-B_solo",
+        0
+      ],
+      [
+        "00_BN2-131-B_solo",
+        108
+      ],
+      [
+        "00_BN2-131-B_solo",
+        216
+      ],
+      [
+        "00_BN2-166-Ab_comp",
+        0
+      ],
+      [
+        "00_BN2-166-Ab_comp",
+        108
+      ]
+    ],
+    "seconds": 3.3616343039999492,
+    "peak_cuda_allocated": 382465024,
+    "peak_cuda_reserved": 450887680,
+    "scope": "One real training microbatch including Adam state allocation. No validation inference; full screening starts in a separate process from fresh weights/RNG."
+  },
+  "metrics": {
+    "metrics": {
+      "root": {
+        "correct_seconds": 601.3236975782081,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.3289386268713698
+      },
+      "majmin": {
+        "correct_seconds": 425.5117856997769,
+        "eligible_seconds": 1172.5197923621452,
+        "excluded_seconds": 655.5529060505531,
+        "score": 0.3629037125612572
+      },
+      "triads": {
+        "correct_seconds": 425.5117856997769,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.23276525284032246
+      },
+      "tetrads": {
+        "correct_seconds": 326.9868481561752,
+        "eligible_seconds": 1828.0726204081632,
+        "excluded_seconds": 7.800453515116601e-05,
+        "score": 0.1788697256912951
+      }
+    },
+    "supported_reference_events": 434,
+    "scored_supported_events": 434,
+    "supported_events_without_frames": 0,
+    "supported_oracle_event_accuracy": 0.2073732718894009,
+    "unknown_supported_event_predictions": 0,
+    "quality_supported_scope": {
+      "N": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "maj": {
+        "events": 194,
+        "correct": 83,
+        "predicted": 388,
+        "recall": 0.42783505154639173,
+        "precision": 0.21391752577319587
+      },
+      "min": {
+        "events": 58,
+        "correct": 7,
+        "predicted": 40,
+        "recall": 0.1206896551724138,
+        "precision": 0.175
+      },
+      "dim": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "aug": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "sus2": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "sus4": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "maj6": {
+        "events": 22,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "min6": {
+        "events": 12,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "7": {
+        "events": 26,
+        "correct": 0,
+        "predicted": 2,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "min7": {
+        "events": 36,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "maj7": {
+        "events": 52,
+        "correct": 0,
+        "predicted": 4,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "minmaj7": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      },
+      "hdim7": {
+        "events": 32,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "dim7": {
+        "events": 2,
+        "correct": 0,
+        "predicted": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "X": {
+        "events": 0,
+        "correct": 0,
+        "predicted": 0,
+        "recall": null,
+        "precision": null
+      }
+    },
+    "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask.",
+    "stage": "B1",
+    "model": "BTC",
+    "smoke": false,
+    "seed": 20261119,
+    "best_epoch": 45,
+    "evaluation_partition": "validation",
+    "optimizer_updates": 330,
+    "parameters": 3036842,
+    "elapsed_seconds": 450.005022166,
+    "peak_cuda_allocated": 463837184,
+    "peak_cuda_reserved": 503316480
+  },
+  "local_cache_note": "Same raw source/audio hashes, config, roles and semantic annotations. Cache byte hashes differ across environments; exact remote feature equality is not claimed.",
+  "local_normalization_absolute_difference": {
+    "mean": 2.1998152632818346e-08,
+    "std": 1.2353826761568598e-07
+  },
+  "historical_tcn_same_train_validation_ids_and_references": true,
+  "focused_tests": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -p 'test_btc*.py'",
+    "passed": 14
+  },
+  "static_validation": {
+    "notebooks": 18,
+    "code_cells_compile": true,
+    "notebook_cli_modules": 14,
+    "local_documentation_links": 270,
+    "configs_checked": 21
+  },
+  "derived_reports": [
+    "diagnostics.json",
+    "label-coverage.json",
+    "checkpoint-replay.json"
+  ],
+  "validation_argmax_replay_matches": true,
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "mir_eval": "0.8.2"
+  }
+}

@@ -2,6 +2,7 @@ import copy
 import ast
 import json
 from pathlib import Path
+import random
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -17,6 +18,7 @@ from acr.models.btc import btc_symbols, project_to_btc
 from acr.training.btc import (
     ValidationPolicy,
     finish,
+    load_settings,
     optimizer_step,
     validate_complete,
     write_json,
@@ -25,6 +27,99 @@ from acr.training.btc import (
 
 
 class BTCTraining(unittest.TestCase):
+    def test_batch16_config_changes_only_batch_and_monitoring_metadata(self):
+        baseline = load_settings(Path("configs/baselines/btc-b1-guitarset.json"))
+        candidate = load_settings(Path("configs/baselines/btc-b11-guitarset-batch16.json"))
+        expected = copy.deepcopy(baseline)
+        expected["training"]["global_batch"] = 16
+        expected["track_training_metrics"] = True
+        expected["protocol"] = "btc-guitarset-player-batch16-v1"
+        self.assertEqual(candidate, expected)
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.json"
+            write_json(path, dict(candidate, track_training_metrics="yes"))
+            with self.assertRaisesRegex(ValueError, "boolean track_training_metrics"):
+                load_settings(path)
+
+    def test_train_monitoring_preserves_learning_trajectory_and_rng(self):
+        features = np.linspace(-1, 1, 216 * 144, dtype=np.float32).reshape(216, 144)
+        song = dict(x=features, times=np.arange(216) * 0.1, y=np.ones(216, dtype=np.int64))
+        training = {name: song for name in ("train-a", "train-b")}
+        validation = {"validation": song}
+        references = {
+            name: dict(duration=21.6, events=[dict(time=0.0, duration=21.6, value="C:maj")])
+            for name in (*training, *validation)
+        }
+        cfg = load_settings(Path("configs/baselines/btc-b11-guitarset-batch16.json"))
+        outcomes = []
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for monitor in (False, True):
+                config = root / f"config-{monitor}.json"
+                output = root / str(monitor)
+                write_json(config, dict(cfg, track_training_metrics=monitor))
+                with (
+                    patch(
+                        "acr.training.btc.inputs",
+                        return_value=(training, validation, references, {}),
+                    ),
+                    patch("acr.training.btc.identity", return_value={}),
+                    patch("builtins.print"),
+                    patch(
+                        "acr.training.btc.BTCFrame",
+                        side_effect=lambda _: nn.Sequential(
+                            nn.Conv1d(144, 170, 1), nn.Dropout(0.3)
+                        ),
+                    ),
+                ):
+                    train(root / "cache", config, output, "cpu", smoke=True)
+
+                outcomes.append(
+                    dict(
+                        checkpoint=torch.load(output / "best.pt", weights_only=True),
+                        history=json.loads((output / "history.json").read_text()),
+                        metrics=json.loads((output / "metrics.json").read_text()),
+                        torch_rng=torch.get_rng_state().clone(),
+                        numpy_rng=np.random.get_state(),
+                        python_rng=random.getstate(),
+                    )
+                )
+                self.assertEqual((output / "training_metrics.json").exists(), monitor)
+                if monitor:
+                    fitted = json.loads((output / "training_metrics.json").read_text())
+                    self.assertEqual(fitted["evaluation_partition"], "training_subset_smoke")
+                    self.assertEqual(fitted["best_epoch"], outcomes[-1]["checkpoint"]["epoch"])
+                    self.assertEqual(
+                        fitted["optimizer_updates"], outcomes[-1]["checkpoint"]["optimizer_updates"]
+                    )
+                    self.assertIn(
+                        "training_metrics.json",
+                        json.loads((output / "run.json").read_text())["artifact_sha256"],
+                    )
+
+        control, monitored = outcomes
+        for first, second in zip(control["history"], monitored["history"]):
+            self.assertNotIn("training", first)
+            self.assertIn("training", second)
+            self.assertGreaterEqual(second["training_evaluation_seconds"], 0)
+            self.assertEqual(
+                first,
+                {
+                    key: value
+                    for key, value in second.items()
+                    if key not in ("training", "training_evaluation_seconds")
+                },
+            )
+        self.assertEqual(control["checkpoint"]["epoch"], monitored["checkpoint"]["epoch"])
+        for name, value in control["checkpoint"]["state_dict"].items():
+            torch.testing.assert_close(
+                value, monitored["checkpoint"]["state_dict"][name], rtol=0, atol=0
+            )
+        torch.testing.assert_close(control["torch_rng"], monitored["torch_rng"], rtol=0, atol=0)
+        np.testing.assert_equal(control["numpy_rng"], monitored["numpy_rng"])
+        self.assertEqual(control["python_rng"], monitored["python_rng"])
+
     def test_accumulated_update_matches_global_valid_frame_loss(self):
         torch.manual_seed(7)
         model = nn.Conv1d(2, 170, 1).double()
@@ -184,9 +279,64 @@ class BTCTraining(unittest.TestCase):
                     )
 
     def test_notebook_passes_profile_and_separates_smoke_from_screening(self):
+        for name in ("b01_btc_guitarset.ipynb", "b02_btc_guitarset_batch16.ipynb"):
+            with self.subTest(notebook=name):
+                self.check_notebook(Path("notebooks/baselines") / name)
+
+    def test_batch16_notebook_comparison_keeps_selected_and_total_budgets_distinct(self):
         notebook = json.loads(
-            Path("notebooks/baselines/b01_btc_guitarset.ipynb").read_text(encoding="utf-8")
+            Path("notebooks/baselines/b02_btc_guitarset_batch16.ipynb").read_text(encoding="utf-8")
         )
+        source = next(
+            "".join(cell["source"])
+            for cell in notebook["cells"]
+            if cell["cell_type"] == "code" and "control_archive_sha256" in "".join(cell["source"])
+        )
+        control = json.loads(
+            Path("reports/baselines/b1-btc-guitarset/verification.json").read_text()
+        )
+        result = copy.deepcopy(control["metrics"])
+        result["optimizer_updates"] = 94
+        for values in result["metrics"].values():
+            values["score"] += 0.01
+        fitted = dict(
+            optimizer_updates=47,
+            elapsed_seconds=0.2,
+            metrics={name: dict(score=0.5) for name in result["metrics"]},
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            experiment = Path(directory)
+            (experiment / "screening").mkdir()
+            write_json(
+                experiment / "screening/run.json",
+                dict(
+                    identity=dict(control["environment"], git_revision="fixture-candidate"),
+                    initial_state_sha256=control["profile"]["initial_state_sha256"],
+                ),
+            )
+            scope = dict(
+                Path=Path,
+                json=json,
+                experiment=experiment,
+                result=result,
+                fitted=fitted,
+                history=[dict(training_windows=740, training_evaluation_seconds=1.0)],
+            )
+            with patch("builtins.print"):
+                exec(compile(source, "b11-comparison-fixture", "exec"), scope)
+            report = json.loads((experiment / "comparison.json").read_text())
+        self.assertEqual(report["candidate_selected_updates"], 47)
+        self.assertEqual(report["candidate_total_updates"], 94)
+        self.assertEqual(report["candidate_total_window_presentations"], 740)
+        self.assertAlmostEqual(report["candidate_train_monitor_seconds"], 1.2)
+        self.assertTrue(report["initial_weights_match_control"])
+        self.assertTrue(all(report["environment_matches_control"].values()))
+        for values in report["metrics"].values():
+            self.assertAlmostEqual(values["delta_percentage_points"], 1.0)
+            self.assertEqual(values["batch16_selected_train"], 0.5)
+
+    def check_notebook(self, path):
+        notebook = json.loads(path.read_text(encoding="utf-8"))
         stages = [
             node.args[0].value
             for cell in notebook["cells"]

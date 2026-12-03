@@ -1,6 +1,8 @@
 # Running B1 BTC on GuitarSet
 
-Prepared on 3 December 2026. Trainer, evaluation and notebook are implemented and checked locally on CPU. CUDA profiling and full screening have not been executed here. This is a single-seed GuitarSet development experiment under the [frozen protocol](B1_BTC_PROTOCOL.md), not a published benchmark reproduction or an established teacher upgrade.
+Prepared on 3 December 2026. Trainer, evaluation and notebook are checked locally on CPU; the returned Kaggle T4 profile and first screening are now independently verified. Read the [B1 results](B1_BTC_RESULTS.md): selected epoch 45, validation Tetrads 17.89%, below the historical TCN control. This is a single-seed GuitarSet development experiment under the [frozen protocol](B1_BTC_PROTOCOL.md), not a published benchmark reproduction or an established teacher upgrade.
+
+For the next batch-size diagnostic, use the separate [B1.1 protocol and b02 instructions](B1_1_BTC_OPTIMIZATION.md). This page and b01 retain the original batch-128 condition. New trainer source intentionally invalidates reuse of older sealed stages; preserve those runs and choose a fresh tag when rerunning under new source.
 
 ## Entry points
 
@@ -94,4 +96,4 @@ The default config is configs/baselines/btc-b1-guitarset.json. Use --config for 
 
 Actual notebook configuration/data/CPU-smoke cells were executed locally with only RUN_TAG and project location redirected. The full BTC completed its short training, raw-timeline scoring, earliest-tie selection, selected-checkpoint reload and artifact writing. An independent CPU profile of 16 real full-cache training windows covered 955 supervised frames with finite loss/gradients. Profile and fresh smoke initialization hashes matched. Completed-stage reuse, archive integrity and tests are recorded in [local verification](../../reports/baselines/b1-btc-local-check/verification.json).
 
-This proves the exercised CPU path and orchestration. Remote clone/install, Kaggle session behavior, CUDA/cuDNN execution, VRAM fit, GPU throughput, the 100-epoch budget and full screening performance remain unverified. The first GPU-profile cell is an execution gate, not a claim those measurements already exist. TE-DS corpus/crop admission and a second raw-audio source remain separate ongoing work.
+That local proof alone did not establish remote setup or CUDA behavior. The subsequently returned `b1-btc-guitarset-results.zip` now supplies verified T4 profile/screening evidence under revision ce1c0d3: 55 epochs, 330 updates, approximately 7.50 minutes and 442.35 MiB peak allocated CUDA memory. Its 60 validation predictions were rescored and the selected checkpoint was replayed on CPU. See the [results and interpretation](B1_BTC_RESULTS.md) before planning another run. Other GPU environments, the unexhausted 100-epoch limit, seed repeats and amended conditions remain untested. TE-DS corpus/crop admission and a second raw-audio source remain separate ongoing work.

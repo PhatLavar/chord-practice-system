@@ -1,6 +1,6 @@
 # B1 BTC on GuitarSet: first screening protocol
 
-Prespecified on 3 December 2026, before observing a BTC validation score. Trainer/notebook are now implemented under this protocol and have passed local CPU checks. GPU profiling and full screening remain unexecuted. Follow [B1 BTC instructions](B1_BTC_INSTRUCTION.md). This condition is a **GuitarSet adaptation of the author BTC architecture**, not a reproduction of the published commercial-audio benchmark.
+Prespecified on 3 December 2026, before observing a BTC validation score. The first Kaggle T4 profile and single-seed screening have now been returned and independently verified: validation Tetrads 17.89%, selected epoch 45. See [verified results and limitations](B1_BTC_RESULTS.md) and [B1 BTC instructions](B1_BTC_INSTRUCTION.md). The frozen experiment rules below are unchanged. This condition is a **GuitarSet adaptation of the author BTC architecture**, not a reproduction of the published commercial-audio benchmark.
 
 ## Scientific question and fixed inputs
 
@@ -38,7 +38,7 @@ The source anchor is [run_config.yaml](https://github.com/jayg996/BTC-ISMIR19/bl
 
 The author's scheduler monitors frame accuracy; this adaptation monitors the declared primary Tetrads. The historical TCN's 30 epochs, batch 16 and different learning rate are not transplanted and called faithful BTC training. The final short global batch uses its actual number of scored frames, without rescaling it as though 128 full windows were present.
 
-Before a full run, profile one real training microbatch forward/backward on the selected Kaggle GPU and check finite gradients/loss plus peak memory. No GPU fit or throughput has been measured here. Reset model, optimizer and RNG after profiling so those updates cannot leak into the recorded initialization. If microbatch size must change, retain global-batch semantics and record the amendment before validation screening; do not silently change the recipe after seeing scores.
+Before a full run, profile one real training microbatch forward/backward on the selected Kaggle GPU and check finite gradients/loss plus peak memory. No GPU measurements existed at protocol freeze; the first returned T4 measurements are recorded in the results report. Reset model, optimizer and RNG after profiling so those updates cannot leak into the recorded initialization. If microbatch size must change, retain global-batch semantics and record the amendment before validation screening; do not silently change the recipe after seeing scores.
 
 ## Evaluation and comparisons
 
@@ -50,6 +50,6 @@ The verified F-natural TCN results are historical context on this input/split, n
 
 ## Launch and multi-corpus boundary
 
-The implemented path uses src/acr/training/btc.py and [b01_btc_guitarset.ipynb](../../notebooks/baselines/b01_btc_guitarset.ipynb), with data validation, CPU smoke, a required matching profile, one-seed screening and artifact export. Local checks exercise the CPU path; the CUDA execution gate and full screening still need to run on Kaggle. Do not reuse or overwrite the P2 notebooks/runs for this experiment.
+The implemented path uses src/acr/training/btc.py and [b01_btc_guitarset.ipynb](../../notebooks/baselines/b01_btc_guitarset.ipynb), with data validation, CPU smoke, a required matching profile, one-seed screening and artifact export. Local CPU checks and the returned Kaggle CUDA screening are verified. The first screening stopped at epoch 55 by the declared patience rule; matched repeats and an amended optimization condition have not run. Do not reuse or overwrite the P2 notebooks/runs for this experiment.
 
 GuitarSet remains the only admitted raw-audio corpus. Keep auditing a second matched audio/annotation source alongside B1, then execute the per-source/cross-source/A+B matrix already specified in Stage B. Do not reshape the existing Billboard/JAAH chroma into CQT or silently mix incompatible feature recipes. No second raw-audio source is claimed to have been admitted by this protocol.

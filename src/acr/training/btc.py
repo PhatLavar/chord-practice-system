@@ -39,6 +39,8 @@ def load_settings(path):
         raise ValueError("Invalid learning-rate policy")
     if cfg["stage"] != "B1" or cfg["model"]["timestep"] != 108:
         raise ValueError("Expected the BTC B1 protocol")
+    if type(cfg.get("track_training_metrics", False)) is not bool:
+        raise ValueError("Expected a boolean track_training_metrics setting")
     return cfg
 
 
@@ -356,21 +358,24 @@ def train(cache, config, output, device, smoke=False, profile_path=None):
                 best_epoch=policy.best_epoch,
                 stale_epochs=policy.stale,
             )
+            if cfg.get("track_training_metrics", False):
+                evaluation_started = time.perf_counter()
+                row["training"] = evaluate(model, training, references)
+                row["training_evaluation_seconds"] = time.perf_counter() - evaluation_started
+
             history.append(row)
             write_json(output / "history.json", history)
-            print(
-                json.dumps(
-                    dict(
-                        epoch=epoch,
-                        loss=row["loss"],
-                        validation_tetrads=primary,
-                        best_epoch=policy.best_epoch,
-                        optimizer_updates=updates,
-                        lr_next=row["lr_next"],
-                    )
-                ),
-                flush=True,
+            progress = dict(
+                epoch=epoch,
+                loss=row["loss"],
+                validation_tetrads=primary,
+                best_epoch=policy.best_epoch,
+                optimizer_updates=updates,
+                lr_next=row["lr_next"],
             )
+            if "training" in row:
+                progress["training_tetrads"] = row["training"]["metrics"]["tetrads"]["score"]
+            print(json.dumps(progress), flush=True)
             if decision["improved"]:
                 torch.save(
                     dict(
@@ -395,6 +400,17 @@ def train(cache, config, output, device, smoke=False, profile_path=None):
             final["metrics"]["tetrads"]["score"], policy.best, rel_tol=0, abs_tol=1e-12
         ):
             raise ValueError("Checkpoint reload did not reproduce selected Tetrads")
+        if cfg.get("track_training_metrics", False):
+            evaluation_started = time.perf_counter()
+            fitted = evaluate(model, training, references)
+            fitted.update(
+                evaluation_partition="training_subset_smoke" if smoke else "training",
+                best_epoch=checkpoint["epoch"],
+                optimizer_updates=checkpoint["optimizer_updates"],
+                elapsed_seconds=time.perf_counter() - evaluation_started,
+            )
+            write_json(output / "training_metrics.json", fitted)
+
         final.update(
             stage="B1",
             model="BTC",

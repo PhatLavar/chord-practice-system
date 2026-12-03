@@ -1,0 +1,87 @@
+{
+  "validation_recordings": 60,
+  "validation_frames": 19714,
+  "all_logits_finite": true,
+  "argmax_mapping_and_lab_verified": true,
+  "timestamps_and_reference_arrays_exactly_match_local_cache": true,
+  "metrics_recomputed": {
+    "root": {
+      "correct_seconds": 601.3236975782081,
+      "eligible_seconds": 1828.0726204081632,
+      "excluded_seconds": 7.800453515116601e-05,
+      "score": 0.3289386268713698
+    },
+    "majmin": {
+      "correct_seconds": 425.5117856997769,
+      "eligible_seconds": 1172.5197923621452,
+      "excluded_seconds": 655.5529060505531,
+      "score": 0.3629037125612572
+    },
+    "triads": {
+      "correct_seconds": 425.5117856997769,
+      "eligible_seconds": 1828.0726204081632,
+      "excluded_seconds": 7.800453515116601e-05,
+      "score": 0.23276525284032246
+    },
+    "tetrads": {
+      "correct_seconds": 326.9868481561752,
+      "eligible_seconds": 1828.0726204081632,
+      "excluded_seconds": 7.800453515116601e-05,
+      "score": 0.1788697256912951
+    }
+  },
+  "maximum_per_song_seconds_difference": 0.0,
+  "oracle_events": 434,
+  "oracle_correct": 90,
+  "oracle_accuracy": 0.2073732718894009,
+  "oracle_csv_and_quality_counts_recomputed": true,
+  "predicted_frame_quality_counts": {
+    "maj": 17096,
+    "maj7": 421,
+    "min": 2005,
+    "7": 184,
+    "min7": 8
+  },
+  "predicted_frame_quality_seconds": {
+    "maj": 1585.7042630391204,
+    "maj7": 38.94494331065782,
+    "min": 185.5905668934178,
+    "7": 17.08988662131521,
+    "min7": 0.7430385487528366
+  },
+  "reference_frame_quality_counts": {
+    "ignored": 7136,
+    "7": 618,
+    "hdim7": 724,
+    "maj7": 1004,
+    "min6": 368,
+    "maj6": 798,
+    "min7": 964,
+    "maj": 6354,
+    "min": 1704,
+    "dim7": 44
+  },
+  "historical_tcn_comparison": {
+    "root": {
+      "historical_tcn": 0.4831199291558134,
+      "btc": 0.3289386268713698,
+      "delta_percentage_points": -15.41813022844436
+    },
+    "majmin": {
+      "historical_tcn": 0.4787562935332766,
+      "btc": 0.3629037125612572,
+      "delta_percentage_points": -11.585258097201939
+    },
+    "triads": {
+      "historical_tcn": 0.3082920991432675,
+      "btc": 0.23276525284032246,
+      "delta_percentage_points": -7.552684630294504
+    },
+    "tetrads": {
+      "historical_tcn": 0.24448499922341838,
+      "btc": 0.1788697256912951,
+      "delta_percentage_points": -6.561527353212327
+    }
+  },
+  "historical_tcn_comparison_scope": "Same seed, recording split, CQT recipe and metric denominators; different architecture, loss, context, optimizer and training budget. Descriptive only, not matched-compute."
+}
