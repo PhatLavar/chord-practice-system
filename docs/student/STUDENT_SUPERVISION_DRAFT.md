@@ -1,0 +1,133 @@
+# Student supervision and knowledge distillation: research draft
+
+Draft dated **5 December 2026**. [Vietnamese companion](STUDENT_SUPERVISION_DRAFT-VIE.md). **Documentation only: no student implementation, training, transfer-label export or executable experiment protocol is introduced.** Implementation remains after the supervisor presentation. Proposed choices below must be reviewed and frozen in a separate protocol before running.
+
+## 1. Idea and testable questions
+
+Train one compact frame recognizer that can run independently of the two teachers. Use the frozen frame teacher F as the first knowledge source, then test whether event teacher E helps select useful **partial** supervision where complete-chord agreement would reject everything.
+
+Two questions must remain separate:
+
+1. Does ordinary soft KD from F improve the compact student relative to the same student trained with human labels alone?
+2. Does component agreement improve student learning relative to F-only supervision and whole-chord agreement, with student architecture, loss form and training budget held fixed?
+
+The second question tests teacher-guided **selection**. An agreed component has the same value as F's component, so E filters F's targets; this policy does not transfer E-only corrections where F is wrong. Reliability-weighted disagreement/routing remains a separate, parked alternative.
+
+## 2. Evidence inherited from the teacher stage
+
+Freeze the [existing mixture-B pair](../../configs/baselines/component-agreement.json); b10's recognition-selected E is exactly the same state as the earlier CE-selected E. Do not search other source/budget/seed combinations for a favorable pair. [Final teacher report](../baselines/teacher-review/TEACHER_F_E_REPORT.md)
+
+- F/E mixture-B GuitarSet/SWD Tetrads is 23.44/48.57% and 8.33/16.46%, respectively. E is not uniformly stronger than F.
+- GuitarSet Triad-type component agreement increases eligible coverage from 12.65% to 21.82%, with precision decreasing 97.06%→93.32%. This is a supervision tradeoff, not a student gain.
+- E emits X over 76.70% of GuitarSet audio. Accepted Extension is overwhelmingly `none`; rare complete-chord correct acceptance is zero in the fixed analysis.
+- Agreement masks are measured on exposed development validation. Those predictions must never be used as student training labels. Fresh **train-only** teacher predictions would be required.
+
+These findings motivate a narrow pilot, not a claim that selective supervision will succeed. [Agreement evidence](../baselines/B3_COMPONENT_AGREEMENT.md), [E diagnosis](../baselines/TE_DS_MIXTURE_UNKNOWN_DIAGNOSTIC.md)
+
+## 3. Proposed student architecture
+
+First candidate: a **smaller BTC frame model**, reusing the pinned implementation and [existing adapter](../../src/acr/models/btc.py), rather than inventing another model family. Proposed starting dimensions: four bidirectional blocks, hidden/key/value/feed-forward widths 64, four attention heads per directional branch, 144-bin CQT and 108-frame windows. Retain a flat 170-class readout with the same symbolic vocabulary as F, including X/N. These dimensions are a draft, not an implemented or profiled configuration.
+
+All student arms use the same architecture and fresh initialization. Do not initialize one arm from F and another randomly. Reuse F's front end and frozen training-only mixture normalizer for the compression pilot, so data representation does not change with supervision. Record trainable/active parameter counts, memory and measured inference cost; fewer configured layers alone is not a measured deployment improvement. The bidirectional/windowed candidate is an offline recognizer, not a demonstrated streaming system.
+
+Derive Root/Triad/Extension probabilities by summing the student's complete-chord probabilities over the classes sharing a component. This permits partial-label losses without adding different heads/capacity between conditions and preserves valid complete output combinations. It is a proposed training adaptation; the existing historical factor-head loss is not already a drop-in implementation. No Bass/ninth/eleventh/thirteenth expansion is included.
+
+## 4. Two data tracks, with different claims
+
+| Track | Teacher label access | Student supervision | Claim it can test |
+|---|---|---|---|
+| A: compression/transfer pilot | Existing teachers trained on the admitted training labels | Same training recordings; human CE plus optional teacher objectives | Knowledge transfer/regularization and compact-model tradeoffs |
+| B: later label-budget/SSL study | Teachers trained only on a prespecified labeled subset L | Human supervision on L; teacher supervision on separate U inside parent train | Whether unlabeled audio helps at a fixed human-label budget |
+
+**Start with A**, after the presentation, using GuitarSet + SWD and the existing parent train/development partitions. Both student and teacher may use all permitted human train labels in this track; this is not evidence of annotation savings. Distillation on the original labeled training set is a valid setting discussed by [Hinton et al.](https://arxiv.org/html/1503.02531v1), but its benefit still needs measurement here.
+
+For B, do not simply hide labels from the student while reusing teachers that already learned them. Split L/U before teacher training, keep paired/derived recordings together, and audit all pretraining/calibration label access. SWD performances of one composition stay together; GuitarSet comp/solo pairs and augmented derivatives stay together. Do not claim unseen-repertoire generalization from the existing player split. L/U is inside training only; development/test never enter the transfer set. Rarity and training statistics must then be fitted from the declared accessible training labels, not secretly from hidden U truth.
+
+The existing development pools have been repeatedly exposed. New seeds or a new stage name do not make them untouched test data. A later independent evaluation protocol is required for generalization claims beyond this pilot.
+
+## 5. Common alignment and target contract
+
+1. F produces native frame logits/timestamps; E produces free-running event labels and predicted boundaries from audio/SOS alone. Neither receives gold event boundaries or gold prefixes during transfer-label generation.
+2. Reuse the prediction-derived interval union in the [agreement evaluator](../../src/acr/evaluation/agreement.py). Map its masks/labels to the student's F-aligned frame grid with an explicit interval convention. Use frame/interval duration weights when the time grid is nonuniform; fix crop seams/padding treatment across arms.
+3. Interchange symbols through the fixed vocabulary; BTC output IDs, project IDs and TE-DS tokens are not interchangeable integers.
+4. X is abstention/unknown, not N. Reject X-based agreement. N has no Root/Triad/Extension target. Never fill a rejected component from reference truth or fabricate a complete chord from a partial mask.
+5. Store teacher/config/checkpoint hashes, source recording IDs, timestamps, masks, accepted duration and per-source/component coverage. Annotation labels may score a training diagnostic but must not decide the teacher-only acceptance mask.
+
+**Primary hard-agreement pilot uses Root and Triad only.** Extension and Gate remain reported diagnostics: Extension's observed default dominance and missing N reference support make them weak first supervision targets. The same two-component set is used by every hard-supervision arm. Adding Extension/Gate later is a separate ablation, not a silent policy change.
+
+## 6. Ordinary KD and selective hard supervision
+
+### Soft KD from F
+
+Use complete-class logits with an explicitly checked shared 170-symbol ordering:
+
+`L_soft = T² × mean_frame KL(softmax(z_F / T) || softmax(z_S / T))`
+
+`L = L_human + lambda_soft × L_soft`
+
+Here `mean_frame` uses the shared valid transfer grid and duration weights if needed, with no teacher-dependent change of denominator.
+
+`L_human` is the same masked human complete-chord CE in every arm. It excludes unknown/OOV complete targets and padding under the existing contract. Soft KD uses the same valid, nonpadding transfer frames across its condition; it must not inspect reference correctness to retain only teacher successes. Record the treatment of F's X probability: the baseline retains the full distribution, without silently removing/renormalizing unknown mass. F has no positive X supervision under its masked-target recipe, so X probability is not a calibrated reliability estimate. Temperature/lambda are prespecified later, not tuned by a broad validation search.
+
+This follows the soft-target principle of [Hinton et al., §2](https://arxiv.org/html/1503.02531v1). Hard argmax labels plus an acceptance mask are a different objective; do not call them the same conventional soft KD baseline.
+
+### Partial hard targets from agreement
+
+Let `p_S(c | x_i)` be the student's complete-class probability. If component k is accepted with value v:
+
+`P_S(k=v | x_i) = sum_{c: component_k(c)=v} p_S(c | x_i)`
+
+`ell(i,k) = -log P_S(k=v | x_i)`
+
+N/X do not belong to a supported Root/Triad set. Keep that probability mass in the full softmax denominator; do not condition it away when computing the accepted-component loss. Use stable log-sum-exp arithmetic in a future implementation.
+
+With K=2 (Root/Triad), mask M and frame duration `dt_i`:
+
+`L_hard(M) = sum_i dt_i × [sum_k M(i,k) × ell(i,k) / K] / sum_i dt_i`
+
+`L = L_human + lambda_hard × L_hard(M)`
+
+Keep the denominator over **all valid transfer duration**, including rejected positions with zero contribution. This makes lower coverage reduce the auxiliary signal; normalizing each condition only by its accepted labels would silently amplify heavily filtered policies. Keep lambda and this convention identical across hard-mask arms, and report the actual effective auxiliary weight.
+
+If F predicts C:maj and E predicts C:min, Root C is accepted and Triad is rejected. Extension none is not used in this first pilot. No complete target C:maj or C:min is created by that partial agreement. Human CE, when available, remains a separate unchanged term.
+
+### Why E soft KD is deferred
+
+E's saved token probabilities are conditional on a generated history/time/root, not a frame-aligned categorical distribution equivalent to F's chord softmax. Do not average F logits with E token logits, treat a token probability as calibrated chord confidence, or multiply chosen token probabilities and call that a comparable per-frame distribution.
+
+[Kim and Rush, sequence-level distillation](https://aclanthology.org/D16-1139/) is relevant background for generated-sequence supervision. Our first pilot instead converts free-running E hard predictions into interval labels and uses them for agreement masks; it is not a reproduction of their method. [FixMatch](https://arxiv.org/abs/2001.07685) motivates studying selective pseudo-labels, but confidence/augmentation assumptions do not transfer automatically to this audio pair. No arbitrary 0.9 threshold or FixMatch reproduction is proposed.
+
+## 7. Staged experiment matrix
+
+| Arm | Same student receives | Question |
+|---|---|---|
+| S0 | Human CE only | Compact supervised baseline |
+| K_F | Human CE + F soft KD | Does ordinary distillation transfer useful information? |
+| H_F | Human CE + all defined F Root/Triad hard targets | Same hard-loss baseline for filtering |
+| H_W | Human CE + F Root/Triad targets only when supported full F/E chords match | Whole-chord agreement selection |
+| H_C | Human CE + each defined F Root/Triad target when that component agrees with E | Component agreement selection |
+
+Start with **S0 and K_F**, one fixed seed, to validate the ordinary transfer setting and the compact baseline. A negative result is preserved and diagnosed; it does not logically disprove every selective policy. After review, run H_F/H_W/H_C under the same frozen hard objective. S0 is shared if its complete source/config/data/seed identity still matches.
+
+The primary hard-policy comparison is **H_C versus H_W and H_F**, not H_C versus only K_F: target softness, component objective and selection would otherwise be confounded. H_C uses more partial coverage than H_W; its benefit could arise from amount, composition or noise of supervision. If promising, add one coverage-matched F-only mask using source/component-stratified teacher-only subsampling, before claiming selection quality itself explains the gain. No reference-label stratification or oracle routing.
+
+Fix architecture, initialization, optimizer, source-example draws, update budget, human-label access, checkpoint criterion, padding/alignment and augmentation across comparable arms. Use equal-corpus development Tetrads for student selection, earliest strict best, with identical observation points. Absolute update counts, batch/profile, loss weights and initial seed must be frozen after a small setup/profile check; none is an executable setting yet. Do not expand to a data/architecture/temperature sweep simultaneously.
+
+One seed is a screen. Repeat a promising matched comparison with three paired seeds before calling the effect stable, keeping all outcomes and source tradeoffs. Seeds measure optimization variation, not new independent songs. Teacher pair stays fixed in Track A; teacher uncertainty is a separate study.
+
+## 8. Metrics, acceptance and stopping
+
+- Primary: raw-reference duration Tetrads per corpus and their equal-corpus mean. Report Root/MajMin/Triads, eligible/excluded seconds and source regressions.
+- Secondary: per-quality duration recall/support and rare/unseen categories under the same declared train-only definition. Rare complete-event recall may be added only with a prespecified event-assignment rule and an explicit distinction from raw timeline recognition; do not reuse old Billboard numbers as this protocol.
+- Supervision audit: selected seconds, correct selected seconds, precision/coverage and default-label distribution per component/source, on a separately declared diagnostic scope. Training-mask precision is not unseen-data reliability.
+- Deployment: measured parameters, latency/throughput, peak memory and recognition loss relative to F on the same hardware/input scope. The student alone runs at deployment; two-teacher cost belongs to offline target generation and must still be reported.
+
+Before GPU work: check class ordering, marginalization, X/N/padding, empty masks, temporal alignment, identical student initialization/draws, GT-independent masks and no validation transfer records. In Track B additionally prove teacher never saw hidden U labels.
+
+Stop the bounded pilot after its declared comparisons. No improvement is a useful answer; do not automatically add corpora, alter teacher architecture, cherry-pick a seed or tune thresholds until one condition wins. If selective supervision helps common chords only, state that; rare-chord and annotation-saving claims remain unproven. A lower-cost student with a measured accuracy tradeoff is a separate compression outcome, not proof of higher accuracy.
+
+## 9. Decisions before implementation
+
+This draft proposes compact BTC, Track A first, F soft KD first, and teacher-only Root/Triad agreement as the first selective objective. It leaves the following for a concrete post-presentation protocol: parameter/profile feasibility, student batch/update budget, one fixed temperature/lambda recipe, transfer-cache schema/alignment tests, and the independent-evaluation plan. A later SSL label budget and teacher retraining are separate work.
+
+Suggested presentation wording: "The planned student phase first tests ordinary distillation into a compact frame recognizer. It then compares F-only, whole-chord and component-agreement supervision under a shared hard-label objective. Current teachers' limitations are carried into that study; reliable rare supervision and label savings have not yet been demonstrated."

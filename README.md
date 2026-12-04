@@ -62,6 +62,8 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 For the supervisor presentation, use the completed [teacher F/E report](docs/baselines/teacher-review/TEACHER_F_E_REPORT.md) and [literature comparison](docs/baselines/teacher-review/LITERATURE_COMPARISON.md). The [final bounded E result](docs/baselines/TE_DS_SELECTION_INSTRUCTION.md#verified-gpu-result--5-december-2026) is verified: CE and free-running Tetrads select the same update-1,800 state, giving GuitarSet/SWD Tetrads 8.33%/16.46% and zero gain. All observed trajectory states and selected outputs reproduce the previous E mixture; its limitations remain. The teacher presentation snapshot is closed; student supervision and KD start after the presentation.
 
+The [student supervision/KD draft](docs/student/STUDENT_SUPERVISION_DRAFT.md) proposes a compact BTC, a supervised/F-soft-KD pilot, and matched F-only/whole-chord/component hard-supervision controls. It separates compression from a later label-budget SSL study and carries forward teacher limitations. This is a discussion draft only; no student code, configuration, transfer labels or training run has been added.
+
 ## Project layout
 
 | Path | Purpose |

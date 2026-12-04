@@ -62,6 +62,8 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 Bản thuyết trình teacher đã được chốt trong [báo cáo F/E tiếng Việt](baselines/teacher-review/TEACHER_F_E_REPORT-VIE.md), [bản tiếng Anh](baselines/teacher-review/TEACHER_F_E_REPORT.md) và [đối chiếu bài báo](baselines/teacher-review/LITERATURE_COMPARISON.md). [Đối chứng E cuối đã kiểm chứng](baselines/TE_DS_SELECTION_INSTRUCTION.md#verified-gpu-result--5-december-2026): CE và free-running Tetrads cùng chọn trạng thái update 1.800, Tetrads GuitarSet/SWD 8,33%/16,46%, tăng 0,00 điểm. Các trạng thái tại mốc quan sát và output selected tái lập chính xác E mixture cũ; các điểm yếu của teacher vẫn còn. Kết thúc các lượt teacher trước buổi báo cáo; student supervision/KD bắt đầu sau buổi thuyết trình.
 
+[Bản thảo student supervision/KD tiếng Việt](student/STUDENT_SUPERVISION_DRAFT-VIE.md), kèm [bản tiếng Anh](student/STUDENT_SUPERVISION_DRAFT.md), đề xuất compact BTC, pilot supervised/F soft KD, rồi đối chứng hard supervision F-only/whole-chord/component agreement. Tách compression khỏi nghiên cứu label-budget SSL sau này và giữ rõ các điểm yếu teacher. Đây chỉ là bản thảo thảo luận; chưa thêm code/config student, nhãn transfer hoặc lượt train.
+
 ## Bố cục
 
 | Đường dẫn | Nội dung |

@@ -142,3 +142,5 @@ Gợi ý bảy slide:
 Thông điệp phù hợp: đã xây dựng và kiểm chứng hai hướng model từ literature, thiết lập dữ liệu/metric và đối chứng, đo được một số tradeoff, đồng thời xác định các điểm yếu của E. Chưa chứng minh teacher đạt điểm công bố, reliable rare supervision hoặc student gain. Mục tiêu đồ án là triển khai và nghiên cứu ý tưởng có đối chứng, không mặc định phải vượt mọi hệ thống công bố.
 
 [Kiểm chứng setup b10](../../../reports/baselines/ted-selection/setup-verification.json): 159 tests qua, đã chạy CPU smoke với topology đầy đủ. [Audit ZIP GPU trả về](../../../reports/baselines/ted-selection/result-verification.json) kiểm tra bốn stage, sáu checkpoint, 73 file source, 18 mốc full và chấm lại toàn bộ 1.564 LAB. Giữ kết quả âm và các giới hạn literature trong báo cáo hoàn chỉnh; student supervision bắt đầu sau buổi thuyết trình.
+
+Phần ý tưởng tương lai được ghi riêng trong [bản thảo student supervision/KD](../../student/STUDENT_SUPERVISION_DRAFT-VIE.md). Đây là đề xuất để thảo luận với thầy, chưa triển khai và không mở lại các lượt teacher đã hoàn tất.
