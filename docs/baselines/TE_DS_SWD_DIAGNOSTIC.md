@@ -83,3 +83,6 @@ The [pinned author model](https://github.com/KimLeekyung/ACR_seq2seq/blob/96f5d8
 [Frozen-checkpoint diagnostic](../../reports/baselines/b1-swd-fe/event-diagnostic.json) retains phase counts, conditional score denominators and termination cases. Local raw diagnostic work is under ignored runs/swd-event-diagnostic/. No mixture, student, new validation-selected teacher or architecture replacement is claimed.
 
 The setup's 130-test proof, 24 compiled notebooks and 31 config checks remain preserved in the long-fit evidence. Paired GPU fitting and fresh CPU checkpoint replay are now complete; full-corpus validation at the candidate LR remains unrun.
+
+
+The next [full-corpus protocol and b08](TE_DS_SWD_FULL_LR.md) are now prepared. They retain the original batch of 32, fixed split/seed and CE-based early stopping, with matched-control checks and fresh-control fallback. This adds no new full-corpus result to the fitting evidence above.
