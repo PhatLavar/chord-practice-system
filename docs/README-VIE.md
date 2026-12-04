@@ -56,6 +56,8 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 [Train trộn nguồn B2](baselines/B2_MIXTURE_INSTRUCTION.md) đã được triển khai trong [b09_fe_multicorpus.ipynb](../notebooks/baselines/b09_fe_multicorpus.ipynb). Notebook chuẩn bị tám lượt train mới, seed 20261119: GuitarSet-only, SWD-only, mix 50/50 và mix gấp đôi ngân sách cho mỗi model. BTC chạy 2.000/4.000 updates; TE-DS chạy 1.800/3.600. Không dùng early stopping. Mọi nhánh chọn checkpoint bằng cả hai validation và báo riêng kết quả checkpoint được chọn/cuối ngân sách trên từng corpus. [Kết quả GPU đã kiểm chứng](baselines/B2_MIXTURE_INSTRUCTION.md#verified-gpu-results): F mix B đạt 23,44/48,57% Tetrads trên GuitarSet/SWD, so với đối chứng native 22,20/48,60%; E mix B đạt 8,33/16,46%, so với 10,23/17,25%. Nhánh gấp đôi ngân sách tăng cả lượng tiếp xúc và compute; BTC không khớp tuyệt đối hai quỹ đạo ở ngân sách đầu. Giữ rõ kết quả checkpoint được chọn/cuối lượt và kết quả E chưa cải thiện. Các lượt cũ dùng early stopping chỉ là tham khảo, không phải đối chứng cùng ngân sách.
 
+[B3: agreement theo thành phần](baselines/B3_COMPONENT_AGREEMENT.md) đã được đo trên cặp mix-B cố định, không train thêm. Trên GuitarSet, agreement Triad tăng coverage đủ nhãn tham chiếu từ 12,65% lên 21,82%, precision giảm 97,06%→93,32%. Agreement Extension trên SWD chủ yếu là `none` và không có lợi thế precision–coverage so với F-only. Chưa có nhãn chord hiếm hoàn chỉnh được nhận đúng qua agreement. Đây là chẩn đoán partial label theo thời lượng, chưa phải confidence đã calibration hay kết quả student.
+
 ## Bố cục
 
 | Đường dẫn | Nội dung |

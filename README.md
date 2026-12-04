@@ -56,6 +56,8 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 [B2 mixed-source training](docs/baselines/B2_MIXTURE_INSTRUCTION.md) is implemented in [b09_fe_multicorpus.ipynb](notebooks/baselines/b09_fe_multicorpus.ipynb). It prepares eight fresh runs at seed 20261119: GuitarSet-only, SWD-only, 50/50 mixture and doubled-budget mixture for each family. BTC uses 2,000/4,000 updates; TE-DS 1,800/3,600. No early stopping. All arms share joint-development selection and report selected/terminal results separately on each corpus. The [verified GPU result](docs/baselines/B2_MIXTURE_INSTRUCTION.md#verified-gpu-results) gives F mixture B 23.44/48.57% Tetrads on GuitarSet/SWD versus native controls 22.20/48.60%; E mixture B gives 8.33/16.46% versus 10.23/17.25%. The doubled budget is a separate exposure/compute condition; BTC fails exact mixed-prefix reproduction. Preserve selected/terminal differences and the negative event result. Historical early-stopped runs remain context rather than matched controls.
 
+[B3 component agreement](docs/baselines/B3_COMPONENT_AGREEMENT.md) is measured on the frozen mix-B pair without retraining. On GuitarSet, Triad-type agreement increases eligible coverage from 12.65% to 21.82%, with precision 97.06%→93.32%. SWD Extension agreement is dominated by `none` and offers no precision–coverage gain over F-only. Rare complete-chord correct acceptance remains zero. These are duration-based partial-label diagnostics, not calibrated confidence or a student result.
+
 ## Project layout
 
 | Path | Purpose |

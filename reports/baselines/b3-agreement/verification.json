@@ -1,0 +1,499 @@
+{
+  "status": "verified",
+  "metrics_checked": 800,
+  "recordings": 70,
+  "operational_decisions": 3253,
+  "every_decision_boundary_is_prediction_derived": true,
+  "no_reference_columns_in_operational_decisions": true,
+  "selection_and_duration_counts_independently_recomputed": true,
+  "source_sha256_lf": "3cfc82f9473903cd094ca407e6bd1265664c58c9dff71bb68ed7489a7eb59e26",
+  "model_output_seconds": [
+    {
+      "corpus": "guitarset",
+      "teacher": "F",
+      "label_group": "chord",
+      "seconds": 1828.0726984127066
+    },
+    {
+      "corpus": "guitarset",
+      "teacher": "E",
+      "label_group": "X",
+      "seconds": 1402.066712018146
+    },
+    {
+      "corpus": "guitarset",
+      "teacher": "E",
+      "label_group": "chord",
+      "seconds": 426.00598639455757
+    },
+    {
+      "corpus": "swd",
+      "teacher": "F",
+      "label_group": "chord",
+      "seconds": 1583.3367800453536
+    },
+    {
+      "corpus": "swd",
+      "teacher": "E",
+      "label_group": "chord",
+      "seconds": 1494.255918367349
+    },
+    {
+      "corpus": "swd",
+      "teacher": "E",
+      "label_group": "X",
+      "seconds": 89.08086167800461
+    }
+  ],
+  "component_agreement_label_seconds": [
+    {
+      "corpus": "guitarset",
+      "component": "gate",
+      "value": "0",
+      "seconds": 426.00598639455757
+    },
+    {
+      "corpus": "guitarset",
+      "component": "triad",
+      "value": "0",
+      "seconds": 273.632879818594
+    },
+    {
+      "corpus": "guitarset",
+      "component": "extension",
+      "value": "0",
+      "seconds": 420.11306122448957
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "0",
+      "seconds": 16.587573696145125
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "1",
+      "seconds": 16.587573696145125
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "5",
+      "seconds": 14.81920634920635
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "71",
+      "seconds": 12.019206349206351
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "9",
+      "seconds": 37.3825850340136
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "127",
+      "seconds": 22.544625850340132
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "4",
+      "seconds": 29.218866213151934
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "57",
+      "seconds": 20.74575963718821
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "7",
+      "seconds": 21.95519274376418
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "99",
+      "seconds": 19.911836734693882
+    },
+    {
+      "corpus": "guitarset",
+      "component": "triad",
+      "value": "1",
+      "seconds": 35.33419501133788
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "128",
+      "seconds": 8.060907029478457
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "2",
+      "seconds": 5.015510204081632
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "29",
+      "seconds": 5.015510204081632
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "1",
+      "seconds": 38.82544217687074
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "15",
+      "seconds": 38.82544217687074
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "6",
+      "seconds": 1.3583673469387776
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "85",
+      "seconds": 1.3583673469387776
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "10",
+      "seconds": 18.810612244897953
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "141",
+      "seconds": 13.523129251700677
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "142",
+      "seconds": 5.287482993197279
+    },
+    {
+      "corpus": "guitarset",
+      "component": "root",
+      "value": "3",
+      "seconds": 3.215963718820862
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "72",
+      "seconds": 2.799999999999999
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "43",
+      "seconds": 1.671836734693878
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "100",
+      "seconds": 2.0433560090702976
+    },
+    {
+      "corpus": "guitarset",
+      "component": "complete",
+      "value": "58",
+      "seconds": 2.1362358276643993
+    },
+    {
+      "corpus": "swd",
+      "component": "gate",
+      "value": "0",
+      "seconds": 1494.255918367349
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "0",
+      "seconds": 56.62734693877547
+    },
+    {
+      "corpus": "swd",
+      "component": "extension",
+      "value": "0",
+      "seconds": 1164.4058049886646
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "5",
+      "seconds": 93.15482993197283
+    },
+    {
+      "corpus": "swd",
+      "component": "triad",
+      "value": "1",
+      "seconds": 255.7972335600907
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "2",
+      "seconds": 3.059319727891154
+    },
+    {
+      "corpus": "swd",
+      "component": "extension",
+      "value": "2",
+      "seconds": 17.724081632653043
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "72",
+      "seconds": 7.285759637188214
+    },
+    {
+      "corpus": "swd",
+      "component": "triad",
+      "value": "0",
+      "seconds": 572.9006802721091
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "71",
+      "seconds": 44.08412698412702
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "7",
+      "seconds": 172.72172335600908
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "1",
+      "seconds": 8.915374149659858
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "10",
+      "seconds": 74.6825396825397
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "107",
+      "seconds": 0.3715192743763964
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "11",
+      "seconds": 88.29646258503399
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "4",
+      "seconds": 8.542675736961439
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "57",
+      "seconds": 3.2200907029478403
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "156",
+      "seconds": 70.06643990929703
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "2",
+      "seconds": 34.210566893423945
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "29",
+      "seconds": 13.64049886621313
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "100",
+      "seconds": 40.414965986394606
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "163",
+      "seconds": 0.7430385487528355
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "142",
+      "seconds": 20.436734693877543
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "141",
+      "seconds": 9.763219954648534
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "3",
+      "seconds": 3.4950113378684726
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "6",
+      "seconds": 13.447845804988667
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "85",
+      "seconds": 13.447845804988667
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "1",
+      "seconds": 8.99832199546487
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "15",
+      "seconds": 8.99832199546487
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "99",
+      "seconds": 49.60253968253972
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "37",
+      "seconds": 7.222585034013598
+    },
+    {
+      "corpus": "swd",
+      "component": "root",
+      "value": "9",
+      "seconds": 35.5396371882086
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "127",
+      "seconds": 11.784353741496599
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "128",
+      "seconds": 7.488163265306117
+    },
+    {
+      "corpus": "swd",
+      "component": "complete",
+      "value": "65",
+      "seconds": 0.5030385487528335
+    }
+  ],
+  "rate_formulas_checked": true,
+  "complementarity_cross_checked_against_policies": true,
+  "support_duration_recovers_audio_including_x": true,
+  "tests": {
+    "unit_tests": 149,
+    "passed": true,
+    "log_sha256": "f65d30aa67b15a1a85b0294099f5e44d7aa74b6c21b904023976dc287e09b109",
+    "new_focused_tests": 6
+  },
+  "static_validation": {
+    "notebooks": [
+      "notebooks/baselines/b01_btc_guitarset.ipynb",
+      "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+      "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+      "notebooks/baselines/b04_ted_guitarset.ipynb",
+      "notebooks/baselines/b05_ted_budget300.ipynb",
+      "notebooks/baselines/b06_swd_fe.ipynb",
+      "notebooks/baselines/b07_ted_swd_long_fit_lr.ipynb",
+      "notebooks/baselines/b08_ted_swd_full_lr3e5.ipynb",
+      "notebooks/baselines/b09_fe_multicorpus.ipynb",
+      "notebooks/p0/00_data_audit.ipynb",
+      "notebooks/p1/01_teacher_f.ipynb",
+      "notebooks/p1/01b_teacher_f_weighted.ipynb",
+      "notebooks/p1/01c_teacher_f_balanced.ipynb",
+      "notebooks/p1/01d_teacher_f_seed_repeat.ipynb",
+      "notebooks/p1/01e_teacher_f_transformer.ipynb",
+      "notebooks/p2/billboard/02_teacher_e_oracle.ipynb",
+      "notebooks/p2/billboard/02b_teacher_e_natural.ipynb",
+      "notebooks/p2/billboard/02c_teacher_e_seed_repeat.ipynb",
+      "notebooks/p2/billboard/02d_teacher_e_mixture25.ipynb",
+      "notebooks/p2/billboard/02e_teacher_e_mixture25_repeat.ipynb",
+      "notebooks/p2/guitarset/02h_guitarset_cqt_teachers.ipynb",
+      "notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb",
+      "notebooks/p2/guitarset/02j_guitarset_transposition_teachers.ipynb",
+      "notebooks/p2/guitarset/02k_guitarset_transposition_repeats.ipynb",
+      "notebooks/p2/jaah/02f_teacher_e_jaah_pilot.ipynb",
+      "notebooks/p2/jaah/02g_teachers_fe_jaah_pilot.ipynb"
+    ],
+    "code_cells_compile": true,
+    "notebook_cli_modules": [
+      "acr.data.billboard.prepare",
+      "acr.data.guitarset.cqt",
+      "acr.data.guitarset.ted_cache",
+      "acr.data.jaah",
+      "acr.data.swd_cache",
+      "acr.evaluation.frame",
+      "acr.experiments.baselines.btc_repeat",
+      "acr.experiments.baselines.mixture",
+      "acr.experiments.baselines.ted_fit",
+      "acr.experiments.billboard.mixtures",
+      "acr.experiments.billboard.repeat_event",
+      "acr.experiments.billboard.repeat_frame",
+      "acr.experiments.guitarset.repeat",
+      "acr.experiments.jaah.event",
+      "acr.experiments.jaah.pairs",
+      "acr.training.btc",
+      "acr.training.event",
+      "acr.training.frame",
+      "acr.training.guitarset",
+      "acr.training.ted"
+    ],
+    "local_documentation_links": 512,
+    "configs_checked": 35
+  },
+  "protocol_freeze_commit": "ac53658"
+}
