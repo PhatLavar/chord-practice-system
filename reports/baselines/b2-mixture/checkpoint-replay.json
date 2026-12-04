@@ -1,0 +1,555 @@
+{
+  "scope": "Frozen selected mixture checkpoints only, both full validation pools; CPU inference, no optimizer/reselection/target-statistic fitting.",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "families": {
+    "btc": {
+      "state_sha256": "10fea1af20b664606c5808d8318476922070eda78ff6928642cde859c5574fa4",
+      "corpora": {
+        "guitarset": {
+          "metrics": {
+            "metrics": {
+              "root": {
+                "correct_seconds": 786.985959146671,
+                "eligible_seconds": 1828.0726204081632,
+                "excluded_seconds": 7.800453515116601e-05,
+                "score": 0.4305003807622022
+              },
+              "majmin": {
+                "correct_seconds": 564.042263785087,
+                "eligible_seconds": 1172.5197923621452,
+                "excluded_seconds": 655.5529060505531,
+                "score": 0.48105137965200045
+              },
+              "triads": {
+                "correct_seconds": 564.042263785087,
+                "eligible_seconds": 1828.0726204081632,
+                "excluded_seconds": 7.800453515116601e-05,
+                "score": 0.30854477961556603
+              },
+              "tetrads": {
+                "correct_seconds": 428.4838568152157,
+                "eligible_seconds": 1828.0726204081632,
+                "excluded_seconds": 7.800453515116601e-05,
+                "score": 0.23439104772519698
+              }
+            },
+            "supported_reference_events": 434,
+            "scored_supported_events": 434,
+            "supported_events_without_frames": 0,
+            "supported_oracle_event_accuracy": 0.34101382488479265,
+            "unknown_supported_event_predictions": 0,
+            "quality_supported_scope": {
+              "N": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "maj": {
+                "events": 194,
+                "correct": 123,
+                "predicted": 335,
+                "recall": 0.634020618556701,
+                "precision": 0.36716417910447763
+              },
+              "min": {
+                "events": 58,
+                "correct": 24,
+                "predicted": 93,
+                "recall": 0.41379310344827586,
+                "precision": 0.25806451612903225
+              },
+              "dim": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "aug": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "sus2": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "sus4": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "maj6": {
+                "events": 22,
+                "correct": 0,
+                "predicted": 0,
+                "recall": 0.0,
+                "precision": null
+              },
+              "min6": {
+                "events": 12,
+                "correct": 0,
+                "predicted": 0,
+                "recall": 0.0,
+                "precision": null
+              },
+              "7": {
+                "events": 26,
+                "correct": 0,
+                "predicted": 2,
+                "recall": 0.0,
+                "precision": 0.0
+              },
+              "min7": {
+                "events": 36,
+                "correct": 1,
+                "predicted": 3,
+                "recall": 0.027777777777777776,
+                "precision": 0.3333333333333333
+              },
+              "maj7": {
+                "events": 52,
+                "correct": 0,
+                "predicted": 1,
+                "recall": 0.0,
+                "precision": 0.0
+              },
+              "minmaj7": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "hdim7": {
+                "events": 32,
+                "correct": 0,
+                "predicted": 0,
+                "recall": 0.0,
+                "precision": null
+              },
+              "dim7": {
+                "events": 2,
+                "correct": 0,
+                "predicted": 0,
+                "recall": 0.0,
+                "precision": null
+              },
+              "X": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              }
+            },
+            "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+          },
+          "decisions": {
+            "frames": 19714,
+            "changed_frames": 0
+          },
+          "score_delta_points": {
+            "root": 0.0,
+            "majmin": 0.0,
+            "triads": 0.0,
+            "tetrads": 0.0
+          },
+          "elapsed_seconds": 74.6608880001586,
+          "feature_bytes_match_export": false
+        },
+        "swd": {
+          "metrics": {
+            "metrics": {
+              "root": {
+                "correct_seconds": 985.1439002267571,
+                "eligible_seconds": 1554.7489795918368,
+                "excluded_seconds": 28.58780045351475,
+                "score": 0.6336353412403485
+              },
+              "majmin": {
+                "correct_seconds": 859.5311564625848,
+                "eligible_seconds": 1396.1889795918366,
+                "excluded_seconds": 187.14780045351472,
+                "score": 0.6156266587305832
+              },
+              "triads": {
+                "correct_seconds": 859.5311564625848,
+                "eligible_seconds": 1554.7489795918368,
+                "excluded_seconds": 28.58780045351475,
+                "score": 0.5528423994773964
+              },
+              "tetrads": {
+                "correct_seconds": 755.1255782312921,
+                "eligible_seconds": 1554.7489795918368,
+                "excluded_seconds": 28.58780045351475,
+                "score": 0.4856897082058435
+              }
+            },
+            "supported_reference_events": 756,
+            "scored_supported_events": 756,
+            "supported_events_without_frames": 0,
+            "supported_oracle_event_accuracy": 0.4708994708994709,
+            "unknown_supported_event_predictions": 0,
+            "quality_supported_scope": {
+              "N": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "maj": {
+                "events": 254,
+                "correct": 187,
+                "predicted": 424,
+                "recall": 0.7362204724409449,
+                "precision": 0.4410377358490566
+              },
+              "min": {
+                "events": 254,
+                "correct": 139,
+                "predicted": 278,
+                "recall": 0.547244094488189,
+                "precision": 0.5
+              },
+              "dim": {
+                "events": 2,
+                "correct": 0,
+                "predicted": 0,
+                "recall": 0.0,
+                "precision": null
+              },
+              "aug": {
+                "events": 4,
+                "correct": 0,
+                "predicted": 0,
+                "recall": 0.0,
+                "precision": null
+              },
+              "sus2": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "sus4": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "maj6": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "min6": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "7": {
+                "events": 200,
+                "correct": 30,
+                "predicted": 49,
+                "recall": 0.15,
+                "precision": 0.6122448979591837
+              },
+              "min7": {
+                "events": 8,
+                "correct": 0,
+                "predicted": 0,
+                "recall": 0.0,
+                "precision": null
+              },
+              "maj7": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "minmaj7": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              },
+              "hdim7": {
+                "events": 18,
+                "correct": 0,
+                "predicted": 5,
+                "recall": 0.0,
+                "precision": 0.0
+              },
+              "dim7": {
+                "events": 16,
+                "correct": 0,
+                "predicted": 0,
+                "recall": 0.0,
+                "precision": null
+              },
+              "X": {
+                "events": 0,
+                "correct": 0,
+                "predicted": 0,
+                "recall": null,
+                "precision": null
+              }
+            },
+            "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+          },
+          "decisions": {
+            "frames": 17051,
+            "changed_frames": 0
+          },
+          "score_delta_points": {
+            "root": 0.0,
+            "majmin": 0.0,
+            "triads": 0.0,
+            "tetrads": 0.0
+          },
+          "elapsed_seconds": 37.95748979994096,
+          "feature_bytes_match_export": false
+        }
+      },
+      "state_unchanged": true
+    },
+    "ted": {
+      "state_sha256": "d344c6f9575d79f89dcab8af49c538a4b587d79abe5a982e6215fca645863cf8",
+      "corpora": {
+        "guitarset": {
+          "metrics": {
+            "metrics": {
+              "root": {
+                "correct_seconds": 187.17878446430728,
+                "eligible_seconds": 1828.0726204081632,
+                "excluded_seconds": 7.800453515116601e-05,
+                "score": 0.10239132864563931
+              },
+              "majmin": {
+                "correct_seconds": 169.89882530393575,
+                "eligible_seconds": 1172.5197923621452,
+                "excluded_seconds": 655.5529060505531,
+                "score": 0.14490060330807678
+              },
+              "triads": {
+                "correct_seconds": 169.89882530393575,
+                "eligible_seconds": 1828.0726204081632,
+                "excluded_seconds": 7.800453515116601e-05,
+                "score": 0.09293877245751953
+              },
+              "tetrads": {
+                "correct_seconds": 152.2042497142497,
+                "eligible_seconds": 1828.0726204081632,
+                "excluded_seconds": 7.800453515116601e-05,
+                "score": 0.08325941104039197
+              }
+            },
+            "quality_tetrads": {
+              "OOV": {
+                "reference_seconds": 662.5498370787359,
+                "eligible_seconds": 662.5498370787359,
+                "correct_seconds": 7.676923076923075
+              },
+              "7": {
+                "reference_seconds": 57.8437837196624,
+                "eligible_seconds": 57.8437837196624,
+                "correct_seconds": 0.0
+              },
+              "X": {
+                "reference_seconds": 7.800453515116601e-05,
+                "eligible_seconds": 0.0,
+                "correct_seconds": 0.0
+              },
+              "hdim7": {
+                "reference_seconds": 67.03639943363558,
+                "eligible_seconds": 67.03639943363558,
+                "correct_seconds": 0.0
+              },
+              "maj7": {
+                "reference_seconds": 92.5657236236035,
+                "eligible_seconds": 92.5657236236035,
+                "correct_seconds": 0.0
+              },
+              "min6": {
+                "reference_seconds": 33.9777447329545,
+                "eligible_seconds": 33.9777447329545,
+                "correct_seconds": 0.0
+              },
+              "maj6": {
+                "reference_seconds": 73.8536472183375,
+                "eligible_seconds": 73.8536472183375,
+                "correct_seconds": 0.0
+              },
+              "min7": {
+                "reference_seconds": 89.06372614063025,
+                "eligible_seconds": 89.06372614063025,
+                "correct_seconds": 0.0
+              },
+              "maj": {
+                "reference_seconds": 589.5431767655051,
+                "eligible_seconds": 589.5431767655051,
+                "correct_seconds": 120.45087374658804
+              },
+              "dim7": {
+                "reference_seconds": 4.033613445378151,
+                "eligible_seconds": 4.033613445378151,
+                "correct_seconds": 0.0
+              },
+              "min": {
+                "reference_seconds": 157.60496824972134,
+                "eligible_seconds": 157.60496824972134,
+                "correct_seconds": 24.076452890738604
+              }
+            },
+            "segmentation_duration_weighted": {
+              "over": 0.9721495459787775,
+              "under": 0.2565016908035079
+            },
+            "validation_recordings": 60,
+            "validation_crops": 100,
+            "forced_stops": 0,
+            "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+          },
+          "decisions": {
+            "crops": 100,
+            "changed_token_sequences": 0
+          },
+          "score_delta_points": {
+            "root": 0.0,
+            "majmin": 0.0,
+            "triads": 0.0,
+            "tetrads": 0.0
+          },
+          "elapsed_seconds": 67.65551559999585,
+          "feature_bytes_match_export": false
+        },
+        "swd": {
+          "metrics": {
+            "metrics": {
+              "root": {
+                "correct_seconds": 504.90897959183656,
+                "eligible_seconds": 1554.7489795918368,
+                "excluded_seconds": 28.58780045351475,
+                "score": 0.32475273257576837
+              },
+              "majmin": {
+                "correct_seconds": 314.5889795918366,
+                "eligible_seconds": 1396.1889795918366,
+                "excluded_seconds": 187.14780045351472,
+                "score": 0.22531976988086805
+              },
+              "triads": {
+                "correct_seconds": 314.5889795918366,
+                "eligible_seconds": 1554.7489795918368,
+                "excluded_seconds": 28.58780045351475,
+                "score": 0.20234068889656043
+              },
+              "tetrads": {
+                "correct_seconds": 255.84897959183667,
+                "eligible_seconds": 1554.7489795918368,
+                "excluded_seconds": 28.58780045351475,
+                "score": 0.16455967037135721
+              }
+            },
+            "quality_tetrads": {
+              "X": {
+                "reference_seconds": 28.58780045351475,
+                "eligible_seconds": 0.0,
+                "correct_seconds": 0.0
+              },
+              "min": {
+                "reference_seconds": 488.6759183673473,
+                "eligible_seconds": 488.6759183673473,
+                "correct_seconds": 116.77591836734689
+              },
+              "maj": {
+                "reference_seconds": 541.8930612244897,
+                "eligible_seconds": 541.8930612244897,
+                "correct_seconds": 121.37306122448983
+              },
+              "7": {
+                "reference_seconds": 336.2599999999999,
+                "eligible_seconds": 336.2599999999999,
+                "correct_seconds": 16.319999999999983
+              },
+              "dim7": {
+                "reference_seconds": 30.939999999999973,
+                "eligible_seconds": 30.939999999999973,
+                "correct_seconds": 0.0
+              },
+              "hdim7": {
+                "reference_seconds": 30.62000000000003,
+                "eligible_seconds": 30.62000000000003,
+                "correct_seconds": 0.0
+              },
+              "OOV": {
+                "reference_seconds": 105.27999999999994,
+                "eligible_seconds": 105.27999999999994,
+                "correct_seconds": 1.3799999999999955
+              },
+              "min7": {
+                "reference_seconds": 8.700000000000003,
+                "eligible_seconds": 8.700000000000003,
+                "correct_seconds": 0.0
+              },
+              "dim": {
+                "reference_seconds": 6.980000000000004,
+                "eligible_seconds": 6.980000000000004,
+                "correct_seconds": 0.0
+              },
+              "aug": {
+                "reference_seconds": 5.3999999999999915,
+                "eligible_seconds": 5.3999999999999915,
+                "correct_seconds": 0.0
+              }
+            },
+            "segmentation_duration_weighted": {
+              "over": 0.8203440215926776,
+              "under": 0.5057706426475089
+            },
+            "validation_recordings": 10,
+            "validation_crops": 66,
+            "forced_stops": 0,
+            "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+          },
+          "decisions": {
+            "crops": 66,
+            "changed_token_sequences": 0
+          },
+          "score_delta_points": {
+            "root": 0.0,
+            "majmin": 0.0,
+            "triads": 0.0,
+            "tetrads": 0.0
+          },
+          "elapsed_seconds": 129.29920160002075,
+          "feature_bytes_match_export": false
+        }
+      },
+      "state_unchanged": true
+    }
+  },
+  "replay_source_sha256_lf": "891fe2e46de3d5c4b031ba7ee9de4d2d06561bbc0626299f6b71defbf303c492"
+}

@@ -1,6 +1,6 @@
 # B2: Matched-update GuitarSet + SWD training
 
-Prepared 4 December 2026, after [frozen transfer](B2_CROSS_CORPUS.md). This is a new training experiment for **both BTC/F and free-running TE-DS/E**. Full GPU results are not available yet. Use [b09_fe_multicorpus.ipynb](../../notebooks/baselines/b09_fe_multicorpus.ipynb); the old notebooks and checkpoints retain their original conditions.
+Prepared 4 December 2026, after [frozen transfer](B2_CROSS_CORPUS.md). This is a training experiment for **both BTC/F and free-running TE-DS/E**. The returned eight-run GPU result is now independently verified; see [results below](#verified-gpu-results). [b09_fe_multicorpus.ipynb](../../notebooks/baselines/b09_fe_multicorpus.ipynb), the old notebooks and their checkpoints retain their original conditions.
 
 ## Questions and controls
 
@@ -72,3 +72,59 @@ Local setup proof passes 143 tests, static checks for 26 notebooks/34 configs, a
 Compare mixture versus the corresponding fresh source-only control **within each target corpus**, for both selected and terminal checkpoints. Compare mixture-double versus mixture separately as added compute/exposure. Do not hide a target regression inside a pooled-duration score or treat eight conditions as eight seeds. Retain negative outcomes.
 
 A promising single-seed result justifies matched additional seeds, not final teacher promotion. A corpus tradeoff must remain explicit; no post-hoc sampling-ratio, learning-rate or checkpoint sweep is authorized by this screen. Full confidence/calibration, rare-quality reliability, F/E complementarity, untouched evaluation and student distillation remain later work. Historical validation exposure, corpus/split differences, label support and absent near-duplicate auditing limit conclusions.
+
+## Verified GPU results
+
+Verified the returned `b2-fe-mixture-seed20261119-results.zip` at revision 2465eee, seed 20261119. All eight full conditions complete their declared budgets. Preserve the earlier setup proof as historical evidence. The [independent audit](../../reports/baselines/b2-mixture/verification.json) retains all four metrics, eligible/excluded durations, common duration-based quality breakdowns, segmentation, per-song verification, source/config identities and checkpoint hashes. Scores below are **validation Tetrads percentages**, with one fixed seed and previously exposed development pools.
+
+| Training arm | F: GuitarSet | F: SWD | E: GuitarSet | E: SWD |
+|---|---:|---:|---:|---:|
+| GuitarSet-only, B | 22.20 | 22.28 | 10.23 | 9.98 |
+| SWD-only, B | 18.66 | 48.60 | 2.76 | 17.25 |
+| Mixture, B | 23.44 | 48.57 | 8.33 | 16.46 |
+| Mixture, 2B | 24.50 | 48.71 | 12.13 | 16.39 |
+
+These are the predeclared **selected** checkpoints. F selects updates 1,600/1,900/1,800/4,000; E selects 700/600/1,800/3,400, respectively. Use each target's corresponding fresh source-only row as its native control. Delta calculations use unrounded values. Historical source-only validation-selected scores are not substituted for these jointly selected controls.
+
+At matched B, F mixture improves GuitarSet by **1.24 percentage points** and changes SWD by **-0.04 points**. This is a modest positive signal for a single model serving both corpora, with an essentially flat selected SWD result. It does not establish rare-chord or architecture superiority. F at 2B improves over mixture B by 1.07/0.14 points; this includes additional exposure, optimization and checkpoint-selection opportunities.
+
+E mixture B declines **1.90/0.80 points** versus the respective native controls. E at 2B improves GuitarSet over mixture B by 3.80 points but changes SWD by -0.07; versus native controls, it is +1.90/-0.87. Mixing sources has not produced a convincing event teacher.
+
+### Terminal checkpoints and selection mismatch
+
+| Training arm | F: GuitarSet | F: SWD | E: GuitarSet | E: SWD |
+|---|---:|---:|---:|---:|
+| GuitarSet-only, B | 23.07 | 17.54 | 18.46 | 3.94 |
+| SWD-only, B | 19.19 | 47.71 | 0.93 | 16.12 |
+| Mixture, B | 23.66 | 46.03 | 8.33 | 16.46 |
+| Mixture, 2B | 24.50 | 48.71 | 11.13 | 16.05 |
+
+The fixed-B F endpoint changes GuitarSet/SWD by +0.59/-1.68 points versus native endpoints. The selected near-parity on SWD therefore does not hold uniformly through training. The 2B F endpoint is +1.44/+1.00 versus native B endpoints, with the larger budget and trajectory limitation below.
+
+E's selected joint CE improves from 2.89604/3.02847 in source-only controls to 2.39964 in mixture and 2.32686 at 2B, without corresponding recognition gains on both targets. GuitarSet-only E illustrates the selection tradeoff: its selected/terminal GuitarSet recognition is 10.23/18.46%, while SWD is 9.98/3.94%. The terminal E mixture is -10.13/+0.34 points versus native endpoints; 2B is -7.33/-0.07. Retain both endpoints and the declared CE criterion; no favorable recognition checkpoint is selected afterward. This strengthens the observed limitation of teacher-forced token CE as a proxy for free-running recognition under this recipe, without isolating one universal cause.
+
+### Exposure, segmentation and quality
+
+All source-only/mixture/doubled example counts, allowed-source IDs and training-only normalizers are verified. For E mixture B, GuitarSet/SWD each supplies 28,800 examples, but supplies 578,175/1,163,364 supervised tokens. Thus SWD accounts for **66.80% of loss-normalization units** despite 50/50 example sampling. This is the declared token-weighted loss, not a failed sampler. It is a possible explanatory factor, not a demonstrated cause or authorization to tune source weighting on these results.
+
+E mixture B predicts 151/408 merged segments on GuitarSet/SWD against 736/812 references; 2B predicts 276/513. Undersegmentation and poor chord labels remain. F mixture retains many major/minor successes while dim/aug/dim7/hdim7 validation Tetrads recall on SWD remains zero, even at 2B. Added-source diversity has not established reliable rare-quality recognition. On GuitarSet, selected min7 duration recall falls from 12.44% in the native F control to 0.83% in mixture B and 4.03% at 2B, while major/minor recall increases. Overall Tetrads improvement therefore hides a quality-specific regression; this does not classify min7 as rare under a new corpus-wide rarity definition. Duration-based Tetrads recall is not historical rare macro event recall, and project-OOV buckets can remain eligible under metric-specific reductions.
+
+### Reproducibility, cost and decision
+
+ZIP CRC and all 2,101 exported hashes pass. Exact inventories and sources match all 32 profile/train stages and 70 recorded Python files; all 32 best/last checkpoint state hashes, profile links, update budgets, strict-best/earliest-tie decisions, fixed learning rates and source exposures pass. The independent scorer reproduces 64 source/model/endpoint/mode cells and 1,184 full-coverage LAB timelines, including F logit/ID/gold-interval diagnostics and E token/quality/segmentation results. Both families share the same full raw reference pools and per-target metric masks. Full E recognition keeps all 100/66 audio crops; CE remains 100/64 targets.
+
+**F does not pass exact mixed-prefix reproduction in the returned runtime**, in either CPU smoke or full CUDA. Initial state, source/config/cache identities, normalization, sampling hashes/exposures and LR schedules agree. In smoke, after the first update only `model.self_attn_layers.embedding_proj.weight` differs: 4,088/18,432 values, maximum absolute difference 3.3527612686157227e-08, with the same first loss. Full training already differs at its first 100-update observation. The numerical cause is not isolated. Treat 2B as an independently executed larger-budget condition with shared draws, not an exact continuation of the B trajectory. E passes exact first-budget histories and states in both modes. No determinism setting or source code is changed during this verification.
+
+Read-only CPU replay of the two **selected mixture-B** checkpoints matches every original GPU decision: all 19,714 GuitarSet and 17,051 SWD BTC frames, plus all 100/66 native E token sequences. All four recognition scores reproduce exactly and model hashes remain unchanged. CPU features/runtime differ from the export, so agreement is observed rather than assumed. [Replay evidence](../../reports/baselines/b2-mixture/checkpoint-replay.json) records Torch 2.15.0+cpu / NumPy 2.5.5 against original Torch 2.11.0+cu130 / NumPy 2.1.3. The other six models and terminal checkpoints were checked through their sealed state hashes and independent saved-prediction scoring; they were not all rerun through CPU models.
+
+The eight full training stages total **91.76 minutes** of reported elapsed time, including validation and endpoint evaluation, not isolated GPU optimizer throughput. ZIP size is **1,655,487,599 bytes**; 32 checkpoints occupy 1,590,006,808 uncompressed bytes, and the smoke subtree alone contributes about 735 MB of compressed payload. This substantiates the reported runtime/download burden. The experiment and export format are preserved; no output cleanup, package reduction or notebook redesign is applied during review.
+
+Decision: preserve the modest F mixture signal and E's negative/tradeoff result. These findings do not qualify a teacher, prove component-wise complementarity, or demonstrate a student improvement. Further recipe/seed/weighting experiments require their own proposal. Keep the one-seed and reused-development limitations explicit, and use saved predictions to investigate confidence and actual F/E complementarity before committing to another large training sweep.
+
+
+
+Recheck the returned archive without training or extracting the dataset:
+
+```powershell
+.venv/Scripts/python.exe tools/verify_mixture.py --archive runs/imports/b2-fe-mixture-seed20261119-results.zip --report runs/b2-mixture-recheck.json
+```

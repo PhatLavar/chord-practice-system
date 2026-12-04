@@ -75,4 +75,4 @@ The next useful training comparison is a **prespecified source-mixture control f
 These validation pools have historical exposure. Exact WAV hashes found no collisions between admitted corpora, but no near-duplicate/composition-similarity audit across corpora has been established. Additional seeds, grouped folds, genuinely untouched data and F/E confidence/complementarity checks remain separate requirements before final teacher/student claims.
 
 
-Subsequent work: the [mixed-source protocol and b09 notebook](B2_MIXTURE_INSTRUCTION.md) are now implemented with fresh matched-update controls for both families. Full GPU mixture outcomes remain pending; they are not part of the frozen-inference result above.
+Subsequent work: the [mixed-source protocol and b09 notebook](B2_MIXTURE_INSTRUCTION.md) are now implemented with fresh matched-update controls for both families. The [returned GPU mixture results are now verified](B2_MIXTURE_INSTRUCTION.md#verified-gpu-results), with a modest F signal and an E tradeoff/negative result. They remain a separate training experiment from the frozen-inference result above.
