@@ -1,0 +1,43 @@
+{
+  "protocol": "b3-hard-component-agreement-v1",
+  "archive": "runs/imports/b2-fe-mixture-seed20261119-results.zip",
+  "archive_sha256": "b27dbf70998c77dc73f2cda2d9c7c17d66492b4c5376e69e72e5e8cce75a003f",
+  "root": "b2-fe-mixture-seed20261119",
+  "seed": 20261119,
+  "models": {
+    "F": {
+      "run": "full/btc/mixture/train",
+      "selected_update": 1800,
+      "checkpoint_sha256": "8da16b26cabcf687c7d2e7bb59f2114dd1e7f585576b1c58f12e98c676fd132e",
+      "state_sha256": "10fea1af20b664606c5808d8318476922070eda78ff6928642cde859c5574fa4"
+    },
+    "E": {
+      "run": "full/ted/mixture/train",
+      "selected_update": 1800,
+      "checkpoint_sha256": "360aae9293e0e17f8d669fc912c757879b7a0097a64f77da2273a5363ed5df50",
+      "state_sha256": "d344c6f9575d79f89dcab8af49c538a4b587d79abe5a982e6215fca645863cf8"
+    }
+  },
+  "corpora": [
+    "guitarset",
+    "swd"
+  ],
+  "components": [
+    "gate",
+    "root",
+    "triad",
+    "extension",
+    "complete"
+  ],
+  "policies": [
+    "F_only",
+    "E_only",
+    "whole_agreement",
+    "component_agreement"
+  ],
+  "rare_fraction": 0.01,
+  "rarity": "Per-corpus positive training duration below 1% of supported-chord duration; zero training duration is unseen, kept separate. N/X/OOV excluded from rarity denominator.",
+  "alignment": "Continuous union of predicted F/E intervals; references only split scoring intervals. Duration-weighted, no gold-boundary pooling or new decoding.",
+  "reference_policy": "Existing conservative pitch-set mapper: root/gate retained for OOV, triad/extension/complete masked; X unscorable; accepted chord-component labels on known N count as precision errors.",
+  "scope": "One frozen matched-source/base-budget pair; existing development validation only. No thresholds/confidence calibration/teacher ranking, student training or validation pseudo-labels used for training."
+}
