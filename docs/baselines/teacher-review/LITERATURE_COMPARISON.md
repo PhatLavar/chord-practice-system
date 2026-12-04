@@ -1,6 +1,6 @@
 # Literature comparison: what the current teacher results establish
 
-Reviewed 4 December 2026 for the supervisor presentation. Read with the [teacher implementation report](TEACHER_F_E_REPORT.md), its [Vietnamese version](TEACHER_F_E_REPORT-VIE.md), and the [final bounded E protocol](../TE_DS_SELECTION_INSTRUCTION.md). The comparison must be updated with the returned E result before the presentation snapshot is marked complete.
+Reviewed 4 December 2026; final E result verified 5 December 2026 for the supervisor presentation. Read with the [teacher implementation report](TEACHER_F_E_REPORT.md), its [Vietnamese version](TEACHER_F_E_REPORT-VIE.md), and the [verified final E result](../TE_DS_SELECTION_INSTRUCTION.md#verified-gpu-result--5-december-2026). Both checkpoint criteria select the same state at update 1,800: GuitarSet/SWD Tetrads 8.33%/16.46%, with zero gain. The presentation snapshot now includes the last planned teacher experiment; literature-relative limitations remain unchanged.
 
 ## Reference results and comparability
 
@@ -35,7 +35,7 @@ The main direct comparisons are **inside our fixed protocol**, not against a dif
 - B2 same-family source controls versus source mixture at B, scored on the same held-out corpus and reference scope. F's selected mixture changes GuitarSet/SWD Tetrads by +1.24/-0.04 points. E changes them by -1.90/-0.80. These are one-seed development results, not statistically established improvements.
 - Mixture B versus 2B is an added-exposure/compute comparison. The larger F execution does not reproduce the exact B numerical prefix; do not call it exact continuation. [Complete outcomes and audit](../B2_MIXTURE_INSTRUCTION.md#verified-gpu-results)
 - Whole-chord versus component agreement uses the same frozen teacher pair and reference pools. GuitarSet Triad precision/coverage changes 97.06%/12.65%→93.32%/21.82%. This supports a partial-coverage tradeoff, not better overall chord recognition or a student gain. [B3 findings](../B3_COMPONENT_AGREEMENT.md)
-- The final E selection experiment compares two criteria over exactly the same weights/observation grid. Its selected development metric is optimized by construction; independent generalization remains untested. [Prespecified interpretation](../TE_DS_SELECTION_INSTRUCTION.md#interpretation-fixed-before-results)
+- The final E selection experiment compares two criteria over exactly the same weights/observation grid and selects the same endpoint, with no gain. This rules out a benefit from that selection change among the 18 observed states, not every possible checkpoint or event architecture. Its development metric is optimized by construction; independent generalization remains untested. [Prespecified interpretation](../TE_DS_SELECTION_INSTRUCTION.md#interpretation-fixed-before-results)
 
 These comparisons provide an appropriate basis for a specialized research project: implementing literature methods, defining compatible data/label contracts, testing a focused hypothesis with controls, and reporting failures honestly. New architectures or a score above every cited paper are not prerequisites for an informative study. They are also not achievements we can claim from the current evidence.
 

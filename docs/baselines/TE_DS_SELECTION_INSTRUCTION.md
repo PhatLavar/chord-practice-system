@@ -47,3 +47,33 @@ Before sharing the notebook, exercise its actual cache-preparation and CPU-smoke
 Local setup is verified: **159 project tests pass**, including four focused selection/export tests. Actual notebook cells 4/6 prepare/validate the caches and run the full-topology CPU smoke with both endpoint reloads. The tiny-optimizer regression shows identical histories/terminal weights with and without extra RNG-consuming recognition observations. Static checks cover 27 notebooks and 36 configs. [Exact setup/source evidence](../../reports/baselines/ted-selection/setup-verification.json) retains the limitations; smoke scores are not full training performance.
 
 At protocol declaration, the full CUDA trajectory, recognition-selected E result and literature-relative empirical conclusion remain pending. After the returned ZIP is independently verified, fill the presentation result row and freeze the teacher snapshot. Then present architectures, algorithms, datasets, metrics, controlled outcomes, literature differences and unresolved limits; begin student supervision after that review.
+
+## Verified GPU result — 5 December 2026
+
+The returned `b3-ted-selection-seed20261119-results.zip` executes revision b63f96a, seed 20261119, on a Tesla T4. The independent [verification tool](../../tools/verify_ted_selection.py) checks CRC, all 1,746 exported hashes and exact inventories, four sealed profile/train stages, 73 source files against the recorded Git revision, six checkpoint state hashes, frozen configs/splits/cache manifests, profile initialization links, and all 18 full / two smoke observations. It reconstructs every source draw, token exposure, LR step and earliest strict-best decision. All 1,564 LAB timelines round-trip from tokens and are independently rescored, including per-quality/per-song metrics, segmentation and full 100/66 audio-crop coverage. [Machine audit and observation history](../../reports/baselines/ted-selection/result-verification.json)
+
+| Endpoint | Update | GuitarSet Tetrads | SWD Tetrads | Equal-corpus mean |
+|---|---:|---:|---:|---:|
+| Minimum-CE control | 1,800 | 8.33% | 16.46% | 12.39% |
+| Maximum-Tetrads candidate | 1,800 | 8.33% | 16.46% | 12.39% |
+| Terminal | 1,800 | 8.33% | 16.46% | 12.39% |
+
+All three states are exactly `d344c6f9575d79f89dcab8af49c538a4b587d79abe5a982e6215fca645863cf8`. Candidate-minus-control is **0.00 percentage points on both corpora**. Joint CE is 2.399636389036064. The declared change in checkpoint criterion does not improve this trajectory over the 18 observed states; do not extend the budget or claim an unseen better checkpoint was ruled out.
+
+Recognition is not monotonic while CE decreases. SWD alone peaks at **18.34% at update 1,100**, with GuitarSet 5.90% and equal-corpus mean 12.12%, below the selected 12.39%. Keep the joint criterion: no post-hoc per-corpus model selection. The joint tie in selected state does not prove that CE is a reliable proxy on every corpus or recipe.
+
+Native selected metrics Root/MajMin/Triads/Tetrads are 10.24/14.49/9.29/8.33% on GuitarSet and 32.48/22.53/20.23/16.46% on SWD. There are zero forced token-cap stops, but only 151/408 predicted merged segments versus 736/812 references. X occupies 76.70%/5.63% of audio. These are unchanged teacher weaknesses, not new evidence of reliable rare recognition.
+
+Comparison against the already hash-verified B2 archive reproduces **every observed state, training loss, CE, LR, sampling digest and exposure** in both smoke/full E mixture trajectories after removing b10's extra observation fields. All 75 full selected output files are byte-identical, and native cache manifests match. Thus reuse the earlier [frozen E CPU replay](../../reports/baselines/b2-mixture/checkpoint-replay.json) and [X/Root/continuation diagnosis](TE_DS_MIXTURE_UNKNOWN_DIAGNOSTIC.md); no redundant inference, new fitting or training is needed. The existing 159-test setup proof matches the unchanged product sources; only the independent auditor and documentation are added during this result review.
+
+Full training reports **964.06 s (16.07 min)**, including validation/endpoints; the 18 added recognition observations total 218.76 s (3.65 min). Peak allocated CUDA memory is 639.65 MiB. ZIP size is 483,346,645 bytes. These are observed run costs, not isolated optimizer throughput or guarantees for other hardware.
+
+Decision: preserve this **no-gain result** and complete the planned teacher presentation snapshot. BTC/F and unknown-289 TE-DS/E, the admitted datasets and metric contracts remain fixed. The working recognition-selected E aliases the same checkpoint already used in B3, so prior agreement/rare-quality limitations remain intact. No new teacher sweep, dataset change or student work follows during this review. Present the controlled results and qualified literature comparison; student supervision/KD starts after the supervisor presentation.
+
+To recheck without training or extracting audio/features:
+
+```powershell
+.venv/Scripts/python.exe tools/verify_ted_selection.py --archive runs/imports/b3-ted-selection-seed20261119-results.zip --report runs/b10-recheck.json
+```
+
+Use a fresh report path. The verifier also needs the original B2 ZIP and its committed audit to establish the exact historical trajectory/replay reuse.

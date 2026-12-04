@@ -1,8 +1,8 @@
 # Teacher F/E: implementation and evidence for the supervisor review
 
-Snapshot: **4 December 2026**. [Vietnamese version](TEACHER_F_E_REPORT-VIE.md).
+Protocol snapshot: 4 December 2026; **final teacher result verified 5 December 2026**. [Vietnamese version](TEACHER_F_E_REPORT-VIE.md).
 
-This report fixes the teacher-stage scope for the upcoming presentation. The chosen architecture families, implemented algorithms, admitted datasets and evaluation definitions are settled for this snapshot. Their accuracy and suitability for subsequent supervision remain research findings, not a claim of final teacher qualification. **One bounded E checkpoint-selection comparison is the last teacher experiment before the presentation; student training, ordinary KD and selective supervision start afterward.** The [b10 protocol](../TE_DS_SELECTION_INSTRUCTION.md) is implemented; its full GPU result must be returned, verified and incorporated before this report is marked complete. No favorable checkpoint is retrospectively selected from historical runs.
+This report closes the planned teacher-stage snapshot for the upcoming presentation. The chosen architecture families, implemented algorithms, admitted datasets and evaluation definitions are fixed for this report. Their accuracy and suitability for subsequent supervision remain research findings, not a claim of final teacher qualification. **The last bounded E checkpoint-selection experiment is verified: both criteria select the same update-1,800 state with no recognition gain. Student training, ordinary KD and selective supervision start after the presentation.** [Verified b10 result](../TE_DS_SELECTION_INSTRUCTION.md#verified-gpu-result--5-december-2026). No favorable checkpoint is retrospectively selected from historical runs.
 
 ## 1. Research question and decision
 
@@ -133,6 +133,8 @@ The original event paper uses 471 pop songs and five-fold evaluation. Our domain
 
 The [literature comparison](LITERATURE_COMPARISON.md) includes published scores and relevant GuitarSet/SWD studies, with explicit label/split/metric differences and an assessment of what our results do and do not support. Published reference points are often numerically higher; this is a real limitation to discuss, not a direct estimate of an architecture deficit under matched conditions.
 
+Final E check, verified 5 December: CE-selected, recognition-selected and terminal weights all equal the existing mixture-B E at update 1,800, giving GuitarSet/SWD Tetrads **8.33%/16.46%**, equal-corpus mean **12.39%**, and **0.00-point improvement**. Every observed B2 trajectory state/loss/exposure and all 75 selected output files reproduce exactly; prior E diagnosis and agreement findings remain applicable. SWD alone peaks at 18.34% at update 1,100, but its joint mean is lower, so no corpus-specific checkpoint is substituted. The 18 observations answer the bounded selection question; they do not repair E or establish independent generalization. [All endpoints, cost and audit](../TE_DS_SELECTION_INSTRUCTION.md#verified-gpu-result--5-december-2026)
+
 ## 7. Presentation narrative and scope after this review
 
 Suggested seven-slide sequence:
@@ -143,10 +145,10 @@ Suggested seven-slide sequence:
 4. Training objectives, source controls, checkpoint selection and free-running inference.
 5. Metric definitions and the main matched B2 result table.
 6. Agreement findings and E diagnosis, including negative results.
-7. Decisions, limits and next teacher work; student supervision remains future work.
+7. Decisions, limits and the student-supervision plan after this presentation.
 
 Suggested closing statement: "We implemented and verified frame- and event-based literature architectures on two admitted audio corpora, measured source mixing and component agreement, and identified initial-label and continuation weaknesses in the event model. The infrastructure and negative results are established; reliable teacher supervision and student gains remain to be demonstrated."
 
-The final bounded action is [b10](../TE_DS_SELECTION_INSTRUCTION.md): one 1,800-update E trajectory with both CE and recognition selection over the same 18 checkpoints. Full GPU results are pending. The candidate maximizes its displayed development metric by construction; an increased selected score is not independent generalization evidence. Retain both criteria's endpoints and per-corpus tradeoffs, incorporate the verified outcome, then close the teacher-stage presentation snapshot without another automatic sweep. Further seeds, calibrated confidence, a genuinely untouched evaluation protocol and qualification for supervision remain open.
+The final bounded action [b10](../TE_DS_SELECTION_INSTRUCTION.md) is complete: one 1,800-update E trajectory, both criteria over the same 18 checkpoints, no gain. The teacher-stage presentation snapshot is closed without another sweep. The candidate maximized its displayed development metric by construction; this criterion does not create independent evaluation. Further seeds, calibrated confidence, a genuinely untouched evaluation protocol and qualification for supervision remain open research limitations, not additional pre-presentation work.
 
-No student architecture/loss, KD transfer dataset, confidence threshold or pseudo-label training set is selected in this review. Current checkpoints, notebooks, data and historical documentation remain intact. The earlier 155-test result and [diagnostic verification](../../../reports/baselines/b3-agreement/ted-unknown-verification.json) support the frozen diagnosis; [b10 setup verification](../../../reports/baselines/ted-selection/setup-verification.json) records 159 passing tests, actual CPU notebook smoke and 27-notebook/36-config static checks. Full GPU results remain pending. Student supervision is deferred until after the supervisor presentation.
+No student architecture/loss, KD transfer dataset, confidence threshold or pseudo-label training set is selected in this review. Current checkpoints, notebooks, data and historical documentation remain intact. The [b10 setup verification](../../../reports/baselines/ted-selection/setup-verification.json) records 159 passing tests and CPU notebook smoke; the [returned-result audit](../../../reports/baselines/ted-selection/result-verification.json) independently verifies full GPU outcomes. The same checkpoint state/output identity preserves the earlier frozen diagnosis. Student supervision remains deferred until after the supervisor presentation.

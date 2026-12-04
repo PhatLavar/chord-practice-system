@@ -1,8 +1,8 @@
 # Báo cáo teacher F/E cho buổi thuyết trình với giảng viên
 
-Mốc tài liệu: **4/12/2026**. [Bản tiếng Anh](TEACHER_F_E_REPORT.md). [Đối chiếu bài báo và khả năng so sánh](LITERATURE_COMPARISON.md).
+Protocol ngày 4/12/2026; **kết quả teacher cuối đã kiểm chứng ngày 5/12/2026**. [Bản tiếng Anh](TEACHER_F_E_REPORT.md). [Đối chiếu bài báo và khả năng so sánh](LITERATURE_COMPARISON.md).
 
-Chốt architecture, thuật toán, dữ liệu và định nghĩa metric của phiên bản teacher đang nghiên cứu. **Đối chứng chọn checkpoint E có giới hạn là thí nghiệm cuối trước buổi thuyết trình**; cần kiểm chứng ZIP trả về rồi bổ sung kết quả trước khi chốt bản báo cáo hoàn chỉnh. Sau buổi báo cáo mới bắt đầu student supervision, KD hoặc selective supervision. Chốt phiên bản nghiên cứu không có nghĩa teacher đã tối ưu hoặc đã đủ tin cậy để sinh nhãn chord hiếm.
+Chốt architecture, thuật toán, dữ liệu, định nghĩa metric và kết quả của phiên bản teacher để thuyết trình. **Đối chứng E cuối đã hoàn tất: CE và Tetrads chọn cùng checkpoint tại update 1.800, không tăng điểm.** Phần teacher của bản báo cáo này đã được chốt; sau buổi báo cáo mới bắt đầu student supervision, KD hoặc selective supervision. Chốt phiên bản nghiên cứu không có nghĩa teacher đã tối ưu hoặc đủ tin cậy để sinh nhãn chord hiếm.
 
 ## 1. Câu hỏi nghiên cứu và architecture
 
@@ -117,7 +117,17 @@ Ba phát hiện đáng trình bày:
 
 [Bảng đối chiếu nguồn gốc](LITERATURE_COMPARISON.md) đặt điểm công bố cạnh protocol tương ứng, gồm bài event/BTC, nghiên cứu GuitarSet và nghiên cứu SWD. Điểm công bố có những mức cao hơn kết quả hiện tại; không che khoảng cách này. Tuy nhiên, phải giải thích khác corpus, label reduction, số người train, folds, augmentation/pretraining và metric; chưa đủ cơ sở kết luận architecture của ta hơn hoặc kém bao nhiêu điểm trong cùng điều kiện. So sánh trực tiếp hiện tại là các đối chứng nội bộ trên cùng dữ liệu, không phải tuyên bố vượt SOTA.
 
-[Lượt cuối b10](../TE_DS_SELECTION_INSTRUCTION.md): một quỹ đạo E 1.800 updates, đồng thời lưu best-CE và best-free-running-Tetrads trên cùng 18 mốc. Không đổi model/loss/data/decoder/LR, không train lại F. Phải nhận và kiểm chứng ZIP rồi bổ sung dòng kết quả. Candidate tối đa hóa chính development metric đang báo nên mean Tetrads không thể thấp hơn control trên cùng lưới; nếu tăng cũng chưa phải bằng chứng độc lập về generalization. Xem cả mức tăng, từng corpus, phân đoạn, X và chi phí.
+[Kết quả b10 đã kiểm chứng](../TE_DS_SELECTION_INSTRUCTION.md#verified-gpu-result--5-december-2026): một quỹ đạo E 1.800 updates, lưu best-CE và best-free-running-Tetrads trên cùng 18 mốc. Không đổi model/loss/data/decoder/LR, không train lại F.
+
+| Endpoint E | Update | GuitarSet Tetrads | SWD Tetrads | Mean đều hai corpus |
+|---|---:|---:|---:|---:|
+| Chọn bằng CE | 1.800 | 8,33% | 16,46% | 12,39% |
+| Chọn bằng Tetrads | 1.800 | 8,33% | 16,46% | 12,39% |
+| Cuối ngân sách | 1.800 | 8,33% | 16,46% | 12,39% |
+
+Ba endpoint có trọng số giống hệt nhau; chênh lệch bằng **0,00 điểm** trên cả hai corpus. Toàn bộ trạng thái/loss/CE/sampling/exposure tại các mốc khớp lượt B2 trước, và cả 75 file output selected khớp từng byte. Vì vậy các kết luận X, Root đầu, EOS và agreement cũ vẫn áp dụng. Trong cùng lượt này, SWD riêng đạt đỉnh 18,34% ở update 1.100, nhưng mean chung thấp hơn; không đổi sang chọn riêng checkpoint cho từng corpus sau khi xem kết quả.
+
+Thời gian full train ghi nhận 16,07 phút, gồm validation/endpoints; 18 lượt quan sát recognition mất tổng 3,65 phút. Peak allocated CUDA memory 639,65 MiB. Không có forced stop ở endpoint full, nhưng vẫn chỉ có 151/408 đoạn dự đoán trên GuitarSet/SWD, so với 736/812 reference. Đây là kết quả không cải thiện có giá trị: đổi selection theo protocol đã định chưa sửa được các điểm yếu của E trong ngân sách này. Không tăng cap, đổi LR hay mở thêm lượt teacher trước buổi báo cáo. Candidate tối đa hóa development metric nên dù tăng cũng chưa phải test gain độc lập.
 
 Gợi ý bảy slide:
 
@@ -131,4 +141,4 @@ Gợi ý bảy slide:
 
 Thông điệp phù hợp: đã xây dựng và kiểm chứng hai hướng model từ literature, thiết lập dữ liệu/metric và đối chứng, đo được một số tradeoff, đồng thời xác định các điểm yếu của E. Chưa chứng minh teacher đạt điểm công bố, reliable rare supervision hoặc student gain. Mục tiêu đồ án là triển khai và nghiên cứu ý tưởng có đối chứng, không mặc định phải vượt mọi hệ thống công bố.
 
-[Kiểm chứng setup b10](../../../reports/baselines/ted-selection/setup-verification.json): 159 tests qua, đã chạy cell chuẩn bị dữ liệu/CPU smoke của notebook với topology đầy đủ và reload hai endpoint; kiểm tra tĩnh 27 notebook/36 config. Đây chưa phải kết quả train full GPU. Sau khi nhận ZIP, bổ sung đối chứng E rồi mới chốt bản báo cáo hoàn chỉnh.
+[Kiểm chứng setup b10](../../../reports/baselines/ted-selection/setup-verification.json): 159 tests qua, đã chạy CPU smoke với topology đầy đủ. [Audit ZIP GPU trả về](../../../reports/baselines/ted-selection/result-verification.json) kiểm tra bốn stage, sáu checkpoint, 73 file source, 18 mốc full và chấm lại toàn bộ 1.564 LAB. Giữ kết quả âm và các giới hạn literature trong báo cáo hoàn chỉnh; student supervision bắt đầu sau buổi thuyết trình.
