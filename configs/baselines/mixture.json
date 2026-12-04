@@ -1,0 +1,36 @@
+{
+  "protocol": "b2-guitarset-swd-mixture-v1",
+  "seed": 20261119,
+  "sources": {
+    "guitarset": {
+      "btc_config": "configs/baselines/btc-b11-guitarset-batch16.json",
+      "ted_config": "configs/baselines/ted-b11-budget300.json",
+      "btc_cache": "data/processed/guitarset-cqt-player",
+      "ted_cache": "data/processed/ted-guitarset-b1"
+    },
+    "swd": {
+      "btc_config": "configs/baselines/btc-swd.json",
+      "ted_config": "configs/baselines/ted-swd.json",
+      "btc_cache": "data/processed/swd-btc",
+      "ted_cache": "data/processed/swd-ted"
+    }
+  },
+  "arms": {
+    "guitarset": {"sources": ["guitarset"], "budget_multiplier": 1},
+    "swd": {"sources": ["swd"], "budget_multiplier": 1},
+    "mixture": {"sources": ["guitarset", "swd"], "budget_multiplier": 1},
+    "mixture_double": {"sources": ["guitarset", "swd"], "budget_multiplier": 2}
+  },
+  "budgets": {"btc": 2000, "ted": 1800},
+  "check_every": 100,
+  "schedule": "base LR; half at B/2; quarter at 3B/4; absolute milestones unchanged for 2B",
+  "sampling": "uniform with replacement within source; exact equal source counts per mixed global batch",
+  "frame_normalization": "one pooled scalar fitted on all raw training values of allowed sources only",
+  "selection": {
+    "btc": "earliest strict maximum of equal-corpus mean validation Tetrads",
+    "ted": "earliest strict minimum of equal-corpus mean validation token CE"
+  },
+  "early_stopping": false,
+  "augmentation": "none",
+  "scope": "Fresh joint-development-selected controls; eight runs, one seed. All arms monitor both reused validation corpora. Fixed examples/updates, not matched token counts or wall time. Selected and terminal scores per corpus; no untouched-test or zero-shot claim."
+}

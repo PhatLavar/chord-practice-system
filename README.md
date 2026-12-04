@@ -54,6 +54,8 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 [B2 frozen cross-corpus inference](docs/baselines/B2_CROSS_CORPUS.md) is verified for both families, seed 20261119. GuitarSet→SWD Tetrads is **22.29% for BTC/F and 4.46% for TE-DS/E**; SWD→GuitarSet is **17.42% and 1.95%**. Native diagonals remain 24.08/23.04% on GuitarSet and 47.32/19.51% on SWD. E severely undersegments foreign audio. No training or target normalization fitting occurs; reused development pools and the one-frame CPU/GPU BTC replay difference are explicit. A source-mixture training protocol remains the next separate experiment, not an established improvement.
 
+[B2 mixed-source training](docs/baselines/B2_MIXTURE_INSTRUCTION.md) is implemented in [b09_fe_multicorpus.ipynb](notebooks/baselines/b09_fe_multicorpus.ipynb). It prepares eight fresh runs at seed 20261119: GuitarSet-only, SWD-only, 50/50 mixture and doubled-budget mixture for each family. BTC uses 2,000/4,000 updates; TE-DS 1,800/3,600. No early stopping. All arms share joint-development selection and report selected/terminal results separately on each corpus. Full GPU outcomes remain pending; historical early-stopped runs are context rather than matched controls.
+
 ## Project layout
 
 | Path | Purpose |

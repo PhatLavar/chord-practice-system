@@ -54,6 +54,8 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 [B2 inference chéo corpus với checkpoint cố định](baselines/B2_CROSS_CORPUS.md) đã được kiểm chứng cho cả hai hướng, seed 20261119. GuitarSet→SWD đạt **22,29% Tetrads với BTC/F và 4,46% với TE-DS/E**; SWD→GuitarSet đạt **17,42% và 1,95%**. Các ô cùng corpus giữ mức 24,08/23,04% trên GuitarSet và 47,32/19,51% trên SWD. E dự đoán quá ít lần đổi hợp âm khi chuyển miền. Không train hay fit normalization trên corpus đích; đây vẫn là validation đã dùng nhiều lần, và tài liệu ghi rõ sai khác một frame BTC giữa CPU/GPU. Thí nghiệm train trộn nguồn cần được khai báo riêng; chưa có bằng chứng việc trộn sẽ cải thiện.
 
+[Train trộn nguồn B2](baselines/B2_MIXTURE_INSTRUCTION.md) đã được triển khai trong [b09_fe_multicorpus.ipynb](../notebooks/baselines/b09_fe_multicorpus.ipynb). Notebook chuẩn bị tám lượt train mới, seed 20261119: GuitarSet-only, SWD-only, mix 50/50 và mix gấp đôi ngân sách cho mỗi model. BTC chạy 2.000/4.000 updates; TE-DS chạy 1.800/3.600. Không dùng early stopping. Mọi nhánh chọn checkpoint bằng cả hai validation và báo riêng kết quả checkpoint được chọn/cuối ngân sách trên từng corpus. Chưa có kết quả GPU full; các lượt cũ dùng early stopping chỉ là tham khảo, không phải đối chứng cùng ngân sách.
+
 ## Bố cục
 
 | Đường dẫn | Nội dung |
