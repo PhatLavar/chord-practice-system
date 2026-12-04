@@ -1,6 +1,6 @@
 # SWD full-corpus TE-DS learning-rate comparison
 
-Prepared 4 December 2026. Run [b08_ted_swd_full_lr3e5.ipynb](../../notebooks/baselines/b08_ted_swd_full_lr3e5.ipynb) on Kaggle with Internet and a GPU. This is the next development experiment after the [verified four-crop fitting probe](TE_DS_SWD_DIAGNOSTIC.md#verified-paired-gpu-result). Its passing LR 3e-5 result motivates testing recognition on held-out recordings; it does not establish that recognition will improve.
+Prepared and first GPU result verified 4 December 2026. [b08_ted_swd_full_lr3e5.ipynb](../../notebooks/baselines/b08_ted_swd_full_lr3e5.ipynb) preserves this development experiment after the [four-crop fitting probe](TE_DS_SWD_DIAGNOSTIC.md#verified-paired-gpu-result). The [full-corpus result](#verified-full-corpus-result) is negative: faster small-set fitting did not transfer to better selected-checkpoint recognition.
 
 ## Fixed question and recipe
 
@@ -48,6 +48,40 @@ During import, independently reconstruct scores/timelines, replay the selected c
 
 [Preparation verification](../../reports/baselines/b1-swd-fe/full-lr-setup.json) records real b08 preparation/CPU smoke, control-snapshot provenance and regression/static checks. Tests execute the actual notebook matching/training/export cells with synthetic stages for both control modes, reject changed checkpoints and disallow altered configs, smoke comparisons, coverage or scoring denominators. Synthetic score differences are software fixtures, not empirical LR outcomes.
 
-Full-corpus CUDA candidate/fallback training has **not run locally**. The original trainer, model, data and previous notebooks remain unchanged. No new dependency is added.
+The setup proof did not execute full-corpus CUDA training. The returned Kaggle candidate is verified below; the original setup evidence is preserved. The original trainer, model, data and previous notebooks remain unchanged. No new dependency is added.
 
 All 134 project tests pass; static checks cover 25 notebooks and 32 configurations. The actual preparation/CPU-smoke cells execute locally; both CUDA control-mode orchestration/export branches are tested with fixtures. If an existing cache fails its own identity check, choose a fresh cache path rather than overwriting it; matching/fallback compares valid caches only.
+
+## Verified full-corpus result
+
+The returned swd-ted-full-lr3e5-seed20261119-results.zip uses commit cf58d14 and control_mode **verified_historical_control**. All runtime/cache/original-source/effective-policy/initialization checks match the verified LR 1e-5 control; no fresh fallback control is needed. Only initial LR differs. CRC, all 38 export hashes, the exact 39-file inventory, four sealed stages with 67 source files each, cache/reference/index/split identities and both profile/training links pass verification.
+
+| Validation result | LR 1e-5 control | LR 3e-5 candidate | Candidate minus control |
+|---|---:|---:|---:|
+| Root | 40.80% | 36.96% | -3.84 pp |
+| MajMin | 25.77% | 23.62% | -2.15 pp |
+| Triads | 23.14% | 21.21% | -1.93 pp |
+| Tetrads | **19.51%** | **17.20%** | **-2.31 pp** |
+| Selected epoch / stop epoch | 93 / 103 | 40 / 50 | |
+| Selected / total updates | 837 / 927 | 360 / 450 | |
+| Selected validation token CE | 2.74756071 | 2.74306457 | -0.00449614 |
+
+Reconstructed every strict-best/tie, token count, optimizer-update, scheduler and patience decision. Candidate LR reductions occur after epochs 37, 44 and 48; ten non-improving epochs stop training at 50. Both checkpoints are selected by CE, not retrospectively by chord scores. Slightly lower CE does not establish better free-running recognition. Update totals differ because this evaluates the fixed cap/patience training policy, not an equal-update budget.
+
+Independent decoding of exported tokens reproduces all 66 crop predictions, ten raw LAB timelines, per-song/per-quality scores, eligibility/excluded durations and segmentation. Both unencodable-target audio crops remain in recognition; CE retains exactly 64 targets and its unchanged duration coverage. Candidate final predictions have zero forced stops. It produces 266 merged segments versus control 242 and reference 812. Weighted over/under becomes 0.88944/0.38212 versus 0.89828/0.35595: somewhat better undersegmentation coexists with worse labels and overall recognition.
+
+Per-quality behavior is mixed: candidate correct minor-reference duration rises 125.78→146.74 seconds and dominant-7 rises 13.58→18.94, while major falls 161.41→101.71 and project-OOV correct duration falls 2.52→0. Dim/aug/min7/hdim7/dim7 remain at zero correct duration. A higher overall or rare-quality claim is not supported. T4 screening takes 177.79 seconds, with peak allocated memory 671,069,696 bytes. Its shorter stopping time is not an isolated optimizer-throughput comparison.
+
+Read-only CPU replay matches all 66 saved validation token sequences and all four CUDA scores exactly. Cache bytes/runtime differ from Kaggle, so this is demonstrated outcome replay, not an identical-input assumption. Model state and archive hashes remain unchanged; no optimizer updates or reselection occur. Source-fit inference includes all 38 train recordings / 274 audio crops, including 15 target-excluded crops whose extra features are generated solely for this post-hoc measurement. The expanded CPU features are byte-identical to those used for the earlier control's source-fit check.
+
+| Post-hoc CPU source fit | LR 1e-5 control | LR 3e-5 candidate |
+|---|---:|---:|
+| Full-training-audio Tetrads | 26.16% | 24.95% |
+| Clean train-token CE | 2.36002 | 2.27356 |
+| Train–validation Tetrads gap | 6.65 pp | 7.75 pp |
+
+Recognition is lower on training audio as well as validation, despite lower CE. These measurements do not support a simple conclusion that the candidate learned better chords and only overfit held-out works. The token objective/free-running recognition mismatch remains material; its cause is not isolated by this LR comparison. Validation Tetrads declines on four of the five held-out compositions (paired by work), with one improving. This is still one seed on a repeatedly used development split.
+
+Decision: **retain LR 1e-5 as the original full-SWD control; do not promote LR 3e-5 from its four-crop success.** This is one seed on five held-out development works, not proof of universal LR superiority or architectural incapacity. Do not force additional epochs after valid early stopping, reselect by Tetrads post hoc or launch a broad validation-driven LR sweep. Preserve the negative result before choosing another controlled intervention. No new mixture, student or model-training condition is introduced during verification.
+
+Evidence: [protocol/history and independent scoring](../../reports/baselines/b1-swd-fe/full-lr-verification.json), [frozen checkpoint replay and source fit](../../reports/baselines/b1-swd-fe/full-lr-replay.json). The matching-source 134-test setup proof is reused; this import changes only reports/documentation.

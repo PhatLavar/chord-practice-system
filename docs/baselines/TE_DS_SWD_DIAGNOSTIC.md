@@ -86,3 +86,6 @@ The setup's 130-test proof, 24 compiled notebooks and 31 config checks remain pr
 
 
 The next [full-corpus protocol and b08](TE_DS_SWD_FULL_LR.md) are now prepared. They retain the original batch of 32, fixed split/seed and CE-based early stopping, with matched-control checks and fresh-control fallback. This adds no new full-corpus result to the fitting evidence above.
+
+
+The subsequent [full-corpus LR comparison](TE_DS_SWD_FULL_LR.md#verified-full-corpus-result) is verified and negative: candidate 3e-5 reaches 17.20% validation Tetrads versus matched control 19.51%, despite slightly lower CE. The four-crop fitting result remains valid as memorization evidence and does not qualify the candidate as a better full-corpus teacher.
