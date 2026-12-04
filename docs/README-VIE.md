@@ -52,6 +52,8 @@ Hướng baseline mới được tách khỏi lịch sử thí nghiệm oracle e
 
 [Kết quả B1.1 TE-DS](baselines/B1_1_TE_DS_BUDGET.md#verified-gpu-result) đã được kiểm chứng: **23,04% Tetrads validation**, tăng 3,52 điểm so với mốc 100 tái lập chính xác. CE chọn epoch 128; early stopping dừng ở 138 nên chưa tới 200/300. Kết quả còn thấp hơn BTC batch 16 cùng seed (24,08%) và mới là ứng viên event trên một seed. [b05](../notebooks/baselines/b05_ted_budget300.ipynb) giữ nguyên điều kiện này.
 
+[B2 inference chéo corpus với checkpoint cố định](baselines/B2_CROSS_CORPUS.md) đã được kiểm chứng cho cả hai hướng, seed 20261119. GuitarSet→SWD đạt **22,29% Tetrads với BTC/F và 4,46% với TE-DS/E**; SWD→GuitarSet đạt **17,42% và 1,95%**. Các ô cùng corpus giữ mức 24,08/23,04% trên GuitarSet và 47,32/19,51% trên SWD. E dự đoán quá ít lần đổi hợp âm khi chuyển miền. Không train hay fit normalization trên corpus đích; đây vẫn là validation đã dùng nhiều lần, và tài liệu ghi rõ sai khác một frame BTC giữa CPU/GPU. Thí nghiệm train trộn nguồn cần được khai báo riêng; chưa có bằng chứng việc trộn sẽ cải thiện.
+
 ## Bố cục
 
 | Đường dẫn | Nội dung |

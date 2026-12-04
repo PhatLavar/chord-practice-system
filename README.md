@@ -52,6 +52,8 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 [SWD event diagnostics and verified LR comparison](docs/baselines/TE_DS_SWD_DIAGNOSTIC.md#verified-paired-gpu-result) retain the failed 1e-5 control (3/4 exact train sequences at 300 updates). In [b07](notebooks/baselines/b07_ted_swd_long_fit_lr.ipynb), LR 3e-5 reaches **4/4 at the first passing check, update 125**, with the same four crops and fresh initialization. CPU replay matches both GPU checkpoints. The matched [full-corpus b08 result](docs/baselines/TE_DS_SWD_FULL_LR.md#verified-full-corpus-result) is negative: LR 3e-5 gives **17.20% validation Tetrads versus 19.51%** at 1e-5, despite slightly lower selected token CE. Retain the original full-SWD control; small-set fitting did not establish generalization.
 
+[B2 frozen cross-corpus inference](docs/baselines/B2_CROSS_CORPUS.md) is verified for both families, seed 20261119. GuitarSet→SWD Tetrads is **22.29% for BTC/F and 4.46% for TE-DS/E**; SWD→GuitarSet is **17.42% and 1.95%**. Native diagonals remain 24.08/23.04% on GuitarSet and 47.32/19.51% on SWD. E severely undersegments foreign audio. No training or target normalization fitting occurs; reused development pools and the one-frame CPU/GPU BTC replay difference are explicit. A source-mixture training protocol remains the next separate experiment, not an established improvement.
+
 ## Project layout
 
 | Path | Purpose |

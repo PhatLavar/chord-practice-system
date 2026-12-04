@@ -1,0 +1,56 @@
+{
+  "protocol": "b2-frozen-transfer-v1",
+  "seed": 20261119,
+  "device": "cpu",
+  "models": {
+    "F_guitarset": {
+      "family": "btc",
+      "training_corpus": "guitarset",
+      "archive": "runs/imports/b11-btc-guitarset-batch16-results.zip",
+      "archive_sha256": "ad18b53253e04df02c79ff5415d7e216abb54fe6e45fefb81d1769f5547fbefa",
+      "root": "b11-btc-guitarset-batch16-seed20261119",
+      "stage": "screening",
+      "metadata": "screening/cache_metadata.json",
+      "checkpoint_sha256": "26f2654f9f148309157bb2d069dc7638077ac8375278e65bbb539657c263c8b4"
+    },
+    "E_guitarset": {
+      "family": "ted",
+      "training_corpus": "guitarset",
+      "archive": "runs/imports/b11-ted-budget300-seed20261119-results.zip",
+      "archive_sha256": "4f60602e8f1bbe98f95aa90ebcf290135bea8d742ed6377a81151bd7a91666ab",
+      "root": "b11-ted-budget300-seed20261119",
+      "stage": "screening",
+      "metadata": "cache_metadata.json",
+      "checkpoint_sha256": "4eb7af8ea51889b3ff8626473be6ae9af087e5fd69c0313b737b3d8892f00958"
+    },
+    "F_swd": {
+      "family": "btc",
+      "training_corpus": "swd",
+      "archive": "runs/imports/b-swd-fe-seed20261119-results.zip",
+      "archive_sha256": "11a9117b2796bc5a73a488ffbbcd9349cca02a1701f7d2622354199f890c800f",
+      "root": "b-swd-fe-seed20261119",
+      "stage": "btc/screening",
+      "metadata": "inputs/btc/full_metadata.json",
+      "checkpoint_sha256": "973f6a7de51d307e6999f01233acac732df23ee925a58d9f958b515c3832a897"
+    },
+    "E_swd": {
+      "family": "ted",
+      "training_corpus": "swd",
+      "archive": "runs/imports/b-swd-fe-seed20261119-results.zip",
+      "archive_sha256": "11a9117b2796bc5a73a488ffbbcd9349cca02a1701f7d2622354199f890c800f",
+      "root": "b-swd-fe-seed20261119",
+      "stage": "ted/screening",
+      "metadata": "inputs/ted/full_metadata.json",
+      "checkpoint_sha256": "b4f5f7a8c7f8e6e73e65283265e21e3793cc0d7534dffe57b7cf528b91f971d9"
+    }
+  },
+  "frames": {
+    "guitarset": "data/processed/guitarset-cqt-player",
+    "swd": "data/processed/swd-btc"
+  },
+  "events": {
+    "guitarset": "data/processed/ted-guitarset-b1",
+    "swd": "data/processed/swd-ted"
+  },
+  "policy": "Eight fixed-checkpoint source/target cells, validation only. No training/selection/threshold/normalization fitting. F uses exported source-train mean/std; E native CQT/no scalar normalization. Preserve all outputs and diagonal replay differences. Reused development pools, not untouched-test benchmarking."
+}

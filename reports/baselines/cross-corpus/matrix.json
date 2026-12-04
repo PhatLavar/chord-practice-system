@@ -1,0 +1,1640 @@
+{
+  "protocol": "b2-frozen-transfer-v1",
+  "plan_sha256": "4363a5118273c430e4f1c8a88c2442518f8792ac7c294a8416f17d2d7c571adf",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "code_revision": "32938f32c3c97c3e57e8c12486b4ed467ac418d8",
+  "source_sha256_lf": "50fbba68ca1686c81f265fc009bc7363e1b83b47308a1996f858ca17903b660d",
+  "scope": "Eight fixed-checkpoint source/target cells, validation only. No training/selection/threshold/normalization fitting. F uses exported source-train mean/std; E native CQT/no scalar normalization. Preserve all outputs and diagonal replay differences. Reused development pools, not untouched-test benchmarking.",
+  "cells": {
+    "F_guitarset_to_guitarset": {
+      "model": "F_guitarset",
+      "training_corpus": "guitarset",
+      "evaluation_corpus": "guitarset",
+      "validation_recordings": 60,
+      "within_source": true,
+      "metrics": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 806.7680334120121,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.44132165451495076
+          },
+          "majmin": {
+            "correct_seconds": 580.4098520699072,
+            "eligible_seconds": 1172.5197923621452,
+            "excluded_seconds": 655.5529060505531,
+            "score": 0.4950107075809953
+          },
+          "triads": {
+            "correct_seconds": 583.7534401718144,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.3193272705115384
+          },
+          "tetrads": {
+            "correct_seconds": 440.284494805052,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.24084628252172358
+          }
+        },
+        "supported_reference_events": 434,
+        "scored_supported_events": 434,
+        "supported_events_without_frames": 0,
+        "supported_oracle_event_accuracy": 0.3248847926267281,
+        "unknown_supported_event_predictions": 0,
+        "quality_supported_scope": {
+          "N": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "maj": {
+            "events": 194,
+            "correct": 111,
+            "predicted": 319,
+            "recall": 0.5721649484536082,
+            "precision": 0.34796238244514105
+          },
+          "min": {
+            "events": 58,
+            "correct": 23,
+            "predicted": 71,
+            "recall": 0.39655172413793105,
+            "precision": 0.323943661971831
+          },
+          "dim": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "aug": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "sus2": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "sus4": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "maj6": {
+            "events": 22,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "min6": {
+            "events": 12,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "7": {
+            "events": 26,
+            "correct": 0,
+            "predicted": 14,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "min7": {
+            "events": 36,
+            "correct": 5,
+            "predicted": 14,
+            "recall": 0.1388888888888889,
+            "precision": 0.35714285714285715
+          },
+          "maj7": {
+            "events": 52,
+            "correct": 1,
+            "predicted": 15,
+            "recall": 0.019230769230769232,
+            "precision": 0.06666666666666667
+          },
+          "minmaj7": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "hdim7": {
+            "events": 32,
+            "correct": 1,
+            "predicted": 1,
+            "recall": 0.03125,
+            "precision": 1.0
+          },
+          "dim7": {
+            "events": 2,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "X": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+      },
+      "elapsed_seconds": 50.56793800019659,
+      "state_unchanged": true,
+      "normalization": "exported source-train scalar",
+      "cpu_minus_original_gpu_score_points": {
+        "root": 0.00508075103566874,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0
+      }
+    },
+    "F_guitarset_to_swd": {
+      "model": "F_guitarset",
+      "training_corpus": "guitarset",
+      "evaluation_corpus": "swd",
+      "validation_recordings": 10,
+      "within_source": false,
+      "metrics": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 637.4381859410429,
+            "eligible_seconds": 1554.7489795918368,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.40999427837436975
+          },
+          "majmin": {
+            "correct_seconds": 472.66471655328803,
+            "eligible_seconds": 1396.1889795918366,
+            "excluded_seconds": 187.14780045351472,
+            "score": 0.33853921171292106
+          },
+          "triads": {
+            "correct_seconds": 472.66471655328803,
+            "eligible_seconds": 1554.7489795918368,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.3040135242136484
+          },
+          "tetrads": {
+            "correct_seconds": 346.5945578231293,
+            "eligible_seconds": 1554.7489795918368,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.2229263774233958
+          }
+        },
+        "supported_reference_events": 756,
+        "scored_supported_events": 756,
+        "supported_events_without_frames": 0,
+        "supported_oracle_event_accuracy": 0.20767195767195767,
+        "unknown_supported_event_predictions": 0,
+        "quality_supported_scope": {
+          "N": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "maj": {
+            "events": 254,
+            "correct": 136,
+            "predicted": 663,
+            "recall": 0.5354330708661418,
+            "precision": 0.20512820512820512
+          },
+          "min": {
+            "events": 254,
+            "correct": 20,
+            "predicted": 80,
+            "recall": 0.07874015748031496,
+            "precision": 0.25
+          },
+          "dim": {
+            "events": 2,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "aug": {
+            "events": 4,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "sus2": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "sus4": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "maj6": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "min6": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "7": {
+            "events": 200,
+            "correct": 1,
+            "predicted": 9,
+            "recall": 0.005,
+            "precision": 0.1111111111111111
+          },
+          "min7": {
+            "events": 8,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "maj7": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 4,
+            "recall": null,
+            "precision": 0.0
+          },
+          "minmaj7": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "hdim7": {
+            "events": 18,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "dim7": {
+            "events": 16,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "X": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+      },
+      "elapsed_seconds": 42.69815499987453,
+      "state_unchanged": true,
+      "normalization": "exported source-train scalar"
+    },
+    "E_guitarset_to_guitarset": {
+      "model": "E_guitarset",
+      "training_corpus": "guitarset",
+      "evaluation_corpus": "guitarset",
+      "validation_recordings": 60,
+      "within_source": true,
+      "metrics": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 639.123738675843,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.3496161648836153
+          },
+          "majmin": {
+            "correct_seconds": 483.87818371518625,
+            "eligible_seconds": 1172.5197923621452,
+            "excluded_seconds": 655.5529060505531,
+            "score": 0.4126823162109449
+          },
+          "triads": {
+            "correct_seconds": 483.87818371518625,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.2646930862118313
+          },
+          "tetrads": {
+            "correct_seconds": 421.26664591297475,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.230443058557989
+          }
+        },
+        "quality_tetrads": {
+          "OOV": {
+            "reference_seconds": 662.5498370787355,
+            "eligible_seconds": 662.5498370787355,
+            "correct_seconds": 16.521073044602453
+          },
+          "7": {
+            "reference_seconds": 57.8437837196624,
+            "eligible_seconds": 57.8437837196624,
+            "correct_seconds": 0.0
+          },
+          "X": {
+            "reference_seconds": 7.800453515116601e-05,
+            "eligible_seconds": 0.0,
+            "correct_seconds": 0.0
+          },
+          "hdim7": {
+            "reference_seconds": 67.03639943363558,
+            "eligible_seconds": 67.03639943363558,
+            "correct_seconds": 0.0
+          },
+          "maj7": {
+            "reference_seconds": 92.5657236236035,
+            "eligible_seconds": 92.5657236236035,
+            "correct_seconds": 0.0
+          },
+          "min6": {
+            "reference_seconds": 33.9777447329545,
+            "eligible_seconds": 33.9777447329545,
+            "correct_seconds": 0.0
+          },
+          "maj6": {
+            "reference_seconds": 73.8536472183375,
+            "eligible_seconds": 73.8536472183375,
+            "correct_seconds": 0.0
+          },
+          "min7": {
+            "reference_seconds": 89.06372614063025,
+            "eligible_seconds": 89.06372614063025,
+            "correct_seconds": 3.7324020517297836
+          },
+          "maj": {
+            "reference_seconds": 589.543176765505,
+            "eligible_seconds": 589.543176765505,
+            "correct_seconds": 321.6634045426782
+          },
+          "dim7": {
+            "reference_seconds": 4.033613445378151,
+            "eligible_seconds": 4.033613445378151,
+            "correct_seconds": 0.0
+          },
+          "min": {
+            "reference_seconds": 157.60496824972148,
+            "eligible_seconds": 157.60496824972148,
+            "correct_seconds": 79.34976627396432
+          }
+        },
+        "segmentation_duration_weighted": {
+          "over": 0.9235017354619283,
+          "under": 0.5821331482694458
+        },
+        "validation_recordings": 60,
+        "validation_crops": 100,
+        "forced_stops": 0,
+        "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+      },
+      "elapsed_seconds": 180.82010739995167,
+      "state_unchanged": true,
+      "normalization": "none",
+      "cpu_minus_original_gpu_score_points": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0
+      }
+    },
+    "E_guitarset_to_swd": {
+      "model": "E_guitarset",
+      "training_corpus": "guitarset",
+      "evaluation_corpus": "swd",
+      "validation_recordings": 10,
+      "within_source": false,
+      "metrics": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 95.78000000000003,
+            "eligible_seconds": 1554.7489795918366,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.061604800039904095
+          },
+          "majmin": {
+            "correct_seconds": 81.96000000000006,
+            "eligible_seconds": 1396.1889795918369,
+            "excluded_seconds": 187.14780045351472,
+            "score": 0.05870265501161621
+          },
+          "triads": {
+            "correct_seconds": 81.96000000000006,
+            "eligible_seconds": 1554.7489795918366,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.05271590531708647
+          },
+          "tetrads": {
+            "correct_seconds": 69.40000000000003,
+            "eligible_seconds": 1554.7489795918366,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.04463743080778185
+          }
+        },
+        "quality_tetrads": {
+          "X": {
+            "reference_seconds": 28.58780045351475,
+            "eligible_seconds": 0.0,
+            "correct_seconds": 0.0
+          },
+          "min": {
+            "reference_seconds": 488.67591836734704,
+            "eligible_seconds": 488.67591836734704,
+            "correct_seconds": 0.0
+          },
+          "maj": {
+            "reference_seconds": 541.8930612244899,
+            "eligible_seconds": 541.8930612244899,
+            "correct_seconds": 68.24000000000004
+          },
+          "7": {
+            "reference_seconds": 336.26000000000005,
+            "eligible_seconds": 336.26000000000005,
+            "correct_seconds": 0.0
+          },
+          "dim7": {
+            "reference_seconds": 30.939999999999973,
+            "eligible_seconds": 30.939999999999973,
+            "correct_seconds": 0.0
+          },
+          "hdim7": {
+            "reference_seconds": 30.62000000000003,
+            "eligible_seconds": 30.62000000000003,
+            "correct_seconds": 0.0
+          },
+          "OOV": {
+            "reference_seconds": 105.27999999999994,
+            "eligible_seconds": 105.27999999999994,
+            "correct_seconds": 1.1599999999999966
+          },
+          "min7": {
+            "reference_seconds": 8.700000000000003,
+            "eligible_seconds": 8.700000000000003,
+            "correct_seconds": 0.0
+          },
+          "dim": {
+            "reference_seconds": 6.980000000000004,
+            "eligible_seconds": 6.980000000000004,
+            "correct_seconds": 0.0
+          },
+          "aug": {
+            "reference_seconds": 5.3999999999999915,
+            "eligible_seconds": 5.3999999999999915,
+            "correct_seconds": 0.0
+          }
+        },
+        "segmentation_duration_weighted": {
+          "over": 0.982429511932892,
+          "under": 0.13652747938164167
+        },
+        "validation_recordings": 10,
+        "validation_crops": 66,
+        "forced_stops": 0,
+        "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+      },
+      "elapsed_seconds": 55.0363688999787,
+      "state_unchanged": true,
+      "normalization": "none"
+    },
+    "F_swd_to_swd": {
+      "model": "F_swd",
+      "training_corpus": "swd",
+      "evaluation_corpus": "swd",
+      "validation_recordings": 10,
+      "within_source": true,
+      "metrics": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 983.2095238095237,
+            "eligible_seconds": 1554.7489795918368,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.6323911684236272
+          },
+          "majmin": {
+            "correct_seconds": 838.136961451247,
+            "eligible_seconds": 1396.1889795918366,
+            "excluded_seconds": 187.14780045351472,
+            "score": 0.6003033784840995
+          },
+          "triads": {
+            "correct_seconds": 838.3227210884352,
+            "eligible_seconds": 1554.7489795918368,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.5392013322359712
+          },
+          "tetrads": {
+            "correct_seconds": 735.7307936507937,
+            "eligible_seconds": 1554.7489795918368,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.4732151641893617
+          }
+        },
+        "supported_reference_events": 756,
+        "scored_supported_events": 756,
+        "supported_events_without_frames": 0,
+        "supported_oracle_event_accuracy": 0.4894179894179894,
+        "unknown_supported_event_predictions": 0,
+        "quality_supported_scope": {
+          "N": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "maj": {
+            "events": 254,
+            "correct": 183,
+            "predicted": 373,
+            "recall": 0.7204724409448819,
+            "precision": 0.4906166219839142
+          },
+          "min": {
+            "events": 254,
+            "correct": 134,
+            "predicted": 281,
+            "recall": 0.5275590551181102,
+            "precision": 0.47686832740213525
+          },
+          "dim": {
+            "events": 2,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "aug": {
+            "events": 4,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "sus2": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "sus4": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "maj6": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "min6": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "7": {
+            "events": 200,
+            "correct": 53,
+            "predicted": 88,
+            "recall": 0.265,
+            "precision": 0.6022727272727273
+          },
+          "min7": {
+            "events": 8,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "maj7": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "minmaj7": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "hdim7": {
+            "events": 18,
+            "correct": 0,
+            "predicted": 14,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "dim7": {
+            "events": 16,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "X": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+      },
+      "elapsed_seconds": 26.22842249996029,
+      "state_unchanged": true,
+      "normalization": "exported source-train scalar",
+      "cpu_minus_original_gpu_score_points": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0
+      }
+    },
+    "F_swd_to_guitarset": {
+      "model": "F_swd",
+      "training_corpus": "swd",
+      "evaluation_corpus": "guitarset",
+      "validation_recordings": 60,
+      "within_source": false,
+      "metrics": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 652.7118211300751,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.3570491750947732
+          },
+          "majmin": {
+            "correct_seconds": 416.4141502397184,
+            "eligible_seconds": 1172.5197923621452,
+            "excluded_seconds": 655.5529060505531,
+            "score": 0.3551446661730248
+          },
+          "triads": {
+            "correct_seconds": 417.0643089698772,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.22814427846786364
+          },
+          "tetrads": {
+            "correct_seconds": 318.50853297229776,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.17423188193759104
+          }
+        },
+        "supported_reference_events": 434,
+        "scored_supported_events": 434,
+        "supported_events_without_frames": 0,
+        "supported_oracle_event_accuracy": 0.2304147465437788,
+        "unknown_supported_event_predictions": 0,
+        "quality_supported_scope": {
+          "N": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "maj": {
+            "events": 194,
+            "correct": 76,
+            "predicted": 210,
+            "recall": 0.3917525773195876,
+            "precision": 0.3619047619047619
+          },
+          "min": {
+            "events": 58,
+            "correct": 23,
+            "predicted": 182,
+            "recall": 0.39655172413793105,
+            "precision": 0.12637362637362637
+          },
+          "dim": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "aug": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "sus2": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "sus4": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "maj6": {
+            "events": 22,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "min6": {
+            "events": 12,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "7": {
+            "events": 26,
+            "correct": 0,
+            "predicted": 17,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "min7": {
+            "events": 36,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "maj7": {
+            "events": 52,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "minmaj7": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          },
+          "hdim7": {
+            "events": 32,
+            "correct": 1,
+            "predicted": 25,
+            "recall": 0.03125,
+            "precision": 0.04
+          },
+          "dim7": {
+            "events": 2,
+            "correct": 0,
+            "predicted": 0,
+            "recall": 0.0,
+            "precision": null
+          },
+          "X": {
+            "events": 0,
+            "correct": 0,
+            "predicted": 0,
+            "recall": null,
+            "precision": null
+          }
+        },
+        "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+      },
+      "elapsed_seconds": 19.809786999830976,
+      "state_unchanged": true,
+      "normalization": "exported source-train scalar"
+    },
+    "E_swd_to_swd": {
+      "model": "E_swd",
+      "training_corpus": "swd",
+      "evaluation_corpus": "swd",
+      "validation_recordings": 10,
+      "within_source": true,
+      "metrics": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 634.3530612244897,
+            "eligible_seconds": 1554.7489795918368,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.4080099550160337
+          },
+          "majmin": {
+            "correct_seconds": 359.8130612244897,
+            "eligible_seconds": 1396.1889795918366,
+            "excluded_seconds": 187.14780045351472,
+            "score": 0.25771085897675383
+          },
+          "triads": {
+            "correct_seconds": 359.8130612244897,
+            "eligible_seconds": 1554.7489795918368,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.23142839516058097
+          },
+          "tetrads": {
+            "correct_seconds": 303.2930612244897,
+            "eligible_seconds": 1554.7489795918368,
+            "excluded_seconds": 28.58780045351475,
+            "score": 0.19507525986871027
+          }
+        },
+        "quality_tetrads": {
+          "X": {
+            "reference_seconds": 28.587800453514745,
+            "eligible_seconds": 0.0,
+            "correct_seconds": 0.0
+          },
+          "min": {
+            "reference_seconds": 488.6759183673468,
+            "eligible_seconds": 488.6759183673468,
+            "correct_seconds": 125.77999999999993
+          },
+          "maj": {
+            "reference_seconds": 541.8930612244894,
+            "eligible_seconds": 541.8930612244894,
+            "correct_seconds": 161.41306122448975
+          },
+          "7": {
+            "reference_seconds": 336.26,
+            "eligible_seconds": 336.26,
+            "correct_seconds": 13.580000000000005
+          },
+          "dim7": {
+            "reference_seconds": 30.939999999999973,
+            "eligible_seconds": 30.939999999999973,
+            "correct_seconds": 0.0
+          },
+          "hdim7": {
+            "reference_seconds": 30.62000000000003,
+            "eligible_seconds": 30.62000000000003,
+            "correct_seconds": 0.0
+          },
+          "OOV": {
+            "reference_seconds": 105.27999999999994,
+            "eligible_seconds": 105.27999999999994,
+            "correct_seconds": 2.519999999999996
+          },
+          "min7": {
+            "reference_seconds": 8.700000000000003,
+            "eligible_seconds": 8.700000000000003,
+            "correct_seconds": 0.0
+          },
+          "dim": {
+            "reference_seconds": 6.980000000000004,
+            "eligible_seconds": 6.980000000000004,
+            "correct_seconds": 0.0
+          },
+          "aug": {
+            "reference_seconds": 5.3999999999999915,
+            "eligible_seconds": 5.3999999999999915,
+            "correct_seconds": 0.0
+          }
+        },
+        "segmentation_duration_weighted": {
+          "over": 0.8982806940398783,
+          "under": 0.355947810897712
+        },
+        "validation_recordings": 10,
+        "validation_crops": 66,
+        "forced_stops": 0,
+        "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+      },
+      "elapsed_seconds": 59.035685300128534,
+      "state_unchanged": true,
+      "normalization": "none",
+      "cpu_minus_original_gpu_score_points": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0
+      }
+    },
+    "E_swd_to_guitarset": {
+      "model": "E_swd",
+      "training_corpus": "swd",
+      "evaluation_corpus": "guitarset",
+      "validation_recordings": 60,
+      "within_source": false,
+      "metrics": {
+        "metrics": {
+          "root": {
+            "correct_seconds": 110.64084800566566,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.06052322362388553
+          },
+          "majmin": {
+            "correct_seconds": 52.68581218389333,
+            "eligible_seconds": 1172.5197923621452,
+            "excluded_seconds": 655.5529060505531,
+            "score": 0.04493383610843198
+          },
+          "triads": {
+            "correct_seconds": 52.68581218389333,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.028820415335650013
+          },
+          "tetrads": {
+            "correct_seconds": 35.736784397596324,
+            "eligible_seconds": 1828.0726204081632,
+            "excluded_seconds": 7.800453515116601e-05,
+            "score": 0.019548886624436827
+          }
+        },
+        "quality_tetrads": {
+          "OOV": {
+            "reference_seconds": 662.5498370787362,
+            "eligible_seconds": 662.5498370787362,
+            "correct_seconds": 2.0168067226890756
+          },
+          "7": {
+            "reference_seconds": 57.8437837196624,
+            "eligible_seconds": 57.8437837196624,
+            "correct_seconds": 0.0
+          },
+          "X": {
+            "reference_seconds": 7.800453515116601e-05,
+            "eligible_seconds": 0.0,
+            "correct_seconds": 0.0
+          },
+          "hdim7": {
+            "reference_seconds": 67.03639943363558,
+            "eligible_seconds": 67.03639943363558,
+            "correct_seconds": 0.0
+          },
+          "maj7": {
+            "reference_seconds": 92.56572362360347,
+            "eligible_seconds": 92.56572362360347,
+            "correct_seconds": 0.0
+          },
+          "min6": {
+            "reference_seconds": 33.9777447329545,
+            "eligible_seconds": 33.9777447329545,
+            "correct_seconds": 0.0
+          },
+          "maj6": {
+            "reference_seconds": 73.85364721833747,
+            "eligible_seconds": 73.85364721833747,
+            "correct_seconds": 0.0
+          },
+          "min7": {
+            "reference_seconds": 89.06372614063025,
+            "eligible_seconds": 89.06372614063025,
+            "correct_seconds": 0.0
+          },
+          "maj": {
+            "reference_seconds": 589.5431767655049,
+            "eligible_seconds": 589.5431767655049,
+            "correct_seconds": 26.300000000000004
+          },
+          "dim7": {
+            "reference_seconds": 4.033613445378151,
+            "eligible_seconds": 4.033613445378151,
+            "correct_seconds": 0.0
+          },
+          "min": {
+            "reference_seconds": 157.60496824972148,
+            "eligible_seconds": 157.60496824972148,
+            "correct_seconds": 7.419977674907251
+          }
+        },
+        "segmentation_duration_weighted": {
+          "over": 0.9786165221378758,
+          "under": 0.20401980696249358
+        },
+        "validation_recordings": 60,
+        "validation_crops": 100,
+        "forced_stops": 0,
+        "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+      },
+      "elapsed_seconds": 39.09252919978462,
+      "state_unchanged": true,
+      "normalization": "none"
+    }
+  },
+  "checkpoint_states": {
+    "F_guitarset": {
+      "state_sha256": "d96811af7a71dda0237190a7e6d49922f25997c394a684f372b832fe070a74b6",
+      "checkpoint_sha256": "26f2654f9f148309157bb2d069dc7638077ac8375278e65bbb539657c263c8b4",
+      "selected_epoch": 49,
+      "original_revision": "31ca3a49567c8d5f9bc39c5dbebe8f3b46f8e904",
+      "training_config": {
+        "stage": "B1",
+        "seed": 20261119,
+        "data_config": "configs/p2/p2-guitarset-cqt-player.json",
+        "model": {
+          "feature_size": 144,
+          "timestep": 108,
+          "num_chords": 170,
+          "input_dropout": 0.2,
+          "layer_dropout": 0.2,
+          "attention_dropout": 0.2,
+          "relu_dropout": 0.2,
+          "num_layers": 8,
+          "num_heads": 4,
+          "hidden_size": 128,
+          "total_key_depth": 128,
+          "total_value_depth": 128,
+          "filter_size": 128,
+          "loss": "ce",
+          "probs_out": true
+        },
+        "training": {
+          "global_batch": 16,
+          "microbatch": 16,
+          "max_epochs": 100,
+          "learning_rate": 0.0001,
+          "betas": [
+            0.9,
+            0.98
+          ],
+          "eps": 1e-09,
+          "weight_decay": 0.0,
+          "patience": 10,
+          "lr_decay": 0.95,
+          "min_lr": 5e-06
+        },
+        "track_training_metrics": true,
+        "protocol": "btc-guitarset-player-batch16-v1"
+      },
+      "source_normalization": {
+        "mean": -4.714263647763013,
+        "std": 2.043066473780713,
+        "values": 11355264,
+        "fit_partition": "train",
+        "train_ids": [
+          "00_BN1-129-Eb_comp",
+          "00_BN1-129-Eb_solo",
+          "00_BN1-147-Gb_comp",
+          "00_BN1-147-Gb_solo",
+          "00_BN2-131-B_comp",
+          "00_BN2-131-B_solo",
+          "00_BN2-166-Ab_comp",
+          "00_BN2-166-Ab_solo",
+          "00_BN3-119-G_comp",
+          "00_BN3-119-G_solo",
+          "00_BN3-154-E_comp",
+          "00_BN3-154-E_solo",
+          "00_Funk1-114-Ab_comp",
+          "00_Funk1-114-Ab_solo",
+          "00_Funk1-97-C_comp",
+          "00_Funk1-97-C_solo",
+          "00_Funk2-108-Eb_comp",
+          "00_Funk2-108-Eb_solo",
+          "00_Funk2-119-G_comp",
+          "00_Funk2-119-G_solo",
+          "00_Funk3-112-C#_comp",
+          "00_Funk3-112-C#_solo",
+          "00_Funk3-98-A_comp",
+          "00_Funk3-98-A_solo",
+          "00_Jazz1-130-D_comp",
+          "00_Jazz1-130-D_solo",
+          "00_Jazz1-200-B_comp",
+          "00_Jazz1-200-B_solo",
+          "00_Jazz2-110-Bb_comp",
+          "00_Jazz2-110-Bb_solo",
+          "00_Jazz2-187-F#_comp",
+          "00_Jazz2-187-F#_solo",
+          "00_Jazz3-137-Eb_comp",
+          "00_Jazz3-137-Eb_solo",
+          "00_Jazz3-150-C_comp",
+          "00_Jazz3-150-C_solo",
+          "00_Rock1-130-A_comp",
+          "00_Rock1-130-A_solo",
+          "00_Rock1-90-C#_comp",
+          "00_Rock1-90-C#_solo",
+          "00_Rock2-142-D_comp",
+          "00_Rock2-142-D_solo",
+          "00_Rock2-85-F_comp",
+          "00_Rock2-85-F_solo",
+          "00_Rock3-117-Bb_comp",
+          "00_Rock3-117-Bb_solo",
+          "00_Rock3-148-C_comp",
+          "00_Rock3-148-C_solo",
+          "00_SS1-100-C#_comp",
+          "00_SS1-100-C#_solo",
+          "00_SS1-68-E_comp",
+          "00_SS1-68-E_solo",
+          "00_SS2-107-Ab_comp",
+          "00_SS2-107-Ab_solo",
+          "00_SS2-88-F_comp",
+          "00_SS2-88-F_solo",
+          "00_SS3-84-Bb_comp",
+          "00_SS3-84-Bb_solo",
+          "00_SS3-98-C_comp",
+          "00_SS3-98-C_solo",
+          "01_BN1-129-Eb_comp",
+          "01_BN1-129-Eb_solo",
+          "01_BN1-147-Gb_comp",
+          "01_BN1-147-Gb_solo",
+          "01_BN2-131-B_comp",
+          "01_BN2-131-B_solo",
+          "01_BN2-166-Ab_comp",
+          "01_BN2-166-Ab_solo",
+          "01_BN3-119-G_comp",
+          "01_BN3-119-G_solo",
+          "01_BN3-154-E_comp",
+          "01_BN3-154-E_solo",
+          "01_Funk1-114-Ab_comp",
+          "01_Funk1-114-Ab_solo",
+          "01_Funk1-97-C_comp",
+          "01_Funk1-97-C_solo",
+          "01_Funk2-108-Eb_comp",
+          "01_Funk2-108-Eb_solo",
+          "01_Funk2-119-G_comp",
+          "01_Funk2-119-G_solo",
+          "01_Funk3-112-C#_comp",
+          "01_Funk3-112-C#_solo",
+          "01_Funk3-98-A_comp",
+          "01_Funk3-98-A_solo",
+          "01_Jazz1-130-D_comp",
+          "01_Jazz1-130-D_solo",
+          "01_Jazz1-200-B_comp",
+          "01_Jazz1-200-B_solo",
+          "01_Jazz2-110-Bb_comp",
+          "01_Jazz2-110-Bb_solo",
+          "01_Jazz2-187-F#_comp",
+          "01_Jazz2-187-F#_solo",
+          "01_Jazz3-137-Eb_comp",
+          "01_Jazz3-137-Eb_solo",
+          "01_Jazz3-150-C_comp",
+          "01_Jazz3-150-C_solo",
+          "01_Rock1-130-A_comp",
+          "01_Rock1-130-A_solo",
+          "01_Rock1-90-C#_comp",
+          "01_Rock1-90-C#_solo",
+          "01_Rock2-142-D_comp",
+          "01_Rock2-142-D_solo",
+          "01_Rock2-85-F_comp",
+          "01_Rock2-85-F_solo",
+          "01_Rock3-117-Bb_comp",
+          "01_Rock3-117-Bb_solo",
+          "01_Rock3-148-C_comp",
+          "01_Rock3-148-C_solo",
+          "01_SS1-100-C#_comp",
+          "01_SS1-100-C#_solo",
+          "01_SS1-68-E_comp",
+          "01_SS1-68-E_solo",
+          "01_SS2-107-Ab_comp",
+          "01_SS2-107-Ab_solo",
+          "01_SS2-88-F_comp",
+          "01_SS2-88-F_solo",
+          "01_SS3-84-Bb_comp",
+          "01_SS3-84-Bb_solo",
+          "01_SS3-98-C_comp",
+          "01_SS3-98-C_solo",
+          "02_BN1-129-Eb_comp",
+          "02_BN1-129-Eb_solo",
+          "02_BN1-147-Gb_comp",
+          "02_BN1-147-Gb_solo",
+          "02_BN2-131-B_comp",
+          "02_BN2-131-B_solo",
+          "02_BN2-166-Ab_comp",
+          "02_BN2-166-Ab_solo",
+          "02_BN3-119-G_comp",
+          "02_BN3-119-G_solo",
+          "02_BN3-154-E_comp",
+          "02_BN3-154-E_solo",
+          "02_Funk1-114-Ab_comp",
+          "02_Funk1-114-Ab_solo",
+          "02_Funk1-97-C_comp",
+          "02_Funk1-97-C_solo",
+          "02_Funk2-108-Eb_comp",
+          "02_Funk2-108-Eb_solo",
+          "02_Funk2-119-G_comp",
+          "02_Funk2-119-G_solo",
+          "02_Funk3-112-C#_comp",
+          "02_Funk3-112-C#_solo",
+          "02_Funk3-98-A_comp",
+          "02_Funk3-98-A_solo",
+          "02_Jazz1-130-D_comp",
+          "02_Jazz1-130-D_solo",
+          "02_Jazz1-200-B_comp",
+          "02_Jazz1-200-B_solo",
+          "02_Jazz2-110-Bb_comp",
+          "02_Jazz2-110-Bb_solo",
+          "02_Jazz2-187-F#_comp",
+          "02_Jazz2-187-F#_solo",
+          "02_Jazz3-137-Eb_comp",
+          "02_Jazz3-137-Eb_solo",
+          "02_Jazz3-150-C_comp",
+          "02_Jazz3-150-C_solo",
+          "02_Rock1-130-A_comp",
+          "02_Rock1-130-A_solo",
+          "02_Rock1-90-C#_comp",
+          "02_Rock1-90-C#_solo",
+          "02_Rock2-142-D_comp",
+          "02_Rock2-142-D_solo",
+          "02_Rock2-85-F_comp",
+          "02_Rock2-85-F_solo",
+          "02_Rock3-117-Bb_comp",
+          "02_Rock3-117-Bb_solo",
+          "02_Rock3-148-C_comp",
+          "02_Rock3-148-C_solo",
+          "02_SS1-100-C#_comp",
+          "02_SS1-100-C#_solo",
+          "02_SS1-68-E_comp",
+          "02_SS1-68-E_solo",
+          "02_SS2-107-Ab_comp",
+          "02_SS2-107-Ab_solo",
+          "02_SS2-88-F_comp",
+          "02_SS2-88-F_solo",
+          "02_SS3-84-Bb_comp",
+          "02_SS3-84-Bb_solo",
+          "02_SS3-98-C_comp",
+          "02_SS3-98-C_solo",
+          "03_BN1-129-Eb_comp",
+          "03_BN1-129-Eb_solo",
+          "03_BN1-147-Gb_comp",
+          "03_BN1-147-Gb_solo",
+          "03_BN2-131-B_comp",
+          "03_BN2-131-B_solo",
+          "03_BN2-166-Ab_comp",
+          "03_BN2-166-Ab_solo",
+          "03_BN3-119-G_comp",
+          "03_BN3-119-G_solo",
+          "03_BN3-154-E_comp",
+          "03_BN3-154-E_solo",
+          "03_Funk1-114-Ab_comp",
+          "03_Funk1-114-Ab_solo",
+          "03_Funk1-97-C_comp",
+          "03_Funk1-97-C_solo",
+          "03_Funk2-108-Eb_comp",
+          "03_Funk2-108-Eb_solo",
+          "03_Funk2-119-G_comp",
+          "03_Funk2-119-G_solo",
+          "03_Funk3-112-C#_comp",
+          "03_Funk3-112-C#_solo",
+          "03_Funk3-98-A_comp",
+          "03_Funk3-98-A_solo",
+          "03_Jazz1-130-D_comp",
+          "03_Jazz1-130-D_solo",
+          "03_Jazz1-200-B_comp",
+          "03_Jazz1-200-B_solo",
+          "03_Jazz2-110-Bb_comp",
+          "03_Jazz2-110-Bb_solo",
+          "03_Jazz2-187-F#_comp",
+          "03_Jazz2-187-F#_solo",
+          "03_Jazz3-137-Eb_comp",
+          "03_Jazz3-137-Eb_solo",
+          "03_Jazz3-150-C_comp",
+          "03_Jazz3-150-C_solo",
+          "03_Rock1-130-A_comp",
+          "03_Rock1-130-A_solo",
+          "03_Rock1-90-C#_comp",
+          "03_Rock1-90-C#_solo",
+          "03_Rock2-142-D_comp",
+          "03_Rock2-142-D_solo",
+          "03_Rock2-85-F_comp",
+          "03_Rock2-85-F_solo",
+          "03_Rock3-117-Bb_comp",
+          "03_Rock3-117-Bb_solo",
+          "03_Rock3-148-C_comp",
+          "03_Rock3-148-C_solo",
+          "03_SS1-100-C#_comp",
+          "03_SS1-100-C#_solo",
+          "03_SS1-68-E_comp",
+          "03_SS1-68-E_solo",
+          "03_SS2-107-Ab_comp",
+          "03_SS2-107-Ab_solo",
+          "03_SS2-88-F_comp",
+          "03_SS2-88-F_solo",
+          "03_SS3-84-Bb_comp",
+          "03_SS3-84-Bb_solo",
+          "03_SS3-98-C_comp",
+          "03_SS3-98-C_solo"
+        ]
+      },
+      "unchanged_after_both_evaluations": true
+    },
+    "E_guitarset": {
+      "state_sha256": "e37d678a367741caa826831c94fca16c5649a039706c6f8750665b99c6616278",
+      "checkpoint_sha256": "4eb7af8ea51889b3ff8626473be6ae9af087e5fd69c0313b737b3d8892f00958",
+      "selected_epoch": 128,
+      "original_revision": "63720498fbbe50b32602eff123b6b06b30e392f0",
+      "training_config": {
+        "stage": "B1",
+        "seed": 20261119,
+        "upstream": "runs/external/ACR_seq2seq",
+        "model": {
+          "d_src_enc": 144,
+          "d_emb_enc": 512,
+          "max_len_enc": 257,
+          "n_layers_enc": 4,
+          "n_head_enc": 8,
+          "d_k_enc": 64,
+          "d_v_enc": 64,
+          "d_inner_enc": 1024,
+          "d_emb_dec": 512,
+          "max_len_dec": 512,
+          "n_layers_dec": 4,
+          "n_head_dec": 8,
+          "d_k_dec": 64,
+          "d_v_dec": 64,
+          "d_inner_dec": 1024,
+          "dropout": 0.1,
+          "attn_dropout": 0.1,
+          "n_labels": 289
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "hop_length": 4410,
+          "n_bins": 144,
+          "bins_per_octave": 24,
+          "apply_log": true
+        },
+        "vocabulary_size": 289,
+        "protocol": "ted-unknown289-guitarset-budget300-v1",
+        "data": {
+          "folds_path": "splits/guitarset-player-v1.csv",
+          "fold": 0,
+          "crop_samples": 1128960,
+          "right_pad_audio_tails": true,
+          "training_crops": "all encodable train crops; expected 394",
+          "validation_crops": "all audio crops; expected 100; never filter inputs by targets",
+          "augmentation": "none",
+          "scalar_normalization": false
+        },
+        "training": {
+          "global_batch": 32,
+          "microbatch": 4,
+          "max_epochs": 300,
+          "patience": 10,
+          "learning_rate": 1e-05,
+          "betas": [
+            0.9,
+            0.98
+          ],
+          "eps": 1e-09,
+          "weight_decay": 0,
+          "selection": "earliest strict minimum validation token cross entropy",
+          "scheduler": {
+            "name": "ReduceLROnPlateau",
+            "mode": "min",
+            "factor": 0.5,
+            "patience": 3,
+            "threshold": 0.0,
+            "min_lr": 1e-06
+          },
+          "loss": "summed cross entropy divided by actual non-PAD target tokens per global batch; include X and EOS"
+        },
+        "inference": {
+          "max_tokens": 512,
+          "decoder": "project strict greedy; SOS alone; clip by original audio duration",
+          "evaluation": "selected checkpoint only; full free-running raw-reference timelines and segmentation",
+          "stitching": "offset nonoverlapping crop intervals; merge adjacent equal symbols"
+        },
+        "diagnostics": {
+          "epochs": [
+            100,
+            200,
+            300
+          ]
+        }
+      },
+      "source_normalization": null,
+      "unchanged_after_both_evaluations": true
+    },
+    "F_swd": {
+      "state_sha256": "0f8961aac81e12bc8ebef3476fb46d0cead5b7a80672ef4b919e3f93ffa2f0eb",
+      "checkpoint_sha256": "973f6a7de51d307e6999f01233acac732df23ee925a58d9f958b515c3832a897",
+      "selected_epoch": 37,
+      "original_revision": "5b44e48a1557175ad5618b3395471772b32d1625",
+      "training_config": {
+        "stage": "B1",
+        "seed": 20261119,
+        "data_config": "configs/baselines/swd-cqt.json",
+        "model": {
+          "feature_size": 144,
+          "timestep": 108,
+          "num_chords": 170,
+          "input_dropout": 0.2,
+          "layer_dropout": 0.2,
+          "attention_dropout": 0.2,
+          "relu_dropout": 0.2,
+          "num_layers": 8,
+          "num_heads": 4,
+          "hidden_size": 128,
+          "total_key_depth": 128,
+          "total_value_depth": 128,
+          "filter_size": 128,
+          "loss": "ce",
+          "probs_out": true
+        },
+        "training": {
+          "global_batch": 16,
+          "microbatch": 16,
+          "max_epochs": 100,
+          "learning_rate": 0.0001,
+          "betas": [
+            0.9,
+            0.98
+          ],
+          "eps": 1e-09,
+          "weight_decay": 0.0,
+          "patience": 10,
+          "lr_decay": 0.95,
+          "min_lr": 5e-06
+        },
+        "track_training_metrics": true,
+        "protocol": "btc-swd-composition-screen-v1"
+      },
+      "source_normalization": {
+        "mean": -5.023375636580356,
+        "std": 1.9604975579115809,
+        "values": 10141488,
+        "fit_partition": "train",
+        "train_ids": [
+          "Schubert_D911-01_HU33",
+          "Schubert_D911-01_SC06",
+          "Schubert_D911-02_HU33",
+          "Schubert_D911-02_SC06",
+          "Schubert_D911-03_HU33",
+          "Schubert_D911-03_SC06",
+          "Schubert_D911-04_HU33",
+          "Schubert_D911-04_SC06",
+          "Schubert_D911-05_HU33",
+          "Schubert_D911-05_SC06",
+          "Schubert_D911-06_HU33",
+          "Schubert_D911-06_SC06",
+          "Schubert_D911-07_HU33",
+          "Schubert_D911-07_SC06",
+          "Schubert_D911-09_HU33",
+          "Schubert_D911-09_SC06",
+          "Schubert_D911-12_HU33",
+          "Schubert_D911-12_SC06",
+          "Schubert_D911-13_HU33",
+          "Schubert_D911-13_SC06",
+          "Schubert_D911-15_HU33",
+          "Schubert_D911-15_SC06",
+          "Schubert_D911-16_HU33",
+          "Schubert_D911-16_SC06",
+          "Schubert_D911-17_HU33",
+          "Schubert_D911-17_SC06",
+          "Schubert_D911-18_HU33",
+          "Schubert_D911-18_SC06",
+          "Schubert_D911-20_HU33",
+          "Schubert_D911-20_SC06",
+          "Schubert_D911-21_HU33",
+          "Schubert_D911-21_SC06",
+          "Schubert_D911-22_HU33",
+          "Schubert_D911-22_SC06",
+          "Schubert_D911-23_HU33",
+          "Schubert_D911-23_SC06",
+          "Schubert_D911-24_HU33",
+          "Schubert_D911-24_SC06"
+        ]
+      },
+      "unchanged_after_both_evaluations": true
+    },
+    "E_swd": {
+      "state_sha256": "a67bb6ba0ca24eca7877b51a8a72c7fcc58b50bbae09c33783e2565c7a17847c",
+      "checkpoint_sha256": "b4f5f7a8c7f8e6e73e65283265e21e3793cc0d7534dffe57b7cf528b91f971d9",
+      "selected_epoch": 93,
+      "original_revision": "5b44e48a1557175ad5618b3395471772b32d1625",
+      "training_config": {
+        "stage": "B1",
+        "seed": 20261119,
+        "upstream": "runs/external/ACR_seq2seq",
+        "model": {
+          "d_src_enc": 144,
+          "d_emb_enc": 512,
+          "max_len_enc": 257,
+          "n_layers_enc": 4,
+          "n_head_enc": 8,
+          "d_k_enc": 64,
+          "d_v_enc": 64,
+          "d_inner_enc": 1024,
+          "d_emb_dec": 512,
+          "max_len_dec": 512,
+          "n_layers_dec": 4,
+          "n_head_dec": 8,
+          "d_k_dec": 64,
+          "d_v_dec": 64,
+          "d_inner_dec": 1024,
+          "dropout": 0.1,
+          "attn_dropout": 0.1,
+          "n_labels": 289
+        },
+        "audio": {
+          "sample_rate": 44100,
+          "hop_length": 4410,
+          "n_bins": 144,
+          "bins_per_octave": 24,
+          "apply_log": true
+        },
+        "vocabulary_size": 289,
+        "protocol": "ted-unknown289-swd-screen-v1",
+        "data": {
+          "corpus": "swd",
+          "folds_path": "splits/swd-composition-v1.csv",
+          "fold": 0,
+          "crop_samples": 1128960,
+          "right_pad_audio_tails": true,
+          "training_crops": "all encodable train crops; expected 259 of 274",
+          "validation_crops": "all 66 audio crops, including 2 unencodable targets",
+          "validation_ce": "encodable crops only; all audio for free-running evaluation",
+          "augmentation": "none",
+          "scalar_normalization": false
+        },
+        "training": {
+          "global_batch": 32,
+          "microbatch": 4,
+          "max_epochs": 300,
+          "patience": 10,
+          "learning_rate": 1e-05,
+          "betas": [
+            0.9,
+            0.98
+          ],
+          "eps": 1e-09,
+          "weight_decay": 0,
+          "selection": "earliest strict minimum validation token cross entropy",
+          "scheduler": {
+            "name": "ReduceLROnPlateau",
+            "mode": "min",
+            "factor": 0.5,
+            "patience": 3,
+            "threshold": 0.0,
+            "min_lr": 1e-06
+          },
+          "loss": "summed cross entropy divided by actual non-PAD target tokens per global batch; include X and EOS"
+        },
+        "inference": {
+          "max_tokens": 512,
+          "decoder": "project strict greedy; SOS alone; clip by original audio duration",
+          "evaluation": "selected checkpoint only; full free-running raw-reference timelines and segmentation",
+          "stitching": "offset nonoverlapping crop intervals; merge adjacent equal symbols"
+        }
+      },
+      "source_normalization": null,
+      "unchanged_after_both_evaluations": true
+    }
+  },
+  "cache_metadata_sha256": {
+    "frames": {
+      "guitarset": "85014f6b1a065d6f6d3ae08bb29a05794c180035ce39cb2be9ced2b6e2d22808",
+      "swd": "7fc9e74dfa07dac857b8061eb21038cbf552d624066b766ef5e950425cefc7be"
+    },
+    "events": {
+      "guitarset": "ce675bb4d88abcd02f70dc056780cbb9af4e1d79bc21ac271e8e15d015f291fc",
+      "swd": "b509d8a3de09240faab4ecfa7c56e6423ac030c7ab910d5b3a4e457e60d65c01"
+    }
+  }
+}
