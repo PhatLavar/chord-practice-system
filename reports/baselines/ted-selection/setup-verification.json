@@ -1,0 +1,44 @@
+{
+  "status": "local_setup_verified",
+  "full_cuda_result": "pending",
+  "scope": "Actual b10 cells 4/6, existing local archives and caches, full-topology two-update CPU smoke. Network clone/install and full Kaggle/CUDA execution are not replayed.",
+  "tests": {
+    "passed": 159,
+    "focused": 4
+  },
+  "notebook": "notebooks/baselines/b10_ted_checkpoint_selection.ipynb",
+  "executed_cells": [
+    4,
+    6
+  ],
+  "smoke": {
+    "control_update": 2,
+    "candidate_update": 2,
+    "control_tetrads": 0.058905750798722095,
+    "candidate_tetrads": 0.058905750798722095,
+    "per_corpus_delta_points": {
+      "guitarset": 0.0,
+      "swd": 0.0
+    },
+    "same_selected_state": true,
+    "recognition_observation_seconds": 2.5325035001151264,
+    "scope": "Paired checkpoint selection on reused development data. Primary improvement is selected for, not independent generalization evidence."
+  },
+  "plan_sha256": "ad751524bb8ce9f14fff6d3ac83c8c25d4aa22e97cc0e1aa9ea258e591ed5266",
+  "source_sha256_lf": {
+    "src/acr/experiments/baselines/mixture.py": "a4aac5168fcd0f5e037d87bd7b1df2bb8e00b233d7fc7d79a396e286e2eee032",
+    "src/acr/experiments/baselines/ted_selection.py": "20a7ac01e98d62cdf9f5caf30c91ef8125f0d614737a7ddb8bfd410f3a31cca8",
+    "tests/test_ted_selection.py": "582650ce5f71920acb8608cb1a2da3439186b6c28624ddc154ad8400b15e882c"
+  },
+  "notebook_sha256": "b7a4cbd51e115fb3530a2bc65703539b676d71fd4fe1c7deb7bd348564df6688",
+  "stage_manifests": {
+    "profile": "c4d9cfece496a9001bad13a218dc4e84f0a3070e2472ca2d5b08af143f9cc263",
+    "train": "c41b935877596bfacb12ea384dc51e34d812ea2fbc2e9852d5d15c10a756d3a7"
+  },
+  "static_checks": {
+    "notebooks": 27,
+    "configs": 36,
+    "documentation_links": 603,
+    "code_cells_compile": true
+  }
+}

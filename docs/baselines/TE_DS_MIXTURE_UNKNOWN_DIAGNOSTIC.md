@@ -93,3 +93,5 @@ From the repository root, with the verified ZIP, local native caches and pinned 
 ```
 
 Use fresh paths. Omit `--probe` for a saved-output/target-only analysis without loading a model. No new Kaggle notebook or GPU training is needed for this diagnosis; existing notebooks and their entry points are unchanged.
+
+Subsequent decision, 4 December 2026: the user requested the [bounded selection comparison](TE_DS_SELECTION_INSTRUCTION.md) as the final teacher experiment before presenting to the supervisor. Its b10 implementation is separate from this frozen diagnostic; full GPU results remain pending. Student supervision starts after that presentation. See the [teacher report](teacher-review/TEACHER_F_E_REPORT.md) and [literature comparison](teacher-review/LITERATURE_COMPARISON.md) for the presentation scope.

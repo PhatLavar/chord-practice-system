@@ -1,0 +1,10 @@
+{
+  "protocol": "b3-ted-checkpoint-selection-v1",
+  "base_plan": "configs/baselines/mixture.json",
+  "base_plan_sha256_lf": "1c2ce54b2ec62d9f4594c59adad710b34800f2e2b93a3fab08124e808722fd9e",
+  "family": "ted",
+  "arm": "mixture",
+  "control": "earliest strict minimum equal-corpus validation token CE",
+  "candidate": "earliest strict maximum equal-corpus free-running validation Tetrads",
+  "scope": "One fresh seed-20261119 E trajectory, 1800 updates, monitoring every 100; save CE-selected, recognition-selected and terminal endpoints. No architecture/data/loss/decoder/LR changes, extra seeds, threshold tuning or student training. Reused development validation, not final test."
+}

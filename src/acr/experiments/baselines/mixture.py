@@ -238,10 +238,24 @@ def train_step(model, optimizer, data, pools, family, draws, device, microbatch)
     return dict(loss_sum=result["loss"] * result["tokens"], units=result["tokens"])
 
 
-def run(plan_path, family, arm, output, device, smoke=False, stage="train", profile=None):
+def run(
+    plan_path,
+    family,
+    arm,
+    output,
+    device,
+    smoke=False,
+    stage="train",
+    profile=None,
+    recognition_selection=None,
+):
     plan = load_plan(plan_path)
+    if recognition_selection is not None and (family != "ted" or arm != "mixture"):
+        raise ValueError("Recognition selection is restricted to the declared E mixture arm")
     cfg, settings = effective(plan, family, arm, smoke)
     expected = experiment_identity(plan, family, arm, device, smoke, settings)
+    if recognition_selection is not None:
+        expected["recognition_selection"] = recognition_selection.plan
     data = load_inputs(plan, family, arm, smoke)
     pools = (
         {c: Windows(data["train"][c], 108, 0) for c in CORPORA}
@@ -302,6 +316,12 @@ def run(plan_path, family, arm, output, device, smoke=False, stage="train", prof
                 model, optimizer, data, pools, family, draws, device, settings["microbatch"]
             )
             record["profile"]["examples"] = len(draws)
+            if recognition_selection is not None:
+                observed = time.perf_counter()
+                recognize(
+                    model, data, family, device, output / "recognition", settings["max_tokens"]
+                )
+                record["recognition_profile_seconds"] = time.perf_counter() - observed
         elif stage == "train":
             record["profile_manifest_sha256"] = digest(profile / "run.json")
             history, best, best_step = [], None, 0
@@ -355,6 +375,10 @@ def run(plan_path, family, arm, output, device, smoke=False, stage="train", prof
                         sampled_sha256=sampled_hash.hexdigest(),
                         state_sha256=ted.state_hash(model),
                     )
+                    if recognition_selection is not None:
+                        row["recognition"] = recognition_selection.observe(
+                            model, data, device, output, step, settings["max_tokens"]
+                        )
                     history.append(row)
                     btc.write_json(output / "history.json", history)
                     print(json.dumps(dict(family=family, arm=arm, **row)), flush=True)
@@ -416,6 +440,10 @@ def run(plan_path, family, arm, output, device, smoke=False, stage="train", prof
                     else None
                 ),
             )
+            if recognition_selection is not None:
+                result["recognition_selection"] = recognition_selection.finalize(
+                    model, data, device, output, settings["max_tokens"], settings["microbatch"]
+                )
             btc.write_json(output / "metrics.json", result)
         else:
             raise ValueError("Expected profile or train stage")
