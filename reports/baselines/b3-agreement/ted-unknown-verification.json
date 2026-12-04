@@ -1,0 +1,47 @@
+{
+  "protocol": "independent-ted-unknown-check-v1",
+  "corpora": {
+    "guitarset": {
+      "audio_crops": 100,
+      "seconds": 1828.0726984126984,
+      "independent_reference_intersection": true,
+      "first_root_replay": {
+        "first_root_replay_checked": 100,
+        "first_root_replay_mismatches": 0
+      },
+      "target_token_phase_counts": true
+    },
+    "swd": {
+      "audio_crops": 66,
+      "seconds": 1583.3367800453516,
+      "independent_reference_intersection": true,
+      "first_root_replay": {
+        "first_root_replay_checked": 64,
+        "first_root_replay_mismatches": 0
+      },
+      "target_token_phase_counts": true
+    }
+  },
+  "tests": {
+    "passed": 155,
+    "focused": 6
+  },
+  "diagnostic_sha256": "cd256b410312b6b57d709ebf51835c764f4c14a6383a58a1ac2b14d67e6cd6fc",
+  "equal_corpus_validation_ce": {
+    "measured": 2.399636353763685,
+    "exported": 2.399636389036064,
+    "absolute_difference": 3.527237879552558e-08
+  },
+  "state_unchanged": true,
+  "no_optimizer_created": true,
+  "source_sha256_lf": {
+    "src/acr/evaluation/ted_unknown.py": "27faa2d42223e8956e930e05c9e22253ea40287e6fdc3210d909951523f5a56c",
+    "tests/test_ted_unknown.py": "bed2219e6218827b1f91f9a42e0f2c88fd5676c2a8094ccd65ea303f067a9db1"
+  },
+  "static_checks": {
+    "notebooks": 26,
+    "code_cells_compile": true,
+    "configs": 35,
+    "local_documentation_links": 526
+  }
+}

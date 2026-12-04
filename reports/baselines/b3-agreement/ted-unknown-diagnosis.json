@@ -1,0 +1,563 @@
+{
+  "protocol": "b3-ted-unknown-diagnosis-v1",
+  "frozen_plan": {
+    "protocol": "b3-hard-component-agreement-v1",
+    "archive": "runs/imports/b2-fe-mixture-seed20261119-results.zip",
+    "archive_sha256": "b27dbf70998c77dc73f2cda2d9c7c17d66492b4c5376e69e72e5e8cce75a003f",
+    "root": "b2-fe-mixture-seed20261119",
+    "seed": 20261119,
+    "models": {
+      "F": {
+        "run": "full/btc/mixture/train",
+        "selected_update": 1800,
+        "checkpoint_sha256": "8da16b26cabcf687c7d2e7bb59f2114dd1e7f585576b1c58f12e98c676fd132e",
+        "state_sha256": "10fea1af20b664606c5808d8318476922070eda78ff6928642cde859c5574fa4"
+      },
+      "E": {
+        "run": "full/ted/mixture/train",
+        "selected_update": 1800,
+        "checkpoint_sha256": "360aae9293e0e17f8d669fc912c757879b7a0097a64f77da2273a5363ed5df50",
+        "state_sha256": "d344c6f9575d79f89dcab8af49c538a4b587d79abe5a982e6215fca645863cf8"
+      }
+    },
+    "corpora": [
+      "guitarset",
+      "swd"
+    ],
+    "components": [
+      "gate",
+      "root",
+      "triad",
+      "extension",
+      "complete"
+    ],
+    "policies": [
+      "F_only",
+      "E_only",
+      "whole_agreement",
+      "component_agreement"
+    ],
+    "rare_fraction": 0.01,
+    "rarity": "Per-corpus positive training duration below 1% of supported-chord duration; zero training duration is unseen, kept separate. N/X/OOV excluded from rarity denominator.",
+    "alignment": "Continuous union of predicted F/E intervals; references only split scoring intervals. Duration-weighted, no gold-boundary pooling or new decoding.",
+    "reference_policy": "Existing conservative pitch-set mapper: root/gate retained for OOV, triad/extension/complete masked; X unscorable; accepted chord-component labels on known N count as precision errors.",
+    "scope": "One frozen matched-source/base-budget pair; existing development validation only. No thresholds/confidence calibration/teacher ranking, student training or validation pseudo-labels used for training."
+  },
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "training": false,
+  "reselection": false,
+  "saved": {
+    "guitarset": {
+      "counts": {
+        "crops": 100,
+        "events": 193,
+        "first_X": 76,
+        "all_X": 72,
+        "single_X": 72,
+        "forced_stop": 0,
+        "seconds": 1828.072698412696,
+        "X_seconds": 1402.0667120181397,
+        "final_X_hold_seconds": 1393.1667120181396,
+        "encodable_crops": 100,
+        "first_X_target_known": 49,
+        "first_X_target_X": 27,
+        "target_onset_after_last_prediction": 77
+      },
+      "raw_reference_seconds": {
+        "oov_known_root": {
+          "X": 583.6218362583089,
+          "known_chord": 78.92800082042659
+        },
+        "supported_chord": {
+          "X": 818.4448086396527,
+          "known_chord": 347.0779746897772
+        },
+        "missing_annotation": {
+          "X": 6.712018134535924e-05,
+          "known_chord": 1.0884353738305208e-05
+        }
+      }
+    },
+    "swd": {
+      "counts": {
+        "crops": 66,
+        "events": 534,
+        "first_X": 15,
+        "all_X": 2,
+        "single_X": 2,
+        "forced_stop": 0,
+        "seconds": 1583.3367800453507,
+        "X_seconds": 89.08086167800455,
+        "encodable_crops": 64,
+        "first_X_target_known": 9,
+        "first_X_target_X": 6,
+        "target_onset_after_last_prediction": 53,
+        "final_X_hold_seconds": 53.38086167800454
+      },
+      "raw_reference_seconds": {
+        "annotation_X": {
+          "known_chord": 19.146938775510176,
+          "X": 9.440861678004502
+        },
+        "supported_chord": {
+          "known_chord": 1372.8289795918367,
+          "X": 76.64000000000004
+        },
+        "oov_known_root": {
+          "known_chord": 102.27999999999993,
+          "X": 2.9999999999999973
+        }
+      }
+    }
+  },
+  "targets": {
+    "guitarset": {
+      "train": {
+        "crops": 400,
+        "encodable_crops": 394,
+        "excluded_target_crops": 6,
+        "events": 2502,
+        "unknown_events": 506,
+        "no_chord_events": 0,
+        "all_unknown_crops": 40,
+        "first_unknown_crops": 104,
+        "short_crops": 226,
+        "seconds": 7290.052426303855,
+        "unknown_seconds": 2336.580589569161
+      },
+      "validation": {
+        "crops": 100,
+        "encodable_crops": 100,
+        "excluded_target_crops": 0,
+        "events": 602,
+        "unknown_events": 138,
+        "no_chord_events": 0,
+        "all_unknown_crops": 10,
+        "first_unknown_crops": 30,
+        "short_crops": 58,
+        "seconds": 1828.0726984126984,
+        "unknown_seconds": 661.4015873015873
+      }
+    },
+    "swd": {
+      "train": {
+        "crops": 274,
+        "encodable_crops": 259,
+        "excluded_target_crops": 15,
+        "events": 3416,
+        "unknown_events": 313,
+        "no_chord_events": 0,
+        "all_unknown_crops": 4,
+        "first_unknown_crops": 57,
+        "short_crops": 37,
+        "seconds": 6170.406893424037,
+        "unknown_seconds": 612.8591383219955
+      },
+      "validation": {
+        "crops": 66,
+        "encodable_crops": 64,
+        "excluded_target_crops": 2,
+        "events": 814,
+        "unknown_events": 70,
+        "no_chord_events": 0,
+        "all_unknown_crops": 1,
+        "first_unknown_crops": 14,
+        "short_crops": 10,
+        "seconds": 1532.1367800453515,
+        "unknown_seconds": 131.18780045351474
+      }
+    }
+  },
+  "controls": {
+    "guitarset": {
+      "guitarset/selected": {
+        "all_X_crops": 66,
+        "X_seconds": 1229.8706802721088,
+        "seconds": 1828.0726984126984
+      },
+      "guitarset/terminal": {
+        "all_X_crops": 44,
+        "X_seconds": 825.5366893424036,
+        "seconds": 1828.0726984126984
+      },
+      "swd/selected": {
+        "all_X_crops": 72,
+        "X_seconds": 1218.6387074829931,
+        "seconds": 1828.0726984126984
+      },
+      "swd/terminal": {
+        "all_X_crops": 73,
+        "X_seconds": 1327.4778911564626,
+        "seconds": 1828.0726984126984
+      },
+      "mixture/selected": {
+        "all_X_crops": 72,
+        "X_seconds": 1402.0667120181406,
+        "seconds": 1828.0726984126984
+      },
+      "mixture/terminal": {
+        "all_X_crops": 72,
+        "X_seconds": 1402.0667120181406,
+        "seconds": 1828.0726984126984
+      },
+      "mixture_double/selected": {
+        "all_X_crops": 50,
+        "X_seconds": 1112.798299319728,
+        "seconds": 1828.0726984126984
+      },
+      "mixture_double/terminal": {
+        "all_X_crops": 48,
+        "X_seconds": 1128.0587074829932,
+        "seconds": 1828.0726984126984
+      }
+    },
+    "swd": {
+      "guitarset/selected": {
+        "all_X_crops": 29,
+        "X_seconds": 654.8947392290249,
+        "seconds": 1583.3367800453516
+      },
+      "guitarset/terminal": {
+        "all_X_crops": 50,
+        "X_seconds": 1242.794739229025,
+        "seconds": 1583.3367800453516
+      },
+      "swd/selected": {
+        "all_X_crops": 4,
+        "X_seconds": 58.81678004535147,
+        "seconds": 1583.3367800453516
+      },
+      "swd/terminal": {
+        "all_X_crops": 2,
+        "X_seconds": 133.21337868480728,
+        "seconds": 1583.3367800453516
+      },
+      "mixture/selected": {
+        "all_X_crops": 2,
+        "X_seconds": 89.08086167800454,
+        "seconds": 1583.3367800453516
+      },
+      "mixture/terminal": {
+        "all_X_crops": 2,
+        "X_seconds": 89.08086167800454,
+        "seconds": 1583.3367800453516
+      },
+      "mixture_double/selected": {
+        "all_X_crops": 2,
+        "X_seconds": 75.92290249433107,
+        "seconds": 1583.3367800453516
+      },
+      "mixture_double/terminal": {
+        "all_X_crops": 2,
+        "X_seconds": 79.18086167800455,
+        "seconds": 1583.3367800453516
+      }
+    }
+  },
+  "teacher_forced": {
+    "guitarset": {
+      "train": {
+        "crops": 394,
+        "tokens": 7900,
+        "ce": 1.6729376751298595,
+        "groups": {
+          "initial_time": {
+            "tokens": 394,
+            "ce_sum": 1.0239096686709672,
+            "grammar_correct": 394,
+            "ce": 0.0025987555042410334,
+            "grammar_accuracy": 1.0
+          },
+          "root": {
+            "tokens": 2502,
+            "ce_sum": 3281.4664934575558,
+            "grammar_correct": 1580,
+            "ce": 1.3115373674890312,
+            "grammar_accuracy": 0.6314948041566747
+          },
+          "quality": {
+            "tokens": 2502,
+            "ce_sum": 1926.3163798428723,
+            "grammar_correct": 1914,
+            "ce": 0.7699106234383982,
+            "grammar_accuracy": 0.7649880095923262
+          },
+          "next_time": {
+            "tokens": 2108,
+            "ce_sum": 7646.5000722408295,
+            "grammar_correct": 507,
+            "ce": 3.627371950778382,
+            "grammar_accuracy": 0.2405123339658444
+          },
+          "eos": {
+            "tokens": 394,
+            "ce_sum": 360.90077831596136,
+            "grammar_correct": 390,
+            "ce": 0.9159918231369578,
+            "grammar_accuracy": 0.9898477157360406
+          }
+        },
+        "extras": {
+          "first_special_root": {
+            "tokens": 104,
+            "correct": 88,
+            "predicted_special_root": 88
+          },
+          "continuation": {
+            "tokens": 2108,
+            "premature_eos_top1": 1000,
+            "eos_probability_sum": 362.1637101901797,
+            "continuation_mass_exceeds_eos": 1886
+          },
+          "later_known_root": {
+            "tokens": 1706,
+            "correct": 1168,
+            "predicted_special_root": 240
+          },
+          "later_special_root": {
+            "tokens": 402,
+            "correct": 239,
+            "predicted_special_root": 239
+          },
+          "first_known_root": {
+            "tokens": 290,
+            "correct": 85,
+            "predicted_special_root": 173
+          }
+        },
+        "replay": {}
+      },
+      "validation": {
+        "crops": 100,
+        "tokens": 1906,
+        "ce": 2.066210391149433,
+        "groups": {
+          "initial_time": {
+            "tokens": 100,
+            "ce_sum": 0.2481648080283776,
+            "grammar_correct": 100,
+            "ce": 0.002481648080283776,
+            "grammar_accuracy": 1.0
+          },
+          "root": {
+            "tokens": 602,
+            "ce_sum": 960.1218995004892,
+            "grammar_correct": 287,
+            "ce": 1.59488687624666,
+            "grammar_accuracy": 0.47674418604651164
+          },
+          "quality": {
+            "tokens": 602,
+            "ce_sum": 774.1839650574839,
+            "grammar_correct": 391,
+            "ce": 1.2860198755107706,
+            "grammar_accuracy": 0.6495016611295681
+          },
+          "next_time": {
+            "tokens": 502,
+            "ce_sum": 2099.729135990143,
+            "grammar_correct": 73,
+            "ce": 4.182727362530165,
+            "grammar_accuracy": 0.1454183266932271
+          },
+          "eos": {
+            "tokens": 100,
+            "ce_sum": 103.91384017467499,
+            "grammar_correct": 97,
+            "ce": 1.03913840174675,
+            "grammar_accuracy": 0.97
+          }
+        },
+        "extras": {
+          "first_special_root": {
+            "tokens": 30,
+            "correct": 27,
+            "predicted_special_root": 27
+          },
+          "continuation": {
+            "tokens": 502,
+            "premature_eos_top1": 303,
+            "eos_probability_sum": 120.62060113874031,
+            "continuation_mass_exceeds_eos": 413
+          },
+          "later_known_root": {
+            "tokens": 394,
+            "correct": 191,
+            "predicted_special_root": 111
+          },
+          "later_special_root": {
+            "tokens": 108,
+            "correct": 51,
+            "predicted_special_root": 51
+          },
+          "first_known_root": {
+            "tokens": 70,
+            "correct": 18,
+            "predicted_special_root": 49
+          }
+        },
+        "replay": {
+          "first_root_replay_checked": 100,
+          "first_root_replay_mismatches": 0
+        }
+      }
+    },
+    "swd": {
+      "train": {
+        "crops": 259,
+        "tokens": 10507,
+        "ce": 2.2060936700282334,
+        "groups": {
+          "initial_time": {
+            "tokens": 259,
+            "ce_sum": 1.0252392757683992,
+            "grammar_correct": 259,
+            "ce": 0.0039584528021945915,
+            "grammar_accuracy": 1.0
+          },
+          "root": {
+            "tokens": 3416,
+            "ce_sum": 5351.626737188548,
+            "grammar_correct": 1636,
+            "ce": 1.5666354617062495,
+            "grammar_accuracy": 0.47892271662763464
+          },
+          "quality": {
+            "tokens": 3416,
+            "ce_sum": 2894.2794126340887,
+            "grammar_correct": 2431,
+            "ce": 0.8472714908179416,
+            "grammar_accuracy": 0.7116510538641686
+          },
+          "next_time": {
+            "tokens": 3157,
+            "ce_sum": 14552.283787965775,
+            "grammar_correct": 220,
+            "ce": 4.609529232805123,
+            "grammar_accuracy": 0.06968641114982578
+          },
+          "eos": {
+            "tokens": 259,
+            "ce_sum": 380.2110139224678,
+            "grammar_correct": 256,
+            "ce": 1.4679961927508411,
+            "grammar_accuracy": 0.9884169884169884
+          }
+        },
+        "extras": {
+          "first_special_root": {
+            "tokens": 57,
+            "correct": 17,
+            "predicted_special_root": 17
+          },
+          "continuation": {
+            "tokens": 3157,
+            "premature_eos_top1": 1368,
+            "eos_probability_sum": 346.27859565375,
+            "continuation_mass_exceeds_eos": 2986
+          },
+          "later_known_root": {
+            "tokens": 2901,
+            "correct": 1474,
+            "predicted_special_root": 106
+          },
+          "first_known_root": {
+            "tokens": 202,
+            "correct": 78,
+            "predicted_special_root": 38
+          },
+          "later_special_root": {
+            "tokens": 256,
+            "correct": 67,
+            "predicted_special_root": 67
+          }
+        },
+        "replay": {}
+      },
+      "validation": {
+        "crops": 64,
+        "tokens": 2506,
+        "ce": 2.733062316377937,
+        "groups": {
+          "initial_time": {
+            "tokens": 64,
+            "ce_sum": 0.24277014355175197,
+            "grammar_correct": 64,
+            "ce": 0.0037932834929961246,
+            "grammar_accuracy": 1.0
+          },
+          "root": {
+            "tokens": 814,
+            "ce_sum": 1575.1205993443727,
+            "grammar_correct": 271,
+            "ce": 1.9350375913321534,
+            "grammar_accuracy": 0.33292383292383293
+          },
+          "quality": {
+            "tokens": 814,
+            "ce_sum": 1024.2912621318246,
+            "grammar_correct": 406,
+            "ce": 1.2583430738720205,
+            "grammar_accuracy": 0.4987714987714988
+          },
+          "next_time": {
+            "tokens": 750,
+            "ce_sum": 4120.070159196854,
+            "grammar_correct": 7,
+            "ce": 5.493426878929138,
+            "grammar_accuracy": 0.009333333333333334
+          },
+          "eos": {
+            "tokens": 64,
+            "ce_sum": 129.32937402650714,
+            "grammar_correct": 61,
+            "ce": 2.020771469164174,
+            "grammar_accuracy": 0.953125
+          }
+        },
+        "extras": {
+          "first_special_root": {
+            "tokens": 14,
+            "correct": 6,
+            "predicted_special_root": 6
+          },
+          "continuation": {
+            "tokens": 750,
+            "premature_eos_top1": 347,
+            "eos_probability_sum": 114.49906399541942,
+            "continuation_mass_exceeds_eos": 669
+          },
+          "later_known_root": {
+            "tokens": 694,
+            "correct": 252,
+            "predicted_special_root": 24
+          },
+          "first_known_root": {
+            "tokens": 50,
+            "correct": 10,
+            "predicted_special_root": 9
+          },
+          "later_special_root": {
+            "tokens": 56,
+            "correct": 3,
+            "predicted_special_root": 3
+          }
+        },
+        "replay": {
+          "first_root_replay_checked": 64,
+          "first_root_replay_mismatches": 0
+        }
+      }
+    }
+  },
+  "local_feature_sha256": {
+    "guitarset": "6925e8d916bf107ad3567eb7ffe9fd04255711ac158bc067440d6443a15737d8",
+    "swd": "ab4f2fdfb02838791b65246efd0130a6932aa7be8fa6ec83745b72b804f3b0b7"
+  },
+  "state_sha256_after": "d344c6f9575d79f89dcab8af49c538a4b587d79abe5a982e6215fca645863cf8",
+  "state_unchanged": true,
+  "no_optimizer_created": true
+}

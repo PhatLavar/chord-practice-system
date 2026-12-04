@@ -58,6 +58,8 @@ Local compatibility checks pass for author BTC and the TE-DS template. Follow [B
 
 [B3 component agreement](docs/baselines/B3_COMPONENT_AGREEMENT.md) is measured on the frozen mix-B pair without retraining. On GuitarSet, Triad-type agreement increases eligible coverage from 12.65% to 21.82%, with precision 97.06%→93.32%. SWD Extension agreement is dominated by `none` and offers no precision–coverage gain over F-only. Rare complete-chord correct acceptance remains zero. These are duration-based partial-label diagnostics, not calibrated confidence or a student result.
 
+[Teacher E's mixed-source diagnosis](docs/baselines/TE_DS_MIXTURE_UNKNOWN_DIAGNOSTIC.md) keeps teacher research active before a student run. E emits one X event for 72/100 GuitarSet validation crops; only ten targets are entirely X. Its first Root takes the X path on 49/70 crops with supported initial chords, before any predicted chord history. Gold-prefix premature EOS occurs at 60.36%/46.27% of required GuitarSet/SWD continuation positions. These read-only findings separate initial classification and continuation weaknesses; no model, decoder or training has changed. Recognition-based checkpoint selection is the next proposed controlled experiment, not an already implemented Kaggle run.
+
 ## Project layout
 
 | Path | Purpose |
