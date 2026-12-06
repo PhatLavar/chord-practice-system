@@ -142,3 +142,8 @@ The user requested an advance [student supervision/KD discussion draft](../stude
 ## 2026-12-06 follow-up: paired frontend feasibility
 
 The user has now authorized [B4 CQT versus NNLS-24](FRONTEND_COMPARISON_INSTRUCTION.md), with [Vietnamese instructions](FRONTEND_COMPARISON_INSTRUCTION-VIE.md) and [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb). Prepare four fresh one-seed mixture-B runs on the existing GuitarSet/SWD splits: F/E each receive native CQT and NNLS chroma. Preserve B2 budgets/selection and compare each family with itself on both corpora. Local setup checks pass; full Kaggle execution and accuracy conclusions are pending. Decide paired confirmation or a separate-input-adapter study from measured tradeoffs before adding Billboard. This follow-up does not rewrite the closed teacher report or start student supervision.
+
+
+### Deferred idea: auxiliary chord clips for F — 2026-12-06
+
+The user proposed SECD and isolated-guitar-chords for F, then explicitly requested documentation only and waiting for b11 results. The [English plan](F_AUXILIARY_DATA_PLAN.md) and [Vietnamese companion](F_AUXILIARY_DATA_PLAN-VIE.md) record possible controls: existing GuitarSet/SWD, +SECD, +isolated guitar, and +both. Frontend, sampling, clip-to-frame supervision and budget controls remain undecided. No auxiliary dataset/code/config/notebook or training is started. **The next action is to review b11 when the user supplies its results.**
