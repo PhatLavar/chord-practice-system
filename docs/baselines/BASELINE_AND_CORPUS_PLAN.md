@@ -147,3 +147,10 @@ The user has now authorized [B4 CQT versus NNLS-24](FRONTEND_COMPARISON_INSTRUCT
 ### Deferred idea: auxiliary chord clips for F — 2026-12-06
 
 The user proposed SECD and isolated-guitar-chords for F, then explicitly requested documentation only and waiting for b11 results. The [English plan](F_AUXILIARY_DATA_PLAN.md) and [Vietnamese companion](F_AUXILIARY_DATA_PLAN-VIE.md) record possible controls: existing GuitarSet/SWD, +SECD, +isolated guitar, and +both. Frontend, sampling, clip-to-frame supervision and budget controls remain undecided. No auxiliary dataset/code/config/notebook or training is started. **The next action is to review b11 when the user supplies its results.**
+
+
+## 7 December 2026 — b11 complete; confirmation remains a proposal
+
+[Verified B4 result](FRONTEND_COMPARISON_INSTRUCTION.md#verified-gpu-result--7-december-2026): chroma increases selected validation Tetrads in all four family/corpus pairs at seed 20261119. F is 26.12/53.06% on GuitarSet/SWD, +2.67/+4.48 points versus the new paired CQT control; E is 10.92/18.70%, +2.59/+2.24 points. Independent rescoring and selected-checkpoint decision replay agree. Retain weak E/rare-quality results and segmentation tradeoffs; do not infer universal chroma superiority or independent-test gains.
+
+The current result-review task is complete. A bounded paired-seed confirmation is the next recommended decision, not an implemented/scheduled run. The [F auxiliary-data proposal](F_AUXILIARY_DATA_PLAN.md) remains deferred: receiving b11 results does not automatically start SECD/isolated-guitar implementation, additional corpus admission or student work.

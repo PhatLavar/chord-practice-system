@@ -4,7 +4,7 @@
 
 ## Question and status
 
-Can the established BTC/F and TE-DS/E families use a common 24-dimensional chroma frontend without an unacceptable loss on GuitarSet/SWD? This is a new experiment authorized on 2026-12-06, after the [frozen teacher review](teacher-review/TEACHER_F_E_REPORT.md). It does not replace that snapshot or implement student supervision. **GPU training and accuracy deltas are pending.** Local acceptance evidence is recorded separately, not counted as a benchmark result.
+Can the established BTC/F and TE-DS/E families use a common 24-dimensional chroma frontend without an unacceptable loss on GuitarSet/SWD? This is a new experiment authorized on 2026-12-06, after the [frozen teacher review](teacher-review/TEACHER_F_E_REPORT.md). It does not replace that snapshot or implement student supervision. **The imported GPU result is verified on 2026-12-07; see the result section below.** Local acceptance evidence is recorded separately, not counted as a benchmark result.
 
 The product remains audio → chords: a deployed chroma condition runs audio → NNLS chroma → model → timeline. Raw audio is not required for every training iteration after a validated feature cache exists.
 
@@ -69,4 +69,55 @@ Update this document and its Vietnamese companion with actual setup evidence and
 
 ## Local setup evidence — 2026-12-06
 
-[Machine evidence](../../reports/baselines/frontend-comparison/setup-verification.json): 165 unit/regression tests pass, including six focused frontend checks. Two kernel-activation notebook checks pass; static checks cover 28 notebooks and 37 configs. Linux WSL runs the pinned author plugin and extracted host; repeated bootstrap works. Actual GuitarSet/SWD train-audio prefixes produce finite nonnegative 24D chroma with full requested F time coverage. An E geometry probe pads the same two-second prefix to 25.6 seconds, producing aligned 257x24 features with maximum displacement 0.023175 s. These probes and full-model backward/decode tests establish technical compatibility, not recognition accuracy. Full admitted-corpus cache preparation, the complete smoke/profile/export matrix, GPU training and checkpoint replay still need Kaggle execution.
+[Machine evidence](../../reports/baselines/frontend-comparison/setup-verification.json): 165 unit/regression tests pass, including six focused frontend checks. Two kernel-activation notebook checks pass; static checks cover 28 notebooks and 37 configs. Linux WSL runs the pinned author plugin and extracted host; repeated bootstrap works. Actual GuitarSet/SWD train-audio prefixes produce finite nonnegative 24D chroma with full requested F time coverage. An E geometry probe pads the same two-second prefix to 25.6 seconds, producing aligned 257x24 features with maximum displacement 0.023175 s. These probes and full-model backward/decode tests establish technical compatibility, not recognition accuracy. Those steps were pending at setup; the result section below records the subsequently completed Kaggle run and verification.
+
+
+## Verified GPU result — 7 December 2026
+
+Both b11 ZIPs are present and independently checked. The executed revision is `362462da2f5fc62676580b6607bd7737ba5ee337`. This is the prespecified seed **20261119**, fresh F/E models, 50/50 GuitarSet/SWD mixture, fixed updates and the original selectors. No early stopping, auxiliary corpus, student, gold event prefix or protected GuitarSet player-04 evaluation was added.
+
+### Selected checkpoints
+
+Duration-weighted raw-reference Tetrads, percentages; deltas are chroma minus CQT, calculated before rounding.
+
+| Teacher | Validation corpus | CQT | NNLS chroma | Delta (points) |
+|---|---|---:|---:|---:|
+| F / BTC | GuitarSet | 23.44 | 26.12 | +2.67 |
+| F / BTC | SWD | 48.58 | 53.06 | +4.48 |
+| E / TE-DS | GuitarSet | 8.33 | 10.92 | +2.59 |
+| E / TE-DS | SWD | 16.46 | 18.70 | +2.24 |
+
+The equal-corpus Tetrads mean is **36.01 → 39.59% (+3.58 points)** for F and **12.39 → 14.81% (+2.42 points)** for E. This averages the two corpus scores equally; it is not pooled-duration scoring or a song-average score. Root/MajMin/Triads also favor chroma in all four family/corpus pairs in this seed; [comparison.json](../../reports/baselines/frontend-comparison/comparison.json) preserves the full metrics. Different metrics can have different reference eligibility denominators.
+
+Both F conditions select update **1,800 of 2,000**, using joint-development Tetrads. Both E conditions select update **1,800 of 1,800**, using joint-development token CE (2.399636 for CQT, 2.378126 for chroma); selected and terminal E models coincide. At the terminal F checkpoint, chroma still improves Tetrads by **+2.70 / +5.23 points** on GuitarSet/SWD. This is not only a favorable selected-checkpoint comparison.
+
+### What improved, and what remains weak
+
+- F's common major/minor and dominant-seventh recognition improves, but many less-supported qualities retain zero recall. GuitarSet min7 is an exception to improvement: its quality-conditioned Tetrads falls from approximately 1.02% to zero. The experiment does not establish rare-chord learning.
+- F predicts more merged segments: GuitarSet **1,673 → 1,885** versus 736 reference segments; SWD **1,092 → 1,197** versus 812. Its mir_eval overseg score falls while underseg rises on both corpora. Both are scores where higher is better: fewer missed changes coexist with more fragmentation. Higher Tetrads does not imply universally better segmentation.
+- E remains substantially weaker than F. On GuitarSet it predicts **151 → 281** segments versus 736 references, and predicted-X duration falls **76.70 → 57.55%**; severe undersegmentation/abstention remains. SWD predicted-X duration rises **5.63 → 10.72%**. SWD minor-conditioned Tetrads falls from approximately **23.90% to 15.13%**, despite the aggregate improvement. All 100 GuitarSet/66 SWD validation crops terminate without forced stops in both E conditions.
+- Recording-level Tetrads improves/worsens/ties on **26/12/22** GuitarSet and **8/2/0** SWD recordings for F; **12/4/44** and **6/4/0** for E. These counts are descriptive: recordings share player/progression/composition structure and are not independent significance evidence.
+
+### Verification evidence
+
+[Artifact/protocol audit](../../reports/baselines/frontend-comparison/result-verification.json) verifies ZIP CRCs, 1,129 export-manifest files, all four selected weight files, executed source/config snapshots, complete profile/train linkage across **16 stages**, fixed budgets and earliest-best selection. Paired histories match in learning rate, sampling hashes, examples and supervised-unit exposure; shared backbone/decoder initial hashes match. Raw references and split membership match, and normalization metadata identifies train-only fitting. Chroma source counts and native metadata are checked. Actual train-array moments were not recomputed from all raw training chroma.
+
+Independent rescoring covers **32 endpoints**, including smoke/full and selected/terminal results. Saved F argmax decisions, event CSV diagnostics, E tokens, LAB timelines and per-song/per-quality scores agree. Twelve intentionally omitted terminal/smoke weight files are accounted for; only the four selected full checkpoints were exported for replay.
+
+[CPU replay](../../reports/baselines/frontend-comparison/checkpoint-replay.json) reproduces **36,765 frame decisions for each F condition**, with zero changed decisions or metric deltas. E/chroma reproduces all **166** crop token sequences/forced-stop flags. E/CQT has the identical selected checkpoint, identical CQT cache hashes/references and 150 selected/terminal output files as the previously verified B2 control; the existing CPU proof of 166 unchanged crop sequences is reused. Models remain unchanged during inference. Reconstructed feature files are not universally byte-identical across the local/Kaggle runtime, resampling and container implementations; record exact hashes and small logit differences rather than claiming bitwise numerical replay. All decoded decisions agree.
+
+The replay re-extracts only validation audio using the pinned NNLS tools. GuitarSet E features match 100/100 original NPY hashes; SWD E matches 1/66 and F NPZ files do not match byte-for-byte. Actual host/plugin/transform hashes match the declared toolchain. This is a decoded-decision replay under the documented local runtime, not proof of universal cross-platform feature identity.
+
+The new E/CQT control reproduces B2 exactly. F/CQT is close but not bitwise identical to B2: selected Tetrads differs by only +0.003883 / +0.006616 points. Use the new paired control, not the historical rounded score, for every frontend delta. No causal explanation of the small cross-run numerical difference is established here.
+
+### Cost and interpretation
+
+Reported GPU training time, including validation/endpoints, is approximately **375.86 / 376.08 s** for F CQT/chroma and **722.34 / 726.15 s** for E. Peak allocation is **428.89 / 427.13 MiB** and **639.65 / 637.76 MiB**, respectively. Parameter counts are 3,036,842 / 3,021,482 for F and 21,377,089 / 21,315,409 for E. These timings exclude standalone cache extraction; do not claim end-to-end speedup from the smaller input width.
+
+**Decision: chroma is a promising candidate for paired seed confirmation, not a finalized replacement.** This one-seed, reused-development, mixture-training screen supports technical feasibility and positive recognition deltas on both domains. It is not formal non-inferiority evidence, a single-corpus training ablation, a literature-matched benchmark, proof that chroma is universally superior, or evidence of improved F/E agreement/KD. The experiment also changes extraction/normalization/input layers, not solely octave information.
+
+Before admitting Billboard, resolve extractor compatibility: this screen uses author-default roll-on 0, whereas the [official Billboard feature release](https://ddmal.ca/research/The_McGill_Billboard_Project_%28Chord_Analysis_Dataset%29/) documents 1% rolloff. Matching 24-dimensional shapes alone does not establish identical feature recipes.
+
+A bounded paired-seed confirmation is the recommended next research decision; it has **not** been implemented or run. The [SECD/isolated-guitar proposal](F_AUXILIARY_DATA_PLAN.md) remains documentation only, and the pre-presentation teacher snapshot remains historical. No extra training is started by this result review.
+
+Reproduce the archive audit with `python tools/verify_frontends.py`. Selected replay uses [replay_frontends.py](../../tools/replay_frontends.py): `prepare`, then `extract`, then `score`; it requires existing admitted raw audio/local CQT validation caches, pinned external E/NNLS sources, and Linux or the documented Ubuntu WSL toolchain. These commands verify existing models and contain no optimizer/training path.

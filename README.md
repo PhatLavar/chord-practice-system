@@ -1,6 +1,6 @@
 # Chord Practice System
 
-The new [B4 CQT–chroma comparison](docs/baselines/FRONTEND_COMPARISON_INSTRUCTION.md) prepares paired BTC/F and TE-DS/E screens on the same GuitarSet/SWD mixture. Use [b11 on Kaggle](notebooks/baselines/b11_cqt_chroma_fe.ipynb); GPU accuracy results are pending. The frozen teacher-review snapshot remains available separately.
+The [verified B4 CQT–chroma comparison](docs/baselines/FRONTEND_COMPARISON_INSTRUCTION.md#verified-gpu-result--7-december-2026), run with [b11](notebooks/baselines/b11_cqt_chroma_fe.ipynb), improves selected Tetrads with chroma on both validation corpora: F +2.67/+4.48 points and E +2.59/+2.24 points on GuitarSet/SWD. This is a one-seed mixture screen; E and rare-quality limitations remain. Paired seed confirmation is proposed, not started.
 
 **English** · [Tiếng Việt](docs/README-VIE.md)
 

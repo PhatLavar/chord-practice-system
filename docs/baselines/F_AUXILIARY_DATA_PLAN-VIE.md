@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Hiện tại chờ kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb). Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -32,4 +32,9 @@ Phân biệt thay thế mẫu trong batch cố định với tăng số update �
 
 ## Việc hiện tại
 
-**Chờ người dùng gửi kết quả b11, rồi kiểm tra đối chứng CQT/chroma.** Chưa có kết quả từ hai nguồn phụ hoặc tỷ lệ sampling/budget đã chốt. Báo cáo teacher đã đóng và protocol b11 được giữ nguyên trong lúc chờ.
+**Đối chứng b11 đã được kiểm chứng; hướng thêm dữ liệu vẫn chờ quyết định tiếp theo.** Chưa có kết quả từ hai nguồn phụ hoặc tỷ lệ sampling/budget đã chốt. Báo cáo teacher đã đóng và protocol b11 được giữ nguyên trong lúc chờ.
+
+
+## Cập nhật trạng thái — 7 December 2026
+
+[Kết quả b11 đã được kiểm chứng](FRONTEND_COMPARISON_INSTRUCTION-VIE.md#kết-quả-gpu-đã-kiểm-chứng--7-december-2026): chroma cải thiện nhận dạng tổng thể ở screen mixture một seed, nhưng E/chord ít mẫu và segmentation vẫn còn hạn chế. Đã hoàn tất bước chờ kết quả trước đó. Thí nghiệm dữ liệu phụ **vẫn hoãn, chỉ có trong docs**; không tự động triển khai, nhận dataset hoặc chạy train. Cân nhắc xác nhận seed ghép cặp trước khi mở lại thiết kế thêm data.

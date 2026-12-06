@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. Wait for [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) results. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.**
 
 ## Question and proposed controls
 
@@ -32,4 +32,9 @@ Control compute and exposure: fixed-budget replacement of core examples is a sou
 
 ## Current next action
 
-**Wait for the user's b11 results and review the CQT/chroma comparison.** There is no executed auxiliary-data result or finalized sampling/budget choice. The frozen teacher report and existing b11 protocol remain unchanged while waiting.
+**The b11 result review is complete; this auxiliary-data proposal awaits a later decision.** There is no executed auxiliary-data result or finalized sampling/budget choice. The frozen teacher report and existing b11 protocol remain unchanged while waiting.
+
+
+## Status update — 7 December 2026
+
+The [b11 result is now verified](FRONTEND_COMPARISON_INSTRUCTION.md#verified-gpu-result--7-december-2026): chroma improves overall recognition in this one-seed mixture screen, while E/rare-quality and segmentation limitations remain. The earlier waiting step is complete. This auxiliary-data study **remains deferred and documentation only**; no implementation, dataset admission or training follows automatically. Consider paired seed confirmation before reopening the data-addition design.
