@@ -1,5 +1,7 @@
 # Chord Practice System
 
+[B4 đối chiếu CQT–chroma](baselines/FRONTEND_COMPARISON_INSTRUCTION-VIE.md) chuẩn bị các lượt BTC/F và TE-DS/E ghép cặp trên cùng hỗn hợp GuitarSet/SWD. Chạy [b11 trên Kaggle](../notebooks/baselines/b11_cqt_chroma_fe.ipynb); chưa có accuracy GPU. Báo cáo teacher đã chốt được giữ riêng.
+
 [English](../README.md) · **Tiếng Việt**
 
 Hệ thống phân tích bản thu để tạo hai dòng thời gian độc lập cho người luyện nhạc: hợp âm và ranh giới giữa các phần của bài. Đã có báo cáo P0 và các thí nghiệm thăm dò F/E. Công việc hiện tại chuyển sang Stage B: baseline từ literature và khả năng khái quát giữa các corpus. [Model Architecture Plan v1.2 ban đầu, mục 7 và 13](https://drive.google.com/file/d/1gmz-JaN6I_5oCi65DYxmTpX5nlbG2_tO/view)

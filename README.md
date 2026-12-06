@@ -1,5 +1,7 @@
 # Chord Practice System
 
+The new [B4 CQT–chroma comparison](docs/baselines/FRONTEND_COMPARISON_INSTRUCTION.md) prepares paired BTC/F and TE-DS/E screens on the same GuitarSet/SWD mixture. Use [b11 on Kaggle](notebooks/baselines/b11_cqt_chroma_fe.ipynb); GPU accuracy results are pending. The frozen teacher-review snapshot remains available separately.
+
 **English** · [Tiếng Việt](docs/README-VIE.md)
 
 This project aims to help musicians practice with a recording by providing two independent timelines. One shows the chords and when they change. The other marks boundaries between musical sections. The P0 audit and exploratory F/E experiments are documented. Current work is Stage B: literature baselines and corpus generalization. [Original Model Architecture Plan v1.2, sections 7 and 13](https://drive.google.com/file/d/1gmz-JaN6I_5oCi65DYxmTpX5nlbG2_tO/view)

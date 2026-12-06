@@ -248,8 +248,9 @@ def run(
     stage="train",
     profile=None,
     recognition_selection=None,
+    frontend=None,
 ):
-    plan = load_plan(plan_path)
+    plan = frontend.base_plan() if frontend is not None else load_plan(plan_path)
     if recognition_selection is not None and (family != "ted" or arm != "mixture"):
         raise ValueError("Recognition selection is restricted to the declared E mixture arm")
     cfg, settings = effective(plan, family, arm, smoke)
@@ -257,6 +258,9 @@ def run(
     if recognition_selection is not None:
         expected["recognition_selection"] = recognition_selection.plan
     data = load_inputs(plan, family, arm, smoke)
+    if frontend is not None:
+        cfg, data, frontend_identity = frontend.configure(plan, family, cfg, data, smoke)
+        expected["frontend"] = frontend_identity
     pools = (
         {c: Windows(data["train"][c], 108, 0) for c in CORPORA}
         if family == "btc"
@@ -289,8 +293,14 @@ def run(
         ),
     )
 
-    model, optimizer = (btc if family == "btc" else ted).initialize(cfg, device)
+    if frontend is None:
+        model, optimizer = (btc if family == "btc" else ted).initialize(cfg, device)
+    else:
+        model, optimizer = frontend.initialize(cfg, device, family)
     record["initial_state_sha256"] = ted.state_hash(model)
+    if frontend is not None:
+        record["frontend_backbone_sha256"] = model.frontend_backbone_sha256
+        record["parameter_count"] = sum(parameter.numel() for parameter in model.parameters())
     if profile_record and profile_record["initial_state_sha256"] != record["initial_state_sha256"]:
         raise ValueError("Profile/training initialization differs")
 

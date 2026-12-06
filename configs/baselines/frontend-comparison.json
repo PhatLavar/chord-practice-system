@@ -1,0 +1,15 @@
+{
+  "protocol": "b4-cqt-nnls24-guitarset-swd-v1",
+  "mixture_config": "configs/baselines/mixture.json",
+  "seed": 20261119,
+  "conditions": ["cqt", "chroma"],
+  "corpora": ["guitarset", "swd"],
+  "arm": "mixture",
+  "native_cache_root": "data/processed/frontend-comparison/native",
+  "chroma_cache_root": "data/processed/frontend-comparison/chroma",
+  "tools_root": "runs/external/nnls-tools",
+  "normalization": {"btc": "pooled scalar fitted on train only, separately per representation", "ted": "raw NNLS; native model input LayerNorm; no added scalar normalization"},
+  "alignment": "nearest NNLS frame to each original family timestamp; no target or context changes",
+  "initialization": "same seed; copy all same-shape native parameters except input layers into chroma model",
+  "scope": "Four fresh mixture-B screens; two corpora reported separately. F=2000 updates; E=1800; no early stopping, augmentation, Billboard or student. One seed and reused development validation; not a representation-only information-loss ablation or Harmony Transformer reproduction."
+}

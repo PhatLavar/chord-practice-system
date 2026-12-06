@@ -1,5 +1,7 @@
 # Notebook entry points
 
+The newest frontend study is [b11 CQT/chroma for F/E](baselines/b11_cqt_chroma_fe.ipynb), with [English](../docs/baselines/FRONTEND_COMPARISON_INSTRUCTION.md) and [Vietnamese](../docs/baselines/FRONTEND_COMPARISON_INSTRUCTION-VIE.md) instructions. Four fresh mixture-B runs compare native CQT with author NNLS-24; no Billboard or student. Accuracy is pending. It adds a study after the frozen teacher review rather than changing historical notebooks.
+
 Notebooks are grouped by phase and source. Import the desired file into Kaggle and run cells in order; use the current file rather than an old saved draft with flat script paths.
 
 | Folder | Role |

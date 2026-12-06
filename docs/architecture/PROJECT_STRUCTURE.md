@@ -16,6 +16,7 @@ src/acr/
     windows.py           # Frame windows and balanced sampling
     augmentation.py      # CQT/root transposition
     event_tokens.py      # Explicit template-288 and unknown-289 TE-DS codecs
+    nnls.py              # Pinned NNLS tools, timestamp alignment and chroma caches
   models/
     tcn.py               # FrameTeacher + EventTeacher sharing the TCN family
     components.py        # Factor targets, losses and constrained decoding

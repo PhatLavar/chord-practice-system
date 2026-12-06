@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-06",
+  "tools": {
+    "host_sha256": "fd4d8c2bb62ff8c05d9fa5b7c89ebf43076c8ade452f123b966074966f7a1fd6",
+    "host_binary_sha256": "45a87177f3907ddc5e04309033f0abef5fe78e421c5b3c2410fbf492b0f3fc25",
+    "plugin_sha256": "e2ceebe140b283b5e18187c4565f0c74e67a7375bfd6e4fcf2a147850ad02e48",
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "transform_sha256": "1baa15817d7fa069853ed24127f75601e8ed8bd57c3a47d07bc81ca8937fffcd",
+    "sample_rate": 44100,
+    "step": 2048,
+    "block": 16384,
+    "right_analysis_pad_samples": 16384,
+    "bin_order": "bass A,Bb,B,C,C#,D,Eb,E,F,F#,G,Ab; then treble in the same order",
+    "output": "vamp:nnls-chroma:nnls-chroma:bothchroma",
+    "defaults": "author NNLS defaults; normalization none; global tuning"
+  },
+  "bootstrap_reuse_pass": true,
+  "probes": {
+    "guitarset_F": {
+      "native_frames": 44,
+      "aligned_shape": [
+        22,
+        24
+      ],
+      "maximum_alignment_seconds": 4.943310205618445e-10,
+      "finite": true,
+      "nonnegative": true,
+      "csv_sha256": "9eb8905707ac006d26ec8b96e8035ec312a6e619bb449f669dad9c94f1868797",
+      "probe_scope": "two-second train-audio prefix; E prefix right-padded to 25.6 seconds; no accuracy evaluation"
+    },
+    "swd_F": {
+      "native_frames": 44,
+      "aligned_shape": [
+        22,
+        24
+      ],
+      "maximum_alignment_seconds": 4.943310205618445e-10,
+      "finite": true,
+      "nonnegative": true,
+      "csv_sha256": "09f3f8fa60560dd37659f5b265635c4693b892e13ab293dab9d750e7ecab3765",
+      "probe_scope": "two-second train-audio prefix; E prefix right-padded to 25.6 seconds; no accuracy evaluation"
+    },
+    "guitarset_E_geometry": {
+      "native_frames": 552,
+      "aligned_shape": [
+        257,
+        24
+      ],
+      "maximum_alignment_seconds": 0.023174603000000182,
+      "finite": true,
+      "nonnegative": true,
+      "csv_sha256": "7a1c16e05b6a4fcfa432acedb4106af81b459684d450ed1b27133db8a79076eb",
+      "probe_scope": "two-second train-audio prefix; E prefix right-padded to 25.6 seconds; no accuracy evaluation"
+    }
+  },
+  "source_ids": {
+    "guitarset": "00_BN1-129-Eb_comp (train)",
+    "swd": "Schubert_D911-01_HU33 (train)"
+  }
+}

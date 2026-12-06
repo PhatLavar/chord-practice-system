@@ -92,22 +92,23 @@ class BTCFrame(nn.Module):
     def __init__(self, config):
         super().__init__()
         if (
-            config["feature_size"] != 144
+            config["feature_size"] not in (24, 144)
             or config["timestep"] != 108
             or config["num_chords"] != 170
             or config["probs_out"] is not True
         ):
-            raise ValueError("B0 adapter requires 144 bins, 108 frames and 170 raw logits")
+            raise ValueError("Expected 24/144 features, 108 frames and 170 raw logits")
+        self.feature_size = config["feature_size"]
         self.model = BTC_model(config)
 
     def forward(self, x):
         if (
             x.ndim != 3
-            or x.shape[1:] != (144, 108)
+            or x.shape[1:] != (self.feature_size, 108)
             or not x.is_floating_point()
             or not torch.isfinite(x).all()
         ):
-            raise ValueError("Expected finite float CQT Bx144x108")
+            raise ValueError(f"Expected finite float features Bx{self.feature_size}x108")
         # The author forward reshapes labels even when probs_out returns logits only.
         unused = torch.zeros((len(x), 108), dtype=torch.long, device=x.device)
         return self.model(x.transpose(1, 2), unused).transpose(1, 2)
@@ -115,8 +116,9 @@ class BTCFrame(nn.Module):
 
 @torch.no_grad()
 def predict_frames(model, features):
-    if features.ndim != 2 or features.shape[1] != 144 or not len(features):
-        raise ValueError("Expected nonempty Tx144 normalized CQT")
+    width = getattr(model, "feature_size", 144)
+    if features.ndim != 2 or features.shape[1] != width or not len(features):
+        raise ValueError(f"Expected nonempty Tx{width} normalized features")
     device = next(model.parameters()).device
     outputs = []
     was_training = model.training
@@ -126,7 +128,7 @@ def predict_frames(model, features):
             part = torch.as_tensor(
                 features[start : start + 108], dtype=torch.float32, device=device
             )
-            x = torch.zeros((1, 144, 108), device=device)
+            x = torch.zeros((1, width, 108), device=device)
             x[0, :, : len(part)] = part.T
             outputs.append(model(x)[0, :, : len(part)].cpu())
     finally:

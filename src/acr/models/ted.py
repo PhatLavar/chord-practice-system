@@ -103,15 +103,17 @@ def load_author(checkout, *, vocabulary_size=288):
 @torch.no_grad()
 def greedy_tokens(model, features, duration, max_tokens=512, *, vocabulary_size=288):
     """Decode without reference tokens, using project grammar instead of native masks."""
+    width = model.enc_emb.in_features if hasattr(model, "enc_emb") else 144
     if (
         features.ndim != 3
         or features.shape[0] != 1
-        or features.shape[2] != 144
+        or width not in (24, 144)
+        or features.shape[2] != width
         or not 1 <= features.shape[1] <= 257
         or not features.is_floating_point()
         or not torch.isfinite(features).all()
     ):
-        raise ValueError("Expected one finite BxTx144 clip with 1..257 frames")
+        raise ValueError(f"Expected one finite BxTx{width} clip with 1..257 frames")
     if not 5 <= max_tokens <= model.position_emb_dec.pos_table.shape[1]:
         raise ValueError("Invalid decoder token budget")
 

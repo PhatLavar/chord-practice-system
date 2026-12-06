@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-06",
+  "status": "local setup checks passed; full Kaggle execution pending",
+  "unit_tests": {
+    "count": 165,
+    "passed": true,
+    "seconds": 57.985,
+    "log_sha256": "fa0b230282b117f0930ef8737bdcf7aac3889608fc37ecbc87eedad63b0b328f"
+  },
+  "focused_frontend_tests": 6,
+  "notebook_kernel_tests": {
+    "count": 2,
+    "passed": true,
+    "seconds": 15.846
+  },
+  "real_feature_probes": "real-feature-probes.json",
+  "bootstrap": "pinned Linux author plugin and official extracted AppImage tested in Ubuntu WSL; repeated bootstrap passed; no Python Vamp package",
+  "checked": [
+    "NNLS CSV dimensions/nonnegative finite values/time coverage",
+    "F labels and timestamps retained; E crop padding and 257x24 geometry",
+    "24D full BTC and TE-DS backward/inference",
+    "same-shaped backbone/decoder initialization pairing",
+    "changed/extra cache artifact rejection",
+    "28 notebook code cells parse/compile and 37 configs checked; see structure.json"
+  ],
+  "not_executed": [
+    "full native/chroma cache preparation on Kaggle",
+    "complete actual-corpus CPU smoke matrix/profile/export",
+    "full GPU profile/training matrix",
+    "independent selected checkpoint replay or accuracy comparison"
+  ],
+  "source_sha256_lf": {
+    "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+    "src/acr/experiments/baselines/frontends.py": "f64088e055563d49f5edcca633b4b2eb86c5190eb666428011de290466faff18",
+    "src/acr/experiments/baselines/mixture.py": "9660a9b5e213318e94fca2a22ef127d1f815891f912003250d43f18572c3e168",
+    "src/acr/models/btc.py": "5b5295a5cdcfac623893b54b56d1007af9a19bab96762f887fe48481a1b43888",
+    "src/acr/models/ted.py": "e00a8fa5fd800e756d8deafd3d8ae1954414ccf11e3670b6dfcc53de8ad84cb7",
+    "tests/test_frontends.py": "3cf6b60e02eb90c9811f597ec0d177a02bf49e1783f80c8fba127db53a9ffb53",
+    "notebooks/baselines/b11_cqt_chroma_fe.ipynb": "394db0e2459bd64aa597878644848af93c45adfeeaed552f7efe317da0ac0c1f",
+    "configs/baselines/frontend-comparison.json": "420034cb7a0ac5442382bd5f39fdaa9bbc1f5f0a80abf86c2a4a8bd679b1326f"
+  }
+}
