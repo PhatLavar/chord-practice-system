@@ -1,5 +1,7 @@
 # Chord Practice System
 
+Current preparation is [B5 Billboard admission for F/E](docs/baselines/BILLBOARD_ADMISSION_INSTRUCTION.md): the frozen 367/110 labeled-train/validation representatives and NNLS recipe probes are audited. This prepares a common rollon-1, whole-recording frontend; full new caches and training are pending. No Kaggle action is needed for this local admission step.
+
 The [verified B4 frontend repeats](docs/baselines/FRONTEND_REPEAT_INSTRUCTION.md#imported-gpu-result--7-december-2026), run with [b12](notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb), combine historical seed 20261119 with two new paired seeds. Mean selected Tetrads improves with chroma for F: +2.70/+6.36 points on GuitarSet/SWD, positive in 3/3 seeds per corpus. E averages +1.64/+0.99 points but improves in only 2/3 seeds per corpus and remains weak. These are reused-development mixture results, not an independent benchmark; no new corpus or student is started.
 
 **English** · [Tiếng Việt](docs/README-VIE.md)

@@ -1,0 +1,28 @@
+{
+  "protocol": "b5-billboard-chroma-admission-v1",
+  "raw": "data/raw",
+  "manifest": "splits/billboard-v1.csv",
+  "p0_summary": "reports/p0/summary.json",
+  "source_feature_recipe": {
+    "source": "https://ddmal.ca/research/The_McGill_Billboard_Project_(Chord_Analysis_Dataset)/",
+    "output": "NNLS bothchroma, bass then treble, A-first",
+    "rollon_percent": 1,
+    "other_parameters": "documented plugin defaults; raw normalization none",
+    "scope": "full recording",
+    "historical_host_plugin_versions": "not supplied by the release page; exact numerical reproduction is not established"
+  },
+  "proposed_recipe": {
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "sample_rate": 44100,
+    "step": 2048,
+    "block": 16384,
+    "rollon_percent": 1,
+    "normalization": "none during extraction; proposed F scalar fitted on control GuitarSet/SWD train only and shared across control/+Billboard arms; E raw input LayerNorm; no fit executed in this audit",
+    "scope": "full recording once, then sample each family's timestamp grid",
+    "F": "decimate native NNLS frames by two to preserve 2048/22050 s; ignore OOV/gaps rather than turn them into N",
+    "E": "257 input frames at 0.1 s including full-crop endpoint when observed; 25.6 s crops; strict unknown-289 targets; zero pad only beyond actual recording/crop duration",
+    "missing_features": "mark/exclude uncovered E crops from train/CE; do not fabricate silent observations or repeat tail features",
+    "historical_caches": "preserve b11/b12 rollon-0 caches and crop-first E extraction; fresh controls required for any new data comparison"
+  },
+  "manifest_sha256_lf": "b5015fb99982eb7fef3705faa5328c6dd49347fdcc31704fae13b71d8f36e0f0"
+}

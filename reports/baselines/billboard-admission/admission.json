@@ -1,0 +1,171 @@
+{
+  "protocol": "b5-billboard-chroma-admission-v1",
+  "source_sha256": {
+    "index.csv": "fc39435098814f1a4f1dd5c95c72aff399b648b78f33a59682924dfb9b5280fb",
+    "full.tar.xz": "718f870cbe37134c3f3a52add7c46058ad313f1a568518438887fcd2dcf27d01",
+    "billboard-2.0-chordino.tar.xz": "ad115a9a6bdc88e6dad73512e434461d78c6531638a59e6fded7ee7268b59ca6"
+  },
+  "manifest_sha256_lf": "b5015fb99982eb7fef3705faa5328c6dd49347fdcc31704fae13b71d8f36e0f0",
+  "frozen_groups": 734,
+  "selected_representatives": 477,
+  "selected_partitions": {
+    "train_labeled": 367,
+    "validation": 110
+  },
+  "labels_read_only_from": [
+    "train_labeled",
+    "validation"
+  ],
+  "excluded": {},
+  "normalized_credit_partition_conflicts": [],
+  "source_feature_recipe": {
+    "source": "https://ddmal.ca/research/The_McGill_Billboard_Project_(Chord_Analysis_Dataset)/",
+    "output": "NNLS bothchroma, bass then treble, A-first",
+    "rollon_percent": 1,
+    "other_parameters": "documented plugin defaults; raw normalization none",
+    "scope": "full recording",
+    "historical_host_plugin_versions": "not supplied by the release page; exact numerical reproduction is not established"
+  },
+  "proposed_recipe": {
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "sample_rate": 44100,
+    "step": 2048,
+    "block": 16384,
+    "rollon_percent": 1,
+    "normalization": "none during extraction; proposed F scalar fitted on control GuitarSet/SWD train only and shared across control/+Billboard arms; E raw input LayerNorm; no fit executed in this audit",
+    "scope": "full recording once, then sample each family's timestamp grid",
+    "F": "decimate native NNLS frames by two to preserve 2048/22050 s; ignore OOV/gaps rather than turn them into N",
+    "E": "257 input frames at 0.1 s including full-crop endpoint when observed; 25.6 s crops; strict unknown-289 targets; zero pad only beyond actual recording/crop duration",
+    "missing_features": "mark/exclude uncovered E crops from train/CE; do not fabricate silent observations or repeat tail features",
+    "historical_caches": "preserve b11/b12 rollon-0 caches and crop-first E extraction; fresh controls required for any new data comparison"
+  },
+  "cross_corpus": {
+    "status": "catalog/provenance review only; cross-corpus recording matching is not yet certified",
+    "guitarset": "Improvised performances; no matching commercial song catalog ID is supplied.",
+    "swd": "Schubert Winterreise D911 performances; source recording catalog differs from Billboard pop slots.",
+    "limit": "No Billboard waveform hashes or audio fingerprints are available. Absence of cross-corpus recording/work overlap is not certified."
+  },
+  "semantic_feature_duplicates": [],
+  "totals": {
+    "train_labeled": {
+      "recordings": 367,
+      "hours": 22.011670067978336,
+      "native_frames": 1705222,
+      "F_frames": 852611,
+      "F_scored_frames": 748250,
+      "E_crops": 3276,
+      "E_accepted": 2389,
+      "E_feature_uncovered": 277,
+      "E_grid_or_length_invalid": 616,
+      "quality_seconds": {
+        "N": 3587.666188429606,
+        "min": 10006.795883693392,
+        "maj": 37799.938355703525,
+        "OOV": 9582.884297804725,
+        "sus2": 168.60555155267195,
+        "7": 7617.259189645071,
+        "min7": 6131.077763281617,
+        "hdim7": 134.67651507758342,
+        "maj6": 670.5586561117952,
+        "dim": 148.5873843462177,
+        "X": 109.16058775417966,
+        "sus4": 523.9394071093471,
+        "minmaj7": 26.42376133750006,
+        "maj7": 2441.5973236215405,
+        "aug": 36.01113095296246,
+        "min6": 230.88479762013375,
+        "dim7": 25.9454506801251
+      },
+      "E_rejection_reasons": {
+        "time_grid_collision_or_endpoint": 616
+      },
+      "E_quantization_disagreement_seconds": 631.0397375947302,
+      "E_retained_quality_seconds": {
+        "N": 2080.671978441733,
+        "min": 7816.069411147167,
+        "maj": 28962.228954820894,
+        "sus2": 120.49515585699669,
+        "OOV": 7263.222511902546,
+        "7": 5823.309898766548,
+        "min7": 4558.419751198457,
+        "hdim7": 102.93158083713337,
+        "maj6": 529.9336631284517,
+        "dim": 118.93554915679735,
+        "X": 102.93167800349985,
+        "sus4": 402.47511874107687,
+        "minmaj7": 21.523446712875064,
+        "maj7": 1923.7381110488982,
+        "aug": 26.260001417749418,
+        "min6": 191.44484693905827,
+        "dim7": 20.257366780125217
+      },
+      "maximum_missing_tail_seconds": 0.3975056689999974
+    },
+    "validation": {
+      "recordings": 110,
+      "hours": 6.644242901221111,
+      "native_frames": 514764,
+      "F_frames": 257382,
+      "F_scored_frames": 228016,
+      "E_crops": 985,
+      "E_accepted": 753,
+      "E_feature_uncovered": 80,
+      "E_grid_or_length_invalid": 157,
+      "quality_seconds": {
+        "N": 1208.4007961961072,
+        "maj": 11929.88940307078,
+        "min": 3191.190039337036,
+        "maj7": 425.1877011620936,
+        "OOV": 2705.5722064463116,
+        "7": 2084.612795376972,
+        "min7": 1724.0715756562092,
+        "maj6": 148.0112407313596,
+        "sus4": 340.2477953234424,
+        "dim7": 4.160606576249961,
+        "X": 20.56827179165634,
+        "min6": 14.18300195532916,
+        "aug": 9.883126417500023,
+        "dim": 31.446888038800054,
+        "hdim7": 13.549791950449958,
+        "sus2": 63.770428855325186,
+        "minmaj7": 4.528775510375013
+      },
+      "E_rejection_reasons": {
+        "time_grid_collision_or_endpoint": 157
+      },
+      "E_quantization_disagreement_seconds": 202.75607618043497,
+      "E_retained_quality_seconds": {
+        "N": 742.040208721445,
+        "maj": 9517.190086033443,
+        "min": 2628.3566774983815,
+        "maj7": 336.94533057833763,
+        "OOV": 2174.333467874917,
+        "7": 1586.832217299907,
+        "min7": 1352.7559181870604,
+        "maj6": 124.13083232572673,
+        "sus4": 280.1973352227692,
+        "dim7": 2.06839569174997,
+        "X": 20.56827179165634,
+        "min6": 10.136709438204122,
+        "aug": 5.836833900374984,
+        "dim": 21.130707766700212,
+        "hdim7": 11.659356576249962,
+        "sus2": 61.41705300507554,
+        "minmaj7": 3.618852041000011
+      },
+      "maximum_missing_tail_seconds": 0.3599092970000015
+    }
+  },
+  "status": "audit_complete_training_not_started",
+  "gates": {
+    "source_hashes": true,
+    "frozen_duplicate_group_roles": true,
+    "no_normalized_credit_partition_conflicts": true,
+    "no_semantic_duplicate_representatives": true,
+    "all_selected_rows_parse": true,
+    "feature_compatible_pilot_candidate": true,
+    "exact_Billboard_extractor_reproduction": "unverified: historical host/plugin versions and original audio unavailable",
+    "cross_corpus_acoustic_deduplication": "unavailable without Billboard audio",
+    "ready_for_full_training": false
+  }
+}

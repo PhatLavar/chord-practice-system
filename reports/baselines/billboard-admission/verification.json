@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-07",
+  "status": "passed",
+  "scope": "Actual selected-corpus feature/target audit, report consistency and real-audio NNLS preparation; no model training",
+  "regression_tests": {
+    "count": 175,
+    "passed": true,
+    "new_admission_tests": 5
+  },
+  "actual_checks": {
+    "selected_recordings": 477,
+    "source_pins": true,
+    "frozen_roles": true,
+    "report_consistency": true,
+    "real_NNLS_executions": 6,
+    "original_nnls_implementation_and_transform_unchanged": true,
+    "original_nnls_source_sha256_lf": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa"
+  },
+  "static": {
+    "notebooks": 29,
+    "configs": 39,
+    "local_links": 757,
+    "code_cells_compile": true
+  },
+  "files_sha256": {
+    "reports/baselines/billboard-admission/admission.json": "061595c2e1ef260ed0616c956221354f1003e879a7994f07e0a9d4a18ab47204",
+    "reports/baselines/billboard-admission/crops.json": "1dde1cbd41684cd90d49181968703a31c4e00cf563378c1dd982647d1359ea0e",
+    "reports/baselines/billboard-admission/recipe-probes.json": "522be96fba66ab4e74003420a948a9683d37d8ff14d501808ec34bf8998ffd4c",
+    "reports/baselines/billboard-admission/recordings.json": "d1755bf9d5454dbe99511183b54553c0dd738bb00b96dc7aaa783e8b1722943b",
+    "configs/baselines/billboard-admission.json": "2ea205ef071d694f85510b70e464548b80ff534cf11fb44d9620878dc7b1bff5",
+    "src/acr/data/billboard/admission.py": "c9bf5c8cd4a71d22d40b6dd91e90203e864c4e8546fe063abc69948380f05a88",
+    "tools/probe_billboard_recipe.py": "ce1d177d3a3521acd938012fa64da39f8cad07386a1d32ba0813f9651746831d",
+    "tests/test_billboard_admission.py": "cbe9e46d386391e8a09f0a7db445fc5cceeb372f60221cabbd3b5d7edfd1bed0"
+  },
+  "source_sha256_lf": {
+    "src/acr/data/billboard/admission.py": "c9bf5c8cd4a71d22d40b6dd91e90203e864c4e8546fe063abc69948380f05a88",
+    "tools/probe_billboard_recipe.py": "ce1d177d3a3521acd938012fa64da39f8cad07386a1d32ba0813f9651746831d",
+    "tests/test_billboard_admission.py": "cbe9e46d386391e8a09f0a7db445fc5cceeb372f60221cabbd3b5d7edfd1bed0"
+  },
+  "limitations": [
+    "Historical Billboard extractor versions and exact waveform alignment are not independently verifiable without audio.",
+    "Cross-corpus acoustic/work deduplication is not certified.",
+    "Strict E target/feature filtering changes quality coverage; raw validation duration must remain in later recognition scoring.",
+    "Full rollon-1 corpus caches, three-corpus trainer, export integration and Kaggle training remain unimplemented."
+  ],
+  "runtime": {
+    "python": "3.13.6",
+    "numpy": "2.5.5",
+    "mir_eval": "0.8.2"
+  }
+}
