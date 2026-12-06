@@ -1,4 +1,4 @@
-"""Replay selected b11 F/chroma-E checkpoints on CPU; reuse identical verified CQT-E evidence."""
+"""Replay selected b11/b12 checkpoints on CPU using validated feature provenance."""
 
 import argparse
 import hashlib
@@ -135,10 +135,19 @@ def extract(work):
     subprocess.run(command, check=True)
 
 
-def score(results, checkpoints, work, output):
+def score(results, checkpoints, work, output, seed=None):
     torch.set_num_threads(4)
     queue = read(work / "jobs.json")
-    assert queue["source_results_sha256"] == digest(results)
+    if seed is None:
+        assert queue["source_results_sha256"] == digest(results)
+    else:
+        assert seed in (20261120, 20261121)
+        assert (
+            queue["source_results_sha256"]
+            == read("reports/baselines/frontend-comparison/result-verification.json")[
+                "results_sha256"
+            ]
+        )
     report = dict(
         scope="Selected frozen checkpoints; CPU inference without optimization, reselection, target normalization fitting or protected GuitarSet test data.",
         results_sha256=digest(results),
@@ -152,10 +161,53 @@ def score(results, checkpoints, work, output):
         families={},
         cqt_event_reuse={},
         feature_reconstruction={},
+        feature_source_results_sha256=queue["source_results_sha256"],
+        seed=seed or 20261119,
+        metadata_serialization_differences=[],
     )
     with zipfile.ZipFile(results) as z, zipfile.ZipFile(checkpoints) as weights:
         root = z.namelist()[0].split("/")[0] + "/"
-        get = lambda name: json.loads(z.read(root + name))
+        input_root = root
+        if seed is not None:
+            root += f"seed{seed}/"
+        get = lambda name: json.loads(
+            z.read((input_root if name.startswith("inputs/") else root) + name)
+        )
+        if seed is not None:
+            # Reuse only the already reconstructed, identical admitted feature recipe/roster.
+            anchor_path = Path("runs/imports/b4-cqt-chroma-fe-seed20261119-results.zip")
+            assert digest(anchor_path) == queue["source_results_sha256"]
+            with zipfile.ZipFile(anchor_path) as anchor:
+                aroot = anchor.namelist()[0].split("/")[0] + "/"
+                for family in ("btc", "ted"):
+                    for condition in ("cqt", "chroma"):
+                        stem = f"full/{condition}/{family}/train/"
+                        prior_run = json.loads(anchor.read(aroot + stem + "run.json"))
+                        run = get(stem + "run.json")
+                        assert get(stem + "inputs.json") == json.loads(
+                            anchor.read(aroot + stem + "inputs.json")
+                        )
+                        current = run["identity"]["frontend"]["chroma_metadata"]
+                        previous = prior_run["identity"]["frontend"]["chroma_metadata"]
+                        for corpus in current:
+                            a = current[corpus]["identity"]["native_metadata_sha256"]
+                            b = previous[corpus]["identity"]["native_metadata_sha256"]
+                            assert a == run["identity"]["cache_metadata_sha256"][corpus][family]
+                            assert (
+                                b == prior_run["identity"]["cache_metadata_sha256"][corpus][family]
+                            )
+                            if a != b:
+                                report["metadata_serialization_differences"].append(
+                                    dict(
+                                        family=family,
+                                        corpus=corpus,
+                                        current=a,
+                                        historical=b,
+                                        parsed_metadata_and_feature_hashes_identical=True,
+                                    )
+                                )
+                                previous[corpus]["identity"]["native_metadata_sha256"] = a
+                        assert current == previous
         for job in queue["jobs"]:
             times, values = nnls.parse_csv((work / (job["key"] + ".csv")).read_text())
             keep = times < job["duration"]
@@ -193,7 +245,10 @@ def score(results, checkpoints, work, output):
             )
             record["maximum_alignment_seconds"] = max(record["maximum_alignment_seconds"], error)
 
-        for condition, family in (("cqt", "btc"), ("chroma", "btc"), ("chroma", "ted")):
+        conditions = [("cqt", "btc"), ("chroma", "btc"), ("chroma", "ted")]
+        if seed is not None:
+            conditions.append(("cqt", "ted"))
+        for condition, family in conditions:
             stem = "full/" + condition + "/" + family + "/train/"
             run = get(stem + "run.json")
             cfg = get(
@@ -290,9 +345,21 @@ def score(results, checkpoints, work, output):
                     ]
                     assert len(jobs) == len(crops)
                     for job in jobs:
-                        x = torch.from_numpy(
-                            np.load(work / (job["key"] + ".npy"), allow_pickle=False)
-                        ).unsqueeze(0)
+                        path = work / (job["key"] + ".npy")
+                        if condition == "cqt":
+                            cache = Path(
+                                "data/processed/ted-guitarset-b1"
+                                if corpus == "guitarset"
+                                else "data/processed/swd-ted"
+                            )
+                            spec = run["identity"]["plan"]["sources"][corpus]
+                            index = get("inputs/" + spec["ted_cache"] + "/index.json")
+                            assert read(cache / "index.json") == index
+                            path = cache / "features.npy"
+                        array = np.load(path, allow_pickle=False, mmap_mode="r")
+                        if condition == "cqt":
+                            array = array[job["row"]["feature"]]
+                        x = torch.from_numpy(np.array(array, copy=True)).unsqueeze(0)
                         generated = greedy_tokens(
                             model, x, job["row"]["duration"], max_tokens=512, vocabulary_size=289
                         )
@@ -330,6 +397,9 @@ def score(results, checkpoints, work, output):
             report["families"][condition + "/" + family] = measured
             del model
 
+        if seed is not None:
+            write_json(output, report)
+            return report
         prior = read("reports/baselines/b2-mixture/checkpoint-replay.json")
         with zipfile.ZipFile("runs/imports/b2-fe-mixture-seed20261119-results.zip") as old:
             oroot = old.namelist()[0].split("/")[0] + "/"
@@ -364,6 +434,7 @@ def score(results, checkpoints, work, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("prepare", "extract", "score"))
+    parser.add_argument("--seed", type=int, choices=(20261120, 20261121))
     parser.add_argument("--work", type=Path, default=Path("runs/b4-frontend-review"))
     parser.add_argument(
         "--results",
@@ -386,4 +457,4 @@ if __name__ == "__main__":
     elif args.phase == "extract":
         extract(args.work)
     else:
-        score(args.results, args.checkpoints, args.work, args.output)
+        score(args.results, args.checkpoints, args.work, args.output, args.seed)

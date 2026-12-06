@@ -1,4 +1,4 @@
-"""Independently audit/rescore the two b11 ZIPs; never train or select a new model."""
+"""Audit/rescore b11 or a b12 seed from its two ZIPs; never train or reselect."""
 
 import argparse
 import hashlib
@@ -36,10 +36,14 @@ def safe_members(archive):
     return next(iter(roots)) + "/"
 
 
-def verify(results, checkpoints, output):
+def verify(results, checkpoints, output, seed=None):
     torch.set_num_threads(4)
-    plan_path = Path("configs/baselines/frontend-comparison.json")
-    frontend = Frontend(plan_path, "cqt")
+    plan_path = Path(
+        "configs/baselines/frontend-comparison.json"
+        if seed is None
+        else "configs/baselines/frontend-repeats.json"
+    )
+    frontend = Frontend(plan_path, "cqt", seed)
     base = frontend.base_plan()
     report = dict(
         status="running",
@@ -65,15 +69,38 @@ def verify(results, checkpoints, output):
         assert set(z.namelist()) == {root + n for n in manifest} | {root + "export_manifest.json"}
         for name, expected in manifest.items():
             assert hashlib.sha256(z.read(root + name)).hexdigest() == expected, name
+        input_root = root
+        if seed is not None:
+            root += f"seed{seed}/"
+            get = lambda name: json.loads(
+                z.read((input_root if name.startswith("inputs/") else root) + name)
+            )
         expected_weights = {
             root + f"full/{c}/{f}/train/best.pt" for c in ("cqt", "chroma") for f in ("btc", "ted")
         }
-        assert set(weights.namelist()) == expected_weights
+        all_weights = (
+            expected_weights
+            if seed is None
+            else {
+                input_root + f"seed{s}/full/{c}/{f}/train/best.pt"
+                for s in (20261120, 20261121)
+                for c in ("cqt", "chroma")
+                for f in ("btc", "ted")
+            }
+        )
+        assert set(weights.namelist()) == all_weights
         report.update(
             export_files=len(manifest),
             result_members=len(z.namelist()),
             checkpoint_members=len(weights.namelist()),
         )
+        if seed is not None:
+            prefix = f"seed{seed}/"
+            manifest = {
+                n.removeprefix(prefix): h
+                for n, h in manifest.items()
+                if n.startswith(prefix) or n.startswith("inputs/")
+            }
         revision = get("full/cqt/btc/train/run.json")["identity"]["revision"]
         packed = subprocess.check_output(["git", "archive", revision, "src/acr"])
         with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
@@ -85,10 +112,15 @@ def verify(results, checkpoints, output):
                 if r.isfile() and r.name.endswith(".py")
             }
         assert all(
-            hashlib.sha256(z.read(root + "inputs/" + p).replace(b"\r\n", b"\n")).hexdigest() == h
+            hashlib.sha256(z.read(input_root + "inputs/" + p).replace(b"\r\n", b"\n")).hexdigest()
+            == h
             for p, h in sources.items()
         )
-        assert get("inputs/" + plan_path.as_posix()) == frontend.plan
+        assert get("inputs/" + plan_path.as_posix()) == read(plan_path)
+        if seed is not None:
+            assert get("inputs/" + frontend.plan["frontend_config"]) == read(
+                frontend.plan["frontend_config"]
+            )
         report.update(revision=revision, source_files=len(sources))
         cache_hashes = {
             c: {
@@ -122,7 +154,10 @@ def verify(results, checkpoints, output):
                     assert identity["device"]["type"] == ("cpu" if smoke else "cuda")
                     assert identity["cache_metadata_sha256"] == cache_hashes
                     for name, value in identity["input_sha256"].items():
-                        assert hashlib.sha256(z.read(root + "inputs/" + name)).hexdigest() == value
+                        assert (
+                            hashlib.sha256(z.read(input_root + "inputs/" + name)).hexdigest()
+                            == value
+                        )
                     declared = identity["frontend"]
                     assert declared["plan"] == frontend.plan and declared["condition"] == condition
                     assert declared["plan_sha256"] == manifest["inputs/" + plan_path.as_posix()]
@@ -368,6 +403,7 @@ def verify(results, checkpoints, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, choices=(20261120, 20261121))
     parser.add_argument(
         "--results",
         type=Path,
@@ -384,4 +420,4 @@ if __name__ == "__main__":
         default=Path("reports/baselines/frontend-comparison/result-verification.json"),
     )
     args = parser.parse_args()
-    verify(args.results, args.checkpoints, args.output)
+    verify(args.results, args.checkpoints, args.output, args.seed)

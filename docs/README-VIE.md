@@ -1,6 +1,6 @@
 # Chord Practice System
 
-[B4 CQT–chroma đã được kiểm chứng](baselines/FRONTEND_COMPARISON_INSTRUCTION-VIE.md#kết-quả-gpu-đã-kiểm-chứng--7-december-2026), chạy bằng [b11](../notebooks/baselines/b11_cqt_chroma_fe.ipynb): chroma tăng Tetrads selected trên GuitarSet/SWD, F +2,67/+4,48 điểm; E +2,59/+2,24 điểm. Đây là screen một seed với mixture; E và chord ít mẫu vẫn còn hạn chế. Đã chuẩn bị [b12](../notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb) và [hướng dẫn](baselines/FRONTEND_REPEAT_INSTRUCTION-VIE.md): hai seed mới, tám lần train đầy đủ; chưa chạy GPU.
+[B4 xác nhận frontend đã kiểm chứng](baselines/FRONTEND_REPEAT_INSTRUCTION-VIE.md#kết-quả-gpu-đã-kiểm-chứng--7122026), chạy bằng [b12](../notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb), kết hợp seed lịch sử 20261119 với hai seed mới. Mean Tetrads selected của F tăng +2,70/+6,36 điểm trên GuitarSet/SWD, tăng 3/3 seed ở mỗi corpus. E tăng mean +1,64/+0,99 điểm nhưng chỉ tăng ở 2/3 seed mỗi corpus và còn yếu. Đây là kết quả mixture trên development validation đã dùng nhiều lần; chưa thêm corpus hay làm student.
 
 [English](../README.md) · **Tiếng Việt**
 

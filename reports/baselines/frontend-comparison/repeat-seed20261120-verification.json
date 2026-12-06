@@ -1,0 +1,4727 @@
+{
+  "status": "passed",
+  "results_sha256": "df53d506271a79b07208d9a7e21c2ebe996212c1955b747ba9e75e9659820f3c",
+  "checkpoints_sha256": "809bd44a9cefc1e0a654d0436707159cfdd8a170473dc3e30c46a333c68be8ca",
+  "results_bytes": 191221588,
+  "checkpoints_bytes": 365984797,
+  "stages": {
+    "smoke/cqt/btc/profile": {
+      "artifacts": 1,
+      "elapsed_seconds": 0.4955520240000624,
+      "peak_cuda_bytes": null,
+      "parameter_count": 3036842
+    },
+    "smoke/cqt/btc/train": {
+      "artifacts": 32,
+      "elapsed_seconds": 2.4855122230000006,
+      "peak_cuda_bytes": null,
+      "parameter_count": 3036842
+    },
+    "smoke/chroma/btc/profile": {
+      "artifacts": 1,
+      "elapsed_seconds": 0.4964554570000246,
+      "peak_cuda_bytes": null,
+      "parameter_count": 3021482
+    },
+    "smoke/chroma/btc/train": {
+      "artifacts": 32,
+      "elapsed_seconds": 2.6564427530000785,
+      "peak_cuda_bytes": null,
+      "parameter_count": 3021482
+    },
+    "smoke/cqt/ted/profile": {
+      "artifacts": 1,
+      "elapsed_seconds": 1.0392247199999929,
+      "peak_cuda_bytes": null,
+      "parameter_count": 21377089
+    },
+    "smoke/cqt/ted/train": {
+      "artifacts": 24,
+      "elapsed_seconds": 7.710632178000083,
+      "peak_cuda_bytes": null,
+      "parameter_count": 21377089
+    },
+    "smoke/chroma/ted/profile": {
+      "artifacts": 1,
+      "elapsed_seconds": 1.1612159239999755,
+      "peak_cuda_bytes": null,
+      "parameter_count": 21315409
+    },
+    "smoke/chroma/ted/train": {
+      "artifacts": 24,
+      "elapsed_seconds": 7.564472019999926,
+      "peak_cuda_bytes": null,
+      "parameter_count": 21315409
+    },
+    "full/cqt/btc/profile": {
+      "artifacts": 1,
+      "elapsed_seconds": 3.963472303999879,
+      "peak_cuda_bytes": 382465024,
+      "parameter_count": 3036842
+    },
+    "full/cqt/btc/train": {
+      "artifacts": 296,
+      "elapsed_seconds": 384.2739230140003,
+      "peak_cuda_bytes": 449722880,
+      "parameter_count": 3036842
+    },
+    "full/chroma/btc/profile": {
+      "artifacts": 1,
+      "elapsed_seconds": 0.767141681999874,
+      "peak_cuda_bytes": 381574144,
+      "parameter_count": 3021482
+    },
+    "full/chroma/btc/train": {
+      "artifacts": 296,
+      "elapsed_seconds": 365.5449197060002,
+      "peak_cuda_bytes": 447879680,
+      "parameter_count": 3021482
+    },
+    "full/cqt/ted/profile": {
+      "artifacts": 1,
+      "elapsed_seconds": 1.1226920110002538,
+      "peak_cuda_bytes": 499367424,
+      "parameter_count": 21377089
+    },
+    "full/cqt/ted/train": {
+      "artifacts": 156,
+      "elapsed_seconds": 737.2628392870001,
+      "peak_cuda_bytes": 671669760,
+      "parameter_count": 21377089
+    },
+    "full/chroma/ted/profile": {
+      "artifacts": 1,
+      "elapsed_seconds": 0.9609400449999157,
+      "peak_cuda_bytes": 497886720,
+      "parameter_count": 21315409
+    },
+    "full/chroma/ted/train": {
+      "artifacts": 156,
+      "elapsed_seconds": 736.6913214659999,
+      "peak_cuda_bytes": 669695488,
+      "parameter_count": 21315409
+    }
+  },
+  "endpoints": {
+    "smoke/cqt/btc/selected/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 9.93814058956916,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.49537037037037035
+        },
+        "majmin": {
+          "correct_seconds": 2.4962801244528814,
+          "eligible_seconds": 5.178319886093972,
+          "excluded_seconds": 14.883720930232558,
+          "score": 0.4820637155221857
+        },
+        "triads": {
+          "correct_seconds": 2.4962801244528814,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.12442802540913003
+        },
+        "tetrads": {
+          "correct_seconds": 2.4962801244528814,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.12442802540913003
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 14.88372093023256,
+          "eligible_seconds": 14.88372093023256,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 5.178319886093972,
+          "eligible_seconds": 5.178319886093972,
+          "correct_seconds": 2.4962801244528814
+        }
+      },
+      "merged_segments": {
+        "reference": 4,
+        "prediction": 7
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9577613587424635,
+        "under": 0.8518518518518519
+      },
+      "seconds": 20.06204081632653,
+      "recordings": 2,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "smoke/cqt/btc/selected/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 1.12,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 11.600000000000001,
+          "eligible_seconds": 11.600000000000001,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 6.1400000000000015,
+          "eligible_seconds": 6.1400000000000015,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 1.2020408163265284,
+          "eligible_seconds": 1.2020408163265284,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 16,
+        "prediction": 2
+      },
+      "segmentation_duration_weighted": {
+        "over": 1.0,
+        "under": 0.15751139322916669
+      },
+      "seconds": 20.06204081632653,
+      "recordings": 2,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "smoke/cqt/btc/terminal/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 14.883720930232558,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.7418846899224807
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 5.178319886093972,
+          "excluded_seconds": 14.883720930232558,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 14.88372093023256,
+          "eligible_seconds": 14.88372093023256,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 5.178319886093972,
+          "eligible_seconds": 5.178319886093972,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 4,
+        "prediction": 2
+      },
+      "segmentation_duration_weighted": {
+        "over": 1.0,
+        "under": 0.7418846899224807
+      },
+      "seconds": 20.06204081632653,
+      "recordings": 2,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "smoke/cqt/btc/terminal/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 1.12,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 11.600000000000001,
+          "eligible_seconds": 11.600000000000001,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 6.1400000000000015,
+          "eligible_seconds": 6.1400000000000015,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 1.2020408163265284,
+          "eligible_seconds": 1.2020408163265284,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 16,
+        "prediction": 2
+      },
+      "segmentation_duration_weighted": {
+        "over": 1.0,
+        "under": 0.15751139322916669
+      },
+      "seconds": 20.06204081632653,
+      "recordings": 2,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "smoke/chroma/btc/selected/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 14.883720930232558,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.7418846899224807
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 5.178319886093972,
+          "excluded_seconds": 14.883720930232558,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 14.88372093023256,
+          "eligible_seconds": 14.88372093023256,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 5.178319886093972,
+          "eligible_seconds": 5.178319886093972,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 4,
+        "prediction": 4
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9861111111111112,
+        "under": 0.7557735788113695
+      },
+      "seconds": 20.06204081632653,
+      "recordings": 2,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "smoke/chroma/btc/selected/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 1.12,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 11.600000000000001,
+          "eligible_seconds": 11.600000000000001,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 6.1400000000000015,
+          "eligible_seconds": 6.1400000000000015,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 1.2020408163265284,
+          "eligible_seconds": 1.2020408163265284,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 16,
+        "prediction": 7
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.95977783203125,
+        "under": 0.2007491500289352
+      },
+      "seconds": 20.06204081632653,
+      "recordings": 2,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "smoke/chroma/btc/terminal/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 14.883720930232558,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.7418846899224807
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 5.178319886093972,
+          "excluded_seconds": 14.883720930232558,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 20.06204081632653,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 14.88372093023256,
+          "eligible_seconds": 14.88372093023256,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 5.178319886093972,
+          "eligible_seconds": 5.178319886093972,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 4,
+        "prediction": 3
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9953703703703702,
+        "under": 0.7465143195521103
+      },
+      "seconds": 20.06204081632653,
+      "recordings": 2,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "smoke/chroma/btc/terminal/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 18.94204081632653,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 1.12,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 11.600000000000001,
+          "eligible_seconds": 11.600000000000001,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 6.1400000000000015,
+          "eligible_seconds": 6.1400000000000015,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 1.2020408163265284,
+          "eligible_seconds": 1.2020408163265284,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 16,
+        "prediction": 2
+      },
+      "segmentation_duration_weighted": {
+        "over": 1.0,
+        "under": 0.15751139322916669
+      },
+      "seconds": 20.06204081632653,
+      "recordings": 2,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "smoke/cqt/ted/selected/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 14.881356325475922,
+          "excluded_seconds": 29.767441860465116,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 37.206937720824754,
+          "eligible_seconds": 37.206937720824754,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 7.44186046511628,
+          "eligible_seconds": 7.44186046511628,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 12,
+        "prediction": 4
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9667690735133886,
+        "under": 0.4667955535627146
+      },
+      "seconds": 44.64879818594104,
+      "recordings": 2,
+      "crops": 2,
+      "forced_stops": 2
+    },
+    "smoke/cqt/ted/selected/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 13.26,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.264776357827476
+        },
+        "majmin": {
+          "correct_seconds": 7.5200000000000005,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.15015974440894567
+        },
+        "triads": {
+          "correct_seconds": 7.5200000000000005,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.15015974440894567
+        },
+        "tetrads": {
+          "correct_seconds": 1.42,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.028354632587859422
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 1.12,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 28.340000000000007,
+          "eligible_seconds": 28.340000000000007,
+          "correct_seconds": 1.42
+        },
+        "maj": {
+          "reference_seconds": 14.980000000000002,
+          "eligible_seconds": 14.980000000000002,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 6.759999999999996,
+          "eligible_seconds": 6.759999999999996,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 43,
+        "prediction": 4
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9832031250000001,
+        "under": 0.12187500000000012
+      },
+      "seconds": 51.2,
+      "recordings": 2,
+      "crops": 2,
+      "forced_stops": 2
+    },
+    "smoke/cqt/ted/terminal/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 14.881356325475922,
+          "excluded_seconds": 29.767441860465116,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 37.206937720824754,
+          "eligible_seconds": 37.206937720824754,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 7.44186046511628,
+          "eligible_seconds": 7.44186046511628,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 12,
+        "prediction": 4
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9667690735133886,
+        "under": 0.4667955535627146
+      },
+      "seconds": 44.64879818594104,
+      "recordings": 2,
+      "crops": 2,
+      "forced_stops": 2
+    },
+    "smoke/cqt/ted/terminal/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 13.26,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.264776357827476
+        },
+        "majmin": {
+          "correct_seconds": 7.5200000000000005,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.15015974440894567
+        },
+        "triads": {
+          "correct_seconds": 7.5200000000000005,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.15015974440894567
+        },
+        "tetrads": {
+          "correct_seconds": 1.42,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.028354632587859422
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 1.12,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 28.340000000000007,
+          "eligible_seconds": 28.340000000000007,
+          "correct_seconds": 1.42
+        },
+        "maj": {
+          "reference_seconds": 14.980000000000002,
+          "eligible_seconds": 14.980000000000002,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 6.759999999999996,
+          "eligible_seconds": 6.759999999999996,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 43,
+        "prediction": 4
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9832031250000001,
+        "under": 0.12187500000000012
+      },
+      "seconds": 51.2,
+      "recordings": 2,
+      "crops": 2,
+      "forced_stops": 2
+    },
+    "smoke/chroma/ted/selected/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 14.881356325475922,
+          "excluded_seconds": 29.767441860465116,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 37.206937720824754,
+          "eligible_seconds": 37.206937720824754,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 7.44186046511628,
+          "eligible_seconds": 7.44186046511628,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 12,
+        "prediction": 4
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9783321858645292,
+        "under": 0.49997351995067374
+      },
+      "seconds": 44.64879818594104,
+      "recordings": 2,
+      "crops": 2,
+      "forced_stops": 2
+    },
+    "smoke/chroma/ted/selected/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 2.8199999999999994,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.056309904153354615
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 1.12,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 28.340000000000007,
+          "eligible_seconds": 28.340000000000007,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 14.980000000000002,
+          "eligible_seconds": 14.980000000000002,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 6.759999999999996,
+          "eligible_seconds": 6.759999999999996,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 43,
+        "prediction": 4
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9824218749999999,
+        "under": 0.12148437500000005
+      },
+      "seconds": 51.2,
+      "recordings": 2,
+      "crops": 2,
+      "forced_stops": 2
+    },
+    "smoke/chroma/ted/terminal/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 14.881356325475922,
+          "excluded_seconds": 29.767441860465116,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 44.64879818594104,
+          "excluded_seconds": 0.0,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 37.206937720824754,
+          "eligible_seconds": 37.206937720824754,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 7.44186046511628,
+          "eligible_seconds": 7.44186046511628,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 12,
+        "prediction": 4
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9783321858645292,
+        "under": 0.49997351995067374
+      },
+      "seconds": 44.64879818594104,
+      "recordings": 2,
+      "crops": 2,
+      "forced_stops": 2
+    },
+    "smoke/chroma/ted/terminal/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 2.8199999999999994,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.056309904153354615
+        },
+        "majmin": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "triads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        },
+        "tetrads": {
+          "correct_seconds": 0.0,
+          "eligible_seconds": 50.080000000000005,
+          "excluded_seconds": 1.12,
+          "score": 0.0
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 1.12,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 28.340000000000007,
+          "eligible_seconds": 28.340000000000007,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 14.980000000000002,
+          "eligible_seconds": 14.980000000000002,
+          "correct_seconds": 0.0
+        },
+        "7": {
+          "reference_seconds": 6.759999999999996,
+          "eligible_seconds": 6.759999999999996,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 43,
+        "prediction": 4
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9824218749999999,
+        "under": 0.12148437500000005
+      },
+      "seconds": 51.2,
+      "recordings": 2,
+      "crops": 2,
+      "forced_stops": 2
+    },
+    "full/cqt/btc/selected/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 760.2775940367837,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.4158902581600028
+        },
+        "majmin": {
+          "correct_seconds": 545.2308545413335,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.4650078046383487
+        },
+        "triads": {
+          "correct_seconds": 545.2308545413335,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.2982544831395139
+        },
+        "tetrads": {
+          "correct_seconds": 403.39779163977784,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.22066836247988286
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787902,
+          "eligible_seconds": 662.5498370787902,
+          "correct_seconds": 14.167130647130646
+        },
+        "7": {
+          "reference_seconds": 57.84378371966284,
+          "eligible_seconds": 57.84378371966284,
+          "correct_seconds": 0.5572789115646266
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363595,
+          "eligible_seconds": 67.03639943363595,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.56572362360268,
+          "eligible_seconds": 92.56572362360268,
+          "correct_seconds": 2.2222222222222223
+        },
+        "min6": {
+          "reference_seconds": 33.97774473295448,
+          "eligible_seconds": 33.97774473295448,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.85364721833758,
+          "eligible_seconds": 73.85364721833758,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.0637261406294,
+          "eligible_seconds": 89.0637261406294,
+          "correct_seconds": 0.835918367346938
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655226,
+          "eligible_seconds": 589.5431767655226,
+          "correct_seconds": 321.2379309610489
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.60496824971688,
+          "eligible_seconds": 157.60496824971688,
+          "correct_seconds": 64.37731053045144
+        }
+      },
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 1589
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.7021130703046632,
+        "under": 0.788980680371779
+      },
+      "seconds": 1828.0726984126977,
+      "recordings": 60,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "full/cqt/btc/selected/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 942.6168253968253,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.60628232452308
+        },
+        "majmin": {
+          "correct_seconds": 806.2785941043082,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.5774852873713533
+        },
+        "triads": {
+          "correct_seconds": 806.2785941043082,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.5185908495119115
+        },
+        "tetrads": {
+          "correct_seconds": 705.9517006802721,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.4540615301549214
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.587800453514713,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.67591836733413,
+          "eligible_seconds": 488.67591836733413,
+          "correct_seconds": 281.8079818594053
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244895,
+          "eligible_seconds": 541.8930612244895,
+          "correct_seconds": 387.1392290249331
+        },
+        "7": {
+          "reference_seconds": 336.2599999999916,
+          "eligible_seconds": 336.2599999999916,
+          "correct_seconds": 32.52049886621319
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999946,
+          "eligible_seconds": 105.27999999999946,
+          "correct_seconds": 4.483990929705186
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 1148
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.7510503378496045,
+        "under": 0.7234141072832895
+      },
+      "seconds": 1583.3367800453516,
+      "recordings": 10,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "full/cqt/btc/terminal/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 780.6040247832631,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.4270093080924617
+        },
+        "majmin": {
+          "correct_seconds": 546.8285945939124,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.46637045971930047
+        },
+        "triads": {
+          "correct_seconds": 546.8285945939124,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.29912848564616606
+        },
+        "tetrads": {
+          "correct_seconds": 397.0407974246242,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.21719093267529757
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787902,
+          "eligible_seconds": 662.5498370787902,
+          "correct_seconds": 14.125044479330196
+        },
+        "7": {
+          "reference_seconds": 57.84378371966284,
+          "eligible_seconds": 57.84378371966284,
+          "correct_seconds": 0.9287981859410408
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363595,
+          "eligible_seconds": 67.03639943363595,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.56572362360268,
+          "eligible_seconds": 92.56572362360268,
+          "correct_seconds": 0.18575963718820887
+        },
+        "min6": {
+          "reference_seconds": 33.97774473295448,
+          "eligible_seconds": 33.97774473295448,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.85364721833758,
+          "eligible_seconds": 73.85364721833758,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.0637261406294,
+          "eligible_seconds": 89.0637261406294,
+          "correct_seconds": 0.835918367346938
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655226,
+          "eligible_seconds": 589.5431767655226,
+          "correct_seconds": 323.73903591703845
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.60496824971688,
+          "eligible_seconds": 157.60496824971688,
+          "correct_seconds": 57.22624083776617
+        }
+      },
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 1696
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.6820486924508032,
+        "under": 0.8008847451592535
+      },
+      "seconds": 1828.0726984126977,
+      "recordings": 60,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "full/cqt/btc/terminal/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 956.4899319727892,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.6152053768987797
+        },
+        "majmin": {
+          "correct_seconds": 800.9828571428571,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.5736922929853072
+        },
+        "triads": {
+          "correct_seconds": 800.9828571428571,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.5151846810365083
+        },
+        "tetrads": {
+          "correct_seconds": 699.4133333333332,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.4498561134395778
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.587800453514713,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.67591836733413,
+          "eligible_seconds": 488.67591836733413,
+          "correct_seconds": 277.1596825396782
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244895,
+          "eligible_seconds": 541.8930612244895,
+          "correct_seconds": 373.2172335600809
+        },
+        "7": {
+          "reference_seconds": 336.2599999999916,
+          "eligible_seconds": 336.2599999999916,
+          "correct_seconds": 44.5637641723356
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999946,
+          "eligible_seconds": 105.27999999999946,
+          "correct_seconds": 4.472653061224463
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 1193
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.7365650417774958,
+        "under": 0.7355887746581631
+      },
+      "seconds": 1583.3367800453516,
+      "recordings": 10,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "full/chroma/btc/selected/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 831.0273092124697,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.45459206594698737
+        },
+        "majmin": {
+          "correct_seconds": 603.2952149576838,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.5145288112725944
+        },
+        "triads": {
+          "correct_seconds": 603.2952149576838,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.3300170946288682
+        },
+        "tetrads": {
+          "correct_seconds": 465.2323107415484,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.2544933420848859
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787902,
+          "eligible_seconds": 662.5498370787902,
+          "correct_seconds": 16.2391701295903
+        },
+        "7": {
+          "reference_seconds": 57.84378371966284,
+          "eligible_seconds": 57.84378371966284,
+          "correct_seconds": 3.5776870748299316
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363595,
+          "eligible_seconds": 67.03639943363595,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.56572362360268,
+          "eligible_seconds": 92.56572362360268,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.97774473295448,
+          "eligible_seconds": 33.97774473295448,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.85364721833758,
+          "eligible_seconds": 73.85364721833758,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.0637261406294,
+          "eligible_seconds": 89.0637261406294,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655226,
+          "eligible_seconds": 589.5431767655226,
+          "correct_seconds": 357.9983507322731
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.60496824971688,
+          "eligible_seconds": 157.60496824971688,
+          "correct_seconds": 87.41710280483875
+        }
+      },
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 1783
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.6743475990035172,
+        "under": 0.8475376059085046
+      },
+      "seconds": 1828.0726984126977,
+      "recordings": 60,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "full/chroma/btc/selected/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 1069.2376870748299,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.6877236782979163
+        },
+        "majmin": {
+          "correct_seconds": 960.0504761904759,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.6876221558997967
+        },
+        "triads": {
+          "correct_seconds": 960.0504761904759,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.6174954856330023
+        },
+        "tetrads": {
+          "correct_seconds": 830.1321088435374,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.5339332070579453
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.587800453514713,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.67591836733413,
+          "eligible_seconds": 488.67591836733413,
+          "correct_seconds": 333.17782312924487
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244895,
+          "eligible_seconds": 541.8930612244895,
+          "correct_seconds": 422.7496598639333
+        },
+        "7": {
+          "reference_seconds": 336.2599999999916,
+          "eligible_seconds": 336.2599999999916,
+          "correct_seconds": 68.12258503401353
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999946,
+          "eligible_seconds": 105.27999999999946,
+          "correct_seconds": 6.082040816326511
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 1173
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.7536191256697874,
+        "under": 0.8075464554663625
+      },
+      "seconds": 1583.3367800453516,
+      "recordings": 10,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "full/chroma/btc/terminal/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 854.9966978718682,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.4677039020916842
+        },
+        "majmin": {
+          "correct_seconds": 602.3093657948061,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.5136880159450447
+        },
+        "triads": {
+          "correct_seconds": 602.3093657948061,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.32947781125912023
+        },
+        "tetrads": {
+          "correct_seconds": 450.57597591343637,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.24647597195172363
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787902,
+          "eligible_seconds": 662.5498370787902,
+          "correct_seconds": 15.880882814664329
+        },
+        "7": {
+          "reference_seconds": 57.84378371966284,
+          "eligible_seconds": 57.84378371966284,
+          "correct_seconds": 3.797913832199546
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363595,
+          "eligible_seconds": 67.03639943363595,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.56572362360268,
+          "eligible_seconds": 92.56572362360268,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.97774473295448,
+          "eligible_seconds": 33.97774473295448,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.85364721833758,
+          "eligible_seconds": 73.85364721833758,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.0637261406294,
+          "eligible_seconds": 89.0637261406294,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655226,
+          "eligible_seconds": 589.5431767655226,
+          "correct_seconds": 341.30006898264907
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.60496824971688,
+          "eligible_seconds": 157.60496824971688,
+          "correct_seconds": 89.59711028390777
+        }
+      },
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 1903
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.6599871198355234,
+        "under": 0.8717857419550653
+      },
+      "seconds": 1828.0726984126977,
+      "recordings": 60,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "full/chroma/btc/terminal/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 1085.7546485260768,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.6983472333978418
+        },
+        "majmin": {
+          "correct_seconds": 967.6383673469386,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.6930568723080875
+        },
+        "triads": {
+          "correct_seconds": 967.6383673469386,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.6223759462450135
+        },
+        "tetrads": {
+          "correct_seconds": 835.1365532879818,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.5371520189112634
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.587800453514713,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.67591836733413,
+          "eligible_seconds": 488.67591836733413,
+          "correct_seconds": 328.9542403628048
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244895,
+          "eligible_seconds": 541.8930612244895,
+          "correct_seconds": 425.9521088435249
+        },
+        "7": {
+          "reference_seconds": 336.2599999999916,
+          "eligible_seconds": 336.2599999999916,
+          "correct_seconds": 73.49800453514713
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999946,
+          "eligible_seconds": 105.27999999999946,
+          "correct_seconds": 6.732199546485241
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 1238
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.740623722523368,
+        "under": 0.8118799655459397
+      },
+      "seconds": 1583.3367800453516,
+      "recordings": 10,
+      "crops": null,
+      "forced_stops": 0
+    },
+    "full/cqt/ted/selected/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 182.95287300466458,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.10007965272397973
+        },
+        "majmin": {
+          "correct_seconds": 168.1216566349339,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.14338492000739528
+        },
+        "triads": {
+          "correct_seconds": 168.1216566349339,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.09196661815185249
+        },
+        "tetrads": {
+          "correct_seconds": 154.6332666122582,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.08458814211534575
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.549837078736,
+          "eligible_seconds": 662.549837078736,
+          "correct_seconds": 10.166718995290424
+        },
+        "7": {
+          "reference_seconds": 57.8437837196624,
+          "eligible_seconds": 57.8437837196624,
+          "correct_seconds": 0.0
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363558,
+          "eligible_seconds": 67.03639943363558,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.5657236236035,
+          "eligible_seconds": 92.5657236236035,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.85364721833747,
+          "eligible_seconds": 73.85364721833747,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063025,
+          "eligible_seconds": 89.06372614063025,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655051,
+          "eligible_seconds": 589.5431767655051,
+          "correct_seconds": 127.26998150611593
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.6049682497214,
+          "eligible_seconds": 157.6049682497214,
+          "correct_seconds": 17.196566110851826
+        }
+      },
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 129
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9832394016318734,
+        "under": 0.2341410478083377
+      },
+      "seconds": 1828.0726984126977,
+      "recordings": 60,
+      "crops": 100,
+      "forced_stops": 0
+    },
+    "full/cqt/ted/selected/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 479.02,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.30810118307699785
+        },
+        "majmin": {
+          "correct_seconds": 297.70000000000005,
+          "eligible_seconds": 1396.1889795918369,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.21322328449192454
+        },
+        "triads": {
+          "correct_seconds": 297.70000000000005,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.1914778552085973
+        },
+        "tetrads": {
+          "correct_seconds": 249.15999999999997,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.1602573812689758
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.67591836734687,
+          "eligible_seconds": 488.67591836734687,
+          "correct_seconds": 105.74000000000001
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244903,
+          "eligible_seconds": 541.8930612244903,
+          "correct_seconds": 107.89999999999998
+        },
+        "7": {
+          "reference_seconds": 336.26000000000016,
+          "eligible_seconds": 336.26000000000016,
+          "correct_seconds": 32.160000000000004
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999994,
+          "eligible_seconds": 105.27999999999994,
+          "correct_seconds": 3.3599999999999994
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 392
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8267482181778854,
+        "under": 0.5044569612966971
+      },
+      "seconds": 1583.3367800453516,
+      "recordings": 10,
+      "crops": 66,
+      "forced_stops": 0
+    },
+    "full/cqt/ted/terminal/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 182.95287300466458,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.10007965272397973
+        },
+        "majmin": {
+          "correct_seconds": 168.1216566349339,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.14338492000739528
+        },
+        "triads": {
+          "correct_seconds": 168.1216566349339,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.09196661815185249
+        },
+        "tetrads": {
+          "correct_seconds": 154.6332666122582,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.08458814211534575
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.549837078736,
+          "eligible_seconds": 662.549837078736,
+          "correct_seconds": 10.166718995290424
+        },
+        "7": {
+          "reference_seconds": 57.8437837196624,
+          "eligible_seconds": 57.8437837196624,
+          "correct_seconds": 0.0
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363558,
+          "eligible_seconds": 67.03639943363558,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.5657236236035,
+          "eligible_seconds": 92.5657236236035,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.85364721833747,
+          "eligible_seconds": 73.85364721833747,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063025,
+          "eligible_seconds": 89.06372614063025,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655051,
+          "eligible_seconds": 589.5431767655051,
+          "correct_seconds": 127.26998150611593
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.6049682497214,
+          "eligible_seconds": 157.6049682497214,
+          "correct_seconds": 17.196566110851826
+        }
+      },
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 129
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9832394016318734,
+        "under": 0.2341410478083377
+      },
+      "seconds": 1828.0726984126977,
+      "recordings": 60,
+      "crops": 100,
+      "forced_stops": 0
+    },
+    "full/cqt/ted/terminal/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 479.02,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.30810118307699785
+        },
+        "majmin": {
+          "correct_seconds": 297.70000000000005,
+          "eligible_seconds": 1396.1889795918369,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.21322328449192454
+        },
+        "triads": {
+          "correct_seconds": 297.70000000000005,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.1914778552085973
+        },
+        "tetrads": {
+          "correct_seconds": 249.15999999999997,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.1602573812689758
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.67591836734687,
+          "eligible_seconds": 488.67591836734687,
+          "correct_seconds": 105.74000000000001
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244903,
+          "eligible_seconds": 541.8930612244903,
+          "correct_seconds": 107.89999999999998
+        },
+        "7": {
+          "reference_seconds": 336.26000000000016,
+          "eligible_seconds": 336.26000000000016,
+          "correct_seconds": 32.160000000000004
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999994,
+          "eligible_seconds": 105.27999999999994,
+          "correct_seconds": 3.3599999999999994
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 392
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8267482181778854,
+        "under": 0.5044569612966971
+      },
+      "seconds": 1583.3367800453516,
+      "recordings": 10,
+      "crops": 66,
+      "forced_stops": 0
+    },
+    "full/chroma/ted/selected/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 207.4403503012189,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.11347489590151108
+        },
+        "majmin": {
+          "correct_seconds": 172.66614009662666,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.14726074665978595
+        },
+        "triads": {
+          "correct_seconds": 172.66614009662666,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.09445256067457244
+        },
+        "tetrads": {
+          "correct_seconds": 152.8553108937944,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.08361555727456037
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787359,
+          "eligible_seconds": 662.5498370787359,
+          "correct_seconds": 3.795362964462892
+        },
+        "7": {
+          "reference_seconds": 57.8437837196624,
+          "eligible_seconds": 57.8437837196624,
+          "correct_seconds": 0.0
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363561,
+          "eligible_seconds": 67.03639943363561,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.56572362360353,
+          "eligible_seconds": 92.56572362360353,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.8536472183375,
+          "eligible_seconds": 73.8536472183375,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063028,
+          "eligible_seconds": 89.06372614063028,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655051,
+          "eligible_seconds": 589.5431767655051,
+          "correct_seconds": 121.65644271470998
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.6049682497214,
+          "eligible_seconds": 157.6049682497214,
+          "correct_seconds": 27.40350521462151
+        }
+      },
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 234
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9408820805938344,
+        "under": 0.3191518633922517
+      },
+      "seconds": 1828.0726984126977,
+      "recordings": 60,
+      "crops": 100,
+      "forced_stops": 0
+    },
+    "full/chroma/ted/selected/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 464.55999999999983,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.29880064634096715
+        },
+        "majmin": {
+          "correct_seconds": 314.55999999999995,
+          "eligible_seconds": 1396.1889795918369,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.22529901367074154
+        },
+        "triads": {
+          "correct_seconds": 314.55999999999995,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.2023220494941765
+        },
+        "tetrads": {
+          "correct_seconds": 272.68,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.17538522525455258
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.6759183673469,
+          "eligible_seconds": 488.6759183673469,
+          "correct_seconds": 123.69999999999999
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244901,
+          "eligible_seconds": 541.8930612244901,
+          "correct_seconds": 122.15999999999994
+        },
+        "7": {
+          "reference_seconds": 336.2599999999998,
+          "eligible_seconds": 336.2599999999998,
+          "correct_seconds": 23.00000000000005
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999994,
+          "eligible_seconds": 105.27999999999994,
+          "correct_seconds": 3.819999999999993
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 351
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8439776543558403,
+        "under": 0.47818462321428246
+      },
+      "seconds": 1583.3367800453516,
+      "recordings": 10,
+      "crops": 66,
+      "forced_stops": 0
+    },
+    "full/chroma/ted/terminal/guitarset": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 207.4403503012189,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.11347489590151108
+        },
+        "majmin": {
+          "correct_seconds": 172.66614009662666,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.14726074665978595
+        },
+        "triads": {
+          "correct_seconds": 172.66614009662666,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.09445256067457244
+        },
+        "tetrads": {
+          "correct_seconds": 152.8553108937944,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.08361555727456037
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787359,
+          "eligible_seconds": 662.5498370787359,
+          "correct_seconds": 3.795362964462892
+        },
+        "7": {
+          "reference_seconds": 57.8437837196624,
+          "eligible_seconds": 57.8437837196624,
+          "correct_seconds": 0.0
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363561,
+          "eligible_seconds": 67.03639943363561,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.56572362360353,
+          "eligible_seconds": 92.56572362360353,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.8536472183375,
+          "eligible_seconds": 73.8536472183375,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063028,
+          "eligible_seconds": 89.06372614063028,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655051,
+          "eligible_seconds": 589.5431767655051,
+          "correct_seconds": 121.65644271470998
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.6049682497214,
+          "eligible_seconds": 157.6049682497214,
+          "correct_seconds": 27.40350521462151
+        }
+      },
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 234
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9408820805938344,
+        "under": 0.3191518633922517
+      },
+      "seconds": 1828.0726984126977,
+      "recordings": 60,
+      "crops": 100,
+      "forced_stops": 0
+    },
+    "full/chroma/ted/terminal/swd": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 464.55999999999983,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.29880064634096715
+        },
+        "majmin": {
+          "correct_seconds": 314.55999999999995,
+          "eligible_seconds": 1396.1889795918369,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.22529901367074154
+        },
+        "triads": {
+          "correct_seconds": 314.55999999999995,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.2023220494941765
+        },
+        "tetrads": {
+          "correct_seconds": 272.68,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.17538522525455258
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.6759183673469,
+          "eligible_seconds": 488.6759183673469,
+          "correct_seconds": 123.69999999999999
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244901,
+          "eligible_seconds": 541.8930612244901,
+          "correct_seconds": 122.15999999999994
+        },
+        "7": {
+          "reference_seconds": 336.2599999999998,
+          "eligible_seconds": 336.2599999999998,
+          "correct_seconds": 23.00000000000005
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999994,
+          "eligible_seconds": 105.27999999999994,
+          "correct_seconds": 3.819999999999993
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 351
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8439776543558403,
+        "under": 0.47818462321428246
+      },
+      "seconds": 1583.3367800453516,
+      "recordings": 10,
+      "crops": 66,
+      "forced_stops": 0
+    }
+  },
+  "weights": {
+    "cqt/btc": {
+      "update": 1800,
+      "state_sha256": "6b811cbd86ff69675345e18da0ab00bf240512986927543c949b773fa84bd8bc",
+      "sha256": "7af0c12e1b180c474efe58ab8804dc05caad4d7336d8eaef2371e3f65dfe6953",
+      "input_width": 144
+    },
+    "chroma/btc": {
+      "update": 1800,
+      "state_sha256": "92ccaeb3e9edae77aff37309067ebb9b3700b42735879b8bc740a919e5032440",
+      "sha256": "dc84d744b6dcd568efb3330413f716e9c20e1e44eafa8d2c622d9c37c33017ed",
+      "input_width": 24
+    },
+    "cqt/ted": {
+      "update": 1800,
+      "state_sha256": "0d6ad79d6ac80905f2be39a8e800fb727dc519b47138bc0bc70db7708129f16b",
+      "sha256": "4954cfa7afb73d6b4aa7755f34162c07845c89068650d5a8eb4bc56afb7d0645",
+      "input_width": 144
+    },
+    "chroma/ted": {
+      "update": 1800,
+      "state_sha256": "aa8ffaeeabdd8c04430138eaebea150794aadaa678208796b571e2502f9c9b34",
+      "sha256": "d4835c97444ae16ddb98b119d6c38ca36b758b3f2b91653b36093749009f2f22",
+      "input_width": 24
+    }
+  },
+  "pairs": {
+    "smoke/btc": {
+      "common_backbone_initialization": true,
+      "identical_sampling_exposure_and_learning_rates": true,
+      "identical_references": true
+    },
+    "smoke/ted": {
+      "common_backbone_initialization": true,
+      "identical_sampling_exposure_and_learning_rates": true,
+      "identical_references": true
+    },
+    "full/btc": {
+      "common_backbone_initialization": true,
+      "identical_sampling_exposure_and_learning_rates": true,
+      "identical_references": true
+    },
+    "full/ted": {
+      "common_backbone_initialization": true,
+      "identical_sampling_exposure_and_learning_rates": true,
+      "identical_references": true
+    }
+  },
+  "controls": {},
+  "audit_source_sha256_lf": "5d0c1ae7e465eb8b8434012093357682ea978375382b025ed7d9830dcf613d77",
+  "scope": "Independent exported decisions rescore and artifact/protocol audit; no training or reselection. Forward replay is separate evidence.",
+  "export_files": 2160,
+  "result_members": 2161,
+  "checkpoint_members": 8,
+  "revision": "3507e7d8d8c9d57986b8cdd80942c3a0850bfbf1",
+  "source_files": 75,
+  "intentionally_omitted_checkpoints": [
+    "smoke/cqt/btc/train/best.pt",
+    "smoke/cqt/btc/train/last.pt",
+    "smoke/chroma/btc/train/best.pt",
+    "smoke/chroma/btc/train/last.pt",
+    "smoke/cqt/ted/train/best.pt",
+    "smoke/cqt/ted/train/last.pt",
+    "smoke/chroma/ted/train/best.pt",
+    "smoke/chroma/ted/train/last.pt",
+    "full/cqt/btc/train/last.pt",
+    "full/chroma/btc/train/last.pt",
+    "full/cqt/ted/train/last.pt",
+    "full/chroma/ted/train/last.pt"
+  ],
+  "full_summary": {
+    "protocol": {
+      "protocol": "b4-cqt-nnls24-paired-seeds-v1",
+      "mixture_config": "configs/baselines/mixture.json",
+      "seed": 20261120,
+      "conditions": [
+        "cqt",
+        "chroma"
+      ],
+      "corpora": [
+        "guitarset",
+        "swd"
+      ],
+      "arm": "mixture",
+      "native_cache_root": "data/processed/frontend-comparison/native",
+      "chroma_cache_root": "data/processed/frontend-comparison/chroma",
+      "tools_root": "runs/external/nnls-tools",
+      "normalization": {
+        "btc": "pooled scalar fitted on train only, separately per representation",
+        "ted": "raw NNLS; native model input LayerNorm; no added scalar normalization"
+      },
+      "alignment": "nearest NNLS frame to each original family timestamp; no target or context changes",
+      "initialization": "same seed; copy all same-shape native parameters except input layers into chroma model",
+      "scope": "Two additional paired seeds; unchanged b11 recipe, shared caches. Historical 20261119 is separate; no new corpus or student.",
+      "frontend_config": "configs/baselines/frontend-comparison.json",
+      "seeds": [
+        20261120,
+        20261121
+      ],
+      "historical_report": "reports/baselines/frontend-comparison/comparison.json"
+    },
+    "smoke": false,
+    "families": {
+      "btc": {
+        "conditions": {
+          "cqt": {
+            "selected": {
+              "guitarset": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 760.2775940367837,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.4158902581600028
+                  },
+                  "majmin": {
+                    "correct_seconds": 545.2308545413335,
+                    "eligible_seconds": 1172.5197923621452,
+                    "excluded_seconds": 655.5529060505531,
+                    "score": 0.4650078046383487
+                  },
+                  "triads": {
+                    "correct_seconds": 545.2308545413335,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.2982544831395139
+                  },
+                  "tetrads": {
+                    "correct_seconds": 403.39779163977784,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.22066836247988286
+                  }
+                },
+                "supported_reference_events": 434,
+                "scored_supported_events": 434,
+                "supported_events_without_frames": 0,
+                "supported_oracle_event_accuracy": 0.3064516129032258,
+                "unknown_supported_event_predictions": 0,
+                "quality_supported_scope": {
+                  "N": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj": {
+                    "events": 194,
+                    "correct": 113,
+                    "predicted": 355,
+                    "recall": 0.5824742268041238,
+                    "precision": 0.3183098591549296
+                  },
+                  "min": {
+                    "events": 58,
+                    "correct": 19,
+                    "predicted": 67,
+                    "recall": 0.3275862068965517,
+                    "precision": 0.2835820895522388
+                  },
+                  "dim": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "aug": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus2": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus4": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj6": {
+                    "events": 22,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "min6": {
+                    "events": 12,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "7": {
+                    "events": 26,
+                    "correct": 0,
+                    "predicted": 5,
+                    "recall": 0.0,
+                    "precision": 0.0
+                  },
+                  "min7": {
+                    "events": 36,
+                    "correct": 0,
+                    "predicted": 1,
+                    "recall": 0.0,
+                    "precision": 0.0
+                  },
+                  "maj7": {
+                    "events": 52,
+                    "correct": 1,
+                    "predicted": 6,
+                    "recall": 0.019230769230769232,
+                    "precision": 0.16666666666666666
+                  },
+                  "minmaj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "hdim7": {
+                    "events": 32,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "dim7": {
+                    "events": 2,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "X": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  }
+                },
+                "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+              },
+              "swd": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 942.6168253968253,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.60628232452308
+                  },
+                  "majmin": {
+                    "correct_seconds": 806.2785941043082,
+                    "eligible_seconds": 1396.1889795918366,
+                    "excluded_seconds": 187.14780045351472,
+                    "score": 0.5774852873713533
+                  },
+                  "triads": {
+                    "correct_seconds": 806.2785941043082,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.5185908495119115
+                  },
+                  "tetrads": {
+                    "correct_seconds": 705.9517006802721,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.4540615301549214
+                  }
+                },
+                "supported_reference_events": 756,
+                "scored_supported_events": 756,
+                "supported_events_without_frames": 0,
+                "supported_oracle_event_accuracy": 0.43253968253968256,
+                "unknown_supported_event_predictions": 0,
+                "quality_supported_scope": {
+                  "N": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj": {
+                    "events": 254,
+                    "correct": 187,
+                    "predicted": 443,
+                    "recall": 0.7362204724409449,
+                    "precision": 0.4221218961625282
+                  },
+                  "min": {
+                    "events": 254,
+                    "correct": 120,
+                    "predicted": 245,
+                    "recall": 0.47244094488188976,
+                    "precision": 0.4897959183673469
+                  },
+                  "dim": {
+                    "events": 2,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "aug": {
+                    "events": 4,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "sus2": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus4": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj6": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "min6": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "7": {
+                    "events": 200,
+                    "correct": 20,
+                    "predicted": 61,
+                    "recall": 0.1,
+                    "precision": 0.32786885245901637
+                  },
+                  "min7": {
+                    "events": 8,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "maj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "minmaj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "hdim7": {
+                    "events": 18,
+                    "correct": 0,
+                    "predicted": 7,
+                    "recall": 0.0,
+                    "precision": 0.0
+                  },
+                  "dim7": {
+                    "events": 16,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "X": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  }
+                },
+                "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+              }
+            },
+            "terminal": {
+              "guitarset": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 780.6040247832631,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.4270093080924617
+                  },
+                  "majmin": {
+                    "correct_seconds": 546.8285945939124,
+                    "eligible_seconds": 1172.5197923621452,
+                    "excluded_seconds": 655.5529060505531,
+                    "score": 0.46637045971930047
+                  },
+                  "triads": {
+                    "correct_seconds": 546.8285945939124,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.29912848564616606
+                  },
+                  "tetrads": {
+                    "correct_seconds": 397.0407974246242,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.21719093267529757
+                  }
+                },
+                "supported_reference_events": 434,
+                "scored_supported_events": 434,
+                "supported_events_without_frames": 0,
+                "supported_oracle_event_accuracy": 0.30184331797235026,
+                "unknown_supported_event_predictions": 0,
+                "quality_supported_scope": {
+                  "N": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj": {
+                    "events": 194,
+                    "correct": 110,
+                    "predicted": 339,
+                    "recall": 0.5670103092783505,
+                    "precision": 0.32448377581120946
+                  },
+                  "min": {
+                    "events": 58,
+                    "correct": 21,
+                    "predicted": 85,
+                    "recall": 0.3620689655172414,
+                    "precision": 0.24705882352941178
+                  },
+                  "dim": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "aug": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus2": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus4": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj6": {
+                    "events": 22,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "min6": {
+                    "events": 12,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "7": {
+                    "events": 26,
+                    "correct": 0,
+                    "predicted": 9,
+                    "recall": 0.0,
+                    "precision": 0.0
+                  },
+                  "min7": {
+                    "events": 36,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "maj7": {
+                    "events": 52,
+                    "correct": 0,
+                    "predicted": 1,
+                    "recall": 0.0,
+                    "precision": 0.0
+                  },
+                  "minmaj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "hdim7": {
+                    "events": 32,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "dim7": {
+                    "events": 2,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "X": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  }
+                },
+                "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+              },
+              "swd": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 956.4899319727892,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.6152053768987797
+                  },
+                  "majmin": {
+                    "correct_seconds": 800.9828571428571,
+                    "eligible_seconds": 1396.1889795918366,
+                    "excluded_seconds": 187.14780045351472,
+                    "score": 0.5736922929853072
+                  },
+                  "triads": {
+                    "correct_seconds": 800.9828571428571,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.5151846810365083
+                  },
+                  "tetrads": {
+                    "correct_seconds": 699.4133333333332,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.4498561134395778
+                  }
+                },
+                "supported_reference_events": 756,
+                "scored_supported_events": 756,
+                "supported_events_without_frames": 0,
+                "supported_oracle_event_accuracy": 0.4351851851851852,
+                "unknown_supported_event_predictions": 0,
+                "quality_supported_scope": {
+                  "N": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj": {
+                    "events": 254,
+                    "correct": 169,
+                    "predicted": 390,
+                    "recall": 0.6653543307086615,
+                    "precision": 0.43333333333333335
+                  },
+                  "min": {
+                    "events": 254,
+                    "correct": 130,
+                    "predicted": 285,
+                    "recall": 0.5118110236220472,
+                    "precision": 0.45614035087719296
+                  },
+                  "dim": {
+                    "events": 2,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "aug": {
+                    "events": 4,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "sus2": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus4": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj6": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "min6": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "7": {
+                    "events": 200,
+                    "correct": 30,
+                    "predicted": 78,
+                    "recall": 0.15,
+                    "precision": 0.38461538461538464
+                  },
+                  "min7": {
+                    "events": 8,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "maj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "minmaj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "hdim7": {
+                    "events": 18,
+                    "correct": 0,
+                    "predicted": 3,
+                    "recall": 0.0,
+                    "precision": 0.0
+                  },
+                  "dim7": {
+                    "events": 16,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "X": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  }
+                },
+                "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+              }
+            },
+            "selected_update": 1800,
+            "total_updates": 2000,
+            "selected_value": 0.3373649463174021,
+            "exposure": {
+              "guitarset": {
+                "examples": 16000,
+                "supervised_units": 1160066,
+                "unique_examples": 740
+              },
+              "swd": {
+                "examples": 16000,
+                "supervised_units": 1546282,
+                "unique_examples": 655
+              }
+            },
+            "selected_state_sha256": "6b811cbd86ff69675345e18da0ab00bf240512986927543c949b773fa84bd8bc",
+            "terminal_state_sha256": "9a9326075d2ad85a638c3ee51efa65ad1a78c57eae39ecd685f33adff162441b",
+            "validation_ce_coverage": null
+          },
+          "chroma": {
+            "selected": {
+              "guitarset": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 831.0273092124697,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.45459206594698737
+                  },
+                  "majmin": {
+                    "correct_seconds": 603.2952149576838,
+                    "eligible_seconds": 1172.5197923621452,
+                    "excluded_seconds": 655.5529060505531,
+                    "score": 0.5145288112725944
+                  },
+                  "triads": {
+                    "correct_seconds": 603.2952149576838,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.3300170946288682
+                  },
+                  "tetrads": {
+                    "correct_seconds": 465.2323107415484,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.2544933420848859
+                  }
+                },
+                "supported_reference_events": 434,
+                "scored_supported_events": 434,
+                "supported_events_without_frames": 0,
+                "supported_oracle_event_accuracy": 0.37557603686635943,
+                "unknown_supported_event_predictions": 0,
+                "quality_supported_scope": {
+                  "N": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj": {
+                    "events": 194,
+                    "correct": 130,
+                    "predicted": 324,
+                    "recall": 0.6701030927835051,
+                    "precision": 0.4012345679012346
+                  },
+                  "min": {
+                    "events": 58,
+                    "correct": 31,
+                    "predicted": 95,
+                    "recall": 0.5344827586206896,
+                    "precision": 0.3263157894736842
+                  },
+                  "dim": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "aug": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus2": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus4": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj6": {
+                    "events": 22,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "min6": {
+                    "events": 12,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "7": {
+                    "events": 26,
+                    "correct": 2,
+                    "predicted": 15,
+                    "recall": 0.07692307692307693,
+                    "precision": 0.13333333333333333
+                  },
+                  "min7": {
+                    "events": 36,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "maj7": {
+                    "events": 52,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "minmaj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "hdim7": {
+                    "events": 32,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "dim7": {
+                    "events": 2,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "X": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  }
+                },
+                "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+              },
+              "swd": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 1069.2376870748299,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.6877236782979163
+                  },
+                  "majmin": {
+                    "correct_seconds": 960.0504761904759,
+                    "eligible_seconds": 1396.1889795918366,
+                    "excluded_seconds": 187.14780045351472,
+                    "score": 0.6876221558997967
+                  },
+                  "triads": {
+                    "correct_seconds": 960.0504761904759,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.6174954856330023
+                  },
+                  "tetrads": {
+                    "correct_seconds": 830.1321088435374,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.5339332070579453
+                  }
+                },
+                "supported_reference_events": 756,
+                "scored_supported_events": 756,
+                "supported_events_without_frames": 0,
+                "supported_oracle_event_accuracy": 0.5436507936507936,
+                "unknown_supported_event_predictions": 0,
+                "quality_supported_scope": {
+                  "N": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj": {
+                    "events": 254,
+                    "correct": 205,
+                    "predicted": 422,
+                    "recall": 0.8070866141732284,
+                    "precision": 0.48578199052132703
+                  },
+                  "min": {
+                    "events": 254,
+                    "correct": 163,
+                    "predicted": 268,
+                    "recall": 0.6417322834645669,
+                    "precision": 0.6082089552238806
+                  },
+                  "dim": {
+                    "events": 2,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "aug": {
+                    "events": 4,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "sus2": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus4": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj6": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "min6": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "7": {
+                    "events": 200,
+                    "correct": 43,
+                    "predicted": 61,
+                    "recall": 0.215,
+                    "precision": 0.7049180327868853
+                  },
+                  "min7": {
+                    "events": 8,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "maj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "minmaj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "hdim7": {
+                    "events": 18,
+                    "correct": 0,
+                    "predicted": 5,
+                    "recall": 0.0,
+                    "precision": 0.0
+                  },
+                  "dim7": {
+                    "events": 16,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "X": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  }
+                },
+                "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+              }
+            },
+            "terminal": {
+              "guitarset": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 854.9966978718682,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.4677039020916842
+                  },
+                  "majmin": {
+                    "correct_seconds": 602.3093657948061,
+                    "eligible_seconds": 1172.5197923621452,
+                    "excluded_seconds": 655.5529060505531,
+                    "score": 0.5136880159450447
+                  },
+                  "triads": {
+                    "correct_seconds": 602.3093657948061,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.32947781125912023
+                  },
+                  "tetrads": {
+                    "correct_seconds": 450.57597591343637,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.24647597195172363
+                  }
+                },
+                "supported_reference_events": 434,
+                "scored_supported_events": 434,
+                "supported_events_without_frames": 0,
+                "supported_oracle_event_accuracy": 0.3663594470046083,
+                "unknown_supported_event_predictions": 0,
+                "quality_supported_scope": {
+                  "N": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj": {
+                    "events": 194,
+                    "correct": 122,
+                    "predicted": 291,
+                    "recall": 0.6288659793814433,
+                    "precision": 0.41924398625429554
+                  },
+                  "min": {
+                    "events": 58,
+                    "correct": 35,
+                    "predicted": 122,
+                    "recall": 0.603448275862069,
+                    "precision": 0.28688524590163933
+                  },
+                  "dim": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "aug": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus2": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus4": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj6": {
+                    "events": 22,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "min6": {
+                    "events": 12,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "7": {
+                    "events": 26,
+                    "correct": 2,
+                    "predicted": 21,
+                    "recall": 0.07692307692307693,
+                    "precision": 0.09523809523809523
+                  },
+                  "min7": {
+                    "events": 36,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "maj7": {
+                    "events": 52,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "minmaj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "hdim7": {
+                    "events": 32,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "dim7": {
+                    "events": 2,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "X": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  }
+                },
+                "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+              },
+              "swd": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 1085.7546485260768,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.6983472333978418
+                  },
+                  "majmin": {
+                    "correct_seconds": 967.6383673469386,
+                    "eligible_seconds": 1396.1889795918366,
+                    "excluded_seconds": 187.14780045351472,
+                    "score": 0.6930568723080875
+                  },
+                  "triads": {
+                    "correct_seconds": 967.6383673469386,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.6223759462450135
+                  },
+                  "tetrads": {
+                    "correct_seconds": 835.1365532879818,
+                    "eligible_seconds": 1554.7489795918368,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.5371520189112634
+                  }
+                },
+                "supported_reference_events": 756,
+                "scored_supported_events": 756,
+                "supported_events_without_frames": 0,
+                "supported_oracle_event_accuracy": 0.5542328042328042,
+                "unknown_supported_event_predictions": 0,
+                "quality_supported_scope": {
+                  "N": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj": {
+                    "events": 254,
+                    "correct": 205,
+                    "predicted": 407,
+                    "recall": 0.8070866141732284,
+                    "precision": 0.5036855036855037
+                  },
+                  "min": {
+                    "events": 254,
+                    "correct": 162,
+                    "predicted": 265,
+                    "recall": 0.6377952755905512,
+                    "precision": 0.6113207547169811
+                  },
+                  "dim": {
+                    "events": 2,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "aug": {
+                    "events": 4,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "sus2": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "sus4": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "maj6": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "min6": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "7": {
+                    "events": 200,
+                    "correct": 52,
+                    "predicted": 77,
+                    "recall": 0.26,
+                    "precision": 0.6753246753246753
+                  },
+                  "min7": {
+                    "events": 8,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "maj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "minmaj7": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  },
+                  "hdim7": {
+                    "events": 18,
+                    "correct": 0,
+                    "predicted": 7,
+                    "recall": 0.0,
+                    "precision": 0.0
+                  },
+                  "dim7": {
+                    "events": 16,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": 0.0,
+                    "precision": null
+                  },
+                  "X": {
+                    "events": 0,
+                    "correct": 0,
+                    "predicted": 0,
+                    "recall": null,
+                    "precision": null
+                  }
+                },
+                "protocol": "Raw BTC frame timeline, metric-specific raw reference exclusions, pooled correct/eligible seconds. Event diagnostic: mean 170-way probabilities on supported gold intervals; no-frame events counted separately. Predicted X remains an error on eligible references; it never defines a reference mask."
+              }
+            },
+            "selected_update": 1800,
+            "total_updates": 2000,
+            "selected_value": 0.39421327457141564,
+            "exposure": {
+              "guitarset": {
+                "examples": 16000,
+                "supervised_units": 1160066,
+                "unique_examples": 740
+              },
+              "swd": {
+                "examples": 16000,
+                "supervised_units": 1546282,
+                "unique_examples": 655
+              }
+            },
+            "selected_state_sha256": "92ccaeb3e9edae77aff37309067ebb9b3700b42735879b8bc740a919e5032440",
+            "terminal_state_sha256": "a0c427c15fd3d6ed9a5777c0775b2b376e5b2543753868c4fcd81446f06fdd60",
+            "validation_ce_coverage": null
+          }
+        },
+        "chroma_minus_cqt_points": {
+          "selected": {
+            "guitarset": {
+              "root": 3.8701807786984563,
+              "majmin": 4.9521006634245746,
+              "triads": 3.1762611489354278,
+              "tetrads": 3.3824979605003023
+            },
+            "swd": {
+              "root": 8.14413537748363,
+              "majmin": 11.01368685284434,
+              "triads": 9.89046361210908,
+              "tetrads": 7.987167690302393
+            }
+          },
+          "terminal": {
+            "guitarset": {
+              "root": 4.069459399922254,
+              "majmin": 4.731755622574418,
+              "triads": 3.0349325612954168,
+              "tetrads": 2.9285039276426064
+            },
+            "swd": {
+              "root": 8.314185649906204,
+              "majmin": 11.936457932278033,
+              "triads": 10.71912652085052,
+              "tetrads": 8.72959054716856
+            }
+          }
+        }
+      },
+      "ted": {
+        "conditions": {
+          "cqt": {
+            "selected": {
+              "guitarset": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 182.95287300466458,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.10007965272397973
+                  },
+                  "majmin": {
+                    "correct_seconds": 168.1216566349339,
+                    "eligible_seconds": 1172.5197923621452,
+                    "excluded_seconds": 655.5529060505531,
+                    "score": 0.14338492000739528
+                  },
+                  "triads": {
+                    "correct_seconds": 168.1216566349339,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.09196661815185249
+                  },
+                  "tetrads": {
+                    "correct_seconds": 154.6332666122582,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.08458814211534575
+                  }
+                },
+                "quality_tetrads": {
+                  "OOV": {
+                    "reference_seconds": 662.549837078736,
+                    "eligible_seconds": 662.549837078736,
+                    "correct_seconds": 10.166718995290424
+                  },
+                  "7": {
+                    "reference_seconds": 57.8437837196624,
+                    "eligible_seconds": 57.8437837196624,
+                    "correct_seconds": 0.0
+                  },
+                  "X": {
+                    "reference_seconds": 7.800453515116601e-05,
+                    "eligible_seconds": 0.0,
+                    "correct_seconds": 0.0
+                  },
+                  "hdim7": {
+                    "reference_seconds": 67.03639943363558,
+                    "eligible_seconds": 67.03639943363558,
+                    "correct_seconds": 0.0
+                  },
+                  "maj7": {
+                    "reference_seconds": 92.5657236236035,
+                    "eligible_seconds": 92.5657236236035,
+                    "correct_seconds": 0.0
+                  },
+                  "min6": {
+                    "reference_seconds": 33.9777447329545,
+                    "eligible_seconds": 33.9777447329545,
+                    "correct_seconds": 0.0
+                  },
+                  "maj6": {
+                    "reference_seconds": 73.85364721833747,
+                    "eligible_seconds": 73.85364721833747,
+                    "correct_seconds": 0.0
+                  },
+                  "min7": {
+                    "reference_seconds": 89.06372614063025,
+                    "eligible_seconds": 89.06372614063025,
+                    "correct_seconds": 0.0
+                  },
+                  "maj": {
+                    "reference_seconds": 589.5431767655051,
+                    "eligible_seconds": 589.5431767655051,
+                    "correct_seconds": 127.26998150611593
+                  },
+                  "dim7": {
+                    "reference_seconds": 4.033613445378151,
+                    "eligible_seconds": 4.033613445378151,
+                    "correct_seconds": 0.0
+                  },
+                  "min": {
+                    "reference_seconds": 157.6049682497214,
+                    "eligible_seconds": 157.6049682497214,
+                    "correct_seconds": 17.196566110851826
+                  }
+                },
+                "segmentation_duration_weighted": {
+                  "over": 0.9832394016318731,
+                  "under": 0.2341410478083376
+                },
+                "validation_recordings": 60,
+                "validation_crops": 100,
+                "forced_stops": 0,
+                "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+              },
+              "swd": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 479.02,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.30810118307699785
+                  },
+                  "majmin": {
+                    "correct_seconds": 297.70000000000005,
+                    "eligible_seconds": 1396.1889795918369,
+                    "excluded_seconds": 187.14780045351472,
+                    "score": 0.21322328449192454
+                  },
+                  "triads": {
+                    "correct_seconds": 297.70000000000005,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.1914778552085973
+                  },
+                  "tetrads": {
+                    "correct_seconds": 249.15999999999997,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.1602573812689758
+                  }
+                },
+                "quality_tetrads": {
+                  "X": {
+                    "reference_seconds": 28.58780045351475,
+                    "eligible_seconds": 0.0,
+                    "correct_seconds": 0.0
+                  },
+                  "min": {
+                    "reference_seconds": 488.67591836734687,
+                    "eligible_seconds": 488.67591836734687,
+                    "correct_seconds": 105.74000000000001
+                  },
+                  "maj": {
+                    "reference_seconds": 541.8930612244903,
+                    "eligible_seconds": 541.8930612244903,
+                    "correct_seconds": 107.89999999999998
+                  },
+                  "7": {
+                    "reference_seconds": 336.26000000000016,
+                    "eligible_seconds": 336.26000000000016,
+                    "correct_seconds": 32.160000000000004
+                  },
+                  "dim7": {
+                    "reference_seconds": 30.939999999999973,
+                    "eligible_seconds": 30.939999999999973,
+                    "correct_seconds": 0.0
+                  },
+                  "hdim7": {
+                    "reference_seconds": 30.62000000000003,
+                    "eligible_seconds": 30.62000000000003,
+                    "correct_seconds": 0.0
+                  },
+                  "OOV": {
+                    "reference_seconds": 105.27999999999994,
+                    "eligible_seconds": 105.27999999999994,
+                    "correct_seconds": 3.3599999999999994
+                  },
+                  "min7": {
+                    "reference_seconds": 8.700000000000003,
+                    "eligible_seconds": 8.700000000000003,
+                    "correct_seconds": 0.0
+                  },
+                  "dim": {
+                    "reference_seconds": 6.980000000000004,
+                    "eligible_seconds": 6.980000000000004,
+                    "correct_seconds": 0.0
+                  },
+                  "aug": {
+                    "reference_seconds": 5.3999999999999915,
+                    "eligible_seconds": 5.3999999999999915,
+                    "correct_seconds": 0.0
+                  }
+                },
+                "segmentation_duration_weighted": {
+                  "over": 0.8267482181778852,
+                  "under": 0.5044569612966971
+                },
+                "validation_recordings": 10,
+                "validation_crops": 66,
+                "forced_stops": 0,
+                "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+              }
+            },
+            "terminal": {
+              "guitarset": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 182.95287300466458,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.10007965272397973
+                  },
+                  "majmin": {
+                    "correct_seconds": 168.1216566349339,
+                    "eligible_seconds": 1172.5197923621452,
+                    "excluded_seconds": 655.5529060505531,
+                    "score": 0.14338492000739528
+                  },
+                  "triads": {
+                    "correct_seconds": 168.1216566349339,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.09196661815185249
+                  },
+                  "tetrads": {
+                    "correct_seconds": 154.6332666122582,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.08458814211534575
+                  }
+                },
+                "quality_tetrads": {
+                  "OOV": {
+                    "reference_seconds": 662.549837078736,
+                    "eligible_seconds": 662.549837078736,
+                    "correct_seconds": 10.166718995290424
+                  },
+                  "7": {
+                    "reference_seconds": 57.8437837196624,
+                    "eligible_seconds": 57.8437837196624,
+                    "correct_seconds": 0.0
+                  },
+                  "X": {
+                    "reference_seconds": 7.800453515116601e-05,
+                    "eligible_seconds": 0.0,
+                    "correct_seconds": 0.0
+                  },
+                  "hdim7": {
+                    "reference_seconds": 67.03639943363558,
+                    "eligible_seconds": 67.03639943363558,
+                    "correct_seconds": 0.0
+                  },
+                  "maj7": {
+                    "reference_seconds": 92.5657236236035,
+                    "eligible_seconds": 92.5657236236035,
+                    "correct_seconds": 0.0
+                  },
+                  "min6": {
+                    "reference_seconds": 33.9777447329545,
+                    "eligible_seconds": 33.9777447329545,
+                    "correct_seconds": 0.0
+                  },
+                  "maj6": {
+                    "reference_seconds": 73.85364721833747,
+                    "eligible_seconds": 73.85364721833747,
+                    "correct_seconds": 0.0
+                  },
+                  "min7": {
+                    "reference_seconds": 89.06372614063025,
+                    "eligible_seconds": 89.06372614063025,
+                    "correct_seconds": 0.0
+                  },
+                  "maj": {
+                    "reference_seconds": 589.5431767655051,
+                    "eligible_seconds": 589.5431767655051,
+                    "correct_seconds": 127.26998150611593
+                  },
+                  "dim7": {
+                    "reference_seconds": 4.033613445378151,
+                    "eligible_seconds": 4.033613445378151,
+                    "correct_seconds": 0.0
+                  },
+                  "min": {
+                    "reference_seconds": 157.6049682497214,
+                    "eligible_seconds": 157.6049682497214,
+                    "correct_seconds": 17.196566110851826
+                  }
+                },
+                "segmentation_duration_weighted": {
+                  "over": 0.9832394016318731,
+                  "under": 0.2341410478083376
+                },
+                "validation_recordings": 60,
+                "validation_crops": 100,
+                "forced_stops": 0,
+                "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+              },
+              "swd": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 479.02,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.30810118307699785
+                  },
+                  "majmin": {
+                    "correct_seconds": 297.70000000000005,
+                    "eligible_seconds": 1396.1889795918369,
+                    "excluded_seconds": 187.14780045351472,
+                    "score": 0.21322328449192454
+                  },
+                  "triads": {
+                    "correct_seconds": 297.70000000000005,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.1914778552085973
+                  },
+                  "tetrads": {
+                    "correct_seconds": 249.15999999999997,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.1602573812689758
+                  }
+                },
+                "quality_tetrads": {
+                  "X": {
+                    "reference_seconds": 28.58780045351475,
+                    "eligible_seconds": 0.0,
+                    "correct_seconds": 0.0
+                  },
+                  "min": {
+                    "reference_seconds": 488.67591836734687,
+                    "eligible_seconds": 488.67591836734687,
+                    "correct_seconds": 105.74000000000001
+                  },
+                  "maj": {
+                    "reference_seconds": 541.8930612244903,
+                    "eligible_seconds": 541.8930612244903,
+                    "correct_seconds": 107.89999999999998
+                  },
+                  "7": {
+                    "reference_seconds": 336.26000000000016,
+                    "eligible_seconds": 336.26000000000016,
+                    "correct_seconds": 32.160000000000004
+                  },
+                  "dim7": {
+                    "reference_seconds": 30.939999999999973,
+                    "eligible_seconds": 30.939999999999973,
+                    "correct_seconds": 0.0
+                  },
+                  "hdim7": {
+                    "reference_seconds": 30.62000000000003,
+                    "eligible_seconds": 30.62000000000003,
+                    "correct_seconds": 0.0
+                  },
+                  "OOV": {
+                    "reference_seconds": 105.27999999999994,
+                    "eligible_seconds": 105.27999999999994,
+                    "correct_seconds": 3.3599999999999994
+                  },
+                  "min7": {
+                    "reference_seconds": 8.700000000000003,
+                    "eligible_seconds": 8.700000000000003,
+                    "correct_seconds": 0.0
+                  },
+                  "dim": {
+                    "reference_seconds": 6.980000000000004,
+                    "eligible_seconds": 6.980000000000004,
+                    "correct_seconds": 0.0
+                  },
+                  "aug": {
+                    "reference_seconds": 5.3999999999999915,
+                    "eligible_seconds": 5.3999999999999915,
+                    "correct_seconds": 0.0
+                  }
+                },
+                "segmentation_duration_weighted": {
+                  "over": 0.8267482181778852,
+                  "under": 0.5044569612966971
+                },
+                "validation_recordings": 10,
+                "validation_crops": 66,
+                "forced_stops": 0,
+                "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+              }
+            },
+            "selected_update": 1800,
+            "total_updates": 1800,
+            "selected_value": 2.4046411360310627,
+            "exposure": {
+              "guitarset": {
+                "examples": 28800,
+                "supervised_units": 578823,
+                "unique_examples": 394
+              },
+              "swd": {
+                "examples": 28800,
+                "supervised_units": 1165944,
+                "unique_examples": 259
+              }
+            },
+            "selected_state_sha256": "0d6ad79d6ac80905f2be39a8e800fb727dc519b47138bc0bc70db7708129f16b",
+            "terminal_state_sha256": "0d6ad79d6ac80905f2be39a8e800fb727dc519b47138bc0bc70db7708129f16b",
+            "validation_ce_coverage": {
+              "guitarset": {
+                "audio_crops": 100,
+                "scored_crops": 100
+              },
+              "swd": {
+                "audio_crops": 66,
+                "scored_crops": 64
+              }
+            }
+          },
+          "chroma": {
+            "selected": {
+              "guitarset": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 207.4403503012189,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.11347489590151108
+                  },
+                  "majmin": {
+                    "correct_seconds": 172.66614009662666,
+                    "eligible_seconds": 1172.5197923621452,
+                    "excluded_seconds": 655.5529060505531,
+                    "score": 0.14726074665978595
+                  },
+                  "triads": {
+                    "correct_seconds": 172.66614009662666,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.09445256067457244
+                  },
+                  "tetrads": {
+                    "correct_seconds": 152.8553108937944,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.08361555727456037
+                  }
+                },
+                "quality_tetrads": {
+                  "OOV": {
+                    "reference_seconds": 662.5498370787359,
+                    "eligible_seconds": 662.5498370787359,
+                    "correct_seconds": 3.795362964462892
+                  },
+                  "7": {
+                    "reference_seconds": 57.8437837196624,
+                    "eligible_seconds": 57.8437837196624,
+                    "correct_seconds": 0.0
+                  },
+                  "X": {
+                    "reference_seconds": 7.800453515116601e-05,
+                    "eligible_seconds": 0.0,
+                    "correct_seconds": 0.0
+                  },
+                  "hdim7": {
+                    "reference_seconds": 67.03639943363561,
+                    "eligible_seconds": 67.03639943363561,
+                    "correct_seconds": 0.0
+                  },
+                  "maj7": {
+                    "reference_seconds": 92.56572362360353,
+                    "eligible_seconds": 92.56572362360353,
+                    "correct_seconds": 0.0
+                  },
+                  "min6": {
+                    "reference_seconds": 33.9777447329545,
+                    "eligible_seconds": 33.9777447329545,
+                    "correct_seconds": 0.0
+                  },
+                  "maj6": {
+                    "reference_seconds": 73.8536472183375,
+                    "eligible_seconds": 73.8536472183375,
+                    "correct_seconds": 0.0
+                  },
+                  "min7": {
+                    "reference_seconds": 89.06372614063028,
+                    "eligible_seconds": 89.06372614063028,
+                    "correct_seconds": 0.0
+                  },
+                  "maj": {
+                    "reference_seconds": 589.5431767655051,
+                    "eligible_seconds": 589.5431767655051,
+                    "correct_seconds": 121.65644271470998
+                  },
+                  "dim7": {
+                    "reference_seconds": 4.033613445378151,
+                    "eligible_seconds": 4.033613445378151,
+                    "correct_seconds": 0.0
+                  },
+                  "min": {
+                    "reference_seconds": 157.6049682497214,
+                    "eligible_seconds": 157.6049682497214,
+                    "correct_seconds": 27.40350521462151
+                  }
+                },
+                "segmentation_duration_weighted": {
+                  "over": 0.9408820805938342,
+                  "under": 0.3191518633922515
+                },
+                "validation_recordings": 60,
+                "validation_crops": 100,
+                "forced_stops": 0,
+                "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+              },
+              "swd": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 464.55999999999983,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.29880064634096715
+                  },
+                  "majmin": {
+                    "correct_seconds": 314.55999999999995,
+                    "eligible_seconds": 1396.1889795918369,
+                    "excluded_seconds": 187.14780045351472,
+                    "score": 0.22529901367074154
+                  },
+                  "triads": {
+                    "correct_seconds": 314.55999999999995,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.2023220494941765
+                  },
+                  "tetrads": {
+                    "correct_seconds": 272.68,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.17538522525455258
+                  }
+                },
+                "quality_tetrads": {
+                  "X": {
+                    "reference_seconds": 28.58780045351475,
+                    "eligible_seconds": 0.0,
+                    "correct_seconds": 0.0
+                  },
+                  "min": {
+                    "reference_seconds": 488.6759183673469,
+                    "eligible_seconds": 488.6759183673469,
+                    "correct_seconds": 123.69999999999999
+                  },
+                  "maj": {
+                    "reference_seconds": 541.8930612244901,
+                    "eligible_seconds": 541.8930612244901,
+                    "correct_seconds": 122.15999999999994
+                  },
+                  "7": {
+                    "reference_seconds": 336.2599999999998,
+                    "eligible_seconds": 336.2599999999998,
+                    "correct_seconds": 23.00000000000005
+                  },
+                  "dim7": {
+                    "reference_seconds": 30.939999999999973,
+                    "eligible_seconds": 30.939999999999973,
+                    "correct_seconds": 0.0
+                  },
+                  "hdim7": {
+                    "reference_seconds": 30.62000000000003,
+                    "eligible_seconds": 30.62000000000003,
+                    "correct_seconds": 0.0
+                  },
+                  "OOV": {
+                    "reference_seconds": 105.27999999999994,
+                    "eligible_seconds": 105.27999999999994,
+                    "correct_seconds": 3.819999999999993
+                  },
+                  "min7": {
+                    "reference_seconds": 8.700000000000003,
+                    "eligible_seconds": 8.700000000000003,
+                    "correct_seconds": 0.0
+                  },
+                  "dim": {
+                    "reference_seconds": 6.980000000000004,
+                    "eligible_seconds": 6.980000000000004,
+                    "correct_seconds": 0.0
+                  },
+                  "aug": {
+                    "reference_seconds": 5.3999999999999915,
+                    "eligible_seconds": 5.3999999999999915,
+                    "correct_seconds": 0.0
+                  }
+                },
+                "segmentation_duration_weighted": {
+                  "over": 0.8439776543558403,
+                  "under": 0.47818462321428246
+                },
+                "validation_recordings": 10,
+                "validation_crops": 66,
+                "forced_stops": 0,
+                "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+              }
+            },
+            "terminal": {
+              "guitarset": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 207.4403503012189,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.11347489590151108
+                  },
+                  "majmin": {
+                    "correct_seconds": 172.66614009662666,
+                    "eligible_seconds": 1172.5197923621452,
+                    "excluded_seconds": 655.5529060505531,
+                    "score": 0.14726074665978595
+                  },
+                  "triads": {
+                    "correct_seconds": 172.66614009662666,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.09445256067457244
+                  },
+                  "tetrads": {
+                    "correct_seconds": 152.8553108937944,
+                    "eligible_seconds": 1828.0726204081632,
+                    "excluded_seconds": 7.800453515116601e-05,
+                    "score": 0.08361555727456037
+                  }
+                },
+                "quality_tetrads": {
+                  "OOV": {
+                    "reference_seconds": 662.5498370787359,
+                    "eligible_seconds": 662.5498370787359,
+                    "correct_seconds": 3.795362964462892
+                  },
+                  "7": {
+                    "reference_seconds": 57.8437837196624,
+                    "eligible_seconds": 57.8437837196624,
+                    "correct_seconds": 0.0
+                  },
+                  "X": {
+                    "reference_seconds": 7.800453515116601e-05,
+                    "eligible_seconds": 0.0,
+                    "correct_seconds": 0.0
+                  },
+                  "hdim7": {
+                    "reference_seconds": 67.03639943363561,
+                    "eligible_seconds": 67.03639943363561,
+                    "correct_seconds": 0.0
+                  },
+                  "maj7": {
+                    "reference_seconds": 92.56572362360353,
+                    "eligible_seconds": 92.56572362360353,
+                    "correct_seconds": 0.0
+                  },
+                  "min6": {
+                    "reference_seconds": 33.9777447329545,
+                    "eligible_seconds": 33.9777447329545,
+                    "correct_seconds": 0.0
+                  },
+                  "maj6": {
+                    "reference_seconds": 73.8536472183375,
+                    "eligible_seconds": 73.8536472183375,
+                    "correct_seconds": 0.0
+                  },
+                  "min7": {
+                    "reference_seconds": 89.06372614063028,
+                    "eligible_seconds": 89.06372614063028,
+                    "correct_seconds": 0.0
+                  },
+                  "maj": {
+                    "reference_seconds": 589.5431767655051,
+                    "eligible_seconds": 589.5431767655051,
+                    "correct_seconds": 121.65644271470998
+                  },
+                  "dim7": {
+                    "reference_seconds": 4.033613445378151,
+                    "eligible_seconds": 4.033613445378151,
+                    "correct_seconds": 0.0
+                  },
+                  "min": {
+                    "reference_seconds": 157.6049682497214,
+                    "eligible_seconds": 157.6049682497214,
+                    "correct_seconds": 27.40350521462151
+                  }
+                },
+                "segmentation_duration_weighted": {
+                  "over": 0.9408820805938342,
+                  "under": 0.3191518633922515
+                },
+                "validation_recordings": 60,
+                "validation_crops": 100,
+                "forced_stops": 0,
+                "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+              },
+              "swd": {
+                "metrics": {
+                  "root": {
+                    "correct_seconds": 464.55999999999983,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.29880064634096715
+                  },
+                  "majmin": {
+                    "correct_seconds": 314.55999999999995,
+                    "eligible_seconds": 1396.1889795918369,
+                    "excluded_seconds": 187.14780045351472,
+                    "score": 0.22529901367074154
+                  },
+                  "triads": {
+                    "correct_seconds": 314.55999999999995,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.2023220494941765
+                  },
+                  "tetrads": {
+                    "correct_seconds": 272.68,
+                    "eligible_seconds": 1554.7489795918364,
+                    "excluded_seconds": 28.58780045351475,
+                    "score": 0.17538522525455258
+                  }
+                },
+                "quality_tetrads": {
+                  "X": {
+                    "reference_seconds": 28.58780045351475,
+                    "eligible_seconds": 0.0,
+                    "correct_seconds": 0.0
+                  },
+                  "min": {
+                    "reference_seconds": 488.6759183673469,
+                    "eligible_seconds": 488.6759183673469,
+                    "correct_seconds": 123.69999999999999
+                  },
+                  "maj": {
+                    "reference_seconds": 541.8930612244901,
+                    "eligible_seconds": 541.8930612244901,
+                    "correct_seconds": 122.15999999999994
+                  },
+                  "7": {
+                    "reference_seconds": 336.2599999999998,
+                    "eligible_seconds": 336.2599999999998,
+                    "correct_seconds": 23.00000000000005
+                  },
+                  "dim7": {
+                    "reference_seconds": 30.939999999999973,
+                    "eligible_seconds": 30.939999999999973,
+                    "correct_seconds": 0.0
+                  },
+                  "hdim7": {
+                    "reference_seconds": 30.62000000000003,
+                    "eligible_seconds": 30.62000000000003,
+                    "correct_seconds": 0.0
+                  },
+                  "OOV": {
+                    "reference_seconds": 105.27999999999994,
+                    "eligible_seconds": 105.27999999999994,
+                    "correct_seconds": 3.819999999999993
+                  },
+                  "min7": {
+                    "reference_seconds": 8.700000000000003,
+                    "eligible_seconds": 8.700000000000003,
+                    "correct_seconds": 0.0
+                  },
+                  "dim": {
+                    "reference_seconds": 6.980000000000004,
+                    "eligible_seconds": 6.980000000000004,
+                    "correct_seconds": 0.0
+                  },
+                  "aug": {
+                    "reference_seconds": 5.3999999999999915,
+                    "eligible_seconds": 5.3999999999999915,
+                    "correct_seconds": 0.0
+                  }
+                },
+                "segmentation_duration_weighted": {
+                  "over": 0.8439776543558403,
+                  "under": 0.47818462321428246
+                },
+                "validation_recordings": 10,
+                "validation_crops": 66,
+                "forced_stops": 0,
+                "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds."
+              }
+            },
+            "selected_update": 1800,
+            "total_updates": 1800,
+            "selected_value": 2.3741952532159303,
+            "exposure": {
+              "guitarset": {
+                "examples": 28800,
+                "supervised_units": 578823,
+                "unique_examples": 394
+              },
+              "swd": {
+                "examples": 28800,
+                "supervised_units": 1165944,
+                "unique_examples": 259
+              }
+            },
+            "selected_state_sha256": "aa8ffaeeabdd8c04430138eaebea150794aadaa678208796b571e2502f9c9b34",
+            "terminal_state_sha256": "aa8ffaeeabdd8c04430138eaebea150794aadaa678208796b571e2502f9c9b34",
+            "validation_ce_coverage": {
+              "guitarset": {
+                "audio_crops": 100,
+                "scored_crops": 100
+              },
+              "swd": {
+                "audio_crops": 66,
+                "scored_crops": 64
+              }
+            }
+          }
+        },
+        "chroma_minus_cqt_points": {
+          "selected": {
+            "guitarset": {
+              "root": 1.3395243177531353,
+              "majmin": 0.3875826652390668,
+              "triads": 0.24859425227199555,
+              "tetrads": -0.09725848407853843
+            },
+            "swd": {
+              "root": -0.9300536736030707,
+              "majmin": 1.2075729178816996,
+              "triads": 1.08441942855792,
+              "tetrads": 1.5127843985576788
+            }
+          },
+          "terminal": {
+            "guitarset": {
+              "root": 1.3395243177531353,
+              "majmin": 0.3875826652390668,
+              "triads": 0.24859425227199555,
+              "tetrads": -0.09725848407853843
+            },
+            "swd": {
+              "root": -0.9300536736030707,
+              "majmin": 1.2075729178816996,
+              "triads": 1.08441942855792,
+              "tetrads": 1.5127843985576788
+            }
+          }
+        }
+      }
+    }
+  },
+  "independent_scoring": "32 endpoints: smoke/full x CQT/chroma x F/E x selected/terminal x GuitarSet/SWD"
+}
