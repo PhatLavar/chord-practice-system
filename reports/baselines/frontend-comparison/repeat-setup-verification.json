@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-07",
+  "status": "local setup checks passed; full GPU repeat execution pending",
+  "new_seeds": [
+    20261120,
+    20261121
+  ],
+  "historical_seed": 20261119,
+  "full_runs": 8,
+  "budgets": {
+    "btc": 2000,
+    "ted": 1800
+  },
+  "early_stopping": false,
+  "acceptance": {
+    "unit_regression_tests": 170,
+    "passed": true,
+    "includes": [
+      "full BTC and TE-DS backward/decode with adapted chroma input",
+      "seed propagation into effective configs and sampler; paired/new initialization hashes",
+      "paired delta mean/sample standard deviation; incomplete/smoke rejection",
+      "cross-seed runtime mismatch and unchanged initialization rejection",
+      "actual b12 run_matrix code routing 16 isolated profile/train commands per mode (mocked subprocess boundary)",
+      "two-ZIP repeat export inventory/checksums; eight selected full weights (fixture files, not trained checkpoints)",
+      "all notebook editable-install setup cells activate an already running kernel"
+    ]
+  },
+  "static": {
+    "notebooks": 29,
+    "configs": 38,
+    "local_links": 722,
+    "code_cells_compile": true
+  },
+  "runtime": {
+    "python": "3.13.6",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "device": "cpu"
+  },
+  "source_sha256_lf": {
+    "src/acr/experiments/baselines/frontends.py": "38baa7d47a14595178456fc6c369c87ef3bca86eacc356438ae51776ee031272",
+    "configs/baselines/frontend-repeats.json": "23a290050332289684169952a1e21f1a848170acdf4d5cdae3eaeebbc12ddf7b",
+    "notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb": "25a69c72a20bdb93886f5e654965859dd79b830a3c9db28d6a755964277f06ab",
+    "tests/test_frontends.py": "c0c06d9bd4ff42c8783451c815115f5eedca04ad442a7e74742998e238944213"
+  },
+  "limitations": [
+    "No actual-corpus b12 smoke/profile/export matrix or GPU training executed locally.",
+    "No new recognition result; no historical three-seed aggregate before artifact review.",
+    "Native/NNLS extraction code, model topology and optimizer implementation are unchanged."
+  ]
+}

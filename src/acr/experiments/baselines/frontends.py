@@ -5,6 +5,7 @@ from copy import deepcopy
 import hashlib
 from pathlib import Path
 import shutil
+import statistics
 import zipfile
 
 import numpy as np
@@ -19,6 +20,22 @@ from acr.training import btc, ted
 
 def load_plan(path):
     plan = read(path)
+    if plan["protocol"] == "b4-cqt-nnls24-paired-seeds-v1":
+        if set(plan) != {"protocol", "frontend_config", "seeds", "historical_report"}:
+            raise ValueError("Repeat plan may only declare seeds and historical provenance")
+        seeds = plan["seeds"]
+        if seeds != [20261120, 20261121] or any(type(seed) is not int for seed in seeds):
+            raise ValueError("Expected the two prespecified additional paired seeds")
+        base = load_plan(plan["frontend_config"])
+        return dict(
+            base,
+            **{
+                **plan,
+                "seed": seeds[0],
+                "scope": "Two additional paired seeds; unchanged b11 recipe, shared caches. "
+                "Historical 20261119 is separate; no new corpus or student.",
+            },
+        )
     if (
         plan["protocol"] != "b4-cqt-nnls24-guitarset-swd-v1"
         or plan["conditions"] != ["cqt", "chroma"]
@@ -40,14 +57,19 @@ class ChromaEvents:
 
 
 class Frontend:
-    def __init__(self, path, condition):
+    def __init__(self, path, condition, seed=None):
         self.path, self.plan = Path(path), load_plan(path)
+        if seed is not None:
+            if type(seed) is not int or seed not in self.plan.get("seeds", [self.plan["seed"]]):
+                raise ValueError("Seed is outside the declared frontend plan")
+            self.plan["seed"] = seed
         if condition not in self.plan["conditions"]:
             raise ValueError("Unknown frontend condition")
         self.condition = condition
 
     def base_plan(self):
         base = deepcopy(mixture.load_plan(self.plan["mixture_config"]))
+        base["seed"] = self.plan["seed"]
         for corpus in CORPORA:
             for family in ("btc", "ted"):
                 base["sources"][corpus][family + "_cache"] = (
@@ -170,7 +192,7 @@ def prepare(path, smoke=False):
             )
 
 
-def run(path, condition, family, output, device, smoke, stage, profile=None):
+def run(path, condition, family, output, device, smoke, stage, profile=None, seed=None):
     return mixture.run(
         path,
         family,
@@ -180,12 +202,12 @@ def run(path, condition, family, output, device, smoke, stage, profile=None):
         smoke,
         stage,
         profile,
-        frontend=Frontend(path, condition),
+        frontend=Frontend(path, condition, seed),
     )
 
 
-def compare(experiment, path, device, smoke=False):
-    result = dict(protocol=load_plan(path), smoke=smoke, families={})
+def compare(experiment, path, device, smoke=False, seed=None):
+    result = dict(protocol=Frontend(path, "cqt", seed).plan, smoke=smoke, families={})
     for family in ("btc", "ted"):
         rows, histories, references = {}, {}, {}
         for condition in ("cqt", "chroma"):
@@ -200,6 +222,7 @@ def compare(experiment, path, device, smoke=False):
                     smoke,
                     stage,
                     folder / "profile" if stage == "train" else None,
+                    seed,
                 )
             rows[condition] = read(folder / "train/metrics.json")
             histories[condition] = read(folder / "train/history.json")
@@ -237,11 +260,88 @@ def compare(experiment, path, device, smoke=False):
     return result
 
 
+def summarize_repeats(pairs):
+    """Paired seed statistics in percentage points; smoke is never an accuracy result."""
+    seeds = [pair["protocol"]["seed"] for pair in pairs]
+    if seeds != [20261120, 20261121] or any(pair["smoke"] for pair in pairs):
+        raise ValueError("Expected both full additional seed pairs in plan order")
+
+    def stats(values):
+        if not np.isfinite(values).all() or any(abs(value) > 100 for value in values):
+            raise ValueError("Expected finite percentage points")
+        return dict(
+            values=values, mean=statistics.mean(values), sample_std=statistics.stdev(values)
+        )
+
+    families = {}
+    for family in ("btc", "ted"):
+        stages = {}
+        for stage in ("selected", "terminal"):
+            corpora = {}
+            for corpus in (*CORPORA, "equal_corpus_mean"):
+                metrics = {}
+                for metric in ("root", "majmin", "triads", "tetrads"):
+                    values = {}
+                    for condition in ("cqt", "chroma"):
+                        values[condition] = [
+                            statistics.mean(
+                                100
+                                * pair["families"][family]["conditions"][condition][stage][c][
+                                    "metrics"
+                                ][metric]["score"]
+                                for c in (CORPORA if corpus == "equal_corpus_mean" else (corpus,))
+                            )
+                            for pair in pairs
+                        ]
+                    deltas = [b - a for a, b in zip(values["cqt"], values["chroma"], strict=True)]
+                    metrics[metric] = dict(
+                        **{condition: stats(v) for condition, v in values.items()},
+                        chroma_minus_cqt=stats(deltas),
+                        positive_seeds=sum(value > 0 for value in deltas),
+                    )
+                corpora[corpus] = metrics
+            stages[stage] = corpora
+        families[family] = stages
+    return dict(
+        seeds=seeds,
+        n=len(seeds),
+        score_units="percent",
+        delta_units="percentage points",
+        families=families,
+        scope="Two fresh paired seeds only; historical 20261119 is reported separately. "
+        "Reused development splits; descriptive seed spread, no significance or non-inferiority claim.",
+    )
+
+
+def compare_repeats(experiment, path, device, smoke=False):
+    seeds = load_plan(path)["seeds"]
+    pairs = []
+    for seed in seeds:
+        root = experiment / ("seed" + str(seed)) / ("smoke" if smoke else "full")
+        pairs.append(compare(root, path, device, smoke, seed))
+    for family in ("btc", "ted"):
+        identities, hashes = [], []
+        for seed in seeds:
+            root = experiment / ("seed" + str(seed)) / ("smoke" if smoke else "full")
+            record = read(root / "cqt" / family / "train/run.json")
+            identity = deepcopy(record["identity"])
+            identity["plan"].pop("seed")
+            identity["frontend"]["plan"].pop("seed")
+            identities.append(identity)
+            hashes.append(record["frontend_backbone_sha256"])
+        if identities[0] != identities[1] or hashes[0] == hashes[1]:
+            raise ValueError("Repeat inputs/runtime differ, or seeds did not change initialization")
+    return pairs if smoke else summarize_repeats(pairs)
+
+
 def export(experiment, path, destination):
     """Small review ZIP plus separately downloadable selected checkpoints."""
     destination = Path(destination)
     if destination.resolve().is_relative_to(experiment.resolve()):
         raise ValueError("Export ZIP must be outside the experiment directory")
+    plan = load_plan(path)
+    seeds = plan.get("seeds", [None])
+    repeated = "seeds" in plan
     allowed = {
         "smoke",
         "full",
@@ -250,12 +350,24 @@ def export(experiment, path, destination):
         "full-summary.json",
         "export_manifest.json",
     }
+    if repeated:
+        allowed = {"seed" + str(seed) for seed in seeds} | {"inputs", "export_manifest.json"}
     if {p.name for p in experiment.iterdir()} - allowed:
         raise ValueError("Unexpected files in frontend experiment")
-    for mode, device, smoke in (("smoke", "cpu", True), ("full", "cuda", False)):
-        btc.write_json(
-            experiment / (mode + "-summary.json"), compare(experiment / mode, path, device, smoke)
-        )
+    for seed in seeds:
+        root = experiment / ("seed" + str(seed)) if repeated else experiment
+        if {p.name for p in root.iterdir()} - {
+            "smoke",
+            "full",
+            "smoke-summary.json",
+            "full-summary.json",
+            "inputs",
+            "export_manifest.json",
+        }:
+            raise ValueError("Unexpected files in seed experiment")
+        for mode, device, smoke in (("smoke", "cpu", True), ("full", "cuda", False)):
+            summary = compare(root / mode, path, device, smoke, seed)
+            btc.write_json(root / (mode + "-summary.json"), summary)
     snapshot = experiment / "inputs"
     frontend = Frontend(path, "chroma")
     base = frontend.base_plan()
@@ -274,6 +386,17 @@ def export(experiment, path, destination):
         Path("docs/baselines/FRONTEND_COMPARISON_INSTRUCTION.md"),
         Path("docs/baselines/FRONTEND_COMPARISON_INSTRUCTION-VIE.md"),
     }
+    if repeated:
+        paths.update(
+            {
+                Path(plan["frontend_config"]),
+                Path(plan["historical_report"]),
+                Path("docs/baselines/FRONTEND_REPEAT_INSTRUCTION.md"),
+                Path("docs/baselines/FRONTEND_REPEAT_INSTRUCTION-VIE.md"),
+            }
+        )
+        repeat_summary = compare_repeats(experiment, path, "cuda")
+        compare_repeats(experiment, path, "cpu", smoke=True)
     for spec in base["sources"].values():
         for family in ("btc", "ted"):
             config = Path(spec[family + "_config"])
@@ -288,9 +411,14 @@ def export(experiment, path, destination):
         target = snapshot / source
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
-    if {p.relative_to(snapshot).as_posix() for p in snapshot.rglob("*") if p.is_file()} != {
-        p.as_posix() for p in paths
-    }:
+    if repeated:
+        btc.write_json(snapshot / "repeat-summary.json", repeat_summary)
+    expected_snapshot = {p.as_posix() for p in paths}
+    if repeated:
+        expected_snapshot.add("repeat-summary.json")
+    if {
+        p.relative_to(snapshot).as_posix() for p in snapshot.rglob("*") if p.is_file()
+    } != expected_snapshot:
         raise ValueError("Unexpected files in frontend source snapshot")
     files = [
         p
@@ -311,9 +439,15 @@ def export(experiment, path, destination):
         for source in files + [experiment / "export_manifest.json"]:
             archive.write(source, source.relative_to(experiment.parent))
     weights = destination.with_name(destination.stem + "-checkpoints.zip")
-    checkpoints = sorted((experiment / "full").glob("*/*/train/best.pt"))
-    if len(checkpoints) != 4:
-        raise ValueError("Expected four selected checkpoints")
+    checkpoints = sorted(
+        p
+        for seed in seeds
+        for p in ((experiment / ("seed" + str(seed)) if repeated else experiment) / "full").glob(
+            "*/*/train/best.pt"
+        )
+    )
+    if len(checkpoints) != 4 * len(seeds):
+        raise ValueError("Expected four selected checkpoints per seed")
     with zipfile.ZipFile(weights, "w", zipfile.ZIP_DEFLATED) as archive:
         for source in checkpoints:
             archive.write(source, source.relative_to(experiment.parent))
@@ -336,6 +470,7 @@ if __name__ == "__main__":
     parser.add_argument("--stage", choices=("profile", "train"), required=True)
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--seed", type=int)
     args = parser.parse_args()
     run(
         args.plan,
@@ -346,4 +481,5 @@ if __name__ == "__main__":
         args.smoke,
         args.stage,
         args.profile,
+        args.seed,
     )

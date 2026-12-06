@@ -111,6 +111,6 @@ Thời gian GPU train đã gồm validation/endpoint: F CQT/chroma khoảng **37
 
 Nếu sau này thêm Billboard, cần thống nhất cấu hình extractor: lượt này dùng roll-on mặc định 0; [feature Billboard chính thức](https://ddmal.ca/research/The_McGill_Billboard_Project_%28Chord_Analysis_Dataset%29/) ghi rolloff 1%. Cùng 24 chiều chưa bảo đảm cùng recipe.
 
-Hướng hợp lý tiếp theo là xác nhận seed ghép cặp trong phạm vi giới hạn, **chưa được triển khai hoặc chạy**. [SECD/isolated guitar](F_AUXILIARY_DATA_PLAN-VIE.md) vẫn chỉ là kế hoạch trong docs. Báo cáo teacher trước thuyết trình được giữ làm snapshot lịch sử. Lượt review này không tự khởi động train mới.
+Sau khi người dùng đồng ý, đã chuẩn bị [b12 xác nhận seed ghép cặp](FRONTEND_REPEAT_INSTRUCTION-VIE.md) với seed 20261120/20261121; chưa chạy GPU. Giữ nguyên notebook/config b11 lịch sử. [SECD/isolated guitar](F_AUXILIARY_DATA_PLAN-VIE.md) vẫn chỉ là kế hoạch trong docs. Báo cáo teacher trước thuyết trình được giữ làm snapshot lịch sử. Lượt review này không tự khởi động train mới.
 
 Các lệnh audit/replay và điều kiện môi trường được ghi ở cuối [bản tiếng Anh](FRONTEND_COMPARISON_INSTRUCTION.md#verified-gpu-result--7-december-2026).

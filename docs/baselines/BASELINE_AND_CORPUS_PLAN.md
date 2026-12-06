@@ -154,3 +154,8 @@ The user proposed SECD and isolated-guitar-chords for F, then explicitly request
 [Verified B4 result](FRONTEND_COMPARISON_INSTRUCTION.md#verified-gpu-result--7-december-2026): chroma increases selected validation Tetrads in all four family/corpus pairs at seed 20261119. F is 26.12/53.06% on GuitarSet/SWD, +2.67/+4.48 points versus the new paired CQT control; E is 10.92/18.70%, +2.59/+2.24 points. Independent rescoring and selected-checkpoint decision replay agree. Retain weak E/rare-quality results and segmentation tradeoffs; do not infer universal chroma superiority or independent-test gains.
 
 The current result-review task is complete. A bounded paired-seed confirmation is the next recommended decision, not an implemented/scheduled run. The [F auxiliary-data proposal](F_AUXILIARY_DATA_PLAN.md) remains deferred: receiving b11 results does not automatically start SECD/isolated-guitar implementation, additional corpus admission or student work.
+
+
+## 7 December 2026 — paired frontend confirmation authorized and prepared
+
+User authorized the next bounded check. [b12](../../notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb), [English instructions](FRONTEND_REPEAT_INSTRUCTION.md) and [Vietnamese instructions](FRONTEND_REPEAT_INSTRUCTION-VIE.md) specify fresh seeds 20261120/20261121 for CQT/chroma × BTC/F and TE-DS/E: eight full runs with unchanged b11 mixture/cache/splits/budgets/selection. Historical 20261119 is retained separately. Report new paired deltas/mean/sample std, selected and terminal endpoints, per-corpus and per-quality diagnostics. Full GPU execution is pending. This supersedes the earlier proposal-only status; it does not start auxiliary-data admission or student work.

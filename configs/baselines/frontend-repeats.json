@@ -1,0 +1,6 @@
+{
+  "protocol": "b4-cqt-nnls24-paired-seeds-v1",
+  "frontend_config": "configs/baselines/frontend-comparison.json",
+  "seeds": [20261120, 20261121],
+  "historical_report": "reports/baselines/frontend-comparison/comparison.json"
+}

@@ -1,6 +1,6 @@
 # Chord Practice System
 
-The [verified B4 CQT–chroma comparison](docs/baselines/FRONTEND_COMPARISON_INSTRUCTION.md#verified-gpu-result--7-december-2026), run with [b11](notebooks/baselines/b11_cqt_chroma_fe.ipynb), improves selected Tetrads with chroma on both validation corpora: F +2.67/+4.48 points and E +2.59/+2.24 points on GuitarSet/SWD. This is a one-seed mixture screen; E and rare-quality limitations remain. Paired seed confirmation is proposed, not started.
+The [verified B4 CQT–chroma comparison](docs/baselines/FRONTEND_COMPARISON_INSTRUCTION.md#verified-gpu-result--7-december-2026), run with [b11](notebooks/baselines/b11_cqt_chroma_fe.ipynb), improves selected Tetrads with chroma on both validation corpora: F +2.67/+4.48 points and E +2.59/+2.24 points on GuitarSet/SWD. This is a one-seed mixture screen; E and rare-quality limitations remain. Paired seed confirmation is prepared in [b12](notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb), with [instructions](docs/baselines/FRONTEND_REPEAT_INSTRUCTION.md): two new seeds, eight full runs; GPU execution is pending.
 
 **English** · [Tiếng Việt](docs/README-VIE.md)
 
