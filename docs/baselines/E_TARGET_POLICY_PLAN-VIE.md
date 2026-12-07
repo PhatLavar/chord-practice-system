@@ -111,3 +111,22 @@ Hai policy đều nhận 28.800 example mỗi nguồn và cùng lịch slot draw
 Quyết định: giữ backoff là **candidate E có triển vọng trên GuitarSet**, strict làm tham chiếu ghép cặp, lưu rõ SWD giảm. Một seed/development đã dùng nhiều lần chưa chốt teacher hoặc so thắng paper. Trước sweep GPU/data mới, đề xuất kiểm checkpoint cố định với cùng strict prefix và cùng vị trí continuation, song song diagnostic theo policy riêng. Lượt import này chưa thực hiện bước đó; chưa train mới, thêm corpus hoặc student/KD.
 
 Chạy lại audit bằng `python tools/verify_target_policy.py` khi ZIP gốc ở `runs/imports/`. Cần source revision được ghi và metadata source/data pinned local. Giữ report hoàn tất trước khi chạy lại; không dùng Python `-O`.
+
+## Probe checkpoint cố định với strict prefix chung — 8/12/2026
+
+[Probe CPU giới hạn](../../reports/baselines/e-augmentation/common-prefix-probe.json), chạy bằng [tool chỉ đọc](../../tools/probe_target_policy.py), load hai selected checkpoint đã audit và dựng feature audio cho 12 crop development hợp lệ chung mỗi corpus. Chọn trước inference: sáu crop ID đầu theo thứ tự chữ ở mỗi nhóm strict first-root (chord đã biết hoặc X). Một số crop/comp-solo cùng bản thu xuất hiện nhiều lần; đây không phải mẫu bài độc lập hay ước lượng tỷ lệ toàn corpus. Hai model dùng cùng array chroma local, chuỗi strict token và vị trí continuation. Weights giữ nguyên, không gradient/optimizer/chọn lại checkpoint.
+
+| Corpus | Vị trí continuation chung | EOS sớm strict | EOS sớm backoff | Backoff sửa được | Lỗi EOS mới |
+|---|---:|---:|---:|---:|---:|
+| GuitarSet | 38 | 22 | 18 | 4 | 0 |
+| SWD | 191 | 103 | 101 | 2 | 0 |
+
+Bảng đếm EOS top-1 sau grammar mask tại vị trí cùng strict reference còn event tiếp theo. Sửa lỗi EOS nghĩa là model tiếp tục chuỗi, chưa bảo đảm time token dự đoán đúng onset. Cả hai model đều kết thúc sai tại 18 vị trí GuitarSet và 101 SWD. Bốn vị trí GuitarSet được sửa chia đều sau event X/non-X; hai vị trí SWD được sửa sau non-X. Như vậy có tín hiệu cải thiện ghép cặp nhỏ ngoài tác động đổi mẫu số, nhưng phần lỗi chung vẫn lớn. Chưa chứng minh tốt hơn trên toàn validation hoặc policy chữa được kết thúc chuỗi.
+
+Trên cùng sáu crop GuitarSet bắt đầu bằng chord đã biết, first-root đúng tăng 1→4, dự đoán special-root giảm 4→1; SWD giữ 4/6 đúng. Đủ 48 quyết định first-root (24 crop × hai model) khớp output GPU đã lưu. Đây chỉ xác nhận quyết định ban đầu, chưa replay cả chuỗi tự sinh. Probability EOS trung bình trên continuation: GuitarSet 0,153→0,116; SWD 0,226→0,229. Vì vậy SWD giảm lỗi top-1 nhưng probability không tốt hơn đồng đều. CE cùng strict target tăng 2,248→2,304 GuitarSet / 2,797→2,812 SWD; đây là objective conditional có thể so trên cùng mẫu, khác CE policy riêng và accuracy tự sinh.
+
+Hash waveform GuitarSet khớp cả 12 mẫu; waveform SWD sau resample khác hash cả 12 giữa runtime. Hai checkpoint vẫn dùng chính xác cùng array local đã dựng; hash array và seal NPZ được ghi lại. Archive/tool/source qua kiểm tra. Chưa xác nhận feature toàn corpus giống từng byte hoặc confidence đã calibration. Array local được giữ ở `runs/b15-common-prefix-probe/`; ZIP/cache gốc không đổi.
+
+Quyết định: giữ kết luận B15—backoff là candidate GuitarSet, còn SWD giảm điểm chord hoàn chỉnh. Probe hỗ trợ lợi ích nhỏ về continuation/root ban đầu, chưa chốt teacher. Trước sweep train mới, bước đáng làm tiếp là kiểm prefix chung trên toàn development bằng feature bank Kaggle gốc, tránh giới hạn mẫu chọn tầng và tái dựng feature local. Đây vẫn là diagnostic development, không phải benchmark độc lập. Bước đó mới là đề xuất, chưa chạy trong lượt này. Chưa thêm notebook train GPU, architecture/data hoặc student.
+
+Chạy lại bằng `python tools/probe_target_policy.py` khi có ZIP gốc, tool/source/audio pinned và audit B15 hoàn tất. Tool bảo vệ report/work đã có; giữ lại trước khi chạy lại. Trên Windows, NNLS cần WSL đọc được audio tạm. Cần thời gian CPU preprocessing/inference nhưng không train.

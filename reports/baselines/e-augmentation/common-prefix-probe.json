@@ -1,0 +1,3758 @@
+{
+  "protocol": "b15-common-strict-prefix-v1",
+  "training": false,
+  "reselection": false,
+  "sample_policy": "Per corpus, lexicographic first six common-eligible validation crops in each strict first-root stratum (known or X). Selection before checkpoint inference; no target N appears in these strata.",
+  "results_sha256": "b3593ce55974591f572dede982ab8f8ec42f8c1b2f5c961f511339d5724a285a",
+  "checkpoints_sha256": "066afaa95847a920419b0cf02a2eb005dd651bddd5caab6175c53d72abe40512",
+  "source_sha256_lf": "942e92cc805f5e19ab94a7b9794ce8f1c857b9db35ed4da3c392019dce3a54c5",
+  "samples": {
+    "guitarset": [
+      {
+        "recording": "05_BN3-119-G_comp",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          264,
+          280,
+          20,
+          269,
+          285,
+          161,
+          264,
+          280,
+          182,
+          269,
+          285,
+          222,
+          268,
+          275,
+          242,
+          257,
+          274,
+          287
+        ]
+      },
+      {
+        "recording": "05_BN3-119-G_comp",
+        "crop": 1,
+        "start": 25.6,
+        "duration": 6.663197278911561,
+        "tokens": [
+          286,
+          0,
+          257,
+          274,
+          6,
+          269,
+          285,
+          26,
+          257,
+          274,
+          47,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "05_BN3-119-G_solo",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          264,
+          280,
+          20,
+          269,
+          285,
+          161,
+          264,
+          280,
+          182,
+          269,
+          285,
+          222,
+          268,
+          275,
+          242,
+          257,
+          274,
+          287
+        ]
+      },
+      {
+        "recording": "05_BN3-119-G_solo",
+        "crop": 1,
+        "start": 25.6,
+        "duration": 6.663197278911561,
+        "tokens": [
+          286,
+          0,
+          257,
+          274,
+          6,
+          269,
+          285,
+          26,
+          257,
+          274,
+          47,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "05_Funk1-114-Ab_comp",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.258390022675737,
+        "tokens": [
+          286,
+          0,
+          265,
+          270,
+          84,
+          269,
+          285,
+          126,
+          265,
+          270,
+          168,
+          260,
+          276,
+          189,
+          258,
+          276,
+          211,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "05_Funk1-114-Ab_solo",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.258390022675737,
+        "tokens": [
+          286,
+          0,
+          265,
+          270,
+          84,
+          269,
+          285,
+          126,
+          265,
+          270,
+          168,
+          260,
+          276,
+          189,
+          258,
+          276,
+          211,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "05_BN1-129-Eb_comp",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 22.32439909297052,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          74,
+          265,
+          276,
+          112,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "05_BN1-129-Eb_solo",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 22.32439909297052,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          74,
+          265,
+          276,
+          112,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "05_BN1-147-Gb_comp",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 19.585600907029477,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "05_BN1-147-Gb_solo",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 19.585600907029477,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "05_BN2-131-B_comp",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          73,
+          258,
+          278,
+          92,
+          269,
+          285,
+          220,
+          258,
+          278,
+          238,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "05_BN2-131-B_solo",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          73,
+          258,
+          278,
+          92,
+          269,
+          285,
+          220,
+          258,
+          278,
+          238,
+          269,
+          285,
+          287
+        ]
+      }
+    ],
+    "swd": [
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 1,
+        "start": 25.6,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          257,
+          271,
+          12,
+          259,
+          270,
+          22,
+          264,
+          276,
+          27,
+          257,
+          271,
+          41,
+          261,
+          277,
+          55,
+          262,
+          271,
+          64,
+          262,
+          270,
+          67,
+          257,
+          276,
+          69,
+          262,
+          271,
+          83,
+          261,
+          277,
+          97,
+          262,
+          271,
+          106,
+          262,
+          270,
+          108,
+          257,
+          276,
+          110,
+          262,
+          271,
+          136,
+          262,
+          270,
+          218,
+          257,
+          276,
+          238,
+          262,
+          270,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 2,
+        "start": 51.2,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          262,
+          270,
+          39,
+          257,
+          270,
+          42,
+          262,
+          270,
+          62,
+          257,
+          276,
+          83,
+          262,
+          270,
+          101,
+          257,
+          276,
+          124,
+          262,
+          270,
+          140,
+          257,
+          276,
+          143,
+          266,
+          276,
+          166,
+          261,
+          277,
+          183,
+          265,
+          277,
+          186,
+          262,
+          270,
+          203,
+          257,
+          276,
+          206,
+          262,
+          270,
+          225,
+          266,
+          276,
+          231,
+          261,
+          277,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 3,
+        "start": 76.8,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          261,
+          277,
+          13,
+          265,
+          277,
+          17,
+          262,
+          270,
+          35,
+          257,
+          276,
+          38,
+          262,
+          270,
+          61,
+          267,
+          271,
+          64,
+          262,
+          271,
+          67,
+          257,
+          276,
+          76,
+          262,
+          271,
+          79,
+          257,
+          270,
+          93,
+          262,
+          271,
+          107,
+          264,
+          270,
+          109,
+          257,
+          271,
+          125,
+          257,
+          270,
+          140,
+          262,
+          271,
+          153,
+          264,
+          270,
+          155,
+          257,
+          271,
+          171,
+          264,
+          278,
+          186,
+          269,
+          285,
+          201,
+          264,
+          278,
+          216,
+          269,
+          285,
+          228,
+          262,
+          270,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 4,
+        "start": 102.4,
+        "duration": 20.990839002267563,
+        "tokens": [
+          286,
+          0,
+          262,
+          270,
+          39,
+          262,
+          276,
+          42,
+          267,
+          270,
+          45,
+          264,
+          275,
+          47,
+          262,
+          270,
+          55,
+          257,
+          276,
+          57,
+          262,
+          270,
+          59,
+          257,
+          276,
+          62,
+          262,
+          270,
+          65,
+          257,
+          276,
+          66,
+          262,
+          270,
+          69,
+          257,
+          276,
+          71,
+          262,
+          270,
+          74,
+          257,
+          276,
+          76,
+          262,
+          270,
+          79,
+          257,
+          276,
+          82,
+          262,
+          270,
+          85,
+          257,
+          276,
+          88,
+          262,
+          270,
+          91,
+          257,
+          276,
+          95,
+          262,
+          270,
+          121,
+          267,
+          270,
+          127,
+          262,
+          270,
+          130,
+          267,
+          270,
+          133,
+          262,
+          270,
+          136,
+          267,
+          270,
+          142,
+          262,
+          270,
+          171,
+          269,
+          285,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-08_SC06",
+        "crop": 1,
+        "start": 25.6,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          264,
+          276,
+          1,
+          257,
+          271,
+          14,
+          259,
+          270,
+          23,
+          264,
+          276,
+          28,
+          257,
+          271,
+          42,
+          261,
+          277,
+          55,
+          262,
+          271,
+          65,
+          262,
+          270,
+          66,
+          257,
+          276,
+          68,
+          262,
+          271,
+          81,
+          261,
+          277,
+          94,
+          262,
+          271,
+          103,
+          262,
+          270,
+          105,
+          257,
+          276,
+          107,
+          262,
+          271,
+          126,
+          262,
+          270,
+          211,
+          257,
+          276,
+          230,
+          262,
+          270,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-08_SC06",
+        "crop": 2,
+        "start": 51.2,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          262,
+          270,
+          23,
+          257,
+          270,
+          26,
+          262,
+          270,
+          44,
+          257,
+          276,
+          63,
+          262,
+          270,
+          78,
+          257,
+          276,
+          98,
+          262,
+          270,
+          113,
+          257,
+          276,
+          116,
+          266,
+          276,
+          135,
+          261,
+          277,
+          150,
+          265,
+          277,
+          153,
+          262,
+          270,
+          167,
+          257,
+          276,
+          170,
+          262,
+          270,
+          188,
+          266,
+          276,
+          195,
+          261,
+          277,
+          223,
+          265,
+          277,
+          226,
+          262,
+          270,
+          240,
+          257,
+          276,
+          243,
+          262,
+          270,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-08_HU33",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          3,
+          262,
+          271,
+          19,
+          257,
+          270,
+          34,
+          262,
+          271,
+          48,
+          257,
+          270,
+          63,
+          267,
+          271,
+          77,
+          262,
+          271,
+          91,
+          257,
+          276,
+          106,
+          262,
+          271,
+          121,
+          257,
+          276,
+          136,
+          262,
+          271,
+          152,
+          257,
+          270,
+          167,
+          262,
+          271,
+          180,
+          264,
+          270,
+          182,
+          257,
+          271,
+          196,
+          257,
+          270,
+          211,
+          262,
+          271,
+          224,
+          264,
+          270,
+          225,
+          257,
+          271,
+          240,
+          259,
+          270,
+          249,
+          264,
+          276,
+          254,
+          257,
+          271,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-08_SC06",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          8,
+          262,
+          271,
+          22,
+          257,
+          270,
+          38,
+          262,
+          271,
+          53,
+          257,
+          270,
+          68,
+          267,
+          271,
+          82,
+          262,
+          271,
+          97,
+          257,
+          276,
+          112,
+          262,
+          271,
+          127,
+          257,
+          276,
+          141,
+          262,
+          271,
+          156,
+          257,
+          270,
+          171,
+          262,
+          271,
+          182,
+          264,
+          270,
+          185,
+          257,
+          271,
+          199,
+          257,
+          270,
+          214,
+          262,
+          271,
+          226,
+          264,
+          270,
+          228,
+          257,
+          271,
+          242,
+          259,
+          270,
+          252,
+          264,
+          276,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          3,
+          268,
+          271,
+          30,
+          268,
+          276,
+          55,
+          261,
+          270,
+          83,
+          261,
+          271,
+          110,
+          268,
+          270,
+          131,
+          268,
+          271,
+          139,
+          263,
+          270,
+          179,
+          268,
+          271,
+          200,
+          268,
+          276,
+          212,
+          261,
+          271,
+          234,
+          263,
+          276,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-10_HU33",
+        "crop": 2,
+        "start": 51.2,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          9,
+          259,
+          270,
+          38,
+          269,
+          285,
+          116,
+          264,
+          276,
+          124,
+          268,
+          271,
+          144,
+          263,
+          276,
+          152,
+          264,
+          276,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 0,
+        "start": 0.0,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          8,
+          267,
+          271,
+          31,
+          267,
+          276,
+          53,
+          260,
+          270,
+          75,
+          260,
+          271,
+          99,
+          267,
+          270,
+          117,
+          267,
+          271,
+          126,
+          262,
+          270,
+          181,
+          267,
+          271,
+          200,
+          267,
+          276,
+          220,
+          260,
+          271,
+          230,
+          262,
+          276,
+          255,
+          267,
+          271,
+          287
+        ]
+      },
+      {
+        "recording": "Schubert_D911-10_SC06",
+        "crop": 5,
+        "start": 128.0,
+        "duration": 25.6,
+        "tokens": [
+          286,
+          0,
+          269,
+          285,
+          10,
+          258,
+          270,
+          37,
+          269,
+          285,
+          108,
+          263,
+          276,
+          114,
+          267,
+          271,
+          131,
+          262,
+          276,
+          138,
+          263,
+          276,
+          287
+        ]
+      }
+    ]
+  },
+  "features": {
+    "guitarset/05_BN3-119-G_comp/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "5479f47b93acbd8f5054a2d88f86820b7610e6458b476d9bb75780b37af52b95"
+    },
+    "guitarset/05_BN3-119-G_comp/1": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "b316d3dd239d1879ca4ed5dd7812175622ba9c7829d50cac1d5a736f246bcf7c"
+    },
+    "guitarset/05_BN3-119-G_solo/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "47cdf14ce14644fe2e60146cf6a42596122222a489e56fba2dd5d3218d684585"
+    },
+    "guitarset/05_BN3-119-G_solo/1": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "942ed1a1bad0d11e71709b639de45a66a91c30072dd959c4d678639563dd0e0d"
+    },
+    "guitarset/05_Funk1-114-Ab_comp/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "60e173c8f1eb4c21854b61db9b8811b42b592f53f5fe181c2eee70aa4e3b6ffd"
+    },
+    "guitarset/05_Funk1-114-Ab_solo/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "4a91f7617150c584e640ba0baaf8962e90a05f71ca1846a9201e4a697ac321f4"
+    },
+    "guitarset/05_BN1-129-Eb_comp/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "8a16088981c0b99573579821ed6a726fd9338111527a17a04a413d55ab506443"
+    },
+    "guitarset/05_BN1-129-Eb_solo/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "d701131d038716c626e8f6933bfa7afb93ca2c1abe13072b31496765431146bb"
+    },
+    "guitarset/05_BN1-147-Gb_comp/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "d07f90865af5690d47c7de5d502f3a93cc9edac162cf6f3251c5f659a9bf2272"
+    },
+    "guitarset/05_BN1-147-Gb_solo/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "8f0b64c8d4b5e927c93cc6a6e5c2261eb850e0b628afdec8c13912d70ace2990"
+    },
+    "guitarset/05_BN2-131-B_comp/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "11f6df13d03482f67f676e8164e2144eea91084f34a975f730944abf9bcd99f1"
+    },
+    "guitarset/05_BN2-131-B_solo/0": {
+      "waveform_hash_matches": true,
+      "feature_sha256": "a373efb43995ef85f5e960b540df4112c4d2b67ed3fd8edc1d403a71ed4a5b75"
+    },
+    "swd/Schubert_D911-08_HU33/1": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "18d2be48b284f9d743682fb4ce26be91705023274d9d6fa49209279b4e5cf578"
+    },
+    "swd/Schubert_D911-08_HU33/2": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "b265fd4c7b22c34fd6631cc7d1116317b75110b683cfbf93c3c6dffb714678b6"
+    },
+    "swd/Schubert_D911-08_HU33/3": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "d85d09561cda043b355468654443d82e4289e4196d3d8154fd5928d5f6a523e9"
+    },
+    "swd/Schubert_D911-08_HU33/4": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "e6449013ee74ef672be411ffb418958b54fb9f22fe83820e618db411c4055cc7"
+    },
+    "swd/Schubert_D911-08_HU33/0": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "b03009291b8fc2993b13f7b183da30282a2ee72101e011513e198c8a50417a4d"
+    },
+    "swd/Schubert_D911-08_SC06/1": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "a7f2eca62b3ae72fb6cac22942f8f34124040960be1418865aff3fc491dd6355"
+    },
+    "swd/Schubert_D911-08_SC06/2": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "e766298cb6a78535cdf946694e19c11637307607e5eefddbeb315c5ed3a282d4"
+    },
+    "swd/Schubert_D911-08_SC06/0": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "a5fd8203e4ea87dc7fa3efa81fb1b620dfd5a6709114394b10328583fbf30d02"
+    },
+    "swd/Schubert_D911-10_HU33/0": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "15762136eadb882e7f771a85ef6433819c988f103bf0d03eda07ac818c9de2f9"
+    },
+    "swd/Schubert_D911-10_HU33/2": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "207d68d87ca4dc0b735f24bed387a5546195d31274ca33b411182b4d7befb57a"
+    },
+    "swd/Schubert_D911-10_SC06/0": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "09e196eec8fb40c466d39dd24fc61fee4f5ff2fbecdbf764400b789966fe4e82"
+    },
+    "swd/Schubert_D911-10_SC06/5": {
+      "waveform_hash_matches": false,
+      "feature_sha256": "b56f7bc1f851b4d0978e071268fa676c10dd2b34e279abad4c8596de6243a85e"
+    }
+  },
+  "models": {
+    "strict": {
+      "state_sha256": "43013fd9fed02b85ed6edb8d7144c355413619e70af07e1cc69f3e7bedcd7505",
+      "unchanged": true,
+      "common_strict_prefix": {
+        "guitarset": {
+          "crops": 12,
+          "tokens": 162,
+          "ce": 2.247757244186855,
+          "groups": {
+            "initial_time": {
+              "tokens": 12,
+              "ce_sum": 0.03258367395028472,
+              "grammar_correct": 12,
+              "ce": 0.0027153061625237265,
+              "grammar_accuracy": 1.0
+            },
+            "root": {
+              "tokens": 50,
+              "ce_sum": 82.63641741871834,
+              "grammar_correct": 21,
+              "ce": 1.6527283483743667,
+              "grammar_accuracy": 0.42
+            },
+            "quality": {
+              "tokens": 50,
+              "ce_sum": 72.09932436631061,
+              "grammar_correct": 31,
+              "ce": 1.4419864873262123,
+              "grammar_accuracy": 0.62
+            },
+            "next_time": {
+              "tokens": 38,
+              "ce_sum": 187.21632635593414,
+              "grammar_correct": 4,
+              "ce": 4.926745430419319,
+              "grammar_accuracy": 0.10526315789473684
+            },
+            "eos": {
+              "tokens": 12,
+              "ce_sum": 22.15202174335718,
+              "grammar_correct": 11,
+              "ce": 1.8460018119464319,
+              "grammar_accuracy": 0.9166666666666666
+            }
+          },
+          "extras": {
+            "first_known_root": {
+              "tokens": 6,
+              "correct": 1,
+              "predicted_special_root": 4
+            },
+            "continuation": {
+              "tokens": 38,
+              "premature_eos_top1": 22,
+              "eos_probability_sum": 5.801020086815697,
+              "continuation_mass_exceeds_eos": 36
+            },
+            "later_special_root": {
+              "tokens": 18,
+              "correct": 8,
+              "predicted_special_root": 8
+            },
+            "later_known_root": {
+              "tokens": 20,
+              "correct": 6,
+              "predicted_special_root": 7
+            },
+            "first_special_root": {
+              "tokens": 6,
+              "correct": 6,
+              "predicted_special_root": 6
+            }
+          },
+          "replay": {
+            "first_root_replay_checked": 12,
+            "first_root_replay_mismatches": 0
+          }
+        },
+        "swd": {
+          "crops": 12,
+          "tokens": 621,
+          "ce": 2.796799877382539,
+          "groups": {
+            "initial_time": {
+              "tokens": 12,
+              "ce_sum": 0.05060173012316227,
+              "grammar_correct": 12,
+              "ce": 0.004216810843596856,
+              "grammar_accuracy": 1.0
+            },
+            "root": {
+              "tokens": 203,
+              "ce_sum": 371.275183185935,
+              "grammar_correct": 79,
+              "ce": 1.828941789093276,
+              "grammar_accuracy": 0.3891625615763547
+            },
+            "quality": {
+              "tokens": 203,
+              "ce_sum": 270.02859127521515,
+              "grammar_correct": 100,
+              "ce": 1.3301901048040154,
+              "grammar_accuracy": 0.49261083743842365
+            },
+            "next_time": {
+              "tokens": 191,
+              "ce_sum": 1072.0234348773956,
+              "grammar_correct": 0,
+              "ce": 5.6126881407193485,
+              "grammar_accuracy": 0.0
+            },
+            "eos": {
+              "tokens": 12,
+              "ce_sum": 23.434912785887718,
+              "grammar_correct": 11,
+              "ce": 1.9529093988239765,
+              "grammar_accuracy": 0.9166666666666666
+            }
+          },
+          "extras": {
+            "first_known_root": {
+              "tokens": 6,
+              "correct": 4,
+              "predicted_special_root": 0
+            },
+            "continuation": {
+              "tokens": 191,
+              "premature_eos_top1": 103,
+              "eos_probability_sum": 43.104244857611775,
+              "continuation_mass_exceeds_eos": 152
+            },
+            "later_known_root": {
+              "tokens": 186,
+              "correct": 73,
+              "predicted_special_root": 12
+            },
+            "later_special_root": {
+              "tokens": 5,
+              "correct": 1,
+              "predicted_special_root": 1
+            },
+            "first_special_root": {
+              "tokens": 6,
+              "correct": 1,
+              "predicted_special_root": 1
+            }
+          },
+          "replay": {
+            "first_root_replay_checked": 12,
+            "first_root_replay_mismatches": 0
+          }
+        }
+      }
+    },
+    "backoff": {
+      "state_sha256": "d9daf205bb776461113fe1e66a09bc85d57e4acfdc40f5dcc2b837d7155cf53f",
+      "unchanged": true,
+      "common_strict_prefix": {
+        "guitarset": {
+          "crops": 12,
+          "tokens": 162,
+          "ce": 2.30425444979761,
+          "groups": {
+            "initial_time": {
+              "tokens": 12,
+              "ce_sum": 0.04171312670223415,
+              "grammar_correct": 12,
+              "ce": 0.003476093891852846,
+              "grammar_accuracy": 1.0
+            },
+            "root": {
+              "tokens": 50,
+              "ce_sum": 100.10483491420746,
+              "grammar_correct": 15,
+              "ce": 2.002096698284149,
+              "grammar_accuracy": 0.3
+            },
+            "quality": {
+              "tokens": 50,
+              "ce_sum": 67.77400117064826,
+              "grammar_correct": 26,
+              "ce": 1.3554800234129651,
+              "grammar_accuracy": 0.52
+            },
+            "next_time": {
+              "tokens": 38,
+              "ce_sum": 179.59260284900665,
+              "grammar_correct": 4,
+              "ce": 4.726121127605438,
+              "grammar_accuracy": 0.10526315789473684
+            },
+            "eos": {
+              "tokens": 12,
+              "ce_sum": 25.776068806648254,
+              "grammar_correct": 10,
+              "ce": 2.1480057338873544,
+              "grammar_accuracy": 0.8333333333333334
+            }
+          },
+          "extras": {
+            "first_known_root": {
+              "tokens": 6,
+              "correct": 4,
+              "predicted_special_root": 1
+            },
+            "continuation": {
+              "tokens": 38,
+              "premature_eos_top1": 18,
+              "eos_probability_sum": 4.4000009140363545,
+              "continuation_mass_exceeds_eos": 36
+            },
+            "later_special_root": {
+              "tokens": 18,
+              "correct": 0,
+              "predicted_special_root": 0
+            },
+            "later_known_root": {
+              "tokens": 20,
+              "correct": 9,
+              "predicted_special_root": 2
+            },
+            "first_special_root": {
+              "tokens": 6,
+              "correct": 2,
+              "predicted_special_root": 2
+            }
+          },
+          "replay": {
+            "first_root_replay_checked": 12,
+            "first_root_replay_mismatches": 0
+          }
+        },
+        "swd": {
+          "crops": 12,
+          "tokens": 621,
+          "ce": 2.8120991067084273,
+          "groups": {
+            "initial_time": {
+              "tokens": 12,
+              "ce_sum": 0.05765427742153406,
+              "grammar_correct": 12,
+              "ce": 0.004804523118461172,
+              "grammar_accuracy": 1.0
+            },
+            "root": {
+              "tokens": 203,
+              "ce_sum": 376.2680707424879,
+              "grammar_correct": 85,
+              "ce": 1.85353729429797,
+              "grammar_accuracy": 0.4187192118226601
+            },
+            "quality": {
+              "tokens": 203,
+              "ce_sum": 271.2922755784821,
+              "grammar_correct": 100,
+              "ce": 1.3364151506329167,
+              "grammar_accuracy": 0.49261083743842365
+            },
+            "next_time": {
+              "tokens": 191,
+              "ce_sum": 1075.1988673210144,
+              "grammar_correct": 0,
+              "ce": 5.62931344147128,
+              "grammar_accuracy": 0.0
+            },
+            "eos": {
+              "tokens": 12,
+              "ce_sum": 23.496677346527576,
+              "grammar_correct": 10,
+              "ce": 1.9580564455439646,
+              "grammar_accuracy": 0.8333333333333334
+            }
+          },
+          "extras": {
+            "first_known_root": {
+              "tokens": 6,
+              "correct": 4,
+              "predicted_special_root": 0
+            },
+            "continuation": {
+              "tokens": 191,
+              "premature_eos_top1": 101,
+              "eos_probability_sum": 43.75496009555718,
+              "continuation_mass_exceeds_eos": 151
+            },
+            "later_known_root": {
+              "tokens": 186,
+              "correct": 78,
+              "predicted_special_root": 4
+            },
+            "later_special_root": {
+              "tokens": 5,
+              "correct": 1,
+              "predicted_special_root": 1
+            },
+            "first_special_root": {
+              "tokens": 6,
+              "correct": 2,
+              "predicted_special_root": 2
+            }
+          },
+          "replay": {
+            "first_root_replay_checked": 12,
+            "first_root_replay_mismatches": 0
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "guitarset": {
+      "continuation_positions": 38,
+      "counts": {
+        "neither_eos": 16,
+        "after_non_X/neither_eos": 11,
+        "after_X/neither_eos": 5,
+        "both_eos": 18,
+        "after_X/both_eos": 7,
+        "after_non_X/both_eos": 11,
+        "strict_only_eos": 4,
+        "after_non_X/strict_only_eos": 2,
+        "after_X/strict_only_eos": 2
+      },
+      "positions": {
+        "05_BN3-119-G_comp/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN3-119-G_comp/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "05_BN3-119-G_comp/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN3-119-G_comp/0/12": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": true
+          }
+        },
+        "05_BN3-119-G_comp/0/15": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_BN3-119-G_comp/1/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN3-119-G_comp/1/6": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": true
+          }
+        },
+        "05_BN3-119-G_comp/1/9": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_BN3-119-G_solo/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN3-119-G_solo/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "05_BN3-119-G_solo/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN3-119-G_solo/0/12": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": true
+          }
+        },
+        "05_BN3-119-G_solo/0/15": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_BN3-119-G_solo/1/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN3-119-G_solo/1/6": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": true
+          }
+        },
+        "05_BN3-119-G_solo/1/9": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_Funk1-114-Ab_comp/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_Funk1-114-Ab_comp/0/6": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": true
+          }
+        },
+        "05_Funk1-114-Ab_comp/0/9": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_Funk1-114-Ab_comp/0/12": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_Funk1-114-Ab_comp/0/15": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_Funk1-114-Ab_solo/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_Funk1-114-Ab_solo/0/6": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": true
+          }
+        },
+        "05_Funk1-114-Ab_solo/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_Funk1-114-Ab_solo/0/12": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_Funk1-114-Ab_solo/0/15": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_BN1-129-Eb_comp/0/3": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "05_BN1-129-Eb_comp/0/6": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_BN1-129-Eb_solo/0/3": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "05_BN1-129-Eb_solo/0/6": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "05_BN2-131-B_comp/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "05_BN2-131-B_comp/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN2-131-B_comp/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "05_BN2-131-B_comp/0/12": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN2-131-B_solo/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "05_BN2-131-B_solo/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN2-131-B_solo/0/9": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": true
+          }
+        },
+        "05_BN2-131-B_solo/0/12": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        }
+      }
+    },
+    "swd": {
+      "continuation_positions": 191,
+      "counts": {
+        "neither_eos": 88,
+        "after_non_X/neither_eos": 80,
+        "both_eos": 101,
+        "after_non_X/both_eos": 99,
+        "after_X/both_eos": 2,
+        "after_X/neither_eos": 8,
+        "strict_only_eos": 2,
+        "after_non_X/strict_only_eos": 2
+      },
+      "positions": {
+        "Schubert_D911-08_HU33/1/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/24": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/27": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/30": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/36": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/39": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/42": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/45": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/1/48": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/24": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/27": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/30": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/36": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/39": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/42": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/2/45": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/24": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/27": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/30": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/36": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/39": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/42": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/45": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/48": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/51": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/54": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/57": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-08_HU33/3/60": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/3/63": {
+          "strict": {
+            "eos": true,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-08_HU33/4/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/18": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/21": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/24": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/27": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/30": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/36": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/39": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/42": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/45": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/48": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/51": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/54": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/57": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/60": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/63": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/66": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/69": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/72": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/75": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/78": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/4/81": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/24": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/27": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/30": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/36": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/39": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/42": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/45": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/48": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/1/51": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/24": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/27": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/30": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/36": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/39": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/42": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/45": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/48": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/51": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/54": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/2/57": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-08_HU33/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/24": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/27": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/30": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/36": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/39": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/42": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/45": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/48": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/51": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/54": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/57": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/60": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/63": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-08_SC06/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/24": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/27": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/30": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/36": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/39": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/42": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/45": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/48": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/51": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/54": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/57": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/60": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-10_HU33/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/24": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/27": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/30": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/0/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/2/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-10_HU33/2/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/2/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-10_HU33/2/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/2/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_HU33/2/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-10_SC06/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/24": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/27": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/30": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/33": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/0/36": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/5/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-10_SC06/5/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/5/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-10_SC06/5/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/5/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-10_SC06/5/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        }
+      }
+    }
+  },
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "feature_files_sha256": {
+    "runs/b15-common-prefix-probe/guitarset.npz": "4414b6d46175c3957ce71b2a876e2c76096b83d56cf59f556f0bc12739c0ab44",
+    "runs/b15-common-prefix-probe/swd.npz": "a15437cffe32bfbd1b4965129db381b15c38e41c8171597996f4a48be5c2244d"
+  },
+  "limitations": [
+    "Bounded stratified development sample, not complete-corpus evidence or an unbiased corpus-rate estimate.",
+    "Strict X prefixes can be uncommon under backoff's native supervision; conditional results are not free-running accuracy.",
+    "Audio/FFT/runtime bytes may differ from Kaggle; same local feature arrays are used for both checkpoints."
+  ]
+}
