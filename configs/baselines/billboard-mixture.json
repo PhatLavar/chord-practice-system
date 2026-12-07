@@ -1,0 +1,48 @@
+{
+  "protocol": "b5-three-corpus-nnls1-v1",
+  "mixture_config": "configs/baselines/mixture.json",
+  "admission_config": "configs/baselines/billboard-admission.json",
+  "seed": 20261119,
+  "cache_root": "data/processed/whole-record-nnls1",
+  "tools_root": "runs/external/nnls-billboard",
+  "arms": {
+    "control": {
+      "sources": [
+        "guitarset",
+        "swd"
+      ],
+      "proportions": {
+        "guitarset": 1,
+        "swd": 1
+      },
+      "budget_multiplier": 1
+    },
+    "billboard": {
+      "sources": [
+        "guitarset",
+        "swd",
+        "billboard"
+      ],
+      "proportions": {
+        "guitarset": 1,
+        "swd": 1,
+        "billboard": 2
+      },
+      "budget_multiplier": 1
+    }
+  },
+  "selection_sources": [
+    "guitarset",
+    "swd"
+  ],
+  "normalization_sources": [
+    "guitarset",
+    "swd"
+  ],
+  "scope": "Four fresh fixed-budget controls; whole-record rollon-1 NNLS; Billboard development is secondary only. Fixed examples/updates reallocates old-source exposure. No new architecture/loss, hidden/test labels, augmentation or student.",
+  "split_sha256_lf": {
+    "splits/guitarset-player-v1.csv": "05766ef46700310d94e77539b947ef5c024ab4a90d20853d69afe6a8cb7dcd36",
+    "splits/swd-composition-v1.csv": "f5ec3fd326d708fcd90581a11260c6d9c8378588f6417f76b76dc479bca90558",
+    "splits/billboard-v1.csv": "b5015fb99982eb7fef3705faa5328c6dd49347fdcc31704fae13b71d8f36e0f0"
+  }
+}

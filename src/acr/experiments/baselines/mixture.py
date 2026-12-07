@@ -87,22 +87,31 @@ def learning_rate(initial, update, base_budget):
 
 
 class SourceSampler:
-    def __init__(self, sizes, allowed, seed):
+    def __init__(self, sizes, allowed, seed, proportions=None):
         self.sizes, self.allowed = sizes, allowed
         if not allowed or any(sizes[c] < 1 for c in allowed):
             raise ValueError("Missing source training examples")
-        self.rng = {c: np.random.default_rng(seed + i) for i, c in enumerate(CORPORA)}
+        self.weights = {c: 1 for c in allowed} if proportions is None else proportions
+        if set(self.weights) != set(allowed) or any(
+            type(v) is not int or v < 1 for v in self.weights.values()
+        ):
+            raise ValueError("Expected positive integer source proportions")
+        self.rng = {c: np.random.default_rng(seed + i) for i, c in enumerate(sizes)}
 
     def draw(self, size):
-        if size % len(self.allowed):
-            raise ValueError("Mixed global batch must divide equally between sources")
+        total = sum(self.weights.values())
+        if size % total:
+            raise ValueError("Mixed global batch must divide equally into source-proportion cycles")
         # Interleaving keeps partial microbatches from becoming source-specific by accident.
         indices = {
-            c: self.rng[c].integers(self.sizes[c], size=size // len(self.allowed))
+            c: iter(self.rng[c].integers(self.sizes[c], size=size * self.weights[c] // total))
             for c in self.allowed
         }
         return [
-            (c, int(indices[c][i])) for i in range(size // len(self.allowed)) for c in self.allowed
+            (c, int(next(indices[c])))
+            for _ in range(size // total)
+            for c in self.allowed
+            for _ in range(self.weights[c])
         ]
 
 
@@ -158,12 +167,16 @@ def recognize(model, data, family, device, output, max_tokens):
     output.mkdir()
     result = {}
     with observation(model, device):
-        for corpus in CORPORA:
+        for corpus in data["validation"]:
             if family == "btc":
                 destination = output / corpus
                 destination.mkdir()
                 result[corpus] = frame_evaluate(
-                    model, data["validation"][corpus], data["references"][corpus], destination
+                    model,
+                    data["validation"][corpus],
+                    data["references"][corpus],
+                    destination,
+                    **({"save_logits": False} if data.get("save_frame_logits") is False else {}),
                 )
             else:
                 # Retain every audio crop but remove reference token context from decoding.
@@ -207,7 +220,7 @@ def experiment_identity(plan, family, arm, device, smoke, settings):
                 f: digest(Path(plan["sources"][c][f + "_cache"]) / "metadata.json")
                 for f in ("btc", "ted")
             }
-            for c in CORPORA
+            for c in plan["sources"]
         },
         torch=torch.__version__,
         numpy=np.__version__,
@@ -257,17 +270,26 @@ def run(
     expected = experiment_identity(plan, family, arm, device, smoke, settings)
     if recognition_selection is not None:
         expected["recognition_selection"] = recognition_selection.plan
-    data = load_inputs(plan, family, arm, smoke)
+    data = (
+        load_inputs(plan, family, arm, smoke)
+        if frontend is None
+        else frontend.load_inputs(plan, family, arm, smoke)
+    )
     if frontend is not None:
         cfg, data, frontend_identity = frontend.configure(plan, family, cfg, data, smoke)
         expected["frontend"] = frontend_identity
     pools = (
-        {c: Windows(data["train"][c], 108, 0) for c in CORPORA}
+        {c: Windows(data["train"][c], 108, 0) for c in data["train"]}
         if family == "btc"
         else data["train"]
     )
     allowed = plan["arms"][arm]["sources"]
-    sampler = SourceSampler({c: len(pools[c]) for c in CORPORA}, allowed, plan["seed"])
+    sampler = SourceSampler(
+        {c: len(pools[c]) for c in pools},
+        allowed,
+        plan["seed"],
+        plan["arms"][arm].get("proportions"),
+    )
 
     profile_record = None
     if stage == "train":
@@ -315,11 +337,7 @@ def run(
                     c: max(range(len(pools[c])), key=lambda i: len(pools[c][i]["tokens"]))
                     for c in allowed
                 }
-                draws = [
-                    (c, longest[c])
-                    for _ in range(settings["global_batch"] // len(allowed))
-                    for c in allowed
-                ]
+                draws = [(c, longest[c]) for c, _ in sampler.draw(settings["global_batch"])]
             else:
                 draws = sampler.draw(settings["global_batch"])
             record["profile"] = train_step(
@@ -335,8 +353,8 @@ def run(
         elif stage == "train":
             record["profile_manifest_sha256"] = digest(profile / "run.json")
             history, best, best_step = [], None, 0
-            exposure = {c: dict(examples=0, supervised_units=0, unique_examples=0) for c in CORPORA}
-            seen = {c: set() for c in CORPORA}
+            exposure = {c: dict(examples=0, supervised_units=0, unique_examples=0) for c in pools}
+            seen = {c: set() for c in pools}
             sampled_hash = hashlib.sha256()
             loss_sum = units = 0
             for step in range(1, settings["updates"] + 1):
@@ -444,7 +462,7 @@ def run(
                                 r["tokens"] is not None for r in data["validation"][c]
                             ),
                         )
-                        for c in CORPORA
+                        for c in data["validation"]
                     }
                     if family == "ted"
                     else None

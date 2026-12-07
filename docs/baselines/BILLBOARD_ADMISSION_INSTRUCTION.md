@@ -1,5 +1,7 @@
 # B5: Billboard admission and a common NNLS frontend for F/E
 
+Follow-up: [b13 common-chroma training setup](BILLBOARD_MIXTURE_INSTRUCTION.md) is now implemented and locally checked. The initial admission counts below remain a historical snapshot; stable relative crop duration corrects floating-point eligibility errors in the new runtime. See the new instructions for current counts, cache readiness and pending GPU execution.
+
 [Tiếng Việt](BILLBOARD_ADMISSION_INSTRUCTION-VIE.md) · [Admission plan](../../configs/baselines/billboard-admission.json)
 
 ## Status and scope — 7 December 2026

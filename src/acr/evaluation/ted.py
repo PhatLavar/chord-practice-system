@@ -37,18 +37,34 @@ def evaluate(model, features, index, references, device, output, max_tokens=512)
         intervals, labels = [], []
         for row in sorted((r for r in index if r["recording"] == rid), key=lambda r: r["start"]):
             # Inference deliberately reads audio geometry, not target tokens or gold boundaries.
+            observed = row.get("observed_duration", row["duration"])
+            if not 0 <= observed <= row["duration"]:
+                raise ValueError("Invalid observed crop duration")
             x = (
-                torch.from_numpy(np.array(features[row["feature"]], copy=True))
-                .unsqueeze(0)
-                .to(device)
+                (
+                    torch.from_numpy(np.array(features[row["feature"]], copy=True))
+                    .unsqueeze(0)
+                    .to(device)
+                )
+                if observed > 0
+                else None
             )
-            generated = greedy_tokens(
-                model, x, row["duration"], max_tokens=max_tokens, vocabulary_size=289
+            generated = (
+                greedy_tokens(model, x, observed, max_tokens=max_tokens, vocabulary_size=289)
+                if observed > 0
+                else dict(tokens=[], forced_stop=False)
             )
-            decoded = decode_events(generated["tokens"], row["duration"], vocabulary_size=289)
+            decoded = (
+                decode_events(generated["tokens"], observed, vocabulary_size=289)
+                if observed > 0
+                else []
+            )
             for start, end, label in decoded:
                 intervals.append([row["start"] + start, row["start"] + end])
                 labels.append("X" if label < 0 else chord_label(label))
+            if observed < row["duration"]:
+                intervals.append([row["start"] + observed, row["start"] + row["duration"]])
+                labels.append("X")
             predictions.append(
                 dict(
                     recording=rid,
@@ -56,6 +72,11 @@ def evaluate(model, features, index, references, device, output, max_tokens=512)
                     start=row["start"],
                     duration=row["duration"],
                     **generated,
+                    **(
+                        {"observed_duration": observed, "coverage_only": observed == 0}
+                        if "observed_duration" in row
+                        else {}
+                    ),
                 )
             )
         estimated, est_labels = merge_timeline(intervals, labels)

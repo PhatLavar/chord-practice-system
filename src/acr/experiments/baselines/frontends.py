@@ -82,6 +82,11 @@ class Frontend:
             Path(self.plan["chroma_cache_root"]) / ("smoke" if smoke else "full") / corpus / family
         )
 
+    def load_inputs(self, base, family, arm, smoke):
+        from acr.data.multicorpus import load_inputs
+
+        return load_inputs(base, family, arm, smoke)
+
     def configure(self, base, family, cfg, data, smoke):
         metadata = {}
         if self.condition == "chroma":

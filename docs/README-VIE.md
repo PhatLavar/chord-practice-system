@@ -1,6 +1,6 @@
 # Chord Practice System
 
-Bước chuẩn bị hiện tại là [B5 audit Billboard cho F/E](baselines/BILLBOARD_ADMISSION_INSTRUCTION-VIE.md): đã kiểm tra 367/110 đại diện train có nhãn/validation và probe recipe NNLS. Hướng mới dùng rollon 1, trích xuất cả bản thu; chưa tạo full cache mới hay train. Chưa cần thao tác Kaggle cho bước audit local này.
+Notebook Kaggle tiếp theo là [b13: đối chứng thêm Billboard cho F/E](../notebooks/baselines/b13_billboard_chroma_fe.ipynb), kèm [hướng dẫn](baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md). Full cache chung và bốn CPU smoke hai update đã được kiểm tra local; bốn lượt GPU đầy đủ với seed 20261119 còn chờ. Control mới cùng dùng whole-record rollon 1 và normalization từ control train.
 
 [B4 xác nhận frontend đã kiểm chứng](baselines/FRONTEND_REPEAT_INSTRUCTION-VIE.md#kết-quả-gpu-đã-kiểm-chứng--7122026), chạy bằng [b12](../notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb), kết hợp seed lịch sử 20261119 với hai seed mới. Mean Tetrads selected của F tăng +2,70/+6,36 điểm trên GuitarSet/SWD, tăng 3/3 seed ở mỗi corpus. E tăng mean +1,64/+0,99 điểm nhưng chỉ tăng ở 2/3 seed mỗi corpus và còn yếu. Đây là kết quả mixture trên development validation đã dùng nhiều lần; chưa thêm corpus hay làm student.
 

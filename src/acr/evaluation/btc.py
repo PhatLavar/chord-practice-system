@@ -15,7 +15,7 @@ from acr.vocabulary import QUALITIES, chord_label
 
 
 @torch.no_grad()
-def evaluate(model, songs, references, output=None):
+def evaluate(model, songs, references, output=None, *, save_logits=True):
     model.eval()
     totals, per_song, rows = {}, {}, []
     quality = defaultdict(lambda: dict(events=0, correct=0, predicted=0))
@@ -34,7 +34,13 @@ def evaluate(model, songs, references, output=None):
 
         ids = logits.argmax(0)
         labels = btc_symbols(ids)
-        estimated = np.stack([times, np.r_[times[1:], duration]], axis=1)
+        coverage = song.get("coverage_end", duration)
+        if not times[-1] < coverage <= duration:
+            raise ValueError("Invalid feature coverage endpoint")
+        estimated = np.stack([times, np.r_[times[1:], coverage]], axis=1)
+        if coverage < duration:
+            estimated = np.vstack((estimated, [coverage, duration]))
+            labels = [*labels, "X"]
         result = score(reference_intervals, reference_labels, estimated, labels)
         per_song[recording] = result
         for name, values in result["metrics"].items():
@@ -88,11 +94,12 @@ def evaluate(model, songs, references, output=None):
         if output:
             np.savez_compressed(
                 output / (recording + ".npz"),
-                btc_logits=logits.numpy(),
+                **({"btc_logits": logits.numpy()} if save_logits else {}),
                 btc_prediction=ids.numpy(),
                 prediction=btc_to_project(ids).numpy(),
                 times=times,
                 reference=song["y"],
+                **({"coverage_end": np.float64(coverage)} if "coverage_end" in song else {}),
             )
             (output / (recording + ".lab")).write_text(
                 "".join(f"{a:.17g} {b:.17g} {label}\n" for (a, b), label in zip(estimated, labels)),

@@ -1,5 +1,7 @@
 # B5: audit Billboard và thống nhất NNLS cho F/E
 
+Cập nhật: [setup b13 chroma chung](BILLBOARD_MIXTURE_INSTRUCTION-VIE.md) đã triển khai và kiểm tra local. Số crop admission bên dưới giữ làm snapshot lịch sử; geometry tương đối ổn định sửa lỗi eligibility do số thực trong runtime mới. Xem hướng dẫn mới để biết số hiện tại, cache và trạng thái GPU còn chờ.
+
 [English](BILLBOARD_ADMISSION_INSTRUCTION.md) · [Config audit](../../configs/baselines/billboard-admission.json)
 
 ## Trạng thái — 7/12/2026
