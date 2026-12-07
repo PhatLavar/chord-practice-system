@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-07",
+  "status": "fixed; fresh-checkout suite passed",
+  "base_revision": "3ba48b9b02f7f02ca7a7753d3520e256b72ccf19",
+  "cause": "ZIP fixture required ignored runs/ parent, absent in fresh Kaggle clone.",
+  "fix": "Create fixture TemporaryDirectory under the existing project root instead.",
+  "scope": "Test-only correction; model, frontend, cache identity, training protocol and notebook cells unchanged.",
+  "verification": {
+    "checkout": "git archive of base revision with patched test overlaid",
+    "runs_absent_before_reproduction": true,
+    "runs_absent_before_full_suite": true,
+    "raw_audio_and_feature_caches_absent": true,
+    "before": {
+      "tests": 9,
+      "errors": 1,
+      "expected_error": "FileNotFoundError from missing runs/ parent",
+      "log": "runs/b13-clean-checkout-before.log",
+      "log_sha256": "1b90ee415448b6f09efc19569aa320a5507d9b2a7e290d0196f0238ea80c6902"
+    },
+    "after": {
+      "tests": 184,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "command": "python -m unittest discover -s tests",
+      "log": "runs/b13-clean-checkout-after.log",
+      "log_sha256": "c7e51fbe2b29b173c0931cfc17428195d87e45dbcf079a40f2d45d0582407688"
+    },
+    "patched_test_sha256": "c38464ec31e3e75004d58925a7f844485d4b67a6aa12737a5fe241c64e50464a"
+  },
+  "recovery": "Rerun first b13 code cell; its git pull fetches the correction before tests. Training had not started in supplied failure.",
+  "limitations": [
+    "Verification used local Windows CPU dependencies; the supplied Kaggle Linux log established the same missing-parent failure.",
+    "No full Kaggle GPU training or accuracy conclusion."
+  ],
+  "static": {
+    "notebooks": 30,
+    "configs": 40,
+    "local_links": 783,
+    "code_cells_compile": true
+  }
+}

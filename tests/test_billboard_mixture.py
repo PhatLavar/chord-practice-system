@@ -65,10 +65,10 @@ class BillboardMixtureTests(unittest.TestCase):
                 self.assertEqual("--profile" in command, command in trained)
 
     def test_export_separates_four_selected_weights_and_seals_review_files(self):
-        runs = Path("runs").resolve()
-        with tempfile.TemporaryDirectory(prefix="b5-export-test-", dir=runs) as directory:
+        project = Path.cwd().resolve()
+        with tempfile.TemporaryDirectory(prefix="b5-export-test-", dir=project) as directory:
             root = Path(directory).resolve()
-            self.assertTrue(root.is_relative_to(runs))
+            self.assertTrue(root.is_relative_to(project))
             plan = deepcopy(billboard.load_plan(billboard.PLAN))
             plan["cache_root"] = (root / "cache").relative_to(Path.cwd()).as_posix()
             experiment = root / "experiment"
