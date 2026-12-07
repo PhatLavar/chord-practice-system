@@ -2,7 +2,7 @@
 
 [Tiếng Việt](E_TARGET_POLICY_PLAN-VIE.md) · [B14 result](E_AUGMENTATION_INSTRUCTION.md#verified-b14-gpu-result--7-december-2026) · [Machine-readable audit](../../reports/baselines/e-augmentation/target-policy-audit.json)
 
-Status, 7 December 2026: **read-only audit complete; experiment design only**. No production mapper, cache, training configuration, checkpoint, notebook or annotation is changed. No new GPU run is ready or scheduled.
+Status, 7 December 2026: **implemented and locally checked; full Kaggle GPU execution pending**. Use [notebook B15](../../notebooks/baselines/b15_e_target_policy.ipynb). The strict/backoff adapter is isolated from historical notebooks and original annotations.
 
 ## What the evidence establishes
 
@@ -70,3 +70,15 @@ python tools/audit_e_target_policy.py
 ```
 
 The completed report is protected against overwrite; preserve it before rerunning. Run without Python `-O`. The audit establishes mapping/exposure feasibility, not trainability or accuracy.
+
+## Running B15 on Kaggle
+
+Import `b15_e_target_policy.ipynb`, enable Internet and GPU T4, and run every cell in order. Setup pulls main and activates `acr` in the live kernel. It downloads the same pinned source audio/author model/NNLS tools as B14. Preparation reuses B14 sealed banks only when identity matches; otherwise it fails rather than silently mixing versions. A fresh session rebuilds those banks. This currently also prepares the unused augmented/CQT views; B15 training reads only original chroma views. That costs preprocessing time, not additional training exposure.
+
+Two isolated CPU profiles/two-update smokes precede the two fresh GPU profiles/runs. Full runs use 1,800 updates each, no early stopping and one seed. Recognition retains all original development crops; policy-specific CE uses the common eligible crop IDs. The B14 configuration file supplies the fixed frontend recipe, while the separate runner records protocol `b6-e-target-policy-paired-v1`, target policy, training target summary and train/selection slots in run identity. No old trained B14 control substitutes for this pair.
+
+Download both `b6-e-target-policy-seed20261119-results.zip` and `b6-e-target-policy-seed20261119-results-checkpoints.zip` into `runs/imports/`. Results contain selected/terminal predictions, original references, source/feature metadata snapshots, exposure/history and selected CPU diagnostics in the summaries. The other ZIP contains exactly two selected full checkpoints; feature arrays/raw audio/terminal weights are excluded. Export refuses an existing destination or input snapshot; preserve failed/partial output and use a fresh run tag rather than overwriting it. No optimizer resume is supplied.
+
+[Local setup evidence](../../reports/baselines/e-augmentation/target-policy-setup.json) binds the source used for real-model CPU smoke and exhaustive original-reference pairing. Four focused tests cover supported-label preservation, gaps, common-eligibility masking and ZIP manifest/checkpoint separation. Static checks compile notebook cells and resolve CLI/doc paths. Full GPU results remain unmeasured locally. Diagnostics currently use each policy's own target events: continuation denominators differ and do not constitute the proposed common-raw-boundary comparison. Keep that limitation when interpreting EOS; detailed raw-reference recognition remains primary.
+
+Final local regression gate: **198 tests pass**, with static checks for 32 notebooks.

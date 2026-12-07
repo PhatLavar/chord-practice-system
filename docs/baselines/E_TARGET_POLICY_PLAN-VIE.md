@@ -2,7 +2,7 @@
 
 [English](E_TARGET_POLICY_PLAN.md) · [Kết quả B14](E_AUGMENTATION_INSTRUCTION-VIE.md#kết-quả-b14-đã-kiểm-chứng--7122026) · [Audit dạng JSON](../../reports/baselines/e-augmentation/target-policy-audit.json)
 
-Trạng thái ngày 7/12/2026: **đã kiểm tra chỉ đọc; thí nghiệm vẫn là thiết kế**. Chưa đổi mapper/cache/config train/checkpoint/notebook/annotation, chưa chuẩn bị hoặc lên lịch job GPU mới.
+Trạng thái ngày 7/12/2026: **đã triển khai và kiểm tra local; chờ chạy GPU Kaggle đầy đủ**. Dùng [notebook B15](../../notebooks/baselines/b15_e_target_policy.ipynb). Adapter strict/backoff dùng riêng, không sửa annotation gốc hoặc policy của notebook lịch sử.
 
 ## Đã xác nhận điều gì?
 
@@ -70,3 +70,15 @@ python tools/audit_e_target_policy.py
 ```
 
 Report hoàn tất được bảo vệ khỏi ghi đè; giữ lại trước khi chạy lại. Không dùng Python `-O`. Audit xác nhận tính khả thi của mapping/exposure, chưa xác nhận model học tốt hoặc accuracy tăng.
+
+## Chạy B15 trên Kaggle
+
+Import `b15_e_target_policy.ipynb`, bật Internet và GPU T4, chạy lần lượt mọi cell. Cell setup pull main và activate `acr` trong kernel. Notebook tải đúng audio/source tác giả/NNLS đã pin như B14. Cache có sẵn chỉ reuse khi identity khớp; nếu khác sẽ báo lỗi. Phiên mới dựng lại bank B14. Hiện bước chuẩn bị còn tạo cả view augmented/CQT không dùng; train B15 chỉ đọc chroma gốc. Chi phí này thuộc preprocessing, không tăng exposure train.
+
+Hai CPU profile/smoke hai update chạy trước hai GPU profile/train mới. Mỗi lượt full chạy 1.800 updates, một seed, không early stopping. Recognition giữ đủ crop development gốc, CE từng policy xét cùng ID crop hợp lệ. Config B14 cung cấp recipe frontend; runner riêng lưu protocol `b6-e-target-policy-paired-v1`, policy, thống kê target và roster train/CE trong identity. Không dùng weights control B14 cũ thay cho đối chứng mới.
+
+Tải cả `b6-e-target-policy-seed20261119-results.zip` và `b6-e-target-policy-seed20261119-results-checkpoints.zip` vào `runs/imports/`. ZIP kết quả có dự đoán selected/terminal, reference gốc, snapshot source/metadata feature, history/exposure và diagnostic CPU selected trong summary. ZIP còn lại có đúng hai selected full checkpoint; không xuất feature array/audio/terminal weights. Export từ chối ghi đè archive hoặc input snapshot có sẵn; giữ output dở/lỗi và chọn run tag mới khi cần. Chưa có optimizer resume.
+
+[Bằng chứng local](../../reports/baselines/e-augmentation/target-policy-setup.json) gắn source với smoke model thật và kiểm tra toàn bộ reference gốc. Bốn test tập trung xét giữ nhãn hợp lệ, gap, mask chung và tách checkpoint/manifest ZIP. Static check biên dịch cell, kiểm CLI/link docs. Chưa có điểm GPU full local. Diagnostic hiện dùng event target riêng từng policy: mẫu số continuation khác nhau, chưa phải đối chiếu trên raw boundary chung đã đề xuất. Giữ giới hạn này khi đọc EOS; recognition theo detailed raw reference vẫn là metric chính.
+
+Kiểm tra local cuối: **198 tests qua**, static check cho 32 notebook.
