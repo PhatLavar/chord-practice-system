@@ -1,0 +1,37 @@
+# Teacher E: EOS/length review and proposed bounded decoding control
+
+[Tiếng Việt](E_EOS_REVIEW-VIE.md) · [B16 evidence](E_TARGET_POLICY_PLAN.md#verified-complete-b16-result--8-december-2026)
+
+Status, 8 December 2026: code/literature review and design only. No model, grammar, optimizer, dataset, checkpoint, decoder or notebook is changed by this review.
+
+## Code findings
+
+The inspected author files match commit `96f5d8c15eacff7da7f24eff61252393f205e5d6` and the hashes in [the source manifest](../../reports/baselines/ted-source.json). [Author decoder](https://github.com/KimLeekyung/ACR_seq2seq/blob/96f5d8c15eacff7da7f24eff61252393f205e5d6/full_train/model.py#L132) allows EOS in the time phase (after a quality, and initially after SOS), uses greedy argmax and enforces its maximum token length. It allows a repeated time token up to its repetition rule. It does not apply a minimum number of chords, EOS logit penalty or explicit duration-coverage loss. The [paper](https://arxiv.org/html/2604.24386v1), sections 2.1 and 3.1, describes autoregressive generation with EOS/length termination and masked highest-probability decoding. It does not establish an author EOS penalty recipe.
+
+Project [grammar](../../src/acr/data/event_tokens.py) requires initial time zero, strictly increasing onsets strictly inside the clip, complete root/quality triples and paired N/X root/quality. EOS is allowed only after a complete event; the [greedy decoder](../../src/acr/models/ted.py) also keeps a finite token cap. These restrictions differ from the public template and must remain explicit. There is no evidence here of EOS being forcibly emitted early by a token-ID/PAD mixup. This read-through is not an exhaustive equivalence proof of the two decoders.
+
+Author `full_train/modules.py` uses next-token cross entropy ignoring PAD. Project [token loss](../../src/acr/training/ted.py) also uses shifted next-token CE over the vocabulary, excluding PAD=288 in unknown-289 mode, with sum/global-nonpadding-token normalization for accumulated microbatches. SOS is context only; EOS contributes one target per admitted crop. Inference grammar is not a stop/continue loss. The author default mean CE and project accumulation are not evidence of identical complete optimization trajectories. Both B16 conditions selected the final 1,800-update state; longer-budget generalization is unknown, not automatically the next remedy.
+
+EOS closes the symbolic sequence: **the last chord holds until clip end**. A first event followed immediately by EOS can be correct for a sustained chord. The last onset need not approach 25.6 seconds. Requiring a late final onset, a minimum chord count from reference, or banning EOS until near clip end would force invented chord changes or leak labels. Clip duration itself is known input geometry, not evidence that another chord occurs.
+
+## Ranked hypotheses and limits
+
+1. **Competition between one stop token and many time tokens is plausible.** Under common gold prefixes, backoff chooses EOS at 190/502 GuitarSet and 326/750 SWD required continuations. Aggregate non-EOS probability exceeds EOS on 463/502 and 644/750 respectively. By count intersection, at least 151 GuitarSet and 220 SWD positions have both facts. Thus a low stop probability can still be the largest individual token; EOS top-1 does not mean stop probability exceeds 0.5. This is not calibrated confidence, and aggregate time mass can also be spread over incorrect onsets.
+2. **Model/supervision limitations remain.** Backoff improves shared-prefix continuation/root decisions, yet SWD Tetrads declines. Wrong roots/qualities/times cannot be fixed simply by delaying EOS. Greedy predicted prefixes also differ from gold-prefix probes.
+3. **Training length/stop modeling may matter, but is not isolated.** A different budget, stopping-specific loss or representation would need fresh matched controls. Finite cap termination alone does not explain errors observed under correct prefixes far before the cap.
+
+Relevant external work informs hypotheses, not ACR claims:
+
+- [Murray & Chiang, 2018, Correcting Length Bias in Neural Machine Translation](https://aclanthology.org/W18-6322/) investigates brevity bias and length rewards in translation decoding. It motivates controlled score adjustments, not an automatic choice of beam search or an ACR parameter.
+- [Newman et al., 2020, The EOS Decision and Length Extrapolation](https://arxiv.org/abs/2010.07174) examines EOS/length behavior in sequence models. Length extrapolation is not established as our failure mode: these clips have bounded, familiar durations.
+- [Kulikov et al., 2022, Characterizing and addressing the issue of oversmoothing in neural autoregressive sequence modeling](https://aclanthology.org/2022.aacl-main.82/) studies overly probable short outputs and a training regularizer in translation. This makes an EOS-sensitive training objective a later candidate, not an already validated ACR fix.
+
+## Recommended next experiment, not implemented
+
+Start with a **frozen-checkpoint EOS-logit screen** before a new training loss or architecture. Keep both B16 selected checkpoints, raw features, vocabulary, grammar, cap and evaluation unchanged. At legal continuation decisions only, score EOS as `logit(EOS) - alpha`, leave all time logits unchanged, and use a prespecified small grid **alpha = 0, 0.5, 1.0**. Zero is the exact greedy control. This is a project sensitivity test inspired by length-bias literature, not reproduction of a paper method. Do not select alpha separately for each song or using gold future events.
+
+First prove alpha=0 reproduces all saved sequences (explain numerical-runtime deviations before interpretation). Then report all three alphas for each checkpoint on both corpora, including selected raw-reference Root/MajMin/Triads/Tetrads, per-quality support/recall, segment counts, over/undersegmentation, predicted X, forced-cap frequency, time and memory. At correct strict prefixes also measure premature EOS and EOS recall at true terminal positions. Reduced early stops alone is not success: missing true stops, wrong onsets and fragmentation may increase. Keep output cap and only-EOS-legal cases unchanged. Original checkpoint selection and probabilities remain recorded; adjusted scores are not calibrated model probabilities.
+
+This is **inference**, not gradient training. All arms use reused development data and every screened setting must remain visible. A setting selected here is a development candidate requiring later confirmation; no benchmark/test or general teacher claim follows. Raw beam search is not the first control because expanding search can prefer shorter sequences under an uncorrected score. Dividing one-step logits by a positive temperature cannot change greedy ranking, and sequence-length normalization cannot be implemented as a common scalar on the same prefix's candidate logits.
+
+If no setting improves raw-reference recognition without unacceptable fragmentation/cap failures or corpus regressions, retain the negative result rather than extending the grid blindly. Only then design an EOS-aware training objective based on the cited work, with a fresh unmodified-loss control. No such code/notebook/run is added now. Any future Kaggle implementation must support the user's end-session workflow: restore verified selected ZIP checkpoints and rebuild/validate features, or explicitly include fresh training and label that provenance; it must not assume the old session persists.

@@ -573,3 +573,11 @@ Only two ZIP downloads are required: the results ZIP includes `full-common-prefi
 Selected states and recognition match historical B15 exactly. This is same-seed reproducibility plus new full conditional diagnosis, not an independent repeat seed. The +4.093/−0.961-point GuitarSet/SWD Tetrads tradeoff persists; no universal teacher or rare-chord promotion. Imported diagnostic hashes bind to revision 6139266, run manifests/checkpoints and original feature metadata. No local full forward/probability replay is claimed.
 
 Next proposed research: bounded stopping/length investigation grounded in author code/literature before new training. No stopping rule, label/architecture/data/student change starts in this review; no identical B16 rerun is needed.
+
+## 2026-12-08 — E EOS/length source and literature review
+
+[English review](E_EOS_REVIEW.md) and [Vietnamese companion](E_EOS_REVIEW-VIE.md) compare the pinned author decoder/CE with project grammar and B16 evidence. Author source hashes match; no clear EOS/PAD or forced-early-stop bug is identified. EOS competes with many time tokens after quality; terminating after a single sustained chord is legal because the last chord holds to clip end. Project stricter onset/N-X grammar differs from the public template.
+
+Common-prefix counts imply at least 151/220 backoff GuitarSet/SWD continuation decisions where EOS is top-1 despite aggregate non-EOS mass exceeding EOS. This motivates, but does not prove, a decoding competition mechanism. Translation length-bias/EOS/oversmoothing literature supplies prior work; it does not establish ACR transfer. Proposed next is a bounded frozen EOS-logit screen alpha 0/0.5/1 with exact zero-control replay, raw-reference scoring, cap/fragmentation and true-stop diagnostics. No beam/temperature/minimum-length shortcut or automatic promotion. A training-loss study is deferred until inference evidence justifies it.
+
+This task changes written plans only. No new decoder, loss, notebook, training, corpus or student is implemented. Any later Kaggle notebook must support fresh sessions and verified checkpoint restoration or explicitly declared fresh training.

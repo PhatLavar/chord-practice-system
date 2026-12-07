@@ -166,3 +166,5 @@ Recognition reproduces B15 exactly: strict/backoff Tetrads is GuitarSet **11.860
 Decision: preserve backoff as the GuitarSet candidate and the paired strict baseline. The evidence supports a real but incomplete continuation/root benefit; universal teacher promotion remains premature. The next proposed research step is a bounded stopping/sequence-length investigation grounded in the author implementation/literature before another training change. No stopping rule, label policy, architecture, dataset or student is modified by this review; B16 does not need another identical run.
 
 Reproduce with `python tools/verify_target_policy.py --results runs/imports/b16-e-target-policy-full-prefix-seed20261119-results.zip --output reports/baselines/e-augmentation/b16-result.json`. Preserve completed evidence before rerunning and use Python without `-O`.
+
+The subsequent [EOS/length code and literature review](E_EOS_REVIEW.md) is complete. It proposes a frozen decoding sensitivity screen; no new decoder or notebook is implemented.

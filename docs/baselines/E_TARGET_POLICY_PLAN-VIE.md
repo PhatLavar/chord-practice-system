@@ -166,3 +166,5 @@ Recognition tái lập B15 chính xác: Tetrads strict/backoff GuitarSet **11,86
 Quyết định: giữ backoff là candidate GuitarSet và strict là baseline ghép cặp. Có lợi ích continuation/root thật nhưng còn hạn chế, chưa promote teacher chung. Hướng nghiên cứu tiếp đề xuất là kiểm stopping/độ dài chuỗi có giới hạn, đối chiếu code tác giả/paper trước khi đổi training. Lượt review này không sửa luật dừng, policy nhãn, architecture, data hoặc student; không cần chạy lại B16 nguyên cấu hình.
 
 Chạy lại bằng `python tools/verify_target_policy.py --results runs/imports/b16-e-target-policy-full-prefix-seed20261119-results.zip --output reports/baselines/e-augmentation/b16-result.json`. Giữ report đã hoàn tất trước khi chạy lại, không dùng Python `-O`.
+
+Đã hoàn tất [xem code/paper về EOS và độ dài](E_EOS_REVIEW-VIE.md). Đề xuất screen decoding trên checkpoint cố định; chưa triển khai decoder hoặc notebook mới.
