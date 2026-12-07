@@ -1,5 +1,7 @@
 # Chord Practice System
 
+[B18 probe thành phần train/development khớp support](../notebooks/baselines/b18_matched_component_probe.ipynb) đã triển khai, qua smoke model thật và 201 tests. Dùng ZIP B16 gốc làm Input trong session mới, không train; chờ kết quả probe đầy đủ.
+
 B17 decoding EOS cố định đã [kiểm chứng](baselines/E_EOS_REVIEW-VIE.md#kết-quả-b17-đã-kiểm-chứng--8122026): 332 chuỗi zero khớp và 12 đầu ra chấm lại khớp. Penalty tăng Tetrads so với control mỗi checkpoint nhưng có đánh đổi EOS đúng/fragmentation/quality; chưa chốt teacher.
 
 B16 đã được kiểm chứng trong [kết quả nhãn E](baselines/E_TARGET_POLICY_PLAN-VIE.md): EOS sớm giảm 231→190/502 GuitarSet và 339→326/750 SWD trên cùng strict prefix. Weights/điểm cùng seed tái lập B15; Tetrads SWD vẫn giảm.

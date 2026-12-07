@@ -1,0 +1,217 @@
+{
+  "scope": "Eight real-model selected-event probes plus scripted no-future/gold-root contract and 201 regressions; full manifest execution pending Kaggle",
+  "samples": {
+    "strict/guitarset/train": {
+      "recording": "00_BN1-129-Eb_comp",
+      "crop": 0,
+      "event": 1,
+      "measured": {
+        "root": {
+          "target": 260,
+          "prediction": 260,
+          "correct": true,
+          "target_ce": 1.0292824506759644,
+          "prefix_length": 5
+        },
+        "quality": {
+          "target": 274,
+          "prediction": 270,
+          "correct": false,
+          "target_ce": 1.1205133199691772,
+          "prefix_length": 6
+        },
+        "triad_correct": true,
+        "extension_correct": false,
+        "joint_conditional_correct": false,
+        "previous_X": true,
+        "any_X_history": true
+      }
+    },
+    "strict/guitarset/validation": {
+      "recording": "05_BN1-129-Eb_comp",
+      "crop": 0,
+      "event": 1,
+      "measured": {
+        "root": {
+          "target": 265,
+          "prediction": 269,
+          "correct": false,
+          "target_ce": 2.275334119796753,
+          "prefix_length": 5
+        },
+        "quality": {
+          "target": 276,
+          "prediction": 270,
+          "correct": false,
+          "target_ce": 3.8609132766723633,
+          "prefix_length": 6
+        },
+        "triad_correct": true,
+        "extension_correct": false,
+        "joint_conditional_correct": false,
+        "previous_X": true,
+        "any_X_history": true
+      }
+    },
+    "strict/swd/train": {
+      "recording": "Schubert_D911-01_HU33",
+      "crop": 0,
+      "event": 1,
+      "measured": {
+        "root": {
+          "target": 257,
+          "prediction": 257,
+          "correct": true,
+          "target_ce": 0.5456198453903198,
+          "prefix_length": 5
+        },
+        "quality": {
+          "target": 271,
+          "prediction": 271,
+          "correct": true,
+          "target_ce": 0.020641863346099854,
+          "prefix_length": 6
+        },
+        "triad_correct": true,
+        "extension_correct": true,
+        "joint_conditional_correct": true,
+        "previous_X": true,
+        "any_X_history": true
+      }
+    },
+    "strict/swd/validation": {
+      "recording": "Schubert_D911-08_HU33",
+      "crop": 0,
+      "event": 1,
+      "measured": {
+        "root": {
+          "target": 262,
+          "prediction": 257,
+          "correct": false,
+          "target_ce": 1.2138553857803345,
+          "prefix_length": 5
+        },
+        "quality": {
+          "target": 271,
+          "prediction": 270,
+          "correct": false,
+          "target_ce": 1.0805702209472656,
+          "prefix_length": 6
+        },
+        "triad_correct": false,
+        "extension_correct": true,
+        "joint_conditional_correct": false,
+        "previous_X": true,
+        "any_X_history": true
+      }
+    },
+    "backoff/guitarset/train": {
+      "recording": "00_BN1-129-Eb_comp",
+      "crop": 0,
+      "event": 1,
+      "measured": {
+        "root": {
+          "target": 260,
+          "prediction": 260,
+          "correct": true,
+          "target_ce": 0.6988729238510132,
+          "prefix_length": 5
+        },
+        "quality": {
+          "target": 274,
+          "prediction": 270,
+          "correct": false,
+          "target_ce": 2.1008803844451904,
+          "prefix_length": 6
+        },
+        "triad_correct": true,
+        "extension_correct": false,
+        "joint_conditional_correct": false,
+        "previous_X": true,
+        "any_X_history": true
+      }
+    },
+    "backoff/guitarset/validation": {
+      "recording": "05_BN1-129-Eb_comp",
+      "crop": 0,
+      "event": 1,
+      "measured": {
+        "root": {
+          "target": 265,
+          "prediction": 269,
+          "correct": false,
+          "target_ce": 2.3530664443969727,
+          "prefix_length": 5
+        },
+        "quality": {
+          "target": 276,
+          "prediction": 270,
+          "correct": false,
+          "target_ce": 3.0218050479888916,
+          "prefix_length": 6
+        },
+        "triad_correct": true,
+        "extension_correct": false,
+        "joint_conditional_correct": false,
+        "previous_X": true,
+        "any_X_history": true
+      }
+    },
+    "backoff/swd/train": {
+      "recording": "Schubert_D911-01_HU33",
+      "crop": 0,
+      "event": 1,
+      "measured": {
+        "root": {
+          "target": 257,
+          "prediction": 257,
+          "correct": true,
+          "target_ce": 0.6666136980056763,
+          "prefix_length": 5
+        },
+        "quality": {
+          "target": 271,
+          "prediction": 271,
+          "correct": true,
+          "target_ce": 0.01589461788535118,
+          "prefix_length": 6
+        },
+        "triad_correct": true,
+        "extension_correct": true,
+        "joint_conditional_correct": true,
+        "previous_X": true,
+        "any_X_history": true
+      }
+    },
+    "backoff/swd/validation": {
+      "recording": "Schubert_D911-08_HU33",
+      "crop": 0,
+      "event": 1,
+      "measured": {
+        "root": {
+          "target": 262,
+          "prediction": 257,
+          "correct": false,
+          "target_ce": 1.3074040412902832,
+          "prefix_length": 5
+        },
+        "quality": {
+          "target": 271,
+          "prediction": 270,
+          "correct": false,
+          "target_ce": 1.0215935707092285,
+          "prefix_length": 6
+        },
+        "triad_correct": false,
+        "extension_correct": true,
+        "joint_conditional_correct": false,
+        "previous_X": true,
+        "any_X_history": true
+      }
+    }
+  },
+  "regression_tests": 201,
+  "static_notebook_checks": true,
+  "manifest_sha256": "be8c98cc8bb36fc19c87da5ebffdf6bfee9022e346e5803079dc8e337e8a7af0",
+  "runner_sha256_lf": "a20eaeac04a34d3c448efdf5c9f0bb6d6fea6c65f107b87fc9a702dd7f936f6c"
+}

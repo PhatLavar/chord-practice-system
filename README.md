@@ -1,5 +1,7 @@
 # Chord Practice System
 
+[B18 matched train/development component probe](notebooks/baselines/b18_matched_component_probe.ipynb) is implemented with local real-model smoke and 201 passing tests. Restore the original B16 ZIP inputs in a fresh session; no training is performed. Full matched-probe results are pending.
+
 B17 frozen EOS decoding is [verified](docs/baselines/E_EOS_REVIEW.md#verified-b17-result--8-december-2026): 332 zero-control sequences match, and all 12 endpoints rescore. Penalties improve Tetrads over each frozen checkpoint control with true-stop, fragmentation and quality tradeoffs; no final teacher promotion.
 
 B16 full common-prefix diagnosis is verified in the [E target-policy results](docs/baselines/E_TARGET_POLICY_PLAN.md): premature EOS falls 231→190/502 GuitarSet and 339→326/750 SWD on identical strict positions. Same-seed weights/scores reproduce B15; the SWD Tetrads regression remains.

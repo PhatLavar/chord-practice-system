@@ -2,7 +2,7 @@
 
 [Tiếng Việt](E_COMPONENT_PROBE_PLAN-VIE.md) · [Selection manifest](../../reports/baselines/e-augmentation/component-probe-plan.json) · [Remaining B17 errors](B17_ERROR_ANALYSIS.md)
 
-Status, 8 December 2026: **support audit and deterministic probe design complete; no inference/training/notebook implementation**. The manifest contains addresses of selected existing events, not model results or new supervision.
+Status, 8 December 2026: **implemented with local smoke checks; full matched Kaggle probe pending**. The manifest contains addresses of selected existing events, not model results or new supervision.
 
 ## Question and frozen scope
 
@@ -47,6 +47,18 @@ A control must verify first-event root decisions against saved development predi
 - Strong conditional classification on both partitions with weak free-running recognition makes temporal localization/predicted-history effects more prominent. It still does not isolate exact boundary causality without a separate intervention.
 - Mixed patterns require a corpus/quality-specific account rather than a single pooled recommendation. No universal percentage threshold will be invented after seeing outcomes.
 
-This is the final planned diagnostic before choosing a concrete improvement experiment; if the evidence remains ambiguous, retain that uncertainty and propose the smallest discriminating control instead of extending diagnostics indefinitely. No new Kaggle run is ready yet. A later notebook must work in a fresh session by restoring verified ZIP inputs and rebuilding selected features; it must not require retained B16 working files or retrain models just for this probe.
+This is the final planned diagnostic before choosing a concrete improvement experiment; if the evidence remains ambiguous, retain that uncertainty and propose the smallest discriminating control instead of extending diagnostics indefinitely. The original design preceded implementation; use B18 instructions below. A later notebook must work in a fresh session by restoring verified ZIP inputs and rebuilding selected features; it must not require retained B16 working files or retrain models just for this probe.
 
 Reproduce support/selection only with `python tools/plan_teacher_component_probe.py`; preserve the completed manifest before rerunning and enable assertions. Corpus rosters, paired target reconstruction and event-address uniqueness are checked. No recognition result is generated.
+
+## Implemented B18 — 8 December 2026
+
+Use [B18](../../notebooks/baselines/b18_matched_component_probe.ipynb) in a fresh Kaggle session with Internet and GPU T4 recommended for inference. Add the same two original B16 ZIPs used for B17 as Input, retaining archive bytes (the `.zip.bin` copies are supported). You can attach the existing private input dataset again; no B17 result ZIP or previous session files are needed. Import the updated B18 notebook rather than reusing B17 cells: pulling Git updates package files but does not replace saved notebook cells.
+
+Run cells in order. Setup installs dependencies, downloads pinned original audio/NNLS/author source, verifies B16 input hashes and restores both selected checkpoints. The runner checks every manifest event's strict token hash, source partition and position, reconstructs only the **316 distinct selected crop addresses** and reuses each feature array between both models. The paired extractor also computes/discards CQT while retaining chroma; this costs preparation time but does not train anything. There is no optimizer, EOS penalty, checkpoint selection or model update. Model-state hashes before/after must match; first-root development replay checks are included when applicable, with any deviations explicitly counted rather than hidden.
+
+Output includes per-event root and gold-root-conditioned quality predictions/CE, triad/extension and joint conditional indicators, full selection, input/feature hashes and recording/crop support. Summaries include corpus/partition totals, per-quality/root/first-later/cell and previous-X strata, macro-quality and matched-cell means, prefix lengths and special-root mistakes. These conditional metrics do not replace audio-to-chord recognition or isolate acoustic classification from all history/context effects.
+
+Download **one** `b18-matched-component-probe.zip` into local `runs/imports/`. It contains `summary.json`, `selection.json` and a hash manifest, with no new weights. Keep the original checkpoint ZIP inputs; after the download the session may end. Existing outputs/ZIPs are protected; partial feature preparation or inference has no resume support, so preserve failures and use a fresh output path for a deliberate retry.
+
+Local validation includes a scripted test proving root prefixes stop before the target root and quality prefixes include the true root rather than the wrong predicted root; no target/future token leaks. Eight real selected-model event probes cover strict/backoff × GuitarSet/SWD × train/development on sealed smoke features, with finite logits and unchanged states. These are execution checks, not the complete manifest or performance results. Full feature reconstruction and the 486-event matched study remain pending Kaggle. [Setup proof](../../reports/baselines/e-augmentation/component-probe-setup.json) records the local scope.

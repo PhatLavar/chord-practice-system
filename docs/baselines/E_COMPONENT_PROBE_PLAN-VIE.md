@@ -2,7 +2,7 @@
 
 [English](E_COMPONENT_PROBE_PLAN.md) · [Manifest chọn mẫu](../../reports/baselines/e-augmentation/component-probe-plan.json) · [Lỗi B17 còn lại](B17_ERROR_ANALYSIS-VIE.md)
 
-Trạng thái 8/12/2026: **xong audit support và thiết kế chọn mẫu; chưa triển khai inference/train/notebook**. Manifest chỉ có địa chỉ event hiện có, không phải kết quả model hoặc nhãn supervision mới.
+Trạng thái 8/12/2026: **đã triển khai và qua smoke local; chờ probe Kaggle đầy đủ**. Manifest chỉ có địa chỉ event hiện có, không phải kết quả model hoặc nhãn supervision mới.
 
 ## Câu hỏi và phạm vi
 
@@ -47,6 +47,18 @@ Control so first-event root với prediction development đã lưu nếu có, v�
 - Conditional tốt cả hai nhưng tự sinh yếu: vai trò localization/predicted history nổi bật hơn; vẫn cần can thiệp riêng để xác định nguyên nhân boundary.
 - Kết quả hỗn hợp: giải thích theo corpus/quality; không tự đặt một ngưỡng phần trăm phổ quát sau khi xem điểm.
 
-Đây là diagnostic cuối đang lên kế hoạch trước khi chọn thí nghiệm cải thiện cụ thể. Nếu còn mơ hồ, giữ uncertainty và chọn control phân biệt nhỏ nhất, không kéo dài diagnostic vô hạn. Chưa có lượt Kaggle mới sẵn sàng. Notebook sau này phải chạy session mới bằng ZIP input đã xác minh và dựng feature được chọn, không yêu cầu working B16 cũ hoặc train lại chỉ để probe.
+Đây là diagnostic cuối đang lên kế hoạch trước khi chọn thí nghiệm cải thiện cụ thể. Nếu còn mơ hồ, giữ uncertainty và chọn control phân biệt nhỏ nhất, không kéo dài diagnostic vô hạn. Phần thiết kế ban đầu có trước triển khai; xem hướng dẫn B18 bên dưới. Notebook sau này phải chạy session mới bằng ZIP input đã xác minh và dựng feature được chọn, không yêu cầu working B16 cũ hoặc train lại chỉ để probe.
 
 Chạy lại support/selection bằng `python tools/plan_teacher_component_probe.py`; giữ manifest hoàn tất trước lượt khác và bật assertion. Tool kiểm roster, dựng target chung và địa chỉ event duy nhất, không tạo kết quả recognition.
+
+## B18 đã triển khai — 8/12/2026
+
+Dùng [B18](../../notebooks/baselines/b18_matched_component_probe.ipynb) trong session Kaggle mới có Internet; nên bật GPU T4 cho inference. Add Input cùng hai ZIP B16 gốc đã dùng cho B17, giữ nguyên byte archive (hỗ trợ bản `.zip.bin`). Có thể gắn lại private dataset input đã tạo; không cần ZIP kết quả B17 hoặc session trước. Import notebook B18 mới, không dùng lại cell B17: git pull cập nhật file project nhưng không tự thay nội dung cell notebook đã lưu.
+
+Chạy lần lượt các cell. Setup cài dependency, tải audio gốc/tool NNLS/source tác giả đã pin, kiểm hash ZIP B16 và restore hai selected checkpoint. Runner kiểm hash strict token, partition và vị trí từng event trong manifest; dựng chỉ **316 crop được chọn**, cùng array feature dùng lại cho hai model. Extractor còn tính rồi bỏ CQT, giữ chroma; tốn preprocessing chứ không train. Không optimizer, EOS penalty, chọn lại checkpoint hoặc cập nhật model. Hash state trước/sau phải khớp. Có replay first-root development khi phù hợp; nếu khác sẽ đếm rõ, không giấu.
+
+Output có dự đoán/CE root và quality dưới gold root từng event, triad/extension và chỉ dấu joint conditional, selection đầy đủ, hash input/feature và support recording/crop. Summary báo corpus/partition, quality/root/đầu-sau/cell và nhóm previous-X, macro quality, mean matched cell, độ dài prefix và lỗi special-root. Đây là metric conditional, không thay audio-to-chord recognition hoặc tách hết ảnh hưởng history/context khỏi acoustic classification.
+
+Chỉ tải **một file** `b18-matched-component-probe.zip` vào local `runs/imports/`. ZIP gồm `summary.json`, `selection.json`, manifest hash; không có weights mới. Giữ ZIP checkpoint input gốc; tải xong có thể end session. Output/ZIP cũ được bảo vệ; chưa resume feature prep hoặc inference dở, nên giữ lỗi và chọn output path mới khi chủ động chạy lại.
+
+Kiểm local gồm test scripted chứng minh prefix root dừng trước target root; prefix quality chứa root thật thay vì root vừa dự đoán sai, không lộ target/future token. Tám probe event với model thật phủ strict/backoff × GuitarSet/SWD × train/development trên smoke feature đã seal; logits finite, weights không đổi. Đây là kiểm thực thi, chưa phải chạy đủ manifest hoặc kết quả hiệu năng. Dựng feature và study 486 event đầy đủ còn chờ Kaggle. [Setup proof](../../reports/baselines/e-augmentation/component-probe-setup.json) ghi rõ phạm vi local.
