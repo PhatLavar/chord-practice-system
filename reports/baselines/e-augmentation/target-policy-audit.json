@@ -1,0 +1,2224 @@
+{
+  "scope": "Read-only target sensitivity; no cache, trainer, checkpoint or reference rewrite.",
+  "results_sha256": "4d858f42f3696151668809de3f61f27a6d7fc2c72b973b9528894d0e065c5715",
+  "author_commit": "96f5d8c15eacff7da7f24eff61252393f205e5d6",
+  "author_loader_sha256_lf": "bebba3c900092f810fbecb3e2640f0cdd73d2a8604dfe7ed06049580b1bd1690",
+  "mir_eval": "0.8.2",
+  "auditor_sha256_lf": "2e451e151bc8af5522d258bf2b6bd44addf8ca0edb355c75a34d94253b79409a",
+  "loader_parse_passed": true,
+  "self_checks_passed": true,
+  "candidate_policy": "Keep every strict known/N label; only strict unknown symbols may use a supported base quality. Explicit X and annotation gaps stay X.",
+  "unconditional_base_is_diagnostic_only": true,
+  "corpora": {
+    "guitarset": {
+      "train": {
+        "seconds": {
+          "annotated_seconds": 7312.290793650875,
+          "strict_X_seconds": 2336.0159427075187,
+          "base_X_seconds": 1056.6227812267468,
+          "unconditional_base_X_seconds": 1056.6227812267468,
+          "protected_exact_label_seconds": 4.033613445378151,
+          "X_to_known_seconds": 1279.3931614807768,
+          "unchanged_seconds": 6032.897632170074
+        },
+        "crops": {
+          "raw_crops": 400,
+          "strict_eligible": 394,
+          "base_eligible": 392,
+          "both_eligible": 392,
+          "strict_only": 2,
+          "base_only": 0,
+          "strict_events_common": 2500,
+          "base_events_common": 2800
+        },
+        "candidate_invalid_on_strict_slots": [
+          {
+            "recording": "02_BN2-131-B_comp",
+            "crop": 1,
+            "start": 25.6,
+            "duration": 3.7063945578231277,
+            "reason": "Onsets collapse or leave the clip on the 0.1-second grid"
+          },
+          {
+            "recording": "02_BN2-131-B_solo",
+            "crop": 1,
+            "start": 25.6,
+            "duration": 3.7063945578231277,
+            "reason": "Onsets collapse or leave the clip on the 0.1-second grid"
+          }
+        ],
+        "changed_symbols": [
+          {
+            "symbol": "F:maj(#11)/1",
+            "strict": "X",
+            "base": "F:maj",
+            "category": "X_to_known",
+            "seconds": 28.396690568119148
+          },
+          {
+            "symbol": "D:maj(2)/2",
+            "strict": "X",
+            "base": "D:maj",
+            "category": "X_to_known",
+            "seconds": 26.53075604874951
+          },
+          {
+            "symbol": "C#:maj(#9)/b3",
+            "strict": "X",
+            "base": "C#:maj",
+            "category": "X_to_known",
+            "seconds": 25.287288190193934
+          },
+          {
+            "symbol": "G#:7(11,*5)/1",
+            "strict": "X",
+            "base": "G#:7",
+            "category": "X_to_known",
+            "seconds": 25.253622150614635
+          },
+          {
+            "symbol": "D#:maj6(*5)/1",
+            "strict": "X",
+            "base": "D#:maj6",
+            "category": "X_to_known",
+            "seconds": 18.387370565269052
+          },
+          {
+            "symbol": "B:maj(11)/4",
+            "strict": "X",
+            "base": "B:maj",
+            "category": "X_to_known",
+            "seconds": 18.34884542574837
+          },
+          {
+            "symbol": "A#:maj(#11)/b5",
+            "strict": "X",
+            "base": "A#:maj",
+            "category": "X_to_known",
+            "seconds": 18.18913480885311
+          },
+          {
+            "symbol": "C:maj(11)/4",
+            "strict": "X",
+            "base": "C:maj",
+            "category": "X_to_known",
+            "seconds": 16.282404853833423
+          },
+          {
+            "symbol": "D:9(*5)/1",
+            "strict": "X",
+            "base": "D:7",
+            "category": "X_to_known",
+            "seconds": 16.12303321328531
+          },
+          {
+            "symbol": "D#:9/1",
+            "strict": "X",
+            "base": "D#:7",
+            "category": "X_to_known",
+            "seconds": 15.504643962848299
+          },
+          {
+            "symbol": "D#:sus2(7)/1",
+            "strict": "X",
+            "base": "D#:sus2",
+            "category": "X_to_known",
+            "seconds": 14.883720930232558
+          },
+          {
+            "symbol": "D#:maj(*5)/1",
+            "strict": "X",
+            "base": "D#:maj",
+            "category": "X_to_known",
+            "seconds": 14.88135632547592
+          },
+          {
+            "symbol": "E:9/1",
+            "strict": "X",
+            "base": "E:7",
+            "category": "X_to_known",
+            "seconds": 14.684126984126975
+          },
+          {
+            "symbol": "B:7(13,*5)/b7",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 14.4
+          },
+          {
+            "symbol": "D#:maj7(*1)/5",
+            "strict": "X",
+            "base": "D#:maj7",
+            "category": "X_to_known",
+            "seconds": 14.014598540145984
+          },
+          {
+            "symbol": "G#:maj7(b5,*5)/1",
+            "strict": "X",
+            "base": "G#:maj7",
+            "category": "X_to_known",
+            "seconds": 14.014598540145982
+          },
+          {
+            "symbol": "C#:maj6(#9)/b3",
+            "strict": "X",
+            "base": "C#:maj6",
+            "category": "X_to_known",
+            "seconds": 13.26412213740458
+          },
+          {
+            "symbol": "F:7(#9,*5)/1",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 13.090909090909093
+          },
+          {
+            "symbol": "F#:7(*1,*5)/b7",
+            "strict": "X",
+            "base": "F#:7",
+            "category": "X_to_known",
+            "seconds": 12.857142857142847
+          },
+          {
+            "symbol": "G#:7(*1,*5)/b7",
+            "strict": "X",
+            "base": "G#:7",
+            "category": "X_to_known",
+            "seconds": 12.85451247165534
+          },
+          {
+            "symbol": "G:7(*1)/b7",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 12.8
+          },
+          {
+            "symbol": "C#:9/1",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 12.631578947368421
+          },
+          {
+            "symbol": "D#:maj(b9)/b2",
+            "strict": "X",
+            "base": "D#:maj",
+            "category": "X_to_known",
+            "seconds": 11.168831168831176
+          },
+          {
+            "symbol": "C#:hdim7(11)/4",
+            "strict": "X",
+            "base": "C#:hdim7",
+            "category": "X_to_known",
+            "seconds": 10.992366412213734
+          },
+          {
+            "symbol": "C:7(*5)/1",
+            "strict": "X",
+            "base": "C:7",
+            "category": "X_to_known",
+            "seconds": 10.90909090909091
+          },
+          {
+            "symbol": "G:min7(*5)/1",
+            "strict": "X",
+            "base": "G:min7",
+            "category": "X_to_known",
+            "seconds": 10.909090909090907
+          },
+          {
+            "symbol": "C#:maj(b13)/b6",
+            "strict": "X",
+            "base": "C#:maj",
+            "category": "X_to_known",
+            "seconds": 10.666666666666664
+          },
+          {
+            "symbol": "A#:7(*1)/b7",
+            "strict": "X",
+            "base": "A#:7",
+            "category": "X_to_known",
+            "seconds": 10.49894930234867
+          },
+          {
+            "symbol": "D#:sus2(b7)/1",
+            "strict": "X",
+            "base": "D#:sus2",
+            "category": "X_to_known",
+            "seconds": 10.010695187165776
+          },
+          {
+            "symbol": "F:7(b13)/b6",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 9.896907216494846
+          },
+          {
+            "symbol": "F:9(13,*5)/1",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 9.896907216494846
+          },
+          {
+            "symbol": "G:maj(2)/1",
+            "strict": "X",
+            "base": "G:maj",
+            "category": "X_to_known",
+            "seconds": 9.79591836734694
+          },
+          {
+            "symbol": "C:maj7(*1)/5",
+            "strict": "X",
+            "base": "C:maj7",
+            "category": "X_to_known",
+            "seconds": 9.600000000000001
+          },
+          {
+            "symbol": "B:7(#9)/1",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 9.6
+          },
+          {
+            "symbol": "B:maj(#11)/b5",
+            "strict": "X",
+            "base": "B:maj",
+            "category": "X_to_known",
+            "seconds": 9.285981308411213
+          },
+          {
+            "symbol": "G#:7(#9,*5)/1",
+            "strict": "X",
+            "base": "G#:7",
+            "category": "X_to_known",
+            "seconds": 8.971962616822431
+          },
+          {
+            "symbol": "C#:9(*1)/3",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 8.888888888888888
+          },
+          {
+            "symbol": "G#:11(*5)/4",
+            "strict": "X",
+            "base": "G#:7",
+            "category": "X_to_known",
+            "seconds": 8.72727272727273
+          },
+          {
+            "symbol": "A#:min(#11)/b5",
+            "strict": "X",
+            "base": "A#:min",
+            "category": "X_to_known",
+            "seconds": 8.727272727272727
+          },
+          {
+            "symbol": "C:hdim7(11)/1",
+            "strict": "X",
+            "base": "C:hdim7",
+            "category": "X_to_known",
+            "seconds": 8.727272727272723
+          },
+          {
+            "symbol": "F:min7(*1)/5",
+            "strict": "X",
+            "base": "F:min7",
+            "category": "X_to_known",
+            "seconds": 8.571428571428577
+          },
+          {
+            "symbol": "G#:7(11)/5",
+            "strict": "X",
+            "base": "G#:7",
+            "category": "X_to_known",
+            "seconds": 8.421052631578945
+          },
+          {
+            "symbol": "G#:maj(2)/1",
+            "strict": "X",
+            "base": "G#:maj",
+            "category": "X_to_known",
+            "seconds": 8.303649635036493
+          },
+          {
+            "symbol": "A:7(b5,#9,*5)/1",
+            "strict": "X",
+            "base": "A:7",
+            "category": "X_to_known",
+            "seconds": 8.067226890756302
+          },
+          {
+            "symbol": "D:7(#9,*5)/1",
+            "strict": "X",
+            "base": "D:7",
+            "category": "X_to_known",
+            "seconds": 8.067226890756302
+          },
+          {
+            "symbol": "D:9(*1)/3",
+            "strict": "X",
+            "base": "D:7",
+            "category": "X_to_known",
+            "seconds": 8.067226890756302
+          },
+          {
+            "symbol": "G:min(9,*1)/b3",
+            "strict": "X",
+            "base": "G:min",
+            "category": "X_to_known",
+            "seconds": 8.067226890756302
+          },
+          {
+            "symbol": "G:min(*1)/5",
+            "strict": "X",
+            "base": "G:min",
+            "category": "X_to_known",
+            "seconds": 8.055806322529008
+          },
+          {
+            "symbol": "E:maj(*5)/1",
+            "strict": "X",
+            "base": "E:maj",
+            "category": "X_to_known",
+            "seconds": 8.014842300556587
+          },
+          {
+            "symbol": "G#:maj6(*5)/1",
+            "strict": "X",
+            "base": "G#:maj6",
+            "category": "X_to_known",
+            "seconds": 7.44186046511628
+          },
+          {
+            "symbol": "D:9(*1)/b7",
+            "strict": "X",
+            "base": "D:7",
+            "category": "X_to_known",
+            "seconds": 7.384615384615387
+          },
+          {
+            "symbol": "G:maj6(*5)/1",
+            "strict": "X",
+            "base": "G:maj6",
+            "category": "X_to_known",
+            "seconds": 7.384615384615383
+          },
+          {
+            "symbol": "D:9/1",
+            "strict": "X",
+            "base": "D:7",
+            "category": "X_to_known",
+            "seconds": 7.371344845630553
+          },
+          {
+            "symbol": "F#:7(*5)/1",
+            "strict": "X",
+            "base": "F#:7",
+            "category": "X_to_known",
+            "seconds": 7.328244274809165
+          },
+          {
+            "symbol": "F#:7(#9)/1",
+            "strict": "X",
+            "base": "F#:7",
+            "category": "X_to_known",
+            "seconds": 7.328244274809165
+          },
+          {
+            "symbol": "D:maj7(11)/4",
+            "strict": "X",
+            "base": "D:maj7",
+            "category": "X_to_known",
+            "seconds": 7.328244274809164
+          },
+          {
+            "symbol": "E:min7(4)/4",
+            "strict": "X",
+            "base": "E:min7",
+            "category": "X_to_known",
+            "seconds": 7.328244274809163
+          },
+          {
+            "symbol": "B:min(4)/4",
+            "strict": "X",
+            "base": "B:min",
+            "category": "X_to_known",
+            "seconds": 7.328244274809158
+          },
+          {
+            "symbol": "A:7(*5)/1",
+            "strict": "X",
+            "base": "A:7",
+            "category": "X_to_known",
+            "seconds": 7.328244274809156
+          },
+          {
+            "symbol": "E:9(*1)/3",
+            "strict": "X",
+            "base": "E:7",
+            "category": "X_to_known",
+            "seconds": 7.200000000000001
+          },
+          {
+            "symbol": "B:7(11)/4",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 7.058823529411768
+          },
+          {
+            "symbol": "B:maj(11)/1",
+            "strict": "X",
+            "base": "B:maj",
+            "category": "X_to_known",
+            "seconds": 7.058823529411768
+          },
+          {
+            "symbol": "A#:maj6(*5)/1",
+            "strict": "X",
+            "base": "A#:maj6",
+            "category": "X_to_known",
+            "seconds": 7.007299270072992
+          },
+          {
+            "symbol": "F#:9/1",
+            "strict": "X",
+            "base": "F#:7",
+            "category": "X_to_known",
+            "seconds": 6.763636363636358
+          },
+          {
+            "symbol": "B:maj6(b5,*5)/1",
+            "strict": "X",
+            "base": "B:maj6",
+            "category": "X_to_known",
+            "seconds": 6.530612244897959
+          },
+          {
+            "symbol": "B:7(13,*5)/1",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 6.233766233766233
+          },
+          {
+            "symbol": "G#:min7(4,*5)/1",
+            "strict": "X",
+            "base": "G#:min7",
+            "category": "X_to_known",
+            "seconds": 5.783132530120483
+          },
+          {
+            "symbol": "C#:min7(4)/1",
+            "strict": "X",
+            "base": "C#:min7",
+            "category": "X_to_known",
+            "seconds": 5.783132530120483
+          },
+          {
+            "symbol": "F#:9(*5)/1",
+            "strict": "X",
+            "base": "F#:7",
+            "category": "X_to_known",
+            "seconds": 5.783132530120483
+          },
+          {
+            "symbol": "B:maj7(11)/1",
+            "strict": "X",
+            "base": "B:maj7",
+            "category": "X_to_known",
+            "seconds": 5.783132530120482
+          },
+          {
+            "symbol": "D#:7(b9,*5)/1",
+            "strict": "X",
+            "base": "D#:7",
+            "category": "X_to_known",
+            "seconds": 5.783132530120481
+          },
+          {
+            "symbol": "D#:7(b9,#9,*5)/b2",
+            "strict": "X",
+            "base": "D#:7",
+            "category": "X_to_known",
+            "seconds": 5.783132530120481
+          },
+          {
+            "symbol": "D#:maj(#11)/1",
+            "strict": "X",
+            "base": "D#:maj",
+            "category": "X_to_known",
+            "seconds": 5.714285714285722
+          },
+          {
+            "symbol": "A#:maj(*5)/1",
+            "strict": "X",
+            "base": "A#:maj",
+            "category": "X_to_known",
+            "seconds": 5.714285714285714
+          },
+          {
+            "symbol": "A:maj(#11)/1",
+            "strict": "X",
+            "base": "A:maj",
+            "category": "X_to_known",
+            "seconds": 5.683728036669212
+          },
+          {
+            "symbol": "D#:maj(2)/3",
+            "strict": "X",
+            "base": "D#:maj",
+            "category": "X_to_known",
+            "seconds": 5.647058823529413
+          },
+          {
+            "symbol": "G#:maj(2,*1)/3",
+            "strict": "X",
+            "base": "G#:maj",
+            "category": "X_to_known",
+            "seconds": 5.647058823529413
+          },
+          {
+            "symbol": "C:11/4",
+            "strict": "X",
+            "base": "C:7",
+            "category": "X_to_known",
+            "seconds": 5.6470588235294095
+          },
+          {
+            "symbol": "C:9/3",
+            "strict": "X",
+            "base": "C:7",
+            "category": "X_to_known",
+            "seconds": 5.647058823529406
+          },
+          {
+            "symbol": "G#:maj7(*5)/1",
+            "strict": "X",
+            "base": "G#:maj7",
+            "category": "X_to_known",
+            "seconds": 5.454545454545453
+          },
+          {
+            "symbol": "G:hdim7(11)/4",
+            "strict": "X",
+            "base": "G:hdim7",
+            "category": "X_to_known",
+            "seconds": 5.454545454545453
+          },
+          {
+            "symbol": "G:hdim7(13,11)/6",
+            "strict": "X",
+            "base": "G:hdim7",
+            "category": "X_to_known",
+            "seconds": 5.454545454545453
+          },
+          {
+            "symbol": "C#:7(#9,*5)/1",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 5.133689839572199
+          },
+          {
+            "symbol": "F#:sus4(b9)/1",
+            "strict": "X",
+            "base": "F#:sus4",
+            "category": "X_to_known",
+            "seconds": 5.133689839572192
+          },
+          {
+            "symbol": "F:7(11)/5",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 4.948453608247426
+          },
+          {
+            "symbol": "F:7(*5)/b7",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 4.948453608247426
+          },
+          {
+            "symbol": "G:7(*5)/b7",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 4.948453608247419
+          },
+          {
+            "symbol": "D:sus2(6)/2",
+            "strict": "X",
+            "base": "D:sus2",
+            "category": "X_to_known",
+            "seconds": 4.897959183673478
+          },
+          {
+            "symbol": "E:11(*1)/4",
+            "strict": "X",
+            "base": "E:7",
+            "category": "X_to_known",
+            "seconds": 4.897959183673471
+          },
+          {
+            "symbol": "E:maj(*5)/3",
+            "strict": "X",
+            "base": "E:maj",
+            "category": "X_to_known",
+            "seconds": 4.8979591836734695
+          },
+          {
+            "symbol": "F#:sus2(b7)/1",
+            "strict": "X",
+            "base": "F#:sus2",
+            "category": "X_to_known",
+            "seconds": 4.8979591836734695
+          },
+          {
+            "symbol": "C:maj(#11)/b5",
+            "strict": "X",
+            "base": "C:maj",
+            "category": "X_to_known",
+            "seconds": 4.897959183673468
+          },
+          {
+            "symbol": "F#:min(b13)/b6",
+            "strict": "X",
+            "base": "F#:min",
+            "category": "X_to_known",
+            "seconds": 4.897959183673464
+          },
+          {
+            "symbol": "F#:min7(*1)/5",
+            "strict": "X",
+            "base": "F#:min7",
+            "category": "X_to_known",
+            "seconds": 4.897959183673464
+          },
+          {
+            "symbol": "E:7(11)/1",
+            "strict": "X",
+            "base": "E:7",
+            "category": "X_to_known",
+            "seconds": 4.888208616780034
+          },
+          {
+            "symbol": "G:maj(#9)/1",
+            "strict": "X",
+            "base": "G:maj",
+            "category": "X_to_known",
+            "seconds": 4.888208616780034
+          },
+          {
+            "symbol": "B:7(13,*1,*5)/b7",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 4.800000000000001
+          },
+          {
+            "symbol": "E:7(#11)/1",
+            "strict": "X",
+            "base": "E:7",
+            "category": "X_to_known",
+            "seconds": 4.799999999999999
+          },
+          {
+            "symbol": "A#:hdim7(*1)/b7",
+            "strict": "X",
+            "base": "A#:hdim7",
+            "category": "X_to_known",
+            "seconds": 4.485981308411219
+          },
+          {
+            "symbol": "A#:min7(*5)/1",
+            "strict": "X",
+            "base": "A#:min7",
+            "category": "X_to_known",
+            "seconds": 4.4859813084112155
+          },
+          {
+            "symbol": "A#:hdim7(11,*1)/4",
+            "strict": "X",
+            "base": "A#:hdim7",
+            "category": "X_to_known",
+            "seconds": 4.4859813084112155
+          },
+          {
+            "symbol": "B:maj6(#11)/b5",
+            "strict": "X",
+            "base": "B:maj6",
+            "category": "X_to_known",
+            "seconds": 4.485981308411214
+          },
+          {
+            "symbol": "D#:7(*5)/1",
+            "strict": "X",
+            "base": "D#:7",
+            "category": "X_to_known",
+            "seconds": 4.485981308411212
+          },
+          {
+            "symbol": "A#:7(11)/1",
+            "strict": "X",
+            "base": "A#:7",
+            "category": "X_to_known",
+            "seconds": 4.44444444444445
+          },
+          {
+            "symbol": "C#:7(*1)/5",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 4.444444444444445
+          },
+          {
+            "symbol": "G#:min7(*1)/b7",
+            "strict": "X",
+            "base": "G#:min7",
+            "category": "X_to_known",
+            "seconds": 4.444444444444445
+          },
+          {
+            "symbol": "F:hdim7(11)/1",
+            "strict": "X",
+            "base": "F:hdim7",
+            "category": "X_to_known",
+            "seconds": 4.444444444444443
+          },
+          {
+            "symbol": "C#:7(#9)/b3",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 4.444444444444443
+          },
+          {
+            "symbol": "F:hdim7(b6)/1",
+            "strict": "X",
+            "base": "F:hdim7",
+            "category": "X_to_known",
+            "seconds": 4.444444444444443
+          },
+          {
+            "symbol": "G#:min7(7,*1)/b7",
+            "strict": "X",
+            "base": "G#:min7",
+            "category": "X_to_known",
+            "seconds": 4.444444444444443
+          },
+          {
+            "symbol": "F:7(#9,11,*5)/4",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 4.363636363636367
+          },
+          {
+            "symbol": "D#:min(b9)/b2",
+            "strict": "X",
+            "base": "D#:min",
+            "category": "X_to_known",
+            "seconds": 4.363636363636363
+          },
+          {
+            "symbol": "C:maj(#9)/3",
+            "strict": "X",
+            "base": "C:maj",
+            "category": "X_to_known",
+            "seconds": 4.363636363636363
+          },
+          {
+            "symbol": "C#:maj7(11)/1",
+            "strict": "X",
+            "base": "C#:maj7",
+            "category": "X_to_known",
+            "seconds": 4.363636363636363
+          },
+          {
+            "symbol": "D#:sus4(b7)/1",
+            "strict": "X",
+            "base": "D#:sus4",
+            "category": "X_to_known",
+            "seconds": 4.36363636363636
+          },
+          {
+            "symbol": "C:7(b5,#9,*5)/1",
+            "strict": "X",
+            "base": "C:7",
+            "category": "X_to_known",
+            "seconds": 4.36363636363636
+          },
+          {
+            "symbol": "G#:maj(*5)/1",
+            "strict": "X",
+            "base": "G#:maj",
+            "category": "X_to_known",
+            "seconds": 4.285714285714286
+          },
+          {
+            "symbol": "G#:maj(2,*5)/2",
+            "strict": "X",
+            "base": "G#:maj",
+            "category": "X_to_known",
+            "seconds": 4.285714285714285
+          },
+          {
+            "symbol": "F#:7(#9,*1,*5)/b3",
+            "strict": "X",
+            "base": "F#:7",
+            "category": "X_to_known",
+            "seconds": 4.285714285714285
+          },
+          {
+            "symbol": "C#:7(#9,*1)/b3",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 4.210526315789473
+          },
+          {
+            "symbol": "F:maj(#11)/b5",
+            "strict": "X",
+            "base": "F:maj",
+            "category": "X_to_known",
+            "seconds": 4.102564102564102
+          },
+          {
+            "symbol": "F:maj(*5)/1",
+            "strict": "X",
+            "base": "F:maj",
+            "category": "X_to_known",
+            "seconds": 4.102564102564102
+          },
+          {
+            "symbol": "D#:maj(#9)/1",
+            "strict": "X",
+            "base": "D#:maj",
+            "category": "X_to_known",
+            "seconds": 4.102564102564102
+          },
+          {
+            "symbol": "G:maj7(*5)/1",
+            "strict": "X",
+            "base": "G:maj7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "E:min9/1",
+            "strict": "X",
+            "base": "E:min7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "B:min9(*1)/2",
+            "strict": "X",
+            "base": "B:min7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "C:sus2(7)/5",
+            "strict": "X",
+            "base": "C:sus2",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "C:sus2(7)/1",
+            "strict": "X",
+            "base": "C:sus2",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "D:sus2(b7)/1",
+            "strict": "X",
+            "base": "D:sus2",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "G:maj(2,*5)/1",
+            "strict": "X",
+            "base": "G:maj",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "E:min9(*5)/1",
+            "strict": "X",
+            "base": "E:min7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "B:min7(4)/4",
+            "strict": "X",
+            "base": "B:min7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "C:maj(2)/1",
+            "strict": "X",
+            "base": "C:maj",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "A#:maj(#11)/1",
+            "strict": "X",
+            "base": "A#:maj",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "D#:maj7(#11)/5",
+            "strict": "X",
+            "base": "D#:maj7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "C:sus2(b7)/1",
+            "strict": "X",
+            "base": "C:sus2",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "A#:9/1",
+            "strict": "X",
+            "base": "A#:7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "D:maj(2)/5",
+            "strict": "X",
+            "base": "D:maj",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "B:min(4)/1",
+            "strict": "X",
+            "base": "B:min",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "A:sus2(*5)/1",
+            "strict": "X",
+            "base": "A:sus2",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "F:9(*1)/3",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "F:9/1",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "A#:sus4(7,*5)/1",
+            "strict": "X",
+            "base": "A#:sus4",
+            "category": "X_to_known",
+            "seconds": 3.7209302325581426
+          },
+          {
+            "symbol": "G#:maj6(2,b5,*5)/1",
+            "strict": "X",
+            "base": "G#:maj6",
+            "category": "X_to_known",
+            "seconds": 3.720930232558139
+          },
+          {
+            "symbol": "G:maj7(*1)/7",
+            "strict": "X",
+            "base": "G:maj7",
+            "category": "X_to_known",
+            "seconds": 3.6923076923076934
+          },
+          {
+            "symbol": "A:aug(13)/1",
+            "strict": "X",
+            "base": "A:aug",
+            "category": "X_to_known",
+            "seconds": 3.6923076923076934
+          },
+          {
+            "symbol": "E:sus4(b7)/1",
+            "strict": "X",
+            "base": "E:sus4",
+            "category": "X_to_known",
+            "seconds": 3.6923076923076934
+          },
+          {
+            "symbol": "A:7(13,*1,*5)/b7",
+            "strict": "X",
+            "base": "A:7",
+            "category": "X_to_known",
+            "seconds": 3.6923076923076934
+          },
+          {
+            "symbol": "G:9(13,*1,*5)/b7",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 3.6923076923076934
+          },
+          {
+            "symbol": "D:maj7(6)/1",
+            "strict": "X",
+            "base": "D:maj7",
+            "category": "X_to_known",
+            "seconds": 3.6641221374045827
+          },
+          {
+            "symbol": "F#:maj(*1)/5",
+            "strict": "X",
+            "base": "F#:maj",
+            "category": "X_to_known",
+            "seconds": 3.6641221374045827
+          },
+          {
+            "symbol": "C#:7(#9,*5)/3",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 3.6641221374045756
+          },
+          {
+            "symbol": "C#:maj(*5)/1",
+            "strict": "X",
+            "base": "C#:maj",
+            "category": "X_to_known",
+            "seconds": 3.6641221374045756
+          },
+          {
+            "symbol": "G:min7(*1)/5",
+            "strict": "X",
+            "base": "G:min7",
+            "category": "X_to_known",
+            "seconds": 3.5036496350365027
+          },
+          {
+            "symbol": "G:min7(*1)/b7",
+            "strict": "X",
+            "base": "G:min7",
+            "category": "X_to_known",
+            "seconds": 3.5036496350365027
+          },
+          {
+            "symbol": "D#:maj7(b2,*1)/5",
+            "strict": "X",
+            "base": "D#:maj7",
+            "category": "X_to_known",
+            "seconds": 3.503649635036499
+          },
+          {
+            "symbol": "C:min(*5)/1",
+            "strict": "X",
+            "base": "C:min",
+            "category": "X_to_known",
+            "seconds": 3.5036496350364974
+          },
+          {
+            "symbol": "C:min7(4,*1)/4",
+            "strict": "X",
+            "base": "C:min7",
+            "category": "X_to_known",
+            "seconds": 3.5036496350364974
+          },
+          {
+            "symbol": "A#:7(13,11,*5)/4",
+            "strict": "X",
+            "base": "A#:7",
+            "category": "X_to_known",
+            "seconds": 3.5036496350364956
+          },
+          {
+            "symbol": "A#:sus4(*5)/1",
+            "strict": "X",
+            "base": "A#:sus4",
+            "category": "X_to_known",
+            "seconds": 3.5036496350364956
+          },
+          {
+            "symbol": "A#:7(*1)/5",
+            "strict": "X",
+            "base": "A#:7",
+            "category": "X_to_known",
+            "seconds": 3.5036496350364956
+          },
+          {
+            "symbol": "C:min7(4,*1,*5)/4",
+            "strict": "X",
+            "base": "C:min7",
+            "category": "X_to_known",
+            "seconds": 3.5036496350364956
+          },
+          {
+            "symbol": "A#:7(13,11,*5)/1",
+            "strict": "X",
+            "base": "A#:7",
+            "category": "X_to_known",
+            "seconds": 3.491650032275679
+          },
+          {
+            "symbol": "E:hdim7(11)/4",
+            "strict": "X",
+            "base": "E:hdim7",
+            "category": "X_to_known",
+            "seconds": 3.380281690140844
+          },
+          {
+            "symbol": "C#:7(*5)/1",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 3.2653061224489797
+          },
+          {
+            "symbol": "C#:9(*5)/1",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 3.2653061224489797
+          },
+          {
+            "symbol": "B:maj7(11)/4",
+            "strict": "X",
+            "base": "B:maj7",
+            "category": "X_to_known",
+            "seconds": 3.2653061224489797
+          },
+          {
+            "symbol": "F:maj7(#11)/1",
+            "strict": "X",
+            "base": "F:maj7",
+            "category": "X_to_known",
+            "seconds": 3.243243243243244
+          },
+          {
+            "symbol": "C:maj(*5)/3",
+            "strict": "X",
+            "base": "C:maj",
+            "category": "X_to_known",
+            "seconds": 3.243243243243242
+          },
+          {
+            "symbol": "C:maj(#9)/b3",
+            "strict": "X",
+            "base": "C:maj",
+            "category": "X_to_known",
+            "seconds": 3.200000000000003
+          },
+          {
+            "symbol": "C:maj7(11,*1)/4",
+            "strict": "X",
+            "base": "C:maj7",
+            "category": "X_to_known",
+            "seconds": 3.200000000000003
+          },
+          {
+            "symbol": "A:min7(*1,*5)/b7",
+            "strict": "X",
+            "base": "A:min7",
+            "category": "X_to_known",
+            "seconds": 3.200000000000003
+          },
+          {
+            "symbol": "E:sus4(6)/5",
+            "strict": "X",
+            "base": "E:sus4",
+            "category": "X_to_known",
+            "seconds": 3.200000000000003
+          },
+          {
+            "symbol": "A:min7(*1)/b7",
+            "strict": "X",
+            "base": "A:min7",
+            "category": "X_to_known",
+            "seconds": 3.200000000000001
+          },
+          {
+            "symbol": "G:9/1",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 3.1999999999999993
+          },
+          {
+            "symbol": "G:maj7(11)/4",
+            "strict": "X",
+            "base": "G:maj7",
+            "category": "X_to_known",
+            "seconds": 3.1999999999999993
+          },
+          {
+            "symbol": "E:min7(*1)/5",
+            "strict": "X",
+            "base": "E:min7",
+            "category": "X_to_known",
+            "seconds": 3.1999999999999993
+          },
+          {
+            "symbol": "F:sus2(7)/1",
+            "strict": "X",
+            "base": "F:sus2",
+            "category": "X_to_known",
+            "seconds": 3.1999999999999993
+          },
+          {
+            "symbol": "F:maj7(*1)/5",
+            "strict": "X",
+            "base": "F:maj7",
+            "category": "X_to_known",
+            "seconds": 3.1999999999999957
+          },
+          {
+            "symbol": "F:maj9/1",
+            "strict": "X",
+            "base": "F:maj7",
+            "category": "X_to_known",
+            "seconds": 3.1999999999999957
+          },
+          {
+            "symbol": "F:maj7(*1)/7",
+            "strict": "X",
+            "base": "F:maj7",
+            "category": "X_to_known",
+            "seconds": 3.1999999999999957
+          },
+          {
+            "symbol": "A:maj7(b13)/1",
+            "strict": "X",
+            "base": "A:maj7",
+            "category": "X_to_known",
+            "seconds": 3.116883116883116
+          },
+          {
+            "symbol": "A#:hdim7(11)/1",
+            "strict": "X",
+            "base": "A#:hdim7",
+            "category": "X_to_known",
+            "seconds": 2.8915662650602414
+          },
+          {
+            "symbol": "F#:maj6(*5)/1",
+            "strict": "X",
+            "base": "F#:maj6",
+            "category": "X_to_known",
+            "seconds": 2.8915662650602414
+          },
+          {
+            "symbol": "A#:min7(b6,4,*5)/1",
+            "strict": "X",
+            "base": "A#:min7",
+            "category": "X_to_known",
+            "seconds": 2.8915662650602414
+          },
+          {
+            "symbol": "A#:min7(4,*5)/1",
+            "strict": "X",
+            "base": "A#:min7",
+            "category": "X_to_known",
+            "seconds": 2.8915662650602414
+          },
+          {
+            "symbol": "F#:7(#9,*5)/b3",
+            "strict": "X",
+            "base": "F#:7",
+            "category": "X_to_known",
+            "seconds": 2.891566265060241
+          },
+          {
+            "symbol": "D:maj(#11,b9)/b2",
+            "strict": "X",
+            "base": "D:maj",
+            "category": "X_to_known",
+            "seconds": 2.5668449197860994
+          },
+          {
+            "symbol": "C#:7(b9,#9,*5)/b3",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 2.5668449197860976
+          },
+          {
+            "symbol": "C#:7(#9,*5)/b3",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 2.5668449197860976
+          },
+          {
+            "symbol": "E:maj(2,*5)/1",
+            "strict": "X",
+            "base": "E:maj",
+            "category": "X_to_known",
+            "seconds": 2.5668449197860963
+          },
+          {
+            "symbol": "G#:hdim7(b6)/1",
+            "strict": "X",
+            "base": "G#:hdim7",
+            "category": "X_to_known",
+            "seconds": 2.566844919786096
+          },
+          {
+            "symbol": "D:maj(b5,b9,*5)/b2",
+            "strict": "X",
+            "base": "D:maj",
+            "category": "X_to_known",
+            "seconds": 2.566844919786096
+          },
+          {
+            "symbol": "B:min(4,*5)/4",
+            "strict": "X",
+            "base": "B:min",
+            "category": "X_to_known",
+            "seconds": 2.566844919786096
+          },
+          {
+            "symbol": "D:maj9/2",
+            "strict": "X",
+            "base": "D:maj7",
+            "category": "X_to_known",
+            "seconds": 2.566844919786096
+          },
+          {
+            "symbol": "E:9(*5)/1",
+            "strict": "X",
+            "base": "E:7",
+            "category": "X_to_known",
+            "seconds": 2.566844919786096
+          },
+          {
+            "symbol": "E:9(#11)/b5",
+            "strict": "X",
+            "base": "E:7",
+            "category": "X_to_known",
+            "seconds": 2.400000000000002
+          },
+          {
+            "symbol": "F#:9(*1)/3",
+            "strict": "X",
+            "base": "F#:7",
+            "category": "X_to_known",
+            "seconds": 2.3999999999999986
+          }
+        ]
+      },
+      "validation": {
+        "seconds": {
+          "annotated_seconds": 1828.0726984126932,
+          "strict_X_seconds": 662.5498824302101,
+          "base_X_seconds": 54.5124619171678,
+          "unconditional_base_X_seconds": 54.5124619171678,
+          "protected_exact_label_seconds": 0.0,
+          "X_to_known_seconds": 608.0374205130427,
+          "unchanged_seconds": 1220.0352778996617
+        },
+        "crops": {
+          "raw_crops": 100,
+          "strict_eligible": 100,
+          "base_eligible": 98,
+          "both_eligible": 98,
+          "strict_only": 2,
+          "base_only": 0,
+          "strict_events_common": 600,
+          "base_events_common": 756
+        },
+        "candidate_invalid_on_strict_slots": [
+          {
+            "recording": "05_BN2-131-B_comp",
+            "crop": 1,
+            "start": 25.6,
+            "duration": 3.7063945578231277,
+            "reason": "Onsets collapse or leave the clip on the 0.1-second grid"
+          },
+          {
+            "recording": "05_BN2-131-B_solo",
+            "crop": 1,
+            "start": 25.6,
+            "duration": 3.7063945578231277,
+            "reason": "Onsets collapse or leave the clip on the 0.1-second grid"
+          }
+        ],
+        "changed_symbols": [
+          {
+            "symbol": "D:maj6(2,*5)/1",
+            "strict": "X",
+            "base": "D:maj6",
+            "category": "X_to_known",
+            "seconds": 18.73320256581787
+          },
+          {
+            "symbol": "C:7(*5)/1",
+            "strict": "X",
+            "base": "C:7",
+            "category": "X_to_known",
+            "seconds": 16.556149732620316
+          },
+          {
+            "symbol": "F:7(*5)/1",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 15.327731092436977
+          },
+          {
+            "symbol": "D#:maj6(2)/5",
+            "strict": "X",
+            "base": "D#:maj6",
+            "category": "X_to_known",
+            "seconds": 14.883720930232558
+          },
+          {
+            "symbol": "D:maj6(2,11,*5)/4",
+            "strict": "X",
+            "base": "D:maj6",
+            "category": "X_to_known",
+            "seconds": 14.76923076923077
+          },
+          {
+            "symbol": "A:maj(2)/1",
+            "strict": "X",
+            "base": "A:maj",
+            "category": "X_to_known",
+            "seconds": 14.693877551020408
+          },
+          {
+            "symbol": "F#:7(13,*5)/1",
+            "strict": "X",
+            "base": "F#:7",
+            "category": "X_to_known",
+            "seconds": 13.810891031161429
+          },
+          {
+            "symbol": "A:7(13,*5)/1",
+            "strict": "X",
+            "base": "A:7",
+            "category": "X_to_known",
+            "seconds": 13.562010508575387
+          },
+          {
+            "symbol": "D#:7(b9,*5)/1",
+            "strict": "X",
+            "base": "D#:7",
+            "category": "X_to_known",
+            "seconds": 11.430191353649894
+          },
+          {
+            "symbol": "E:min9(*5)/1",
+            "strict": "X",
+            "base": "E:min7",
+            "category": "X_to_known",
+            "seconds": 11.361857720187313
+          },
+          {
+            "symbol": "E:9(*5)/1",
+            "strict": "X",
+            "base": "E:7",
+            "category": "X_to_known",
+            "seconds": 9.93368983957219
+          },
+          {
+            "symbol": "F:maj(#11)/1",
+            "strict": "X",
+            "base": "F:maj",
+            "category": "X_to_known",
+            "seconds": 9.795918367346943
+          },
+          {
+            "symbol": "B:7(13,11,*5)/1",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 9.6
+          },
+          {
+            "symbol": "E:maj6(2)/5",
+            "strict": "X",
+            "base": "E:maj6",
+            "category": "X_to_known",
+            "seconds": 9.350649350649352
+          },
+          {
+            "symbol": "C#:min9/5",
+            "strict": "X",
+            "base": "C#:min7",
+            "category": "X_to_known",
+            "seconds": 9.125332498826474
+          },
+          {
+            "symbol": "C#:maj9(*5)/1",
+            "strict": "X",
+            "base": "C#:maj7",
+            "category": "X_to_known",
+            "seconds": 8.72727272727273
+          },
+          {
+            "symbol": "D#:min9(*5)/1",
+            "strict": "X",
+            "base": "D#:min7",
+            "category": "X_to_known",
+            "seconds": 8.727272727272723
+          },
+          {
+            "symbol": "C#:maj(#9)/b3",
+            "strict": "X",
+            "base": "C#:maj",
+            "category": "X_to_known",
+            "seconds": 8.421052631578949
+          },
+          {
+            "symbol": "G#:maj(11)/4",
+            "strict": "X",
+            "base": "G#:maj",
+            "category": "X_to_known",
+            "seconds": 8.411516887456742
+          },
+          {
+            "symbol": "C:maj9(*5)/1",
+            "strict": "X",
+            "base": "C:maj7",
+            "category": "X_to_known",
+            "seconds": 8.067226890756302
+          },
+          {
+            "symbol": "G:maj7(6,*5)/1",
+            "strict": "X",
+            "base": "G:maj7",
+            "category": "X_to_known",
+            "seconds": 8.067226890756302
+          },
+          {
+            "symbol": "D:7(b9,*5)/1",
+            "strict": "X",
+            "base": "D:7",
+            "category": "X_to_known",
+            "seconds": 8.055806322529008
+          },
+          {
+            "symbol": "G:min7(*1)/b7",
+            "strict": "X",
+            "base": "G:min7",
+            "category": "X_to_known",
+            "seconds": 8.055806322529008
+          },
+          {
+            "symbol": "C#:9(*5)/1",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 7.7097505668934225
+          },
+          {
+            "symbol": "D#:sus2(6,b9,*1)/5",
+            "strict": "X",
+            "base": "D#:sus2",
+            "category": "X_to_known",
+            "seconds": 7.441860465116278
+          },
+          {
+            "symbol": "D#:maj9/5",
+            "strict": "X",
+            "base": "D#:maj7",
+            "category": "X_to_known",
+            "seconds": 7.439495860359642
+          },
+          {
+            "symbol": "G:7(13,*5)/1",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 7.384615384615383
+          },
+          {
+            "symbol": "D:maj(#11)/1",
+            "strict": "X",
+            "base": "D:maj",
+            "category": "X_to_known",
+            "seconds": 7.384615384615383
+          },
+          {
+            "symbol": "A:sus4(7)/1",
+            "strict": "X",
+            "base": "A:sus4",
+            "category": "X_to_known",
+            "seconds": 7.371344845630553
+          },
+          {
+            "symbol": "B:maj6(#9)/1",
+            "strict": "X",
+            "base": "B:maj6",
+            "category": "X_to_known",
+            "seconds": 7.328244274809158
+          },
+          {
+            "symbol": "B:min(9,b6,*5)/1",
+            "strict": "X",
+            "base": "B:min",
+            "category": "X_to_known",
+            "seconds": 7.315079191982136
+          },
+          {
+            "symbol": "B:7(*5)/1",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 7.058823529411768
+          },
+          {
+            "symbol": "B:sus4(*5)/1",
+            "strict": "X",
+            "base": "B:sus4",
+            "category": "X_to_known",
+            "seconds": 6.530612244897959
+          },
+          {
+            "symbol": "F#:maj7(*5)/1",
+            "strict": "X",
+            "base": "F#:maj7",
+            "category": "X_to_known",
+            "seconds": 6.530612244897959
+          },
+          {
+            "symbol": "F#:maj6(*5)/1",
+            "strict": "X",
+            "base": "F#:maj6",
+            "category": "X_to_known",
+            "seconds": 6.518140589569157
+          },
+          {
+            "symbol": "G:7(b9,*5)/1",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 6.400000000000002
+          },
+          {
+            "symbol": "G:9(*5)/1",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 6.3999999999999995
+          },
+          {
+            "symbol": "G#:min(b13,4)/1",
+            "strict": "X",
+            "base": "G#:min",
+            "category": "X_to_known",
+            "seconds": 6.233766233766239
+          },
+          {
+            "symbol": "B:7(13,*5)/1",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 6.227627293341577
+          },
+          {
+            "symbol": "G#:aug(b7)/1",
+            "strict": "X",
+            "base": "G#:aug",
+            "category": "X_to_known",
+            "seconds": 5.783132530120483
+          },
+          {
+            "symbol": "A#:min7(7)/7",
+            "strict": "X",
+            "base": "A#:min7",
+            "category": "X_to_known",
+            "seconds": 5.647058823529413
+          },
+          {
+            "symbol": "D#:7(*5)/1",
+            "strict": "X",
+            "base": "D#:7",
+            "category": "X_to_known",
+            "seconds": 5.647058823529413
+          },
+          {
+            "symbol": "C:aug(b7)/1",
+            "strict": "X",
+            "base": "C:aug",
+            "category": "X_to_known",
+            "seconds": 5.6470588235294095
+          },
+          {
+            "symbol": "C#:maj(11)/4",
+            "strict": "X",
+            "base": "C#:maj",
+            "category": "X_to_known",
+            "seconds": 5.454545454545453
+          },
+          {
+            "symbol": "F#:min7(b6,*5)/1",
+            "strict": "X",
+            "base": "F#:min7",
+            "category": "X_to_known",
+            "seconds": 5.133689839572192
+          },
+          {
+            "symbol": "F:9(*5)/1",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 4.948453608247426
+          },
+          {
+            "symbol": "G:7(7)/1",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 4.948453608247419
+          },
+          {
+            "symbol": "E:7(*5)/1",
+            "strict": "X",
+            "base": "E:7",
+            "category": "X_to_known",
+            "seconds": 4.897959183673471
+          },
+          {
+            "symbol": "C#:min9(*1)/b7",
+            "strict": "X",
+            "base": "C#:min7",
+            "category": "X_to_known",
+            "seconds": 4.8979591836734695
+          },
+          {
+            "symbol": "D:maj6(*5)/1",
+            "strict": "X",
+            "base": "D:maj6",
+            "category": "X_to_known",
+            "seconds": 4.897959183673468
+          },
+          {
+            "symbol": "B:sus4(b2,b7,*1)/b7",
+            "strict": "X",
+            "base": "B:sus4",
+            "category": "X_to_known",
+            "seconds": 4.800000000000001
+          },
+          {
+            "symbol": "B:sus4(13,7,b2,b13,*1,*5)/b2",
+            "strict": "X",
+            "base": "B:sus4",
+            "category": "X_to_known",
+            "seconds": 4.800000000000001
+          },
+          {
+            "symbol": "F#:maj6(2,*5)/1",
+            "strict": "X",
+            "base": "F#:maj6",
+            "category": "X_to_known",
+            "seconds": 4.44444444444445
+          },
+          {
+            "symbol": "B:7(13)/b7",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 4.444444444444443
+          },
+          {
+            "symbol": "G#:7(13,*5)/1",
+            "strict": "X",
+            "base": "G#:7",
+            "category": "X_to_known",
+            "seconds": 4.363636363636367
+          },
+          {
+            "symbol": "F:7(7,b9,*5)/7",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 4.363636363636367
+          },
+          {
+            "symbol": "G#:7(13,7,*5)/1",
+            "strict": "X",
+            "base": "G#:7",
+            "category": "X_to_known",
+            "seconds": 4.363636363636363
+          },
+          {
+            "symbol": "F:7(b9,*5)/1",
+            "strict": "X",
+            "base": "F:7",
+            "category": "X_to_known",
+            "seconds": 4.363636363636363
+          },
+          {
+            "symbol": "F#:maj7(11)/1",
+            "strict": "X",
+            "base": "F#:maj7",
+            "category": "X_to_known",
+            "seconds": 4.36363636363636
+          },
+          {
+            "symbol": "G#:maj(2)/1",
+            "strict": "X",
+            "base": "G#:maj",
+            "category": "X_to_known",
+            "seconds": 4.285714285714286
+          },
+          {
+            "symbol": "F#:maj7(*1)/5",
+            "strict": "X",
+            "base": "F#:maj7",
+            "category": "X_to_known",
+            "seconds": 4.285714285714285
+          },
+          {
+            "symbol": "F#:maj7(*1)/7",
+            "strict": "X",
+            "base": "F#:maj7",
+            "category": "X_to_known",
+            "seconds": 4.285714285714285
+          },
+          {
+            "symbol": "G#:7(7)/1",
+            "strict": "X",
+            "base": "G#:7",
+            "category": "X_to_known",
+            "seconds": 4.285714285714285
+          },
+          {
+            "symbol": "C#:sus2(6,7,b5,*5)/1",
+            "strict": "X",
+            "base": "C#:sus2",
+            "category": "X_to_known",
+            "seconds": 4.285714285714285
+          },
+          {
+            "symbol": "E:min9(*1)/5",
+            "strict": "X",
+            "base": "E:min7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "B:min(b13)/1",
+            "strict": "X",
+            "base": "B:min",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "C:min9(*1)/b7",
+            "strict": "X",
+            "base": "C:min7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "A#:maj(2)/1",
+            "strict": "X",
+            "base": "A#:maj",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "D#:maj9(*1)/7",
+            "strict": "X",
+            "base": "D#:maj7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "D:7(b2,*1)/3",
+            "strict": "X",
+            "base": "D:7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "D#:sus2(*1)/5",
+            "strict": "X",
+            "base": "D#:sus2",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "D:7(b2,*1,*5)/b2",
+            "strict": "X",
+            "base": "D:7",
+            "category": "X_to_known",
+            "seconds": 4.033613445378151
+          },
+          {
+            "symbol": "A#:sus4(13,b7,*1)/5",
+            "strict": "X",
+            "base": "A#:sus4",
+            "category": "X_to_known",
+            "seconds": 3.7209302325581426
+          },
+          {
+            "symbol": "G#:sus2(b5,b7,*5)/2",
+            "strict": "X",
+            "base": "G#:sus2",
+            "category": "X_to_known",
+            "seconds": 3.720930232558139
+          },
+          {
+            "symbol": "A:sus4(13,b7,*1)/5",
+            "strict": "X",
+            "base": "A:sus4",
+            "category": "X_to_known",
+            "seconds": 3.6923076923076934
+          },
+          {
+            "symbol": "G:sus2(7,b5,b9,*1,*5)/2",
+            "strict": "X",
+            "base": "G:sus2",
+            "category": "X_to_known",
+            "seconds": 3.6923076923076934
+          },
+          {
+            "symbol": "D:maj(2)/2",
+            "strict": "X",
+            "base": "D:maj",
+            "category": "X_to_known",
+            "seconds": 3.6923076923076934
+          },
+          {
+            "symbol": "F#:aug(b7)/1",
+            "strict": "X",
+            "base": "F#:aug",
+            "category": "X_to_known",
+            "seconds": 3.6641221374045827
+          },
+          {
+            "symbol": "G:7(13,11,*5)/1",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 3.6641221374045827
+          },
+          {
+            "symbol": "G:maj7(6,11,*5)/1",
+            "strict": "X",
+            "base": "G:maj7",
+            "category": "X_to_known",
+            "seconds": 3.664122137404579
+          },
+          {
+            "symbol": "C:min9/1",
+            "strict": "X",
+            "base": "C:min7",
+            "category": "X_to_known",
+            "seconds": 3.5036496350364956
+          },
+          {
+            "symbol": "B:9(*5)/1",
+            "strict": "X",
+            "base": "B:7",
+            "category": "X_to_known",
+            "seconds": 3.2653061224489797
+          },
+          {
+            "symbol": "C:maj7(*1)/7",
+            "strict": "X",
+            "base": "C:maj7",
+            "category": "X_to_known",
+            "seconds": 3.243243243243249
+          },
+          {
+            "symbol": "G:7(*1)/5",
+            "strict": "X",
+            "base": "G:7",
+            "category": "X_to_known",
+            "seconds": 3.243243243243242
+          },
+          {
+            "symbol": "A:min(*5)/1",
+            "strict": "X",
+            "base": "A:min",
+            "category": "X_to_known",
+            "seconds": 3.243243243243242
+          },
+          {
+            "symbol": "E:min(*1)/b3",
+            "strict": "X",
+            "base": "E:min",
+            "category": "X_to_known",
+            "seconds": 3.243243243243242
+          },
+          {
+            "symbol": "A:min9(*5)/1",
+            "strict": "X",
+            "base": "A:min7",
+            "category": "X_to_known",
+            "seconds": 3.200000000000003
+          },
+          {
+            "symbol": "A:min(b13)/1",
+            "strict": "X",
+            "base": "A:min",
+            "category": "X_to_known",
+            "seconds": 3.200000000000001
+          },
+          {
+            "symbol": "E:min7(*5)/1",
+            "strict": "X",
+            "base": "E:min7",
+            "category": "X_to_known",
+            "seconds": 3.1999999999999993
+          },
+          {
+            "symbol": "E:maj6(2,*5)/1",
+            "strict": "X",
+            "base": "E:maj6",
+            "category": "X_to_known",
+            "seconds": 3.116883116883116
+          },
+          {
+            "symbol": "E:maj7(*1)/5",
+            "strict": "X",
+            "base": "E:maj7",
+            "category": "X_to_known",
+            "seconds": 2.8915662650602414
+          },
+          {
+            "symbol": "C#:min9(*5)/1",
+            "strict": "X",
+            "base": "C#:min7",
+            "category": "X_to_known",
+            "seconds": 2.8915662650602414
+          },
+          {
+            "symbol": "D:maj7(#11)/b5",
+            "strict": "X",
+            "base": "D:maj7",
+            "category": "X_to_known",
+            "seconds": 2.5668449197860994
+          },
+          {
+            "symbol": "C#:sus4(b2,b7,*1,*5)/4",
+            "strict": "X",
+            "base": "C#:sus4",
+            "category": "X_to_known",
+            "seconds": 2.5668449197860994
+          },
+          {
+            "symbol": "C#:7(b9,#9,*5)/b3",
+            "strict": "X",
+            "base": "C#:7",
+            "category": "X_to_known",
+            "seconds": 2.5668449197860976
+          },
+          {
+            "symbol": "D:maj9(*5)/1",
+            "strict": "X",
+            "base": "D:maj7",
+            "category": "X_to_known",
+            "seconds": 2.566844919786096
+          },
+          {
+            "symbol": "A:7(11)/1",
+            "strict": "X",
+            "base": "A:7",
+            "category": "X_to_known",
+            "seconds": 2.566844919786096
+          },
+          {
+            "symbol": "E:sus2(7,b5,*5)/2",
+            "strict": "X",
+            "base": "E:sus2",
+            "category": "X_to_known",
+            "seconds": 2.400000000000002
+          },
+          {
+            "symbol": "F#:sus4(13,b7,*1)/5",
+            "strict": "X",
+            "base": "F#:sus4",
+            "category": "X_to_known",
+            "seconds": 2.3999999999999986
+          }
+        ]
+      }
+    },
+    "swd": {
+      "train": {
+        "seconds": {
+          "annotated_seconds": 6540.170158730157,
+          "strict_X_seconds": 661.5424036281181,
+          "base_X_seconds": 661.5424036281181,
+          "unconditional_base_X_seconds": 6540.170158730157,
+          "protected_exact_label_seconds": 5878.627755102043,
+          "unchanged_seconds": 6540.170158730157
+        },
+        "crops": {
+          "raw_crops": 274,
+          "strict_eligible": 260,
+          "base_eligible": 260,
+          "both_eligible": 260,
+          "strict_only": 0,
+          "base_only": 0,
+          "strict_events_common": 3445,
+          "base_events_common": 3445
+        },
+        "candidate_invalid_on_strict_slots": [],
+        "changed_symbols": []
+      },
+      "validation": {
+        "seconds": {
+          "annotated_seconds": 1583.3367800453505,
+          "strict_X_seconds": 133.8678004535147,
+          "base_X_seconds": 133.8678004535147,
+          "unconditional_base_X_seconds": 1583.3367800453505,
+          "protected_exact_label_seconds": 1449.4689795918355,
+          "unchanged_seconds": 1583.3367800453505
+        },
+        "crops": {
+          "raw_crops": 66,
+          "strict_eligible": 64,
+          "base_eligible": 64,
+          "both_eligible": 64,
+          "strict_only": 0,
+          "base_only": 0,
+          "strict_events_common": 814,
+          "base_events_common": 814
+        },
+        "candidate_invalid_on_strict_slots": [],
+        "changed_symbols": []
+      }
+    }
+  },
+  "limitations": [
+    "Base projection matches the observed loader's root/quality operations, not its complete dataset pipeline.",
+    "Explicit X/unsupported qualities remain X; the public template does not implement this safeguard.",
+    "No recognition gain or causal explanation of EOS is established by label coverage."
+  ]
+}

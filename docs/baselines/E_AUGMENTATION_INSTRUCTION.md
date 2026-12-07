@@ -67,6 +67,8 @@ Local preparation/proof is recorded separately from the returned full GPU result
 
 ## Verified b14 GPU result — 7 December 2026
 
+Follow-up: the [read-only target-policy audit and proposed paired control](E_TARGET_POLICY_PLAN.md) are complete. Production targets remain unchanged; the design handles explicit SWD degrees and newly invalid crop geometry before a future GPU run.
+
 Both uploaded ZIPs execute revision `17605f0ba1b7c5e492f8f3bd6e42a26a37a4e1cf`. The [artifact audit](../../reports/baselines/e-augmentation/result-verification.json) passes safe-path/CRC/manifest/source/config checks, rederives all control/augmented target rows and deterministic sampling histories, and verifies all four selected checkpoint states. All **32 smoke/full × selected/terminal × corpus endpoints** independently rescore, including explicit X intervals, raw-reference denominators and segmentation. Full feature arrays are intentionally absent from the ZIPs, so their metadata hashes alone do not establish a numerical reconstruction of every array.
 
 All four full runs complete 1,800 updates. The earliest minimum validation token CE occurs at update 1,800 in each, so selected and terminal states/results are identical. This is the budget limit, not early stopping or evidence of convergence. Actual training takes 736.98–745.50 seconds per condition (49.37 minutes total), with peak allocated CUDA memory 668,742,656–671,669,760 bytes; preprocessing/profile/diagnostic time is additional.

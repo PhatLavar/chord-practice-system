@@ -67,6 +67,8 @@ Bằng chứng local được tách khỏi kết quả GPU bên dưới. SECD/is
 
 ## Kết quả b14 đã kiểm chứng — 7/12/2026
 
+Bước sau: đã hoàn tất [audit nhãn chỉ đọc và thiết kế đối chứng](E_TARGET_POLICY_PLAN-VIE.md). Target production giữ nguyên; thiết kế xét cả explicit degrees của SWD và crop mới lỗi geometry trước lượt GPU sau này.
+
 Hai ZIP chạy revision `17605f0ba1b7c5e492f8f3bd6e42a26a37a4e1cf`. [Artifact audit](../../reports/baselines/e-augmentation/result-verification.json) qua kiểm tra path/CRC/manifest/source/config, dựng lại toàn bộ target control/augment và lịch lấy mẫu, xác nhận bốn selected checkpoint. Chấm lại độc lập đủ **32 đầu ra smoke/full × selected/terminal × corpus**, gồm đoạn X, mẫu số raw reference và segmentation. ZIP chủ động không chứa feature array nên hash metadata không chứng minh đã dựng lại số học mọi array.
 
 Cả bốn lượt đủ 1.800 updates; token CE thấp nhất đầu tiên đều ở update 1.800, nên selected và terminal cùng state/kết quả. Đây là chạm ngân sách, không phải early stopping hoặc bằng chứng đã hội tụ. Mỗi lượt train mất 736,98–745,50 giây, tổng 49,37 phút; peak CUDA allocated memory 668.742.656–671.669.760 byte. Prep/profile/diagnostic cần thêm thời gian.

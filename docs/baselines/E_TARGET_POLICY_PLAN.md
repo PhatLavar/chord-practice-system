@@ -1,0 +1,72 @@
+# B6 follow-up: teacher E target-policy audit and proposed control
+
+[Tiếng Việt](E_TARGET_POLICY_PLAN-VIE.md) · [B14 result](E_AUGMENTATION_INSTRUCTION.md#verified-b14-gpu-result--7-december-2026) · [Machine-readable audit](../../reports/baselines/e-augmentation/target-policy-audit.json)
+
+Status, 7 December 2026: **read-only audit complete; experiment design only**. No production mapper, cache, training configuration, checkpoint, notebook or annotation is changed. No new GPU run is ready or scheduled.
+
+## What the evidence establishes
+
+B14's frozen augmentation package increases gold-prefix premature EOS on both corpora/representations and has opposite chroma Tetrads effects across corpora. This does not identify label policy as the cause, or exclude other recipe/optimization/domain effects. We investigate target semantics because a concrete difference is visible and can be tested without another architecture or corpus sweep.
+
+The [paper, sections 2.2 and 3.1](https://arxiv.org/html/2604.24386v1), defines 14 qualities with separate N/X, a 289-token SPLIT interface and 0.1-second times. Its text does not completely specify handling of every added/omitted degree. Our 289-token interface follows that vocabulary; it does not establish reproduction of the paper's preprocessing.
+
+In the [pinned public loader](https://github.com/KimLeekyung/ACR_seq2seq/blob/96f5d8c15eacff7da7f24eff61252393f205e5d6/full_train/dataset.py#L49), root comes from `mir_eval.chord.encode`; quality comes from `split(..., reduce_extended_chords=True)`. The returned degree modifications and bass do not enter quality tokens. That template has 288 tokens and special-cases N, without a complete X/unsupported-quality policy. Thus an author-style base projection is supported by inspected code, but calling it the exact paper mapping would overstate the evidence. The loader's SHA is checked against [the existing pin](../../reports/baselines/ted-source.json).
+
+Our [strict mapper](../../src/acr/data/guitarset/labels.py) instead builds the relative pitch set including added/omitted degrees, folds degrees modulo 12 and checks exact equivalence to the 14 templates. Bass is already ignored by this task. Nonmatching sets become complete-label X; genuine gaps remain X. For example, `C:7(*5)` is strict X versus base `C:7`. Conversely, `C:maj(*3,2)` is exactly `C:sus2` under the pitch-set mapper but would become `C:maj` under unconditional base projection.
+
+SWD exposes a second hazard: its normalized extended labels use explicit degrees, e.g. `C:(3,5)`. The strict mapper recognizes C major, while the base-quality string is empty. Blind base projection with unsupported→X would make **100% of SWD annotated duration X**. This is a notation incompatibility of that projection, not missing musical information or a SWD annotation defect.
+
+## Proposed candidate: preserve exact matches, back off only from X
+
+Use the following policy in a future isolated adapter, preserving original symbols separately:
+
+1. Keep strict supported chord labels and N unchanged, including exact equivalents written with explicit degrees. Do not overwrite a supported sus/extended quality with a shorthand base.
+2. For a strict-X annotated chord, parse its root and reduced base quality. If that quality is one of the same 14 and root is valid, propose its root/quality label. Ignore degree modifications only in this backoff.
+3. Keep explicit X, annotation gaps and unsupported base qualities X. Malformed syntax fails loudly; never convert it to N. No nearest-template/majority/root-only guess is added.
+4. Preserve interval geometry, crop duration and the existing 289 token IDs/grammar. Merge adjacent identical output labels by the existing rule. Any change in event count/token exposure is an effect of this policy and must be reported.
+
+This is a conservative **project backoff policy**, not an exact author implementation or a seven-component decomposition. It deliberately changes the intended target for some detailed chords; lower X support alone does not mean better ground truth.
+
+The read-only [auditor](../../tools/audit_e_target_policy.py) uses only the source-bound B14 train/development references and control index, checks the pinned loader hash, rederives strict targets and runs representative mapping/failure assertions. It writes no feature cache and reads no protected player/test annotation. Percentages below use annotated interval duration, excluding annotation gaps; they are not train-crop exposure or recognition scores.
+
+| Corpus/partition | Strict X | Backoff X | X→known seconds |
+|---|---:|---:|---:|
+| GuitarSet train | 31.946% | 14.450% | 1,279.393 |
+| GuitarSet development | 36.243% | 2.982% | 608.037 |
+| SWD train | 10.115% | 10.115% | 0 |
+| SWD development | 8.455% | 8.455% | 0 |
+
+The proposed backoff changes no previously supported label. It protects 4.034 seconds of GuitarSet training labels that unconditional base projection would change, and all supported SWD labels. SWD targets remain identical; mixed-source training can still change its predictions through shared weights.
+
+## Admission changes must be controlled
+
+| Corpus | Raw train/dev crops | Strict eligible train/dev | Backoff eligible train/dev | Common train/dev |
+|---|---:|---:|---:|---:|
+| GuitarSet | 400 / 100 | 394 / 100 | 392 / 98 | 392 / 98 |
+| SWD | 274 / 66 | 260 / 64 | 260 / 64 | 260 / 64 |
+
+Two GuitarSet train and two development tail crops gain distinct events whose onsets collapse or leave the clip on the 0.1-second grid. All are crop 1, duration 3.706394558 s, of `02_BN2-131-B_{comp,solo}` in train and `05_BN2-131-B_{comp,solo}` in development. The audit lists exact geometry/rejection messages. Do not shift/delete boundaries or silently keep different rosters.
+
+For the first paired experiment, freeze the **intersection**: 392/260 train slots and 98/64 CE-development crops. Both branches use those same IDs. Recognition and free-running failure counts still include **all 100/66 original development crops**, including these four CE-ineligible development crops across G/S. This intersection is determined by encodability before fitting, not prediction quality.
+
+On common slots, GuitarSet reference event counts change 2,500→2,800 train and 600→756 CE-development; SWD stays 3,445/814. Increased event/token density is explicit. Existing B14 control is historical context only: its roster/selection pool differs, so a fresh strict control is required.
+
+## Bounded future experiment
+
+Two fresh **chroma TE-DS/E** conditions: `strict_common` and `exact_then_base_common`. Reuse the B14 crop-first original-waveform frontend definition, splits, raw detailed references, seed 20261119, shared full initialization, 289-token architecture/grammar, optimizer/LR, 1,800 updates, global/microbatch 32/4 and 50/50 source examples. Pair logical draws over the common frozen roster. No augmentation, new data, balancing, pretraining, budget expansion or F training enters this comparison.
+
+Each branch selects its earliest minimum equal-corpus CE every 100 updates on the same CE crop IDs, using that branch's declared target policy. The two CE numbers have different objectives and must **not** be read as comparable recognition quality. Export selected and terminal results. Diagnostic continuation positions can differ with label merging, so report counts/denominators and a common raw-boundary analysis rather than equating their EOS percentages directly.
+
+Before GPU execution, implementation must pass mapper/geometry/identity regression checks, exact paired-roster/draw checks and actual-model smoke with each branch. Require immutable source/reference hashes and a separate policy/cache identity; never overwrite B14 caches. B14 features are absent from the returned ZIP: reuse a surviving Kaggle bank only if all feature/source/context seals match, otherwise rebuild the original paired frontend. This document is not a runnable notebook.
+
+Evaluation remains **unchanged detailed raw-reference** duration-weighted Root/MajMin/Triads/Tetrads, per-quality support/recall and segmentation on each corpus. Retain generated X duration, single-X crops, first-root errors, premature EOS under gold prefixes, target event/token exposure, time and memory. A projected-reference score may be supplemental and explicitly labeled; it cannot replace the primary raw-reference result or be compared to historical raw scores.
+
+Promote only if raw-reference gains and failure diagnostics support the intended teacher role across corpora without hiding quality regressions. One seed can motivate confirmation, not establish a final teacher or paper-benchmark superiority. If lower X support fails to improve recognition/continuation, preserve that negative result and reconsider optimization/sequence behavior before additional data sweeps. F auxiliary-data proposals and student/KD remain separate.
+
+Reproduce the read-only audit from the repository root with the original B14 results ZIP and pinned author checkout present:
+
+```console
+python tools/audit_e_target_policy.py
+```
+
+The completed report is protected against overwrite; preserve it before rerunning. Run without Python `-O`. The audit establishes mapping/exposure feasibility, not trainability or accuracy.
