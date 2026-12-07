@@ -47,3 +47,6 @@ Sáu tổ hợp checkpoint/alpha xuất recognition/quality/segmentation theo ra
 Chỉ tải **một file** `b17-frozen-eos-screen.zip` vào local `runs/imports/`. ZIP gồm summary, timeline, metric từng bài/quality và manifest hash; không có weights mới vì model input cố định. Xuất mọi setting, không tự promote alpha tốt nhất. Giữ output dở/lỗi hoặc ZIP đã có, không ghi đè.
 
 [Proof local](../../reports/baselines/e-augmentation/eos-screen-setup.json): 200 regression tests qua; ví dụ scripted kiểm control zero, đổi thứ hạng EOS có kiểm soát, geometry chỉ còn EOS, penalty không hợp lệ và token cap có sẵn. Bốn control mẫu model thật khớp chuỗi B16; smoke alpha 0,5/1 dùng cap tám token, chưa phải đánh giá accuracy đầy đủ. Static check notebook/CLI/docs qua. Dựng feature toàn validation, replay zero mọi chuỗi và sweep đầy đủ còn chờ Kaggle.
+
+
+Khi upload Kaggle Dataset, dùng bản sao có thêm đuôi `.bin` (tên đầy đủ `.zip.bin`) để tránh tự giải nén. B17 nhận cả tên `.zip` và `.zip.bin`; hash nội dung vẫn phải khớp archive gốc. Chọn Dataset riêng tư, không phải Model.

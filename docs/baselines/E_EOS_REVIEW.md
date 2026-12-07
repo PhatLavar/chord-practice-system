@@ -47,3 +47,6 @@ The six checkpoint/alpha combinations export raw-reference recognition/quality/s
 Download **one** `b17-frozen-eos-screen.zip` into local `runs/imports/`. It contains summary, timelines, per-song/per-quality metrics and a hash manifest; it contains no new weights because input checkpoints were frozen. All settings are exported, with no automatic best-alpha promotion. Failed/partial runs and existing ZIP destinations must be preserved.
 
 [Local setup proof](../../reports/baselines/e-augmentation/eos-screen-setup.json): 200 regression tests pass; scripted cases prove zero-control identity, a controlled EOS-rank change, only-EOS geometry, invalid penalties and existing cap contracts. Four real selected-model sample controls match saved B16 sequences; alpha 0.5/1 smoke uses an eight-token cap and does not establish full recognition quality. Static notebook/CLI/doc checks pass. Full validation feature reconstruction, all-sequence zero replay and the complete sweep remain pending Kaggle.
+
+
+For Kaggle Dataset uploads, use copies with an added `.bin` suffix (`.zip.bin`) to avoid ZIP auto-extraction. B17 accepts either `.zip` or `.zip.bin`; exact original content hashes are still required. Choose a private Dataset, not Model.
