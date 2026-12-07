@@ -1,0 +1,136 @@
+{
+  "results_sha256": "7cc19ecadf1f88daccdcba5a3e1e0ff002d065e88441d4afbe8e3c8addcb4534",
+  "checkpoints_sha256": "f97e1e584946350319ca236898ab56265ffbba60f5d71e89c4f53d3b10bcf4d4",
+  "sample_policy": "Lexicographically first validation recording per corpus, all E crops for that recording; both arms and families.",
+  "scope": "CPU forward samples only; no optimizer, gold token prefixes, checkpoint selection or normalization refit.",
+  "source_sha256_lf": "7f1f75579e54d53f3dafe4a76e192a2d6c830c4f5d42b5bec0db1bee6a66c054",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "device": "cpu"
+  },
+  "samples": {
+    "control/btc/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "decisions": 241,
+      "changed_decisions": 0,
+      "event_rows": 1,
+      "changed_event_winners": 0,
+      "max_event_probability_error": 0.0,
+      "elapsed_seconds": 0.2572189001366496
+    },
+    "control/btc/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "decisions": 1329,
+      "changed_decisions": 0,
+      "event_rows": 100,
+      "changed_event_winners": 0,
+      "max_event_probability_error": 4.76837158203125e-07,
+      "elapsed_seconds": 0.6928807999938726
+    },
+    "control/btc/billboard": {
+      "recording": "0022",
+      "decisions": 2561,
+      "changed_decisions": 0,
+      "event_rows": 95,
+      "changed_event_winners": 0,
+      "max_event_probability_error": 2.384185791015625e-07,
+      "elapsed_seconds": 1.3133341998327523
+    },
+    "billboard/btc/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "decisions": 241,
+      "changed_decisions": 0,
+      "event_rows": 1,
+      "changed_event_winners": 0,
+      "max_event_probability_error": 2.9802322387695312e-08,
+      "elapsed_seconds": 0.18111609993502498
+    },
+    "billboard/btc/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "decisions": 1329,
+      "changed_decisions": 0,
+      "event_rows": 100,
+      "changed_event_winners": 0,
+      "max_event_probability_error": 5.960464477539062e-07,
+      "elapsed_seconds": 0.6506819000933319
+    },
+    "billboard/btc/billboard": {
+      "recording": "0022",
+      "decisions": 2561,
+      "changed_decisions": 0,
+      "event_rows": 95,
+      "changed_event_winners": 0,
+      "max_event_probability_error": 1.7881393432617188e-07,
+      "elapsed_seconds": 1.2858672000002116
+    },
+    "control/ted/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "decisions": 1,
+      "changed_decisions": 0,
+      "elapsed_seconds": 0.21523870015516877
+    },
+    "control/ted/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "decisions": 5,
+      "changed_decisions": 0,
+      "elapsed_seconds": 3.5717744000721723
+    },
+    "control/ted/billboard": {
+      "recording": "0022",
+      "decisions": 10,
+      "changed_decisions": 0,
+      "elapsed_seconds": 4.8788093000184745
+    },
+    "billboard/ted/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "decisions": 1,
+      "changed_decisions": 0,
+      "elapsed_seconds": 0.14754160004667938
+    },
+    "billboard/ted/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "decisions": 5,
+      "changed_decisions": 0,
+      "elapsed_seconds": 2.9133971000555903
+    },
+    "billboard/ted/billboard": {
+      "recording": "0022",
+      "decisions": 10,
+      "changed_decisions": 0,
+      "elapsed_seconds": 4.58833450009115
+    }
+  },
+  "features": {
+    "guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "local_cache_sha256": "66382fb45cf25668bbedffd778931ae7357a8a3b5b9a3d5fade26ec4e131baf2",
+      "exported_cache_sha256": "3f2147a7a94e02267a9766260cb57a2907a2b6b30c7482f5797d9055e55037ba",
+      "same_recipe_sources_splits": true,
+      "transform_difference": "Only CRLF/LF serialization; normalized SHA matches export",
+      "exact_feature_artifact_hash": false
+    },
+    "swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "local_cache_sha256": "69889a2cd7538f8ab90b536f538a561644f56c5116cf1574957fd956998b48d2",
+      "exported_cache_sha256": "78eda34edc37a12831e21b233b66b44b0f9b7fceb4f24cad1c99e44d88e56393",
+      "same_recipe_sources_splits": true,
+      "transform_difference": "Only CRLF/LF serialization; normalized SHA matches export",
+      "exact_feature_artifact_hash": false
+    },
+    "billboard": {
+      "recording": "0022",
+      "local_cache_sha256": "762a4a0aa1d98eeab008e16ae489a28bd38e6259d763a49318a03ad97891ee41",
+      "exported_cache_sha256": "f8c47895af112db46dd28beb9ce8828af23fe65e073f8d4488e164d3a25f7917",
+      "same_recipe_sources_splits": true,
+      "transform_difference": "Only CRLF/LF serialization; normalized SHA matches export",
+      "exact_feature_artifact_hash": false
+    }
+  },
+  "limitations": [
+    "Only three validation recordings per model, not full-corpus inference or probability verification.",
+    "Locally reconstructed feature NPZ container hashes may differ; raw source/recipe/splits match, but byte-identical features are not certified.",
+    "CPU/runtime differences can change numerical decisions; deviations are reported rather than hidden."
+  ],
+  "all_sample_decisions_match": true
+}

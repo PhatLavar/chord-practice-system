@@ -483,3 +483,11 @@ The shared runner retains old two-source behavior, supports the declared integer
 ## 2026-12-07 — b13 fresh-clone setup test correction
 
 The user's Kaggle log exposed an export-test fixture dependency on the ignored `runs/` directory. Reproduced the same FileNotFoundError from a tracked-files-only checkout with no runs/raw data/feature caches. The fixture now hosts its temporary directory under the existing project root. This is a test-environment correction; training/frontend/protocol and b13 notebook cells are unchanged. The earlier 184-test local pass did not establish fresh-clone compatibility. [Fresh-checkout regression evidence](../../reports/baselines/billboard-mixture/kaggle-setup-fix.json) records the correction. Recovery is to rerun b13's first code cell, which already pulls main; no training had started in the supplied failure.
+
+## 2026-12-07 — b13 Billboard screen imported and verified
+
+Both results/checkpoint ZIPs pass source/config/manifest/state checks, all 48 smoke/full selected/terminal endpoints independently rescore, and all four selected checkpoints replay fixed validation samples (8,262 F frame decisions, 32 E crops, 392 F event winners match). [Results, limitations and decision](BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b13-gpu-result--7-december-2026) retain the one-seed development scope.
+
+Selected Tetrads delta G/S/B: F -0.46/-4.80/+7.46 points; E -2.56/+7.10/+7.19. Candidate halves old-source exposure at fixed compute. E equal-G/S Tetrads rises while selection CE worsens; 79/100 GuitarSet crops emit one X event, predicted X covers 80.05% of its duration, and undersegmentation worsens on all corpora. F gains N/maj/min on Billboard but dominant-7 recall falls; min7/maj7 remain zero. No universal +Billboard promotion, paper-benchmark superiority or rare-chord solution follows.
+
+Keep fresh G/S F control as reference. Before extending E corpus/seed sweeps, diagnose target/X distribution and free-running undersegmentation with bounded train/development checks. A later exposure-matched data-addition study needs an extra-compute control. No new training/architecture, label repair, student or KD was launched in this review.

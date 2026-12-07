@@ -4,7 +4,7 @@
 
 ## Question and status
 
-Does adding the admitted labeled Billboard representatives improve BTC/F and TE-DS/E under a fixed compute allocation? This implements the next slice after [Billboard admission](BILLBOARD_ADMISSION_INSTRUCTION.md). **Full Kaggle GPU results are pending.** Local preparation, tests and CPU smoke establish execution, not model accuracy.
+Does adding the admitted labeled Billboard representatives improve BTC/F and TE-DS/E under a fixed compute allocation? This implements the next slice after [Billboard admission](BILLBOARD_ADMISSION_INSTRUCTION.md). **The one-seed Kaggle GPU screen is complete and audited; see the verified results below.** Local preparation, tests and CPU smoke were execution checks, not accuracy evidence.
 
 Every condition starts fresh from seed **20261119**. Neither historical rollon-0 b12 scores nor old selected checkpoints substitute for the new control. The input recipe changes for both arms together; only the data allocation changes between the two new arms.
 
@@ -58,9 +58,9 @@ Place both in `runs/imports/` and retain the Kaggle version/output until review.
 
 Inspect per-corpus Root/MajMin/Triads/Tetrads, class support/N behavior, segmentation and X coverage alongside the unchanged two-corpus selection objective. One seed and repeatedly used development splits support screening only. A gain does not establish rare-chord reliability, a single-corpus/five-fold benchmark, universal multicorpus superiority or student/KD benefit.
 
-## Local validation
+## Local validation before GPU execution
 
-New tests exercise weighted and historical sampler traces, normalization exclusion, target/feature masking, fully unobserved crops, compact output, atomic per-record recovery, hash corruption and stable long-record duration. Existing runner/evaluator/notebook contracts remain covered. [Setup verification](../../reports/baselines/billboard-mixture/setup-verification.json) records **184 passing tests**, all six real smoke/full caches, and eight isolated CPU profile/train stages. Full raw caches contain 300 GuitarSet, 48 SWD and 477 Billboard records. All 4,675 train/validation E feature views have finite 257×24 geometry. Control F training has 740 GuitarSet/655 SWD windows; Billboard adds 7,837. The full shared scalar is mean 0.4142470885/std 0.7744170709 from 278 control-train recordings only. Four actual two-update CPU runs pass shared-initial-state, normalization, source-exposure, selected reload and complete-timeline checks. Notebook command routing and two-ZIP packaging are tested with fixtures; full GPU export remains pending. GPU VRAM, full training curves and recognition improvements remain unmeasured until Kaggle returns artifacts.
+New tests exercise weighted and historical sampler traces, normalization exclusion, target/feature masking, fully unobserved crops, compact output, atomic per-record recovery, hash corruption and stable long-record duration. Existing runner/evaluator/notebook contracts remain covered. [Setup verification](../../reports/baselines/billboard-mixture/setup-verification.json) records **184 passing tests**, all six real smoke/full caches, and eight isolated CPU profile/train stages. Full raw caches contain 300 GuitarSet, 48 SWD and 477 Billboard records. All 4,675 train/validation E feature views have finite 257×24 geometry. Control F training has 740 GuitarSet/655 SWD windows; Billboard adds 7,837. The full shared scalar is mean 0.4142470885/std 0.7744170709 from 278 control-train recordings only. Four actual two-update CPU runs pass shared-initial-state, normalization, source-exposure, selected reload and complete-timeline checks. Notebook command routing and two-ZIP packaging are tested with fixtures; full GPU export was still pending at that preparation milestone. GPU measurements and recognition results are now recorded in the verified import section below.
 
 GuitarSet retains the native 394 train/100 validation encodable E crops. SWD now has 260 train/64 validation encodable targets, versus the earlier native cache's 259/64: one additional crop passes stable relative geometry, with no loss or token change among previously accepted crops. All 66 SWD validation audio crops remain in recognition. This is disclosed alongside the Billboard duration correction; old admission/cache artifacts are not rewritten.
 
@@ -69,3 +69,40 @@ GuitarSet retains the native 394 train/100 validation encodable E crops. SWD now
 The first fresh Kaggle clone stopped during setup tests, before feature extraction or training. The ZIP-export fixture used `TemporaryDirectory(dir=runs)`, but `runs/` is ignored by Git and absent in a fresh clone. Existing local caches had masked this dependency. The fixture now creates its isolated temporary workspace under the existing project root and still removes its own files automatically. Model code, notebook cells, budgets and cache identities are unchanged. Fresh-checkout reproduction and regression evidence are recorded in [the setup fix report](../../reports/baselines/billboard-mixture/kaggle-setup-fix.json).
 
 For this exact setup error, rerun the notebook's **first code cell**. Its existing `git pull --ff-only origin main` fetches the test correction, then reruns setup tests. No notebook re-import or GPU training restart is needed for this failure, because training had not started. Continue with the remaining cells after setup succeeds.
+
+## Verified b13 GPU result — 7 December 2026
+
+Both imported ZIPs pass CRC, complete export/stage manifests, source/config snapshots and all four selected state-dict hashes. Every run used commit `d46707d`, seed 20261119 and the declared fixed budget. [Artifact audit and independent scoring](../../reports/baselines/billboard-mixture/result-verification.json) checks 16 profile/train stages and independently reconstructs/rescores **48 endpoints** (smoke/full × control/candidate × F/E × selected/terminal × three corpora). Compact BTC decisions reconstruct the frame timelines; E tokens reconstruct timelines using observed duration plus explicit X tails. Saved corpus/per-song Root/MajMin/Triads/Tetrads and E quality/segmentation numbers match. No missing feature region is silently removed.
+
+Selected full-run duration-weighted Tetrads (%); delta is percentage points. These are reused development scores, not publication benchmark scores.
+
+| Teacher | Corpus | G/S control | +Billboard | Delta |
+|---|---|---:|---:|---:|
+| F / BTC | GuitarSet | 25.42 | 24.96 | -0.46 |
+| F / BTC | SWD | 53.96 | 49.16 | -4.80 |
+| F / BTC | Billboard | 42.34 | 49.80 | +7.46 |
+| E / TE-DS | GuitarSet | 9.58 | 7.01 | -2.56 |
+| E / TE-DS | SWD | 18.98 | 26.07 | +7.10 |
+| E / TE-DS | Billboard | 17.94 | 25.13 | +7.19 |
+
+F selected update is 1,600/2,000 for control/candidate; E selects update 1,800 for both. F's equal-source G/S Tetrads selection value falls **39.69% → 37.06%**. E's equal-source G/S Tetrads rises **14.28% → 16.54%**, but this is a recognition diagnostic: E was selected by **token CE**, which worsens **2.3693 → 2.4642**. Never reinterpret the E checkpoint as Tetrads-selected. Terminal F has the same direction (-0.15/-3.79/+8.74 points on G/S/B); selected and terminal E are identical. Four training stages took approximately 49.1 minutes in total on the reported GPU (excluding feature preparation/setup); measured peak allocation is about 0.42 GiB for F and 0.62–0.63 GiB for E, not total device/process memory.
+
+The fixed-compute tradeoff is material. F control saw 16,000 G + 16,000 S examples; candidate saw 8,000 G + 8,000 S + 16,000 B. E control saw 28,800 + 28,800; candidate saw 14,400 + 14,400 + 28,800. F windows and E crops are different units. This screen cannot separate source-domain interference from reduced old-source exposure, and does not show what additional training at matched old-source exposure would do. Do not compare these numbers directly to historical rollon-0 b12 results.
+
+### Failure modes and chord quality
+
+[Full-duration diagnostics](../../reports/baselines/billboard-mixture/result-analysis.json) retain failures rather than averaging them away. E predicts X on **58.59% → 80.05%** of GuitarSet duration (control → candidate). Its 100 GuitarSet validation crops include **43 → 79** crops emitting exactly one X event. No GuitarSet crop is entirely unobserved: those generated X events are model behavior, not a missing-feature explanation. GuitarSet merged predicted segments fall 264 → 86 against 736 reference segments. On SWD they fall 383 → 114 against 812, and on Billboard 3,888 → 1,560 against 11,232. Undersegmentation scores worsen on all three; a high oversegmentation score alone does not establish good segmentation. Forced-stop count is zero, which establishes decoder completion, not correct chords.
+
+F's Billboard gain includes duration-weighted N recall **0 → 53.57%**, major-chord recall **69.05% → 77.74%**, and minor **42.61% → 50.43%**. However, exact dominant-7 duration recall falls **12.73% → 2.84%** on Billboard and **21.16% → 7.05%** on SWD. Minor-7/major-7 duration recall remains zero. E's Billboard major recall rises 30.80% → 45.30%, while dominant-7 falls 5.52% → 0.70%. These duration statistics use full timelines and metric-specific reference eligibility; they are not the earlier gold-boundary event recall or confidence/coverage measure. The run does not establish a solution for rare/non-triad chords.
+
+### Selected checkpoint forward samples
+
+[CPU sample replay](../../reports/baselines/billboard-mixture/selected-sample-replay.json) chooses the lexicographically first validation recording per corpus before inference: `05_BN1-129-Eb_comp`, `Schubert_D911-08_HU33`, `0022`. Both arms/families are loaded strictly from their selected weights, with frozen exported F normalization and no optimizer or gold decoder prefix. **8,262 F frame decisions, 32 E crop token sequences and 392 F event winners match**, with maximum event-probability error 5.96e-7. Model weights remain unchanged. This is three recordings per model, not all-recording forward/probability replay.
+
+Local feature containers differ in hash from Kaggle containers; raw source/producer/split provenance matches, and sampled decisions agree, but byte-identical feature arrays are not certified. The local transform raw SHA differs solely because of CRLF/LF serialization: its LF-normalized SHA is exactly the exported transform SHA. This was checked without modifying either cache or silently accepting arbitrary tool changes. The all-endpoint audit independently verifies saved decisions; omitted frame logits still prevent all-event probability confirmation from the results ZIP alone.
+
+Reproduce the artifact check with `python tools/verify_billboard_mixture.py --output runs/b5-recheck.json`. Sample replay uses `python tools/replay_billboard_samples.py --output runs/b5-sample-recheck.json` and requires the validated local whole-record NNLS-1 caches plus pinned TE-DS source. Both commands preserve existing evidence by refusing an occupied output path.
+
+### Decision after this screen
+
+Keep the fresh two-corpus F control as the reference for GuitarSet/SWD. Retain the +Billboard candidate as an auditable corpus-specific result; do not promote it universally. E's X collapse and undersegmentation require a bounded diagnostic of train target/X distribution, loss and free-running behavior before more corpus/seed expansion or teacher freeze. Those are hypotheses to test, not identified implementation bugs. If a later experiment tests added data at matched old-source exposure, it also needs a matched extra-compute control. No new run, architecture, label simplification, teacher promotion, student supervision or KD is started by this import review.
