@@ -246,3 +246,11 @@ The isolated event target adapter and [B15 notebook](../../notebooks/baselines/b
 Four focused tests cover mapping preservation/gaps/common masking and separate ZIP checkpoint/manifest integrity. Notebook setup activates the package in the live Kaggle kernel. Two full jobs retain 1,800 updates each, seed 20261119, no early stopping, and the inherited optimizer/frontend recipe. Existing B14 paired-bank preparation also builds unused augmented/CQT views; only original chroma views enter B15. Diagnostics use policy-specific event positions, so EOS denominators require care; common-raw-boundary conditional analysis remains unimplemented. No full GPU score, extra corpus or student result is claimed.
 
 Final local gate: all 198 regression tests pass; static checks cover 32 notebooks. Full GPU execution is delegated to the Kaggle notebook, with no local full-run accuracy claim.
+
+## 2026-12-08 — B15 strict/backoff results verified
+
+Both ZIPs pass source/manifest/CRC/target/eligibility/sampling/history/checkpoint audits; all 16 endpoints independently rescore. [Results and limits](E_TARGET_POLICY_PLAN.md#verified-b15-gpu-result--8-december-2026) and [audit evidence](../../reports/baselines/e-augmentation/target-policy-result.json) preserve both conditions. No local checkpoint forward or probability replay is claimed.
+
+Selected equals terminal at update 1,800. Tetrads strict→backoff is GuitarSet 11.860→15.952% (+4.093 points), SWD 19.198→18.237% (−0.961); equal-corpus mean +1.566. GuitarSet X duration drops 48.814→8.170%, single-X crops 38→13, while major/minor improve. SWD minor/dominant-7 regress; min7/dim7/hdim7 remain zero. Undersegmentation improves with an oversegmentation tradeoff. GuitarSet EOS denominators change 502→658; native-policy percentages are not paired continuation evidence. SWD has identical targets and EOS 339→326/750, yet lower Tetrads. Keep backoff as a GuitarSet candidate, not universal promotion or a rare-chord solution.
+
+Proposed next: frozen paired checkpoint diagnosis on the same strict prefixes/continuation positions before more GPU/data sweeps. This review does not execute that next step or start new training, corpus admission or student/KD.

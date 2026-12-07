@@ -2,7 +2,7 @@
 
 [English](E_TARGET_POLICY_PLAN.md) · [Kết quả B14](E_AUGMENTATION_INSTRUCTION-VIE.md#kết-quả-b14-đã-kiểm-chứng--7122026) · [Audit dạng JSON](../../reports/baselines/e-augmentation/target-policy-audit.json)
 
-Trạng thái ngày 7/12/2026: **đã triển khai và kiểm tra local; chờ chạy GPU Kaggle đầy đủ**. Dùng [notebook B15](../../notebooks/baselines/b15_e_target_policy.ipynb). Adapter strict/backoff dùng riêng, không sửa annotation gốc hoặc policy của notebook lịch sử.
+Trạng thái ngày 7/12/2026: **đã nhận và kiểm chứng kết quả GPU; xem kết quả B15 bên dưới**. Dùng [notebook B15](../../notebooks/baselines/b15_e_target_policy.ipynb). Adapter strict/backoff dùng riêng, không sửa annotation gốc hoặc policy của notebook lịch sử.
 
 ## Đã xác nhận điều gì?
 
@@ -82,3 +82,32 @@ Tải cả `b6-e-target-policy-seed20261119-results.zip` và `b6-e-target-policy
 [Bằng chứng local](../../reports/baselines/e-augmentation/target-policy-setup.json) gắn source với smoke model thật và kiểm tra toàn bộ reference gốc. Bốn test tập trung xét giữ nhãn hợp lệ, gap, mask chung và tách checkpoint/manifest ZIP. Static check biên dịch cell, kiểm CLI/link docs. Chưa có điểm GPU full local. Diagnostic hiện dùng event target riêng từng policy: mẫu số continuation khác nhau, chưa phải đối chiếu trên raw boundary chung đã đề xuất. Giữ giới hạn này khi đọc EOS; recognition theo detailed raw reference vẫn là metric chính.
 
 Kiểm tra local cuối: **198 tests qua**, static check cho 32 notebook.
+
+## Kết quả B15 đã kiểm chứng — 8/12/2026
+
+Hai ZIP qua [artifact audit](../../reports/baselines/e-augmentation/target-policy-result.json), gắn revision `07ab7df`: CRC/path an toàn, manifest hash, source snapshot, target bank gốc/augment, eligibility chung strict/backoff, lịch draw/exposure/chọn checkpoint và hai selected state đều khớp. Chấm lại độc lập đủ **16 đầu ra smoke/full × policy × selected/terminal × corpus** từ token timeline và raw reference. Lượt review này chưa forward lại checkpoint hoặc replay số học toàn bộ probability gold-prefix; đã kiểm số đếm, mẫu số và liên kết checkpoint của diagnostic.
+
+Hai lượt đều chọn update 1.800; selected/terminal cùng state và điểm. Đây là chạm ngân sách, không phải early stopping hoặc đã hội tụ. Strict train 743,58 giây, backoff 758,28 giây, tổng 25,03 phút; chưa gồm prep/profile/diagnostic CPU. Peak CUDA allocated memory đều 668.742.656 byte.
+
+Tetrads selected theo thời lượng raw reference (%):
+
+| Corpus | Strict | Backoff | Delta, điểm phần trăm |
+|---|---:|---:|---:|
+| GuitarSet | 11,860 | 15,952 | +4,093 |
+| SWD | 19,198 | 18,237 | −0,961 |
+
+Trung bình đều hai corpus tăng 1,566 điểm, không gộp số giây hai corpus. GuitarSet Root 16,707→29,843%, MajMin 22,007→34,273%, Triads 14,115→21,983%. SWD Root/MajMin/Triads tăng nhẹ nhưng Tetrads giảm. Như vậy lợi ích GuitarSet xuất hiện khi vẫn chấm detailed reference gốc, nhưng chưa tốt đồng đều. CE 2,3775 và 2,3514 thuộc objective khác nhau, không dùng nó để chứng minh recognition tốt hơn.
+
+### X, continuation và đánh đổi quality
+
+GuitarSet single-X crop giảm 38→13/100; thời lượng X dự đoán giảm 48,814→8,170%. Số đoạn dự đoán tăng 285→449 so với 736 đoạn reference; undersegmentation score tốt hơn 0,381→0,525 nhưng oversegmentation score xấu hơn 0,927→0,868 (score cao hơn tốt hơn). SWD single-X giảm 4→2/66 và thời lượng X 9,495→5,010%, song Tetrads giảm. Ít X chưa đủ để nhận chord hoàn chỉnh tốt hơn.
+
+EOS sớm với gold prefix là GuitarSet 231/502 strict và 234/658 backoff. Mẫu số/vị trí event khác nhau, chưa chứng minh tốt hơn trên cùng quyết định continuation. SWD target giữ nguyên: 339/750→326/750 là cải thiện conditional nhỏ trong khi recognition Tetrads giảm. Probe first-known-root GuitarSet cũng đổi nhóm 70→94; không so tỷ lệ như lỗi ghép cặp. Chưa kết luận policy nhãn giải thích hết hoặc chữa được EOS.
+
+Recall chord hoàn chỉnh GuitarSet major 28,63→36,70%, minor 26,60→36,75%, dominant-7 0→3,84%. SWD minor giảm 19,29→14,48%, major tăng 29,70→31,76%, dominant-7 giảm 11,06→10,16%. Min7/dim7/hdim7 có support nhưng vẫn chưa có thời lượng chord hoàn chỉnh đúng. Chưa giải quyết chord hiếm.
+
+Hai policy đều nhận 28.800 example mỗi nguồn và cùng lịch slot draw. Token unit GuitarSet tăng 582.723→649.722; SWD giữ 1.168.644. Policy đổi cả mật độ supervision và tỷ lệ X. Phải giữ strict control mới này; không thay bằng điểm B14 khác roster.
+
+Quyết định: giữ backoff là **candidate E có triển vọng trên GuitarSet**, strict làm tham chiếu ghép cặp, lưu rõ SWD giảm. Một seed/development đã dùng nhiều lần chưa chốt teacher hoặc so thắng paper. Trước sweep GPU/data mới, đề xuất kiểm checkpoint cố định với cùng strict prefix và cùng vị trí continuation, song song diagnostic theo policy riêng. Lượt import này chưa thực hiện bước đó; chưa train mới, thêm corpus hoặc student/KD.
+
+Chạy lại audit bằng `python tools/verify_target_policy.py` khi ZIP gốc ở `runs/imports/`. Cần source revision được ghi và metadata source/data pinned local. Giữ report hoàn tất trước khi chạy lại; không dùng Python `-O`.

@@ -2,7 +2,7 @@
 
 [Tiếng Việt](E_TARGET_POLICY_PLAN-VIE.md) · [B14 result](E_AUGMENTATION_INSTRUCTION.md#verified-b14-gpu-result--7-december-2026) · [Machine-readable audit](../../reports/baselines/e-augmentation/target-policy-audit.json)
 
-Status, 7 December 2026: **implemented and locally checked; full Kaggle GPU execution pending**. Use [notebook B15](../../notebooks/baselines/b15_e_target_policy.ipynb). The strict/backoff adapter is isolated from historical notebooks and original annotations.
+Status, 7 December 2026: **GPU results imported and audited; see the verified B15 result below**. Use [notebook B15](../../notebooks/baselines/b15_e_target_policy.ipynb). The strict/backoff adapter is isolated from historical notebooks and original annotations.
 
 ## What the evidence establishes
 
@@ -82,3 +82,32 @@ Download both `b6-e-target-policy-seed20261119-results.zip` and `b6-e-target-pol
 [Local setup evidence](../../reports/baselines/e-augmentation/target-policy-setup.json) binds the source used for real-model CPU smoke and exhaustive original-reference pairing. Four focused tests cover supported-label preservation, gaps, common-eligibility masking and ZIP manifest/checkpoint separation. Static checks compile notebook cells and resolve CLI/doc paths. Full GPU results remain unmeasured locally. Diagnostics currently use each policy's own target events: continuation denominators differ and do not constitute the proposed common-raw-boundary comparison. Keep that limitation when interpreting EOS; detailed raw-reference recognition remains primary.
 
 Final local regression gate: **198 tests pass**, with static checks for 32 notebooks.
+
+## Verified B15 GPU result — 8 December 2026
+
+Both uploaded archives pass [the artifact audit](../../reports/baselines/e-augmentation/target-policy-result.json), bound to revision `07ab7df`. Manifest hashes, CRC/safe paths, pinned source snapshots, all original/augmented bank target rows, common strict/backoff eligibility, training draws/exposure, selection history and both selected checkpoint states pass. All **16 smoke/full × policy × selected/terminal × corpus endpoints** independently rescore from exported token timelines and raw references. This review does not rerun checkpoint forward inference or numerical all-crop gold-prefix probabilities; diagnostic counts, denominators and checkpoint binding are checked.
+
+Both full runs select update 1,800, with identical selected/terminal states and scores. This is the fixed budget cap, not early stopping or established convergence. Strict training takes 743.58 s and backoff 758.28 s (25.03 minutes total), excluding preparation/profiles/CPU diagnostics. Peak allocated CUDA memory is 668,742,656 bytes for each.
+
+Selected raw-reference duration-weighted Tetrads (%):
+
+| Corpus | Strict | Backoff | Delta, percentage points |
+|---|---:|---:|---:|
+| GuitarSet | 11.860 | 15.952 | +4.093 |
+| SWD | 19.198 | 18.237 | −0.961 |
+
+The equal-corpus mean improves by 1.566 points; it does not pool seconds across corpora. GuitarSet Root rises 16.707→29.843%, MajMin 22.007→34.273%, Triads 14.115→21.983%. SWD Root/MajMin/Triads rise slightly while Tetrads falls. Thus the positive GuitarSet effect survives unchanged detailed references, but the policy is not uniformly better across corpora. Policy-specific CE 2.3775 versus 2.3514 is not a comparable objective and is not evidence of superior recognition.
+
+### X, continuation and quality tradeoffs
+
+GuitarSet single-X crops fall 38→13/100 and predicted X duration 48.814→8.170%. Prediction segments increase 285→449 versus 736 reference segments; the undersegmentation score improves 0.381→0.525 while the oversegmentation score worsens 0.927→0.868 (higher scores are better). SWD single-X crops fall 4→2/66 and X duration 9.495→5.010%, yet Tetrads declines. Fewer X predictions are therefore not sufficient for better complete-chord recognition.
+
+Gold-prefix premature EOS is 231/502 strict versus 234/658 backoff on GuitarSet. The denominator/event identities change, so this is not evidence of improvement on the same continuation decisions. SWD targets remain identical: 339/750→326/750 is a small conditional improvement while recognition Tetrads falls. GuitarSet initial-known-root probes also change populations (70→94); their raw percentages must not be treated as paired errors. No claim that label policy completely explains or fixes EOS follows.
+
+Per-quality complete-chord recall improves on GuitarSet major 28.63→36.70%, minor 26.60→36.75% and dominant-7 0→3.84%. SWD minor drops 19.29→14.48%, major rises 29.70→31.76%, dominant-7 drops 11.06→10.16%. Supported min7/dim7/hdim7 still have zero correct complete-chord duration. This has not solved rare-chord recognition.
+
+Both policies see 28,800 examples per source and matching logical draws. GuitarSet supervised token units increase 582,723→649,722; SWD remains 1,168,644. The target policy changes supervision density as well as X support. Preserve this fresh strict control rather than substituting B14 scores from a different roster.
+
+Decision: retain backoff as a promising **GuitarSet E candidate**, retain strict as the paired reference, and preserve the SWD regression. One seed on reused development splits does not establish final teacher/paper performance. Before a new GPU/data sweep, the next recommended check is frozen inference/conditional diagnosis of these same checkpoints using a common strict target prefix and common continuation positions, keeping native-policy diagnostics alongside it. That check is not executed in this import review. No new training, corpus admission or student/KD starts.
+
+Reproduce the artifact audit with `python tools/verify_target_policy.py` and the original ZIPs in `runs/imports/`. It requires the recorded source revision and local pinned-source/data metadata. Preserve the completed report before rerunning; do not use Python `-O`.
