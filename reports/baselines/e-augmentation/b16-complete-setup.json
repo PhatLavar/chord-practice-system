@@ -1,0 +1,772 @@
+{
+  "protocol": "b15-full-common-strict-prefix-v1",
+  "smoke": true,
+  "checkpoint_origin": "fresh paired run",
+  "training": false,
+  "reselection": false,
+  "models": {
+    "strict": {
+      "checkpoint_sha256": "3d5d997090066155deaff05401f836c7d5ff7a1190b7e1f7ac3c3484f3330f28",
+      "state_unchanged": true,
+      "measured": {
+        "guitarset": {
+          "crops": 2,
+          "tokens": 20,
+          "ce": 5.849120688438416,
+          "groups": {
+            "initial_time": {
+              "tokens": 2,
+              "ce_sum": 12.264761924743652,
+              "grammar_correct": 2,
+              "ce": 6.132380962371826,
+              "grammar_accuracy": 1.0
+            },
+            "root": {
+              "tokens": 6,
+              "ce_sum": 33.80219030380249,
+              "grammar_correct": 0,
+              "ce": 5.633698383967082,
+              "grammar_accuracy": 0.0
+            },
+            "quality": {
+              "tokens": 6,
+              "ce_sum": 37.6398606300354,
+              "grammar_correct": 0,
+              "ce": 6.2733101050059,
+              "grammar_accuracy": 0.0
+            },
+            "next_time": {
+              "tokens": 4,
+              "ce_sum": 22.10422134399414,
+              "grammar_correct": 0,
+              "ce": 5.526055335998535,
+              "grammar_accuracy": 0.0
+            },
+            "eos": {
+              "tokens": 2,
+              "ce_sum": 11.171379566192627,
+              "grammar_correct": 0,
+              "ce": 5.5856897830963135,
+              "grammar_accuracy": 0.0
+            }
+          },
+          "extras": {
+            "first_special_root": {
+              "tokens": 2,
+              "correct": 0,
+              "predicted_special_root": 0
+            },
+            "continuation": {
+              "tokens": 4,
+              "premature_eos_top1": 0,
+              "eos_probability_sum": 0.02328089578077197,
+              "continuation_mass_exceeds_eos": 4
+            },
+            "later_known_root": {
+              "tokens": 2,
+              "correct": 0,
+              "predicted_special_root": 0
+            },
+            "later_special_root": {
+              "tokens": 2,
+              "correct": 0,
+              "predicted_special_root": 0
+            }
+          },
+          "replay": {
+            "first_root_replay_checked": 2,
+            "first_root_replay_mismatches": 0
+          }
+        },
+        "swd": {
+          "crops": 2,
+          "tokens": 131,
+          "ce": 5.576215580219531,
+          "groups": {
+            "initial_time": {
+              "tokens": 2,
+              "ce_sum": 12.714493751525879,
+              "grammar_correct": 2,
+              "ce": 6.3572468757629395,
+              "grammar_accuracy": 1.0
+            },
+            "root": {
+              "tokens": 43,
+              "ce_sum": 237.017746925354,
+              "grammar_correct": 5,
+              "ce": 5.512040626171023,
+              "grammar_accuracy": 0.11627906976744186
+            },
+            "quality": {
+              "tokens": 43,
+              "ce_sum": 229.22377014160156,
+              "grammar_correct": 20,
+              "ce": 5.330785352130269,
+              "grammar_accuracy": 0.46511627906976744
+            },
+            "next_time": {
+              "tokens": 41,
+              "ce_sum": 238.9858980178833,
+              "grammar_correct": 0,
+              "ce": 5.828924341899593,
+              "grammar_accuracy": 0.0
+            },
+            "eos": {
+              "tokens": 2,
+              "ce_sum": 12.542332172393799,
+              "grammar_correct": 0,
+              "ce": 6.271166086196899,
+              "grammar_accuracy": 0.0
+            }
+          },
+          "extras": {
+            "first_special_root": {
+              "tokens": 2,
+              "correct": 0,
+              "predicted_special_root": 0
+            },
+            "continuation": {
+              "tokens": 41,
+              "premature_eos_top1": 1,
+              "eos_probability_sum": 0.89181045407895,
+              "continuation_mass_exceeds_eos": 41
+            },
+            "later_known_root": {
+              "tokens": 41,
+              "correct": 5,
+              "predicted_special_root": 2
+            }
+          },
+          "replay": {
+            "first_root_replay_checked": 2,
+            "first_root_replay_mismatches": 0
+          }
+        }
+      },
+      "run_manifest_sha256": "21c9154dcae421bd30a368e24aa47d80212d3d64624dbbf4e86d61b827311d89",
+      "revision": "ca8a465bc0f882feb93c3a3d3c56b20979531ce8"
+    },
+    "backoff": {
+      "checkpoint_sha256": "f32cccc9d58b55bd914dc0c97bd3ecc118f9621251420caf843d8dbaf1221aaf",
+      "state_unchanged": true,
+      "measured": {
+        "guitarset": {
+          "crops": 2,
+          "tokens": 20,
+          "ce": 5.885776519775391,
+          "groups": {
+            "initial_time": {
+              "tokens": 2,
+              "ce_sum": 12.257386684417725,
+              "grammar_correct": 2,
+              "ce": 6.128693342208862,
+              "grammar_accuracy": 1.0
+            },
+            "root": {
+              "tokens": 6,
+              "ce_sum": 34.09083938598633,
+              "grammar_correct": 0,
+              "ce": 5.681806564331055,
+              "grammar_accuracy": 0.0
+            },
+            "quality": {
+              "tokens": 6,
+              "ce_sum": 38.20314836502075,
+              "grammar_correct": 0,
+              "ce": 6.367191394170125,
+              "grammar_accuracy": 0.0
+            },
+            "next_time": {
+              "tokens": 4,
+              "ce_sum": 21.965768814086914,
+              "grammar_correct": 0,
+              "ce": 5.4914422035217285,
+              "grammar_accuracy": 0.0
+            },
+            "eos": {
+              "tokens": 2,
+              "ce_sum": 11.198387145996094,
+              "grammar_correct": 0,
+              "ce": 5.599193572998047,
+              "grammar_accuracy": 0.0
+            }
+          },
+          "extras": {
+            "first_special_root": {
+              "tokens": 2,
+              "correct": 0,
+              "predicted_special_root": 0
+            },
+            "continuation": {
+              "tokens": 4,
+              "premature_eos_top1": 0,
+              "eos_probability_sum": 0.022941188886761665,
+              "continuation_mass_exceeds_eos": 4
+            },
+            "later_known_root": {
+              "tokens": 2,
+              "correct": 0,
+              "predicted_special_root": 0
+            },
+            "later_special_root": {
+              "tokens": 2,
+              "correct": 0,
+              "predicted_special_root": 0
+            }
+          },
+          "replay": {
+            "first_root_replay_checked": 2,
+            "first_root_replay_mismatches": 0
+          }
+        },
+        "swd": {
+          "crops": 2,
+          "tokens": 131,
+          "ce": 5.57828785262945,
+          "groups": {
+            "initial_time": {
+              "tokens": 2,
+              "ce_sum": 12.705653667449951,
+              "grammar_correct": 2,
+              "ce": 6.352826833724976,
+              "grammar_accuracy": 1.0
+            },
+            "root": {
+              "tokens": 43,
+              "ce_sum": 236.9360785484314,
+              "grammar_correct": 4,
+              "ce": 5.510141361591428,
+              "grammar_accuracy": 0.09302325581395349
+            },
+            "quality": {
+              "tokens": 43,
+              "ce_sum": 229.44148969650269,
+              "grammar_correct": 20,
+              "ce": 5.335848597593086,
+              "grammar_accuracy": 0.46511627906976744
+            },
+            "next_time": {
+              "tokens": 41,
+              "ce_sum": 239.1136999130249,
+              "grammar_correct": 0,
+              "ce": 5.83204146129329,
+              "grammar_accuracy": 0.0
+            },
+            "eos": {
+              "tokens": 2,
+              "ce_sum": 12.558786869049072,
+              "grammar_correct": 0,
+              "ce": 6.279393434524536,
+              "grammar_accuracy": 0.0
+            }
+          },
+          "extras": {
+            "first_special_root": {
+              "tokens": 2,
+              "correct": 0,
+              "predicted_special_root": 0
+            },
+            "continuation": {
+              "tokens": 41,
+              "premature_eos_top1": 1,
+              "eos_probability_sum": 0.8846102547831833,
+              "continuation_mass_exceeds_eos": 41
+            },
+            "later_known_root": {
+              "tokens": 41,
+              "correct": 4,
+              "predicted_special_root": 1
+            }
+          },
+          "replay": {
+            "first_root_replay_checked": 2,
+            "first_root_replay_mismatches": 0
+          }
+        }
+      },
+      "run_manifest_sha256": "e091bdf937689cf0c4ebfb05b225e2e0ee12038f5b7d64c89d9c27d5c53ba5a5",
+      "revision": "ca8a465bc0f882feb93c3a3d3c56b20979531ce8"
+    }
+  },
+  "paired": {
+    "guitarset": {
+      "positions": 4,
+      "counts": {
+        "neither_eos": 4,
+        "after_X/neither_eos": 2,
+        "after_non_X/neither_eos": 2
+      },
+      "details": {
+        "05_BN1-129-Eb_comp/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "05_BN1-129-Eb_comp/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "05_BN1-129-Eb_solo/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "05_BN1-129-Eb_solo/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        }
+      }
+    },
+    "swd": {
+      "positions": 41,
+      "counts": {
+        "neither_eos": 40,
+        "after_X/neither_eos": 2,
+        "after_non_X/neither_eos": 38,
+        "both_eos": 1,
+        "after_non_X/both_eos": 1
+      },
+      "details": {
+        "Schubert_D911-08_HU33/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-08_HU33/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/24": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/27": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/30": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/33": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/36": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/39": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/42": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/45": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/48": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/51": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/54": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/57": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/60": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_HU33/0/63": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/3": {
+          "strict": {
+            "eos": false,
+            "previous_X": true
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": true
+          }
+        },
+        "Schubert_D911-08_SC06/0/6": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/9": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/12": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/15": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/18": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/21": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/24": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/27": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/30": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/33": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/36": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/39": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/42": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/45": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/48": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/51": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/54": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/57": {
+          "strict": {
+            "eos": false,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": false,
+            "previous_X": false
+          }
+        },
+        "Schubert_D911-08_SC06/0/60": {
+          "strict": {
+            "eos": true,
+            "previous_X": false
+          },
+          "backoff": {
+            "eos": true,
+            "previous_X": false
+          }
+        }
+      }
+    }
+  },
+  "source_sha256_lf": "b9eeb602be2ff2c49fc9919aede15b037098a02092c0352210dfbf229471c324",
+  "feature_metadata_sha256": {
+    "guitarset": "8f80b464bca7d699315d2d5747b45e97b7306df1163a388d928442f512d37bdf",
+    "swd": "226f1dc3f00aa9850528f31aab23764d33a44b8f63a48035a5c04bf8d7da3606"
+  },
+  "scope": "Common-eligible validation only; same original sealed features and strict prefixes. Conditional diagnosis, not free-running accuracy.",
+  "validation": "Fresh-run real-cache smoke, four focused tests, notebook execution order and static checks pass; complete combined GPU run pending"
+}

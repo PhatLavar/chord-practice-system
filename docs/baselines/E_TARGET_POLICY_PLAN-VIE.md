@@ -131,8 +131,17 @@ Quyết định: giữ kết luận B15—backoff là candidate GuitarSet, còn 
 
 Chạy lại bằng `python tools/probe_target_policy.py` khi có ZIP gốc, tool/source/audio pinned và audit B15 hoàn tất. Tool bảo vệ report/work đã có; giữ lại trước khi chạy lại. Trên Windows, NNLS cần WSL đọc được audio tạm. Cần thời gian CPU preprocessing/inference nhưng không train.
 
-## B16: notebook diagnostic toàn development
+## B16: notebook đầy đủ cho session mới
 
-[B16](../../notebooks/baselines/b16_e_full_common_prefix.ipynb) kiểm prefix chung trên đủ 98/64 crop development hợp lệ chung bằng feature bank B15 gốc. Thêm các code cell của B16 vào cuối notebook B15 trong **phiên Kaggle B15 hiện có**, chỉ dùng CPU. Cần giữ project, `data/processed/e-augmentation/`, tool/source ngoài đã pin và `runs/b6-e-target-policy-seed20261119/full/`. Import B16 vào phiên mới không tự mang file working B15 sang. Nếu phiên cũ đã mất, cần khôi phục toàn bộ working output B15 đã lưu trước; hai ZIP kết quả không đủ khôi phục feature bank. Thiếu input sẽ báo lỗi rõ.
+[B16 hiện tại](../../notebooks/baselines/b16_e_full_common_prefix.ipynb) đã gồm toàn bộ pipeline B15 và diagnostic prefix chung. Import B16 vào session Kaggle mới, bật Internet + GPU T4, chạy lần lượt các cell. Notebook clone/pull project, cài requirements, tải data/tool/source pinned, chuẩn bị feature bank, chạy smoke CPU rồi train strict/backoff mỗi nhánh 1.800 updates (một seed, không early stopping). Sau đó nó cố định hai model mới được chọn và chẩn đoán CPU trên 98/64 crop development hợp lệ chung trước export.
 
-Notebook pull tool mới, kiểm hash selected checkpoint với kết quả B15 đã audit, kiểm seal metadata/feature và dùng cùng strict target cho hai model. Output ghi vị trí EOS ghép cặp, diagnostic phase/root conditional và weights không đổi; không tạo optimizer. Tải `b15-full-common-prefix.json` vào local `runs/imports/` để review. Output có sẵn được bảo vệ khỏi ghi đè. Smoke local xét cùng runner với hai validation crop mỗi corpus; diagnostic full trên bank gốc còn chờ Kaggle.
+Cách này train lại, không khôi phục weights B15 lịch sử. Run tag là `b16-e-target-policy-full-prefix-seed20261119`. Cờ `--fresh-run` gắn diagnostic với manifest/hash checkpoint của lượt mới, kiểm khởi tạo/roster ghép cặp; chế độ kiểm weights B15 đã audit vẫn giữ riêng. Seal feature/reference gốc được kiểm tra, weights không đổi trong diagnostic. Preprocessing và inference CPU cần thêm thời gian ngoài hai lượt train.
+
+Chỉ cần tải hai file vào local `runs/imports/`:
+
+- `b16-e-target-policy-full-prefix-seed20261119-results.zip`
+- `b16-e-target-policy-full-prefix-seed20261119-results-checkpoints.zip`
+
+ZIP kết quả đã chứa `full-common-prefix.json` cùng history, dự đoán selected/terminal, diagnostic policy riêng, reference gốc và snapshot source/input. ZIP kia chứa hai selected full checkpoint. Không cần file session trước hoặc tải JSON riêng; tải đủ hai ZIP rồi có thể end session. Hướng dẫn B16 CPU-only trước đây cần working output B15 đã được thay bằng workflow đầy đủ này.
+
+Proof local đã chạy cả hai model cố định qua nhánh fresh-run trên smoke cache thật; bốn test tập trung có kiểm JSON diagnostic nằm trong ZIP kết quả. Static check notebook/đường dẫn qua. Chờ chạy GPU kết hợp trên Kaggle; chưa có accuracy mới.

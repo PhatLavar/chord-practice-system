@@ -24,6 +24,8 @@ class EventTargetPolicyTests(unittest.TestCase):
             cache.mkdir()
             for name in ("metadata.json", "index.json", "references.json", "audio.json"):
                 (cache / name).write_text("{}")
+            root.mkdir()
+            (root / "full-common-prefix.json").write_text('{"paired": true}')
             for policy in ("strict", "backoff"):
                 train = root / "full" / policy / "train"
                 train.mkdir(parents=True)
@@ -40,6 +42,7 @@ class EventTargetPolicyTests(unittest.TestCase):
                 )
             with zipfile.ZipFile(archives[0]) as archive:
                 self.assertFalse(any(name.endswith(".pt") for name in archive.namelist()))
+                self.assertIn("experiment/full-common-prefix.json", archive.namelist())
                 manifest = json.loads(archive.read("experiment/export_manifest.json"))
                 for name, sha in manifest.items():
                     self.assertEqual(

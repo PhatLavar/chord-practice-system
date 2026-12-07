@@ -17,7 +17,7 @@ from probe_target_policy import continuation_positions
 from verify_frontends import checksum
 
 
-def run(experiment, output, smoke=False):
+def run(experiment, output, smoke=False, fresh_run=False):
     if output.exists():
         raise FileExistsError("Preserve completed diagnosis")
     torch.set_num_threads(4)
@@ -29,6 +29,7 @@ def run(experiment, output, smoke=False):
     report = dict(
         protocol="b15-full-common-strict-prefix-v1",
         smoke=smoke,
+        checkpoint_origin="fresh paired run" if fresh_run else "audited B15 imported checkpoints",
         training=False,
         reselection=False,
         models={},
@@ -44,15 +45,21 @@ def run(experiment, output, smoke=False):
         report["feature_metadata_sha256"][c] = checksum(meta)
     paired = {}
     audit = (
-        read("reports/baselines/e-augmentation/target-policy-result.json") if not smoke else None
+        read("reports/baselines/e-augmentation/target-policy-result.json")
+        if not smoke and not fresh_run
+        else None
     )
+    records = {}
     for policy in ("strict", "backoff"):
         folder = experiment / policy / "train"
         record = read(folder / "run.json")
         assert record["status"] == "complete"
         assert record["identity"]["frontend"]["target_policy"] == policy
         assert record["identity"]["smoke"] == smoke
-        assert read(folder / "inputs.json")["validation_references"] == inputs["references"]
+        source_inputs = read(folder / "inputs.json")
+        assert source_inputs["validation_references"] == inputs["references"]
+        assert source_inputs["metadata"] == inputs["metadata"]
+        records[policy] = record
         checkpoint = folder / "best.pt"
         sha = checksum(checkpoint)
         assert sha == record["artifact_sha256"]["best.pt"]
@@ -78,7 +85,17 @@ def run(experiment, output, smoke=False):
             print("Probed", policy, c, len(rs), "crops", flush=True)
         assert state_hash(model) == before and all(p.grad is None for p in model.parameters())
         report["models"][policy] = dict(
-            checkpoint_sha256=sha, state_unchanged=True, measured=measured
+            checkpoint_sha256=sha,
+            state_unchanged=True,
+            measured=measured,
+            run_manifest_sha256=checksum(folder / "run.json"),
+            revision=record["identity"]["revision"],
+        )
+    assert records["strict"]["initial_state_sha256"] == records["backoff"]["initial_state_sha256"]
+    for key in ("train_slots", "selection_slots"):
+        assert (
+            records["strict"]["identity"]["frontend"][key]
+            == records["backoff"]["identity"]["frontend"][key]
         )
     for c in rows:
         a, b = paired["strict", c], paired["backoff", c]
@@ -113,5 +130,10 @@ if __name__ == "__main__":
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument(
+        "--fresh-run",
+        action="store_true",
+        help="Bind checkpoints to a newly completed paired run, rather than historical B15 archive hashes",
+    )
     args = parser.parse_args()
-    run(args.experiment, args.output, args.smoke)
+    run(args.experiment, args.output, args.smoke, args.fresh_run)

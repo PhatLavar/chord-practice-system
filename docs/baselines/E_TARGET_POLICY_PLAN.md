@@ -131,8 +131,17 @@ Decision: retain the B15 conclusion—backoff is a GuitarSet candidate with an S
 
 Reproduce with `python tools/probe_target_policy.py` using original ZIPs, pinned tools/source/audio and the completed B15 audit. The tool protects existing report/work paths; preserve them before rerunning. Windows NNLS extraction requires WSL access to temporary audio. This takes CPU preprocessing/inference time but performs no training.
 
-## B16: full-development diagnostic notebook
+## B16: complete notebook for a fresh session
 
-[B16](../../notebooks/baselines/b16_e_full_common_prefix.ipynb) runs the frozen common-prefix check on all 98/64 common-eligible development crops using the original sealed B15 feature bank. Run its code cells inside the existing B15 Kaggle session (append them after B15); it uses CPU only. Keep the existing project, `data/processed/e-augmentation/`, pinned external tools/source and `runs/b6-e-target-policy-seed20261119/full/`. Importing B16 as a fresh Kaggle session does not transfer B15 working files. If that session is gone, restore the complete saved B15 working output first; the two result ZIPs cannot restore the feature bank. Missing inputs cause a clear failure.
+The current [B16 notebook](../../notebooks/baselines/b16_e_full_common_prefix.ipynb) includes the complete B15 pipeline and the common-prefix diagnosis. Import B16 into a new Kaggle session, enable Internet + GPU T4, and run cells in order. It clones/pulls the project, installs requirements, downloads pinned data/tools/source, prepares feature banks, runs CPU smokes, and trains strict/backoff for 1,800 updates each (one seed, no early stopping). It then freezes the newly selected models and runs CPU diagnosis on the 98/64 common-eligible development crops before export.
 
-The notebook pulls the updated tool, verifies full selected checkpoint hashes against the audited B15 result, checks sealed feature metadata/arrays and uses identical strict targets for both models. It records paired EOS positions, conditional phase/root diagnostics and unchanged model states; no optimizer is created. Download `b15-full-common-prefix.json` into local `runs/imports/` for review. Existing diagnostic output is protected against overwrite. Local smoke tests exercise the same runner with two validation crops per corpus; full original-bank diagnosis remains pending Kaggle.
+This repeats training; it does not recover the historical B15 weights. The run tag is `b16-e-target-policy-full-prefix-seed20261119`. `--fresh-run` binds the diagnostic to those new completed run manifests/checkpoint hashes, checks paired initialization/rosters and preserves the original audited-checkpoint mode for historical diagnosis. Original feature/reference seals are checked, and weights remain unchanged during diagnosis. Preparation and CPU inference add time beyond the two training runs.
+
+Download only these two files into local `runs/imports/`:
+
+- `b16-e-target-policy-full-prefix-seed20261119-results.zip`
+- `b16-e-target-policy-full-prefix-seed20261119-results-checkpoints.zip`
+
+The results ZIP includes `full-common-prefix.json` alongside histories, selected/terminal predictions, native-policy diagnostics, original references and input/source snapshots. The second ZIP contains two selected full checkpoints. No previous session files or separate JSON download is required; after both downloads, the session can end. The previous CPU-only B16 instructions required the old B15 working output; this complete version supersedes that workflow.
+
+Local proof exercises both frozen models using the fresh-run path on original smoke caches; four focused tests include a check that the diagnosis JSON is included in the results ZIP. Notebook/static path checks pass. Full combined GPU execution remains pending Kaggle; this is not a new accuracy result.
