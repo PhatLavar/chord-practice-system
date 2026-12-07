@@ -46,7 +46,36 @@ The six checkpoint/alpha combinations export raw-reference recognition/quality/s
 
 Download **one** `b17-frozen-eos-screen.zip` into local `runs/imports/`. It contains summary, timelines, per-song/per-quality metrics and a hash manifest; it contains no new weights because input checkpoints were frozen. All settings are exported, with no automatic best-alpha promotion. Failed/partial runs and existing ZIP destinations must be preserved.
 
-[Local setup proof](../../reports/baselines/e-augmentation/eos-screen-setup.json): 200 regression tests pass; scripted cases prove zero-control identity, a controlled EOS-rank change, only-EOS geometry, invalid penalties and existing cap contracts. Four real selected-model sample controls match saved B16 sequences; alpha 0.5/1 smoke uses an eight-token cap and does not establish full recognition quality. Static notebook/CLI/doc checks pass. Full validation feature reconstruction, all-sequence zero replay and the complete sweep remain pending Kaggle.
+[Local setup proof](../../reports/baselines/e-augmentation/eos-screen-setup.json): 200 regression tests pass; scripted cases prove zero-control identity, a controlled EOS-rank change, only-EOS geometry, invalid penalties and existing cap contracts. Four real selected-model sample controls match saved B16 sequences; alpha 0.5/1 smoke uses an eight-token cap and does not establish full recognition quality. Static notebook/CLI/doc checks pass. Those full-execution gates were pending at preparation; the verified returned B17 result is recorded below.
 
 
 For Kaggle Dataset uploads, use copies with an added `.bin` suffix (`.zip.bin`) to avoid ZIP auto-extraction. B17 accepts either `.zip` or `.zip.bin`; exact original content hashes are still required. Choose a private Dataset, not Model.
+
+## Verified B17 result — 8 December 2026
+
+The [B17 audit](../../reports/baselines/e-augmentation/b17-result.json) passes archive CRC/safe paths, all manifest/source/input hashes, checkpoint binding, 166 crop-feature identities and all **12 independently rescored recognition endpoints**. All **332 alpha-zero sequences** (166 crops × two models) reproduce B16 tokens and forced-stop flags exactly. All reconstructed waveform hashes match the exported original crop hashes. The two model states are reported unchanged. No local model forward or numerical all-prefix logit replay is claimed by this import review; conditional denominators/count bounds, zero-EOS counts and monotonic penalty behavior are checked.
+
+Raw-reference Tetrads (%), all screened settings retained:
+
+| Checkpoint | Alpha | GuitarSet | SWD | Equal-corpus mean |
+|---|---:|---:|---:|---:|
+| Strict | 0 | 11.860 | 19.198 | 15.529 |
+| Strict | 0.5 | 12.263 | 21.075 | 16.669 |
+| Strict | 1 | 12.526 | 20.565 | 16.546 |
+| Backoff | 0 | 15.952 | 18.237 | 17.095 |
+| Backoff | 0.5 | 16.143 | 19.114 | 17.629 |
+| Backoff | 1 | 17.329 | 18.976 | 18.153 |
+
+Each positive penalty improves Tetrads over its own checkpoint's zero control on both corpora. Strict prefers alpha 0.5 by equal-corpus mean; backoff alpha 1 has the highest mean in this grid (+1.058 points over backoff zero). These are descriptive development-screen candidates, not independently validated optimums, extra seeds or proof that a larger penalty is better. Strict alpha 0.5 has the highest SWD score, while backoff alpha 1 has the highest GuitarSet score; there is no single best setting on every corpus.
+
+### Stopping and fragmentation tradeoffs
+
+On common strict prefixes, premature EOS at alpha 0/0.5/1 is strict GuitarSet **231/190/147 of 502**, strict SWD **339/315/277 of 750**; backoff **190/160/131 of 502** and **326/297/270 of 750**. True-terminal EOS correct counts simultaneously change strict GuitarSet **92/87/87 of 98**, strict SWD **60/57/53 of 64**, backoff GuitarSet **91/91/86 of 98**, and backoff SWD **60/57/50 of 64**. Thus discouraging early EOS also delays some correct stops; neither metric alone is sufficient.
+
+For backoff, generated pre-merge event counts rise 489→515→549 GuitarSet and 528→567→598 SWD. Undersegmentation scores improve, but oversegmentation scores worsen: at alpha 1, GuitarSet under 0.525→0.577 / over 0.868→0.853; SWD under 0.528→0.567 / over 0.820→0.798. All twelve recognition conditions have **zero forced-cap crops**. More events do not prove more correct boundaries; reference gold prefixes are used only for conditional probes, never free-running inference.
+
+Backoff alpha 1 raises GuitarSet complete-chord major recall 36.70→41.71% but lowers minor 36.75→33.99%; dominant-7 stays 3.84%. SWD dominant-7 improves 10.16→11.68%. Supported min7/dim7/hdim7 remain zero correct complete-chord duration. Predicted GuitarSet X duration actually rises 149.36→171.71 s despite higher Tetrads. This is partial recognition recovery with quality and stopping tradeoffs, not a rare-chord or calibration solution.
+
+Decision: retain the unchanged greedy control plus strict-alpha-0.5 and backoff-alpha-1 as documented development candidates; do not replace the historical baselines or promote a final teacher from this sweep. Frozen inference demonstrates that decoding contributes to the deficit, while the remaining root/quality/time errors and true-stop losses limit what EOS penalties can repair. Do not extend the grid blindly. A next design should separate those remaining error components before deciding between a stopping-aware loss and broader model training; no new training, dataset, student or notebook is launched in this review.
+
+Reproduce with `python tools/verify_eos_screen.py` using B17 and the original B16 ZIPs in `runs/imports/`. Preserve the completed audit before rerunning and use Python without `-O`.

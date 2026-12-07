@@ -1,5 +1,7 @@
 # Chord Practice System
 
+B17 frozen EOS decoding is [verified](docs/baselines/E_EOS_REVIEW.md#verified-b17-result--8-december-2026): 332 zero-control sequences match, and all 12 endpoints rescore. Penalties improve Tetrads over each frozen checkpoint control with true-stop, fragmentation and quality tradeoffs; no final teacher promotion.
+
 B16 full common-prefix diagnosis is verified in the [E target-policy results](docs/baselines/E_TARGET_POLICY_PLAN.md): premature EOS falls 231→190/502 GuitarSet and 339→326/750 SWD on identical strict positions. Same-seed weights/scores reproduce B15; the SWD Tetrads regression remains.
 
 The [b14 E-only waveform augmentation result](docs/baselines/E_AUGMENTATION_INSTRUCTION.md#verified-b14-gpu-result--7-december-2026) is verified: four fresh CQT/chroma × control/augmented conditions on GuitarSet/SWD, one seed and fixed updates. Chroma augmentation changes Tetrads by −3.49/+2.88 points on GuitarSet/SWD; premature EOS increases with both representations. Retain the fresh chroma control as the B6 reference; no universal augmentation promotion, auxiliary-data admission or student run follows. All 32 endpoints independently rescore and all 24 selected-checkpoint sample sequences replay exactly; audio byte-hash limitations are documented.

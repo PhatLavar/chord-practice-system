@@ -1,0 +1,3078 @@
+{
+  "archive_sha256": "9150f873dd46fbbedf08907e8a8eeb61251f751806f5db484cfee217df9a22eb",
+  "endpoints": {
+    "strict/0.0/guitarset/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 305.41628685578974,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.167070106212519
+        },
+        "majmin": {
+          "correct_seconds": 258.0377916677415,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.2200711607161031
+        },
+        "triads": {
+          "correct_seconds": 258.0377916677415,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.14115292181889802
+        },
+        "tetrads": {
+          "correct_seconds": 216.80127107097195,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.11859554628774299
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787357,
+          "eligible_seconds": 662.5498370787357,
+          "correct_seconds": 6.076923076923075
+        },
+        "7": {
+          "reference_seconds": 57.8437837196624,
+          "eligible_seconds": 57.8437837196624,
+          "correct_seconds": 0.0
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363561,
+          "eligible_seconds": 67.03639943363561,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.5657236236035,
+          "eligible_seconds": 92.5657236236035,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.8536472183375,
+          "eligible_seconds": 73.8536472183375,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063025,
+          "eligible_seconds": 89.06372614063025,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655049,
+          "eligible_seconds": 589.5431767655049,
+          "correct_seconds": 168.8002802836384
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.60496824972137,
+          "eligible_seconds": 157.60496824972137,
+          "correct_seconds": 41.92406771041059
+        }
+      },
+      "recordings": 60,
+      "seconds": 1828.0726984126977,
+      "predicted_X_seconds": 892.3631065759639,
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 285
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9266825436762871,
+        "under": 0.381292419984793
+      }
+    },
+    "strict/0.0/swd/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 499.2399999999999,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.3211064979319452
+        },
+        "majmin": {
+          "correct_seconds": 347.65999999999997,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.2490064060680634
+        },
+        "triads": {
+          "correct_seconds": 347.65999999999997,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.223611659865035
+        },
+        "tetrads": {
+          "correct_seconds": 298.4800000000001,
+          "eligible_seconds": 1554.7489795918364,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.19197954391220062
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.6759183673467,
+          "eligible_seconds": 488.6759183673467,
+          "correct_seconds": 94.25999999999999
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244897,
+          "eligible_seconds": 541.8930612244897,
+          "correct_seconds": 160.94000000000005
+        },
+        "7": {
+          "reference_seconds": 336.26000000000005,
+          "eligible_seconds": 336.26000000000005,
+          "correct_seconds": 37.18000000000005
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999994,
+          "eligible_seconds": 105.27999999999994,
+          "correct_seconds": 6.100000000000001
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "recordings": 10,
+      "seconds": 1583.3367800453516,
+      "predicted_X_seconds": 150.33052154195016,
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 381
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8385587187837414,
+        "under": 0.49478119288591016
+      }
+    },
+    "strict/0.5/guitarset/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 332.7825077399115,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.1820400918567499
+        },
+        "majmin": {
+          "correct_seconds": 272.4569539691472,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.23236874613456077
+        },
+        "triads": {
+          "correct_seconds": 272.4569539691472,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.14904055283554016
+        },
+        "tetrads": {
+          "correct_seconds": 224.17442765755027,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.12262884152134924
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787355,
+          "eligible_seconds": 662.5498370787355,
+          "correct_seconds": 6.076923076923075
+        },
+        "7": {
+          "reference_seconds": 57.8437837196624,
+          "eligible_seconds": 57.8437837196624,
+          "correct_seconds": 0.0
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363558,
+          "eligible_seconds": 67.03639943363558,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.5657236236035,
+          "eligible_seconds": 92.5657236236035,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.8536472183375,
+          "eligible_seconds": 73.8536472183375,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063027,
+          "eligible_seconds": 89.06372614063027,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655049,
+          "eligible_seconds": 589.5431767655049,
+          "correct_seconds": 176.17343687021668
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.60496824972137,
+          "eligible_seconds": 157.60496824972137,
+          "correct_seconds": 41.92406771041059
+        }
+      },
+      "recordings": 60,
+      "seconds": 1828.0726984126977,
+      "predicted_X_seconds": 790.2099092970524,
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 320
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.9156687364718693,
+        "under": 0.4180133058767795
+      }
+    },
+    "strict/0.5/swd/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 548.14,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.35255852050399894
+        },
+        "majmin": {
+          "correct_seconds": 384.84000000000003,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.2756360389784086
+        },
+        "triads": {
+          "correct_seconds": 384.84000000000003,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.24752548807012617
+        },
+        "tetrads": {
+          "correct_seconds": 327.66000000000014,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.21074784695212964
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.6759183673467,
+          "eligible_seconds": 488.6759183673467,
+          "correct_seconds": 107.54000000000005
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244897,
+          "eligible_seconds": 541.8930612244897,
+          "correct_seconds": 178.78000000000003
+        },
+        "7": {
+          "reference_seconds": 336.26000000000016,
+          "eligible_seconds": 336.26000000000016,
+          "correct_seconds": 33.84000000000005
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999994,
+          "eligible_seconds": 105.27999999999994,
+          "correct_seconds": 7.500000000000007
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "recordings": 10,
+      "seconds": 1583.3367800453516,
+      "predicted_X_seconds": 100.37918367346936,
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 417
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8244593294977718,
+        "under": 0.5308316407245343
+      }
+    },
+    "strict/1.0/guitarset/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 350.56585686355737,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.19176801454708334
+        },
+        "majmin": {
+          "correct_seconds": 275.5370671317419,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.23499566397650995
+        },
+        "triads": {
+          "correct_seconds": 275.5370671317419,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.15072544933702978
+        },
+        "tetrads": {
+          "correct_seconds": 228.98758132918823,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.12526175315620722
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787355,
+          "eligible_seconds": 662.5498370787355,
+          "correct_seconds": 6.076923076923075
+        },
+        "7": {
+          "reference_seconds": 57.8437837196624,
+          "eligible_seconds": 57.8437837196624,
+          "correct_seconds": 0.0
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363558,
+          "eligible_seconds": 67.03639943363558,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.5657236236035,
+          "eligible_seconds": 92.5657236236035,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.8536472183375,
+          "eligible_seconds": 73.8536472183375,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063024,
+          "eligible_seconds": 89.06372614063024,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.543176765505,
+          "eligible_seconds": 589.543176765505,
+          "correct_seconds": 180.5716721269362
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.6049682497214,
+          "eligible_seconds": 157.6049682497214,
+          "correct_seconds": 42.33898612532901
+        }
+      },
+      "recordings": 60,
+      "seconds": 1828.0726984126977,
+      "predicted_X_seconds": 749.7619047619049,
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 355
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.905901226752337,
+        "under": 0.4582631128812154
+      }
+    },
+    "strict/1.0/swd/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 539.4,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.34693703426105926
+        },
+        "majmin": {
+          "correct_seconds": 376.7800000000001,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.2698631814943478
+        },
+        "triads": {
+          "correct_seconds": 376.7800000000001,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.2423413714662253
+        },
+        "tetrads": {
+          "correct_seconds": 319.7400000000002,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.20565377703861912
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.6759183673468,
+          "eligible_seconds": 488.6759183673468,
+          "correct_seconds": 101.62000000000006
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244897,
+          "eligible_seconds": 541.8930612244897,
+          "correct_seconds": 178.74000000000012
+        },
+        "7": {
+          "reference_seconds": 336.26000000000005,
+          "eligible_seconds": 336.26000000000005,
+          "correct_seconds": 32.28000000000005
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999994,
+          "eligible_seconds": 105.27999999999994,
+          "correct_seconds": 7.100000000000001
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "recordings": 10,
+      "seconds": 1583.3367800453516,
+      "predicted_X_seconds": 93.66544217687074,
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 433
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8160593477834462,
+        "under": 0.5411768813621773
+      }
+    },
+    "backoff/0.0/guitarset/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 545.5556820329783,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.29843217164489305
+        },
+        "majmin": {
+          "correct_seconds": 401.8570842281376,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.34272946763530604
+        },
+        "triads": {
+          "correct_seconds": 401.8570842281376,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.2198255582091771
+        },
+        "tetrads": {
+          "correct_seconds": 291.6191691529437,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.15952274865745344
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787354,
+          "eligible_seconds": 662.5498370787354,
+          "correct_seconds": 15.105965463108317
+        },
+        "7": {
+          "reference_seconds": 57.84378371966241,
+          "eligible_seconds": 57.84378371966241,
+          "correct_seconds": 2.222222222222223
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363561,
+          "eligible_seconds": 67.03639943363561,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.56572362360353,
+          "eligible_seconds": 92.56572362360353,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.85364721833747,
+          "eligible_seconds": 73.85364721833747,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063027,
+          "eligible_seconds": 89.06372614063027,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655051,
+          "eligible_seconds": 589.5431767655051,
+          "correct_seconds": 216.36790919846442
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.6049682497214,
+          "eligible_seconds": 157.6049682497214,
+          "correct_seconds": 57.9230722691488
+        }
+      },
+      "recordings": 60,
+      "seconds": 1828.0726984126977,
+      "predicted_X_seconds": 149.3583446712018,
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 449
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8679235466539746,
+        "under": 0.5254121639266678
+      }
+    },
+    "backoff/0.0/swd/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 500.8199999999999,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.32212273915206463
+        },
+        "majmin": {
+          "correct_seconds": 354.68,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.25403437871547124
+        },
+        "triads": {
+          "correct_seconds": 354.68,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.22812685819746478
+        },
+        "tetrads": {
+          "correct_seconds": 283.5400000000001,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.18237027566626024
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.6759183673469,
+          "eligible_seconds": 488.6759183673469,
+          "correct_seconds": 70.76000000000002
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244891,
+          "eligible_seconds": 541.8930612244891,
+          "correct_seconds": 172.12000000000012
+        },
+        "7": {
+          "reference_seconds": 336.2600000000002,
+          "eligible_seconds": 336.2600000000002,
+          "correct_seconds": 34.17999999999997
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999992,
+          "eligible_seconds": 105.27999999999992,
+          "correct_seconds": 6.480000000000025
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "recordings": 10,
+      "seconds": 1583.3367800453516,
+      "predicted_X_seconds": 79.32952380952382,
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 419
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.819624023160021,
+        "under": 0.5278884892366578
+      }
+    },
+    "backoff/0.5/guitarset/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 543.4977185647257,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.2973064157830755
+        },
+        "majmin": {
+          "correct_seconds": 402.90187753007376,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.34362053430108175
+        },
+        "triads": {
+          "correct_seconds": 402.90187753007376,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.22039708545064024
+        },
+        "tetrads": {
+          "correct_seconds": 295.11294204671657,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.16143392705089865
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787357,
+          "eligible_seconds": 662.5498370787357,
+          "correct_seconds": 15.105965463108317
+        },
+        "7": {
+          "reference_seconds": 57.84378371966241,
+          "eligible_seconds": 57.84378371966241,
+          "correct_seconds": 2.222222222222223
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363561,
+          "eligible_seconds": 67.03639943363561,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.56572362360353,
+          "eligible_seconds": 92.56572362360353,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.85364721833747,
+          "eligible_seconds": 73.85364721833747,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063027,
+          "eligible_seconds": 89.06372614063027,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655051,
+          "eligible_seconds": 589.5431767655051,
+          "correct_seconds": 219.86168209223734
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.6049682497214,
+          "eligible_seconds": 157.6049682497214,
+          "correct_seconds": 57.9230722691488
+        }
+      },
+      "recordings": 60,
+      "seconds": 1828.0726984126977,
+      "predicted_X_seconds": 157.83154195011332,
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 473
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8624105969574185,
+        "under": 0.5494553182366861
+      }
+    },
+    "backoff/0.5/swd/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 521.4999999999999,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.3354239217040088
+        },
+        "majmin": {
+          "correct_seconds": 365.4000000000001,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.2617124224163562
+        },
+        "triads": {
+          "correct_seconds": 365.4000000000001,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.23502186191878213
+        },
+        "tetrads": {
+          "correct_seconds": 297.1800000000001,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.19114339607286177
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.6759183673469,
+          "eligible_seconds": 488.6759183673469,
+          "correct_seconds": 78.08000000000007
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244891,
+          "eligible_seconds": 541.8930612244891,
+          "correct_seconds": 173.80000000000013
+        },
+        "7": {
+          "reference_seconds": 336.2600000000002,
+          "eligible_seconds": 336.2600000000002,
+          "correct_seconds": 37.41999999999997
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999992,
+          "eligible_seconds": 105.27999999999992,
+          "correct_seconds": 7.880000000000031
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "recordings": 10,
+      "seconds": 1583.3367800453516,
+      "predicted_X_seconds": 77.58086167800458,
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 453
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8058656857632046,
+        "under": 0.5532724368433883
+      }
+    },
+    "backoff/1.0/guitarset/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 559.3468580694649,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.3059762789645505
+        },
+        "majmin": {
+          "correct_seconds": 411.6899800734971,
+          "eligible_seconds": 1172.5197923621452,
+          "excluded_seconds": 655.5529060505531,
+          "score": 0.3511155911868329
+        },
+        "triads": {
+          "correct_seconds": 411.6899800734971,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.22520439039318743
+        },
+        "tetrads": {
+          "correct_seconds": 316.794234364856,
+          "eligible_seconds": 1828.0726204081632,
+          "excluded_seconds": 7.800453515116601e-05,
+          "score": 0.17329411907833492
+        }
+      },
+      "quality_tetrads": {
+        "OOV": {
+          "reference_seconds": 662.5498370787354,
+          "eligible_seconds": 662.5498370787354,
+          "correct_seconds": 15.105965463108317
+        },
+        "7": {
+          "reference_seconds": 57.84378371966241,
+          "eligible_seconds": 57.84378371966241,
+          "correct_seconds": 2.222222222222223
+        },
+        "X": {
+          "reference_seconds": 7.800453515116601e-05,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 67.03639943363561,
+          "eligible_seconds": 67.03639943363561,
+          "correct_seconds": 0.0
+        },
+        "maj7": {
+          "reference_seconds": 92.56572362360355,
+          "eligible_seconds": 92.56572362360355,
+          "correct_seconds": 0.0
+        },
+        "min6": {
+          "reference_seconds": 33.9777447329545,
+          "eligible_seconds": 33.9777447329545,
+          "correct_seconds": 0.0
+        },
+        "maj6": {
+          "reference_seconds": 73.85364721833747,
+          "eligible_seconds": 73.85364721833747,
+          "correct_seconds": 0.0
+        },
+        "min7": {
+          "reference_seconds": 89.06372614063024,
+          "eligible_seconds": 89.06372614063024,
+          "correct_seconds": 0.0
+        },
+        "maj": {
+          "reference_seconds": 589.5431767655051,
+          "eligible_seconds": 589.5431767655051,
+          "correct_seconds": 245.8903562285586
+        },
+        "dim7": {
+          "reference_seconds": 4.033613445378151,
+          "eligible_seconds": 4.033613445378151,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 157.60496824972137,
+          "eligible_seconds": 157.60496824972137,
+          "correct_seconds": 53.575690450966945
+        }
+      },
+      "recordings": 60,
+      "seconds": 1828.0726984126977,
+      "predicted_X_seconds": 171.71034013605438,
+      "merged_segments": {
+        "reference": 736,
+        "prediction": 506
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.8534457697553048,
+        "under": 0.5772749248957155
+      }
+    },
+    "backoff/1.0/swd/": {
+      "metrics": {
+        "root": {
+          "correct_seconds": 526.8359183673468,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.3388559344838132
+        },
+        "majmin": {
+          "correct_seconds": 364.795918367347,
+          "eligible_seconds": 1396.1889795918366,
+          "excluded_seconds": 187.14780045351472,
+          "score": 0.261279757754564
+        },
+        "triads": {
+          "correct_seconds": 364.795918367347,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.23463332226345354
+        },
+        "tetrads": {
+          "correct_seconds": 295.0359183673471,
+          "eligible_seconds": 1554.7489795918368,
+          "excluded_seconds": 28.58780045351475,
+          "score": 0.1897643428232395
+        }
+      },
+      "quality_tetrads": {
+        "X": {
+          "reference_seconds": 28.58780045351475,
+          "eligible_seconds": 0.0,
+          "correct_seconds": 0.0
+        },
+        "min": {
+          "reference_seconds": 488.67591836734704,
+          "eligible_seconds": 488.67591836734704,
+          "correct_seconds": 77.75591836734702
+        },
+        "maj": {
+          "reference_seconds": 541.8930612244891,
+          "eligible_seconds": 541.8930612244891,
+          "correct_seconds": 170.14000000000007
+        },
+        "7": {
+          "reference_seconds": 336.2600000000002,
+          "eligible_seconds": 336.2600000000002,
+          "correct_seconds": 39.25999999999997
+        },
+        "dim7": {
+          "reference_seconds": 30.939999999999973,
+          "eligible_seconds": 30.939999999999973,
+          "correct_seconds": 0.0
+        },
+        "hdim7": {
+          "reference_seconds": 30.62000000000003,
+          "eligible_seconds": 30.62000000000003,
+          "correct_seconds": 0.0
+        },
+        "OOV": {
+          "reference_seconds": 105.27999999999992,
+          "eligible_seconds": 105.27999999999992,
+          "correct_seconds": 7.880000000000031
+        },
+        "min7": {
+          "reference_seconds": 8.700000000000003,
+          "eligible_seconds": 8.700000000000003,
+          "correct_seconds": 0.0
+        },
+        "dim": {
+          "reference_seconds": 6.980000000000004,
+          "eligible_seconds": 6.980000000000004,
+          "correct_seconds": 0.0
+        },
+        "aug": {
+          "reference_seconds": 5.3999999999999915,
+          "eligible_seconds": 5.3999999999999915,
+          "correct_seconds": 0.0
+        }
+      },
+      "recordings": 10,
+      "seconds": 1583.3367800453516,
+      "predicted_X_seconds": 77.7808616780046,
+      "merged_segments": {
+        "reference": 812,
+        "prediction": 468
+      },
+      "segmentation_duration_weighted": {
+        "over": 0.7982261750035289,
+        "under": 0.5667881968950099
+      }
+    }
+  },
+  "control_sequences": 332,
+  "verifier_sha256_lf": "dbf20e60d1239245dbc2746e431051f04520e2a47149a51a0caac642bba5a475",
+  "status": "passed",
+  "independently_rescored_endpoints": 12,
+  "summary": {
+    "protocol": "b17-frozen-eos-logit-v1",
+    "training": false,
+    "alphas": [
+      0,
+      0.5,
+      1
+    ],
+    "input_results_sha256": "fcefca10cb772baa60ab1f3a1dbf01371cf274cad3d0974e61f4a232aae79d18",
+    "input_checkpoints_sha256": "29b6203795fee8b7d431fbbcabf232abaeb64585713829faf8a46ecd96d339a7",
+    "source_sha256_lf": {
+      "/kaggle/working/chord-practice-system/tools/screen_eos.py": "14039e36b13219c2c7f71e21a7c08c11f1d73672ce67ca431333442541057915",
+      "src/acr/models/ted.py": "4560a2ac4bae85ae1324d5e65c73beca9a212d27c0cbdd9e49e017a683c12a72",
+      "src/acr/evaluation/ted.py": "fe67b7b2895869740091a982ca76ed1fc324062f1de76eb48b05261049b8de12"
+    },
+    "runtime": {
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "device": "cuda"
+    },
+    "features": {
+      "('guitarset', '05_BN1-129-Eb_comp', 0)": {
+        "sha256": "8a16088981c0b99573579821ed6a726fd9338111527a17a04a413d55ab506443",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN1-129-Eb_solo', 0)": {
+        "sha256": "d701131d038716c626e8f6933bfa7afb93ca2c1abe13072b31496765431146bb",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN1-147-Gb_comp', 0)": {
+        "sha256": "d07f90865af5690d47c7de5d502f3a93cc9edac162cf6f3251c5f659a9bf2272",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN1-147-Gb_solo', 0)": {
+        "sha256": "8f0b64c8d4b5e927c93cc6a6e5c2261eb850e0b628afdec8c13912d70ace2990",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN2-131-B_comp', 0)": {
+        "sha256": "11f6df13d03482f67f676e8164e2144eea91084f34a975f730944abf9bcd99f1",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN2-131-B_comp', 1)": {
+        "sha256": "3cdc5daf516f22b3c4f9d355cee89723a203efc09d189cde1e9077e1bd5544ec",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN2-131-B_solo', 0)": {
+        "sha256": "a373efb43995ef85f5e960b540df4112c4d2b67ed3fd8edc1d403a71ed4a5b75",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN2-131-B_solo', 1)": {
+        "sha256": "108c6fd04a1569c6b3f36350ddd35a5c2c7567cd56c6f97fdfe0d231e9a1e7b7",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN2-166-Ab_comp', 0)": {
+        "sha256": "22c2d8c83d04838e308b316bc51f5e11667005df2437af10050d0ee16a5471b4",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN2-166-Ab_solo', 0)": {
+        "sha256": "66d93f5f40e1463b324fd77f86b211bd69f2ca7fbfaaf84a974c3c36de806ff1",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN3-119-G_comp', 0)": {
+        "sha256": "5479f47b93acbd8f5054a2d88f86820b7610e6458b476d9bb75780b37af52b95",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN3-119-G_comp', 1)": {
+        "sha256": "b316d3dd239d1879ca4ed5dd7812175622ba9c7829d50cac1d5a736f246bcf7c",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN3-119-G_solo', 0)": {
+        "sha256": "47cdf14ce14644fe2e60146cf6a42596122222a489e56fba2dd5d3218d684585",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN3-119-G_solo', 1)": {
+        "sha256": "942ed1a1bad0d11e71709b639de45a66a91c30072dd959c4d678639563dd0e0d",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN3-154-E_comp', 0)": {
+        "sha256": "e45948fa518d22520766cdd7a2d9bf7a57149753a821e01e2f1bd5e4e67e0c47",
+        "waveform_match": true
+      },
+      "('guitarset', '05_BN3-154-E_solo', 0)": {
+        "sha256": "5e4f135666ad80fc73976dcb9f4f2bb0f45e3671ff73eea2667a21e1582e2766",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk1-114-Ab_comp', 0)": {
+        "sha256": "60e173c8f1eb4c21854b61db9b8811b42b592f53f5fe181c2eee70aa4e3b6ffd",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk1-114-Ab_solo', 0)": {
+        "sha256": "4a91f7617150c584e640ba0baaf8962e90a05f71ca1846a9201e4a697ac321f4",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk1-97-C_comp', 0)": {
+        "sha256": "684667d84587d6f835b608151ef8fb00a546719f13f111e83362cbaa3544cac8",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk1-97-C_comp', 1)": {
+        "sha256": "219c0656c1187fe28fefe723b02ced712892e0dadcf8f97ce46058c8e88632f2",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk1-97-C_solo', 0)": {
+        "sha256": "b62291e7769e804198dba9d9fe541578338cdc12b3d5655ed8b402b845efe968",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk1-97-C_solo', 1)": {
+        "sha256": "6d2a755100b50f4325c16df2f10baeec30a48a9d74e837021c69102dfc71e1e8",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk2-108-Eb_comp', 0)": {
+        "sha256": "bc43ac4f58a2507deaf1871d8c6004def8de73c7336cf6d107ac069c10bc2913",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk2-108-Eb_comp', 1)": {
+        "sha256": "b0c8a0ab0562cba5b0a9268eb146ddef19b408cb44c58de0ca8b12bdc43d1c19",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk2-108-Eb_solo', 0)": {
+        "sha256": "a16d18cca27bf8de2bdb4552995803d44ac8e7f03046f8bd89d2282d12531d06",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk2-108-Eb_solo', 1)": {
+        "sha256": "a04b5443d3cafa1b3956209bbb44e50977a7056f21943d6d02278493f8e81ab3",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk2-119-G_comp', 0)": {
+        "sha256": "8203a972e547b2f744696cb1f00c406836cb624ef544682132a44cda9a53e59c",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk2-119-G_comp', 1)": {
+        "sha256": "5b61af0d4ba15a0f17640ab199d6ffe1f820f15df8eac4229a603080078f78a6",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk2-119-G_solo', 0)": {
+        "sha256": "23200f75becea003e51b2e4ace5ee92d97c71a12944821e851e94eccca865b9e",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk2-119-G_solo', 1)": {
+        "sha256": "0f7c75f96ff5c6cbc3e2e4db31cd4f414870f7936d85abd68d0de7cc092dff46",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk3-112-C#_comp', 0)": {
+        "sha256": "7859bf84f43d415eccc7512c81f2449a935bd3d14f3e95836b3a4083c39295c8",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk3-112-C#_comp', 1)": {
+        "sha256": "e079b27e48477caa3dd281fe50e515d3cf87076ff5ce1e677b82b30881a527fc",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk3-112-C#_solo', 0)": {
+        "sha256": "36205d5e75cfa287043967d699043f5d9c0d9e776158c7901d0636958e436fa6",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk3-112-C#_solo', 1)": {
+        "sha256": "9fa927d4c85f9fcbe85a72707b4ed17229b5746367cf02a18cc9b39910ba5954",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk3-98-A_comp', 0)": {
+        "sha256": "b3557670267fc7c0c014ca70e2925aa000d9e9765d5b65718792cc64229d4a74",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk3-98-A_comp', 1)": {
+        "sha256": "ed482ae43a5756eb3dca3068bb775b753a8c655ccbcd5f056d700954173bc8e9",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk3-98-A_solo', 0)": {
+        "sha256": "b21a75a8a957a6f8784afedc8732f766e0c17583d3e0cbe32a4a74ed199a76c0",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Funk3-98-A_solo', 1)": {
+        "sha256": "c1781102103694c509cea0cb0aa4652baa7a8d4ef151027eedf557ad8bfab25d",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz1-130-D_comp', 0)": {
+        "sha256": "3eeb077ac5ef9dbe6f7ffd0006d7248e9bad247c155ba7d887b1a4ad6a9d0bc3",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz1-130-D_solo', 0)": {
+        "sha256": "2e81edb0c18ad9323d4120b7c38ae114570e7a5b9ee725a6c8dc80b472b45b3d",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz1-200-B_comp', 0)": {
+        "sha256": "27720dbab62570a7bed0001dde6b57c11db5ad3491af5946efb121e37b7bc73f",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz1-200-B_solo', 0)": {
+        "sha256": "01b33c94b8547fb8f5bc1d61ca8c9d96b6efe8bf1e006a6f3d4cdf430f46f4ce",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz2-110-Bb_comp', 0)": {
+        "sha256": "2f3d99f00d91bd25899e6f50405251569cdf16f3a70cade56cd38dc28ec15051",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz2-110-Bb_comp', 1)": {
+        "sha256": "d1c01ff8800e2a877f362e4b26bfa07a2b6b17f9aafe9634a5c643b167b24e70",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz2-110-Bb_solo', 0)": {
+        "sha256": "cc39ad91f09344608dd04750e62d52b245a752d1e1e857fae0dc3cdc4a47e8d7",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz2-110-Bb_solo', 1)": {
+        "sha256": "dde6d9c9eb23eb3aef810cdca7a331ba16c01dfaf1a9d8952cea3e4bf1434488",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz2-187-F#_comp', 0)": {
+        "sha256": "4ee035172bdd74d5a5c1235bb627106d6555601aa8331aa2ec29a000b7db2485",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz2-187-F#_solo', 0)": {
+        "sha256": "e4861d50d5e72ac1a3098d3fc3e790a6baa32b1e0fe8db84211e89dff47ab9e0",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz3-137-Eb_comp', 0)": {
+        "sha256": "8f79ff5c409ea7f85f416ca808b53d71dda74259d16f24c0cbac3e7b81eca983",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz3-137-Eb_comp', 1)": {
+        "sha256": "014211b425e16b7993aff1781bb1da80e22a72f4080b5154cfb14085c8410d75",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz3-137-Eb_solo', 0)": {
+        "sha256": "0b759db850a6607d5c9e23d74129e0e66a47f82f49cedcae9b0f44a6d3b8c032",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz3-137-Eb_solo', 1)": {
+        "sha256": "273186ee40a2c1ab68c06ea66f2e84d04b6c2f2c6042a177856961895a525f2f",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz3-150-C_comp', 0)": {
+        "sha256": "61af4c635cecfb1004bd958321509e5a473ac8e1ec0441c29be1877f51d7afc3",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Jazz3-150-C_solo', 0)": {
+        "sha256": "f46fb4e6e17de24d37a756634bc9ed8726a9b464f32505ec24a8ba3e88d55ba1",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock1-130-A_comp', 0)": {
+        "sha256": "10a139c30700fddb3dbae9329a975fc48f75bd0d68836975d3a59674febe518c",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock1-130-A_solo', 0)": {
+        "sha256": "c4ba937cca8c9dcb402b38841c35e520da2f636d864768a8c6bfde0aaeea986d",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock1-90-C#_comp', 0)": {
+        "sha256": "37e7666ab26bd394980d768565f049481785bee97175b2bd9998279bd3277a6e",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock1-90-C#_comp', 1)": {
+        "sha256": "e387b8e9f7ee8ec7c7647cf69373d7a5a5fd5a6e9c9696905db7e9bad6016614",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock1-90-C#_solo', 0)": {
+        "sha256": "c45b9871430c2fe505ab46e37bcb44921de0eac6d600e9e4515f52fd0c5dcbd8",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock1-90-C#_solo', 1)": {
+        "sha256": "f0cca833df5cac96270a74f47d24e96025ef9ce793c9510c9e96b825b6ad11be",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock2-142-D_comp', 0)": {
+        "sha256": "aa63387dab5186d95f19808b3805688537fc5e50180e567d9f04f8b5b4ea91a9",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock2-142-D_comp', 1)": {
+        "sha256": "169a5900229e063b4272400d0a238c69745ffaf382a4877b5b01d61f496c8e6a",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock2-142-D_solo', 0)": {
+        "sha256": "3c5ec142a16aa5f990224a34cf6d39942a0d5e691b259a08e44356cabf9afc45",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock2-142-D_solo', 1)": {
+        "sha256": "5a4aae94818389db830cc031e982169f543fb14705fcf1223d3ae43e201ccde9",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock2-85-F_comp', 0)": {
+        "sha256": "e1951b1fb3c9a309efe30840005dcd163142a95c9cdcbf58ad05a69b862159cc",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock2-85-F_comp', 1)": {
+        "sha256": "217467bb25ff384710e179a906b7b1e12d920b5c2a59ad5a823f7549aa015de0",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock2-85-F_solo', 0)": {
+        "sha256": "4ebfa6a12fa92055d9323d3f933a11d3525ce6299c5ff8c59da018adafa16aab",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock2-85-F_solo', 1)": {
+        "sha256": "8c1178749bffb81487c30b303bde15d9004061281cbcc49eaaf075a0b51e8acd",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock3-117-Bb_comp', 0)": {
+        "sha256": "2ba9998ac52f3964f89852a7b9084382ccacd2d166eefdc03d9281ab320342ae",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock3-117-Bb_comp', 1)": {
+        "sha256": "52cacd1b1bb4bd2d23f48d93623b45a0e214fcb1d027857ce3a902a85b500b7b",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock3-117-Bb_solo', 0)": {
+        "sha256": "5cb1cc7b9e5bc8e8fd46a0cbd6823073b7c0a00bd955b95675bcd768410c3fd9",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock3-117-Bb_solo', 1)": {
+        "sha256": "45c96fee9c667f622de88c58794ee3c586398166ff5972c894ccd3beb65ce2d6",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock3-148-C_comp', 0)": {
+        "sha256": "ef998ff0ba4b602fe20f13f14ede954e5f65bd36a01cf4b47c5a60afd6c15346",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock3-148-C_comp', 1)": {
+        "sha256": "5f60b85c1821446af58b5c16cd33ec02cd28fda012e8989d11cb9c4d0ba29a4d",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock3-148-C_solo', 0)": {
+        "sha256": "83d264d5b024b51d72a21ae961f9cf9f20bbb987ad691e3d82564882e35e8403",
+        "waveform_match": true
+      },
+      "('guitarset', '05_Rock3-148-C_solo', 1)": {
+        "sha256": "146d17078b5d719565570e1ecdfedf35d715251da13d463648d0982b85eed4cc",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS1-100-C#_comp', 0)": {
+        "sha256": "cf8c0b3f16cb5cbaf0dba34d2a5a1c0321bd8bf7499ae744f6d04ff4a0252238",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS1-100-C#_comp', 1)": {
+        "sha256": "2a910458fa6cc6bb85614d31065d3c3f164fd6e35d4e40c9314669bb0be9818c",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS1-100-C#_solo', 0)": {
+        "sha256": "63195a0015b8ad7086fa022c890bb011fd5f491d3f44965aa2cb13c2af716796",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS1-100-C#_solo', 1)": {
+        "sha256": "cc582cdbb26c2996c950703e315b61fe3011cba7ca7b6004b4073e255d12ff0c",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS1-68-E_comp', 0)": {
+        "sha256": "fcd36b4694ad1132ddbbe312ddc0e139085874d71ddc22d273a6d8a157209a8c",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS1-68-E_comp', 1)": {
+        "sha256": "f6484e4f98458ebf86c71d60f52379944d186c159f1c68301a202b1c00a81498",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS1-68-E_solo', 0)": {
+        "sha256": "70492def535991bae8949e4593c51d75b63f9d27f27801a82f10fbf7e808291c",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS1-68-E_solo', 1)": {
+        "sha256": "3a0ac125e367348cff022ef0dd35ea8d8d30c43ea7a0fb448b0b185bcbee311f",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS2-107-Ab_comp', 0)": {
+        "sha256": "fd29fb1d9fbf8ef37c75439c8e2a74a1b25f13a323df4f408ed6c95e0662c8f1",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS2-107-Ab_comp', 1)": {
+        "sha256": "bc935b08a51661cbcce83c29bfafa34d78c12b5079e5626894ef0db486374296",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS2-107-Ab_solo', 0)": {
+        "sha256": "6bd9e8060395cd4c0e7afc50203f0e3400d2ebce9c5c27dff39f27351937cced",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS2-107-Ab_solo', 1)": {
+        "sha256": "1af52a413583acad9f6c9d9a3a06c9badfcd103534153c15ac5633eacc1ec5da",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS2-88-F_comp', 0)": {
+        "sha256": "840f6fabf16396563fc320ac374d5ec79d167c6f3117d2da4a96d63096717980",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS2-88-F_comp', 1)": {
+        "sha256": "bafe34b5d9d28d0e011f099423e78a1ea864317915c3fb974f9b4cf810ae6141",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS2-88-F_solo', 0)": {
+        "sha256": "75894d39da08823fd543082b0c27817b493b4129258580e4f3b2e8df638ea8ab",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS2-88-F_solo', 1)": {
+        "sha256": "9ebcbbd201dd100e92cf17d5a0d2c52cd416a8e697334214b6a1af0f81d7d541",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS3-84-Bb_comp', 0)": {
+        "sha256": "a9685979ebc8edeff5ba05176c320d82cf177b8776410790493e448a978a1798",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS3-84-Bb_comp', 1)": {
+        "sha256": "d0144db491dc3ea5c20a04120fb2e999fff828b80006b03fb6af9b5ac168ebf5",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS3-84-Bb_solo', 0)": {
+        "sha256": "03e78fcb34cefded98a5c41a842b8e1cff85165ef14066c5cb116579e6db4085",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS3-84-Bb_solo', 1)": {
+        "sha256": "ea8868a0f18154a9e4edcab89bdadfbe45adb01c98e5e48e0825f9e9c30edcb3",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS3-98-C_comp', 0)": {
+        "sha256": "e1b976d89995044cc509a76fc2aa9b05e5f924851103d03fafb0cc9c207030e1",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS3-98-C_comp', 1)": {
+        "sha256": "90ce03e3b23295db5347a480b128f39535ee6a07d978a2e89685eae26d1be9ea",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS3-98-C_solo', 0)": {
+        "sha256": "c8770249c1d2e749cfce57e178e0adbb4c97d2230841e33611459dd01c2d8c93",
+        "waveform_match": true
+      },
+      "('guitarset', '05_SS3-98-C_solo', 1)": {
+        "sha256": "b60ef8b6d1449421d48338c01ca6cc35a9fee61386dd43f1556425e5c3b985bb",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_HU33', 0)": {
+        "sha256": "c3f2565c36c5ddc68719752c3d58b95718322babb2a977eda81824842000cf99",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_HU33', 1)": {
+        "sha256": "d685c9b5b48daf8240fb132e52a58d095c267c9ce3bc8ed9ce533902716ef32c",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_HU33', 2)": {
+        "sha256": "ddba68dde7e59d3b90c4e34fa73c9138066e449559d4805b34d03abf156e32dd",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_HU33', 3)": {
+        "sha256": "ee7da3fd62ab2b724a6bd9265bd848b390a845d07073350691cabaa32f9b8a82",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_HU33', 4)": {
+        "sha256": "62616b0bbc74d2d500680ababc37717e88f316c5d7942ae1f053a2f092a206a0",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_SC06', 0)": {
+        "sha256": "a0e919be5e90529d13cf4f5ecf7e26cee9659ea91ab266ec71cf1368ba683f81",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_SC06', 1)": {
+        "sha256": "de509e69e9581476266b5aba92f55c25070fc5fdab98c8d3c3bd18d7b702ba7f",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_SC06', 2)": {
+        "sha256": "357fc8d992a81a5b5e9f29c04066c1325ba5e1da1474524e4bc7612f804926c2",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_SC06', 3)": {
+        "sha256": "fb43c64a34e9b2f445ca83cda0e74486f695fee271b7761db68258b0f7d680f7",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-08_SC06', 4)": {
+        "sha256": "b10ec7722e73655d660dc11bd51be656768349e8a74353ff0a664018a1a69380",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_HU33', 0)": {
+        "sha256": "87041fd8733c44dbfcf06362477937ec9cae27de5c0a108704f8a95bab75a9c2",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_HU33', 1)": {
+        "sha256": "8ab1d08f0dc9fa11e9139012aefe3e14283eccef4654880b234188eb747dab7a",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_HU33', 2)": {
+        "sha256": "8a061f91d58bde083f6fa733a5eef50d9b95a3f5b99ceaefff83f5a73d32311f",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_HU33', 3)": {
+        "sha256": "82472b3ba59f9d0b1ba1e12ea859b748265f8e6d7e4cbafcde259558dfe870e7",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_HU33', 4)": {
+        "sha256": "f3aeb54ec8f0eda48dc135b3146961d7af17b20806a80330b69a28b3561dadc0",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_HU33', 5)": {
+        "sha256": "9db2acd94aa74e12679af28200c1cbe3da770832ae8173b1e3709a878ae77d3a",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_HU33', 6)": {
+        "sha256": "f6e838462ce13a82331263fd59a82cd4ee714f653712f536517b08d5005d4680",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_HU33', 7)": {
+        "sha256": "1458ab15beea11969586409ffd17306444a32dbf4c0df8ddbf60c5881adfe008",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_SC06', 0)": {
+        "sha256": "9c46b44b6095bff91ea83b740cc3682ad03bc0b5a9cf78726b866bb411440bef",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_SC06', 1)": {
+        "sha256": "36128ff2a495023488377a95714a7b897739f679ea0819b1f9596ea83832ba0c",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_SC06', 2)": {
+        "sha256": "38f261a35bd2d1cf37ee17132a3fd7427b5656958acc26f50c2b9d785242bad3",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_SC06', 3)": {
+        "sha256": "b2030e67c2fd38772e5866fb01393b65f2e086bcbb1e29d62f911c421220c95b",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_SC06', 4)": {
+        "sha256": "8e0a2e65ce91998f92bf38f46741c70e20f93cb6bb28ded79e48b556877b6ce2",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_SC06', 5)": {
+        "sha256": "f8441a13921bb9e559fa95ad6ea62f6e26f72e0da25bda7fbae715d6a82d8bd2",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_SC06', 6)": {
+        "sha256": "d6b312210a6cd04d17ddefc8e9c3f060cf97ea6ac34b0eb65704e6ecce64da50",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-10_SC06', 7)": {
+        "sha256": "feca1886f31ccc35f8307fe796ae24ff31965dc7d32180cfc75e6cf8dbd00662",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 0)": {
+        "sha256": "a6221c0cb9fcbf61b16f590fff9f6e810d966869d16a55dbcb4894ed44dc9eb9",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 1)": {
+        "sha256": "bbd8dd3eab2904872bc6e93bc094ec05064ed4901d779d7264b0eb24b868f27d",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 2)": {
+        "sha256": "8252e0798c8800f3d382be487b9d78a1044c2072219445cb49d455de4fc9a355",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 3)": {
+        "sha256": "015913a2124bb8a644c178e42be534786902ecad63f38b00f643d24963ac7fc0",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 4)": {
+        "sha256": "a0150c77dfd2628b3d1d914809111798165c42ab62c66fee10049681cacf48de",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 5)": {
+        "sha256": "717af6ffdb2333a6493a3fc6ab0b7a354bafd2356163d1604736c2f970c87507",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 6)": {
+        "sha256": "a74561068cd52ee77df6798cbc9496509c10e3b8dc55aabfccd4aad2ba55c8dd",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 7)": {
+        "sha256": "c17ee81e7708233348498050207440f07f17d2a28a9390c342e5aa179779eeb9",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 8)": {
+        "sha256": "2eed8d4bdaae85a3a6ff35308778308d74718feeb096a9cfb4bd96985dc414e8",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_HU33', 9)": {
+        "sha256": "3f4b5464a8021622a6d2530217bf89f24c6549df14b642353348f906f1dc7f1e",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 0)": {
+        "sha256": "fb7242131a026ede0690cac1e5e3c53c6293c84b47827c96d2b30875f1a5f3b0",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 1)": {
+        "sha256": "46aec04a0463a7faa53fbe6ef3ebe38ab16c9e2964780d5ede2fcdab6438b7d2",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 2)": {
+        "sha256": "bbc5cedfdba1c3768bba29afccde736837d0fcc32077fd0be803ac956ebcb346",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 3)": {
+        "sha256": "a2dd0935a0d9716473bb7086d7de4b277bc870bff8e20a8c8056cca75a9e80ac",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 4)": {
+        "sha256": "a424bbb5c6c400e93708f569e8371e7951a6c41891498d0dde8bea181a2c2bf8",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 5)": {
+        "sha256": "60b9b457adc460a20f38128ce8ddbb518de1fe9e5b6018111f9bd5cce5054d60",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 6)": {
+        "sha256": "3d4c8834ead75ffd7c268c690c552e989f05347a37b4010d189a3a6169956f17",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 7)": {
+        "sha256": "5f794787788b676ea3c1f3795e16d39d949e7bb1135e6536ecf950c406e4b93b",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 8)": {
+        "sha256": "4c29f3015af992047f2741f729c923eafb86cab740dcd61aa4e0a1fddad04916",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-11_SC06', 9)": {
+        "sha256": "af99bea58f525673db8d6108fe7f9c1f2e2d0fbc275ca2efa5495adc63c27339",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_HU33', 0)": {
+        "sha256": "b8bee56bfbe881118491f4a80a7d9cd463191526ddbbc918fa4e90198efe8828",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_HU33', 1)": {
+        "sha256": "81925e8f4b5ff583853d06b2a867fe2f7c46c959971530f007df364c7d71d82b",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_HU33', 2)": {
+        "sha256": "aff20ecdbc719c8637ac4320bb61c857db70025e7360fc80f0e91698e541c852",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_HU33', 3)": {
+        "sha256": "e865e0cb85fabcac00edf06128060d4c70400cab7804c69487175ce4b90518d9",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_HU33', 4)": {
+        "sha256": "ca357ef6645d5f9b2601b347398a7ab95ab4405bd3ba81d327aaf0dc7d1af5a4",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_HU33', 5)": {
+        "sha256": "94f32cec9a74a504447732919e685b345569edd0b1c7d8d8cd57839e9397166e",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_HU33', 6)": {
+        "sha256": "8127045ac4de1b1ede50f79291778b8fe73a8dc7339e688b437efebfc9cfa71e",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_HU33', 7)": {
+        "sha256": "8f61d1818018b4e4a020e028fd1a1d0c49c1707c9a0120c7bcecac514f0fbcde",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_SC06', 0)": {
+        "sha256": "6dd702fd64cac5ff071f1f3b2785cdff2a4b211875fddbd81a8d008180217a29",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_SC06', 1)": {
+        "sha256": "6b20763e778ccacebfbafcf6d4667cbbe9b503e1499fb81d8b6202339dba4249",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_SC06', 2)": {
+        "sha256": "7160b7a35cf7c897072ed2b5b77c7b51fddb8b9b220aaf9e6e9031f691bccf52",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_SC06', 3)": {
+        "sha256": "57807bb8cda9bfdc1a889e227b228078f0b7c97a998d73ba955a087bbc816859",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_SC06', 4)": {
+        "sha256": "f2e1eb7cb1569170f02e4c3dfb873ecc814665577ce92b5bd30c056afd80576d",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-14_SC06', 5)": {
+        "sha256": "cd73b557adba396e139d8affac884425ada05e263635d3386e41fb78db2d9b8f",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-19_HU33', 0)": {
+        "sha256": "08ec177fd975e6ed06171e110bb9409895f2cead531856168bc141430c701bd5",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-19_HU33', 1)": {
+        "sha256": "242dedfbb54383cda562516ddcdec2e56f8e41f11fb012f6ad8b566c0dc272fc",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-19_HU33', 2)": {
+        "sha256": "bf8e6d79a6767572293ad7ba6d7c50383c93c25890bcf6aff2c4ce97d3231630",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-19_SC06', 0)": {
+        "sha256": "5c39894612bee832735d1cef2131049952f021e0e8fdebab93eee042fede8581",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-19_SC06', 1)": {
+        "sha256": "4147abe4a2504f2797afe68b4e1a35f0a8be56a8fa61d272c2919b052698f68e",
+        "waveform_match": true
+      },
+      "('swd', 'Schubert_D911-19_SC06', 2)": {
+        "sha256": "a3842d8590db7da91ec380e93350f499d0ce182bdd81de04b8badebc3f4adb9e",
+        "waveform_match": true
+      }
+    },
+    "models": {
+      "strict": {
+        "checkpoint_sha256": "b8a59166de923617cf2e3502b0cb77b7c6790095607c17b4e33ef4ff6edaddef",
+        "state_unchanged": true,
+        "recognition": {
+          "0.0": {
+            "guitarset": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 305.41628685578974,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.167070106212519
+                },
+                "majmin": {
+                  "correct_seconds": 258.0377916677415,
+                  "eligible_seconds": 1172.5197923621452,
+                  "excluded_seconds": 655.5529060505531,
+                  "score": 0.2200711607161031
+                },
+                "triads": {
+                  "correct_seconds": 258.0377916677415,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.14115292181889802
+                },
+                "tetrads": {
+                  "correct_seconds": 216.80127107097195,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.11859554628774299
+                }
+              },
+              "quality_tetrads": {
+                "OOV": {
+                  "reference_seconds": 662.5498370787357,
+                  "eligible_seconds": 662.5498370787357,
+                  "correct_seconds": 6.076923076923075
+                },
+                "7": {
+                  "reference_seconds": 57.8437837196624,
+                  "eligible_seconds": 57.8437837196624,
+                  "correct_seconds": 0.0
+                },
+                "X": {
+                  "reference_seconds": 7.800453515116601e-05,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 67.03639943363561,
+                  "eligible_seconds": 67.03639943363561,
+                  "correct_seconds": 0.0
+                },
+                "maj7": {
+                  "reference_seconds": 92.5657236236035,
+                  "eligible_seconds": 92.5657236236035,
+                  "correct_seconds": 0.0
+                },
+                "min6": {
+                  "reference_seconds": 33.9777447329545,
+                  "eligible_seconds": 33.9777447329545,
+                  "correct_seconds": 0.0
+                },
+                "maj6": {
+                  "reference_seconds": 73.8536472183375,
+                  "eligible_seconds": 73.8536472183375,
+                  "correct_seconds": 0.0
+                },
+                "min7": {
+                  "reference_seconds": 89.06372614063025,
+                  "eligible_seconds": 89.06372614063025,
+                  "correct_seconds": 0.0
+                },
+                "maj": {
+                  "reference_seconds": 589.5431767655049,
+                  "eligible_seconds": 589.5431767655049,
+                  "correct_seconds": 168.8002802836384
+                },
+                "dim7": {
+                  "reference_seconds": 4.033613445378151,
+                  "eligible_seconds": 4.033613445378151,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 157.60496824972137,
+                  "eligible_seconds": 157.60496824972137,
+                  "correct_seconds": 41.92406771041059
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.9266825436762864,
+                "under": 0.3812924199847929
+              },
+              "validation_recordings": 60,
+              "validation_crops": 100,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 11.689539028999945,
+              "peak_cuda_bytes": 104878592,
+              "forced_stop_crops": 0,
+              "generated_events": 338,
+              "predicted_X_seconds": 892.3631065759637
+            },
+            "swd": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 499.2399999999999,
+                  "eligible_seconds": 1554.7489795918364,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.3211064979319452
+                },
+                "majmin": {
+                  "correct_seconds": 347.65999999999997,
+                  "eligible_seconds": 1396.1889795918366,
+                  "excluded_seconds": 187.14780045351472,
+                  "score": 0.2490064060680634
+                },
+                "triads": {
+                  "correct_seconds": 347.65999999999997,
+                  "eligible_seconds": 1554.7489795918364,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.223611659865035
+                },
+                "tetrads": {
+                  "correct_seconds": 298.4800000000001,
+                  "eligible_seconds": 1554.7489795918364,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.19197954391220062
+                }
+              },
+              "quality_tetrads": {
+                "X": {
+                  "reference_seconds": 28.58780045351475,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 488.6759183673467,
+                  "eligible_seconds": 488.6759183673467,
+                  "correct_seconds": 94.25999999999999
+                },
+                "maj": {
+                  "reference_seconds": 541.8930612244897,
+                  "eligible_seconds": 541.8930612244897,
+                  "correct_seconds": 160.94000000000005
+                },
+                "7": {
+                  "reference_seconds": 336.26000000000005,
+                  "eligible_seconds": 336.26000000000005,
+                  "correct_seconds": 37.18000000000005
+                },
+                "dim7": {
+                  "reference_seconds": 30.939999999999973,
+                  "eligible_seconds": 30.939999999999973,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 30.62000000000003,
+                  "eligible_seconds": 30.62000000000003,
+                  "correct_seconds": 0.0
+                },
+                "OOV": {
+                  "reference_seconds": 105.27999999999994,
+                  "eligible_seconds": 105.27999999999994,
+                  "correct_seconds": 6.100000000000001
+                },
+                "min7": {
+                  "reference_seconds": 8.700000000000003,
+                  "eligible_seconds": 8.700000000000003,
+                  "correct_seconds": 0.0
+                },
+                "dim": {
+                  "reference_seconds": 6.980000000000004,
+                  "eligible_seconds": 6.980000000000004,
+                  "correct_seconds": 0.0
+                },
+                "aug": {
+                  "reference_seconds": 5.3999999999999915,
+                  "eligible_seconds": 5.3999999999999915,
+                  "correct_seconds": 0.0
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.8385587187837414,
+                "under": 0.49478119288591016
+              },
+              "validation_recordings": 10,
+              "validation_crops": 66,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 9.40249028300002,
+              "peak_cuda_bytes": 104878592,
+              "forced_stop_crops": 0,
+              "generated_events": 505,
+              "predicted_X_seconds": 150.33052154195016
+            }
+          },
+          "0.5": {
+            "guitarset": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 332.7825077399115,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.1820400918567499
+                },
+                "majmin": {
+                  "correct_seconds": 272.4569539691472,
+                  "eligible_seconds": 1172.5197923621452,
+                  "excluded_seconds": 655.5529060505531,
+                  "score": 0.23236874613456077
+                },
+                "triads": {
+                  "correct_seconds": 272.4569539691472,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.14904055283554016
+                },
+                "tetrads": {
+                  "correct_seconds": 224.17442765755027,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.12262884152134924
+                }
+              },
+              "quality_tetrads": {
+                "OOV": {
+                  "reference_seconds": 662.5498370787355,
+                  "eligible_seconds": 662.5498370787355,
+                  "correct_seconds": 6.076923076923075
+                },
+                "7": {
+                  "reference_seconds": 57.8437837196624,
+                  "eligible_seconds": 57.8437837196624,
+                  "correct_seconds": 0.0
+                },
+                "X": {
+                  "reference_seconds": 7.800453515116601e-05,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 67.03639943363558,
+                  "eligible_seconds": 67.03639943363558,
+                  "correct_seconds": 0.0
+                },
+                "maj7": {
+                  "reference_seconds": 92.5657236236035,
+                  "eligible_seconds": 92.5657236236035,
+                  "correct_seconds": 0.0
+                },
+                "min6": {
+                  "reference_seconds": 33.9777447329545,
+                  "eligible_seconds": 33.9777447329545,
+                  "correct_seconds": 0.0
+                },
+                "maj6": {
+                  "reference_seconds": 73.8536472183375,
+                  "eligible_seconds": 73.8536472183375,
+                  "correct_seconds": 0.0
+                },
+                "min7": {
+                  "reference_seconds": 89.06372614063027,
+                  "eligible_seconds": 89.06372614063027,
+                  "correct_seconds": 0.0
+                },
+                "maj": {
+                  "reference_seconds": 589.5431767655049,
+                  "eligible_seconds": 589.5431767655049,
+                  "correct_seconds": 176.17343687021668
+                },
+                "dim7": {
+                  "reference_seconds": 4.033613445378151,
+                  "eligible_seconds": 4.033613445378151,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 157.60496824972137,
+                  "eligible_seconds": 157.60496824972137,
+                  "correct_seconds": 41.92406771041059
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.9156687364718687,
+                "under": 0.4180133058767793
+              },
+              "validation_recordings": 60,
+              "validation_crops": 100,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 7.720735267000009,
+              "peak_cuda_bytes": 104878592,
+              "forced_stop_crops": 0,
+              "generated_events": 376,
+              "predicted_X_seconds": 790.2099092970521
+            },
+            "swd": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 548.14,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.35255852050399894
+                },
+                "majmin": {
+                  "correct_seconds": 384.84000000000003,
+                  "eligible_seconds": 1396.1889795918366,
+                  "excluded_seconds": 187.14780045351472,
+                  "score": 0.2756360389784086
+                },
+                "triads": {
+                  "correct_seconds": 384.84000000000003,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.24752548807012617
+                },
+                "tetrads": {
+                  "correct_seconds": 327.66000000000014,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.21074784695212964
+                }
+              },
+              "quality_tetrads": {
+                "X": {
+                  "reference_seconds": 28.58780045351475,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 488.6759183673467,
+                  "eligible_seconds": 488.6759183673467,
+                  "correct_seconds": 107.54000000000005
+                },
+                "maj": {
+                  "reference_seconds": 541.8930612244897,
+                  "eligible_seconds": 541.8930612244897,
+                  "correct_seconds": 178.78000000000003
+                },
+                "7": {
+                  "reference_seconds": 336.26000000000016,
+                  "eligible_seconds": 336.26000000000016,
+                  "correct_seconds": 33.84000000000005
+                },
+                "dim7": {
+                  "reference_seconds": 30.939999999999973,
+                  "eligible_seconds": 30.939999999999973,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 30.62000000000003,
+                  "eligible_seconds": 30.62000000000003,
+                  "correct_seconds": 0.0
+                },
+                "OOV": {
+                  "reference_seconds": 105.27999999999994,
+                  "eligible_seconds": 105.27999999999994,
+                  "correct_seconds": 7.500000000000007
+                },
+                "min7": {
+                  "reference_seconds": 8.700000000000003,
+                  "eligible_seconds": 8.700000000000003,
+                  "correct_seconds": 0.0
+                },
+                "dim": {
+                  "reference_seconds": 6.980000000000004,
+                  "eligible_seconds": 6.980000000000004,
+                  "correct_seconds": 0.0
+                },
+                "aug": {
+                  "reference_seconds": 5.3999999999999915,
+                  "eligible_seconds": 5.3999999999999915,
+                  "correct_seconds": 0.0
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.8244593294977718,
+                "under": 0.5308316407245343
+              },
+              "validation_recordings": 10,
+              "validation_crops": 66,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 10.44759133499997,
+              "peak_cuda_bytes": 104878592,
+              "forced_stop_crops": 0,
+              "generated_events": 553,
+              "predicted_X_seconds": 100.3791836734694
+            }
+          },
+          "1.0": {
+            "guitarset": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 350.56585686355737,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.19176801454708334
+                },
+                "majmin": {
+                  "correct_seconds": 275.5370671317419,
+                  "eligible_seconds": 1172.5197923621452,
+                  "excluded_seconds": 655.5529060505531,
+                  "score": 0.23499566397650995
+                },
+                "triads": {
+                  "correct_seconds": 275.5370671317419,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.15072544933702978
+                },
+                "tetrads": {
+                  "correct_seconds": 228.98758132918823,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.12526175315620722
+                }
+              },
+              "quality_tetrads": {
+                "OOV": {
+                  "reference_seconds": 662.5498370787355,
+                  "eligible_seconds": 662.5498370787355,
+                  "correct_seconds": 6.076923076923075
+                },
+                "7": {
+                  "reference_seconds": 57.8437837196624,
+                  "eligible_seconds": 57.8437837196624,
+                  "correct_seconds": 0.0
+                },
+                "X": {
+                  "reference_seconds": 7.800453515116601e-05,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 67.03639943363558,
+                  "eligible_seconds": 67.03639943363558,
+                  "correct_seconds": 0.0
+                },
+                "maj7": {
+                  "reference_seconds": 92.5657236236035,
+                  "eligible_seconds": 92.5657236236035,
+                  "correct_seconds": 0.0
+                },
+                "min6": {
+                  "reference_seconds": 33.9777447329545,
+                  "eligible_seconds": 33.9777447329545,
+                  "correct_seconds": 0.0
+                },
+                "maj6": {
+                  "reference_seconds": 73.8536472183375,
+                  "eligible_seconds": 73.8536472183375,
+                  "correct_seconds": 0.0
+                },
+                "min7": {
+                  "reference_seconds": 89.06372614063024,
+                  "eligible_seconds": 89.06372614063024,
+                  "correct_seconds": 0.0
+                },
+                "maj": {
+                  "reference_seconds": 589.543176765505,
+                  "eligible_seconds": 589.543176765505,
+                  "correct_seconds": 180.5716721269362
+                },
+                "dim7": {
+                  "reference_seconds": 4.033613445378151,
+                  "eligible_seconds": 4.033613445378151,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 157.6049682497214,
+                  "eligible_seconds": 157.6049682497214,
+                  "correct_seconds": 42.33898612532901
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.9059012267523369,
+                "under": 0.4582631128812153
+              },
+              "validation_recordings": 60,
+              "validation_crops": 100,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 8.461244368999928,
+              "peak_cuda_bytes": 104878592,
+              "forced_stop_crops": 0,
+              "generated_events": 415,
+              "predicted_X_seconds": 749.7619047619047
+            },
+            "swd": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 539.4,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.34693703426105926
+                },
+                "majmin": {
+                  "correct_seconds": 376.7800000000001,
+                  "eligible_seconds": 1396.1889795918366,
+                  "excluded_seconds": 187.14780045351472,
+                  "score": 0.2698631814943478
+                },
+                "triads": {
+                  "correct_seconds": 376.7800000000001,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.2423413714662253
+                },
+                "tetrads": {
+                  "correct_seconds": 319.7400000000002,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.20565377703861912
+                }
+              },
+              "quality_tetrads": {
+                "X": {
+                  "reference_seconds": 28.58780045351475,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 488.6759183673468,
+                  "eligible_seconds": 488.6759183673468,
+                  "correct_seconds": 101.62000000000006
+                },
+                "maj": {
+                  "reference_seconds": 541.8930612244897,
+                  "eligible_seconds": 541.8930612244897,
+                  "correct_seconds": 178.74000000000012
+                },
+                "7": {
+                  "reference_seconds": 336.26000000000005,
+                  "eligible_seconds": 336.26000000000005,
+                  "correct_seconds": 32.28000000000005
+                },
+                "dim7": {
+                  "reference_seconds": 30.939999999999973,
+                  "eligible_seconds": 30.939999999999973,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 30.62000000000003,
+                  "eligible_seconds": 30.62000000000003,
+                  "correct_seconds": 0.0
+                },
+                "OOV": {
+                  "reference_seconds": 105.27999999999994,
+                  "eligible_seconds": 105.27999999999994,
+                  "correct_seconds": 7.100000000000001
+                },
+                "min7": {
+                  "reference_seconds": 8.700000000000003,
+                  "eligible_seconds": 8.700000000000003,
+                  "correct_seconds": 0.0
+                },
+                "dim": {
+                  "reference_seconds": 6.980000000000004,
+                  "eligible_seconds": 6.980000000000004,
+                  "correct_seconds": 0.0
+                },
+                "aug": {
+                  "reference_seconds": 5.3999999999999915,
+                  "eligible_seconds": 5.3999999999999915,
+                  "correct_seconds": 0.0
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.8160593477834462,
+                "under": 0.5411768813621773
+              },
+              "validation_recordings": 10,
+              "validation_crops": 66,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 11.056793281999944,
+              "peak_cuda_bytes": 104878592,
+              "forced_stop_crops": 0,
+              "generated_events": 580,
+              "predicted_X_seconds": 93.66544217687077
+            }
+          }
+        },
+        "common_strict_stop_probe": {
+          "guitarset": {
+            "0.0": {
+              "continuations": 502,
+              "premature_eos": 231,
+              "terminals": 98,
+              "correct_eos": 92
+            },
+            "0.5": {
+              "continuations": 502,
+              "premature_eos": 190,
+              "terminals": 98,
+              "correct_eos": 87
+            },
+            "1.0": {
+              "continuations": 502,
+              "premature_eos": 147,
+              "terminals": 98,
+              "correct_eos": 87
+            }
+          },
+          "swd": {
+            "0.0": {
+              "continuations": 750,
+              "premature_eos": 339,
+              "terminals": 64,
+              "correct_eos": 60
+            },
+            "0.5": {
+              "continuations": 750,
+              "premature_eos": 315,
+              "terminals": 64,
+              "correct_eos": 57
+            },
+            "1.0": {
+              "continuations": 750,
+              "premature_eos": 277,
+              "terminals": 64,
+              "correct_eos": 53
+            }
+          }
+        }
+      },
+      "backoff": {
+        "checkpoint_sha256": "f0350ecee866c76ac6a460a5df66197a8b4230586aecf9471a17363cccac8b93",
+        "state_unchanged": true,
+        "recognition": {
+          "0.0": {
+            "guitarset": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 545.5556820329783,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.29843217164489305
+                },
+                "majmin": {
+                  "correct_seconds": 401.8570842281376,
+                  "eligible_seconds": 1172.5197923621452,
+                  "excluded_seconds": 655.5529060505531,
+                  "score": 0.34272946763530604
+                },
+                "triads": {
+                  "correct_seconds": 401.8570842281376,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.2198255582091771
+                },
+                "tetrads": {
+                  "correct_seconds": 291.6191691529437,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.15952274865745344
+                }
+              },
+              "quality_tetrads": {
+                "OOV": {
+                  "reference_seconds": 662.5498370787354,
+                  "eligible_seconds": 662.5498370787354,
+                  "correct_seconds": 15.105965463108317
+                },
+                "7": {
+                  "reference_seconds": 57.84378371966241,
+                  "eligible_seconds": 57.84378371966241,
+                  "correct_seconds": 2.222222222222223
+                },
+                "X": {
+                  "reference_seconds": 7.800453515116601e-05,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 67.03639943363561,
+                  "eligible_seconds": 67.03639943363561,
+                  "correct_seconds": 0.0
+                },
+                "maj7": {
+                  "reference_seconds": 92.56572362360353,
+                  "eligible_seconds": 92.56572362360353,
+                  "correct_seconds": 0.0
+                },
+                "min6": {
+                  "reference_seconds": 33.9777447329545,
+                  "eligible_seconds": 33.9777447329545,
+                  "correct_seconds": 0.0
+                },
+                "maj6": {
+                  "reference_seconds": 73.85364721833747,
+                  "eligible_seconds": 73.85364721833747,
+                  "correct_seconds": 0.0
+                },
+                "min7": {
+                  "reference_seconds": 89.06372614063027,
+                  "eligible_seconds": 89.06372614063027,
+                  "correct_seconds": 0.0
+                },
+                "maj": {
+                  "reference_seconds": 589.5431767655051,
+                  "eligible_seconds": 589.5431767655051,
+                  "correct_seconds": 216.36790919846442
+                },
+                "dim7": {
+                  "reference_seconds": 4.033613445378151,
+                  "eligible_seconds": 4.033613445378151,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 157.6049682497214,
+                  "eligible_seconds": 157.6049682497214,
+                  "correct_seconds": 57.9230722691488
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.8679235466539743,
+                "under": 0.5254121639266675
+              },
+              "validation_recordings": 60,
+              "validation_crops": 100,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 9.812641552999935,
+              "peak_cuda_bytes": 105741312,
+              "forced_stop_crops": 0,
+              "generated_events": 489,
+              "predicted_X_seconds": 149.3583446712018
+            },
+            "swd": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 500.8199999999999,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.32212273915206463
+                },
+                "majmin": {
+                  "correct_seconds": 354.68,
+                  "eligible_seconds": 1396.1889795918366,
+                  "excluded_seconds": 187.14780045351472,
+                  "score": 0.25403437871547124
+                },
+                "triads": {
+                  "correct_seconds": 354.68,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.22812685819746478
+                },
+                "tetrads": {
+                  "correct_seconds": 283.5400000000001,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.18237027566626024
+                }
+              },
+              "quality_tetrads": {
+                "X": {
+                  "reference_seconds": 28.58780045351475,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 488.6759183673469,
+                  "eligible_seconds": 488.6759183673469,
+                  "correct_seconds": 70.76000000000002
+                },
+                "maj": {
+                  "reference_seconds": 541.8930612244891,
+                  "eligible_seconds": 541.8930612244891,
+                  "correct_seconds": 172.12000000000012
+                },
+                "7": {
+                  "reference_seconds": 336.2600000000002,
+                  "eligible_seconds": 336.2600000000002,
+                  "correct_seconds": 34.17999999999997
+                },
+                "dim7": {
+                  "reference_seconds": 30.939999999999973,
+                  "eligible_seconds": 30.939999999999973,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 30.62000000000003,
+                  "eligible_seconds": 30.62000000000003,
+                  "correct_seconds": 0.0
+                },
+                "OOV": {
+                  "reference_seconds": 105.27999999999992,
+                  "eligible_seconds": 105.27999999999992,
+                  "correct_seconds": 6.480000000000025
+                },
+                "min7": {
+                  "reference_seconds": 8.700000000000003,
+                  "eligible_seconds": 8.700000000000003,
+                  "correct_seconds": 0.0
+                },
+                "dim": {
+                  "reference_seconds": 6.980000000000004,
+                  "eligible_seconds": 6.980000000000004,
+                  "correct_seconds": 0.0
+                },
+                "aug": {
+                  "reference_seconds": 5.3999999999999915,
+                  "eligible_seconds": 5.3999999999999915,
+                  "correct_seconds": 0.0
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.8196240231600213,
+                "under": 0.5278884892366578
+              },
+              "validation_recordings": 10,
+              "validation_crops": 66,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 9.907643829999984,
+              "peak_cuda_bytes": 105741312,
+              "forced_stop_crops": 0,
+              "generated_events": 528,
+              "predicted_X_seconds": 79.32952380952383
+            }
+          },
+          "0.5": {
+            "guitarset": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 543.4977185647257,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.2973064157830755
+                },
+                "majmin": {
+                  "correct_seconds": 402.90187753007376,
+                  "eligible_seconds": 1172.5197923621452,
+                  "excluded_seconds": 655.5529060505531,
+                  "score": 0.34362053430108175
+                },
+                "triads": {
+                  "correct_seconds": 402.90187753007376,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.22039708545064024
+                },
+                "tetrads": {
+                  "correct_seconds": 295.11294204671657,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.16143392705089865
+                }
+              },
+              "quality_tetrads": {
+                "OOV": {
+                  "reference_seconds": 662.5498370787357,
+                  "eligible_seconds": 662.5498370787357,
+                  "correct_seconds": 15.105965463108317
+                },
+                "7": {
+                  "reference_seconds": 57.84378371966241,
+                  "eligible_seconds": 57.84378371966241,
+                  "correct_seconds": 2.222222222222223
+                },
+                "X": {
+                  "reference_seconds": 7.800453515116601e-05,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 67.03639943363561,
+                  "eligible_seconds": 67.03639943363561,
+                  "correct_seconds": 0.0
+                },
+                "maj7": {
+                  "reference_seconds": 92.56572362360353,
+                  "eligible_seconds": 92.56572362360353,
+                  "correct_seconds": 0.0
+                },
+                "min6": {
+                  "reference_seconds": 33.9777447329545,
+                  "eligible_seconds": 33.9777447329545,
+                  "correct_seconds": 0.0
+                },
+                "maj6": {
+                  "reference_seconds": 73.85364721833747,
+                  "eligible_seconds": 73.85364721833747,
+                  "correct_seconds": 0.0
+                },
+                "min7": {
+                  "reference_seconds": 89.06372614063027,
+                  "eligible_seconds": 89.06372614063027,
+                  "correct_seconds": 0.0
+                },
+                "maj": {
+                  "reference_seconds": 589.5431767655051,
+                  "eligible_seconds": 589.5431767655051,
+                  "correct_seconds": 219.86168209223734
+                },
+                "dim7": {
+                  "reference_seconds": 4.033613445378151,
+                  "eligible_seconds": 4.033613445378151,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 157.6049682497214,
+                  "eligible_seconds": 157.6049682497214,
+                  "correct_seconds": 57.9230722691488
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.8624105969574182,
+                "under": 0.5494553182366858
+              },
+              "validation_recordings": 60,
+              "validation_crops": 100,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 10.336199182999962,
+              "peak_cuda_bytes": 105741312,
+              "forced_stop_crops": 0,
+              "generated_events": 515,
+              "predicted_X_seconds": 157.83154195011335
+            },
+            "swd": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 521.4999999999999,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.3354239217040088
+                },
+                "majmin": {
+                  "correct_seconds": 365.4000000000001,
+                  "eligible_seconds": 1396.1889795918366,
+                  "excluded_seconds": 187.14780045351472,
+                  "score": 0.2617124224163562
+                },
+                "triads": {
+                  "correct_seconds": 365.4000000000001,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.23502186191878213
+                },
+                "tetrads": {
+                  "correct_seconds": 297.1800000000001,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.19114339607286177
+                }
+              },
+              "quality_tetrads": {
+                "X": {
+                  "reference_seconds": 28.58780045351475,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 488.6759183673469,
+                  "eligible_seconds": 488.6759183673469,
+                  "correct_seconds": 78.08000000000007
+                },
+                "maj": {
+                  "reference_seconds": 541.8930612244891,
+                  "eligible_seconds": 541.8930612244891,
+                  "correct_seconds": 173.80000000000013
+                },
+                "7": {
+                  "reference_seconds": 336.2600000000002,
+                  "eligible_seconds": 336.2600000000002,
+                  "correct_seconds": 37.41999999999997
+                },
+                "dim7": {
+                  "reference_seconds": 30.939999999999973,
+                  "eligible_seconds": 30.939999999999973,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 30.62000000000003,
+                  "eligible_seconds": 30.62000000000003,
+                  "correct_seconds": 0.0
+                },
+                "OOV": {
+                  "reference_seconds": 105.27999999999992,
+                  "eligible_seconds": 105.27999999999992,
+                  "correct_seconds": 7.880000000000031
+                },
+                "min7": {
+                  "reference_seconds": 8.700000000000003,
+                  "eligible_seconds": 8.700000000000003,
+                  "correct_seconds": 0.0
+                },
+                "dim": {
+                  "reference_seconds": 6.980000000000004,
+                  "eligible_seconds": 6.980000000000004,
+                  "correct_seconds": 0.0
+                },
+                "aug": {
+                  "reference_seconds": 5.3999999999999915,
+                  "eligible_seconds": 5.3999999999999915,
+                  "correct_seconds": 0.0
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.8058656857632047,
+                "under": 0.5532724368433883
+              },
+              "validation_recordings": 10,
+              "validation_crops": 66,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 10.842446349000056,
+              "peak_cuda_bytes": 105741312,
+              "forced_stop_crops": 0,
+              "generated_events": 567,
+              "predicted_X_seconds": 77.5808616780046
+            }
+          },
+          "1.0": {
+            "guitarset": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 559.3468580694649,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.3059762789645505
+                },
+                "majmin": {
+                  "correct_seconds": 411.6899800734971,
+                  "eligible_seconds": 1172.5197923621452,
+                  "excluded_seconds": 655.5529060505531,
+                  "score": 0.3511155911868329
+                },
+                "triads": {
+                  "correct_seconds": 411.6899800734971,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.22520439039318743
+                },
+                "tetrads": {
+                  "correct_seconds": 316.794234364856,
+                  "eligible_seconds": 1828.0726204081632,
+                  "excluded_seconds": 7.800453515116601e-05,
+                  "score": 0.17329411907833492
+                }
+              },
+              "quality_tetrads": {
+                "OOV": {
+                  "reference_seconds": 662.5498370787354,
+                  "eligible_seconds": 662.5498370787354,
+                  "correct_seconds": 15.105965463108317
+                },
+                "7": {
+                  "reference_seconds": 57.84378371966241,
+                  "eligible_seconds": 57.84378371966241,
+                  "correct_seconds": 2.222222222222223
+                },
+                "X": {
+                  "reference_seconds": 7.800453515116601e-05,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 67.03639943363561,
+                  "eligible_seconds": 67.03639943363561,
+                  "correct_seconds": 0.0
+                },
+                "maj7": {
+                  "reference_seconds": 92.56572362360355,
+                  "eligible_seconds": 92.56572362360355,
+                  "correct_seconds": 0.0
+                },
+                "min6": {
+                  "reference_seconds": 33.9777447329545,
+                  "eligible_seconds": 33.9777447329545,
+                  "correct_seconds": 0.0
+                },
+                "maj6": {
+                  "reference_seconds": 73.85364721833747,
+                  "eligible_seconds": 73.85364721833747,
+                  "correct_seconds": 0.0
+                },
+                "min7": {
+                  "reference_seconds": 89.06372614063024,
+                  "eligible_seconds": 89.06372614063024,
+                  "correct_seconds": 0.0
+                },
+                "maj": {
+                  "reference_seconds": 589.5431767655051,
+                  "eligible_seconds": 589.5431767655051,
+                  "correct_seconds": 245.8903562285586
+                },
+                "dim7": {
+                  "reference_seconds": 4.033613445378151,
+                  "eligible_seconds": 4.033613445378151,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 157.60496824972137,
+                  "eligible_seconds": 157.60496824972137,
+                  "correct_seconds": 53.575690450966945
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.8534457697553048,
+                "under": 0.5772749248957152
+              },
+              "validation_recordings": 60,
+              "validation_crops": 100,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 10.92794276099994,
+              "peak_cuda_bytes": 105741312,
+              "forced_stop_crops": 0,
+              "generated_events": 549,
+              "predicted_X_seconds": 171.7103401360544
+            },
+            "swd": {
+              "metrics": {
+                "root": {
+                  "correct_seconds": 526.8359183673468,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.3388559344838132
+                },
+                "majmin": {
+                  "correct_seconds": 364.795918367347,
+                  "eligible_seconds": 1396.1889795918366,
+                  "excluded_seconds": 187.14780045351472,
+                  "score": 0.261279757754564
+                },
+                "triads": {
+                  "correct_seconds": 364.795918367347,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.23463332226345354
+                },
+                "tetrads": {
+                  "correct_seconds": 295.0359183673471,
+                  "eligible_seconds": 1554.7489795918368,
+                  "excluded_seconds": 28.58780045351475,
+                  "score": 0.1897643428232395
+                }
+              },
+              "quality_tetrads": {
+                "X": {
+                  "reference_seconds": 28.58780045351475,
+                  "eligible_seconds": 0.0,
+                  "correct_seconds": 0.0
+                },
+                "min": {
+                  "reference_seconds": 488.67591836734704,
+                  "eligible_seconds": 488.67591836734704,
+                  "correct_seconds": 77.75591836734702
+                },
+                "maj": {
+                  "reference_seconds": 541.8930612244891,
+                  "eligible_seconds": 541.8930612244891,
+                  "correct_seconds": 170.14000000000007
+                },
+                "7": {
+                  "reference_seconds": 336.2600000000002,
+                  "eligible_seconds": 336.2600000000002,
+                  "correct_seconds": 39.25999999999997
+                },
+                "dim7": {
+                  "reference_seconds": 30.939999999999973,
+                  "eligible_seconds": 30.939999999999973,
+                  "correct_seconds": 0.0
+                },
+                "hdim7": {
+                  "reference_seconds": 30.62000000000003,
+                  "eligible_seconds": 30.62000000000003,
+                  "correct_seconds": 0.0
+                },
+                "OOV": {
+                  "reference_seconds": 105.27999999999992,
+                  "eligible_seconds": 105.27999999999992,
+                  "correct_seconds": 7.880000000000031
+                },
+                "min7": {
+                  "reference_seconds": 8.700000000000003,
+                  "eligible_seconds": 8.700000000000003,
+                  "correct_seconds": 0.0
+                },
+                "dim": {
+                  "reference_seconds": 6.980000000000004,
+                  "eligible_seconds": 6.980000000000004,
+                  "correct_seconds": 0.0
+                },
+                "aug": {
+                  "reference_seconds": 5.3999999999999915,
+                  "eligible_seconds": 5.3999999999999915,
+                  "correct_seconds": 0.0
+                }
+              },
+              "segmentation_duration_weighted": {
+                "over": 0.7982261750035289,
+                "under": 0.5667881968950099
+              },
+              "validation_recordings": 10,
+              "validation_crops": 66,
+              "forced_stops": 0,
+              "protocol": "SOS-only strict greedy; no gold events; stitched full raw-reference timelines. Predicted X remains an error on eligible references. Segmentation is duration-weighted per-song mir_eval over/under after merging identical holds.",
+              "inference_seconds": 11.210001715999965,
+              "peak_cuda_bytes": 105741312,
+              "forced_stop_crops": 0,
+              "generated_events": 598,
+              "predicted_X_seconds": 77.7808616780046
+            }
+          }
+        },
+        "common_strict_stop_probe": {
+          "guitarset": {
+            "0.0": {
+              "continuations": 502,
+              "premature_eos": 190,
+              "terminals": 98,
+              "correct_eos": 91
+            },
+            "0.5": {
+              "continuations": 502,
+              "premature_eos": 160,
+              "terminals": 98,
+              "correct_eos": 91
+            },
+            "1.0": {
+              "continuations": 502,
+              "premature_eos": 131,
+              "terminals": 98,
+              "correct_eos": 86
+            }
+          },
+          "swd": {
+            "0.0": {
+              "continuations": 750,
+              "premature_eos": 326,
+              "terminals": 64,
+              "correct_eos": 60
+            },
+            "0.5": {
+              "continuations": 750,
+              "premature_eos": 297,
+              "terminals": 64,
+              "correct_eos": 57
+            },
+            "1.0": {
+              "continuations": 750,
+              "premature_eos": 270,
+              "terminals": 64,
+              "correct_eos": 50
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No local checkpoint forward or all-prefix logit replay; probability/conditional counts checked for binding and consistency.",
+    "Development sweep with fixed checkpoints and one seed; alpha selection is not independent benchmark evidence."
+  ]
+}

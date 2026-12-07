@@ -46,7 +46,36 @@ Sáu tổ hợp checkpoint/alpha xuất recognition/quality/segmentation theo ra
 
 Chỉ tải **một file** `b17-frozen-eos-screen.zip` vào local `runs/imports/`. ZIP gồm summary, timeline, metric từng bài/quality và manifest hash; không có weights mới vì model input cố định. Xuất mọi setting, không tự promote alpha tốt nhất. Giữ output dở/lỗi hoặc ZIP đã có, không ghi đè.
 
-[Proof local](../../reports/baselines/e-augmentation/eos-screen-setup.json): 200 regression tests qua; ví dụ scripted kiểm control zero, đổi thứ hạng EOS có kiểm soát, geometry chỉ còn EOS, penalty không hợp lệ và token cap có sẵn. Bốn control mẫu model thật khớp chuỗi B16; smoke alpha 0,5/1 dùng cap tám token, chưa phải đánh giá accuracy đầy đủ. Static check notebook/CLI/docs qua. Dựng feature toàn validation, replay zero mọi chuỗi và sweep đầy đủ còn chờ Kaggle.
+[Proof local](../../reports/baselines/e-augmentation/eos-screen-setup.json): 200 regression tests qua; ví dụ scripted kiểm control zero, đổi thứ hạng EOS có kiểm soát, geometry chỉ còn EOS, penalty không hợp lệ và token cap có sẵn. Bốn control mẫu model thật khớp chuỗi B16; smoke alpha 0,5/1 dùng cap tám token, chưa phải đánh giá accuracy đầy đủ. Static check notebook/CLI/docs qua. Tại lúc chuẩn bị còn chờ các bước full đó; kết quả B17 trả về đã được kiểm chứng bên dưới.
 
 
 Khi upload Kaggle Dataset, dùng bản sao có thêm đuôi `.bin` (tên đầy đủ `.zip.bin`) để tránh tự giải nén. B17 nhận cả tên `.zip` và `.zip.bin`; hash nội dung vẫn phải khớp archive gốc. Chọn Dataset riêng tư, không phải Model.
+
+## Kết quả B17 đã kiểm chứng — 8/12/2026
+
+[Audit B17](../../reports/baselines/e-augmentation/b17-result.json) qua CRC/path, manifest/source/input hash, liên kết checkpoint, đủ 166 crop feature và **12 đầu ra recognition chấm lại độc lập**. Đủ **332 chuỗi alpha zero** (166 crop × hai model) khớp hoàn toàn token/forced-stop flag B16. Hash waveform dựng lại khớp toàn bộ crop gốc. Báo cáo xác nhận hai model giữ nguyên state. Lượt import review chưa forward model/replay số học toàn bộ logit local; đã kiểm mẫu số, giới hạn số đếm, số EOS control và tính đơn điệu theo penalty.
+
+Tetrads raw reference (%), giữ đủ mọi setting:
+
+| Checkpoint | Alpha | GuitarSet | SWD | Trung bình đều corpus |
+|---|---:|---:|---:|---:|
+| Strict | 0 | 11,860 | 19,198 | 15,529 |
+| Strict | 0,5 | 12,263 | 21,075 | 16,669 |
+| Strict | 1 | 12,526 | 20,565 | 16,546 |
+| Backoff | 0 | 15,952 | 18,237 | 17,095 |
+| Backoff | 0,5 | 16,143 | 19,114 | 17,629 |
+| Backoff | 1 | 17,329 | 18,976 | 18,153 |
+
+Mỗi penalty dương đều tăng Tetrads so với control zero của chính checkpoint trên cả hai corpus. Strict có mean cao hơn ở alpha 0,5; backoff alpha 1 cao nhất grid theo mean (+1,058 điểm so với backoff zero). Đây là candidate từ development screen, chưa là optimum được xác nhận độc lập, seed mới hoặc bằng chứng penalty càng lớn càng tốt. Strict alpha 0,5 cao nhất SWD; backoff alpha 1 cao nhất GuitarSet, chưa có setting tốt nhất mọi corpus.
+
+### Đánh đổi dừng chuỗi và fragmentation
+
+EOS sớm với strict prefix chung ở alpha 0/0,5/1: strict GuitarSet **231/190/147 trên 502**, SWD **339/315/277 trên 750**; backoff **190/160/131 trên 502** và **326/297/270 trên 750**. EOS đúng ở terminal thật cũng đổi: strict GuitarSet **92/87/87 trên 98**, SWD **60/57/53 trên 64**; backoff GuitarSet **91/91/86 trên 98**, SWD **60/57/50 trên 64**. Giảm dừng sớm đồng thời làm bỏ lỡ một số lần dừng đúng; không đánh giá chỉ một metric.
+
+Với backoff, số event dự đoán trước merge tăng 489→515→549 GuitarSet, 528→567→598 SWD. Undersegmentation score tốt hơn nhưng oversegmentation score xấu hơn: alpha 1 có GuitarSet under 0,525→0,577 / over 0,868→0,853, SWD under 0,528→0,567 / over 0,820→0,798. Cả 12 điều kiện recognition đều **không có crop bị ép dừng do chạm cap**. Nhiều event hơn chưa chứng minh boundary đúng hơn; gold prefix chỉ dùng cho diagnostic conditional, không đưa vào inference tự sinh.
+
+Backoff alpha 1 tăng recall major hoàn chỉnh GuitarSet 36,70→41,71% nhưng giảm minor 36,75→33,99%; dominant-7 giữ 3,84%. SWD dominant-7 tăng 10,16→11,68%. Min7/dim7/hdim7 có support vẫn chưa có thời lượng chord hoàn chỉnh đúng. Thời lượng X dự đoán GuitarSet còn tăng 149,36→171,71 giây dù Tetrads tốt hơn. Đây là phục hồi recognition một phần kèm đánh đổi quality/dừng chuỗi, chưa giải quyết chord hiếm hoặc calibration.
+
+Quyết định: giữ greedy control cùng strict-alpha-0,5 và backoff-alpha-1 như các candidate development có ghi chép; chưa thay baseline lịch sử hoặc promote teacher cuối. Inference cố định cho thấy decoding góp phần vào điểm yếu, nhưng lỗi root/quality/time và mất EOS đúng giới hạn hiệu quả penalty. Không mở grid vô hạn. Hướng thiết kế tiếp nên tách các thành phần lỗi còn lại trước khi quyết định loss stopping-aware hay train model rộng hơn; lượt này chưa train mới/thêm data/student/notebook.
+
+Chạy lại bằng `python tools/verify_eos_screen.py` khi có ZIP B17 và ZIP B16 gốc trong `runs/imports/`. Giữ audit hoàn tất trước khi chạy lại, không dùng Python `-O`.
