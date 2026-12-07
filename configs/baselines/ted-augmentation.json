@@ -1,0 +1,23 @@
+{
+  "protocol": "b6-paired-waveform-augmentation-v1",
+  "mixture_config": "configs/baselines/mixture.json",
+  "seed": 20261119,
+  "conditions": ["cqt_control", "cqt_augmented", "chroma_control", "chroma_augmented"],
+  "corpora": ["guitarset", "swd"],
+  "cache_root": "data/processed/e-augmentation",
+  "tools_root": "runs/external/nnls-billboard",
+  "upstream": "runs/external/ACR_seq2seq",
+  "augmentation": {
+    "method": "frozen_waveform_pitch_and_crop_bank",
+    "semitones": [-2, 0, 2],
+    "crop_grid_seconds": 0.1,
+    "attempts": 16,
+    "fallback": "original admitted crop start; retain sampled pitch",
+    "views_per_training_slot": 1
+  },
+  "split_sha256_lf": {
+    "splits/guitarset-player-v1.csv": "05766ef46700310d94e77539b947ef5c024ab4a90d20853d69afe6a8cb7dcd36",
+    "splits/swd-composition-v1.csv": "f5ec3fd326d708fcd90581a11260c6d9c8378588f6417f76b76dc479bca90558"
+  },
+  "scope": "Four fresh E-only fixed-budget screens on GuitarSet/SWD; strict targets, no Billboard or auxiliary data. One fixed augmented waveform per admitted training slot, not online augmentation or full paper reproduction. Both features share clip context and endpoint/padding policy."
+}

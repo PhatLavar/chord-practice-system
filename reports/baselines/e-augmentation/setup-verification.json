@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-07",
+  "status": "passed locally; full feature preparation and GPU training pending",
+  "plan": {
+    "protocol": "b6-paired-waveform-augmentation-v1",
+    "mixture_config": "configs/baselines/mixture.json",
+    "seed": 20261119,
+    "conditions": [
+      "cqt_control",
+      "cqt_augmented",
+      "chroma_control",
+      "chroma_augmented"
+    ],
+    "corpora": [
+      "guitarset",
+      "swd"
+    ],
+    "cache_root": "data/processed/e-augmentation",
+    "tools_root": "runs/external/nnls-billboard",
+    "upstream": "runs/external/ACR_seq2seq",
+    "augmentation": {
+      "method": "frozen_waveform_pitch_and_crop_bank",
+      "semitones": [
+        -2,
+        0,
+        2
+      ],
+      "crop_grid_seconds": 0.1,
+      "attempts": 16,
+      "fallback": "original admitted crop start; retain sampled pitch",
+      "views_per_training_slot": 1
+    },
+    "split_sha256_lf": {
+      "splits/guitarset-player-v1.csv": "05766ef46700310d94e77539b947ef5c024ab4a90d20853d69afe6a8cb7dcd36",
+      "splits/swd-composition-v1.csv": "f5ec3fd326d708fcd90581a11260c6d9c8378588f6417f76b76dc479bca90558"
+    },
+    "scope": "Four fresh E-only fixed-budget screens on GuitarSet/SWD; strict targets, no Billboard or auxiliary data. One fixed augmented waveform per admitted training slot, not online augmentation or full paper reproduction. Both features share clip context and endpoint/padding policy."
+  },
+  "tests": {
+    "total": 194,
+    "passed": true,
+    "new_recipe_tests": 10,
+    "fresh_snapshot_recipe_tests": 10,
+    "fresh_snapshot_layout_tests": 3,
+    "logs": {
+      "runs/b6-e-augmentation-verified/regression.log": "328a3d9ccc9f536c9d2d4dc2804bd0c9fc91aad32eadc98e25eed0395d0839aa",
+      "runs/b6-e-augmentation-verified/fresh-check.log": "910f9814579b7702cdbd5ecd2abe900a0249d5aca1392461daeb3a3b6d1bf778"
+    }
+  },
+  "smoke": {
+    "cqt_control/profile": {
+      "elapsed_seconds": 1.7919987000059336,
+      "parameter_count": 21377089,
+      "initial_state_sha256": "9af2773ddc946699a4d8f99e0beccb3080d79067942931092f82619be7a6d156",
+      "frontend_backbone_sha256": "f2b70b24c66db061b2d7c0c2d78d0b4306eda5e61b88309ecff6fd20e198cdc0"
+    },
+    "cqt_control/train": {
+      "elapsed_seconds": 8.012854400090873,
+      "parameter_count": 21377089,
+      "initial_state_sha256": "9af2773ddc946699a4d8f99e0beccb3080d79067942931092f82619be7a6d156",
+      "frontend_backbone_sha256": "f2b70b24c66db061b2d7c0c2d78d0b4306eda5e61b88309ecff6fd20e198cdc0"
+    },
+    "cqt_augmented/profile": {
+      "elapsed_seconds": 1.7995686000213027,
+      "parameter_count": 21377089,
+      "initial_state_sha256": "9af2773ddc946699a4d8f99e0beccb3080d79067942931092f82619be7a6d156",
+      "frontend_backbone_sha256": "f2b70b24c66db061b2d7c0c2d78d0b4306eda5e61b88309ecff6fd20e198cdc0"
+    },
+    "cqt_augmented/train": {
+      "elapsed_seconds": 8.28485479997471,
+      "parameter_count": 21377089,
+      "initial_state_sha256": "9af2773ddc946699a4d8f99e0beccb3080d79067942931092f82619be7a6d156",
+      "frontend_backbone_sha256": "f2b70b24c66db061b2d7c0c2d78d0b4306eda5e61b88309ecff6fd20e198cdc0"
+    },
+    "chroma_control/profile": {
+      "elapsed_seconds": 1.6295427000150084,
+      "parameter_count": 21315409,
+      "initial_state_sha256": "5b3d6121e11beae1cb17ce5701ec447087143e94192d14bd3ee4f32b5941451b",
+      "frontend_backbone_sha256": "f2b70b24c66db061b2d7c0c2d78d0b4306eda5e61b88309ecff6fd20e198cdc0"
+    },
+    "chroma_control/train": {
+      "elapsed_seconds": 10.458168599987403,
+      "parameter_count": 21315409,
+      "initial_state_sha256": "5b3d6121e11beae1cb17ce5701ec447087143e94192d14bd3ee4f32b5941451b",
+      "frontend_backbone_sha256": "f2b70b24c66db061b2d7c0c2d78d0b4306eda5e61b88309ecff6fd20e198cdc0"
+    },
+    "chroma_augmented/profile": {
+      "elapsed_seconds": 1.9426161998417228,
+      "parameter_count": 21315409,
+      "initial_state_sha256": "5b3d6121e11beae1cb17ce5701ec447087143e94192d14bd3ee4f32b5941451b",
+      "frontend_backbone_sha256": "f2b70b24c66db061b2d7c0c2d78d0b4306eda5e61b88309ecff6fd20e198cdc0"
+    },
+    "chroma_augmented/train": {
+      "elapsed_seconds": 8.422050799941644,
+      "parameter_count": 21315409,
+      "initial_state_sha256": "5b3d6121e11beae1cb17ce5701ec447087143e94192d14bd3ee4f32b5941451b",
+      "frontend_backbone_sha256": "f2b70b24c66db061b2d7c0c2d78d0b4306eda5e61b88309ecff6fd20e198cdc0"
+    }
+  },
+  "caches": {
+    "guitarset": {
+      "metadata_sha256": "8f80b464bca7d699315d2d5747b45e97b7306df1163a388d928442f512d37bdf",
+      "recordings": 4,
+      "waveform_views": 6,
+      "finite_feature_arrays": 12,
+      "shifts": {
+        "0": 1,
+        "-2": 1
+      }
+    },
+    "swd": {
+      "metadata_sha256": "226f1dc3f00aa9850528f31aab23764d33a44b8f63a48035a5c04bf8d7da3606",
+      "recordings": 4,
+      "waveform_views": 6,
+      "finite_feature_arrays": 12,
+      "shifts": {
+        "0": 1,
+        "-2": 1
+      }
+    }
+  },
+  "scope": "Four actual-waveform full-topology CPU profiles/two-update runs and frozen selected diagnostics. No full GPU training, full feature cache or augmentation benefit is claimed.",
+  "source_state": "Uncommitted B6 worktree atop 1c94260; exact LF source hashes, not the parent Git revision alone, identify local code.",
+  "source_sha256_lf": {
+    "src/acr/data/teacher_recipes.py": "5408e177007e9050b50e7182e3db06921f4a0362c039f1f9c199046a5f0efaa9",
+    "src/acr/experiments/baselines/recipes.py": "79182f35ca2bf51692ed01f608ed9de720982e4a13d4fc9e66c79e918e8faf76",
+    "tests/test_teacher_recipes.py": "3bd2ded0cd41cc7fd78d84d2c90f6399d5cf6ff224702c9db484b72a711b1ec3",
+    "configs/baselines/ted-augmentation.json": "61c54ae4948802bcb9b68505fafe9aed03b1dddf41398350e6119a103e14ffa5",
+    "notebooks/baselines/b14_e_waveform_augmentation.ipynb": "a38965f7c3197e874cbf9157a5660003f974e7454aa4b06cc051c95a7d1ae3c8"
+  },
+  "full_source_plan_sha256": "b1fa36b8ef2299536f23f073520afbdde9f0beb85b68d28af04de313a45625f7",
+  "smoke_summary_sha256": "08a18ae712c1b7d62d2c27825fb886eba56488757dbc71bfd0425bc33c4d8b1a",
+  "static": {
+    "notebooks": 31,
+    "configs": 41,
+    "local_links": 828,
+    "code_cells_compile": true
+  }
+}
