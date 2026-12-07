@@ -52,3 +52,7 @@ These comparisons provide an appropriate basis for a specialized research projec
 | The method outperforms published systems or student KD improves generalization | Not established; no matched external benchmark or student experiment has run |
 
 For the presentation, use separate panels: **published reference results**, **our controlled results**, and **hypothesis/remaining work**. This allows an honest statement of both strengths and deficits without presenting the project as a benchmark competition or treating protocol differences as proof of success.
+
+## Later frozen-E evidence — 7 December 2026
+
+The [b13 diagnostic](../BILLBOARD_MIXTURE_INSTRUCTION.md#frozen-e-diagnosis-and-paper-alignment--7-december-2026) reproduces initial-root/X and premature-continuation failures on the later shared-chroma/additional-Billboard recipe, including train/gold-prefix probes. It also quantifies conservative target versus base-quality differences. This strengthens localization of the current fitted system's failures; it does not show that the published TE-DS architecture fails, that missing pretraining explains the gap to unpretrained TE-DS, or that any proposed recipe change is already effective.

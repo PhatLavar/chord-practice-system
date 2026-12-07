@@ -1,0 +1,637 @@
+{
+  "protocol": "b5-frozen-E-diagnostic-v1",
+  "results_sha256": "7cc19ecadf1f88daccdcba5a3e1e0ff002d065e88441d4afbe8e3c8addcb4534",
+  "checkpoints_sha256": "f97e1e584946350319ca236898ab56265ffbba60f5d71e89c4f53d3b10bcf4d4",
+  "source_sha256_lf": "5e5ecae331003268637bd49fbe524ee949fe00ba85911ea24b83d6aaa7a21004",
+  "selection_policy": "Before inference: first two recording/crop IDs per target-first-class X/N/chord x single/multiple target events x full/tail duration, separately for each corpus and partition. Encodable targets only for conditional probes; full validation population remains unfiltered.",
+  "training": false,
+  "reselection": false,
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "device": "cpu"
+  },
+  "data": {
+    "guitarset": {
+      "local_metadata_sha256": "66382fb45cf25668bbedffd778931ae7357a8a3b5b9a3d5fade26ec4e131baf2",
+      "contract_checks": {
+        "recordings": 300,
+        "event_views": 500,
+        "observed_grid_frames": 91740,
+        "padding_grid_frames": 36760
+      },
+      "partitions": {
+        "train": {
+          "targets": {
+            "crops": 400,
+            "encodable_crops": 394,
+            "excluded_target_crops": 6,
+            "events": 2502,
+            "unknown_events": 506,
+            "no_chord_events": 0,
+            "all_unknown_crops": 40,
+            "first_unknown_crops": 104,
+            "short_crops": 226,
+            "seconds": 7290.052426303855,
+            "unknown_seconds": 2336.580589569161
+          },
+          "raw_duration_by_quality": {
+            "OOV": 2336.0159427075187,
+            "maj7": 286.8984599397015,
+            "maj": 2754.4077551038445,
+            "min7": 300.3887645546799,
+            "min": 870.3517919778199,
+            "min6": 2.891566265060241,
+            "7": 465.6605103706402,
+            "hdim7": 78.87492823462419,
+            "maj6": 87.61301246276545,
+            "sus2": 83.19613199125803,
+            "sus4": 41.95831659749187,
+            "minmaj7": 4.033613445378151
+          },
+          "selected_crops": [
+            {
+              "recording": "00_BN2-131-B_comp",
+              "crop": 0,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "00_BN2-131-B_solo",
+              "crop": 0,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "00_BN1-129-Eb_comp",
+              "crop": 0,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "00_BN1-129-Eb_solo",
+              "crop": 0,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "01_Rock3-148-C_comp",
+              "crop": 0,
+              "stratum": "X/single/full"
+            },
+            {
+              "recording": "01_Rock3-148-C_solo",
+              "crop": 0,
+              "stratum": "X/single/full"
+            },
+            {
+              "recording": "00_Funk2-119-G_comp",
+              "crop": 1,
+              "stratum": "X/single/tail"
+            },
+            {
+              "recording": "00_Funk2-119-G_solo",
+              "crop": 1,
+              "stratum": "X/single/tail"
+            },
+            {
+              "recording": "00_Funk1-97-C_comp",
+              "crop": 0,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "00_Funk1-97-C_solo",
+              "crop": 0,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "00_BN1-147-Gb_comp",
+              "crop": 0,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "00_BN1-147-Gb_solo",
+              "crop": 0,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "00_Funk1-97-C_comp",
+              "crop": 1,
+              "stratum": "chord/single/tail"
+            },
+            {
+              "recording": "00_Funk1-97-C_solo",
+              "crop": 1,
+              "stratum": "chord/single/tail"
+            }
+          ]
+        },
+        "validation": {
+          "targets": {
+            "crops": 100,
+            "encodable_crops": 100,
+            "excluded_target_crops": 0,
+            "events": 602,
+            "unknown_events": 138,
+            "no_chord_events": 0,
+            "all_unknown_crops": 10,
+            "first_unknown_crops": 30,
+            "short_crops": 58,
+            "seconds": 1828.0726984126984,
+            "unknown_seconds": 661.4015873015873
+          },
+          "raw_duration_by_quality": {
+            "OOV": 662.5498824302101,
+            "7": 57.8437837196624,
+            "hdim7": 67.03639943363558,
+            "maj7": 92.56572362360345,
+            "min6": 33.977744732954505,
+            "maj6": 73.85364721833747,
+            "min7": 89.06372614063025,
+            "maj": 589.5431767655051,
+            "dim7": 4.033613445378151,
+            "min": 157.6050009027827
+          },
+          "selected_crops": [
+            {
+              "recording": "05_BN2-131-B_comp",
+              "crop": 0,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "05_BN2-131-B_solo",
+              "crop": 0,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "05_BN1-129-Eb_comp",
+              "crop": 0,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "05_BN1-129-Eb_solo",
+              "crop": 0,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "05_BN1-147-Gb_comp",
+              "crop": 0,
+              "stratum": "X/single/tail"
+            },
+            {
+              "recording": "05_BN1-147-Gb_solo",
+              "crop": 0,
+              "stratum": "X/single/tail"
+            },
+            {
+              "recording": "05_BN3-119-G_comp",
+              "crop": 0,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "05_BN3-119-G_solo",
+              "crop": 0,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "05_BN3-119-G_comp",
+              "crop": 1,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "05_BN3-119-G_solo",
+              "crop": 1,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "05_Funk1-97-C_comp",
+              "crop": 1,
+              "stratum": "chord/single/tail"
+            },
+            {
+              "recording": "05_Funk1-97-C_solo",
+              "crop": 1,
+              "stratum": "chord/single/tail"
+            }
+          ]
+        }
+      }
+    },
+    "swd": {
+      "local_metadata_sha256": "69889a2cd7538f8ab90b536f538a561644f56c5116cf1574957fd956998b48d2",
+      "contract_checks": {
+        "recordings": 48,
+        "event_views": 340,
+        "observed_grid_frames": 81551,
+        "padding_grid_frames": 5829
+      },
+      "partitions": {
+        "train": {
+          "targets": {
+            "crops": 274,
+            "encodable_crops": 260,
+            "excluded_target_crops": 14,
+            "events": 3445,
+            "unknown_events": 313,
+            "no_chord_events": 0,
+            "all_unknown_crops": 4,
+            "first_unknown_crops": 57,
+            "short_crops": 37,
+            "seconds": 6196.006893424037,
+            "unknown_seconds": 612.8591383219956
+          },
+          "raw_duration_by_quality": {
+            "X": 124.44240362811793,
+            "min": 2072.9142857142833,
+            "dim7": 155.66000000000003,
+            "min7": 41.90000000000005,
+            "maj": 2243.213469387746,
+            "hdim7": 188.07999999999998,
+            "7": 1116.66,
+            "OOV": 537.0999999999998,
+            "dim": 17.66000000000002,
+            "aug": 35.10000000000005,
+            "maj7": 2.9800000000000026,
+            "sus4": 3.860000000000001,
+            "maj6": 0.6000000000000014
+          },
+          "selected_crops": [
+            {
+              "recording": "Schubert_D911-01_HU33",
+              "crop": 0,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "Schubert_D911-01_SC06",
+              "crop": 0,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "Schubert_D911-02_HU33",
+              "crop": 3,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "Schubert_D911-04_HU33",
+              "crop": 6,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "Schubert_D911-01_HU33",
+              "crop": 12,
+              "stratum": "X/single/tail"
+            },
+            {
+              "recording": "Schubert_D911-09_HU33",
+              "crop": 5,
+              "stratum": "X/single/tail"
+            },
+            {
+              "recording": "Schubert_D911-01_HU33",
+              "crop": 1,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "Schubert_D911-01_HU33",
+              "crop": 2,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "Schubert_D911-01_SC06",
+              "crop": 12,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "Schubert_D911-02_SC06",
+              "crop": 3,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "Schubert_D911-17_SC06",
+              "crop": 7,
+              "stratum": "chord/single/tail"
+            }
+          ]
+        },
+        "validation": {
+          "targets": {
+            "crops": 66,
+            "encodable_crops": 64,
+            "excluded_target_crops": 2,
+            "events": 814,
+            "unknown_events": 70,
+            "no_chord_events": 0,
+            "all_unknown_crops": 1,
+            "first_unknown_crops": 14,
+            "short_crops": 10,
+            "seconds": 1532.1367800453515,
+            "unknown_seconds": 131.18780045351477
+          },
+          "raw_duration_by_quality": {
+            "X": 28.58780045351475,
+            "min": 488.675918367347,
+            "maj": 541.8930612244899,
+            "7": 336.26000000000005,
+            "dim7": 30.939999999999973,
+            "hdim7": 30.62000000000003,
+            "OOV": 105.27999999999994,
+            "min7": 8.700000000000003,
+            "dim": 6.980000000000004,
+            "aug": 5.3999999999999915
+          },
+          "selected_crops": [
+            {
+              "recording": "Schubert_D911-08_HU33",
+              "crop": 0,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "Schubert_D911-08_SC06",
+              "crop": 0,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "Schubert_D911-14_HU33",
+              "crop": 7,
+              "stratum": "X/single/tail"
+            },
+            {
+              "recording": "Schubert_D911-08_HU33",
+              "crop": 1,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "Schubert_D911-08_HU33",
+              "crop": 2,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "Schubert_D911-08_HU33",
+              "crop": 4,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "Schubert_D911-08_SC06",
+              "crop": 4,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "Schubert_D911-11_SC06",
+              "crop": 9,
+              "stratum": "chord/single/tail"
+            }
+          ]
+        }
+      }
+    },
+    "billboard": {
+      "local_metadata_sha256": "762a4a0aa1d98eeab008e16ae489a28bd38e6259d763a49318a03ad97891ee41",
+      "contract_checks": {
+        "recordings": 477,
+        "event_views": 4261,
+        "observed_grid_frames": 1034968,
+        "padding_grid_frames": 60109
+      },
+      "partitions": {
+        "train": {
+          "targets": {
+            "crops": 3276,
+            "encodable_crops": 2870,
+            "excluded_target_crops": 406,
+            "events": 33241,
+            "unknown_events": 2452,
+            "no_chord_events": 715,
+            "all_unknown_crops": 37,
+            "first_unknown_crops": 309,
+            "short_crops": 89,
+            "seconds": 72378.44902490001,
+            "unknown_seconds": 9078.2
+          },
+          "raw_duration_by_quality": {
+            "N": 3587.666188429622,
+            "min": 10006.795883693345,
+            "maj": 37799.93835570387,
+            "OOV": 9582.884297804667,
+            "sus2": 168.60555155267198,
+            "7": 7617.259189645073,
+            "min7": 6131.077763281618,
+            "hdim7": 134.67651507758342,
+            "maj6": 670.5586561117955,
+            "dim": 148.58738434621762,
+            "X": 109.16058775417966,
+            "sus4": 523.9394071093473,
+            "minmaj7": 26.42376133750006,
+            "maj7": 2441.597323621544,
+            "aug": 36.01113095296246,
+            "min6": 230.88479762013375,
+            "dim7": 25.9454506801251
+          },
+          "selected_crops": [
+            {
+              "recording": "0003",
+              "crop": 0,
+              "stratum": "N/multi/full"
+            },
+            {
+              "recording": "0015",
+              "crop": 0,
+              "stratum": "N/multi/full"
+            },
+            {
+              "recording": "0258",
+              "crop": 10,
+              "stratum": "N/single/full"
+            },
+            {
+              "recording": "0258",
+              "crop": 11,
+              "stratum": "N/single/full"
+            },
+            {
+              "recording": "0134",
+              "crop": 7,
+              "stratum": "N/single/tail"
+            },
+            {
+              "recording": "0288",
+              "crop": 6,
+              "stratum": "N/single/tail"
+            },
+            {
+              "recording": "0006",
+              "crop": 3,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "0006",
+              "crop": 4,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "0190",
+              "crop": 6,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "0528",
+              "crop": 9,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "0015",
+              "crop": 1,
+              "stratum": "X/single/full"
+            },
+            {
+              "recording": "0035",
+              "crop": 1,
+              "stratum": "X/single/full"
+            },
+            {
+              "recording": "0003",
+              "crop": 1,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "0003",
+              "crop": 2,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "0003",
+              "crop": 5,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "0037",
+              "crop": 6,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "0035",
+              "crop": 5,
+              "stratum": "chord/single/full"
+            },
+            {
+              "recording": "0092",
+              "crop": 2,
+              "stratum": "chord/single/full"
+            }
+          ]
+        },
+        "validation": {
+          "targets": {
+            "crops": 985,
+            "encodable_crops": 877,
+            "excluded_target_crops": 108,
+            "events": 10396,
+            "unknown_events": 761,
+            "no_chord_events": 246,
+            "all_unknown_crops": 18,
+            "first_unknown_crops": 78,
+            "short_crops": 30,
+            "seconds": 22053.618253953002,
+            "unknown_seconds": 2566.7000000000003
+          },
+          "raw_duration_by_quality": {
+            "N": 1208.4007961961097,
+            "maj": 11929.889403070772,
+            "min": 3191.190039337038,
+            "maj7": 425.18770116209356,
+            "OOV": 2705.5722064463157,
+            "7": 2084.6127953769756,
+            "min7": 1724.0715756562095,
+            "maj6": 148.01124073135966,
+            "sus4": 340.2477953234423,
+            "dim7": 4.160606576249961,
+            "X": 20.56827179165634,
+            "min6": 14.18300195532916,
+            "aug": 9.883126417500023,
+            "dim": 31.446888038800054,
+            "hdim7": 13.549791950449958,
+            "sus2": 63.770428855325186,
+            "minmaj7": 4.528775510375013
+          },
+          "selected_crops": [
+            {
+              "recording": "0022",
+              "crop": 0,
+              "stratum": "N/multi/full"
+            },
+            {
+              "recording": "0039",
+              "crop": 0,
+              "stratum": "N/multi/full"
+            },
+            {
+              "recording": "0022",
+              "crop": 9,
+              "stratum": "N/single/tail"
+            },
+            {
+              "recording": "0195",
+              "crop": 10,
+              "stratum": "N/single/tail"
+            },
+            {
+              "recording": "0022",
+              "crop": 6,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "0040",
+              "crop": 7,
+              "stratum": "X/multi/full"
+            },
+            {
+              "recording": "0412",
+              "crop": 8,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "0803",
+              "crop": 8,
+              "stratum": "X/multi/tail"
+            },
+            {
+              "recording": "0382",
+              "crop": 9,
+              "stratum": "X/single/full"
+            },
+            {
+              "recording": "0567",
+              "crop": 5,
+              "stratum": "X/single/full"
+            },
+            {
+              "recording": "0022",
+              "crop": 1,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "0022",
+              "crop": 2,
+              "stratum": "chord/multi/full"
+            },
+            {
+              "recording": "0044",
+              "crop": 11,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "0055",
+              "crop": 9,
+              "stratum": "chord/multi/tail"
+            },
+            {
+              "recording": "0040",
+              "crop": 5,
+              "stratum": "chord/single/full"
+            },
+            {
+              "recording": "0044",
+              "crop": 8,
+              "stratum": "chord/single/full"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

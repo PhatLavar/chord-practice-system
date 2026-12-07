@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "tool_sha256_lf": "5e5ecae331003268637bd49fbe524ee949fe00ba85911ea24b83d6aaa7a21004",
+  "recordings": 825,
+  "event_views": 5101,
+  "frozen_crop_decodes": 158,
+  "validation_saved_sequence_mismatches": 0,
+  "checkpoints_unchanged": true,
+  "training": false,
+  "reselection": false,
+  "focused_checks": [
+    "selection stable under reordered input; one per predeclared target stratum",
+    "mapped target-known X error retained rather than ignored",
+    "fully unobserved interval becomes explicit X"
+  ],
+  "existing_tests": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -p test_ted_unknown.py",
+    "tests": 6,
+    "passed": true
+  },
+  "evidence": {
+    "diagnosis.json": "115d844a6f3f2920675dd10dc4109452456dddf9536c8aa3a4f617c4da7f1042",
+    "plan.json": "5a50754b04490b8e33a983e8e50211b2540516413568d8e94a05bc469d5c3f16",
+    "target-policy.json": "bc9b72058031cb7ad040d672a97aa66f2b5596f1795e0d937d6356911d236764"
+  }
+}

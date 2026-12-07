@@ -106,3 +106,46 @@ Chấm lại artifact bằng `python tools/verify_billboard_mixture.py --output 
 ### Quyết định sau screen
 
 Giữ F control hai corpus mới làm mốc cho GuitarSet/SWD. Lưu candidate +Billboard như kết quả theo corpus có bằng chứng, chưa thay thế đồng loạt. E cần diagnostic có giới hạn về phân bố target/X trên train, loss và free-running trước khi mở rộng corpus/seed hoặc chốt teacher. Đây là giả thuyết cần kiểm tra, chưa kết luận bug implementation. Nếu sau này giữ nguyên lượng mẫu corpus cũ khi thêm Billboard, cần thêm đối chứng cùng compute tăng thêm. Lượt review này chưa bắt đầu run mới, architecture mới, đơn giản hóa label, promote teacher, student hoặc KD.
+
+## Chẩn đoán E cố định và đối chiếu paper — 7/12/2026
+
+Nguồn đúng là [Kim và Park, arXiv:2604.24386v1](https://arxiv.org/html/2604.24386v1). Table 2 ghi Tetrads **TE-DS 72,0%**, bản pretrain encoder pTE-DS **73,2%**, trung bình five-fold trên 471 bài pop. TE-DS không pretrain vốn đã tốt; không thể dùng riêng việc thiếu pretraining để giải thích khoảng cách lớn của project. E vẫn là Transformer encoder–decoder/SPLIT từ code tác giả. Vocabulary 289 có N/X đúng mô tả paper; template public pinned chỉ có 288 token nên cần binding X đã ghi rõ.
+
+[Template tác giả](https://github.com/KimLeekyung/ACR_seq2seq/blob/96f5d8c15eacff7da7f24eff61252393f205e5d6/full_train/hparams.yaml) và [loader label](https://github.com/KimLeekyung/ACR_seq2seq/blob/96f5d8c15eacff7da7f24eff61252393f205e5d6/full_train/dataset.py) là cơ sở implementation, chưa chứng minh công bố đủ mọi setting benchmark. B13 khác ở CQT 144 bin thành NNLS 24D, bỏ pitch/random-crop augmentation, dùng fixed updates/mốc LR thay epoch/plateau, và giữ pitch-set nghiêm ngặt thay rút gọn base quality. Grammar project cũng nghiêm hơn về time đầu, time tăng và cặp N/X. Paper với template public không khớp mọi trường, ví dụ cờ log-scaling. Load đúng class model chưa đồng nghĩa tái lập đầy đủ paper.
+
+### Đã chạy gì, không train thêm
+
+[Báo cáo diagnostic](../../reports/baselines/billboard-mixture/e-diagnostic/diagnosis.json), [plan mẫu cố định](../../reports/baselines/billboard-mixture/e-diagnostic/plan.json), [phân tích target policy](../../reports/baselines/billboard-mixture/e-diagnostic/target-policy.json) và [verification](../../reports/baselines/billboard-mixture/e-diagnostic/verification.json) lưu bằng chứng. [Lệnh diagnostic](../../tools/diagnose_billboard_ted.py) dùng lại helper `ted_unknown` đã có test. Đủ 825 cache native và **5.101** feature view crop raw qua hash archive, identity reference/index, 24D finite/không âm, hop, frame-label lookup, dựng lại crop và miền zero-padding. Số này gồm cả train crop target-invalid, khác 4.675 view train-eligible/all-validation ở setup. Đây là contract check, chưa chứng nhận acoustic alignment thật của Billboard chỉ có feature.
+
+Trước inference, lấy hai recording/crop ID đầu mỗi nhóm: target đầu X/N/chord × một/nhiều event × full/tail, riêng từng corpus/partition. Có **79 crop mỗi checkpoint, 158 lượt decode**: G train/validation 14/12, S 11/8, B 18/16. Mẫu chủ động phủ các nhóm lỗi, không phải ước lượng population theo tỷ trọng thật. Hai checkpoint giữ nguyên hash/state; không optimizer, train, fit normalization hoặc chọn lại checkpoint. Mọi chuỗi validation được chọn đều khớp output GPU đã lưu. Sáu test diagnostic có sẵn và ba focused check về chọn mẫu/lỗi X/tail đều qua. Probe causal-prefix/PAD đuôi qua: max sai lệch prefix 5,72e-6; PAD đuôi 2,86e-6, ngưỡng 1e-4. Các probe chưa thấy lộ token tương lai hoặc PAD đuôi làm đổi prediction trước đó.
+
+### Target policy góp phần nhưng chưa giải thích hết
+
+Trong target quantized encode được cho CE, thời lượng X là G **32,05% train / 36,18% validation**, S 9,89/8,56%, B 12,54/11,64%. Denominator này loại target-invalid nên không thay thế số raw duration toàn bộ. Trên toàn annotated duration GuitarSet validation, target unknown nghiêm ngặt chiếm **36,24%**; **91,77% của phần unknown đó** có base quality nằm trong 14 lớp nếu bỏ additions/omissions. Ví dụ `D:maj6(2,*5)/1`, `C:7(*5)/1`. Loader tác giả lấy base quality bằng `split(..., reduce_extended_chords=True)`; mapper project giữ thêm/bớt nốt nên có thể gán X và root đặc biệt dù root raw vẫn biết. Đây là khác task đã khai báo, chưa phải parser bug. Thống kê base-quality này chưa mô phỏng đầy đủ loader tác giả.
+
+Một phép dựng lại không model: phát mapped label trên đúng interval gốc, chưa quantization. Tetrads reconstruction đạt G **63,76%**, S 91,50%, B 86,18%. Nó chỉ minh họa lệch mục tiêu train/evaluation, **không phải giới hạn lý thuyết architecture**, điểm tái lập paper hoặc recognition đã học. E thật còn thấp hơn nhiều; không thể giải thích hết bằng label nghiêm ngặt. Đổi mapper phải thành điều kiện thí nghiệm mới công khai, không phải âm thầm sửa nhãn.
+
+### Lỗi có trước feedback tự hồi quy và vẫn còn với gold history
+
+Đủ 100 crop GuitarSet validation encode được. Trong 70 crop target đầu là chord có root biết rõ, E control chọn root đặc biệt/X ngay đầu ở **42**, candidate ở **55**. Prefix lúc đó chỉ `[SOS, time=0]`; chưa có chord dự đoán trước để gây feedback lỗi. Mẫu validation cố định có 5/6 trường hợp known-first bị candidate chọn special root; teacher forcing và free-running khớp first-root. Đây là lỗi phân loại input/root ban đầu đã được định vị, chưa xác định nguyên nhân học cuối cùng.
+
+Ngay khi cung cấp prefix đúng, các vị trí gold cần tiếp tục vẫn bị chọn EOS như sau. Gold-prefix là diagnostic, không phải inference thực tế hoặc confidence đã calibrate.
+
+| Corpus / partition | Crop mẫu | EOS sớm control | EOS sớm candidate | Accuracy exact next-time candidate |
+|---|---:|---:|---:|---:|
+| GuitarSet train | 14 | 23/42 | 38/42 | 0,00% |
+| GuitarSet validation | 12 | 16/28 | 21/28 | 3,57% |
+| SWD train | 11 | 48/114 | 82/114 | 3,51% |
+| SWD validation | 8 | 77/115 | 91/115 | 0,87% |
+| Billboard train | 18 | 18/56 | 35/56 | 0,00% |
+| Billboard validation | 16 | 23/51 | 35/51 | 1,96% |
+
+Candidate GuitarSet train chọn EOS top-1 ở 38/42 vị trí cần tiếp tục, nhưng tổng probability của các time tiếp theo vẫn lớn hơn EOS ở 37/42; mean probability EOS sau mask chỉ 0,223. Xác suất rải trên nhiều time bin có thể làm một token EOS thắng argmax dù tổng stop mass chưa lớn. Đây là cơ chế lỗi của phân bố time/EOS đã học kết hợp greedy, chưa chứng minh greedy trong paper vốn sai. Time CE mẫu cao: 4,876 train/4,981 validation; token time=0 đầu vốn dễ. Accuracy quality nhận **gold root**, không thể xem là accuracy quality/chord khi tự sinh. Lỗi có cả trên train/gold history, nên riêng exposure bias hoặc domain shift validation chưa đủ giải thích.
+
+Lỗi population còn xuất hiện ở input full: candidate phát một X event trên 27/42 crop GuitarSet full và 52/58 tail, so với control 6/42 và 37/58. Architecture tác giả không nhận source-padding attention mask; tail có thể là một yếu tố, nhưng lỗi full crop bác bỏ giải thích chỉ do tail. PAD decoder xử lý đúng không chứng minh audio padding vô hại với quá trình học.
+
+### Quyết định và câu hỏi nguyên nhân còn lại
+
+Các cơ chế này phù hợp [diagnostic E ở B3 trước đây](TE_DS_MIXTURE_UNKNOWN_DIAGNOSTIC.md), nay lặp lại sau đổi frontend và thêm Billboard; không phải bug implementation mới được tìm ra. Test/micro-fit qua chỉ chứng minh chạy được, chưa chứng minh học đủ full source. Chưa có bằng chứng thêm data, đổi tiêu chí chọn validation hoặc tăng LR chung sẽ sửa được; giữ các đối chứng âm trước đó.
+
+Giữ nguyên weights/kết quả B13. Thiết kế tiếp theo nên là **đối chứng recipe E gần nguồn gốc hơn**, dựa preprocessing/augmentation tác giả, khai báo riêng điều kiện label policy nếu thử rút gọn. Trước tiên định nghĩa task đang tái lập, giữ raw-reference evaluation cũ bên cạnh diagnostic target-view mới. Tách thay đổi target, augmentation và budget để không gom thành một cải thiện architecture giả. Chưa xác nhận được biện pháp chữa hiệu quả; lượt này không chạy architecture mới/student hoặc benchmark paper. Muốn so trực tiếp cần tương thích audio, nhãn, split, train/inference, không chỉ tên model.
