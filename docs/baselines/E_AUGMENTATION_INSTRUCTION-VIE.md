@@ -4,7 +4,7 @@
 
 ## Mục tiêu và phạm vi
 
-Kiểm tra một gói pitch/random-crop augmentation có cải thiện TE-DS không, và lợi ích có giữ được khi đổi CQT sang chroma không. Đây là bước sau [diagnostic E ở B5](BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#chẩn-đoán-e-cố-định-và-đối-chiếu-paper--7122026). Chưa có kết quả train GPU đầy đủ.
+Kiểm tra một gói pitch/random-crop augmentation có cải thiện TE-DS không, và lợi ích có giữ được khi đổi CQT sang chroma không. Đây là bước sau [diagnostic E ở B5](BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#chẩn-đoán-e-cố-định-và-đối-chiếu-paper--7122026). Kết quả GPU đã được kiểm chứng bên dưới; chưa chọn gói augmentation này làm cải tiến chung cho E.
 
 | Điều kiện | Input E | View train |
 |---|---|---|
@@ -57,10 +57,57 @@ Sau mỗi điều kiện, load selected weights trên CPU, chạy helper gold-pr
 
 ZIP results có timeline selected/terminal, history, diagnostic phase/EOS, exposure, reference gốc, transform/index và snapshot source/config. ZIP checkpoint có bốn selected weights full. Không xuất raw audio, feature arrays, source/binary ngoài hoặc terminal/smoke weights.
 
-Bằng chứng local được tách khỏi GPU còn chờ. SECD/isolated guitar vẫn ở [kế hoạch F phụ trợ](F_AUXILIARY_DATA_PLAN-VIE.md).
+Bằng chứng local được tách khỏi kết quả GPU bên dưới. SECD/isolated guitar vẫn ở [kế hoạch F phụ trợ](F_AUXILIARY_DATA_PLAN-VIE.md).
 
 ## Kiểm chứng local trước lượt GPU
 
 [Setup verification](../../reports/baselines/e-augmentation/setup-verification.json) ghi **194 regression tests qua**, gồm mười test mới về recipe/identity/miền smoke/cache/export. Snapshot chỉ có tracked files cộng patch, chưa có runs/raw/cache bị ignore, qua mười test recipe và ba test cấu trúc. Audio thật tạo hai smoke cache đầy đủ: tám recording, mười hai waveform view ghép cặp và 24 array CQT/NNLS finite. Bốn CPU profile/model hai update chạy đủ topology; khởi tạo/backbone ghép cặp, validation gốc, stream lấy slot, source exposure, reload selected và diagnostic phase cố định đều qua. Accuracy smoke không phải kết quả hiệu năng.
 
-[Plan toàn nguồn/transform](../../reports/baselines/e-augmentation/full-source-plan.json) kiểm tra 300/48 recording, 394/260 slot train nhận được và 100/66 crop validation raw (100/64 có CE). Đủ 654 slot augment có geometry waveform/target hợp lệ; plan này không cần fallback. **Full feature cache ghép cặp sẽ trích trên Kaggle**, cùng full GPU train/export. Chưa có accuracy full local hoặc số đo VRAM GPU đầy đủ.
+[Plan toàn nguồn/transform](../../reports/baselines/e-augmentation/full-source-plan.json) kiểm tra 300/48 recording, 394/260 slot train nhận được và 100/66 crop validation raw (100/64 có CE). Đủ 654 slot augment có geometry waveform/target hợp lệ; plan này không cần fallback. Sau bước chuẩn bị local, full feature cache và train GPU đã chạy trên Kaggle; proof local trước đó không xác nhận accuracy full hoặc VRAM GPU.
+
+## Kết quả b14 đã kiểm chứng — 7/12/2026
+
+Hai ZIP chạy revision `17605f0ba1b7c5e492f8f3bd6e42a26a37a4e1cf`. [Artifact audit](../../reports/baselines/e-augmentation/result-verification.json) qua kiểm tra path/CRC/manifest/source/config, dựng lại toàn bộ target control/augment và lịch lấy mẫu, xác nhận bốn selected checkpoint. Chấm lại độc lập đủ **32 đầu ra smoke/full × selected/terminal × corpus**, gồm đoạn X, mẫu số raw reference và segmentation. ZIP chủ động không chứa feature array nên hash metadata không chứng minh đã dựng lại số học mọi array.
+
+Cả bốn lượt đủ 1.800 updates; token CE thấp nhất đầu tiên đều ở update 1.800, nên selected và terminal cùng state/kết quả. Đây là chạm ngân sách, không phải early stopping hoặc bằng chứng đã hội tụ. Mỗi lượt train mất 736,98–745,50 giây, tổng 49,37 phút; peak CUDA allocated memory 668.742.656–671.669.760 byte. Prep/profile/diagnostic cần thêm thời gian.
+
+Tetrads theo thời lượng raw reference, đơn vị %; delta là augmented trừ control mới tương ứng, đơn vị điểm phần trăm:
+
+| Input | Corpus | Control | Augmented | Delta |
+|---|---|---:|---:|---:|
+| CQT | GuitarSet | 8,629 | 8,094 | −0,535 |
+| CQT | SWD | 16,925 | 16,942 | +0,016 |
+| Chroma | GuitarSet | 11,826 | 8,338 | −3,488 |
+| Chroma | SWD | 20,594 | 23,474 | +2,881 |
+
+Delta trung bình đều hai corpus là −0,260 điểm với CQT và −0,304 với chroma; không gộp số giây hai corpus. Token CE trung bình đều nguồn xấu hơn: CQT 2,3963→2,5732; chroma 2,3749→2,5679. Trong seed này chroma cao hơn CQT ở cả hai corpus và cả hai bank, nhưng không thể thay đối chứng bằng lượt whole-record cũ hoặc kết luận chroma luôn tốt hơn.
+
+### E vẫn còn vấn đề gì?
+
+Target development encode được giữ nguyên ở cả bốn lượt. EOS sớm bên dưới được đo với **gold prefix**, trên cùng 502/750 vị trí GuitarSet/SWD mà target còn event tiếp theo. Nghĩa là model chọn kết thúc chuỗi dù theo reference cần tiếp tục; đây không phải số crop tự sinh bị lỗi.
+
+| Điều kiện | EOS GuitarSet | EOS SWD | Thời lượng X GuitarSet | Thời lượng X SWD |
+|---|---:|---:|---:|---:|
+| CQT control | 292/502 | 332/750 | 72,52% | 2,84% |
+| CQT augmented | 372/502 | 375/750 | 69,27% | 1,23% |
+| Chroma control | 227/502 | 338/750 | 49,72% | 8,17% |
+| Chroma augmented | 300/502 | 437/750 | 56,11% | 3,55% |
+
+Augmentation tăng EOS sớm ở cả hai corpus và hai representation. Với chroma, crop GuitarSet chỉ sinh một X tăng 38/100→51/100; recall minor hoàn chỉnh giảm 26,37%→2,84%. SWD nhận major/minor tốt hơn nhưng recall dominant-7 giảm 10,55%→6,26%. Các quality phức tạp có support như min7/dim7/hdim7 vẫn chưa có thời lượng chord hoàn chỉnh đúng. SWD tăng Tetrads là lợi ích cục bộ có đánh đổi, chưa giải quyết continuation/chord hiếm. Weights diagnostic giữ nguyên; audit kiểm tra liên kết và số đếm, chưa replay số học toàn bộ probability gold-prefix.
+
+### Exposure, replay và quyết định
+
+Mỗi nguồn cung cấp đúng 28.800 example mỗi điều kiện, cùng lịch slot logic và khởi tạo ghép cặp. Recrop đổi số supervised token thực tế: GuitarSet 578.175→603.576, SWD 1.168.644→1.188.627. Có 654 slot augment, không fallback; 232/207 view GuitarSet/SWD có pitch khác zero. Đây là so sánh cả gói đã định, chưa tách pitch hoặc cân bằng token exposure.
+
+[Replay CPU với selected checkpoint](../../reports/baselines/e-augmentation/selected-sample-replay.json) dựng lại recording validation đầu theo thứ tự ID mỗi corpus, cùng một waveform train pitch khác zero mỗi corpus. **24/24 chuỗi validation** (sáu crop mỗi checkpoint) khớp hoàn toàn token/stop flag xuất từ GPU. Hash waveform validation GuitarSet khớp; năm waveform SWD và hai waveform train pitch-shift có byte hash khác giữa runtime. Archive nguồn đúng hash, nhưng chưa xác nhận resample/pitch giống từng byte. Replay mẫu không thay cho forward toàn corpus hoặc kiểm chứng toàn bộ probability.
+
+Giữ **chroma control mới** làm tham chiếu B6 của E, lưu đủ bốn điều kiện và lợi ích augmented riêng trên SWD. Chưa promote augmentation chung hoặc chạy tiếp seed/data sweep nguyên cấu hình. Một seed, development đã dùng nhiều lần, range pitch hẹp, backend librosa và một view cố định giới hạn kết luận: chưa bác bỏ augmentation online, toàn recipe tác giả hoặc pitch/crop riêng. Hướng đối chứng giới hạn tiếp theo nên khai báo rõ target/base-quality policy gần paper, vẫn chấm detailed raw reference. Đây mới là đề xuất, chưa sửa nhãn hoặc chạy mới. Data phụ trợ F và student/KD vẫn để sau.
+
+Chạy lại audit và replay mẫu từ root, giữ ZIP gốc trong `runs/imports/`:
+
+```console
+python tools/verify_teacher_recipes.py
+python tools/verify_teacher_recipes.py --phase replay
+```
+
+Replay cần source E/tool NNLS pinned và archive audio gốc. Trên Windows, WSL phải đọc được file audio tạm. Output/work replay đã hoàn tất được bảo vệ khỏi ghi đè; giữ lại trước lượt kiểm tra mới. Audit dùng assertion, không chạy Python với `-O`.

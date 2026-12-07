@@ -1,0 +1,99 @@
+{
+  "scope": "Selected frozen E checkpoints; lexicographically first validation recording per corpus, all its crops. No optimizer, normalization fit or reselection.",
+  "sample_policy": "Chosen from IDs before inference, independent of correctness.",
+  "results_sha256": "4d858f42f3696151668809de3f61f27a6d7fc2c72b973b9528894d0e065c5715",
+  "checkpoints_sha256": "3e5cfa265ca6ac7c998d89216334747fcf0785328b183468e6a214b04899ea50",
+  "samples": {
+    "cqt_control/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "crops": 1,
+      "changed_sequences": 0,
+      "elapsed_seconds": 0.2842485001310706
+    },
+    "cqt_control/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "crops": 5,
+      "changed_sequences": 0,
+      "elapsed_seconds": 8.816810599993914
+    },
+    "cqt_augmented/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "crops": 1,
+      "changed_sequences": 0,
+      "elapsed_seconds": 0.3454739998560399
+    },
+    "cqt_augmented/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "crops": 5,
+      "changed_sequences": 0,
+      "elapsed_seconds": 14.070486000040546
+    },
+    "chroma_control/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "crops": 1,
+      "changed_sequences": 0,
+      "elapsed_seconds": 0.707359200110659
+    },
+    "chroma_control/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "crops": 5,
+      "changed_sequences": 0,
+      "elapsed_seconds": 14.439080599928275
+    },
+    "chroma_augmented/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "crops": 1,
+      "changed_sequences": 0,
+      "elapsed_seconds": 1.9009233999531716
+    },
+    "chroma_augmented/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "crops": 5,
+      "changed_sequences": 0,
+      "elapsed_seconds": 9.119172099977732
+    }
+  },
+  "features": {
+    "guitarset/05_BN1-129-Eb_comp/0": {
+      "waveform_hash_matches": true
+    },
+    "swd/Schubert_D911-08_HU33/0": {
+      "waveform_hash_matches": false
+    },
+    "swd/Schubert_D911-08_HU33/1": {
+      "waveform_hash_matches": false
+    },
+    "swd/Schubert_D911-08_HU33/2": {
+      "waveform_hash_matches": false
+    },
+    "swd/Schubert_D911-08_HU33/3": {
+      "waveform_hash_matches": false
+    },
+    "swd/Schubert_D911-08_HU33/4": {
+      "waveform_hash_matches": false
+    }
+  },
+  "augmentation_checks": {
+    "guitarset": {
+      "recording": "00_BN1-129-Eb_solo",
+      "crop": 0,
+      "semitones": -2,
+      "waveform_hash_matches": false
+    },
+    "swd": {
+      "recording": "Schubert_D911-01_HU33",
+      "crop": 1,
+      "semitones": -2,
+      "waveform_hash_matches": false
+    }
+  },
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "all_sequences_match": true,
+  "limitations": [
+    "Sample replay is not complete-corpus forward or teacher-forced probability verification.",
+    "Runtime/library differences may affect waveform or feature bytes; hash comparisons and sequence deviations are explicit."
+  ]
+}

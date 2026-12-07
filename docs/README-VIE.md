@@ -1,6 +1,6 @@
 # Chord Practice System
 
-Notebook Kaggle tiếp theo là [b14: waveform augmentation riêng cho E](../notebooks/baselines/b14_e_waveform_augmentation.ipynb), kèm [hướng dẫn](baselines/E_AUGMENTATION_INSTRUCTION-VIE.md): bốn điều kiện CQT/chroma × control/augment trên GuitarSet/SWD, một seed và fixed updates. Giữ kết quả/diagnostic E của B5; lượt này chưa thêm Billboard, data phụ trợ hoặc student. Chưa có kết quả GPU đầy đủ.
+[Kết quả b14 waveform augmentation riêng cho E](baselines/E_AUGMENTATION_INSTRUCTION-VIE.md#kết-quả-b14-đã-kiểm-chứng--7122026) đã được kiểm chứng: bốn điều kiện CQT/chroma × control/augment trên GuitarSet/SWD, một seed và fixed updates. Chroma augment đổi Tetrads −3,49/+2,88 điểm trên GuitarSet/SWD; EOS sớm tăng ở cả hai representation. Giữ chroma control mới làm tham chiếu B6; chưa promote augmentation chung, thêm data phụ trợ hoặc chạy student. Chấm lại độc lập đủ 32 đầu ra và replay khớp 24 chuỗi mẫu selected checkpoint; tài liệu ghi rõ giới hạn byte hash audio.
 
 [B4 xác nhận frontend đã kiểm chứng](baselines/FRONTEND_REPEAT_INSTRUCTION-VIE.md#kết-quả-gpu-đã-kiểm-chứng--7122026), chạy bằng [b12](../notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb), kết hợp seed lịch sử 20261119 với hai seed mới. Mean Tetrads selected của F tăng +2,70/+6,36 điểm trên GuitarSet/SWD, tăng 3/3 seed ở mỗi corpus. E tăng mean +1,64/+0,99 điểm nhưng chỉ tăng ở 2/3 seed mỗi corpus và còn yếu. Đây là kết quả mixture trên development validation đã dùng nhiều lần; chưa thêm corpus hay làm student.
 

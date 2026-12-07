@@ -4,7 +4,7 @@
 
 ## Question and frozen scope
 
-Does a bounded waveform pitch/random-crop augmentation package improve the fitted TE-DS teacher, and does that benefit survive a CQT-to-chroma input change? This follows [B5's frozen E diagnosis](BILLBOARD_MIXTURE_INSTRUCTION.md#frozen-e-diagnosis-and-paper-alignment--7-december-2026). It is not a new architecture, label policy, source corpus or student study. Full Kaggle GPU results are pending.
+Does a bounded waveform pitch/random-crop augmentation package improve the fitted TE-DS teacher, and does that benefit survive a CQT-to-chroma input change? This follows [B5's frozen E diagnosis](BILLBOARD_MIXTURE_INSTRUCTION.md#frozen-e-diagnosis-and-paper-alignment--7-december-2026). It is not a new architecture, label policy, source corpus or student study. The returned Kaggle runs are verified below; this augmentation package is not promoted as a general E improvement.
 
 | Condition | E input | Training view |
 |---|---|---|
@@ -57,10 +57,57 @@ Judge augmentation within each representation and inspect each corpus separately
 
 Results include selected/terminal event timelines, histories, phase/EOS diagnostics, exposure, original references, transformation/index metadata and source/config snapshots. The separate checkpoint ZIP contains four selected full weights. Raw audio, feature arrays, external source/binaries and terminal/smoke weights are excluded.
 
-Local preparation/proof is recorded separately from pending full GPU results. SECD/isolated-guitar remain in the [future F auxiliary-data plan](F_AUXILIARY_DATA_PLAN.md).
+Local preparation/proof is recorded separately from the returned full GPU results below. SECD/isolated-guitar remain in the [future F auxiliary-data plan](F_AUXILIARY_DATA_PLAN.md).
 
 ## Local validation before GPU execution
 
 [Setup verification](../../reports/baselines/e-augmentation/setup-verification.json) records **194 passing regression tests**, including ten new recipe/identity/smoke-domain/cache/export tests. A tracked-files-plus-patch snapshot with no ignored runs/raw/cache passes the ten recipe and three repository-layout tests. Actual source audio creates two complete smoke caches: eight recordings, twelve paired waveform views and 24 finite CQT/NNLS feature arrays. Four isolated full-topology CPU profiles/two-update training runs complete; paired initialization/backbone, original validation, logical slot sampling, source exposure, selected reload and frozen phase diagnostics pass. Smoke accuracy is not a performance result.
 
-[The exhaustive full-source/transform plan](../../reports/baselines/e-augmentation/full-source-plan.json) checks 300/48 source recordings, 394/260 admitted train slots and 100/66 raw validation crops (100/64 CE-eligible). All 654 augmented slots have valid bounded waveform geometry/targets; no fallback is needed in that plan. **Full paired feature extraction is deferred to Kaggle**, as is full GPU training/export. There is no local full-run accuracy or measured full GPU memory claim.
+[The exhaustive full-source/transform plan](../../reports/baselines/e-augmentation/full-source-plan.json) checks 300/48 source recordings, 394/260 admitted train slots and 100/66 raw validation crops (100/64 CE-eligible). All 654 augmented slots have valid bounded waveform geometry/targets; no fallback is needed in that plan. Full paired feature extraction and GPU training were subsequently executed on Kaggle; the preceding local proof did not establish full-run accuracy or GPU memory usage.
+
+## Verified b14 GPU result — 7 December 2026
+
+Both uploaded ZIPs execute revision `17605f0ba1b7c5e492f8f3bd6e42a26a37a4e1cf`. The [artifact audit](../../reports/baselines/e-augmentation/result-verification.json) passes safe-path/CRC/manifest/source/config checks, rederives all control/augmented target rows and deterministic sampling histories, and verifies all four selected checkpoint states. All **32 smoke/full × selected/terminal × corpus endpoints** independently rescore, including explicit X intervals, raw-reference denominators and segmentation. Full feature arrays are intentionally absent from the ZIPs, so their metadata hashes alone do not establish a numerical reconstruction of every array.
+
+All four full runs complete 1,800 updates. The earliest minimum validation token CE occurs at update 1,800 in each, so selected and terminal states/results are identical. This is the budget limit, not early stopping or evidence of convergence. Actual training takes 736.98–745.50 seconds per condition (49.37 minutes total), with peak allocated CUDA memory 668,742,656–671,669,760 bytes; preprocessing/profile/diagnostic time is additional.
+
+Selected raw-reference duration-weighted Tetrads, percent; delta is augmented minus its fresh matched control in percentage points:
+
+| Input | Corpus | Control | Augmented | Delta |
+|---|---|---:|---:|---:|
+| CQT | GuitarSet | 8.629 | 8.094 | −0.535 |
+| CQT | SWD | 16.925 | 16.942 | +0.016 |
+| Chroma | GuitarSet | 11.826 | 8.338 | −3.488 |
+| Chroma | SWD | 20.594 | 23.474 | +2.881 |
+
+The equal-corpus mean delta is −0.260 points for CQT and −0.304 for chroma; these means do not pool seconds across corpora. Equal-source validation CE worsens from 2.3963 to 2.5732 for CQT and 2.3749 to 2.5679 for chroma. Chroma exceeds CQT in both corpora within either bank in this seed, but neither the old whole-record controls nor a universal frontend claim follows from this screen.
+
+### E failure modes remain
+
+The original eligible development targets are identical in all four runs. Gold-prefix premature EOS counts below use the same **502 GuitarSet / 750 SWD required continuation positions**. EOS means the decoder ends a sequence where another reference event should follow; it is conditional on correct preceding tokens, not a count of free-running crop failures.
+
+| Condition | GuitarSet EOS | SWD EOS | GuitarSet predicted X duration | SWD predicted X duration |
+|---|---:|---:|---:|---:|
+| CQT control | 292/502 | 332/750 | 72.52% | 2.84% |
+| CQT augmented | 372/502 | 375/750 | 69.27% | 1.23% |
+| Chroma control | 227/502 | 338/750 | 49.72% | 8.17% |
+| Chroma augmented | 300/502 | 437/750 | 56.11% | 3.55% |
+
+Augmentation increases premature EOS on both corpora with both representations. Chroma's GuitarSet single-X crops rise from 38/100 to 51/100. Its complete-chord minor recall drops from 26.37% to 2.84%; SWD major/minor recall rises, while dominant-7 recall falls from 10.55% to 6.26%. Supported complex qualities such as min7/dim7/hdim7 still have zero complete-chord correct duration. The SWD Tetrads gain is a real local tradeoff, not evidence that E's continuation or rare-chord problem is solved. Frozen diagnostic weights remain unchanged; the audit checks their binding/counts, not numerical replay of all gold-prefix probabilities.
+
+### Exposure, replay and decision
+
+Each source supplies exactly 28,800 examples per condition with matched logical slot draws and paired initialization. Recropping changes cumulative supervised token units: GuitarSet 578,175→603,576 and SWD 1,168,644→1,188,627. There are 654 augmented slots, no fallback, and 232/207 nonzero-pitch views for GuitarSet/SWD. Thus this compares the declared package, not pitch alone or equal token exposure.
+
+[Selected CPU sample replay](../../reports/baselines/e-augmentation/selected-sample-replay.json) reconstructs the lexically first validation recording per corpus and one nonzero-pitch training waveform per corpus from local source audio. All **24/24 validation crop sequences** (six per checkpoint) match the exported GPU tokens/stop flags exactly. The GuitarSet validation waveform hash matches; the five SWD validation waveforms and both pitch-shifted training waveforms have different byte hashes across runtimes. Source archives match, but byte-identical resampling/pitch transformation is therefore not established. The matching sampled predictions do not establish complete-corpus forward or all-crop probability equivalence.
+
+Keep the fresh **chroma control** as the B6 E reference, retaining all four conditions and the SWD-specific augmented result. Do not promote this frozen augmentation package universally or launch unchanged seed/data sweeps from this review. One seed, reused development pools, a narrow pitch range, librosa backend and one frozen view limit the inference: this does not reject online augmentation, the author's complete recipe, or pitch/crop separately. A next bounded design should first specify a paper-aligned target/base-quality policy comparison with retained detailed raw-reference evaluation; it remains a proposal, not an implemented label change or new run. F auxiliary datasets and student/KD remain deferred.
+
+Reproduce the artifact audit and optional selected sample replay from the repository root with the original ZIPs in `runs/imports/`:
+
+```console
+python tools/verify_teacher_recipes.py
+python tools/verify_teacher_recipes.py --phase replay
+```
+
+Replay requires the pinned external E/NNLS tools and original audio archives. On Windows, WSL must be able to access its temporary audio files. Completed replay output/work paths are protected from overwrite; preserve them before another run. The audit uses assertions, so run Python without `-O`.
