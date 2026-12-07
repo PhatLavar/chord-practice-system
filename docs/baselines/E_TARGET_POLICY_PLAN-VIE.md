@@ -144,4 +144,25 @@ Chỉ cần tải hai file vào local `runs/imports/`:
 
 ZIP kết quả đã chứa `full-common-prefix.json` cùng history, dự đoán selected/terminal, diagnostic policy riêng, reference gốc và snapshot source/input. ZIP kia chứa hai selected full checkpoint. Không cần file session trước hoặc tải JSON riêng; tải đủ hai ZIP rồi có thể end session. Hướng dẫn B16 CPU-only trước đây cần working output B15 đã được thay bằng workflow đầy đủ này.
 
-Proof local đã chạy cả hai model cố định qua nhánh fresh-run trên smoke cache thật; bốn test tập trung có kiểm JSON diagnostic nằm trong ZIP kết quả. Static check notebook/đường dẫn qua. Chờ chạy GPU kết hợp trên Kaggle; chưa có accuracy mới.
+Proof local đã chạy cả hai model cố định qua nhánh fresh-run trên smoke cache thật; bốn test tập trung có kiểm JSON diagnostic nằm trong ZIP kết quả. Static check notebook/đường dẫn qua. Tại lúc chuẩn bị còn chờ GPU; kết quả trả về đã được kiểm chứng bên dưới.
+
+## Kết quả B16 đầy đủ đã kiểm chứng — 8/12/2026
+
+Hai ZIP B16 qua [audit](../../reports/baselines/e-augmentation/b16-result.json): manifest/CRC/source/target/eligibility/draw/history, hai selected state và 16 đầu ra recognition được chấm lại độc lập. ZIP kết quả có `full-common-prefix.json`. Hash script khớp revision `6139266`; hash checkpoint/run manifest/metadata feature gắn đúng lượt đã xuất. Đã dựng lại và đối chiếu key từng vị trí, cờ strict previous-X, số đếm ghép cặp và mẫu số continuation. Diagnostic báo weights giữ nguyên. Lượt review import này chưa forward/replay probability toàn bộ checkpoint tại local.
+
+Đối chiếu strict prefix chung trên **98 crop GuitarSet / 64 crop SWD**; crop target-invalid không vào conditional probe nhưng recognition gốc vẫn chấm đủ 100/66 crop:
+
+| Corpus | EOS strict / vị trí chung | EOS backoff / vị trí chung | Đổi tỷ lệ EOS | Lỗi chỉ strict được loại | Lỗi EOS mới chỉ backoff |
+|---|---:|---:|---:|---:|---:|
+| GuitarSet | 231/502 (46,02%) | 190/502 (37,85%) | −8,17 điểm | 48 | 7 |
+| SWD | 339/750 (45,20%) | 326/750 (43,47%) | −1,73 điểm | 19 | 6 |
+
+Đã có bằng chứng continuation tốt hơn trên cùng vị trí, ngoài tác động đổi mẫu số ở diagnostic policy riêng. Loại lỗi EOS chỉ nghĩa là model tiếp tục, time token vẫn có thể sai. Hai model vẫn cùng EOS sớm tại 183 vị trí GuitarSet và 320 SWD. Cả bảy lỗi EOS mới GuitarSet đều sau strict X; sau non-X, backoff loại 38 lỗi và không thêm lỗi mới. SWD loại 19 lỗi sau non-X nhưng thêm ba lỗi sau non-X và ba sau X. Prefix strict X có thể ít quen thuộc hơn với supervision backoff; phải giữ cả hai nhóm và regression.
+
+Trên cùng 70 crop GuitarSet bắt đầu bằng chord đã biết, first-root đúng tăng 22→36, special-root giảm 37→17. SWD đúng tăng 16→17/50, special-root giảm 11→6. CE cùng strict target tốt hơn GuitarSet 2,00781→1,93421 nhưng xấu hơn SWD 2,74724→2,75450. Đây là conditional objective có thể so công bằng, chưa phải confidence đã calibration hoặc accuracy tự sinh.
+
+Recognition tái lập B15 chính xác: Tetrads strict/backoff GuitarSet **11,860/15,952%**, SWD **19,198/18,237%**. Hai selected model-state hash cũng khớp B15 gốc dù file checkpoint serialize riêng. Vì vậy B16 bổ sung diagnostic toàn validation và tính tái lập cùng seed, **không phải thêm một seed độc lập**. EOS giảm chưa loại regression chord hoàn chỉnh SWD hoặc giải quyết chord hiếm.
+
+Quyết định: giữ backoff là candidate GuitarSet và strict là baseline ghép cặp. Có lợi ích continuation/root thật nhưng còn hạn chế, chưa promote teacher chung. Hướng nghiên cứu tiếp đề xuất là kiểm stopping/độ dài chuỗi có giới hạn, đối chiếu code tác giả/paper trước khi đổi training. Lượt review này không sửa luật dừng, policy nhãn, architecture, data hoặc student; không cần chạy lại B16 nguyên cấu hình.
+
+Chạy lại bằng `python tools/verify_target_policy.py --results runs/imports/b16-e-target-policy-full-prefix-seed20261119-results.zip --output reports/baselines/e-augmentation/b16-result.json`. Giữ report đã hoàn tất trước khi chạy lại, không dùng Python `-O`.

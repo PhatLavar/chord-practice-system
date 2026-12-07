@@ -1,5 +1,7 @@
 # Chord Practice System
 
+B16 đã được kiểm chứng trong [kết quả nhãn E](baselines/E_TARGET_POLICY_PLAN-VIE.md): EOS sớm giảm 231→190/502 GuitarSet và 339→326/750 SWD trên cùng strict prefix. Weights/điểm cùng seed tái lập B15; Tetrads SWD vẫn giảm.
+
 [Kết quả b14 waveform augmentation riêng cho E](baselines/E_AUGMENTATION_INSTRUCTION-VIE.md#kết-quả-b14-đã-kiểm-chứng--7122026) đã được kiểm chứng: bốn điều kiện CQT/chroma × control/augment trên GuitarSet/SWD, một seed và fixed updates. Chroma augment đổi Tetrads −3,49/+2,88 điểm trên GuitarSet/SWD; EOS sớm tăng ở cả hai representation. Giữ chroma control mới làm tham chiếu B6; chưa promote augmentation chung, thêm data phụ trợ hoặc chạy student. Chấm lại độc lập đủ 32 đầu ra và replay khớp 24 chuỗi mẫu selected checkpoint; tài liệu ghi rõ giới hạn byte hash audio.
 
 [Audit nhãn E và thiết kế đối chứng](baselines/E_TARGET_POLICY_PLAN-VIE.md) đã có notebook đối chứng được triển khai: giữ ánh xạ pitch-set đã hợp lệ, chỉ backoff từ X sang base-quality được hỗ trợ. Tỷ lệ X trên annotation GuitarSet development giảm 36,24%→2,98%, target SWD đã hỗ trợ giữ nguyên; xuất hiện thêm hai crop development lỗi lưới. Đã triển khai đối chứng mới trên roster chung trong [B15](../notebooks/baselines/b15_e_target_policy.ipynb), đã kiểm chứng GPU: Tetrads tăng 4,093 điểm GuitarSet nhưng giảm 0,961 điểm SWD. Backoff vẫn là candidate có đánh đổi theo corpus; xem kết quả và giới hạn EOS trong tài liệu.

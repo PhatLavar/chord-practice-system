@@ -144,4 +144,25 @@ Download only these two files into local `runs/imports/`:
 
 The results ZIP includes `full-common-prefix.json` alongside histories, selected/terminal predictions, native-policy diagnostics, original references and input/source snapshots. The second ZIP contains two selected full checkpoints. No previous session files or separate JSON download is required; after both downloads, the session can end. The previous CPU-only B16 instructions required the old B15 working output; this complete version supersedes that workflow.
 
-Local proof exercises both frozen models using the fresh-run path on original smoke caches; four focused tests include a check that the diagnosis JSON is included in the results ZIP. Notebook/static path checks pass. Full combined GPU execution remains pending Kaggle; this is not a new accuracy result.
+Local proof exercises both frozen models using the fresh-run path on original smoke caches; four focused tests include a check that the diagnosis JSON is included in the results ZIP. Notebook/static path checks pass. Full combined GPU execution was pending at preparation; the verified returned result is recorded below.
+
+## Verified complete B16 result — 8 December 2026
+
+Both B16 ZIPs pass [the import audit](../../reports/baselines/e-augmentation/b16-result.json): manifest/CRC/source/target/eligibility/draw/history checks, both selected checkpoint states and all 16 independently rescored recognition endpoints. `full-common-prefix.json` is present in the results ZIP. Its script hash matches the recorded revision `6139266`; checkpoint/run-manifest/feature-metadata hashes bind to the exported runs. Per-position keys, strict previous-X flags, paired counts and continuation denominators are rebuilt and checked. All diagnostic states report unchanged. No local full-checkpoint forward/probability replay was performed in this import review.
+
+The full strict-prefix comparison uses **98 GuitarSet / 64 SWD crops**, and excludes the same target-invalid crops from conditional probes while original recognition still scores all 100/66 crops:
+
+| Corpus | Strict EOS / common positions | Backoff EOS / common positions | EOS rate change | Strict-only EOS removed | Backoff-only new EOS |
+|---|---:|---:|---:|---:|---:|
+| GuitarSet | 231/502 (46.02%) | 190/502 (37.85%) | −8.17 points | 48 | 7 |
+| SWD | 339/750 (45.20%) | 326/750 (43.47%) | −1.73 points | 19 | 6 |
+
+This confirms a conditional continuation benefit on identical positions, beyond the earlier native-policy denominator change. A removed EOS error only means the model continues; the chosen time token may still be wrong. Shared early-stop errors remain at 183 GuitarSet and 320 SWD positions. On GuitarSet, all seven new EOS errors follow strict X; after non-X, backoff removes 38 early stops and introduces none. SWD removes 19 after non-X but introduces three after non-X and three after X. Strict X prefixes may be less typical for backoff supervision; report both strata rather than hiding those regressions.
+
+On the same 70 known-first GuitarSet crops, first-root correct rises 22→36 and special-root predictions fall 37→17. SWD correct rises 16→17/50, special-root falls 11→6. Shared strict-target CE improves GuitarSet 2.00781→1.93421 but worsens SWD 2.74724→2.75450. These comparable conditional results replace the ambiguous comparison of different native objectives; they are not calibrated confidence or free-running scores.
+
+Recognition reproduces B15 exactly: strict/backoff Tetrads is GuitarSet **11.860/15.952%** and SWD **19.198/18.237%**. Both selected model-state hashes also match the original B15 states, despite separately serialized checkpoint files. Therefore B16 supplies full conditional diagnosis and same-seed execution reproducibility, **not an additional independent seed**. Lower EOS does not remove the SWD complete-chord regression or establish rare-chord learning.
+
+Decision: preserve backoff as the GuitarSet candidate and the paired strict baseline. The evidence supports a real but incomplete continuation/root benefit; universal teacher promotion remains premature. The next proposed research step is a bounded stopping/sequence-length investigation grounded in the author implementation/literature before another training change. No stopping rule, label policy, architecture, dataset or student is modified by this review; B16 does not need another identical run.
+
+Reproduce with `python tools/verify_target_policy.py --results runs/imports/b16-e-target-policy-full-prefix-seed20261119-results.zip --output reports/baselines/e-augmentation/b16-result.json`. Preserve completed evidence before rerunning and use Python without `-O`.

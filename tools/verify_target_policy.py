@@ -1,6 +1,8 @@
 """Independently audit and rescore the B15 strict/backoff exports; no training."""
 
 import hashlib
+import argparse
+from collections import Counter
 import io
 import json
 from pathlib import Path
@@ -21,11 +23,11 @@ from verify_billboard_mixture import rescore
 from verify_teacher_recipes import audit_bank, diagnostic_check, history_check
 
 
-def verify():
-    output = Path("reports/baselines/e-augmentation/target-policy-result.json")
+def verify(results=None, output=None):
+    output = output or Path("reports/baselines/e-augmentation/target-policy-result.json")
     if output.exists():
         raise FileExistsError("Preserve completed audit")
-    results = Path("runs/imports/b6-e-target-policy-seed20261119-results.zip")
+    results = results or Path("runs/imports/b6-e-target-policy-seed20261119-results.zip")
     checkpoints = results.with_name(results.stem + "-checkpoints.zip")
     torch.set_num_threads(4)
     report = dict(
@@ -178,16 +180,86 @@ def verify():
             ]
             assert all(summary["matched"].values())
             report["summaries"][mode] = summary
+        if root + "full-common-prefix.json" in z.namelist():
+            common = get("full-common-prefix.json")
+            assert common["protocol"] == "b15-full-common-strict-prefix-v1"
+            assert not common["smoke"] and not common["training"] and not common["reselection"]
+            script = subprocess.check_output(
+                ["git", "show", revision + ":tools/probe_target_policy_full.py"]
+            )
+            assert (
+                hashlib.sha256(script.replace(b"\r\n", b"\n")).hexdigest()
+                == common["source_sha256_lf"]
+            )
+            for c, bank in banks.items():
+                cache = data.cache_path(plan, c, False).as_posix()
+                assert (
+                    common["feature_metadata_sha256"][c]
+                    == manifest["inputs/" + cache + "/metadata.json"]
+                )
+                expected_positions = {
+                    f"{r['recording']}/{r['crop']}/{position}": r["tokens"][position] == 285
+                    for r in paired[c]["strict"]["validation"]
+                    if r["tokens"] is not None
+                    for position in range(3, len(r["tokens"]) - 1, 3)
+                    if r["tokens"][position + 1] != 287
+                }
+                detail = common["paired"][c]
+                assert set(detail["details"]) == set(expected_positions)
+                assert detail["positions"] == len(expected_positions)
+                counts = Counter()
+                for key, values in detail["details"].items():
+                    a, b = values["strict"], values["backoff"]
+                    assert a["previous_X"] == b["previous_X"] == expected_positions[key]
+                    name = (
+                        "both_eos"
+                        if a["eos"] and b["eos"]
+                        else (
+                            "strict_only_eos"
+                            if a["eos"]
+                            else "backoff_only_eos" if b["eos"] else "neither_eos"
+                        )
+                    )
+                    counts[name] += 1
+                    counts[("after_X/" if a["previous_X"] else "after_non_X/") + name] += 1
+                assert dict(counts) == detail["counts"]
+                for policy in ("strict", "backoff"):
+                    model = common["models"][policy]
+                    assert model["state_unchanged"] and model["revision"] == revision
+                    assert (
+                        model["checkpoint_sha256"]
+                        == summary["diagnostics"][policy]["checkpoint_sha256"]
+                    )
+                    assert model["run_manifest_sha256"] == manifest[f"full/{policy}/train/run.json"]
+                    tf = model["measured"][c]
+                    assert tf["crops"] == sum(
+                        r["tokens"] is not None for r in paired[c]["strict"]["validation"]
+                    )
+                    assert tf["extras"]["continuation"]["tokens"] == len(expected_positions)
+                    assert tf["extras"]["continuation"]["premature_eos_top1"] == sum(
+                        v[policy]["eos"] for v in detail["details"].values()
+                    )
+                    if policy == "strict" or c == "swd":
+                        close(
+                            tf["ce"],
+                            summary["diagnostics"][policy]["corpora"][c]["teacher_forced"]["ce"],
+                            1e-6,
+                        )
+            report["common_prefix"] = common
     report.update(
         status="passed",
         independently_rescored_endpoints=len(report["endpoints"]),
         limitations=[
             "No local checkpoint forward or all-crop probability replay; diagnostic counts and binding checked.",
-            "One seed on reused development pools; conditional EOS targets differ across policies.",
+            "One seed on reused development pools; native-policy EOS targets differ, whereas any attached common-prefix report is checked on identical strict positions.",
         ],
     )
     output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    verify()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    verify(args.results, args.output)
