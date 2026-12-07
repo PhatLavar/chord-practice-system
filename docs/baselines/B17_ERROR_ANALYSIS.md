@@ -53,3 +53,5 @@ EOS correction is a useful auxiliary decoding control, not a sufficient teacher 
 The next bounded **design** should compare frozen training versus development root/quality predictions under correct prefixes, with explicit support/source strata, before choosing a new training objective or encoder. This separates poor fitting from generalization more directly than free-running totals. A later boundary-conditioned/oracle analysis must be labeled as such and cannot replace audio-to-chord evaluation. That next probe is not implemented or run here; no new Kaggle work is required for this analysis. All findings remain from one seed and reused development sets.
 
 Reproduce with `python tools/analyze_eos_errors.py`, retaining the original B17/B16 ZIPs and their verified reports. Preserve the completed report before rerunning; Python assertions must be enabled. Representative mapping and one-to-one boundary assertions execute before the full analysis.
+
+The [matched train/development probe design](E_COMPONENT_PROBE_PLAN.md) and support manifest are complete; model inference and notebook implementation remain pending.

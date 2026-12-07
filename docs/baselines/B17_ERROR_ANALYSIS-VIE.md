@@ -53,3 +53,5 @@ EOS penalty là đối chứng decoding phụ hữu ích, chưa đủ làm teach
 Bước **thiết kế** tiếp nên so dự đoán root/quality trên train và development với prefix đúng, chia rõ support/nguồn, trước khi chọn objective hay encoder mới. Nó giúp tách chưa fit được với tổng quát hóa yếu rõ hơn điểm tự sinh tổng hợp. Nếu làm oracle/condition theo boundary sau này phải ghi rõ, không thay audio-to-chord evaluation. Chưa triển khai/chạy probe tiếp đó ở lượt này; không cần Kaggle mới cho phân tích hiện tại. Đây vẫn là một seed/development đã dùng nhiều lần.
 
 Chạy lại bằng `python tools/analyze_eos_errors.py` khi có ZIP B17/B16 gốc và audit tương ứng. Giữ report hoàn tất trước khi chạy lại, bật Python assertion. Tool tự kiểm ví dụ mapping và ghép boundary một-một trước khi phân tích đầy đủ.
+
+Đã hoàn tất [thiết kế probe train/development khớp support](E_COMPONENT_PROBE_PLAN-VIE.md) và manifest; chưa triển khai model inference/notebook.

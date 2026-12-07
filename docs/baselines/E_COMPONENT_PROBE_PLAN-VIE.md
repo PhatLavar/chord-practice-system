@@ -1,0 +1,52 @@
+# Kế hoạch probe root/quality teacher E: train và development có support khớp
+
+[English](E_COMPONENT_PROBE_PLAN.md) · [Manifest chọn mẫu](../../reports/baselines/e-augmentation/component-probe-plan.json) · [Lỗi B17 còn lại](B17_ERROR_ANALYSIS-VIE.md)
+
+Trạng thái 8/12/2026: **xong audit support và thiết kế chọn mẫu; chưa triển khai inference/train/notebook**. Manifest chỉ có địa chỉ event hiện có, không phải kết quả model hoặc nhãn supervision mới.
+
+## Câu hỏi và phạm vi
+
+Với support root/quality/vị trí chuỗi tương ứng, checkpoint E có nhận tốt audio train nhưng yếu trên development, hay đã yếu trên chính dữ liệu train? Đây là diagnostic fitting/generalization, chưa chứng minh nguyên nhân encoder. Dùng hai selected checkpoint B16 gốc, cùng strict prefix và EOS penalty zero; không chọn lại weights, gradient hoặc data mới. B16 tái lập state B15 nên không tính là seed thứ hai.
+
+Giữ roster strict chung: 392/260 crop train và 98/64 crop development encode được, cùng detailed reference. Chỉ chấm root/quality của event strict-supported đã biết; X/N, unsupported hoặc class thiếu vẫn có ledger riêng. Hai model nhận cùng audio/prefix/vị trí được chọn. Prefix native của backoff có thể khác từ trước; cần ghi nhóm previous-X/đầu-sau chuỗi. Điểm train với strict prefix chung là conditional control, không phải native training objective của backoff.
+
+## Chọn mẫu trước inference
+
+[Planner chỉ đọc](../../tools/plan_teacher_component_probe.py) kiểm ZIP B16 với audit, dựng target strict chung và địa chỉ recording/crop/event. Khớp **corpus × quality × root pitch class × event đầu/sau**. Mỗi ô lấy tối đa hai event mỗi partition, tối đa một event mỗi recording trong ô, xếp SHA-256 của seed 20261119 và event ID. Lấy cùng số nhỏ hơn giữa train/development. Ô thiếu một phía ghi riêng, không fill/đổi nhãn/lấy lại để hợp kết quả. Không dùng dự đoán/độ đúng để chọn.
+
+| Corpus | Ô khớp | Event mỗi bên train/dev | Crop train/dev | Recording train/dev |
+|---|---:|---:|---:|---:|
+| GuitarSet | 66 | 132 | 105 / 71 | 94 / 47 |
+| SWD | 69 | 111 | 90 / 50 | 34 / 10 |
+
+Tổng 486 event ở hai partition, mỗi checkpoint đều xét chúng. Trích feature cần deduplicate 316 crop theo corpus/partition; đây là mẫu có giới hạn, không hứa chỉ vài giây. Nhiều ô có thể dùng cùng recording/crop; comp/solo hoặc hai bản diễn SWD có thể cùng nội dung nhạc. Không coi số này là bài độc lập hoặc replicate thống kê. Event đầu/sau mỗi partition: GuitarSet 36/96, SWD 26/85.
+
+Support quality khớp **ở mỗi partition**:
+
+| Corpus | maj | min | 7 | min7 | maj7 | maj6 | hdim7 | dim7 | aug |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GuitarSet | 42 | 26 | 10 | 22 | 20 | 2 | 10 | 0 | 0 |
+| SWD | 30 | 31 | 29 | 5 | 0 | 0 | 7 | 6 | 3 |
+
+Quality khác không có ô khớp. Trong toàn pool strict chung, GuitarSet dim7 có 0 train/2 development event, min6 có 2/12; SWD dim7 có 107/17. Thiếu support trong corpus không đồng nghĩa model chưa gặp ở joint training. Matching nghiêm ngặt không giữ được ô min6 GuitarSet, nên probe không kết luận nó học ra sao. Cần báo support hiếm và availability xuyên corpus, không gộp thành thất bại mọi chord hiếm.
+
+## Metric và control cần triển khai sau
+
+Restore/kiểm hai ZIP B16 gốc, hash selected checkpoint và audio/source/frontend pinned. Chỉ dựng feature crop trong manifest, một lần mỗi crop, ghi hash nguồn/feature. Eval/no-grad, không optimizer, kiểm state trước/sau. Hash token trong manifest phải khớp target dựng lại. Không đưa future token cần dự đoán vào input.
+
+Với event index j, root lấy logits ở **1 + 3j**, đã có gold time/history; quality ở **2 + 3j**, còn được cung cấp **gold root hiện tại**. Báo root top-1 kể cả special-root sai, quality top-1, triad/extension suy từ quality token, CE target chưa mask và confusion. Chỉ gọi root đúng VÀ quality đúng dưới gold root là chỉ dấu conditional kết hợp; không phải complete-chord accuracy tự sinh, vì root dự đoán sai sẽ thay input quality. Đây vẫn là token root/quality E, không thêm head.
+
+Báo riêng train/development theo model, corpus, quality, root, đầu/sau. Có mean ô khớp, macro quality với mẫu số rõ, số event và recording. Không thay bằng trọng số thời lượng hoặc trộn với error bucket timeline B17. Thêm thống kê previous-X và độ dài prefix để lộ khác biệt context còn lại. Không dùng kiểm định giả định các event độc lập.
+
+Control so first-event root với prediction development đã lưu nếu có, vì trước feedback chúng dùng cùng prefix đầu. Root/quality sau đó với gold prefix không bắt buộc khớp tự sinh. Study này không chạy boundary search, chọn alpha hoặc thay raw-reference metric.
+
+## Dùng kết quả để chọn hướng tiếp
+
+- Train tốt, development giảm rõ trên mẫu khớp: có cơ sở xét generalization/data/domain, vẫn giữ giới hạn prefix context và support hiếm nhỏ. Chỉ cân nhắc representation/pretraining/augmentation/exposure sau khi xem từng nguồn/quality.
+- Cả train và development yếu dưới prefix đúng: ưu tiên fitting/optimization/representation trước khi quy hết cho decoding tự hồi quy. Chưa chứng minh bug hoặc bắt buộc thay architecture.
+- Conditional tốt cả hai nhưng tự sinh yếu: vai trò localization/predicted history nổi bật hơn; vẫn cần can thiệp riêng để xác định nguyên nhân boundary.
+- Kết quả hỗn hợp: giải thích theo corpus/quality; không tự đặt một ngưỡng phần trăm phổ quát sau khi xem điểm.
+
+Đây là diagnostic cuối đang lên kế hoạch trước khi chọn thí nghiệm cải thiện cụ thể. Nếu còn mơ hồ, giữ uncertainty và chọn control phân biệt nhỏ nhất, không kéo dài diagnostic vô hạn. Chưa có lượt Kaggle mới sẵn sàng. Notebook sau này phải chạy session mới bằng ZIP input đã xác minh và dựng feature được chọn, không yêu cầu working B16 cũ hoặc train lại chỉ để probe.
+
+Chạy lại support/selection bằng `python tools/plan_teacher_component_probe.py`; giữ manifest hoàn tất trước lượt khác và bật assertion. Tool kiểm roster, dựng target chung và địa chỉ event duy nhất, không tạo kết quả recognition.
