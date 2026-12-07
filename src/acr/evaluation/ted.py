@@ -30,7 +30,9 @@ def merge_timeline(intervals, labels):
 
 
 @torch.no_grad()
-def evaluate(model, features, index, references, device, output, max_tokens=512):
+def evaluate(
+    model, features, index, references, device, output, max_tokens=512, *, eos_penalty=0.0
+):
     output.mkdir(parents=True, exist_ok=False)
     per_song, totals, predictions, quality = {}, {}, [], {}
     for rid in sorted({row["recording"] for row in index if row["partition"] == "validation"}):
@@ -50,7 +52,14 @@ def evaluate(model, features, index, references, device, output, max_tokens=512)
                 else None
             )
             generated = (
-                greedy_tokens(model, x, observed, max_tokens=max_tokens, vocabulary_size=289)
+                greedy_tokens(
+                    model,
+                    x,
+                    observed,
+                    max_tokens=max_tokens,
+                    vocabulary_size=289,
+                    **({"eos_penalty": eos_penalty} if eos_penalty else {}),
+                )
                 if observed > 0
                 else dict(tokens=[], forced_stop=False)
             )

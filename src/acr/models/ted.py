@@ -3,6 +3,7 @@
 import ast
 import hashlib
 import json
+import math
 from pathlib import Path
 import subprocess
 from types import ModuleType, SimpleNamespace
@@ -101,8 +102,12 @@ def load_author(checkout, *, vocabulary_size=288):
 
 
 @torch.no_grad()
-def greedy_tokens(model, features, duration, max_tokens=512, *, vocabulary_size=288):
+def greedy_tokens(
+    model, features, duration, max_tokens=512, *, vocabulary_size=288, eos_penalty=0.0
+):
     """Decode without reference tokens, using project grammar instead of native masks."""
+    if not math.isfinite(eos_penalty) or eos_penalty < 0:
+        raise ValueError("EOS penalty must be finite and nonnegative")
     width = model.enc_emb.in_features if hasattr(model, "enc_emb") else 144
     if (
         features.ndim != 3
@@ -138,7 +143,10 @@ def greedy_tokens(model, features, duration, max_tokens=512, *, vocabulary_size=
             _, logits = model._decoding(memory, model.dec_embedding(dec_seq=tokens))
             if not torch.isfinite(logits[:, -1]).all():
                 raise ValueError("Nonfinite decoder logits")
-            chosen = int(logits[0, -1, allowed].argmax())
+            scores = logits[0, -1, allowed].clone()
+            if eos_penalty and eos in allowed and len(allowed) > 1:
+                scores[allowed.index(eos)] -= eos_penalty
+            chosen = int(scores.argmax())
             prefix.append(allowed[chosen])
     finally:
         model.train(previous_mode)

@@ -1,0 +1,38 @@
+{
+  "scope": "Four real selected-model sample zero replays; positive penalties tested with an eight-token smoke cap, not full scoring",
+  "samples": {
+    "strict/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "crop": 0,
+      "zero_replay": true,
+      "positive_alpha_bounded_smoke": true
+    },
+    "strict/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "crop": 0,
+      "zero_replay": true,
+      "positive_alpha_bounded_smoke": true
+    },
+    "backoff/guitarset": {
+      "recording": "05_BN1-129-Eb_comp",
+      "crop": 0,
+      "zero_replay": true,
+      "positive_alpha_bounded_smoke": true
+    },
+    "backoff/swd": {
+      "recording": "Schubert_D911-08_HU33",
+      "crop": 0,
+      "zero_replay": true,
+      "positive_alpha_bounded_smoke": true
+    }
+  },
+  "regression_tests": 200,
+  "full_screen": "pending Kaggle; no local full corpus sweep",
+  "source_sha256_lf": {
+    "src/acr/models/ted.py": "4560a2ac4bae85ae1324d5e65c73beca9a212d27c0cbdd9e49e017a683c12a72",
+    "src/acr/evaluation/ted.py": "fe67b7b2895869740091a982ca76ed1fc324062f1de76eb48b05261049b8de12",
+    "tools/screen_eos.py": "14039e36b13219c2c7f71e21a7c08c11f1d73672ce67ca431333442541057915"
+  },
+  "notebooks_checked": 34,
+  "stop_probe_fixture": "True-terminal EOS recalled at alpha zero, missed after positive penalty; metric exposes the expected tradeoff"
+}

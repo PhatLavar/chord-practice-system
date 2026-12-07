@@ -2,7 +2,7 @@
 
 [Tiếng Việt](E_EOS_REVIEW-VIE.md) · [B16 evidence](E_TARGET_POLICY_PLAN.md#verified-complete-b16-result--8-december-2026)
 
-Status, 8 December 2026: code/literature review and design only. No model, grammar, optimizer, dataset, checkpoint, decoder or notebook is changed by this review.
+Status, 8 December 2026: the review/design below is followed by implemented B17 instructions. The default decoder remains the zero-penalty condition; historical checkpoints and annotations are preserved.
 
 ## Code findings
 
@@ -34,4 +34,16 @@ First prove alpha=0 reproduces all saved sequences (explain numerical-runtime de
 
 This is **inference**, not gradient training. All arms use reused development data and every screened setting must remain visible. A setting selected here is a development candidate requiring later confirmation; no benchmark/test or general teacher claim follows. Raw beam search is not the first control because expanding search can prefer shorter sequences under an uncorrected score. Dividing one-step logits by a positive temperature cannot change greedy ranking, and sequence-length normalization cannot be implemented as a common scalar on the same prefix's candidate logits.
 
-If no setting improves raw-reference recognition without unacceptable fragmentation/cap failures or corpus regressions, retain the negative result rather than extending the grid blindly. Only then design an EOS-aware training objective based on the cited work, with a fresh unmodified-loss control. No such code/notebook/run is added now. Any future Kaggle implementation must support the user's end-session workflow: restore verified selected ZIP checkpoints and rebuild/validate features, or explicitly include fresh training and label that provenance; it must not assume the old session persists.
+If no setting improves raw-reference recognition without unacceptable fragmentation/cap failures or corpus regressions, retain the negative result rather than extending the grid blindly. Only then design an EOS-aware training objective based on the cited work, with a fresh unmodified-loss control. The design stage did not add that training-loss experiment; B17 below implements only frozen decoding. Any future Kaggle implementation must support the user's end-session workflow: restore verified selected ZIP checkpoints and rebuild/validate features, or explicitly include fresh training and label that provenance; it must not assume the old session persists.
+
+## Implemented B17 — 8 December 2026
+
+Use [B17](../../notebooks/baselines/b17_frozen_eos_screen.ipynb) in a fresh Kaggle Internet session, with GPU T4 recommended for inference. Add the two byte-identical original B16 result/checkpoint ZIPs as Kaggle Input **files retaining their ZIP names**. The notebook searches `/kaggle/input/` for exactly one copy of each; directories of extracted contents are insufficient because original archive hashes are checked. Resolve an input-file error before running the screen. No old working session or new training is required.
+
+B17 installs the project/dependencies, downloads pinned source audio/author source and NNLS tools, and reconstructs only original validation crops (100 GuitarSet / 66 SWD). The shared paired feature extractor also computes then discards CQT during preparation; this adds CPU cost but no training. Original duration/padding/rollon context and source hashes are checked. Both frozen weights receive identical reconstructed arrays. Each zero-penalty corpus sequence must exactly reproduce saved B16 tokens and forced-stop flags. A deviation writes `control-replay-failure.json` and stops; preserve that output/log rather than bypassing the gate. Cross-runtime resampling can differ even with the same audio archive, so this gate is a material reproducibility check, not a promise.
+
+The six checkpoint/alpha combinations export raw-reference recognition/quality/segmentation, X duration, event/cap counts and inference time/memory. Common strict-prefix stop probes use the same 98/64 eligible crops, measuring premature EOS and true-terminal EOS recall counts for every alpha. Scores adjusted by the penalty are not calibrated probabilities. Model hashes before/after and input archive hashes are retained; there is no optimizer or checkpoint reselection.
+
+Download **one** `b17-frozen-eos-screen.zip` into local `runs/imports/`. It contains summary, timelines, per-song/per-quality metrics and a hash manifest; it contains no new weights because input checkpoints were frozen. All settings are exported, with no automatic best-alpha promotion. Failed/partial runs and existing ZIP destinations must be preserved.
+
+[Local setup proof](../../reports/baselines/e-augmentation/eos-screen-setup.json): 200 regression tests pass; scripted cases prove zero-control identity, a controlled EOS-rank change, only-EOS geometry, invalid penalties and existing cap contracts. Four real selected-model sample controls match saved B16 sequences; alpha 0.5/1 smoke uses an eight-token cap and does not establish full recognition quality. Static notebook/CLI/doc checks pass. Full validation feature reconstruction, all-sequence zero replay and the complete sweep remain pending Kaggle.

@@ -2,7 +2,7 @@
 
 [English](E_EOS_REVIEW.md) · [Bằng chứng B16](E_TARGET_POLICY_PLAN-VIE.md#kết-quả-b16-đầy-đủ-đã-kiểm-chứng--8122026)
 
-Trạng thái 8/12/2026: chỉ xem code/paper và thiết kế. Chưa sửa model, grammar, optimizer, data, checkpoint, decoder hoặc notebook.
+Trạng thái 8/12/2026: sau phần nghiên cứu/thiết kế bên dưới là hướng dẫn B17 đã triển khai. Decoder mặc định giữ penalty zero; checkpoint và annotation lịch sử được bảo toàn.
 
 ## Phát hiện trong code
 
@@ -34,4 +34,16 @@ Nguồn tham khảo hỗ trợ giả thuyết, chưa chứng minh hiệu quả A
 
 Đây là **inference**, không gradient training. Development đã dùng nhiều lần; phải lưu mọi setting đã screen. Alpha chọn từ đây chỉ là candidate cần xác nhận sau, chưa kết luận benchmark/test hoặc teacher chung. Không ưu tiên beam thô vì mở search có thể càng thiên chuỗi ngắn khi score chưa sửa. Chia toàn bộ logit cùng bước cho temperature dương không đổi thứ hạng greedy; length normalization toàn chuỗi cũng không tương đương chia cùng một hệ số cho các lựa chọn ở cùng prefix.
 
-Nếu không có setting tăng raw-reference mà vẫn kiểm soát fragmentation/cap/regression corpus, giữ kết quả âm thay vì mở grid mãi. Khi đó mới thiết kế loss EOS-aware từ nguồn đã dẫn, kèm control loss gốc mới. Lượt này chưa thêm code/notebook/run đó. Notebook Kaggle sau này phải phù hợp việc end session: restore selected weights ZIP đã xác minh rồi dựng/kiểm feature, hoặc ghi rõ có train mới; không giả định còn session cũ.
+Nếu không có setting tăng raw-reference mà vẫn kiểm soát fragmentation/cap/regression corpus, giữ kết quả âm thay vì mở grid mãi. Khi đó mới thiết kế loss EOS-aware từ nguồn đã dẫn, kèm control loss gốc mới. Phần thiết kế chưa triển khai thí nghiệm loss đó; B17 bên dưới chỉ làm decoding cố định weights. Notebook Kaggle sau này phải phù hợp việc end session: restore selected weights ZIP đã xác minh rồi dựng/kiểm feature, hoặc ghi rõ có train mới; không giả định còn session cũ.
+
+## B17 đã triển khai — 8/12/2026
+
+Dùng [B17](../../notebooks/baselines/b17_frozen_eos_screen.ipynb) trong session Kaggle mới có Internet; nên bật GPU T4 cho inference. Thêm hai ZIP kết quả/checkpoint B16 gốc vào Kaggle Input dưới dạng **file ZIP còn nguyên tên và byte**. Notebook tìm đúng một bản mỗi file trong `/kaggle/input/`; thư mục đã giải nén không đủ vì kiểm hash archive gốc. Cần xử lý lỗi input trước screen. Không cần session cũ hoặc train mới.
+
+B17 cài project/dependency, tải audio/source tác giả/tool NNLS pinned và dựng lại chỉ crop validation gốc (100 GuitarSet / 66 SWD). Extractor dùng chung còn tính rồi bỏ CQT; tốn thêm CPU prep nhưng không train. Kiểm duration/padding/context rollon và hash nguồn. Hai model nhận cùng array được dựng lại. Mỗi chuỗi control penalty zero phải khớp token và forced-stop flag B16 đã lưu. Nếu khác, ghi `control-replay-failure.json` rồi dừng; giữ output/log để xem xét, không bỏ gate. Runtime/resample có thể khác dù cùng audio archive, nên đây là kiểm tái lập thật sự, không phải hứa sẽ luôn khớp.
+
+Sáu tổ hợp checkpoint/alpha xuất recognition/quality/segmentation theo raw reference, thời lượng X, số event/crop chạm cap và thời gian/memory inference. Probe cùng strict prefix xét 98/64 crop hợp lệ, đếm EOS sớm và EOS đúng tại terminal cho từng alpha. Score sau penalty không phải probability đã calibration. Lưu hash weights trước/sau và hash ZIP đầu vào; không optimizer hoặc chọn lại checkpoint.
+
+Chỉ tải **một file** `b17-frozen-eos-screen.zip` vào local `runs/imports/`. ZIP gồm summary, timeline, metric từng bài/quality và manifest hash; không có weights mới vì model input cố định. Xuất mọi setting, không tự promote alpha tốt nhất. Giữ output dở/lỗi hoặc ZIP đã có, không ghi đè.
+
+[Proof local](../../reports/baselines/e-augmentation/eos-screen-setup.json): 200 regression tests qua; ví dụ scripted kiểm control zero, đổi thứ hạng EOS có kiểm soát, geometry chỉ còn EOS, penalty không hợp lệ và token cap có sẵn. Bốn control mẫu model thật khớp chuỗi B16; smoke alpha 0,5/1 dùng cap tám token, chưa phải đánh giá accuracy đầy đủ. Static check notebook/CLI/docs qua. Dựng feature toàn validation, replay zero mọi chuỗi và sweep đầy đủ còn chờ Kaggle.
