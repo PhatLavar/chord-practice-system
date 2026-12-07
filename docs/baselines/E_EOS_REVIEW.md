@@ -79,3 +79,5 @@ Backoff alpha 1 raises GuitarSet complete-chord major recall 36.70→41.71% but 
 Decision: retain the unchanged greedy control plus strict-alpha-0.5 and backoff-alpha-1 as documented development candidates; do not replace the historical baselines or promote a final teacher from this sweep. Frozen inference demonstrates that decoding contributes to the deficit, while the remaining root/quality/time errors and true-stop losses limit what EOS penalties can repair. Do not extend the grid blindly. A next design should separate those remaining error components before deciding between a stopping-aware loss and broader model training; no new training, dataset, student or notebook is launched in this review.
 
 Reproduce with `python tools/verify_eos_screen.py` using B17 and the original B16 ZIPs in `runs/imports/`. Preserve the completed audit before rerunning and use Python without `-O`.
+
+The subsequent [saved-output root/quality/boundary analysis](B17_ERROR_ANALYSIS.md) is complete; classification and localization remain weak beyond EOS. No new training is launched.

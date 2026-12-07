@@ -79,3 +79,5 @@ Backoff alpha 1 tăng recall major hoàn chỉnh GuitarSet 36,70→41,71% nhưng
 Quyết định: giữ greedy control cùng strict-alpha-0,5 và backoff-alpha-1 như các candidate development có ghi chép; chưa thay baseline lịch sử hoặc promote teacher cuối. Inference cố định cho thấy decoding góp phần vào điểm yếu, nhưng lỗi root/quality/time và mất EOS đúng giới hạn hiệu quả penalty. Không mở grid vô hạn. Hướng thiết kế tiếp nên tách các thành phần lỗi còn lại trước khi quyết định loss stopping-aware hay train model rộng hơn; lượt này chưa train mới/thêm data/student/notebook.
 
 Chạy lại bằng `python tools/verify_eos_screen.py` khi có ZIP B17 và ZIP B16 gốc trong `runs/imports/`. Giữ audit hoàn tất trước khi chạy lại, không dùng Python `-O`.
+
+Đã hoàn tất [phân tích root/quality/boundary từ output](B17_ERROR_ANALYSIS-VIE.md); còn yếu cả nhận dạng và định vị ngoài vấn đề EOS. Chưa train mới.

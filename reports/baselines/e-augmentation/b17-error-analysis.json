@@ -1,0 +1,801 @@
+{
+  "protocol": "b17-output-component-boundary-v1",
+  "archive_sha256": "9150f873dd46fbbedf08907e8a8eeb61251f751806f5db484cfee217df9a22eb",
+  "source_sha256_lf": "b859a06677281951c3bb7367d0ff50cfb98c7a214d7e9b28cb4f31725e01f732",
+  "scope": "Overlap classification on strictly supported reference chords; raw OOV/N/X separated. Not causal isolation of acoustic errors from boundary errors.",
+  "conditions": {
+    "strict/0.0/guitarset": {
+      "supported_reference_seconds": 1165.5227833294284,
+      "buckets_seconds": {
+        "reference_OOV": 662.5498370787357,
+        "predicted_X": 518.1262343960507,
+        "reference_X": 7.800453515116601e-05,
+        "wrong_root": 390.5948340542336,
+        "root_triad_right_extension_wrong": 36.02856835014475,
+        "complete_components_right": 210.72434799404897,
+        "root_right_triad_wrong": 10.048798534950501
+      },
+      "supported_component_exact_fraction": 0.1807981371175727,
+      "supported_root_fraction": 0.22033178463106945,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 168.8002802836384,
+        "min->min": 41.92406771041059,
+        "maj6->maj": 15.78863011871415,
+        "maj7->maj": 9.02410599276207,
+        "maj->7": 3.954545454545455,
+        "min7->min": 3.8000000000000016,
+        "min->7": 3.7102040816326562,
+        "7->maj": 3.310266375959806,
+        "min6->maj": 2.448453608247423,
+        "maj->min": 2.2,
+        "min->maj": 1.690140845070422,
+        "maj6->7": 0.15102040816326534
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 676,
+          "predicted": 225,
+          "matched": 66,
+          "missed": 610,
+          "extra": 159,
+          "absolute_error_seconds": 2.3167536835396607,
+          "precision": 0.29333333333333333,
+          "recall": 0.09763313609467456
+        },
+        "0.2": {
+          "reference": 676,
+          "predicted": 225,
+          "matched": 79,
+          "missed": 597,
+          "extra": 146,
+          "absolute_error_seconds": 4.405118841914388,
+          "precision": 0.3511111111111111,
+          "recall": 0.11686390532544379
+        },
+        "0.5": {
+          "reference": 676,
+          "predicted": 225,
+          "matched": 110,
+          "missed": 566,
+          "extra": 115,
+          "absolute_error_seconds": 15.63287861106913,
+          "precision": 0.4888888888888889,
+          "recall": 0.16272189349112426
+        }
+      },
+      "predicted_internal_boundaries": 225,
+      "predicted_boundaries_at_crop_seams": 16
+    },
+    "strict/0.0/swd": {
+      "supported_reference_seconds": 1449.4689795918353,
+      "buckets_seconds": {
+        "reference_X": 28.58780045351475,
+        "wrong_root": 834.4530612244881,
+        "root_right_triad_wrong": 134.27999999999994,
+        "complete_components_right": 296.18000000000023,
+        "root_triad_right_extension_wrong": 53.41999999999994,
+        "predicted_X": 131.13591836734693,
+        "reference_OOV": 105.27999999999994
+      },
+      "supported_component_exact_fraction": 0.2043369014239983,
+      "supported_root_fraction": 0.3338326013270452,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 160.94000000000005,
+        "min->min": 94.25999999999999,
+        "min->maj": 51.98000000000006,
+        "7->maj": 44.75999999999994,
+        "7->7": 40.98000000000005,
+        "maj->min": 36.54000000000002,
+        "min->7": 25.199999999999886,
+        "7->min": 13.939999999999976,
+        "maj->7": 8.659999999999993,
+        "aug->7": 2.0800000000000054,
+        "hdim7->7": 1.5,
+        "hdim7->min": 1.3000000000000043,
+        "dim7->7": 0.759999999999998,
+        "aug->maj": 0.4199999999999875,
+        "hdim7->maj": 0.37999999999999545,
+        "min7->7": 0.1799999999999926
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 802,
+          "predicted": 371,
+          "matched": 36,
+          "missed": 766,
+          "extra": 335,
+          "absolute_error_seconds": 1.6199999999999974,
+          "precision": 0.09703504043126684,
+          "recall": 0.04488778054862843
+        },
+        "0.2": {
+          "reference": 802,
+          "predicted": 371,
+          "matched": 77,
+          "missed": 725,
+          "extra": 294,
+          "absolute_error_seconds": 7.8799999999999955,
+          "precision": 0.20754716981132076,
+          "recall": 0.09600997506234414
+        },
+        "0.5": {
+          "reference": 802,
+          "predicted": 371,
+          "matched": 153,
+          "missed": 649,
+          "extra": 218,
+          "absolute_error_seconds": 37.38000000000005,
+          "precision": 0.4123989218328841,
+          "recall": 0.19077306733167082
+        }
+      },
+      "predicted_internal_boundaries": 371,
+      "predicted_boundaries_at_crop_seams": 48
+    },
+    "strict/0.5/guitarset": {
+      "supported_reference_seconds": 1165.522783329428,
+      "buckets_seconds": {
+        "reference_OOV": 662.5498370787355,
+        "predicted_X": 445.03591726588047,
+        "reference_X": 7.800453515116601e-05,
+        "wrong_root": 443.8689004701678,
+        "root_triad_right_extension_wrong": 43.07457406497214,
+        "complete_components_right": 218.09750458062726,
+        "root_right_triad_wrong": 15.445886947780423
+      },
+      "supported_component_exact_fraction": 0.1871241881326513,
+      "supported_root_fraction": 0.2373338123886296,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 176.17343687021668,
+        "min->min": 41.92406771041059,
+        "maj6->maj": 13.339650526877413,
+        "maj7->maj": 13.00220818254309,
+        "7->maj": 6.427149492842922,
+        "min7->min": 6.200000000000001,
+        "maj->7": 3.954545454545455,
+        "min->7": 3.7102040816326562,
+        "min7->maj": 3.380281690140844,
+        "min6->maj": 2.448453608247423,
+        "maj->min": 2.2,
+        "dim7->maj": 2.0168067226890756,
+        "min->maj": 1.690140845070422,
+        "maj6->7": 0.15102040816326534
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 676,
+          "predicted": 260,
+          "matched": 74,
+          "missed": 602,
+          "extra": 186,
+          "absolute_error_seconds": 2.612231516157983,
+          "precision": 0.2846153846153846,
+          "recall": 0.10946745562130178
+        },
+        "0.2": {
+          "reference": 676,
+          "predicted": 260,
+          "matched": 91,
+          "missed": 585,
+          "extra": 169,
+          "absolute_error_seconds": 5.3372303019736105,
+          "precision": 0.35,
+          "recall": 0.1346153846153846
+        },
+        "0.5": {
+          "reference": 676,
+          "predicted": 260,
+          "matched": 127,
+          "missed": 549,
+          "extra": 133,
+          "absolute_error_seconds": 17.988212737392352,
+          "precision": 0.48846153846153845,
+          "recall": 0.1878698224852071
+        }
+      },
+      "predicted_internal_boundaries": 260,
+      "predicted_boundaries_at_crop_seams": 20
+    },
+    "strict/0.5/swd": {
+      "supported_reference_seconds": 1449.4689795918353,
+      "buckets_seconds": {
+        "reference_X": 28.58780045351475,
+        "wrong_root": 828.3730612244882,
+        "root_right_triad_wrong": 149.31999999999996,
+        "complete_components_right": 323.9600000000003,
+        "root_triad_right_extension_wrong": 62.29999999999992,
+        "predicted_X": 85.51591836734687,
+        "reference_OOV": 105.27999999999994
+      },
+      "supported_component_exact_fraction": 0.22350254097278174,
+      "supported_root_fraction": 0.3695008361964514,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 178.78000000000003,
+        "min->min": 107.54000000000005,
+        "min->maj": 62.280000000000086,
+        "7->maj": 53.63999999999992,
+        "maj->min": 37.860000000000014,
+        "7->7": 37.64000000000004,
+        "min->7": 20.639999999999883,
+        "7->min": 18.799999999999972,
+        "maj->7": 8.659999999999993,
+        "dim->maj": 3.299999999999997,
+        "aug->7": 2.0800000000000054,
+        "hdim7->7": 1.5,
+        "hdim7->min": 1.3000000000000043,
+        "dim7->7": 0.759999999999998,
+        "aug->maj": 0.4199999999999875,
+        "hdim7->maj": 0.37999999999999545
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 802,
+          "predicted": 407,
+          "matched": 37,
+          "missed": 765,
+          "extra": 370,
+          "absolute_error_seconds": 1.6399999999999793,
+          "precision": 0.09090909090909091,
+          "recall": 0.046134663341645885
+        },
+        "0.2": {
+          "reference": 802,
+          "predicted": 407,
+          "matched": 87,
+          "missed": 715,
+          "extra": 320,
+          "absolute_error_seconds": 9.239999999999988,
+          "precision": 0.21375921375921375,
+          "recall": 0.1084788029925187
+        },
+        "0.5": {
+          "reference": 802,
+          "predicted": 407,
+          "matched": 170,
+          "missed": 632,
+          "extra": 237,
+          "absolute_error_seconds": 40.960000000000036,
+          "precision": 0.4176904176904177,
+          "recall": 0.2119700748129676
+        }
+      },
+      "predicted_internal_boundaries": 407,
+      "predicted_boundaries_at_crop_seams": 49
+    },
+    "strict/1.0/guitarset": {
+      "supported_reference_seconds": 1165.522783329428,
+      "buckets_seconds": {
+        "reference_OOV": 662.5498370787355,
+        "predicted_X": 434.0039368373455,
+        "reference_X": 7.800453515116601e-05,
+        "wrong_root": 453.4460149483948,
+        "root_triad_right_extension_wrong": 37.26730675180522,
+        "complete_components_right": 222.91065825226522,
+        "root_right_triad_wrong": 17.89486653961716
+      },
+      "supported_component_exact_fraction": 0.19125379738652512,
+      "supported_root_fraction": 0.23858206422129802,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 180.5716721269362,
+        "min->min": 42.33898612532901,
+        "maj7->maj": 11.250383365024842,
+        "maj6->maj": 9.788104135124836,
+        "min7->min": 6.200000000000001,
+        "min7->maj": 5.82926128197758,
+        "maj->7": 5.009090909090913,
+        "7->maj": 4.868707934401364,
+        "min->7": 3.7102040816326562,
+        "min6->maj": 2.448453608247423,
+        "maj->min": 2.2,
+        "dim7->maj": 2.0168067226890756,
+        "min->maj": 1.690140845070422,
+        "maj6->7": 0.15102040816326534
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 676,
+          "predicted": 295,
+          "matched": 87,
+          "missed": 589,
+          "extra": 208,
+          "absolute_error_seconds": 3.0387804107740926,
+          "precision": 0.29491525423728815,
+          "recall": 0.128698224852071
+        },
+        "0.2": {
+          "reference": 676,
+          "predicted": 295,
+          "matched": 105,
+          "missed": 571,
+          "extra": 190,
+          "absolute_error_seconds": 5.878064910875434,
+          "precision": 0.3559322033898305,
+          "recall": 0.15532544378698224
+        },
+        "0.5": {
+          "reference": 676,
+          "predicted": 295,
+          "matched": 144,
+          "missed": 532,
+          "extra": 151,
+          "absolute_error_seconds": 19.413801247854792,
+          "precision": 0.488135593220339,
+          "recall": 0.21301775147928995
+        }
+      },
+      "predicted_internal_boundaries": 295,
+      "predicted_boundaries_at_crop_seams": 24
+    },
+    "strict/1.0/swd": {
+      "supported_reference_seconds": 1449.4689795918346,
+      "buckets_seconds": {
+        "reference_X": 28.58780045351475,
+        "wrong_root": 840.1930612244877,
+        "root_right_triad_wrong": 148.63999999999996,
+        "complete_components_right": 316.4400000000002,
+        "root_triad_right_extension_wrong": 62.159999999999904,
+        "predicted_X": 82.0359183673469,
+        "reference_OOV": 105.27999999999994
+      },
+      "supported_component_exact_fraction": 0.21831443408268636,
+      "supported_root_fraction": 0.3637470048848296,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 178.74000000000012,
+        "min->min": 101.62000000000006,
+        "min->maj": 63.54000000000008,
+        "7->maj": 55.89999999999993,
+        "maj->min": 37.860000000000014,
+        "7->7": 36.08000000000004,
+        "min->7": 20.639999999999883,
+        "7->min": 17.619999999999965,
+        "maj->7": 6.259999999999987,
+        "dim->maj": 3.299999999999997,
+        "aug->7": 2.0800000000000054,
+        "hdim7->7": 1.5,
+        "hdim7->min": 1.3000000000000043,
+        "aug->maj": 0.4199999999999875,
+        "hdim7->maj": 0.37999999999999545
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 802,
+          "predicted": 423,
+          "matched": 40,
+          "missed": 762,
+          "extra": 383,
+          "absolute_error_seconds": 1.819999999999979,
+          "precision": 0.09456264775413711,
+          "recall": 0.04987531172069826
+        },
+        "0.2": {
+          "reference": 802,
+          "predicted": 423,
+          "matched": 92,
+          "missed": 710,
+          "extra": 331,
+          "absolute_error_seconds": 9.839999999999986,
+          "precision": 0.21749408983451538,
+          "recall": 0.11471321695760599
+        },
+        "0.5": {
+          "reference": 802,
+          "predicted": 423,
+          "matched": 180,
+          "missed": 622,
+          "extra": 243,
+          "absolute_error_seconds": 43.18000000000003,
+          "precision": 0.425531914893617,
+          "recall": 0.22443890274314215
+        }
+      },
+      "predicted_internal_boundaries": 423,
+      "predicted_boundaries_at_crop_seams": 48
+    },
+    "backoff/0.0/guitarset": {
+      "supported_reference_seconds": 1165.522783329429,
+      "buckets_seconds": {
+        "reference_OOV": 662.5498370787354,
+        "wrong_root": 670.5646619340527,
+        "reference_X": 7.800453515116601e-05,
+        "predicted_X": 88.88020400716282,
+        "root_triad_right_extension_wrong": 95.64131799860763,
+        "root_right_triad_wrong": 33.923395699770474,
+        "complete_components_right": 276.51320368983545
+      },
+      "supported_component_exact_fraction": 0.23724392834256625,
+      "supported_root_fraction": 0.3484083908065808,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 216.36790919846442,
+        "min->min": 57.9230722691488,
+        "maj->7": 30.71574607216226,
+        "maj7->maj": 26.271858088059787,
+        "maj6->maj": 16.230612272400364,
+        "min7->min": 10.55774273345702,
+        "7->maj": 9.265358832528221,
+        "min->7": 5.745749888740551,
+        "min7->maj": 5.539436619718309,
+        "maj->min": 5.454545454545459,
+        "min->maj": 4.176122153481636,
+        "hdim7->7": 3.499065420560754,
+        "min7->7": 3.325034013605446,
+        "maj6->7": 2.600000000000001,
+        "min6->maj": 2.448453608247423,
+        "7->7": 2.222222222222223,
+        "dim7->maj": 2.0168067226890756,
+        "hdim7->min": 1.6999999999999993,
+        "hdim7->maj": 0.018181818181822962
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 676,
+          "predicted": 389,
+          "matched": 104,
+          "missed": 572,
+          "extra": 285,
+          "absolute_error_seconds": 3.2512020323648856,
+          "precision": 0.26735218508997427,
+          "recall": 0.15384615384615385
+        },
+        "0.2": {
+          "reference": 676,
+          "predicted": 389,
+          "matched": 140,
+          "missed": 536,
+          "extra": 249,
+          "absolute_error_seconds": 8.709394113508464,
+          "precision": 0.35989717223650386,
+          "recall": 0.20710059171597633
+        },
+        "0.5": {
+          "reference": 676,
+          "predicted": 389,
+          "matched": 183,
+          "missed": 493,
+          "extra": 206,
+          "absolute_error_seconds": 25.3640282801997,
+          "precision": 0.4704370179948586,
+          "recall": 0.27071005917159763
+        }
+      },
+      "predicted_internal_boundaries": 389,
+      "predicted_boundaries_at_crop_seams": 32
+    },
+    "backoff/0.0/swd": {
+      "supported_reference_seconds": 1449.4689795918343,
+      "buckets_seconds": {
+        "reference_X": 28.58780045351475,
+        "wrong_root": 904.5889795918343,
+        "root_right_triad_wrong": 137.05999999999992,
+        "complete_components_right": 279.14000000000016,
+        "root_triad_right_extension_wrong": 66.67999999999995,
+        "reference_OOV": 105.27999999999992,
+        "predicted_X": 61.99999999999999
+      },
+      "supported_component_exact_fraction": 0.19258087198154808,
+      "supported_root_fraction": 0.3331426934959156,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 172.12000000000012,
+        "min->min": 70.76000000000002,
+        "min->maj": 64.97999999999998,
+        "7->maj": 53.27999999999994,
+        "7->7": 36.25999999999999,
+        "min->7": 28.879999999999928,
+        "maj->min": 26.41999999999999,
+        "maj->7": 13.400000000000013,
+        "7->min": 9.859999999999996,
+        "dim->maj": 2.799999999999997,
+        "hdim7->min": 1.6800000000000068,
+        "hdim7->7": 1.5799999999999983,
+        "hdim7->maj": 0.6800000000000068,
+        "min7->7": 0.1799999999999926
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 802,
+          "predicted": 409,
+          "matched": 41,
+          "missed": 761,
+          "extra": 368,
+          "absolute_error_seconds": 1.720000000000022,
+          "precision": 0.10024449877750612,
+          "recall": 0.05112219451371571
+        },
+        "0.2": {
+          "reference": 802,
+          "predicted": 409,
+          "matched": 80,
+          "missed": 722,
+          "extra": 329,
+          "absolute_error_seconds": 7.780000000000051,
+          "precision": 0.19559902200489,
+          "recall": 0.09975062344139651
+        },
+        "0.5": {
+          "reference": 802,
+          "predicted": 409,
+          "matched": 170,
+          "missed": 632,
+          "extra": 239,
+          "absolute_error_seconds": 43.62000000000004,
+          "precision": 0.4156479217603912,
+          "recall": 0.2119700748129676
+        }
+      },
+      "predicted_internal_boundaries": 409,
+      "predicted_boundaries_at_crop_seams": 47
+    },
+    "backoff/0.5/guitarset": {
+      "supported_reference_seconds": 1165.5227833294289,
+      "buckets_seconds": {
+        "reference_OOV": 662.5498370787357,
+        "wrong_root": 667.5711291363181,
+        "reference_X": 7.800453515116601e-05,
+        "predicted_X": 88.88608636010399,
+        "root_triad_right_extension_wrong": 93.19233840677089,
+        "root_right_triad_wrong": 35.86625284262762,
+        "complete_components_right": 280.00697658360826
+      },
+      "supported_component_exact_fraction": 0.24024152988562023,
+      "supported_root_fraction": 0.35097174734282865,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 219.86168209223734,
+        "min->min": 57.9230722691488,
+        "maj->7": 30.71574607216226,
+        "maj7->maj": 26.271858088059787,
+        "maj6->maj": 13.781632680563629,
+        "min7->min": 10.55774273345702,
+        "7->maj": 9.265358832528221,
+        "min->7": 5.745749888740551,
+        "min7->maj": 5.539436619718309,
+        "maj->min": 5.254545454545456,
+        "min6->maj": 4.591310751104565,
+        "min->maj": 4.176122153481636,
+        "hdim7->7": 3.499065420560754,
+        "min7->7": 3.325034013605446,
+        "maj6->7": 2.600000000000001,
+        "7->7": 2.222222222222223,
+        "dim7->maj": 2.0168067226890756,
+        "hdim7->min": 1.6999999999999993,
+        "hdim7->maj": 0.018181818181822962
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 676,
+          "predicted": 413,
+          "matched": 112,
+          "missed": 564,
+          "extra": 301,
+          "absolute_error_seconds": 3.4922455696366854,
+          "precision": 0.2711864406779661,
+          "recall": 0.16568047337278108
+        },
+        "0.2": {
+          "reference": 676,
+          "predicted": 413,
+          "matched": 151,
+          "missed": 525,
+          "extra": 262,
+          "absolute_error_seconds": 9.50793150827411,
+          "precision": 0.36561743341404357,
+          "recall": 0.22337278106508876
+        },
+        "0.5": {
+          "reference": 676,
+          "predicted": 413,
+          "matched": 198,
+          "missed": 478,
+          "extra": 215,
+          "absolute_error_seconds": 27.694239883110146,
+          "precision": 0.4794188861985472,
+          "recall": 0.29289940828402367
+        }
+      },
+      "predicted_internal_boundaries": 413,
+      "predicted_boundaries_at_crop_seams": 33
+    },
+    "backoff/0.5/swd": {
+      "supported_reference_seconds": 1449.4689795918348,
+      "buckets_seconds": {
+        "reference_X": 28.58780045351475,
+        "wrong_root": 889.6289795918348,
+        "root_right_triad_wrong": 147.01999999999984,
+        "complete_components_right": 291.3800000000003,
+        "root_triad_right_extension_wrong": 65.81999999999994,
+        "reference_OOV": 105.27999999999992,
+        "predicted_X": 55.620000000000026
+      },
+      "supported_component_exact_fraction": 0.20102534383457576,
+      "supported_root_fraction": 0.3478653266122236,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 173.80000000000013,
+        "min->min": 78.08000000000007,
+        "min->maj": 62.459999999999965,
+        "7->maj": 52.41999999999993,
+        "7->7": 39.499999999999986,
+        "min->7": 36.27999999999993,
+        "maj->min": 30.719999999999974,
+        "maj->7": 13.400000000000013,
+        "7->min": 10.419999999999984,
+        "dim->maj": 2.799999999999997,
+        "hdim7->7": 1.7999999999999972,
+        "hdim7->min": 1.6800000000000068,
+        "hdim7->maj": 0.6800000000000068,
+        "min7->7": 0.1799999999999926
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 802,
+          "predicted": 443,
+          "matched": 45,
+          "missed": 757,
+          "extra": 398,
+          "absolute_error_seconds": 1.880000000000015,
+          "precision": 0.10158013544018059,
+          "recall": 0.05610972568578554
+        },
+        "0.2": {
+          "reference": 802,
+          "predicted": 443,
+          "matched": 88,
+          "missed": 714,
+          "extra": 355,
+          "absolute_error_seconds": 8.68000000000005,
+          "precision": 0.1986455981941309,
+          "recall": 0.10972568578553615
+        },
+        "0.5": {
+          "reference": 802,
+          "predicted": 443,
+          "matched": 185,
+          "missed": 617,
+          "extra": 258,
+          "absolute_error_seconds": 47.69999999999998,
+          "precision": 0.417607223476298,
+          "recall": 0.23067331670822944
+        }
+      },
+      "predicted_internal_boundaries": 443,
+      "predicted_boundaries_at_crop_seams": 51
+    },
+    "backoff/1.0/guitarset": {
+      "supported_reference_seconds": 1165.5227833294289,
+      "buckets_seconds": {
+        "reference_OOV": 662.5498370787354,
+        "wrong_root": 644.0816748389951,
+        "reference_X": 7.800453515116601e-05,
+        "predicted_X": 97.16488454604503,
+        "root_triad_right_extension_wrong": 80.29914863205482,
+        "root_right_triad_wrong": 42.28880641058633,
+        "complete_components_right": 301.6882689017476
+      },
+      "supported_component_exact_fraction": 0.2588437336591103,
+      "supported_root_fraction": 0.3640222482244428,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 245.8903562285586,
+        "min->min": 53.575690450966945,
+        "maj7->maj": 23.121713942810445,
+        "maj->7": 22.572700442695528,
+        "maj6->maj": 13.781632680563629,
+        "min->maj": 10.598675721440351,
+        "7->maj": 9.265358832528221,
+        "min7->min": 8.95774273345702,
+        "min->7": 5.745749888740551,
+        "min7->maj": 5.539436619718309,
+        "maj->min": 5.254545454545456,
+        "min6->maj": 4.591310751104565,
+        "hdim7->7": 3.499065420560754,
+        "min7->7": 3.325034013605446,
+        "maj6->7": 2.600000000000001,
+        "7->7": 2.222222222222223,
+        "dim7->maj": 2.0168067226890756,
+        "hdim7->min": 1.6999999999999993,
+        "hdim7->maj": 0.018181818181822962
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 676,
+          "predicted": 446,
+          "matched": 121,
+          "missed": 555,
+          "extra": 325,
+          "absolute_error_seconds": 3.737047368394381,
+          "precision": 0.2713004484304933,
+          "recall": 0.17899408284023668
+        },
+        "0.2": {
+          "reference": 676,
+          "predicted": 446,
+          "matched": 163,
+          "missed": 513,
+          "extra": 283,
+          "absolute_error_seconds": 10.236766920477182,
+          "precision": 0.3654708520179372,
+          "recall": 0.2411242603550296
+        },
+        "0.5": {
+          "reference": 676,
+          "predicted": 446,
+          "matched": 215,
+          "missed": 461,
+          "extra": 231,
+          "absolute_error_seconds": 30.335680337330025,
+          "precision": 0.4820627802690583,
+          "recall": 0.3180473372781065
+        }
+      },
+      "predicted_internal_boundaries": 446,
+      "predicted_boundaries_at_crop_seams": 36
+    },
+    "backoff/1.0/swd": {
+      "supported_reference_seconds": 1449.4689795918348,
+      "buckets_seconds": {
+        "reference_X": 28.58780045351475,
+        "wrong_root": 884.0930612244878,
+        "root_right_triad_wrong": 152.95999999999987,
+        "complete_components_right": 289.2359183673472,
+        "root_triad_right_extension_wrong": 67.35999999999996,
+        "reference_OOV": 105.27999999999992,
+        "predicted_X": 55.82000000000004
+      },
+      "supported_component_exact_fraction": 0.19954612512562703,
+      "supported_root_fraction": 0.35154661848012514,
+      "quality_confusions_given_correct_root_seconds": {
+        "maj->maj": 170.14000000000007,
+        "min->min": 77.75591836734702,
+        "min->maj": 70.11999999999998,
+        "7->maj": 52.41999999999993,
+        "7->7": 41.33999999999998,
+        "min->7": 31.71999999999993,
+        "maj->min": 30.719999999999974,
+        "maj->7": 14.940000000000019,
+        "7->min": 10.419999999999984,
+        "dim->maj": 2.799999999999997,
+        "aug->7": 2.0800000000000054,
+        "hdim7->7": 1.7999999999999972,
+        "hdim7->min": 1.6800000000000068,
+        "dim7->7": 0.759999999999998,
+        "hdim7->maj": 0.6800000000000068,
+        "min7->7": 0.1799999999999926
+      },
+      "boundary": {
+        "0.1": {
+          "reference": 802,
+          "predicted": 458,
+          "matched": 46,
+          "missed": 756,
+          "extra": 412,
+          "absolute_error_seconds": 1.8600000000000154,
+          "precision": 0.10043668122270742,
+          "recall": 0.057356608478802994
+        },
+        "0.2": {
+          "reference": 802,
+          "predicted": 458,
+          "matched": 93,
+          "missed": 709,
+          "extra": 365,
+          "absolute_error_seconds": 9.360000000000024,
+          "precision": 0.20305676855895197,
+          "recall": 0.11596009975062344
+        },
+        "0.5": {
+          "reference": 802,
+          "predicted": 458,
+          "matched": 191,
+          "missed": 611,
+          "extra": 267,
+          "absolute_error_seconds": 48.59999999999996,
+          "precision": 0.4170305676855895,
+          "recall": 0.23815461346633415
+        }
+      },
+      "predicted_internal_boundaries": 458,
+      "predicted_boundaries_at_crop_seams": 49
+    }
+  },
+  "limitations": [
+    "Component buckets use overlap durations, so timing errors can appear as root/quality errors; no counterfactual feature pooling or oracle-boundary re-inference.",
+    "Boundary matching ignores chord identity, uses all merged raw-reference transitions including X/gaps, and is maximum-cardinality chronological rather than minimum-total-distance matching.",
+    "Reference events and per-song errors are correlated; no significance or final teacher selection."
+  ]
+}

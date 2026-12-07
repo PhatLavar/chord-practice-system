@@ -595,3 +595,11 @@ This task changes written plans only. No new decoder, loss, notebook, training, 
 Strict Tetrads G/S at alpha 0/0.5/1: 11.860/19.198, 12.263/21.075, 12.526/20.565%. Backoff: 15.952/18.237, 16.143/19.114, 17.329/18.976%. Positive settings improve each own-control corpus score, but the best setting differs across corpora/checkpoints. Backoff alpha 1 has highest equal-corpus mean 18.153%; this is development selection, not independently established superiority.
 
 Premature EOS falls, but true EOS recall and oversegmentation scores worsen; all forced-cap counts remain zero. Backoff alpha 1 lowers GuitarSet minor recall despite major gains, raises its X duration, and does not recover min7/dim7/hdim7. Preserve all settings and greedy controls; strict-alpha-0.5/backoff-alpha-1 are candidates only. Proposed next is remaining root/quality/time error separation before choosing an EOS-aware loss or broader training, not a wider blind penalty sweep. No new model/data/student/notebook starts in this review.
+
+## 2026-12-08 — saved B17 component/timing error analysis completed
+
+[Analysis](B17_ERROR_ANALYSIS.md) and [Vietnamese companion](B17_ERROR_ANALYSIS-VIE.md) use only verified saved LAB timelines and original references. Disjoint overlap buckets on strictly supported reference chords show backoff-alpha-1 wrong-root time 55.26% GuitarSet / 60.99% SWD; conditional quality errors remain 28.89%/43.24% when roots agree. These subset-denominator component scores are not raw-reference Tetrads, and boundary misalignment can appear as component errors.
+
+Chronological one-to-one internal boundary matching at ±0.2 s gives backoff-alpha-1 precision/recall 36.55/24.11% GuitarSet and 20.31/11.60% SWD, versus zero-control recalls 20.71/9.98%. Missed boundaries remain 513/709 with 283/365 unmatched predicted changes; 36/49 predictions occur at crop seams. All 12 configurations and ±0.1/0.2/0.5 tolerances are retained in [the report](../../reports/baselines/e-augmentation/b17-error-analysis.json).
+
+EOS alone is insufficient; remaining classification and localization weaknesses are not causally isolated. Propose frozen matched train/development root-quality probes under correct prefixes before a new objective/encoder decision. No model forward, new data/training/notebook or student starts here.
