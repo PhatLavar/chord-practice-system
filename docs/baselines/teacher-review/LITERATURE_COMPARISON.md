@@ -2,6 +2,10 @@
 
 Reviewed 4 December 2026; final E result verified 5 December 2026 for the supervisor presentation. Read with the [teacher implementation report](TEACHER_F_E_REPORT.md), its [Vietnamese version](TEACHER_F_E_REPORT-VIE.md), and the [verified final E result](../TE_DS_SELECTION_INSTRUCTION.md#verified-gpu-result--5-december-2026). Both checkpoint criteria select the same state at update 1,800: GuitarSet/SWD Tetrads 8.33%/16.46%, with zero gain. The presentation snapshot now includes the last planned teacher experiment; literature-relative limitations remain unchanged.
 
+## Paper dataset/access verification — 8 December 2026
+
+The [English corpus-access review](PAPER_DATA_ACCESS_REVIEW.md) and [Vietnamese](PAPER_DATA_ACCESS_REVIEW-VIE.md) verify BTC §4.1 directly: 221 Isophonics + 65 Robbie Williams + 185 USPOP2002 songs; separately acquired audio and manual timing adjustment. TE-DS §3.1 says it uses the same 471-song dataset, not Billboard. Public annotation sources are not an audio/CQT release, and pretrained weights do not remove target-input requirements. The BTC large-vocabulary Tetrads 65.5±0.9% row is also present in its original Table 1; matching that number does not make our development protocol comparable.
+
 ## Reference results and comparability
 
 | Primary source and exact location | Reported setting/result | Relationship to this project |
@@ -10,7 +14,7 @@ Reviewed 4 December 2026; final E result verified 5 December 2026 for the superv
 | [Byambatsogt et al., Sensors 2020, §3.3.2 and §5.1/Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC7663498/) | GuitarSet performed labels, five players train/one test. CNN CQT Tetrads 63.1%; CQT + derivatives 63.4%. Labels discard added/omitted notes and use a reduced 98-class mapping, including maj6→maj and dim→dim7. | Same dataset name and WCSR family, but not the same task, split or label contract. These are relevant reference scores, not matched controls. |
 | [Ishikawa and Nakashika, IEICE 2025, §6.1–6.3](https://globals.ieice.org/en_transactions/information/10.1587/transinf.2025EDP7029/_f) | SWD 48 recordings, six-subset cross-validation, train/validation/test 4:1:1, compositions grouped. Uses 25 major/minor/N categories, the majmin annotation column and frame accuracy. | Same corpus, different target and metric. Its accuracy cannot be ranked against our detailed-reference Tetrads. Do not copy a percentage without the task definition. |
 
-The BTC 65.5% entry above is the BTC row reported by the event paper, not a newly verified quotation of the original BTC paper's headline experiment. Original BTC architecture/provenance is established separately by the [ISMIR 2019 author repository](https://github.com/jayg996/BTC-ISMIR19) and [our pinned source record](../../../src/acr/vendor/btc/UPSTREAM.md).
+The BTC 65.5% entry above is the row reported by the event paper; the 8 December review also verifies the original BTC large-vocabulary Table 1 value, 65.5±0.9%. Original BTC architecture/provenance is established separately by the [ISMIR 2019 author repository](https://github.com/jayg996/BTC-ISMIR19) and [our pinned source record](../../../src/acr/vendor/btc/UPSTREAM.md).
 
 Published percentages are numerically higher than our current detailed-reference GuitarSet results. We should state that gap openly. The differences below prevent attributing its size to architecture quality alone; they do not demonstrate that our task is universally harder, explain away weak performance, or imply our implementation matches the papers' accuracy.
 

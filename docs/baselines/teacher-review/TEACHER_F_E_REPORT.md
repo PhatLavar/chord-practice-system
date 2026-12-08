@@ -6,6 +6,10 @@
 
 [Tiếng Việt](TEACHER_F_E_REPORT-VIE.md) · [Machine-readable evidence and checkpoint identities](../../../reports/baselines/teacher-review/current-teacher-evidence.json) · [Research log](../BASELINE_RESEARCH_LOG.md)
 
+### Paper data access clarification — 8 December 2026
+
+The [BTC/TE-DS corpus-access audit](PAPER_DATA_ACCESS_REVIEW.md) separates paper datasets from public annotation releases. BTC uses Isophonics/Robbie Williams/USPOP2002 (471 songs), not Billboard; TE-DS states it reuses that corpus. Original audio was separately available to the researchers. Pretrained CQT F is conditional on admitted audio or native-compatible CQT, not a direct substitute for feature-only Billboard/chroma controls. No new run or teacher replacement follows from this audit.
+
 ### Product goal and evaluation priority
 
 The intended interface is **mixed-instrument song audio → time-aligned chord names/holds/changes → play-along guidance**. Models must infer changes from audio; reference event boundaries and previous gold chords are unavailable at use time. Current offline, bidirectional/crop-context baselines do not establish a live/causal latency guarantee. We have not yet demonstrated a qualified full-song application or reliable rare-chord playback guidance.
