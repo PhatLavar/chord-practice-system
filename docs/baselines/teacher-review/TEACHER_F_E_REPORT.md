@@ -1,6 +1,5 @@
 # Teacher F/E: implementation and evidence for the supervisor review
 
-
 ## Current decision for song-to-chord accompaniment — 8 December 2026
 
 **Application confirmed by the user:** analyze a complete song recording containing multiple instruments and produce a timestamped chord timeline so a player can accompany it. The target is the song's harmony, not recognition of isolated guitar sounds. GuitarSet performance alone cannot select the application model. This section supersedes the current-status/next-step framing of the archived 4–5 December report below; it does not erase those experiments or change their success criteria.
@@ -104,6 +103,10 @@ After that analysis, choose a bounded intervention only if it targets a measured
 A defensible closing: “We implemented and audited literature-based frame/event systems, showed that source composition and recipe choices have measurable domain-specific effects, and localized event-model weaknesses. The target is full-song accompaniment; current feature-based pop-song results motivate a focused reliability study, while qualified end-to-end teachers and student gains remain future evidence.”
 
 The [literature comparison](LITERATURE_COMPARISON.md) retains published settings and protocol differences. Published scores and project development percentages must stay in separate panels; a shared model name or metric label is insufficient for a superiority claim.
+
+## Related product/model reference — 8 December 2026
+
+[DeChord review](DECHORD_REVIEW.md) and [Vietnamese](DECHORD_REVIEW-VIE.md) trace the product adapter to pretrained lv-chordia (CNN/BiLSTM ensemble + HMM) and the original structural representation. It is relevant to song-practice UX and the parked Root/Triad/Bass/7/9/11/13 idea, not evidence of F/E/student KD or an automatic teacher replacement. No new training or UI implementation is introduced. The next task remains B13 Billboard reliability analysis.
 
 ---
 

@@ -1,6 +1,5 @@
 # Báo cáo teacher F/E cho buổi thuyết trình với giảng viên
 
-
 ## Quyết định hiện tại cho phân tích hợp âm cả bài hát — 8/12/2026
 
 **Mục tiêu người dùng đã xác nhận:** nhận một bài hát có nhiều nhạc cụ, phân tích thành chuỗi hợp âm có mốc thời gian để người chơi đánh theo bài hát. Đây là nhận diện hòa âm của bản mix, không chỉ nhận diện tiếng guitar đơn. Vì vậy không chọn model ứng dụng chỉ bằng điểm GuitarSet. Phần này thay cho mô tả trạng thái/bước tiếp theo của snapshot 4–5/12 bên dưới; không xóa thí nghiệm cũ hay đổi tiêu chí thành công của chúng.
@@ -104,6 +103,10 @@ Sau audit mới chọn can thiệp giới hạn nếu nhắm đúng lỗi miền
 Có thể kết luận: “Đã triển khai và audit hệ thống frame/event dựa tài liệu, đo tác động khác nhau theo domain của data/recipe, và khoanh vùng điểm yếu E. Mục tiêu là accompaniment theo cả bài hát; kết quả pop-song dựa feature hiện có dẫn tới nghiên cứu reliability tập trung, còn teacher end-to-end đủ chuẩn và student gain vẫn cần bằng chứng.”
 
 [Đối chiếu literature](LITERATURE_COMPARISON.md) giữ setting công bố và khác biệt protocol. Điểm paper và development project phải ở hai panel riêng; cùng tên model/metric chưa đủ để tuyên bố hơn paper.
+
+## Tham khảo sản phẩm/model liên quan — 8/12/2026
+
+[Review DeChord tiếng Việt](DECHORD_REVIEW-VIE.md) và [bản tiếng Anh](DECHORD_REVIEW.md) truy adapter về lv-chordia pretrained (ensemble CNN/BiLSTM + HMM) và biểu diễn gốc. Có ích cho UX luyện theo bài hát và phương án Root/Triad/Bass/7/9/11/13 dự trù, chưa chứng minh KD F/E/student hay lý do tự thay teacher. Không triển khai UI/train mới. Tác vụ tiếp theo vẫn là audit reliability Billboard B13.
 
 ---
 

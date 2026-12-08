@@ -120,3 +120,9 @@ Dừng sau các đối chứng đã định. Không tự tăng cap, thêm data, 
 ## 9. Những việc chưa chốt
 
 Đề xuất hiện tại: compact BTC, Track A trước, F soft KD trước, rồi hard Root/Triad agreement. Sau buổi báo cáo mới chốt khả năng chạy/cost, batch/update budget, T/lambda, schema cache/kiểm tra alignment và evaluation độc lập. Label-budget SSL và train lại teacher thuộc lượt nghiên cứu khác. Bản thảo này chỉ ghi ý tưởng để trao đổi với thầy, chưa triển khai các bước đó.
+
+## Tham khảo DeChord và structured recognition — 8/12/2026
+
+[Review DeChord](../baselines/teacher-review/DECHORD_REVIEW-VIE.md) phân biệt ensemble/HMM năm model pretrained với student dự kiến học từ F/E và annotation thật. Bảy yếu tố Root/Triad/Bass/7/9/11/13 (Root+Triad gộp trong mạng tham khảo) là prior work, không phải đóng góp mới của bản thảo. Teacher hiện tại không cung cấp target Bass/9/11/13; thành phần thiếu phải mask, không bịa là vắng mặt. Notes/bass parse cho UI và confidence null không phải soft distribution. Review này chưa triển khai/cho chạy student vocabulary lớn hay teacher thứ ba.
+
+Bản thảo vẫn giữ thiết kế pilot CQT lịch sử. Mục tiêu đã làm rõ là bài hát đa nhạc cụ; candidate chroma/Billboard hiện tại không thừa hưởng bảo đảm confidence/coverage B3 cũ. Protocol student thực thi sau này cần chốt lại teacher/input/label, control supervised-only/ordinary KD, alignment thời gian và data role. CE annotation khác auxiliary teacher loss; không chạy draft cũ như protocol full-song hiện tại.

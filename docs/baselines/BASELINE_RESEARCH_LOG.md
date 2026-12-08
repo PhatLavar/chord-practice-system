@@ -234,7 +234,6 @@ Raw-time F/E complementarity adds 83.65 E-only correct eligible seconds, giving 
 
 Decision: preserve SWD and both baselines, including the negative event result. Diagnose weak event source fit/free-running undersegmentation before unchanged event seed repeats or expensive mixture sweeps. The observation does not isolate a cause and does not justify dropping SWD, increasing the cap after valid early stopping, or claiming cross-corpus improvement. B2 GuitarSet-only/SWD-only/mixture controls and the student experiment remain unrun. T4 elapsed screening is 1,097.82/369.78 seconds for F/E; F includes per-epoch full-training recognition monitoring, so these are not matched optimizer-throughput measurements. See [SWD results](SWD_CORPUS_ADMISSION.md#verified-swd-result), [verification](../../reports/baselines/b1-swd-fe/verification.json), [diagnostics](../../reports/baselines/b1-swd-fe/diagnostics.json) and [CPU replay/source fit](../../reports/baselines/b1-swd-fe/checkpoint-replay.json).
 
-
 ## 4 December 2026 — SWD E token diagnosis and bounded long-fit gate
 
 Used the existing epoch-93 checkpoint without training or reselection to separate temporal continuation from chord labeling. Teacher-forced next-onset grammar accuracy is 6.02% train / 0.93% validation, while root is 43.15/35.50% and quality conditioned on the gold root is 66.86/48.03%. Initial zero and EOS are separate groups. EOS is top-1 at 56.41/55.73% of gold-prefix positions where another event is required. Phase CE recomposes the independently replayed aggregate CE within 1e-6; no claim of calibrated confidence follows.
@@ -249,7 +248,6 @@ Reviewed the pinned author's teacher-forced loss, greedy decoder and template: t
 
 All 130 project tests pass. Executed the actual b07 preparation cell locally against pinned source/cache and confirmed the same four selected train crops; the paired CUDA fitting cell remains unrun. Static checks cover 24 notebooks and 31 configs. Tests also execute the actual paired-run/export cells with synthetic outcomes, preserving a failed control and rejecting a changed checkpoint; those fixtures provide no LR efficacy evidence.
 
-
 ## 4 December 2026 — paired long-sequence LR probe verified
 
 Imported swd-ted-long-fit-lr-seed20261119-results.zip from the prescribed 9dba1c1. Verified CRC, all 11 export hashes and exact 12-file inventory, all 66 source hashes, both pinned configs, the shared full-SWD Kaggle cache identity, deterministic selection of the same four train compositions/crops, identical fresh initial weights/first-step loss, every scheduled history/stopping record and checkpoint config/update/state hash. Configs differ only in learning_rate. The failed control is preserved and the other arm runs independently, confirming that the expected cap RuntimeError did not abort the experiment.
@@ -259,7 +257,6 @@ On the same four training clips (58 events), LR 1e-5 reaches 3/4 exact free-runn
 Fresh CPU loading of both saved checkpoints reproduces all eight final generated sequences exactly, using local regenerated CQT despite different feature bytes/runtime. Checkpoint tensors and state hashes match; inference changes neither weights nor files and adds no optimizer updates or reselection. The original local CPU control and its failed gate remain historical evidence; the paired GPU control was run afresh, not substituted from CPU.
 
 Decision: this demonstrates a stronger train-only fitting response to LR 3e-5 in one fixed four-crop/one-seed task. It does not establish validation improvement, a universal optimal LR or a qualified teacher. The fitting global batch is 4 versus 32 for full-corpus training. Next declare a fresh full-SWD LR comparison retaining the original 1e-5 control and holding every other data/model/training/selection policy fixed; do not continue from memorized four-crop checkpoints. That full-corpus candidate, corpus mixing and student training have not run. No source/config/notebook changes occur during this verification; reuse the matching-source 130-test setup proof and perform documentation/static checks. [Verified protocol/result](TE_DS_SWD_DIAGNOSTIC.md#verified-paired-gpu-result) and [machine-readable audit/replay](../../reports/baselines/b1-swd-fe/lr-fit-verification.json) retain the evidence and limits.
-
 
 ## 4 December 2026 — full-SWD LR 3e-5 comparison prepared
 
@@ -273,7 +270,6 @@ Executed the actual new preparation and CPU smoke cells locally: native profile 
 
 All 134 project tests pass, with focused control-matching/export checks rerun after adding the percentage-point delta assertion. Static validation covers 25 notebooks and 32 configs. No full-corpus LR 3e-5 CUDA score is claimed.
 
-
 ## 4 December 2026 — full-SWD LR 3e-5 result verified: no recognition gain
 
 Verified the returned swd-ted-full-lr3e5-seed20261119-results.zip at cf58d14: CRC, all 38 export hashes and exact 39-file inventory, four stage inventories with 67 source hashes each, pinned candidate/control configs, raw cache/reference/index/fold identities, fresh initialization and profile/training links. All historical-control checks match, including exact cache/runtime and every original model/trainer/data source file; mode is verified_historical_control, so no fallback training is needed. Only initial LR differs from the already verified original control.
@@ -286,7 +282,6 @@ Frozen CPU replay exactly matches every validation token sequence and all four G
 
 Decision: preserve this negative result and retain LR 1e-5 as the original full-SWD control. The four-crop LR 3e-5 fitting success remains valid but does not generalize to the declared full-corpus policy. Do not promote the candidate, force more epochs after valid stopping, sweep further LRs on this reused development split or infer that the architecture is universally incapable. No new mixture, student or training condition is implemented during verification. Reuse the matching-source 134-test setup proof; documentation/static checks pass. [Protocol and result](TE_DS_SWD_FULL_LR.md#verified-full-corpus-result), [independent audit](../../reports/baselines/b1-swd-fe/full-lr-verification.json) and [checkpoint replay/source fit](../../reports/baselines/b1-swd-fe/full-lr-replay.json) retain evidence and limits.
 
-
 ## 4 December 2026 — B2 frozen transfer exposes event domain sensitivity
 
 Completed all eight GuitarSet/SWD source-target cells using fixed seed-20261119 checkpoints: GuitarSet batch-16 BTC and budget-300 unknown-289 TE-DS, SWD BTC and original LR-1e-5 TE-DS. Archive/checkpoint hashes were fixed before transfer scores. Excluded the failed full-SWD 3e-5 candidate. No training, checkpoint selection, thresholding or normalization fitting occurs; F uses its exported source-training normalizer and E uses native CQT with no scalar normalizer. Raw reference pools match exactly between front ends; all 60 GuitarSet and ten SWD validation recordings remain included, including all 100/66 event audio crops. Player 04 is not read.
@@ -296,7 +291,6 @@ Cross-source Root/MajMin/Triads/Tetrads: GuitarSet BTC→SWD 41.00/33.85/30.40/2
 The separate saved-prediction audit checks all 446 sealed artifact hashes, full audio coverage, BTC argmax and E token/LAB roundtrips, per-quality duration scores, metric masks and segmentation. Both E native diagonals match every original GPU token and all scores; BTC/SWD matches all 17,051 frames. BTC/GuitarSet changes one of 19,714 frames (05_BN1-147-Gb_solo at 9.195102 seconds, native BTC IDs 112→155); Root increases 0.005080751 points while MajMin/Triads/Tetrads remain exact. Different local feature numerics and CPU/library runtime coexist, so the cause is not isolated. Record the deviation rather than claim exact GPU replay. An incorrect process-status check triggered a redundant second inference into a separate directory; all eight metric dictionaries and saved LAB/NPZ/token files are byte-identical. This is not a new seed or independent condition. Both executions are retained locally.
 
 Decision: retain per-source controls and diagnose the event representation/generation behavior on training data before declaring a bounded mixed-source training comparison for both families. No new LR sweep, teacher promotion, student or mixture run follows automatically. Transfer weakness does not prove mixture training fails or establish universal architecture superiority. Historical validation exposure, one fixed seed, different source optimization/selection budgets, player-versus-composition grouping and missing cross-corpus near-duplicate checks limit claims. The original source-fit and negative LR findings remain unchanged. The 137 project tests pass; static notebook/config/documentation checks are recorded with the [independent audit](../../reports/baselines/cross-corpus/verification.json). See [protocol, full matrix and reproduction](B2_CROSS_CORPUS.md).
-
 
 ## 4 December 2026 — B2 mixed-source experiment implemented, GPU outcomes pending
 
@@ -314,7 +308,6 @@ The 143-test suite passes, including real optimizer-loop budget/prefix/isolation
 
 
 Additional setup verification: full native production global batches also complete one real CPU optimizer step (F 16/16, E 32/4), without running full-budget training. Final blank-line grouping improves function readability while preserving both parsed Python ASTs; executed source hashes, final hashes and this equivalence are recorded without rewriting historical stage identities. The final 143-test run passes after that formatting-only change. CPU timings and memory are not CUDA benchmarks.
-
 
 ## 4 December 2026 — B2 mixture GPU results verified: modest frame benefit, event tradeoff
 
@@ -338,7 +331,6 @@ Read-only selected-mixture checkpoint replay is complete: BTC reproduces all 36,
 
 Quality-specific caution: GuitarSet selected F min7 duration recall is 12.44% native, 0.83% mixture B and 4.03% mixture 2B, despite higher overall Tetrads and major/minor recall. This is a class tradeoff, not proof of improved rare/extended-chord pseudo-labels or a new rarity definition.
 
-
 ## 4 December 2026 — B3 component agreement adds partial coverage, rare reliability remains unmet
 
 Committed the fixed protocol/pair at ac53658 before examining agreement. Primary is the selected mixed-B BTC/F and TE-DS/E, both update 1,800, from the checksum-pinned verified b09 archive. Selection is justified by the shared base training-source condition; no source-only/2B pair search follows the results. Existing validation/checkpoint exposure prevents an untouched-test claim. The reliability-weighted disagreement proposal remains a parked hypothesis, not implemented or used in these masks.
@@ -357,7 +349,6 @@ All 149 tests pass, including six focused reference-independent alignment, N/X/O
 
 Decision: preserve partial-coverage evidence for some common components, with explicit precision/quality/default-label limitations. The rare-chord objective remains unmet under these teachers. Freeze these findings before any separately proposed calibration, data, weighting or small student ablation; do not turn this analysis into another automatic training sweep.
 
-
 ## 4 December 2026 — teacher E diagnosis separates initial X errors and weak continuation
 
 Continue teacher investigation before student implementation. Freeze the same B3 mix-B E, seed 20261119/update 1,800, archive/checkpoint/state hashes. Analyze every saved validation audio crop and the archived source-only/mixed endpoints without reselection. Then run a CPU teacher-forcing probe on all 817 encodable train/validation crops, no optimizer or gradients. The implementation reuses the pinned author model, project grammar and existing SWD diagnostic method. No notebook, model, decoder, target, optimizer, sampling or selection policy changes.
@@ -369,7 +360,6 @@ Initial known-Root accuracy train/validation is 29.31/25.71% on GuitarSet and 38
 Validation CE is 2.06621039/2.73306232; equal-corpus mean matches the archived selected 2.39963639 within 0.000001. Local cache index/references match exported labels exactly; native feature bytes/runtime differ from Kaggle, with prior complete outcome replay and current initial-Root replay explicitly recorded. Checkpoint state is unchanged. Six focused tests plus the existing suite pass: 155 total. Static notebook/config/documentation checks retain old entry points; there is no new training notebook. [Protocol/results](TE_DS_MIXTURE_UNKNOWN_DIAGNOSTIC.md), [measurements](../../reports/baselines/b3-agreement/ted-unknown-diagnosis.json) and [verification](../../reports/baselines/b3-agreement/ted-unknown-verification.json) preserve evidence.
 
 Decision: first-label classification and continuation are both measurable teacher weaknesses, even with gold prefixes or training examples. Do not claim that exposure bias, missing labels, padding, rare-class imbalance or a single decoder rule alone explains the deficit. Keep student pending. Propose one future selection-only comparison on the same training trajectory: earliest strict best equal-corpus free-running Tetrads versus current CE selection, retaining both and terminal outputs with unchanged architecture/data/budget. This tests recognition alignment rather than asserting a repair; runtime must be profiled and a separate protocol implemented before GPU use. No intermediate checkpoint is retroactively selected and no new training condition is run here.
-
 
 ## 4 December 2026 — final bounded E comparison and supervisor-review package
 
@@ -383,7 +373,6 @@ Local validation: four focused selection tests cover source-balanced primary agg
 
 Next user action: run b10 on Kaggle and return b3-ted-selection-seed20261119-results.zip to runs/imports/. Full CUDA profile/trajectory/runtime, the final E selection result and independent returned-ZIP audit are pending. Incorporate that outcome and literature-qualified interpretation before marking the presentation snapshot complete; do not launch student work before the supervisor presentation.
 
-
 ## 5 December 2026 — final E selection result verified: same checkpoint, no gain
 
 Verified b3-ted-selection-seed20261119-results.zip, 483,346,645 bytes, SHA-256 0f4f2e9a8be2fa60873fbb85193a130e90f570344d156dc274af2e1ab2ec036c, revision b63f96a. The independent auditor checks CRC and all 1,746 export hashes, exact stage inventories, four profile/train records, 73 source files against Git, six checkpoint states, frozen configs/splits/cache manifests, initial-state/profile links, every LR/source draw/exposure/token count and both earliest strict-best criteria. Independently decodes and rescores every observation/endpoint/profile: 1,564 LABs, 18 full and two smoke observations, 56 corpus-level prediction cells. Full recognition retains all 100/66 validation audio crops; CE retains 100/64 targets. [Complete audit](../../reports/baselines/ted-selection/result-verification.json), [recheck tool](../../tools/verify_ted_selection.py).
@@ -396,7 +385,6 @@ Full train time is 964.06 seconds/16.07 minutes including validation/endpoints; 
 
 Decision: preserve the no-gain result. Switching these two checkpoint criteria within the declared 18 observations does not fix E, while unobserved intermediate states or other recipes are outside this claim. Close the planned teacher snapshot for the supervisor presentation: architecture, algorithms, dataset/label/split contracts, metrics, controlled results and qualified literature comparison are documented in English/Vietnamese. No extra teacher sweep, new dataset, cleanup or student code is added. Present to the supervisor next; student supervision/KD begins after that presentation.
 
-
 ## 5 December 2026 — student supervision/KD discussion draft, no execution
 
 At the user's request, wrote the [English draft](../student/STUDENT_SUPERVISION_DRAFT.md) and [Vietnamese companion](../student/STUDENT_SUPERVISION_DRAFT-VIE.md) before implementation. Proposed first student is a smaller BTC using the existing adapter and a shared flat 170-class output; proposed dimensions are four bidirectional blocks/width 64, subject to profiling and a separate frozen protocol. Start with supervised S0 and F soft KD, then compare F-only, whole-chord and component-agreement hard supervision under the same student/objective. Root/Triad are the first proposed selective components; Extension/Gate stay diagnostic because of observed none dominance and missing N support. Partial-component likelihood is marginalized from the complete student distribution without renormalizing away N/X. Fixed full-transfer-duration normalization makes coverage and auxiliary weight explicit.
@@ -404,7 +392,6 @@ At the user's request, wrote the [English draft](../student/STUDENT_SUPERVISION_
 The draft distinguishes Hinton-style soft distribution matching from hard pseudo-label selection, cites Hinton et al., Kim/Rush sequence-level distillation and FixMatch as related foundations rather than claimed reproductions, and avoids directly mixing conditional E token probabilities with F frame logits. E acts as a selector of agreed F components; this does not recover E-only corrections on disagreement. A coverage-matched F-only follow-up is required before attributing a promising result specifically to filtering quality rather than supervision amount. Budgets, temperatures/lambdas and independent evaluation remain to be prespecified; this is not a runnable experiment plan.
 
 Explicitly separate Track A, reuse of current fully train-supervised teachers for compression/transfer, from Track B, a future label-budget SSL study requiring L/U split before teacher fitting and no hidden-label access. Validation outputs never become training labels; grouping, class order, timing, X/N, empty masks, paired initialization/draws and default-label distribution must be checked. Proposed primary pilot metric is per-corpus/equal-corpus raw-reference Tetrads, with per-quality/rare support and deployment cost secondary. No student performance, annotation savings or rare-chord gain is claimed. No model/config/notebook, pseudo-label cache or training is created; implementation remains after the supervisor presentation. Documentation/static link checks are sufficient for this writing-only change.
-
 
 ## 2026-12-06 — B4 paired CQT/NNLS frontend study prepared
 
@@ -414,13 +401,11 @@ Use the pinned author NNLS plugin via a hash-pinned Sonic Annotator host. Local 
 
 [Setup evidence](../../reports/baselines/frontend-comparison/setup-verification.json) records 165 passing unit/regression tests, six focused frontend tests, two running-kernel notebook checks and [real-feature probes](../../reports/baselines/frontend-comparison/real-feature-probes.json). Static checks cover 28 notebooks and 37 configs. The complete actual-corpus smoke/profile/export matrix and full GPU training remain unexecuted; do not report a chroma accuracy gain/loss yet. Export small metrics/source evidence separately from the four selected checkpoints for easier downloads. The frozen pre-presentation teacher snapshot stays intact; B4 is a newly authorized follow-up.
 
-
 ## 2026-12-06 — F auxiliary-data idea recorded; execution deferred
 
 At the user's explicit request, recorded [a future F-only study](F_AUXILIARY_DATA_PLAN.md) and [Vietnamese companion](F_AUXILIARY_DATA_PLAN-VIE.md): fresh GuitarSet/SWD control versus +SECD, +isolated-guitar-chords, and +both, with a fixed declared frontend/architecture/recipe. These candidate datasets have not been admitted. Clip labels do not establish frame labels for silence, strumming gaps or tails; later masks or a clip-level objective require explicit design. SECD constituent-note reuse, isolated-guitar single-player limits, source overlap, compute/exposure controls and per-corpus evaluation are open questions.
 
 The user clarified that current work should wait for b11 results. This is documentation only: no dataset download/admission, implementation, config, notebook or training for this idea. Frontend and sampling/budget decisions are not finalized; no benefit is claimed. The existing b11 experiment and frozen teacher report remain unchanged. Next review the user's CQT/chroma result artifacts when available.
-
 
 ## 7 December 2026 — b11 frontend result verified
 
@@ -434,7 +419,6 @@ Preserve limitations: F chroma increases fragmentation; E remains weak, predicts
 
 Decision: chroma merits bounded paired seed confirmation, which is not yet implemented or run. No automatic switch of the final teacher pair or KD evaluation follows this screen. The SECD/isolated-guitar proposal remains deferred/documentation only; no auxiliary data is downloaded or admitted. Production sources, configs and the b11 notebook are unchanged by this review.
 
-
 ## 2026-12-07 — b12 paired frontend repeats prepared
 
 After user authorization, extended the existing frontend runner rather than adding a parallel trainer. The repeat config inherits b11; seed propagates into the shared mixture plan, effective model settings and sampler. Added b12 for seeds 20261120/20261121, eight fresh full runs (F 2,000 / E 1,800 updates each), with isolated profiles and two-update CPU smokes. Native/NNLS caches and splits remain shared and unchanged. b11 remains usable with its historical default seed/config.
@@ -445,7 +429,6 @@ The automatic aggregate reports only the two new seeds, paired percentage-point 
 
 Local acceptance: all 170 unit/regression tests pass, including full-model backward/decode and the real notebook orchestration function with mocked launch boundaries. Static validation passes for 29 notebooks/38 configs. Fixture ZIPs verify export inventory/hashes and eight-weight separation. [Setup evidence](../../reports/baselines/frontend-comparison/repeat-setup-verification.json) states these limits explicitly; actual-corpus b12 execution and GPU repeats remain pending.
 
-
 ## 2026-12-07 — b12 paired frontend results imported and audited
 
 Both additional seeds execute revision 3507e7d with all eight full runs complete. Audits check 32 profile/train stages, 64 independently rescored endpoints, eight selected weights and 24 intentional terminal/smoke omissions. New-only aggregates reproduce the exported summary. Historical seed 20261119 is explicitly reused after confirming parsed input metadata, normalization, references, crop rosters and feature hashes match; GuitarSet F has a metadata serialization byte-hash difference without a content/feature change. Only frontend seed orchestration changed production source since b11.
@@ -455,7 +438,6 @@ Both additional seeds execute revision 3507e7d with all eight full runs complete
 Decision: chroma is a stronger F frontend candidate under this recipe; E's per-corpus superiority is unconfirmed. Three descriptive seeds on reused development splits are not formal significance/non-inferiority or an independent literature benchmark. Joint training with per-corpus scoring still does not measure the benefit versus single-corpus training. Selected-checkpoint inference replay is separate evidence. No production training code, notebook or config is changed by this review; no new training, auxiliary dataset, final teacher promotion or student/KD implementation starts.
 
 Selected-checkpoint CPU replay also passes for all eight new weights: 147,060 unchanged frame decisions and 664 unchanged E crop token sequences/forced-stop flags, zero F score deltas, model states unchanged. Both new CQT-E models are decoded directly. Existing reviewed validation reconstruction is reused only after provenance/content checks; no train statistics are fitted. Floating-point logit/feature bytes are not universally identical across runtimes. Reports are linked in the repeat instructions. Static notebook/config/doc-link validation and auditor syntax/format checks pass; production sources are unchanged and the prior 170-test setup proof is reused.
-
 
 ## 2026-12-07 — B5 Billboard admission and common-feature preparation
 
@@ -468,7 +450,6 @@ Six pinned NNLS executions on two predetermined admitted training recordings est
 Proposed later four-run screen freezes architecture/loss/budget/selection, uses a control-train-fitted F scalar shared across both arms and declared 25/25/50 source-example sampling in the candidate. Fixed compute reallocates old-source exposure; it is not a pure additional-data effect. Billboard validation remains secondary; raw-reference duration must include grid-invalid and missing-feature regions under an explicit prediction/X-tail policy. Full caches, three-corpus adapters and a new training notebook are not yet implemented. No model optimizer, augmentation, new architecture, final teacher promotion or student/KD is started. Old NNLS code/transforms/caches/notebooks are unchanged.
 
 All 175 regression tests pass, including five new admission tests and existing notebook import checks. The data module preserves layer ownership with no training-module import. Actual-corpus audits, feature probes and validation checks provide preparation evidence, not recognition scores.
-
 
 ## 2026-12-07 — b13 three-corpus F/E experiment implemented
 
@@ -510,7 +491,6 @@ Preparation has atomic per-record checksum recovery; model training has no optim
 
 Local completion: [setup proof](../../reports/baselines/e-augmentation/setup-verification.json) seals 194 passing tests (ten new), fresh-snapshot ten-recipe/three-layout checks, eight real recording smoke caches/twelve paired views, and eight isolated CPU profile/train stages plus frozen diagnostics. Integration caught JSON tuple/list identity and overlong smoke reference assumptions before publishing; regression tests now cover both. Layer ownership keeps data helpers independent of training modules. Only final local proof remains; superseded task-local runs/snapshots were removed. Full paired feature extraction, four GPU jobs and benefit conclusions remain pending Kaggle.
 
-
 ## 2026-12-07 — b14 E augmentation results imported and verified
 
 Both ZIPs bind revision `17605f0` and pass safe-path/CRC/manifest/source/config/target/sampling/state checks. [Results and decision](E_AUGMENTATION_INSTRUCTION.md#verified-b14-gpu-result--7-december-2026), [artifact audit](../../reports/baselines/e-augmentation/result-verification.json) and [CPU sample replay](../../reports/baselines/e-augmentation/selected-sample-replay.json) retain all four conditions. All 32 smoke/full selected/terminal endpoints independently rescore; 24/24 sampled selected-checkpoint sequences match GPU tokens/stop flags. Original source archives match, but SWD resampled and pitch-shifted training waveform byte hashes differ across runtimes; full feature arrays/all-crop probabilities are not numerically replayed.
@@ -518,7 +498,6 @@ Both ZIPs bind revision `17605f0` and pass safe-path/CRC/manifest/source/config/
 All full conditions select the terminal update 1,800 by earliest minimum CE. CQT control→augmented Tetrads is 8.629→8.094% GuitarSet / 16.925→16.942% SWD (−0.535/+0.016 points); chroma is 11.826→8.338% / 20.594→23.474% (−3.488/+2.881). Equal-source CE worsens for both inputs. Gold-prefix premature EOS rises on both corpora: CQT 292→372 of 502 GuitarSet and 332→375 of 750 SWD; chroma 227→300 and 338→437. Chroma GuitarSet minor recall falls 26.37→2.84%, while SWD major/minor gains coexist with weaker dominant-7 recall and zero min7/dim7/hdim7 correct duration. The augmentation package has not solved E's continuation/complex-chord weakness.
 
 Matched slot draws and 28,800 examples per source do not imply equal token exposure: recropping raises cumulative supervised units 578,175→603,576 GuitarSet and 1,168,644→1,188,627 SWD. Keep fresh B6 chroma control as reference, preserve the SWD-specific gain and negative results, and do not promote the package universally. One seed/frozen limited-range view/librosa backend is not a rejection of online augmentation or the full author recipe. A bounded paper-aligned target-policy comparison with unchanged detailed raw-reference scoring is a proposed next design, not an implemented target change. No model/notebook/config modification, new training/seed, corpus admission or student/KD starts in this review.
-
 
 ## 2026-12-07 — E target-policy audit and proposed matched comparison
 
@@ -624,7 +603,6 @@ Backoff train→development root/quality is GuitarSet 72.73→63.64% / 64.39→5
 
 The planned diagnostic is complete. Next proposed stage is one bounded fitting/optimization intervention with a fresh unchanged-recipe control, unchanged data/architecture/raw-reference metrics, informed by existing negative SWD LR/budget controls. No decoder-only explanation, immediate encoder replacement, blind grid or automatic extra-data claim. No new training/notebook/model/dataset/student is launched by this review.
 
-
 ## 2026-12-08 — B13 coverage replay and bounded E objective design
 
 The user questioned whether three-corpus training had already run and whether 25/25/50 discarded data. B13 had indeed included all eligible train examples; the weights allocate with-replacement draws, not retained dataset fractions. The earlier proposal to newly admit Billboard overlooked this recorded result and is superseded. [Coverage/curve evidence and design](BILLBOARD_MIXTURE_INSTRUCTION.md#b13-coverage-audit-and-next-experiment-design--8-december-2026), [Vietnamese](BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#audit-coverage-b13-và-thiết-kế-lượt-tiếp-theo--8122026) and [sampler replay](../../reports/baselines/billboard-mixture/exposure-analysis.json) preserve the correction.
@@ -633,7 +611,6 @@ All four B13 histories replay exact draw hashes and distinct-example counters; E
 
 Priority is a design-only fresh B16-backoff E pair: pooled-token mean versus equal-source token-mean CE, unchanged sampler/architecture/data/1,800-update budget. Equal crop quotas currently yield unequal token shares; that mechanism is not established as the failure cause. Keep identical ordinary-CE checkpoint selection and raw-reference recognition/component evaluation. Prespecified screening requires +1 point equal-G/S selected Tetrads and no source regression. No F rerun, new corpus, notebook, train-loss implementation, model training or student work in this review. Next implementation is isolated source-loss weighting with gradient-equivalence checks and a fresh-session two-run notebook.
 
-
 ## 2026-12-08 — B19 E source-loss control implemented and locally verified
 
 [Notebook B19](../../notebooks/baselines/b19_e_source_loss.ipynb), [frozen config](../../configs/baselines/e-source-loss.json), [instructions](BILLBOARD_MIXTURE_INSTRUCTION.md#implemented-b19--8-december-2026) and [Vietnamese](BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#b19-đã-triển-khai--8122026) implement the paired B16-backoff chroma objective experiment. An optional source-weight argument in the shared token trainer uses global-batch source denominators during microbatch accumulation; default pooled gradients/outputs are preserved. Ordinary token CE remains the common checkpoint criterion and training_loss log, with candidate training_objective recorded separately. Both runs keep identical source slots/draws, initialization, architecture and 1,800-update schedule.
@@ -641,7 +618,6 @@ Priority is a design-only fresh B16-backoff E pair: pooled-token mean versus equ
 Fresh-session setup, two CPU smoke runs, two full GPU runs, fixed native-policy train/development CE, EOS/component diagnostics and the frozen B18 event manifest/probe all precede two-ZIP export. No prior B16 Input ZIP is needed. The unchanged B18 producer is reused through a separate fresh-checkpoint tool, preserving its historical source audit. Per-quality hard-label duration precision/coverage explicitly excludes unscorable reference time and counts false positives on N; this is not confidence calibration. Export snapshots the new config/notebook/tests/tools and retains only selected full weights.
 
 [Local proof](../../reports/baselines/e-augmentation/source-loss-setup.json) records 209 passing regressions, eight fresh-checkout tests without runs/raw/cache, two actual-model isolated profiles and two two-update CPU runs, unchanged selected-weight fixed diagnostics and eight real component probes. A stale local source-bound cache was preserved; extraction used a separate bank. A precision interval-type bug was caught and fixed before final passes. The smoke uses global/microbatch 4/2 and eight-token decoding; it is execution evidence, not improved recognition. Full 3,600-update GPU training, complete 972 model-event probes on new weights and real full-size Kaggle export remain pending. Next action: run B19 on Kaggle with Internet/GPU, download both ZIPs, then audit the predefined recognition/conditional tradeoffs before any new corpus/seed expansion or student work.
-
 
 ## 2026-12-08 — B19 imported: GuitarSet gain, SWD regression, joint screen fails
 
@@ -653,7 +629,6 @@ B18-matched conditional development root/quality improves on GuitarSet (63.64→
 
 Keep pooled_tokens as common G/S E reference and preserve source_mean as a GuitarSet-specific candidate, not a universal teacher replacement. Do not retrospectively change the screening criterion, repeat seeds, increase budget or retrain F to rescue this result. Next non-training work: consolidate architecture/data/metric/negative-control evidence and declare the primary corpus/application objective before a new training condition. No new notebook, model/data/decoder/architecture or student/KD work starts during this review. One seed on repeatedly used development splits cannot establish significance or paper superiority.
 
-
 ## 2026-12-08 — Application clarified: full mixed-instrument songs, not isolated guitar
 
 The user explicitly confirmed the goal: analyze a song into timestamped chords for a player to accompany, including multiple instruments. This corrects the earlier suggestion to prioritize GuitarSet as the application domain. [Updated English teacher decision/report](teacher-review/TEACHER_F_E_REPORT.md#current-decision-for-song-to-chord-accompaniment--8-december-2026), [Vietnamese](teacher-review/TEACHER_F_E_REPORT-VIE.md#quyết-định-hiện-tại-cho-phân-tích-hợp-âm-cả-bài-hát--8122026) and [machine evidence/checkpoint ledger](../../reports/baselines/teacher-review/current-teacher-evidence.json) consolidate current results while preserving the original 4–5 December CQT presentation snapshot as explicitly archived history.
@@ -661,3 +636,11 @@ The user explicitly confirmed the goal: analyze a song into timestamped chords f
 Primary application domain is mixed-instrument song audio. Billboard is the currently admitted pop-song development proxy, with supplied chroma/labels and no admitted raw audio; it is neither an untouched test nor a complete end-to-end audio validation. GuitarSet/SWD remain auxiliary/transfer scoreboards. Preserve B19's failed +1-point/no-source-regression gate rather than retroactively calling its GuitarSet gain an application success. B13 already tests both teacher families on G/S versus G/S/Billboard: on Billboard F rises 42.34→49.80%, E 17.94→25.13%, under G/S-only checkpoint selection. Keep both matched arms, treating +Billboard as song-domain candidates without final teacher qualification. B19 backoff crop-first diagnostics and B17 decoder candidates stay in separate tables; their gains are not composable or evidence of unseen Billboard performance.
 
 Architecture families remain BTC/TE-DS; current chroma input/context, output vocabularies, losses, selection rules, datasets, metrics, excluded targets, lack of calibrated complementarity/rare/silence evidence and literature comparability are explicit. Old CQT B3 agreement statistics do not qualify the current chroma/Billboard pair. No new notebook/training, architecture/data migration, threshold tuning, acquisition, student/KD or claim of paper superiority is made. Next proposed action is a read-only B13 Billboard audit of per-quality/timing errors and F-only/E-only/both/neither component correctness, with explicit masks and no oracle-boundary/confidence claim. New full-song audio admission is a later prerequisite for an end-to-end new-song claim.
+
+## 2026-12-08 — DeChord product/engine/related-work review
+
+The user supplied DeChord as a UX/UI analogue and asked how its training/models relate to F/E plus annotation-supervised student learning. [English review](teacher-review/DECHORD_REVIEW.md), [Vietnamese](teacher-review/DECHORD_REVIEW-VIE.md) and [pinned source receipts](../../reports/baselines/teacher-review/dechord-source-review.json) distinguish current React/Python/Tauri code from legacy PyQt, the preferred lv-chordia inference adapter from optional madmom CNN/CRF, and pretrained inference from original training. Reviewed DeChord aaca21a1, lv-chordia v1.1.0/990f0017 and original research code 481f4ce7; dependency range is not a fixed installed version.
+
+Pinned model code uses native CQT, a CNN/BiLSTM five-network ensemble, six probability groups (joint Root+Triad, Bass, 7/9/11/13), averaging and dictionary/HMM decoding. The original paper supplies the related decomposition/training basis; the packaged path is inference-only, not F/E/student distillation. The representation is prior art relevant to the user's parked factor proposal; no novelty, rare-quality superiority or benchmark percentages are inferred. Current flat-14-quality/token teachers cannot provide missing Bass/9/11/13 supervision, and deterministic UI parsing is not component confidence.
+
+Adopt as design references: absolute-time engine adapter, real audio-clock timeline, upcoming chord and A–B practice loop, independent playback tempo/pitch, raw prediction versus correction provenance. Keep voicing/lyrics/widget/packaging as later product scope; do not copy batch N suppression into research scoring. A future lv-chordia external reference requires audio-native CQT, pinned dictionary/weights, overlap/fold checks for Billboard-containing pretraining, and matched evaluation; existing NNLS24 cannot reconstruct its input. No app/model/dependency/data/training changes, external execution or new notebook are made. Immediate research priority remains the B13 Billboard error/complementarity audit, with component-vocabulary and external-baseline studies parked separately.

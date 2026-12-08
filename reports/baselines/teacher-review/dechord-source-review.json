@@ -1,0 +1,108 @@
+{
+  "review_date": "2026-12-08",
+  "scope": "Static source/docs inspection only; no app execution, model installation, training or benchmarking.",
+  "dechord": {
+    "repository": "https://github.com/chinmaykrishnroy/DeChord",
+    "commit": "aaca21a10a67088a761b75c54f5ab217e9e984df",
+    "files": [
+      {
+        "path": "backend/engines/chord.py",
+        "blob_sha": "33cc5108a2f3b5c691b7d6b31f24877aee6ced74",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/backend/engines/chord.py"
+      },
+      {
+        "path": "backend/domain/models.py",
+        "blob_sha": "950df653875e291223d5b38aa15c7de827103a07",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/backend/domain/models.py"
+      },
+      {
+        "path": "backend/requirements-analysis.txt",
+        "blob_sha": "d21c49f1cdc3ee3feb6d6a8cdb1ea16111974916",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/backend/requirements-analysis.txt"
+      },
+      {
+        "path": "backend/services/analysis_service.py",
+        "blob_sha": "cd306c6e40d75a4e6e73c208ec8fb85ca42d5f70",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/backend/services/analysis_service.py"
+      },
+      {
+        "path": "backend/core/config.py",
+        "blob_sha": "f6ba32febc1ae0b545cb37dc14f80ce0ea45df3c",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/backend/core/config.py"
+      },
+      {
+        "path": "frontend/src/features/timeline/Timeline.tsx",
+        "blob_sha": "730d6f98ab23d7527e1309f4355101867d183fee",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/frontend/src/features/timeline/Timeline.tsx"
+      },
+      {
+        "path": "frontend/src/features/playback/usePlayback.ts",
+        "blob_sha": "68fe490144c06c1ff820345ddb8ae318d34712a3",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/frontend/src/features/playback/usePlayback.ts"
+      },
+      {
+        "path": "frontend/src/types/music.ts",
+        "blob_sha": "2c2d3c1d5e869a12b091ddc3838bb7efc5d9a8df",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/frontend/src/types/music.ts"
+      },
+      {
+        "path": "frontend/src/features/guitar/model/guitar.ts",
+        "blob_sha": "05b48fca206d73fe2bbccd1a03703e14f9cb0d52",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/frontend/src/features/guitar/model/guitar.ts"
+      },
+      {
+        "path": "LICENSE",
+        "blob_sha": "08895aba70487393c16715988effca464c08842f",
+        "url": "https://github.com/chinmaykrishnroy/DeChord/blob/aaca21a10a67088a761b75c54f5ab217e9e984df/LICENSE"
+      }
+    ]
+  },
+  "lv_chordia": {
+    "repository": "https://github.com/openmirlab/lv-chordia",
+    "tag": "v1.1.0",
+    "commit": "990f00177029f043be24478f867005a52c6c304e",
+    "files": [
+      {
+        "path": "lv_chordia/chord_recognition.py",
+        "blob_sha": "249a311a0153071ce35c82be4a82229ff7d74bed",
+        "url": "https://github.com/openmirlab/lv-chordia/blob/990f00177029f043be24478f867005a52c6c304e/lv_chordia/chord_recognition.py"
+      },
+      {
+        "path": "lv_chordia/chordnet_ismir_naive.py",
+        "blob_sha": "91ce72f62d3e6be50f1f0432f640caa17e0a211f",
+        "url": "https://github.com/openmirlab/lv-chordia/blob/990f00177029f043be24478f867005a52c6c304e/lv_chordia/chordnet_ismir_naive.py"
+      },
+      {
+        "path": "lv_chordia/extractors/cqt.py",
+        "blob_sha": "e41e319cb19e7742c07c6160386ac9011f826d33",
+        "url": "https://github.com/openmirlab/lv-chordia/blob/990f00177029f043be24478f867005a52c6c304e/lv_chordia/extractors/cqt.py"
+      },
+      {
+        "path": "lv_chordia/extractors/xhmm_ismir.py",
+        "blob_sha": "d16bb72d44b211b4c4282c1d9b21634f33909c80",
+        "url": "https://github.com/openmirlab/lv-chordia/blob/990f00177029f043be24478f867005a52c6c304e/lv_chordia/extractors/xhmm_ismir.py"
+      },
+      {
+        "path": "lv_chordia/data/submission_chord_list.txt",
+        "blob_sha": "fe0391df5ec59e01fdf133d22776c65e4721bfb0",
+        "url": "https://github.com/openmirlab/lv-chordia/blob/990f00177029f043be24478f867005a52c6c304e/lv_chordia/data/submission_chord_list.txt"
+      },
+      {
+        "path": "pyproject.toml",
+        "blob_sha": "87a5a70632289bc8f77468c90284747bd8a03de0",
+        "url": "https://github.com/openmirlab/lv-chordia/blob/990f00177029f043be24478f867005a52c6c304e/pyproject.toml"
+      }
+    ]
+  },
+  "original_research": {
+    "repository": "https://github.com/music-x-lab/ISMIR2019-Large-Vocabulary-Chord-Recognition",
+    "commit": "481f4ce703f8822b99f4037e9104ba1760e21ea3",
+    "paper": "https://archives.ismir.net/ismir2019/paper/000078.pdf"
+  },
+  "limits": [
+    "DeChord allows lv-chordia>=1,<2; exact installed version/weights must be pinned for any future benchmark.",
+    "No recognition accuracy of DeChord or superiority over F/E is established by this review.",
+    "Published/pretrained model data overlap, vocabulary and input contracts need audit before comparing scores.",
+    "UI functions are source-supported, not visually or audibly tested in this review."
+  ]
+}
