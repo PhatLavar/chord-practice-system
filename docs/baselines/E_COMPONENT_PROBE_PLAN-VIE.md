@@ -2,7 +2,7 @@
 
 [English](E_COMPONENT_PROBE_PLAN.md) · [Manifest chọn mẫu](../../reports/baselines/e-augmentation/component-probe-plan.json) · [Lỗi B17 còn lại](B17_ERROR_ANALYSIS-VIE.md)
 
-Trạng thái 8/12/2026: **đã triển khai và qua smoke local; chờ probe Kaggle đầy đủ**. Manifest chỉ có địa chỉ event hiện có, không phải kết quả model hoặc nhãn supervision mới.
+Trạng thái 8/12/2026: **đã nhận và audit probe Kaggle đầy đủ; xem kết quả B18 bên dưới**. Manifest chỉ có địa chỉ event hiện có, không phải kết quả model hoặc nhãn supervision mới.
 
 ## Câu hỏi và phạm vi
 
@@ -62,3 +62,44 @@ Output có dự đoán/CE root và quality dưới gold root từng event, triad
 Chỉ tải **một file** `b18-matched-component-probe.zip` vào local `runs/imports/`. ZIP gồm `summary.json`, `selection.json`, manifest hash; không có weights mới. Giữ ZIP checkpoint input gốc; tải xong có thể end session. Output/ZIP cũ được bảo vệ; chưa resume feature prep hoặc inference dở, nên giữ lỗi và chọn output path mới khi chủ động chạy lại.
 
 Kiểm local gồm test scripted chứng minh prefix root dừng trước target root; prefix quality chứa root thật thay vì root vừa dự đoán sai, không lộ target/future token. Tám probe event với model thật phủ strict/backoff × GuitarSet/SWD × train/development trên smoke feature đã seal; logits finite, weights không đổi. Đây là kiểm thực thi, chưa phải chạy đủ manifest hoặc kết quả hiệu năng. Dựng feature và study 486 event đầy đủ còn chờ Kaggle. [Setup proof](../../reports/baselines/e-augmentation/component-probe-setup.json) ghi rõ phạm vi local.
+
+## Kết quả B18 đã kiểm chứng — 8/12/2026
+
+[Audit B18](../../reports/baselines/e-augmentation/b18-result.json) kiểm CRC/path, manifest/input/checkpoint/source hash, đủ **972 lượt model–event** (486 event × hai model), **316 crop feature**, đúng thứ tự event, hash target strict, grammar và vị trí prefix. Tính lại khớp correctness/triad/extension, mọi strata, confusion, CE trung bình, macro quality và mean matched cell. Đủ 124 quyết định first-root development được đối chiếu đều khớp output cũ. Lượt review này chưa replay logits hoặc byte feature local; state không đổi được gắn với source/checkpoint báo cáo producer, không phải một forward local mới.
+
+Manifest xuất khác file Windows chỉ ở CRLF/LF: byte file trong ZIP khớp chính xác bản LF đã commit và hash được báo; JSON và mọi event giống nhau. Không sửa target hoặc chọn lại mẫu.
+
+### Kết quả event khớp support
+
+Đơn vị % đúng trên mẫu supported đã định trước; quality nhận gold root. Joint là **đúng kết hợp conditional**, không phải accuracy chord tự sinh:
+
+| Model | Corpus | Partition | Root | Quality dưới gold root | Joint conditional |
+|---|---|---|---:|---:|---:|
+| Strict | GuitarSet | Train | 55,30 | 63,64 | 37,88 |
+| Strict | GuitarSet | Development | 42,42 | 53,03 | 28,03 |
+| Backoff | GuitarSet | Train | 72,73 | 64,39 | 48,48 |
+| Backoff | GuitarSet | Development | 63,64 | 56,06 | 37,12 |
+| Strict | SWD | Train | 42,34 | 61,26 | 30,63 |
+| Strict | SWD | Development | 27,93 | 43,24 | 11,71 |
+| Backoff | SWD | Train | 46,85 | 62,16 | 31,53 |
+| Backoff | SWD | Development | 29,73 | 43,24 | 12,61 |
+
+Mỗi partition có 132 event GuitarSet / 111 SWD, khớp corpus/quality/root/đầu-sau. Với backoff, root train→development giảm 9,09 điểm GuitarSet / 17,12 SWD; quality giảm 8,33/18,92. CE development cũng xấu hơn: root 1,127→1,275 / 1,742→2,400; quality 1,125→1,277 / 1,212→1,789. Có cả train chưa học tốt và khoảng cách development; không chỉ là train rất tốt rồi overfit, cũng không chỉ EOS tự hồi quy.
+
+Backoff tăng root GuitarSet so với strict 17,43 điểm train / 21,21 development. Quality tăng nhỏ hơn nhiều; quality development SWD giữ 43,24%. Như vậy lợi ích root/special-root không đồng nghĩa quality classifier đã tốt hơn đồng đều.
+
+### Quality và giới hạn context
+
+Macro quality backoff chỉ 46,67→38,59% GuitarSet và 38,50→26,62% SWD train→development, thấp hơn điểm gộp event. Macro chỉ cân đều bảy quality có mặt trong mẫu từng corpus; quality bị loại vẫn có support ledger. Mean root theo ô khớp cũng giảm: GuitarSet 72,73→63,64%, SWD 44,93→26,09%; hướng giảm không chỉ do kích thước ô khác nhau.
+
+Một số quality hiếm đã yếu trên train: quality hdim7 GuitarSet đúng 1/10 train, 0/10 development; maj6 0/2 cả hai. SWD hdim7 0/7, min7 0/5 quality đúng ở cả hai partition; root dim7 0/6 cả hai. Mẫu nhỏ/tương quan này chưa chứng minh class không học được hoặc thiếu trong joint training. Major/minor tốt hơn; quality minor SWD giảm 80,65→48,39% với 31 event mỗi phía. Không che support bằng một macro.
+
+Không có history tự sinh, first-event root backoff vẫn yếu: GuitarSet 50,00→38,89% (36 event mỗi bên), SWD 46,15→34,62% (26 mỗi bên). Điểm event sau được cung cấp nhãn trước đúng nên là conditional. Khớp root/quality/đầu-sau chưa khớp hết lịch sử/duration/acoustic context: độ dài prefix root trung bình train/dev 12,73/12,61 GuitarSet và 24,62/21,24 SWD. Strict-X history có thể ít quen thuộc với target native backoff; nhưng strict model cũng yếu trên chính train nên caveat đó không giải thích hết.
+
+### Quyết định sau diagnostic đã định
+
+Chưa có cơ sở sửa decoder đơn thuần hoặc thay architecture ngay. Giữ checkpoint strict/backoff và candidate penalty B17 làm tham chiếu. Bước tiếp nên **thiết kế một đối chứng fitting/optimization cụ thể có giới hạn**, giữ data/architecture, xét cả root/quality conditional train/held-out và recognition raw reference. Phải xem lại các control LR/ngân sách gấp đôi SWD từng thất bại trước khi chọn loss/schedule; phân tích này chưa chứng minh tăng LR/epoch hoặc thêm data sẽ hiệu quả. Cần control recipe gốc khởi tạo mới, đúng một can thiệp khai báo trước và budget/selection cố định. Metric raw reference giữ nguyên; loss khác objective không tự chọn được model thắng.
+
+Lượt import review chưa triển khai train/notebook/loss/encoder/data/student mới. Diagnostic đã hoàn tất theo kế hoạch; không kéo dài vô hạn thay vì chọn can thiệp có giả thuyết kiểm được. Vẫn giữ uncertainty giữa fitting, representation và domain; đây là một seed, conditional và development đã dùng nhiều lần.
+
+Chạy lại bằng `python tools/verify_component_probe.py` khi có ZIP kết quả B18/B16 gốc và manifest đã seal; giữ output cũ trước khi chạy lại, bật assertion.

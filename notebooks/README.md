@@ -26,3 +26,5 @@ Setup pulls current source, installs the acr package and activates project/src i
 [B17 frozen EOS screen](baselines/b17_frozen_eos_screen.ipynb) uses original B16 ZIPs as Kaggle Input in a fresh session, rebuilds validation features and runs inference only at alpha 0/0.5/1. Download one result ZIP. The returned sweep is verified: 332 exact zero replays and 12 rescored endpoints; recognition improves with EOS/fragmentation/quality tradeoffs. See EOS review instructions.
 
 [B18 matched component probe](baselines/b18_matched_component_probe.ipynb) restores the original B16 ZIPs (including .zip.bin inputs) in a fresh session and probes train/development with shared strict prefixes. No training; download one result ZIP. See the component probe plan for conditional-metric limits.
+
+B18 returned results are audited in the component-probe instructions: both incomplete training classification and matched development gaps remain, especially SWD. The probe is complete; no repeat notebook run is needed.

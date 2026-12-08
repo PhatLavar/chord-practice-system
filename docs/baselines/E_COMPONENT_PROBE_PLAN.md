@@ -2,7 +2,7 @@
 
 [Tiếng Việt](E_COMPONENT_PROBE_PLAN-VIE.md) · [Selection manifest](../../reports/baselines/e-augmentation/component-probe-plan.json) · [Remaining B17 errors](B17_ERROR_ANALYSIS.md)
 
-Status, 8 December 2026: **implemented with local smoke checks; full matched Kaggle probe pending**. The manifest contains addresses of selected existing events, not model results or new supervision.
+Status, 8 December 2026: **full matched Kaggle probe imported and audited; see the B18 result below**. The manifest contains addresses of selected existing events, not model results or new supervision.
 
 ## Question and frozen scope
 
@@ -61,4 +61,45 @@ Output includes per-event root and gold-root-conditioned quality predictions/CE,
 
 Download **one** `b18-matched-component-probe.zip` into local `runs/imports/`. It contains `summary.json`, `selection.json` and a hash manifest, with no new weights. Keep the original checkpoint ZIP inputs; after the download the session may end. Existing outputs/ZIPs are protected; partial feature preparation or inference has no resume support, so preserve failures and use a fresh output path for a deliberate retry.
 
-Local validation includes a scripted test proving root prefixes stop before the target root and quality prefixes include the true root rather than the wrong predicted root; no target/future token leaks. Eight real selected-model event probes cover strict/backoff × GuitarSet/SWD × train/development on sealed smoke features, with finite logits and unchanged states. These are execution checks, not the complete manifest or performance results. Full feature reconstruction and the 486-event matched study remain pending Kaggle. [Setup proof](../../reports/baselines/e-augmentation/component-probe-setup.json) records the local scope.
+Local validation includes a scripted test proving root prefixes stop before the target root and quality prefixes include the true root rather than the wrong predicted root; no target/future token leaks. Eight real selected-model event probes cover strict/backoff × GuitarSet/SWD × train/development on sealed smoke features, with finite logits and unchanged states. These are execution checks, not the complete manifest or performance results. At setup time, full feature reconstruction and the 486-event matched study were pending Kaggle; the returned results are audited below. [Setup proof](../../reports/baselines/e-augmentation/component-probe-setup.json) records the local scope.
+
+## Verified B18 result — 8 December 2026
+
+The [B18 audit](../../reports/baselines/e-augmentation/b18-result.json) verifies CRC/safe archive paths, manifest/input/checkpoint/source hashes, all **972 model-event probes** (486 selected events × two models), **316 crop-feature identities**, exact selected-event order, strict target hashes, grammar membership and prefix positions. Correctness/triad/extension flags, every stratum, confusion table, CE average, macro-quality and matched-cell mean independently recount. All 124 applicable first-root development replay decisions match the saved outputs. This review does not locally replay model logits or feature bytes. State immutability is bound to the producer source/checkpoint report, not a second local forward pass.
+
+The exported selection differs from the Windows local file only by CRLF/LF serialization: exported bytes exactly match the Git-committed LF file and the reported selection hash; JSON content and every event are identical. No target or sampling repair was performed.
+
+### Matched event results
+
+Percent correct on the predefined supported-event sample; quality receives the gold current root. Joint is **joint conditional correctness**, not free-running chord accuracy:
+
+| Model | Corpus | Partition | Root | Quality given gold root | Joint conditional |
+|---|---|---|---:|---:|---:|
+| Strict | GuitarSet | Train | 55.30 | 63.64 | 37.88 |
+| Strict | GuitarSet | Development | 42.42 | 53.03 | 28.03 |
+| Backoff | GuitarSet | Train | 72.73 | 64.39 | 48.48 |
+| Backoff | GuitarSet | Development | 63.64 | 56.06 | 37.12 |
+| Strict | SWD | Train | 42.34 | 61.26 | 30.63 |
+| Strict | SWD | Development | 27.93 | 43.24 | 11.71 |
+| Backoff | SWD | Train | 46.85 | 62.16 | 31.53 |
+| Backoff | SWD | Development | 29.73 | 43.24 | 12.61 |
+
+Each partition has 132 GuitarSet / 111 SWD events with exact corpus/quality/root/first-later support matching. For backoff, train→development root drops 9.09 points GuitarSet / 17.12 SWD; quality drops 8.33/18.92. CE worsens on development as well: root 1.127→1.275 / 1.742→2.400, quality 1.125→1.277 / 1.212→1.789. Both incomplete training performance and a development gap are visible; the result is not simply strong fitting followed by overfitting, nor solely an autoregressive EOS failure.
+
+Backoff improves matched GuitarSet root over strict by 17.43 points train / 21.21 development. Its quality gains are much smaller, and SWD development quality is unchanged at 43.24%. This refines the earlier backoff finding: improved root/special-root behavior does not establish a broadly stronger quality classifier.
+
+### Quality and context limits
+
+Backoff macro-quality accuracy is only 46.67→38.59% GuitarSet and 38.50→26.62% SWD train→development, lower than the event-pooled quality score. These macro values equally weight only the seven qualities present in each corpus's matched sample; excluded qualities remain in the support ledger. Same-cell mean root accuracy also falls (GuitarSet 72.73→63.64%; SWD 44.93→26.09%), so the overall direction is not merely caused by different cell support sizes.
+
+Some rare qualities are weak on training too: GuitarSet hdim7 quality correct is 1/10 train versus 0/10 development; maj6 is 0/2 both. SWD hdim7 is 0/7 and min7 0/5 quality correct on both partitions; dim7 root is 0/6 both. These tiny, correlated samples do not prove a class is unlearnable or absent from joint training. Major/minor quality is stronger, with SWD minor falling 80.65→48.39% (31 events each). Do not hide the event counts behind a single macro.
+
+Root classification is already weak without predicted history: backoff first-event root is 50.00→38.89% GuitarSet (36 events per partition) and 46.15→34.62% SWD (26 each). Later-event scores receive true previous labels and are conditional. Matching root/quality/first-later does not match all earlier prefixes or duration/acoustic context: mean root-prefix length is train/development 12.73/12.61 GuitarSet and 24.62/21.24 SWD. Backoff's strict-X history may be atypical under its native target policy. The strict model's own weak train results remain relevant despite that backoff caveat.
+
+### Decision after the planned diagnostic
+
+The evidence does **not** support a decoder-only remedy or immediate architecture replacement. Keep strict/backoff checkpoints and B17 penalty candidates as references. The next step should be a concrete bounded **fitting/optimization experiment design**, preserving data/architecture and checking both training and held-out conditional quality/root plus raw-reference recognition. Review the existing negative SWD LR/doubled-budget controls before choosing a loss or schedule; this analysis does not establish that increasing LR/epochs or adding data will work. Require a fresh unchanged-recipe control, one prespecified intervention and a fixed budget/selection protocol. Compare recognition with unchanged raw references; objective-specific loss values alone cannot choose the winner.
+
+No new training experiment, notebook, loss, encoder, dataset or student is implemented by this import review. The planned diagnostic is complete; do not extend it indefinitely instead of making a stated, testable intervention. Preserve uncertainty about fitting versus representation versus domain causes. All evidence remains conditional, one seed and reused development data.
+
+Reproduce with `python tools/verify_component_probe.py` using the original B18/B16 result ZIPs and current sealed selection manifest; preserve completed output before rerunning and enable assertions.

@@ -1,6 +1,6 @@
 # Chord Practice System
 
-[B18 matched train/development component probe](notebooks/baselines/b18_matched_component_probe.ipynb) is implemented with local real-model smoke and 201 passing tests. Restore the original B16 ZIP inputs in a fresh session; no training is performed. Full matched-probe results are pending.
+[B18 matched component probe results](docs/baselines/E_COMPONENT_PROBE_PLAN.md#verified-b18-result--8-december-2026) are audited: 972 model-event probes, 316 crop identities and 124 matching first-root replay decisions. Both incomplete training classification and development gaps remain, especially SWD. Next: design one bounded fitting/optimization control; no new training is started by this review.
 
 B17 frozen EOS decoding is [verified](docs/baselines/E_EOS_REVIEW.md#verified-b17-result--8-december-2026): 332 zero-control sequences match, and all 12 endpoints rescore. Penalties improve Tetrads over each frozen checkpoint control with true-stop, fragmentation and quality tradeoffs; no final teacher promotion.
 
