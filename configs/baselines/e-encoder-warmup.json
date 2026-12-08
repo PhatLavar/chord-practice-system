@@ -1,0 +1,22 @@
+{
+  "protocol": "b20-three-corpus-encoder-warmup-v1",
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "seed": 20261119,
+  "conditions": ["sequence_prefix", "frame_prefix"],
+  "prefix_updates": 400,
+  "sequence_updates": 1800,
+  "selection_sources": ["billboard"],
+  "prefix_learning_rate": 0.00001,
+  "source_proportions": {"guitarset": 1, "swd": 1, "billboard": 2},
+  "frame_classes": 170,
+  "frame_unknown_class": 169,
+  "ignore_index": -100,
+  "selection": "earliest strict minimum Billboard development ordinary token CE in the common 1800-update sequence stage",
+  "screen": {
+    "billboard_tetrads_gain_points": 1.0,
+    "maximum_transfer_drop_points": 1.0,
+    "maximum_billboard_boundary_f1_drop_points": 0.0,
+    "boundary_tolerance_seconds": 0.2
+  },
+  "scope": "Two fresh E runs on unchanged B13 whole-record NNLS24, strict targets and 25/25/50 source draws. Prefix 400 sequence-CE versus encoder-only frame-CE, then fresh Adam for both and identical 1800 sequence updates. Same total crop-draw/update count, not equal tokens/FLOPs/wall time. One development seed, no early stopping, new data, augmentation, backoff, source-normalized loss, EOS change, F training or student. Released-code-inspired frame pretraining, not reproduction of paper MSE pTE-DS. Failed screen stops this branch and returns to student protocol."
+}

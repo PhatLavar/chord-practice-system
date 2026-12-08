@@ -139,13 +139,20 @@ def observation(model, device):
 
 
 def monitor(model, data, family, device, microbatch):
+    sources = data.get("selection_sources", CORPORA)
+    if (
+        not sources
+        or len(set(sources)) != len(sources)
+        or any(c not in data["validation"] for c in sources)
+    ):
+        raise ValueError("Selection sources must be distinct admitted validation corpora")
     with observation(model, device):
         if family == "btc":
             values = {
                 c: frame_evaluate(model, data["validation"][c], data["references"][c])["metrics"][
                     "tetrads"
                 ]["score"]
-                for c in CORPORA
+                for c in sources
             }
         else:
             values = {
@@ -156,7 +163,7 @@ def monitor(model, data, family, device, microbatch):
                     device,
                     microbatch,
                 )["loss"]
-                for c in CORPORA
+                for c in sources
             }
     if any(v is None or not np.isfinite(v) for v in values.values()):
         raise ValueError("No finite joint-development selection metric")

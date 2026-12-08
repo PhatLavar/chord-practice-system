@@ -375,3 +375,8 @@ Run locally from repository root, using fresh paths to preserve the published re
 ```
 
 Detailed decisions stay under ignored `runs/`; tables/provenance stay under `reports/`, readable documentation under `docs/`. No Kaggle session is required.
+
+
+## B20 follow-up — one bounded E intervention, 8 December 2026
+
+At the user's request, [B20](E_ENCODER_WARMUP.md) precedes student implementation. Reuse the three-corpus B13 whole-record NNLS24 data, with two fresh E runs: 400 sequence-CE versus encoder-only frame-CE prefix updates, then the same 1,800 sequence updates. Both select on Billboard dev CE, so the fresh sequence-prefix run is the matched control; historical B13 is context. This released-code-inspired frame warmup is not paper MSE pretraining. F stays frozen. Failure of the fixed recognition/transfer/boundary screen ends this branch and returns to student; a pass needs seed confirmation. No full GPU result yet. The earlier audit and its negative findings stay unchanged.

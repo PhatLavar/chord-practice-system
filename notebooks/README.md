@@ -34,3 +34,8 @@ B18 returned results are audited in the component-probe instructions: both incom
 B19 returned results are [audited](../docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b19-gpu-result--8-december-2026): source_mean gains GuitarSet but regresses SWD and fails the joint screen. This experiment is complete; preserve both ZIPs and do not repeat the same notebook run.
 
 Application clarified after B19: full mixed-instrument songs, not isolated guitar. The [current teacher decision/report](../docs/baselines/teacher-review/TEACHER_F_E_REPORT.md#current-decision-for-song-to-chord-accompaniment--8-december-2026) prioritizes read-only B13 Billboard reliability analysis next. No new training notebook is required for this consolidation.
+
+
+## B20: bounded three-corpus E encoder warmup
+
+[b20_e_encoder_warmup.ipynb](baselines/b20_e_encoder_warmup.ipynb) runs two fresh E conditions on Billboard + GuitarSet/SWD whole-record NNLS24. Each uses 400 prefix + 1,800 sequence updates; only the prefix objective changes. Frame-CE encoder warmup is inspired by released code, not a reproduction of paper MSE pretraining. Fresh-session setup prepares all inputs; no old ZIP Input is needed. Download both result/checkpoint ZIPs. See the [fixed screen, limits and stop rule](../docs/baselines/E_ENCODER_WARMUP.md). Full GPU results pending.

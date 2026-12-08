@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-08",
+  "status": "passed local setup; full GPU results pending",
+  "base_revision": "5934fe6b4568e494ad348c89249d8ba09333c06f",
+  "scope": "Local CPU verification with real pinned full E topology and existing three-corpus smoke caches. No full GPU run, teacher promotion or student training.",
+  "plan": {
+    "protocol": "b20-three-corpus-encoder-warmup-v1",
+    "billboard_plan": "configs/baselines/billboard-mixture.json",
+    "seed": 20261119,
+    "conditions": [
+      "sequence_prefix",
+      "frame_prefix"
+    ],
+    "prefix_updates": 400,
+    "sequence_updates": 1800,
+    "selection_sources": [
+      "billboard"
+    ],
+    "prefix_learning_rate": 1e-05,
+    "source_proportions": {
+      "guitarset": 1,
+      "swd": 1,
+      "billboard": 2
+    },
+    "frame_classes": 170,
+    "frame_unknown_class": 169,
+    "ignore_index": -100,
+    "selection": "earliest strict minimum Billboard development ordinary token CE in the common 1800-update sequence stage",
+    "screen": {
+      "billboard_tetrads_gain_points": 1.0,
+      "maximum_transfer_drop_points": 1.0,
+      "maximum_billboard_boundary_f1_drop_points": 0.0,
+      "boundary_tolerance_seconds": 0.2
+    },
+    "scope": "Two fresh E runs on unchanged B13 whole-record NNLS24, strict targets and 25/25/50 source draws. Prefix 400 sequence-CE versus encoder-only frame-CE, then fresh Adam for both and identical 1800 sequence updates. Same total crop-draw/update count, not equal tokens/FLOPs/wall time. One development seed, no early stopping, new data, augmentation, backoff, source-normalized loss, EOS change, F training or student. Released-code-inspired frame pretraining, not reproduction of paper MSE pTE-DS. Failed screen stops this branch and returns to student protocol."
+  },
+  "plan_sha256": "6a739fe7bd8369c80e253eb888d3a9080b6a5271a71c153306e19d300d332b28",
+  "notebook_sha256": "123c4c68b6d3672f98c73e268f5c74d733ef687d476e6440aee46989b185e1e7",
+  "changed_code_sha256_lf": {
+    "src/acr/experiments/baselines/encoder_warmup.py": "c1c588713b6c66f42c0794a3ce7a9538a70464a4972e51eda59e2c42449a009f",
+    "src/acr/experiments/baselines/mixture.py": "afac78d1018ff11925eadbaa8a999c0b81abe134662dd8289979d395396e56ce",
+    "tests/test_encoder_warmup.py": "a5959d8761ffa7cb413aeec15c179b0db2c55c4f6d5352e1911d686f8e0a0c5d"
+  },
+  "source_manifest_sha256": "ef390348c78c36af93ff9522d3617ffdedab606f7fc09230f7bba6e8c31c4d18",
+  "tests": {
+    "passed": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "modules": [
+      "test_encoder_warmup",
+      "test_billboard_mixture",
+      "test_source_loss",
+      "test_frontends",
+      "test_e_mixtures"
+    ],
+    "new_B20_tests": 10,
+    "coverage": [
+      "N/known/OOV/gap frame targets and padding/coverage masks",
+      "train-only prefix/address enforcement",
+      "frame gradient versus global valid-frame mean",
+      "nonfinite loss rejected before optimizer update",
+      "legacy G/S monitor and explicit Billboard selection",
+      "fixed protocol and missing-stage refusal",
+      "one-to-one internal-boundary matching",
+      "fresh-session two-condition notebook stage routing",
+      "separate ZIP inventories and manifest digests"
+    ]
+  },
+  "static": {
+    "notebooks": [
+      "notebooks/baselines/b01_btc_guitarset.ipynb",
+      "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+      "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+      "notebooks/baselines/b04_ted_guitarset.ipynb",
+      "notebooks/baselines/b05_ted_budget300.ipynb",
+      "notebooks/baselines/b06_swd_fe.ipynb",
+      "notebooks/baselines/b07_ted_swd_long_fit_lr.ipynb",
+      "notebooks/baselines/b08_ted_swd_full_lr3e5.ipynb",
+      "notebooks/baselines/b09_fe_multicorpus.ipynb",
+      "notebooks/baselines/b10_ted_checkpoint_selection.ipynb",
+      "notebooks/baselines/b11_cqt_chroma_fe.ipynb",
+      "notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb",
+      "notebooks/baselines/b13_billboard_chroma_fe.ipynb",
+      "notebooks/baselines/b14_e_waveform_augmentation.ipynb",
+      "notebooks/baselines/b15_e_target_policy.ipynb",
+      "notebooks/baselines/b16_e_full_common_prefix.ipynb",
+      "notebooks/baselines/b17_frozen_eos_screen.ipynb",
+      "notebooks/baselines/b18_matched_component_probe.ipynb",
+      "notebooks/baselines/b19_e_source_loss.ipynb",
+      "notebooks/baselines/b20_e_encoder_warmup.ipynb",
+      "notebooks/p0/00_data_audit.ipynb",
+      "notebooks/p1/01_teacher_f.ipynb",
+      "notebooks/p1/01b_teacher_f_weighted.ipynb",
+      "notebooks/p1/01c_teacher_f_balanced.ipynb",
+      "notebooks/p1/01d_teacher_f_seed_repeat.ipynb",
+      "notebooks/p1/01e_teacher_f_transformer.ipynb",
+      "notebooks/p2/billboard/02_teacher_e_oracle.ipynb",
+      "notebooks/p2/billboard/02b_teacher_e_natural.ipynb",
+      "notebooks/p2/billboard/02c_teacher_e_seed_repeat.ipynb",
+      "notebooks/p2/billboard/02d_teacher_e_mixture25.ipynb",
+      "notebooks/p2/billboard/02e_teacher_e_mixture25_repeat.ipynb",
+      "notebooks/p2/guitarset/02h_guitarset_cqt_teachers.ipynb",
+      "notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb",
+      "notebooks/p2/guitarset/02j_guitarset_transposition_teachers.ipynb",
+      "notebooks/p2/guitarset/02k_guitarset_transposition_repeats.ipynb",
+      "notebooks/p2/jaah/02f_teacher_e_jaah_pilot.ipynb",
+      "notebooks/p2/jaah/02g_teachers_fe_jaah_pilot.ipynb"
+    ],
+    "code_cells_compile": true,
+    "notebook_cli_modules": [
+      "acr.data.billboard.prepare",
+      "acr.data.chroma",
+      "acr.data.guitarset.cqt",
+      "acr.data.guitarset.ted_cache",
+      "acr.data.jaah",
+      "acr.data.swd_cache",
+      "acr.data.teacher_recipes",
+      "acr.evaluation.frame",
+      "acr.experiments.baselines.billboard",
+      "acr.experiments.baselines.btc_repeat",
+      "acr.experiments.baselines.encoder_warmup",
+      "acr.experiments.baselines.frontends",
+      "acr.experiments.baselines.mixture",
+      "acr.experiments.baselines.recipes",
+      "acr.experiments.baselines.source_loss",
+      "acr.experiments.baselines.target_policy",
+      "acr.experiments.baselines.ted_fit",
+      "acr.experiments.baselines.ted_selection",
+      "acr.experiments.billboard.mixtures",
+      "acr.experiments.billboard.repeat_event",
+      "acr.experiments.billboard.repeat_frame",
+      "acr.experiments.guitarset.repeat",
+      "acr.experiments.jaah.event",
+      "acr.experiments.jaah.pairs",
+      "acr.training.btc",
+      "acr.training.event",
+      "acr.training.frame",
+      "acr.training.guitarset",
+      "acr.training.ted"
+    ],
+    "local_documentation_links": 1167,
+    "configs_checked": 44
+  },
+  "smoke": {
+    "output": "runs\\b20-e-encoder-warmup-setup\\smoke",
+    "comparison_sha256": "d033f017453880a8a0a5de50a98f534bec28c288ba3b4346139d74885f4efae0",
+    "matched": {
+      "prefix_initialization": true,
+      "inputs": true,
+      "prefix_draws": true,
+      "sequence_draws": true,
+      "sequence_schedule": true,
+      "updates_per_condition": 3,
+      "total_updates": 6
+    },
+    "conditions": {
+      "sequence_prefix": {
+        "stage_manifest_sha256": {
+          "prefix": "13a61aea4deee076f26542669dad97ee36d64cb4f22822a81f9d262867b767fe",
+          "profile": "f437a2e5a100d5c83442c6c8f99abc058f0b2257a88bd9b8d9621d68f2b773db",
+          "train": "bf755c75bc012b030e59ff9646442f972c8099d4b84d16c165e9e5531dd9808a"
+        },
+        "prefix_initial_state_sha256": "b099d9245524c57b7c9e62bb0639127abded108d433993723997dddd5bb036e9",
+        "prefix_terminal_state_sha256": "5a0f5eaeac3b029a33abc6c667e0ae40f2688e38e53e519339aed588babecce2",
+        "prefix_nonencoder_unchanged": false,
+        "prefix_encoder_changed": true,
+        "sequence_initial_state_sha256": "5a0f5eaeac3b029a33abc6c667e0ae40f2688e38e53e519339aed588babecce2",
+        "prefix_exposure": {
+          "guitarset": 1,
+          "swd": 1,
+          "billboard": 2
+        },
+        "main_exposure": {
+          "guitarset": {
+            "examples": 2,
+            "supervised_units": 32,
+            "unique_examples": 1
+          },
+          "swd": {
+            "examples": 2,
+            "supervised_units": 116,
+            "unique_examples": 1
+          },
+          "billboard": {
+            "examples": 4,
+            "supervised_units": 67,
+            "unique_examples": 4
+          }
+        },
+        "selected_update": 2,
+        "stage_elapsed_seconds": {
+          "prefix": 7.335948500083759,
+          "profile": 14.690371399978176,
+          "train": 14.116613700054586
+        },
+        "common_selection_sources": [
+          "billboard"
+        ]
+      },
+      "frame_prefix": {
+        "stage_manifest_sha256": {
+          "prefix": "e576127e3cc190729131529e03ad04597374d3c2f7cfc9acc048bfc28ae74a4b",
+          "profile": "e59bf764726a059ee18d4f8644528d05227c047ba2d880153f70bf408ad65737",
+          "train": "408e40c14a35d9908f2fcc7ca3f8f5bd5bab82f57e53381f614f0ec66cf3dc8f"
+        },
+        "prefix_initial_state_sha256": "b099d9245524c57b7c9e62bb0639127abded108d433993723997dddd5bb036e9",
+        "prefix_terminal_state_sha256": "0be15225f552b02f7b201a9c7292848076bbb86f1d7ff3e12e9e2d1fb69f5d4d",
+        "prefix_nonencoder_unchanged": true,
+        "prefix_encoder_changed": true,
+        "sequence_initial_state_sha256": "0be15225f552b02f7b201a9c7292848076bbb86f1d7ff3e12e9e2d1fb69f5d4d",
+        "prefix_exposure": {
+          "guitarset": 1,
+          "swd": 1,
+          "billboard": 2
+        },
+        "main_exposure": {
+          "guitarset": {
+            "examples": 2,
+            "supervised_units": 32,
+            "unique_examples": 1
+          },
+          "swd": {
+            "examples": 2,
+            "supervised_units": 116,
+            "unique_examples": 1
+          },
+          "billboard": {
+            "examples": 4,
+            "supervised_units": 67,
+            "unique_examples": 4
+          }
+        },
+        "selected_update": 2,
+        "stage_elapsed_seconds": {
+          "prefix": 2.8493458998855203,
+          "profile": 14.418013400165364,
+          "train": 27.4545137998648
+        },
+        "common_selection_sources": [
+          "billboard"
+        ]
+      }
+    },
+    "screen_interpretation": "Smoke screen outcome is not a scientific result."
+  },
+  "pending": [
+    "Two full CUDA 400+1800-update trajectories",
+    "Full exported result/checkpoint archives and independent import review",
+    "Prespecified development screen; paired-seed confirmation only if it passes"
+  ]
+}

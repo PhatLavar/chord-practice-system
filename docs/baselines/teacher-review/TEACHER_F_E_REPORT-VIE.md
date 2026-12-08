@@ -10,6 +10,10 @@
 
 [Audit corpus BTC/TE-DS](PAPER_DATA_ACCESS_REVIEW-VIE.md) phân biệt data paper với annotation công khai: BTC dùng Isophonics/Robbie Williams/USPOP2002, không dùng Billboard; TE-DS nói dùng lại bộ 471 bài ấy. Audio nghiên cứu có riêng. Pretrained F CQT cần audio hoặc CQT tương thích, chưa thay trực tiếp đối chứng Billboard/chroma chỉ có feature. Chưa train hay thay teacher.
 
+### Thử nghiệm E có giới hạn theo yêu cầu mới — B20, 8/12/2026
+
+Trước implementation student, chạy [B20 warmup encoder](../E_ENCODER_WARMUP-VIE.md): hai điều kiện E mới trên NNLS24 B13 Billboard/GuitarSet/SWD giữ nguyên, prefix 400 updates CE chuỗi so với CE frame chỉ encoder, rồi cùng 1.800 updates chuỗi với Adam mới. Khớp crop/update không có nghĩa bằng token/FLOPs/thời gian. Cả hai chọn theo Billboard dev CE, khác B13 cũ. Objective frame tham khảo code công khai, khác MSE similarity của bài báo. Giữ F cố định; chưa có kết quả GPU đầy đủ. Cần Billboard Tetrads tăng ≥1 điểm, G/S không giảm >1 điểm và Billboard boundary F1 ±0,2 giây không giảm. Trượt thì dừng nhánh này và quay về student; đạt cần xác nhận seed khớp nhau và đánh giá lại F/E. Phần này thay bước student-ngay phía dưới, không đổi kết quả lịch sử.
+
 ### Mục tiêu ứng dụng và ưu tiên đánh giá
 
 Luồng mong muốn là **audio bài hát nhiều nhạc cụ → tên hợp âm và thời điểm giữ/chuyển → hướng dẫn người chơi đánh theo**. Model phải suy ra thay đổi từ audio, không có boundary hoặc chord trước đó do ground truth cung cấp. Baseline bidirectional/crop-context hiện tại chưa chứng minh độ trễ cho nhận diện live/causal. Chưa có bằng chứng ứng dụng full-song đã đủ chất lượng hay hướng dẫn chord hiếm đáng tin cậy.

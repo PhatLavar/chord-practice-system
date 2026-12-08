@@ -10,6 +10,10 @@
 
 The [BTC/TE-DS corpus-access audit](PAPER_DATA_ACCESS_REVIEW.md) separates paper datasets from public annotation releases. BTC uses Isophonics/Robbie Williams/USPOP2002 (471 songs), not Billboard; TE-DS states it reuses that corpus. Original audio was separately available to the researchers. Pretrained CQT F is conditional on admitted audio or native-compatible CQT, not a direct substitute for feature-only Billboard/chroma controls. No new run or teacher replacement follows from this audit.
 
+### User-requested bounded E study — B20, 8 December 2026
+
+Before student implementation, run [B20 encoder warmup](../E_ENCODER_WARMUP.md): two fresh E conditions on unchanged B13 Billboard/GuitarSet/SWD NNLS24, 400 sequence-CE versus encoder-only frame-CE prefix updates, then identical 1,800 sequence updates with fresh Adam. Same crop draws/update count is not equal tokens/FLOPs/time. Selection uses Billboard dev CE for both fresh conditions, unlike historical B13. This released-code-inspired frame objective differs from the paper's similarity MSE pretraining. F stays frozen; full GPU results pending. Require Billboard Tetrads +1 point, neither G/S regression beyond 1 point, and no Billboard ±0.2-s boundary-F1 drop. Failure ends this branch and returns to student controls; a pass needs matched-seed confirmation and renewed F/E qualification. This supersedes the immediate student-next wording below without changing any historical result.
+
 ### Product goal and evaluation priority
 
 The intended interface is **mixed-instrument song audio → time-aligned chord names/holds/changes → play-along guidance**. Models must infer changes from audio; reference event boundaries and previous gold chords are unavailable at use time. Current offline, bidirectional/crop-context baselines do not establish a live/causal latency guarantee. We have not yet demonstrated a qualified full-song application or reliable rare-chord playback guidance.

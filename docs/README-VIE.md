@@ -114,3 +114,6 @@ Mỗi commit có một mục đích có thể kiểm tra. Ví dụ: `[DOCS] docu
 ## Ngôn ngữ tài liệu
 
 Tiếng Anh là ngôn ngữ chính của dự án. Đặt tài liệu mới trong `docs/`, nhóm theo chủ đề khi cần. Bản dịch tiếng Việt dùng hậu tố `-VIE.md` và liên kết về bản tiếng Anh. Cập nhật hai bản README trong cùng commit khi hướng dẫn hoặc kế hoạch thay đổi.
+
+
+Theo yêu cầu mới, [B20 warmup encoder E](baselines/E_ENCODER_WARMUP-VIE.md) chạy trước student: hai E mới trên NNLS24 Billboard/GuitarSet/SWD giữ nguyên, prefix 400 updates CE chuỗi so với CE frame chỉ encoder, rồi cùng 1.800 updates chuỗi. [Notebook session mới](../notebooks/baselines/b20_e_encoder_warmup.ipynb) tự chuẩn bị data, không cần ZIP Input cũ. F cố định; chưa có kết quả GPU đầy đủ. Trượt screen thì dừng nhánh E, đạt cần xác nhận seed.

@@ -114,3 +114,6 @@ Give each commit one verifiable purpose. Examples include `[DOCS] document the B
 ## Documentation language
 
 English is the primary language for project documentation. Place new documents under `docs/` and group them by topic as needed. Give Vietnamese translations the suffix `-VIE.md` and link them to the English original. Update both READMEs in the same commit when instructions or plans change.
+
+
+The user-requested [B20 E encoder-warmup study](docs/baselines/E_ENCODER_WARMUP.md) now precedes student implementation: two fresh E runs on unchanged Billboard/GuitarSet/SWD NNLS24, comparing a 400-update sequence prefix with encoder-only frame supervision before the same 1,800 sequence updates. [Fresh-session notebook](notebooks/baselines/b20_e_encoder_warmup.ipynb), no previous ZIP Input required. F stays frozen; full GPU results pending. The fixed screen ends this E branch if it fails and requires matched-seed confirmation if it passes.

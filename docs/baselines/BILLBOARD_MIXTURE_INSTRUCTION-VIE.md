@@ -375,3 +375,8 @@ Từ root repo, dùng path mới để không ghi đè report:
 ```
 
 Decision chi tiết trong ignored `runs/`; bảng/provenance trong `reports/`; tài liệu đọc trong `docs/`. Không cần session Kaggle.
+
+
+## B20 kế tiếp — một can thiệp E có giới hạn, 8/12/2026
+
+Theo yêu cầu mới, [B20](E_ENCODER_WARMUP-VIE.md) chạy trước student. Giữ data NNLS24 whole-record ba corpus B13, hai E mới: prefix 400 updates CE chuỗi so với CE frame chỉ encoder, rồi cùng 1.800 updates chuỗi. Cả hai chọn bằng Billboard dev CE; đối chứng chính là sequence-prefix mới, B13 cũ chỉ là tham khảo. Đây là warmup frame tham khảo code công khai, không tái lập MSE của paper. F cố định. Trượt screen recognition/transfer/boundary đã khóa thì dừng nhánh E và quay về student; đạt cần xác nhận seed. Chưa có kết quả GPU đầy đủ. Audit và kết quả âm trước đó giữ nguyên.
