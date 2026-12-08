@@ -231,9 +231,80 @@ Thêm cả hai vào `runs/imports/` để review. Results có history, hash draw
 
 Tùy chọn loss nằm trong `acr.training.ted.token_loss`; mặc định đường gọi cũ vẫn pooled-token và giữ output cũ. Mỗi microbatch dùng mẫu số source đã tính cho **toàn global batch**, rồi cộng gradient. Adapter gắn source vào bản sao row, không sửa target cache. Dùng lại exporter target-policy với tên nhánh B19; mặc định strict/backoff cũ giữ nguyên. [Test](../../tests/test_source_loss.py) kiểm gradient microbatch 1/2/3/4 so với whole-batch, gradient pooled cũ, sequence dài ngắn/PAD/N/X/EOS, source thiếu/weight sai, tagging, routing notebook, budget đổi, precision và manifest/tách weights của hai ZIP.
 
-Kết quả GPU đầy đủ và toàn bộ 972 probe trên weights B19 mới vẫn đang chờ. Smoke local và fixture không chứng minh GPU Kaggle chạy y hệt, accuracy tốt hơn, tải output thành công hay đủ chuẩn teacher.
+Tại mốc setup, kết quả GPU đầy đủ và toàn bộ 972 probe trên weights B19 mới còn đang chờ; kết quả đã nhận được audit bên dưới. Smoke local và fixture không chứng minh GPU Kaggle chạy y hệt, accuracy tốt hơn, tải output thành công hay đủ chuẩn teacher.
 
 
 ### Kiểm chứng B19 local
 
 [Bằng chứng setup](../../reports/baselines/e-augmentation/source-loss-setup.json): 209 regression test qua; tám test source-loss cũng qua trong bản sao không có `runs/`, raw data hay cache. Hai profile CPU model thật và hai lượt hai-update qua kiểm khởi tạo/roster/draw/schedule khớp, đánh giá CE/precision/conditional cố định và tám probe component thật. Hash source hiện tại khớp các stage đó. Cache lịch sử lệch identity được giữ lại, smoke dùng bank riêng; lỗi kiểu interval trong precision được test mới bắt và sửa trước lần kiểm cuối. Hash LF producer B18 cũ không đổi. Chưa chạy cặp GPU đầy đủ, toàn bộ probe matched hoặc export/download Kaggle thật ở quy mô full.
+
+
+## Kết quả GPU B19 đã kiểm chứng — 8/12/2026
+
+Cả hai ZIP qua [audit B19](../../reports/baselines/e-augmentation/b19-result.json), dùng [verifier](../../tools/verify_source_loss.py). Đã kiểm revision `a0d4101`, seed 20261119, snapshot source/config/notebook/test, inventory/CRC/hash export, tám stage smoke/full profile/train, raw-source/cache/reference, common eligibility backoff, quota/draw hash/token exposure, LR và chọn checkpoint theo ordinary CE. Hai checkpoint full khớp state đã ghi. **16 endpoint recognition** (smoke/full × hai nhánh × selected/terminal × hai corpus) được decode và tính lại độc lập từ token/LAB theo raw reference cũ, kể cả audio không đủ điều kiện CE. Không train/chọn lại weights trong lượt review.
+
+Precision/coverage theo quality tính lại khớp. Đủ **972 lượt model–event**, **316 định danh feature crop**, mọi event khớp manifest/target hash/prefix/grammar, mọi bảng overall/strata/confusion/CE trung bình tính lại khớp. Có **124 quyết định first-root probe** nhất quán với prediction free-running đã lưu. Diagnostic native báo 98/64 kiểm first-root mỗi model, tổng 324, không mismatch; đây là kiểm đầy đủ do producer báo, không phải 324 forward local mới. 124 quyết định probe là tập con, không cộng thành bằng chứng độc lập.
+
+[Replay CPU](../../reports/baselines/e-augmentation/b19-replay.json) tải hai checkpoint full và tái lập đúng bốn chuỗi GuitarSet (hai recording cố định/model), weights không đổi/không gradient. Hai crop SWD local có raw source/target/geometry khớp nhưng hash waveform sau preprocessing khác Kaggle, nên bị loại khỏi replay số học; nguyên nhân chi tiết của khác biệt chưa xác định ở lượt này. Điều đó không làm mất giá trị tính lại metric SWD từ prediction ZIP, nhưng không cho phép khẳng định input SWD local byte-identical hay đã replay toàn logits SWD. Hai địa chỉ feature GuitarSet replay không thuộc subset 316 crop matched, nên chưa có replay CE component local mới. Mẫu tương thích nhỏ này không phải đánh giá accuracy lại hay chứng minh toàn bộ forward giống nhau.
+
+### Recognition và tiêu chí đã chốt
+
+Điểm selected full (%), weighted theo duration trong từng corpus:
+
+| Corpus | Điều kiện | Root | MajMin | Triads | Tetrads |
+|---|---|---:|---:|---:|---:|
+| GuitarSet | Pooled tokens | 29,84 | 34,27 | 21,98 | 15,95 |
+| GuitarSet | Source mean | 31,79 | 37,43 | 24,01 | 18,77 |
+| SWD | Pooled tokens | 32,21 | 25,40 | 22,81 | 18,24 |
+| SWD | Source mean | 29,74 | 21,81 | 19,59 | 16,85 |
+
+Tetrads **+2,82 điểm GuitarSet / −1,39 SWD**. Trung bình đều G/S **17,09% → 17,81% (+0,72 điểm)**; đây không phải gộp toàn duration hai corpus. Candidate trượt **cả hai** yêu cầu: mean chưa tăng đủ +1 điểm, và SWD giảm. `screen_pass=false` là kết quả âm đã audit, không phải lỗi notebook hay lý do tự train lâu hơn. Không đổi tiêu chí thành GuitarSet-only sau khi thấy kết quả để gọi B19 thành công.
+
+Hai nhánh đều chọn update 1.800; state/score selected trùng terminal. Mean ordinary validation CE giảm 2,35144 → 2,24221, nhưng riêng GuitarSet 1,94838 → 1,68688 và SWD 2,75450 → 2,79754. Mean che mất SWD giảm; CE chung tốt hơn không chứng minh recognition chung tốt hơn. Curve CE còn giảm ở cap nhưng giữ ngân sách đã chốt và đối chứng LR/budget âm trước đây, không kéo dài lượt này.
+
+Control pooled tái lập **đúng selected state B16 backoff** cùng điểm recognition. Đây là đối chứng mới cùng seed và một can thiệp objective, không phải seed độc lập xác nhận recipe cũ. Hai stage train full mất khoảng 26,13 phút tổng trên GPU Kaggle được báo, chưa gồm chuẩn bị feature/profile/diagnostic/export.
+
+### Fitting và label conditional thay đổi thế nào?
+
+Ordinary token CE trên tập native-policy cố định, train / development:
+
+| Corpus | Pooled tokens | Source mean |
+|---|---:|---:|
+| GuitarSet | 1,57003 / 1,94838 | 1,27276 / 1,68688 |
+| SWD | 2,14834 / 2,75450 | 2,29078 / 2,79754 |
+
+Accuracy root và quality có gold root, cùng sample/prefix B18 (%):
+
+| Corpus | Điều kiện | Root train / development | Quality train / development |
+|---|---|---:|---:|
+| GuitarSet | Pooled tokens | 72,73 / 63,64 | 64,39 / 56,06 |
+| GuitarSet | Source mean | 81,06 / 71,97 | 67,42 / 59,85 |
+| SWD | Pooled tokens | 46,85 / 29,73 | 62,16 / 43,24 |
+| SWD | Source mean | 41,44 / 26,13 | 50,45 / 37,84 |
+
+Hướng thay đổi xuất hiện trên cả train và development. Trong cặp một-seed được kiểm soát này, chuẩn hóa source giúp fitting/recognition GuitarSet nhưng đánh đổi fitting/recognition SWD. Chưa chứng minh đã sửa optimizer chung, đủ capacity, representation tốt hơn ở mọi domain, hay tìm ra nguyên nhân của mọi lỗi E. Hệ số source bằng nhau không đồng nghĩa norm gradient bằng nhau. Quality được cung cấp root đúng; joint conditional không phải accuracy chord hoàn chỉnh khi triển khai.
+
+Premature EOS tại vị trí phải tiếp tục đổi **234/658 → 178/658** GuitarSet, **326/750 → 315/750** SWD. SWD có thể giảm nhẹ early EOS mà root/quality/recognition vẫn xấu hơn. Score undersegmentation hai corpus cải thiện, score oversegmentation giảm (score mir_eval cao hơn là tốt hơn). Giữ cả hai mặt, không xem ít dừng sớm là đủ.
+
+### Precision, coverage và chord hiếm
+
+Micro precision duration gộp correct/scored duration của các known-chord prediction; hard-label coverage chia scored known-chord duration cho toàn reference duration đủ điều kiện Tetrads, kể cả N. Không có ngưỡng confidence:
+
+| Corpus | Điều kiện | Micro precision | Hard-label coverage |
+|---|---|---:|---:|
+| GuitarSet | Pooled tokens | 17,37% | 91,83% |
+| GuitarSet | Source mean | 20,66% | 90,84% |
+| SWD | Pooled tokens | 19,15% | 95,22% |
+| SWD | Source mean | 17,46% | 96,54% |
+
+SWD phát label nhiều hơn nhưng precision kém hơn. X GuitarSet tăng 149,36 → 167,44 giây; SWD giảm 79,33 → 58,63 giây. Cả hai không phát N trên các timeline validation này. Đây là thống kê hard label, chưa calibration hay tỉ lệ pseudo-label an toàn cho KD.
+
+Recall Tetrads major/minor GuitarSet tăng 36,70→42,97% / 36,75→44,56%; dominant-7 vẫn 3,84%, precision dưới 1% cả hai. Min7/maj7/dim7 không được phát; hdim7 chỉ thêm 0,2 giây dự đoán sai. SWD dominant-7 recall giảm 10,16→8,87%; min7/hdim7/dim7 vẫn chưa nhận được. SWD maj7 không có reference duration đủ điều kiện ở split này, không báo thành recall 0. Cải thiện tổng thể GuitarSet chưa giải quyết chord hiếm.
+
+### Quyết định và bước tiếp theo
+
+Giữ **pooled_tokens làm reference chung hai corpus**. Giữ source_mean là **candidate riêng GuitarSet**, không tự thay E mọi corpus hoặc gọi là teacher đã đủ chuẩn. Không tự chạy seed repeat, tăng budget, sweep trọng số trung gian hay retrain F sau joint screen trượt. Billboard B13 vẫn là mốc multi-corpus đã chạy; B19 không thử mixture Billboard mới.
+
+Bước tiếp theo nên tổng hợp bằng chứng teacher architecture/data/metric/đối chứng và khai báo corpus/điểm ứng dụng ưu tiên trước khi mở lượt train khác. Có thể xem hướng GuitarSet-specific cho ứng dụng luyện tập một cách công khai, nhưng đó là mục tiêu được xác lập mới, không phải đổi tiêu chí B19 hồi tố. Lượt import review không tạo notebook, train model, thêm data, đổi architecture/decoder hoặc student/KD. Tất cả vẫn là một seed trên development đã dùng nhiều lần, chưa significance hay vượt benchmark paper.
+
+Audit lại bằng `python tools/verify_source_loss.py`; `--replay` cần bank smoke local đã seal và checkout tác giả đã pin. Hai lệnh từ chối output hoàn tất đã tồn tại. Giữ ZIP/checkpoint/report, không cần chạy B19 lại để lấy cùng kết quả.

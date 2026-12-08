@@ -1,6 +1,6 @@
 # Chord Practice System
 
-[B19 E source-loss control](notebooks/baselines/b19_e_source_loss.ipynb) is implemented: two fresh chroma/backoff E runs, 1,800 updates each, one seed, no early stopping. Fresh Kaggle session with Internet + GPU; no prior ZIP Inputs. [Instructions and limits](docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md#implemented-b19--8-december-2026). Full GPU results are pending.
+[B19 results](docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b19-gpu-result--8-december-2026) are audited: source-normalized E loss improves GuitarSet Tetrads 15.95% → 18.77% but reduces SWD 18.24% → 16.85%. The +0.72-point equal-corpus mean fails the prespecified joint screen. Retain pooled-token E as the shared reference; no B19 rerun is needed.
 
 B17 frozen EOS decoding is [verified](docs/baselines/E_EOS_REVIEW.md#verified-b17-result--8-december-2026): 332 zero-control sequences match, and all 12 endpoints rescore. Penalties improve Tetrads over each frozen checkpoint control with true-stop, fragmentation and quality tradeoffs; no final teacher promotion.
 

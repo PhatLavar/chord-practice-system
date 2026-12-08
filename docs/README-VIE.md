@@ -1,6 +1,6 @@
 # Chord Practice System
 
-[B19 đối chứng loss theo corpus cho E](../notebooks/baselines/b19_e_source_loss.ipynb) đã triển khai: hai lượt E chroma/backoff mới, mỗi lượt 1.800 update, một seed, không early stopping. Dùng session Kaggle mới có Internet + GPU; không cần ZIP Input cũ. [Hướng dẫn và giới hạn](baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#b19-đã-triển-khai--8122026). Chưa có kết quả GPU đầy đủ.
+[Kết quả B19](baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#kết-quả-gpu-b19-đã-kiểm-chứng--8122026) đã audit: loss E chuẩn hóa theo source tăng Tetrads GuitarSet 15,95% → 18,77% nhưng giảm SWD 18,24% → 16,85%. Mean hai corpus tăng 0,72 điểm, trượt tiêu chí chung. Giữ pooled-token E làm reference hai corpus; không cần chạy B19 lại.
 
 B17 decoding EOS cố định đã [kiểm chứng](baselines/E_EOS_REVIEW-VIE.md#kết-quả-b17-đã-kiểm-chứng--8122026): 332 chuỗi zero khớp và 12 đầu ra chấm lại khớp. Penalty tăng Tetrads so với control mỗi checkpoint nhưng có đánh đổi EOS đúng/fragmentation/quality; chưa chốt teacher.
 

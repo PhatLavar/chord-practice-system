@@ -231,9 +231,80 @@ Place both in `runs/imports/` for review. Results contain histories, sampled/exp
 
 The optional source-weight argument lives in `acr.training.ted.token_loss`; historical calls default to the original pooled-token calculation and output fields. Source loss divides each microbatch's token sums by fixed **global-batch source denominators** before accumulation. The experiment adapter supplies copied source-tagged rows, preserving cached targets. Export reuses the existing target-policy exporter with explicit B19 condition names; historical strict/backoff defaults remain intact. [Tests](../../tests/test_source_loss.py) cover gradients for microbatches 1/2/3/4 against a whole-batch reference, legacy pooled gradients, unequal lengths/PAD/N/X/EOS, missing-source/invalid-weight rejection, source tagging, notebook routing, changed-budget rejection, hard-label precision semantics and two-ZIP manifest/weight separation.
 
-Full GPU results and the complete 972-probe study on new B19 weights remain pending. Local smoke/fixture validation cannot prove Kaggle GPU numerical behavior, performance, download availability or teacher qualification.
+At setup, full GPU results and the complete 972-probe study on new B19 weights were pending; the returned results are now audited below. Local smoke/fixture validation cannot prove Kaggle GPU numerical behavior, performance, download availability or teacher qualification.
 
 
 ### B19 local verification
 
 [Setup proof](../../reports/baselines/e-augmentation/source-loss-setup.json): 209 regression tests pass; eight source-loss tests also pass in a tracked-files-style checkout without `runs/`, raw data or caches. Two isolated actual-model CPU profiles and two two-update runs pass paired initialization/roster/draw/schedule checks, fixed CE/precision/conditional evaluation and eight real component probes. Current source hashes match those actual stages. The stale historical local feature cache was preserved and a separate smoke bank prepared; a precision interval-type failure caught by the new test was corrected before final verification. The old B18 producer LF hash remains unchanged. The full GPU pair, complete matched probe and real full-size Kaggle export/download are still pending.
+
+
+## Verified B19 GPU result — 8 December 2026
+
+Both uploaded archives pass the [B19 audit](../../reports/baselines/e-augmentation/b19-result.json), produced by [the verifier](../../tools/verify_source_loss.py). Revision `a0d4101`, seed 20261119, source/config/notebook/test snapshots, export inventory/CRC/hashes, all eight smoke/full profile/train stages, raw-source/cache/reference identities, exact-first/backoff common eligibility, source quotas/draw hashes/token exposure, LR and ordinary-CE checkpoint selection are verified. Both selected full checkpoint state hashes match their serialized weights. All **16 smoke/full × condition × selected/terminal × corpus recognition endpoints** independently rescore from saved tokens/LAB timelines against unchanged raw references, including target-ineligible development audio. No training or reselection occurs in this review.
+
+Per-quality duration precision/coverage independently recount from the timelines. Every conditional-probe event matches the sealed manifest, target hash, prefix position and grammar; every overall/stratified correctness, confusion and CE average recounts. There are **972 model-event probes**, **316 crop-feature identities**, and **124 saved first-root probe decisions** consistent with saved free-running predictions. Full native-policy diagnostics report 98/64 first-root validation checks per condition (324 total) with zero mismatches; these are producer-reported full checks, not 324 new local forward replays. The 124 probe decisions overlap that set and must not be added as independent evidence.
+
+[Local CPU replay](../../reports/baselines/e-augmentation/b19-replay.json) loads both selected full weights and exactly reproduces four complete GuitarSet crop sequences (two predetermined recordings per model), with unchanged state/no gradients. The two predetermined SWD local crops have matching raw-source, token and geometry identities but different processed-waveform hashes from Kaggle; they are explicitly excluded from numerical replay. The precise preprocessing difference is not isolated here. This does not invalidate rescoring saved SWD predictions, but it prevents a claim of byte-identical local SWD input or local full-logit reproduction. Neither of the two replayed GuitarSet feature addresses belongs to the matched 316-crop subset, so no new local component-logit CE replay is claimed. No complete numerical replay or fresh accuracy estimate is inferred from this compatibility sample.
+
+### Recognition and the prespecified decision
+
+Selected full-run duration-weighted scores (%):
+
+| Corpus | Condition | Root | MajMin | Triads | Tetrads |
+|---|---|---:|---:|---:|---:|
+| GuitarSet | Pooled tokens | 29.84 | 34.27 | 21.98 | 15.95 |
+| GuitarSet | Source mean | 31.79 | 37.43 | 24.01 | 18.77 |
+| SWD | Pooled tokens | 32.21 | 25.40 | 22.81 | 18.24 |
+| SWD | Source mean | 29.74 | 21.81 | 19.59 | 16.85 |
+
+Tetrads changes **+2.82 points GuitarSet / −1.39 SWD**. Equal-corpus G/S mean rises **17.09% → 17.81% (+0.72 points)**; this is an arithmetic mean of the two corpus scores, not duration-pooled accuracy. The candidate fails **both** parts of the declared screen: mean improvement is below +1 point, and SWD regresses. `screen_pass=false` is an audited negative result, not a broken cell or a reason to train longer. No post-hoc GuitarSet-only criterion replaces the original joint criterion.
+
+Both conditions select update 1,800; selected/terminal states and scores coincide. Ordinary equal-G/S validation CE improves 2.35144 → 2.24221, but per-source CE is GuitarSet 1.94838 → 1.68688 and SWD 2.75450 → 2.79754. The mean hides the SWD regression; lower joint CE does not establish a joint recognition upgrade. Both monitored curves continue declining at the fixed cap, but earlier negative LR/budget controls and this declared cap remain binding; no budget extension is performed.
+
+The pooled control reproduces **exactly the selected B16 backoff state**, as well as its recognition scores. B19 therefore supplies a fresh same-seed control and an isolated objective intervention, not another independent seed supporting the old recipe. The two full training stages took about 26.13 minutes total on the reported Kaggle GPU, excluding preprocessing, profiles and frozen diagnosis/export.
+
+### What changed in fitting and conditional labels?
+
+Fixed native-policy ordinary token CE, train / development:
+
+| Corpus | Pooled tokens | Source mean |
+|---|---:|---:|
+| GuitarSet | 1.57003 / 1.94838 | 1.27276 / 1.68688 |
+| SWD | 2.14834 / 2.75450 | 2.29078 / 2.79754 |
+
+Matched B18-supported-event root and gold-root quality accuracy (%) retain the same sample and prefixes:
+
+| Corpus | Condition | Root train / development | Quality train / development |
+|---|---|---:|---:|
+| GuitarSet | Pooled tokens | 72.73 / 63.64 | 64.39 / 56.06 |
+| GuitarSet | Source mean | 81.06 / 71.97 | 67.42 / 59.85 |
+| SWD | Pooled tokens | 46.85 / 29.73 | 62.16 / 43.24 |
+| SWD | Source mean | 41.44 / 26.13 | 50.45 / 37.84 |
+
+The direction is visible in training and development, not merely validation noise in one aggregate metric. Within this single controlled run, changing source normalization benefits GuitarSet fitting/recognition and sacrifices SWD fitting/recognition. It does not show a universal optimizer fix, sufficient model capacity, improved representation across domains, or a causal diagnosis of all E weaknesses. Equal source coefficients also do not imply equal gradient norms. Conditional quality is given the correct root; conditional joint scores are not deployable complete-chord accuracy.
+
+Native-policy premature EOS on required continuation positions changes **234/658 → 178/658** GuitarSet and **326/750 → 315/750** SWD. SWD can improve this EOS count slightly while root/quality and recognition worsen. Both corpora's undersegmentation score improves but oversegmentation score worsens (mir_eval segmentation scores: higher is better). Continue reporting both sides instead of treating fewer stops as sufficient.
+
+### Precision, coverage and rare-quality limits
+
+Micro duration precision here pools correct/scored emitted known chords across qualities; hard-label coverage is scored known-chord duration / Tetrads-eligible reference duration, including N. There is no confidence threshold:
+
+| Corpus | Condition | Micro precision | Hard-label coverage |
+|---|---|---:|---:|
+| GuitarSet | Pooled tokens | 17.37% | 91.83% |
+| GuitarSet | Source mean | 20.66% | 90.84% |
+| SWD | Pooled tokens | 19.15% | 95.22% |
+| SWD | Source mean | 17.46% | 96.54% |
+
+More SWD labeled duration comes with less precision. GuitarSet predicted X increases 149.36 → 167.44 seconds; SWD X decreases 79.33 → 58.63 seconds. Neither condition emits N on these validation timelines. These are descriptive hard-label outcomes, not confidence calibration or safe KD acceptance rates.
+
+GuitarSet major/minor Tetrads recall increases 36.70→42.97% / 36.75→44.56%; dominant-7 recall stays 3.84%, with precision below 1% in both models. Min7/maj7/dim7 are not emitted; hdim7 gains only a 0.2-second wrong emission. In SWD, dominant-7 recall falls 10.16→8.87%; min7/hdim7/dim7 remain unrecognized, while maj7 has no eligible reference duration in this split and must not be reported as zero recall. The apparent overall GuitarSet benefit is not evidence of a rare-chord solution.
+
+### Decision and next work
+
+Retain **pooled_tokens as the common two-corpus reference**. Preserve source_mean as a **GuitarSet-specific candidate**, without silently replacing E for all corpora or declaring teacher qualification. Do not automatically repeat seeds, extend the budget, search interpolation weights or retrain F after this failed joint screen. Keep Billboard B13 as the existing multi-corpus reference; B19 does not test a new Billboard mixture.
+
+Next work should consolidate the teacher architecture/data/metric/control evidence and declare which corpus/application score is primary before another training condition. A GuitarSet-specific direction can be considered explicitly for the practice application, but it must be a newly stated objective rather than a retroactive B19 success. No new notebook, model training, dataset, architecture, decoder or student/KD is started by this import review. All findings are one seed on repeatedly used development splits, not significance or publication-benchmark superiority.
+
+Reproduce the artifact audit with `python tools/verify_source_loss.py`; use `--replay` only when the sealed local smoke bank and pinned author checkout are available. Both commands refuse existing completed output. Preserve the ZIPs/checkpoints and completed reports rather than rerunning B19 to obtain the same result.

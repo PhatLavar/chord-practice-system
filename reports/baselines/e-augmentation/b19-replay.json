@@ -1,0 +1,92 @@
+{
+  "results_sha256": "40dec73a287c83c55136b7a8ee536cf74c8251504587980a7ee80c50c6200d12",
+  "checkpoints_sha256": "2599e19694e4f84c034d7c64db6d5a10f36997db4c271effad41497e64f758e4",
+  "scope": "Predefined smoke validation IDs with matching waveform hashes, crop zero; frozen full weights, no optimization/reselection. Exclude mismatched local waveforms explicitly.",
+  "runtime": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "features": {
+    "('guitarset', '05_BN1-129-Eb_comp', 0)": {
+      "sha256": "8a16088981c0b99573579821ed6a726fd9338111527a17a04a413d55ab506443",
+      "waveform_sha256": "fd6755183203f0f5b758a93138b08bc838f0a262910794b502a2987ef091dff1",
+      "matches_exported_feature_sha256": null
+    },
+    "('guitarset', '05_BN1-129-Eb_solo', 0)": {
+      "sha256": "d701131d038716c626e8f6933bfa7afb93ca2c1abe13072b31496765431146bb",
+      "waveform_sha256": "957f9b22d9d0ff97b5b753f0165948dc5797893058e6387b611c853082b02012",
+      "matches_exported_feature_sha256": null
+    }
+  },
+  "models": {
+    "pooled_tokens": {
+      "state_sha256": "d9daf205bb776461113fe1e66a09bc85d57e4acfdc40f5dcc2b837d7155cf53f",
+      "state_unchanged": true,
+      "samples": [
+        {
+          "corpus": "guitarset",
+          "recording": "05_BN1-129-Eb_comp",
+          "crop": 0,
+          "exact_sequence": true,
+          "component_events": 0,
+          "tokens": 17
+        },
+        {
+          "corpus": "guitarset",
+          "recording": "05_BN1-129-Eb_solo",
+          "crop": 0,
+          "exact_sequence": true,
+          "component_events": 0,
+          "tokens": 14
+        }
+      ]
+    },
+    "source_mean": {
+      "state_sha256": "6c197ba3c0c1273313588fae09adf985cac77c2121ff134aeae51c3d33620e8e",
+      "state_unchanged": true,
+      "samples": [
+        {
+          "corpus": "guitarset",
+          "recording": "05_BN1-129-Eb_comp",
+          "crop": 0,
+          "exact_sequence": true,
+          "component_events": 0,
+          "tokens": 20
+        },
+        {
+          "corpus": "guitarset",
+          "recording": "05_BN1-129-Eb_solo",
+          "crop": 0,
+          "exact_sequence": true,
+          "component_events": 0,
+          "tokens": 14
+        }
+      ]
+    }
+  },
+  "excluded_local_waveforms": [
+    {
+      "corpus": "swd",
+      "recording": "Schubert_D911-08_HU33",
+      "local_sha256": "24371e312f3737e356418f78d33cea6a1d9cd07dbafe3c0eaaca08d887f493b8",
+      "exported_sha256": "957c2921a8bebec807f3364b21421b407a8c700eef0b8acb274a979072c70959",
+      "reason": "Local preprocessing output differs despite matching raw-source/geometry identity; do not substitute as byte-identical input."
+    },
+    {
+      "corpus": "swd",
+      "recording": "Schubert_D911-08_SC06",
+      "local_sha256": "fb376eaa9464bf3b8ed1e91d6746920e0dbe225129a528dc9527a7229028a43d",
+      "exported_sha256": "6543ac5a9c7944bd1afaa7a9342fc447a2445df7b4c6a33ff7e3245c14cd8756",
+      "reason": "Local preprocessing output differs despite matching raw-source/geometry identity; do not substitute as byte-identical input."
+    }
+  ],
+  "status": "passed",
+  "sequence_replays": 4,
+  "component_event_replays": 0,
+  "verifier_sha256_lf": "eef917b5302288281b88516c591c6b805746bc5be58d634cd62a57bf99e831c5",
+  "limitations": [
+    "Small predetermined CPU compatibility sample; no full forward replay or performance re-estimation.",
+    "Local runtime differs from Kaggle GPU; only overlapping feature hashes certify exported feature bytes.",
+    "Both SWD local waveform hashes differ; no SWD numerical replay is claimed. Recognition/target/aggregate auditing remains separate evidence."
+  ]
+}

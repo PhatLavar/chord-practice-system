@@ -108,3 +108,5 @@ Reproduce with `python tools/verify_component_probe.py` using the original B18/B
 Follow-up design (8 December): the [B13 coverage audit](BILLBOARD_MIXTURE_INSTRUCTION.md#b13-coverage-audit-and-next-experiment-design--8-december-2026) confirms E saw all eligible crops. The concrete next candidate is an unchanged-budget source-normalized CE pair on B16 backoff, not a repeat of Billboard admission or a blanket LR/epoch increase. Design only; no training implementation yet.
 
 The bounded source-loss pair is now [implemented as B19](BILLBOARD_MIXTURE_INSTRUCTION.md#implemented-b19--8-december-2026), including the frozen B18 manifest/probe after new training. B18 itself remains complete; use the new notebook for the new experiment. Full B19 GPU results are pending.
+
+B19 follow-up [results are now verified](BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b19-gpu-result--8-december-2026). Source-normalized loss improves GuitarSet train/development root/quality but worsens SWD, matching raw-reference recognition tradeoffs. The joint screen fails; retain pooled tokens as the common reference. No automatic further seed/budget expansion or architecture claim.

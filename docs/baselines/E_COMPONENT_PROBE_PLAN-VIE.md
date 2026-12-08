@@ -108,3 +108,5 @@ Chạy lại bằng `python tools/verify_component_probe.py` khi có ZIP kết q
 Thiết kế tiếp nối (8/12): [audit coverage B13](BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#audit-coverage-b13-và-thiết-kế-lượt-tiếp-theo--8122026) xác nhận E đã thấy mọi crop hợp lệ. Candidate tiếp theo là cặp CE chuẩn hóa từng source trên B16 backoff với budget cũ; không lặp admission Billboard hay tăng LR/epoch chung. Mới thiết kế, chưa triển khai train.
 
 Cặp loss theo source đã [triển khai thành B19](BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#b19-đã-triển-khai--8122026), có probe/manifest B18 cố định sau train mới. B18 đã hoàn tất; dùng notebook mới cho thí nghiệm mới. Chưa có kết quả GPU B19.
+
+[Kết quả B19 tiếp nối đã kiểm chứng](BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#kết-quả-gpu-b19-đã-kiểm-chứng--8122026): chuẩn hóa loss giúp root/quality train/development GuitarSet nhưng giảm SWD, cùng hướng với recognition raw-reference. Joint screen trượt; giữ pooled tokens làm reference chung. Không tự mở thêm seed/budget hay kết luận architecture.

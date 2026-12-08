@@ -342,3 +342,8 @@ The planned diagnostic is complete. Next proposed stage is one bounded fitting/o
 ## B19 implementation — 8 December 2026
 
 [Fresh-session B19](BILLBOARD_MIXTURE_INSTRUCTION.md#implemented-b19--8-december-2026) implements the two-run E source-loss design, gradient checks, fixed evaluation and the frozen B18 probe before split result/selected-checkpoint export. Historical notebook defaults and B18 producer code remain unchanged. Full GPU training/results are pending; no new corpus, architecture or student.
+
+
+## B19 result decision — 8 December 2026
+
+[Audited result](BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b19-gpu-result--8-december-2026): Tetrads source_mean minus pooled is +2.82 points GuitarSet / −1.39 SWD, equal-corpus mean +0.72. Both prespecified requirements fail (at least +1 mean point, no source regression). Keep pooled E as common reference, source_mean as a GuitarSet-only candidate, without teacher promotion or automatic new runs. Consolidate teacher evidence and declare the primary application/corpus objective before any next training condition.
