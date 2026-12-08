@@ -1,0 +1,110 @@
+# ACR/MSA direction review: what should E contribute?
+
+## Material Passport
+
+- Date: 2026-12-09. Mode: evidence review, structured ideation and proposed code-experiment plan.
+- Skills applied: `brainstorming-research-ideas` and `creative-thinking-for-research` from the installed AI Research Skills plugin; `academic-research-suite`, experiment-agent plan workflow/template. The first two supply failure analysis, decomposition, simplicity and alternative ranking; ARS supplies hypothesis/variables/controls/analysis/stopping fields.
+- Review status: **ANALYZED** against existing project evidence and primary literature. Proposed experiments: **UNVERIFIED / NOT IMPLEMENTED / NOT RUN**. This is an inline review, not an independent external-model review or ARA certification.
+- [Vietnamese](RESEARCH_DIRECTION_REVIEW-VIE.md). Existing [teacher report](TEACHER_F_E_REPORT.md), [student draft](../../student/STUDENT_SUPERVISION_DRAFT.md), [B20 audit](../../../reports/baselines/e-encoder-warmup/result-verification.json).
+
+## Recommendation
+
+**Stop the failed B20 training branch. Qualify E's incremental value as a frozen selector before spending another training run on it.** If that cheap test passes, run a small, controlled student experiment. Do not require E to beat F overall; require evidence that E supplies useful information beyond a simpler F-only selection policy.
+
+The previous phrase “two architectures are finalized” needs narrower wording: BTC and TE-DS/SPLIT are the selected **reference families**. Their checkpoints are not both qualified final teachers. E remains provisional. Freezing an architecture for a study prevents uncontrolled searches; it does not prove that architecture or checkpoint is adequate for the application.
+
+Two-sentence research question: current E misses many real chord changes and rarely identifies complex qualities, yet component agreement can raise the precision of retained F labels. Does correctly aligned E provide selective-supervision value beyond merely discarding labels or favoring common classes, and does any such value help the same student?
+
+## Evidence and what it does not establish
+
+| Evidence | Supported finding | Unsupported inference |
+|---|---|---|
+| [B13 frozen audit](../BILLBOARD_MIXTURE_INSTRUCTION.md#frozen-b13-teacher-reliability-audit--completed-8-december-2026) | +Billboard F/E Tetrads about 49.80/25.13%; boundary F1 ±0.2 s 43.60/4.66%. E is a weak timing teacher here. | All event-based architectures fail; F is production-ready. |
+| B13 component selection | Root F-only → component-agreement precision 71.51→75.04%, coverage 97.59→43.53%; Triad 80.41→84.90%, coverage 98.28→75.76%. | The precision gain proves E-specific information or a student gain. Class mix, retained mass and easy regions are confounded. |
+| B13 defaults/complementarity | Accepted Extension is 99.9878% none; rare complete correct acceptance is zero. E-only correct Root/Triad shares 3.83/4.82% require truth to identify. | Extension precision proves complex-chord supervision; an agreement policy recovers disagreeing E-only corrections. |
+| [B18](../E_COMPONENT_PROBE_PLAN.md#verified-b18-result--8-december-2026) | Weak train and dev conditional Root/Quality, plus a generalization gap, on the matched G/S sample. | Only early EOS causes failure. Gold-root-conditioned quality is deployed chord accuracy. These G/S probes directly diagnose Billboard. |
+| [B17](../E_EOS_REVIEW.md) | EOS penalties trade early stopping against true stopping and segmentation. | Another decoder penalty necessarily repairs recognition/rare qualities. |
+| [B19](../BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b19-gpu-result--8-december-2026) | Source-mean loss helps G but harms S; its screen failed. | Data balance alone fixes E. |
+| [B20](../E_ENCODER_WARMUP.md#verified-gpu-result--9-december-2026) | Candidate − control Tetrads: B +1.128, G −1.079, S +1.329 points; B boundary F1 −3.588 points. Fixed screen failed. | Pretraining generally fails, paper MSE was tested, or fixed-budget failure proves convergence. |
+
+Precision and coverage have different reference eligibility/known-absence denominators in the existing audit; do not multiply their percentages as if they were the same population. All these development pools have been inspected. No independent-song generalization, annotation saving or student benefit has been measured.
+
+B20 matches update/crop counts, not decoder exposure or FLOPs: the sequence-prefix control trains its decoder for 400 extra prefix updates, while the frame-prefix candidate does not. It is a legitimate matched-budget strategy comparison, **not an isolated causal test of encoder quality**. Both select at the final common-stage cap; this does not justify silently increasing the cap after failure.
+
+The current repository supplies ACR experiments; no semantic-MSA training/evaluation implementation was found in `src`. The research folder's `.GUILDLINES/ARCHITECTURE_SUGGESTION.md` proposes independent ACR and semantic-MSA branches joined by timestamps. That guidance is not an executed semantic-MSA benchmark. Chord changes, beats and verse/chorus boundaries must remain distinct. MSA should not be added as an unverified repair for E in this experiment.
+
+## Literature constraints and novelty
+
+The [event paper §§2.3/3.1](https://arxiv.org/html/2604.24386v1) uses CQT and similarity-MSE pretraining under different data/evaluation/training conditions. B20 frame CE is not that method, and published scores do not rank our systems directly. [Pinned released source](https://github.com/KimLeekyung/ACR_seq2seq/tree/96f5d8c15eacff7da7f24eff61252393f205e5d6).
+
+[ACR pseudo-labeling/KD, §3.2.4](https://arxiv.org/html/2602.19778v1) already studies confidence-selective KD from pretrained BTC. Generic “ACR + teacher + selective KD” is not sufficient novelty. A defensible project contribution would be a measured comparison of prediction-aligned **component selection by frame/event teachers** against F-only, confidence and coverage/composition controls. Its success is still a hypothesis.
+
+[Harmony Transformer §§3.3–3.4/4.1](https://archives.ismir.net/ismir2019/paper/000030.pdf) conditions recognition on predicted chord changes and regionalized embeddings; it includes an NNLS-chroma audio setting. [Author code](https://github.com/Tsung-Ping/Harmony-Transformer) exists. Its simpler output vocabulary would require a tested 170-symbol adaptation. This motivates an alternative, not an established replacement for our E.
+
+A different architecture does not establish statistically independent errors: both teachers share corpora and harmonic priors. Nor are F's 170-class frame probabilities directly comparable to E's 289 history-conditioned token probabilities. Do not average those logits or reuse an uncalibrated 0.9 threshold. The hard component experiment below avoids claiming a soft-probability equivalence. The proposed contribution is a research candidate, not a novelty certification from a comprehensive search.
+
+## Alternatives and strongest objections
+
+| Direction | Why plausible | Strongest objection / decision |
+|---|---|---|
+| More TE-DS epochs/LR/seeds | Both B20 selections hit the cap. | Already-tested budget/LR changes had mixed/negative generalization; no discriminating mechanism. Do not reopen B20 or search until a win appears. |
+| Native CQT + paper MSE pretraining | Closer to paper; not falsified by B20. | Billboard audio unavailable; G/S-only would change the target domain, representation and recipe. Expensive fidelity study, deferred. |
+| Shorter crops, beam search or timing constraints | Could reduce history and stopping errors. | Root/Quality already weak with correct history; shorter context can harm harmony. Requires its own matched exposure/decoder control; not selected now. |
+| Boundary-aware / segment-pooling E′ inspired by HT | Avoid jointly generating time and chord tokens; NNLS24 permits all three sources. | New boundary model, labels, pooling and 170-class adaptation introduce several unknowns. Best bounded architectural alternative **if a stronger standalone E becomes the explicit priority**, not a quick claimed repair. Do not reuse F boundaries and call E independent. |
+| Add synthetic/real corpora or new embeddings | Could broaden harmonic/timbral support. | Domain/alignment/label-quality risks; more data does not isolate present errors. Defer until a specific missing support is shown. |
+| Frozen E as component selector | Directly tests the proposed two-teacher contribution with available outputs. | May be only majority/easy-example selection. **Recommended next: test against a matched F-only null.** |
+| Immediately run full student KD | Measures the eventual contribution. | Without matched hard objectives/mass, soft-vs-hard and coverage effects obscure E. Use the gated minimal design below first. |
+| MSA-guided E | Section context might help musically. | No qualified predicted semantic branch/paired protocol; sections are not chord boundaries. Keep separate. |
+
+Do not promote a weak E merely to preserve a two-teacher story. Also do not dismiss it merely because aggregate accuracy is lower: a selector needs discriminating information, not universal superiority.
+
+## Minimal experiment A: does E select informative times?
+
+**Type:** frozen-output analysis; zero optimizer updates, no new corpus, no notebook/GPU requirement. **Hypothesis H1:** real E agreement retains more correct component supervision than an F-only selector at the same operational accepted duration and F-predicted component distribution.
+
+**Inputs:** original frozen B13 +Billboard F/E predictions and references from its two existing ZIPs, [fixed split](../../../splits/billboard-v1.csv), and the [audit contract](../../../configs/baselines/billboard-teacher-audit.json). Use all 110 Billboard development representatives for the primary descriptive screen; G/S results are secondary transfer diagnostics only if their equivalent frozen outputs are available. Use no B20 replacements and no new checkpoint selection.
+
+**Masks:** Root and Triad only. Real mask `M_E` is the existing GT-independent component agreement on full prediction timelines. F labels are always the auxiliary targets. The reference never enters mask generation. X abstains; N supplies no Root/Triad target; preserve gaps and seams.
+
+**Essential null:** construct 31 deterministic F-only masks. Within each recording × component × F-predicted complete-chord symbol, match the **exact operational duration** accepted by `M_E`. This also matches the component-value marginals and prevents a different F-predicted quality mix from explaining the result. Select time blocks in a seeded random order, independent of reference labels; split/weight only the final block to meet the quota. Use fixed one-second blocks intersected with F's defined-label intervals. This preserves source/recording, Root/Triad target-value distribution and total auxiliary mass, including the majority-label preference, while removing E's temporal information. Seeds 20261119…20261149 are mask draws, not independent training runs. No matching on truth, correctness, reference quality or reference eligibility. This ablation borrows E’s aggregate quotas, not timing; it is not a deployable E-free selector or an inference-cost comparator.
+
+Report the existing unfiltered F and constant-major/constant-none diagnostics as context. A time-shuffled E placebo can be later diagnostic work; it is not required for this smallest test. A confidence comparator is necessary before claiming superiority to confidence filtering, but full F logits are absent from the compact export; do not manufacture them from argmax labels.
+
+**Primary measurement:** for each component, `U = correctly accepted seconds / all eligible reference-component seconds`. Compare real E with the mean matched-null U, then average Root/Triad differences equally. This fixed eligibility denominator measures useful supervision mass. Report precision (including false positives on known N), eligible coverage, accepted total seconds, unknown/unscorable mass and non-major/per-quality support separately; matching operational mass does not guarantee matching scored mass. Do not claim a higher precision merely from discarding more labels.
+
+**Analysis:** paired resampling of Billboard representative work groups, 1,000 bootstrap draws with seed 20261209; retain the two component measurements together within a group and use each recording’s mean null numerator over masks. Recompute pooled correct-duration / eligible-duration ratios within every bootstrap draw; do not average song precisions or treat one frame as one replicate. Report the interval as descriptive uncertainty conditional on exposed data/teachers, not independent-test significance. Do not treat frames, components or the 31 masks as independent songs. Report variability across null draws as well as their mean. No new threshold grid or best-mask selection.
+
+**Proposed cost gate, fixed before computing these new null results:** mean ΔU ≥1 percentage point, lower descriptive 95% bootstrap bound >0, neither component ΔU below −0.5 point, and neither component precision below its matched-null mean by >1 point. Report non-major results regardless; even a pass restricted to common chords cannot support rare-chord claims. These practical cutoffs allocate student compute; they are not a retrospective revision of B20 or final teacher certification.
+
+**Decision:** fail → E-specific selector value remains unsupported; stop E-based selective training in this pilot and test supervised/F-only transfer instead. Pass → run experiment B. Rejection does not mathematically rule out every use of E. A failure caused by insufficient observable support is inconclusive, not evidence of positive usefulness; preserve counts and stop.
+
+**Setup/outputs:** reuse Python/NumPy/mir_eval and existing interval/label helpers. A new entry command is **not implemented**; freeze it only if this proposed design is selected for execution. Planned tables belong under `reports/student/e-selector-qualification/`, detailed masks under ignored `runs/`; neither path currently contains experiment results. Log progress per recording; 30-minute analysis cap, preserve failures and inspect them, no automatic retries or extended sweep. Check quota equality, GT-independent masks, N/X/padding, deterministic draws and known-answer tallies before a full pass.
+
+## Conditional experiment B: smallest causal student pilot
+
+Only after A passes; this is a proposal, not an implemented run. Four conditions share a compact BTC frame student, **NNLS24 rather than historical draft CQT**, 170 symbols, four blocks/width64 with four attention heads; actual parameter count and shape/memory profile must be checked before freezing a runnable config.
+
+| Arm | Student objective | Purpose |
+|---|---|---|
+| S0 | Human CE | Compact supervised baseline |
+| S_F_all | Human CE + all defined F Root/Triad targets | Does partial hard transfer help without selection? |
+| S_F_match | Human CE + F-only matched-duration/value mask | Controls auxiliary mass/composition and regularization |
+| S_FE | Human CE + real E-agreement mask on the same F targets | Incremental value of E selection |
+
+Teacher inference is fresh **train-only**, frozen B13 weights, free-running E with no gold boundary/prefix. Generate all train predictions, not the audited development predictions. Match the null mask separately on train using only predicted values and mask quotas; use mask seed20261119, never choose a mask by outcomes. F and student reuse F's fixed train-only scalar; E keeps its raw-NNLS/LayerNorm preprocessing. Preserve each teacher's native timing and align to the student feature grid with half-open intervals; reference boundaries never choose alignment or acceptance.
+
+Shared draft settings: seed20261119; 2,000 updates per arm; global batch16/microbatch16; 108-frame windows; G/S/B draws25/25/50; fresh identical student initialization and draws; Adam LR1e-4, betas(0.9,0.98), eps1e-9, weight decay0, half LR after1,000 and quarter after1,500; no augmentation/early stopping. Same earliest strict best Billboard dev Tetrads every100 updates, with selected and terminal results on all three corpora. These values reuse a known controller policy and are pilot choices, not optimized hyperparameters. Profiles may reject an infeasible config before any full arm, not change the protocol after outcomes.
+
+All hard-transfer arms use `L = L_human + 0.1 L_aux`. Derive component probabilities by summing the student's full chord softmax over each value; keep N/X mass in the denominator. Average the two masked component losses over **all observed transfer duration**, not accepted duration. Identical human CE/masks apply in every arm; no GT-correctness filtering of teacher targets. S_F_match and S_FE have matched operational mass/value composition; S_F_all intentionally measures the all-target setting. Rejected auxiliary targets contribute zero, not replacement gold targets.
+
+Compare S_FE primarily with S_F_match and S_F_all, not only S0. Suggested screen: Billboard Tetrads ≥+1 point against both, neither G/S worse by >1 point against either, and Billboard boundary F1 ±0.2s no worse. Positive one-seed results require two additional paired seeds for the relevant controls before promotion; keep all outcomes. Negative results end this selector branch, not trigger mask/lambda tuning. Budget is 8,000 student updates plus isolated profiles and measured frozen-teacher target-generation cost; no runtime promise before profiling. Log stage/update progress and preserve failed runs; proposed upper caps are two GPU-hours for target generation and 90 minutes per arm, reviewed before execution, with no automatic retries.
+
+This pilot tests **E as a hard-supervision selector**. It is not yet conventional soft KD, not E supplying better labels, and not direct transfer of E boundary knowledge. Before a broader two-teacher-KD claim add E-only and ordinary F/E controls with the same target/loss type, whole-chord versus component selection, F-confidence with a declared logit/calibration budget, and F soft KD as a separately named objective. Do not compare differing objectives and attribute the whole difference to selection.
+
+## Scope, MSA and stopping
+
+Annotation plus teachers on the same labeled train set tests regularization/compression; it does not create new independently annotated recordings or establish label savings. A future L/U study must split accessible labels before training teachers. Repartitioning already-exposed development or adding seeds cannot create an untouched test set. New admitted mixed-song audio/labels is still required to validate the complete audio → extraction → chord/player path.
+
+Keep semantic MSA as an independent inference/baseline task with its own functional-label and boundary metrics, then join timelines by original audio time. Do not claim that solving ACR chord boundaries solves verse/chorus detection. No joint ACR/MSA training or MSA architecture replacement is selected here.
+
+The selected next action is **design/qualification A**, not another TE-DS training notebook. B20 remains closed. A fail directs effort toward supervised/F-only student evidence; if a strong standalone event teacher is instead made the explicit priority, the HT-inspired E′ study must be separately scoped with unchanged sources/labels and honest architecture/adaptation controls. No claim that the present E is “final” or that the project already improves published systems is justified.

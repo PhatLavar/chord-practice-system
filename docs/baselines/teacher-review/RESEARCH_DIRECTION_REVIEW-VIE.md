@@ -1,0 +1,110 @@
+# Xem lại hướng ACR/MSA: E cần đóng góp điều gì?
+
+## Material Passport
+
+- Ngày: 09/12/2026. Phạm vi: đọc bằng chứng, đề xuất/phản biện hướng nghiên cứu và thiết kế thí nghiệm code.
+- Skill áp dụng: `brainstorming-research-ideas`, `creative-thinking-for-research` trong AI Research Skills; `academic-research-suite`, workflow/template experiment-agent plan. Dùng failure analysis, tách thành phần, kiểm tra độ đơn giản và đối chứng có điều kiện dừng.
+- Review: **ANALYZED** trên bằng chứng hiện có và nguồn chính. Thí nghiệm đề xuất: **UNVERIFIED / CHƯA IMPLEMENT / CHƯA CHẠY**. Đây là review trong cùng agent, không phải đánh giá độc lập bởi model khác hay chứng nhận ARA.
+- [English](RESEARCH_DIRECTION_REVIEW.md), [báo cáo teacher](TEACHER_F_E_REPORT-VIE.md), [student draft](../../student/STUDENT_SUPERVISION_DRAFT-VIE.md), [audit B20](../../../reports/baselines/e-encoder-warmup/result-verification.json).
+
+## Khuyến nghị chính
+
+**Giữ nhánh B20 đã đóng. Trước khi train thêm E, kiểm tra E có giá trị bổ sung khi làm bộ chọn supervision hay không.** Nếu phép kiểm tra rẻ này đạt, mới chạy pilot student nhỏ. E không cần hơn F về accuracy tổng, nhưng phải có ích hơn một cách lọc F-only đơn giản.
+
+Cần thu hẹp câu “đã chốt hai architecture”: BTC và TE-DS/SPLIT là **hai họ kiến trúc reference đã chọn**; chưa phải hai checkpoint teacher cuối cùng đều đạt chuẩn. E vẫn tạm thời. Đóng băng architecture để kiểm soát thí nghiệm khác với chứng minh model đủ tốt cho sản phẩm.
+
+Câu hỏi nghiên cứu: E đang bỏ nhiều chuyển chord và yếu với quality phức tạp, nhưng agreement từng component có thể tăng precision nhãn F được giữ lại. Liệu E chọn đúng thời điểm có ích hơn việc chỉ bỏ bớt nhãn/ưu tiên lớp phổ biến, và lợi ích đó có chuyển sang cùng một student không?
+
+## Bằng chứng và giới hạn suy luận
+
+| Bằng chứng | Kết luận có cơ sở | Chưa được kết luận |
+|---|---|---|
+| [B13 audit](../BILLBOARD_MIXTURE_INSTRUCTION-VIE.md) | +Billboard F/E Tetrads khoảng 49,80/25,13%; boundary F1 ±0,2s 43,60/4,66%. Timing E hiện yếu. | Mọi event model đều kém; F đã đạt chất lượng sản phẩm. |
+| Component agreement B13 | Root precision F-only→agreement 71,51→75,04%, coverage 97,59→43,53%; Triad 80,41→84,90%, coverage 98,28→75,76%. | Precision tăng chứng minh thông tin riêng của E hoặc student tăng điểm. Chưa tách class mix, lượng target và đoạn dễ. |
+| Default/complementarity B13 | Extension nhận 99,9878% none; rare complete đúng 0. E-only đúng Root/Triad chiếm 3,83/4,82% cần ground truth để nhận ra. | Precision Extension chứng minh chord phức tạp; agreement khai thác được các sửa sai E-only khi hai teacher bất đồng. |
+| [B18](../E_COMPONENT_PROBE_PLAN-VIE.md) | Root/Quality có vấn đề cả train và dev khi prefix đúng, kèm generalization gap trên mẫu G/S đã ghép support. | Chỉ EOS làm E yếu; quality khi được cấp root thật là accuracy inference; probe G/S trực tiếp chẩn đoán Billboard. |
+| [B17](../E_EOS_REVIEW-VIE.md) | Phạt EOS có đánh đổi giữa dừng sớm, dừng đúng và segmentation. | Chỉnh decoder thêm chắc chắn giải quyết chord hiếm. |
+| B19 | Source-mean loss giúp G nhưng hại S; screen cũ trượt. | Cân bằng nguồn đủ để chữa E. |
+| [B20](../E_ENCODER_WARMUP-VIE.md) | Tetrads ứng viên−đối chứng: B +1,128; G −1,079; S +1,329 điểm. Boundary F1 B −3,588 điểm. Screen trượt. | Mọi pretraining đều không hiệu quả; đã thử MSE của paper; thất bại ở budget cố định chứng minh đã hội tụ. |
+
+Precision/coverage của audit có denominator khác nhau vì eligibility và N/known absence; không nhân hai phần trăm như cùng một population. Các dev set đã được xem nhiều lần. Chưa đo generalization trên bài hát độc lập, lợi ích student hay tiết kiệm annotation.
+
+B20 khớp crop/update, không khớp decoder exposure/FLOPs: đối chứng học decoder thêm 400 prefix updates, ứng viên thì không. Đây là so sánh chiến lược trong budget cố định, **không tách riêng quan hệ nhân quả của chất lượng encoder**. Cả hai chọn cap cuối không cho phép tự tăng cap sau khi trượt.
+
+Repo hiện cung cấp thí nghiệm ACR; chưa tìm thấy implementation train/evaluate semantic MSA trong `src`. File hướng dẫn nghiên cứu `.GUILDLINES/ARCHITECTURE_SUGGESTION.md` đề xuất ACR/MSA độc lập rồi ghép timestamp; đó chưa phải benchmark MSA đã chạy. Chord change, beat và ranh giới verse/chorus khác nhau. Không đưa MSA vào làm lời giải chưa kiểm chứng cho E trong lượt này.
+
+## Đối chiếu paper và đóng góp có thể bảo vệ
+
+[Paper event §§2.3/3.1](https://arxiv.org/html/2604.24386v1) dùng CQT và similarity-MSE pretraining với data/evaluation/training khác. Frame CE B20 không phải phương pháp ấy; không dùng điểm paper để xếp hạng trực tiếp hệ thống hiện tại. [Source đã pin](https://github.com/KimLeekyung/ACR_seq2seq/tree/96f5d8c15eacff7da7f24eff61252393f205e5d6).
+
+[Paper ACR pseudo-label/KD §3.2.4](https://arxiv.org/html/2602.19778v1) đã nghiên cứu confidence-selective KD từ pretrained BTC. Vì vậy “ACR + teacher + selective KD” nói chung chưa đủ mới. Đóng góp khả dĩ ở đây là kiểm chứng **component selection giữa frame/event teachers có alignment dự đoán**, so với F-only, confidence và đối chứng cùng lượng/phân bố target. Hiện đó vẫn là giả thuyết.
+
+[Harmony Transformer §§3.3–3.4/4.1](https://archives.ismir.net/ismir2019/paper/000030.pdf) điều kiện hóa recognition bằng chord change dự đoán và regionalized embeddings, có setting audio NNLS-chroma và [code](https://github.com/Tsung-Ping/Harmony-Transformer). Output đơn giản hơn nên head 170 ký hiệu cần adaptation được kiểm chứng. Đây là cơ sở cho phương án khác, chưa phải thay E đã biết hiệu quả.
+
+Hai architecture khác nhau không chứng minh error độc lập: cùng corpus và harmonic priors vẫn gây lỗi tương quan. F có xác suất 170 lớp theo frame; E có xác suất 289 tokens điều kiện theo history, không trộn logits trực tiếp hoặc dùng lại threshold0,9 chưa calibration. Thử nghiệm hard component bên dưới tránh claim hai loại soft probability tương đương. Hướng đóng góp mới là ứng viên nghiên cứu, chưa được chứng nhận novelty bằng tìm kiếm toàn diện.
+
+## Các hướng đáng cân nhắc và phản biện
+
+| Hướng | Điểm hợp lý | Phản biện / quyết định |
+|---|---|---|
+| Thêm epoch/LR/seed TE-DS | Cả hai B20 chọn cap. | Các budget/LR trước có kết quả trái chiều/âm; chưa có cơ chế phân biệt rõ. Không mở lại B20 để tìm cấu hình thắng. |
+| CQT native + MSE đúng paper | Gần paper hơn, chưa bị B20 bác bỏ. | Thiếu Billboard audio; làm riêng G/S đổi miền mục tiêu, representation và recipe. Tốn kém, hoãn. |
+| Crop ngắn/beam/timing constraints | Có thể giảm lỗi history/stopping. | Root/Quality đã yếu với history đúng; context ngắn có thể hại hòa âm. Cần control riêng, chưa ưu tiên. |
+| E′ boundary-aware/segment pooling tham khảo HT | Tránh cùng lúc sinh time và chord token; NNLS24 dùng được ba corpus. | Thêm boundary model, pooling và head 170 lớp là nhiều thay đổi. Đây là lựa chọn kiến trúc hợp lý nhất **nếu sau này ưu tiên teacher E độc lập mạnh hơn**, không phải sửa nhanh đã biết hiệu quả. Không lấy boundary F rồi gọi E độc lập. |
+| Thêm corpus/synthetic/embedding | Có thể đa dạng hòa âm/timbre. | Rủi ro domain/alignment/nhãn; không cô lập lỗi hiện tại. Hoãn tới khi chỉ ra support thiếu cụ thể. |
+| E frozen làm selector | Sát đóng góp hai-teacher, dùng output đã có. | Có thể chỉ chọn lớp phổ biến/đoạn dễ. **Ưu tiên kiểm tra với F-only matched null.** |
+| Train KD đầy đủ ngay | Đo mục tiêu cuối cùng. | Khác soft/hard loss và lượng target gây nhiễu kết luận về E. Đi qua gate tối thiểu bên dưới. |
+| MSA hỗ trợ E | Section context có ý nghĩa âm nhạc. | Chưa có nhánh semantic đủ chuẩn; section không phải chord boundary. Tách riêng. |
+
+Không giữ E bằng mọi giá chỉ để đủ câu chuyện hai teacher. Cũng không bỏ E chỉ vì accuracy tổng thấp hơn: selector cần thông tin phân biệt hữu ích, không cần thắng mọi metric.
+
+## Thí nghiệm A tối thiểu: E chọn thời điểm có ích không?
+
+**Loại:** phân tích frozen outputs, 0 optimizer updates, không cần corpus/notebook/GPU mới. **H1:** agreement E thật giữ được nhiều supervision component đúng hơn một bộ chọn F-only có cùng thời lượng nhận và cùng phân bố component F dự đoán.
+
+**Đầu vào:** hai ZIP B13 gốc, cặp +Billboard frozen, [split](../../../splits/billboard-v1.csv) và [contract audit](../../../configs/baselines/billboard-teacher-audit.json). Primary descriptive screen trên 110 đại diện Billboard dev hiện có. G/S chỉ là transfer diagnostics phụ nếu có output frozen tương đương. Không thay bằng B20, không chọn lại checkpoint.
+
+**Mask thật `M_E`:** component agreement Root/Triad đang có, chỉ từ prediction timeline. Auxiliary label luôn từ F. Reference chỉ chấm kết quả, không tạo mask; X abstain, N không có Root/Triad target, giữ gap/seam.
+
+**Null bắt buộc:** tạo 31 mask F-only xác định trước. Trong từng recording × component × ký hiệu chord đầy đủ F dự đoán, nhận **đúng cùng tổng thời lượng operational** với `M_E`. Cách này cũng giữ marginal component và tránh class mix theo quality F làm nhiễu. Chia block một giây giao với khoảng F có nhãn xác định, xáo thứ tự bằng seed rồi chọn tới quota; chỉ cắt/weight block cuối để khớp duration. Không dùng truth/correctness/reference quality/eligibility để chọn hay khớp. Giữ được class mix, bias majority và lượng target, nhưng bỏ thông tin thời điểm từ E. Seed 20261119…20261149 là lần lấy mask, không phải training seeds độc lập. Control này mượn quota tổng của E để làm ablation, không phải bộ lọc triển khai hoàn toàn không cần E hay bằng chứng tiết kiệm compute.
+
+Giữ F không lọc và các comparator hằng major/none hiện có làm tham chiếu. Chưa cần thêm time-shuffled E trong phép thử nhỏ nhất. Muốn nói hơn confidence filtering thì phải có comparator ấy; export hiện thiếu full F logits, không bịa confidence từ argmax.
+
+**Primary:** mỗi component tính `U = giây target được nhận đúng / toàn bộ giây reference component hợp lệ`. Lấy U của E thật trừ mean 31 null, rồi mean ngang Root/Triad. Denominator cố định đo lượng supervision có ích. Báo riêng precision (tính cả false positive trên N thật), coverage hợp lệ, tổng duration nhận, unknown/unscorable và support quality/non-major. Khớp operational duration không đồng nghĩa khớp duration chấm được.
+
+**Phân tích:** bootstrap ghép cặp theo work group của đại diện Billboard, 1.000 lần, seed 20261209. Giữ Root/Triad cùng group; mỗi recording dùng mean numerator của null. Mỗi bootstrap draw tính lại tỷ số tổng correct duration / tổng eligible duration; không average precision theo bài hoặc coi frame là replicate. Khoảng bootstrap là độ bất định mô tả trên data/teacher đã tiếp xúc, không phải significance của test độc lập. Không coi frame, component hay 31 mask là bài hát độc lập. Báo mean và độ dao động giữa null; không chọn mask có kết quả đẹp.
+
+**Gate chi phí đề xuất, khóa trước khi tính các null mới:** mean ΔU ≥1 điểm phần trăm, cận dưới khoảng bootstrap mô tả 95% >0, không component nào ΔU <−0,5 điểm; precision mỗi component không thấp hơn matched-null mean quá 1 điểm. Vẫn báo non-major bất kể kết quả. Nếu chỉ giúp common chords thì không claim rare. Đây là rule quyết định có đáng dùng compute student, không đổi screen B20 hay chứng nhận teacher cuối cùng.
+
+**Dừng:** trượt → chưa có bằng chứng selector riêng của E; bỏ nhánh E-selective trong pilot này, chuyển kiểm tra supervised/F-only. Đạt → chạy B. Thiếu support quan sát được là chưa kết luận, không biến thành bằng chứng dương; giữ counts rồi dừng. Kết quả âm không bác bỏ mọi cách dùng E có thể tồn tại.
+
+**Setup/output:** tái dùng Python/NumPy/mir_eval và helper interval/label. Chưa có entry command triển khai; chỉ khóa lệnh khi chọn thực hiện proposal này. Dự kiến bảng ở `reports/student/e-selector-qualification/`, mask chi tiết ở ignored `runs/`; hiện chưa có kết quả thí nghiệm ở đó. Log từng recording, cap phân tích 30 phút, giữ lỗi và xem nguyên nhân; không tự retry hoặc mở sweep. Trước full pass phải kiểm tra quota, mask không phụ thuộc GT, N/X/padding, deterministic draw và tally biết đáp án.
+
+## Thí nghiệm B có điều kiện: pilot student nhỏ nhất
+
+Chỉ sau A đạt; **đề xuất, chưa implement/chạy**. Compact BTC frame student cùng nhau: NNLS24 thay CQT trong bản thảo lịch sử, 170 ký hiệu, bốn blocks/width64, bốn attention heads. Phải đo parameter count và kiểm tra shape/memory trước khi đóng config chạy được.
+
+| Arm | Objective | Câu hỏi |
+|---|---|---|
+| S0 | Human CE | Baseline supervised nhỏ |
+| S_F_all | Human CE + mọi target Root/Triad F xác định | Hard transfer không lọc có ích không? |
+| S_F_match | Human CE + mask F-only khớp duration/value | Control lượng target, class mix và regularization |
+| S_FE | Human CE + F target qua agreement E thật | Giá trị tăng thêm của selector E |
+
+Chạy inference teacher mới **chỉ trên train**, weights B13 frozen; E tự sinh, không boundary/prefix gold. Không đưa prediction dev vừa audit vào train student. Match null riêng trên train bằng prediction và quota, dùng cố định mask seed20261119, không chọn mask theo kết quả. F/student giữ scalar train-only của F; E giữ raw NNLS/LayerNorm. Align native timeline về student grid bằng interval nửa kín; reference boundary không quyết định alignment/mask.
+
+Setting nháp chung: seed20261119, mỗi arm 2.000 updates, global/microbatch16/16, window108 frames, crop draws G/S/B25/25/50. Khởi tạo student và luồng draw khớp. Adam LR1e-4, betas(0,9;0,98), eps1e-9, weight decay0; LR còn nửa sau1.000, một phần tư sau1.500; không augmentation/early stopping. Chọn best Billboard dev Tetrads sớm nhất khi bằng, đo mỗi100 updates; báo selected/terminal cả ba nguồn. Đây là lựa chọn pilot từ policy controller đã có, chưa tối ưu hyperparameters. Profile có thể từ chối cấu hình không khả thi trước full run, không đổi protocol sau khi xem kết quả.
+
+Các arm hard-transfer cùng `L = L_human + 0.1 L_aux`. Xác suất component là tổng softmax chord của student; giữ N/X trong denominator đầy đủ. Average hai loss component có mask trên **toàn bộ transfer duration quan sát được**, không chỉ duration nhận. Human CE và mask nhãn thật giống nhau mọi arm; không lọc target teacher bằng GT correctness. S_F_match/S_FE khớp lượng/value; S_F_all chủ đích đo dùng mọi target. Target auxiliary bị từ chối cho contribution0, không tự thay bằng gold target.
+
+Primary so S_FE với cả S_F_match và S_F_all, không chỉ S0. Screen gợi ý: Billboard Tetrads tăng ≥1 điểm so cả hai, không G/S giảm >1 điểm so một trong hai, Billboard boundary F1 ±0,2s không giảm. Nếu một seed dương, xác nhận hai seed ghép cặp bổ sung cho các control liên quan; giữ mọi kết quả. Âm thì dừng selector, không tune mask/lambda để cứu kết luận. Budget 8.000 student updates + profile độc lập và chi phí inference target teacher cần đo. Chưa hứa runtime; cap đề xuất hai GPU-giờ tạo target, 90 phút/arm, xem lại trước execution, log tiến độ và không tự retry.
+
+Pilot này kiểm tra **E làm selector hard supervision**, chưa phải soft KD thông thường, E cung cấp nhãn tốt hơn hay trực tiếp truyền timing E. Trước claim KD hai-teacher rộng hơn phải thêm E-only và ordinary F/E cùng loại target/loss, whole-chord so component selection, F-confidence với budget logits/calibration đã nêu; F soft KD là objective riêng. Không so các loss khác nhau rồi gán toàn bộ gain cho selection.
+
+## Phạm vi, MSA và điều kiện dừng
+
+Annotation + teacher trên cùng train có nhãn kiểm tra regularization/compression, không tạo thêm recording độc lập đã được annotate hay chứng minh tiết kiệm nhãn. Nghiên cứu L/U sau này phải chia quyền truy cập nhãn trước khi train teacher. Chia lại dev đã xem hoặc thêm seed không tạo test mới. Vẫn cần audio/nhãn bài hát phối nhiều nhạc cụ độc lập để xác nhận trọn audio → extraction → chord/player.
+
+MSA tiếp tục là nhánh inference/baseline độc lập, có metric functional labels và section boundary riêng, sau đó ghép timestamp theo audio gốc. Chord boundary tốt hơn không đồng nghĩa nhận diện verse/chorus tốt hơn. Chưa chọn joint ACR/MSA training hay đổi MSA architecture trong review này.
+
+Việc được ưu tiên là **thiết kế/qualification A**, không phải thêm notebook train TE-DS. B20 giữ trạng thái đã đóng. A trượt thì ưu tiên bằng chứng supervised/F-only student; nếu đổi mục tiêu thành E độc lập mạnh hơn, E′ tham khảo HT phải có study riêng giữ nguồn/nhãn và control adaptation/architecture rõ ràng. Chưa có cơ sở gọi E hiện tại là “final” hoặc claim project hơn các hệ thống công bố.

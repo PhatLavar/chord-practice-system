@@ -18,6 +18,10 @@ Trước implementation student, chạy [B20 warmup encoder](../E_ENCODER_WARMUP
 
 [Kết quả B20 kiểm chứng độc lập](../E_ENCODER_WARMUP-VIE.md#kết-quả-gpu-đã-kiểm-chứng--09122026) **trượt** screen ban đầu. Sequence/frame-prefix mới có selected Tetrads: Billboard 23,98/25,11%, GuitarSet 9,18/8,10%, SWD 24,79/26,12%; Billboard boundary F1 ±0,2 giây 8,00/4,41%. Cả hai chọn cap giai đoạn chung ở update 1.800. Gain Billboard +1,13 điểm đi cùng GuitarSet −1,08 và boundary-F1 −3,59 điểm. Major recall tăng, minor/dominant-7 giảm, min7/maj7 vẫn 0. Timeline dựng từ token, metric, weight selected và luồng crop audit khớp; đây là thí nghiệm âm, không phải lỗi runtime. Dừng nhánh warmup, không mở seed, nâng B20 thành teacher chính hay cộng gain khác recipe. Giữ cặp B13 F/E làm reference tạm thời; tiếp theo là protocol năm control student. Đoạn thiết kế phía trên là lịch sử; trạng thái chờ GPU đã được thay bằng kết quả này.
 
+### Review hướng nghiên cứu — 9/12/2026
+
+[Review bằng chứng và các hướng](RESEARCH_DIRECTION_REVIEW-VIE.md) thu hẹp “chốt architecture” thành chọn họ reference, chưa phải chốt teacher cuối đủ chuẩn. Ưu tiên qualification E frozen không train, so selector thật với F-only null khớp duration/phân bố chord F để tách thông tin thời điểm khỏi target mass/majority. Đạt mới có pilot student tối thiểu có điều kiện. E′ boundary-aware tham khảo Harmony Transformer là lựa chọn study riêng nếu đổi ưu tiên sang E độc lập mạnh hơn; chưa chọn architecture/train E mới. B20 vẫn trượt/đóng, cặp frozen giữ nguyên, semantic MSA tách riêng. Các thí nghiệm mới được thiết kế, chưa có kết quả.
+
 ### Mục tiêu ứng dụng và ưu tiên đánh giá
 
 Luồng mong muốn là **audio bài hát nhiều nhạc cụ → tên hợp âm và thời điểm giữ/chuyển → hướng dẫn người chơi đánh theo**. Model phải suy ra thay đổi từ audio, không có boundary hoặc chord trước đó do ground truth cung cấp. Baseline bidirectional/crop-context hiện tại chưa chứng minh độ trễ cho nhận diện live/causal. Chưa có bằng chứng ứng dụng full-song đã đủ chất lượng hay hướng dẫn chord hiếm đáng tin cậy.

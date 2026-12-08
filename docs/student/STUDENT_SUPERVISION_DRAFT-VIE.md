@@ -4,6 +4,10 @@ Ngày **5/12/2026**. [Bản tiếng Anh đầy đủ](STUDENT_SUPERVISION_DRAFT.
 
 **Trạng thái hiện tại — 9/12/2026:** audit B13 và [kết quả warmup E B20](../baselines/E_ENCODER_WARMUP-VIE.md#kết-quả-gpu-đã-kiểm-chứng--09122026) đã kiểm chứng. B20 trượt screen: recognition Billboard/SWD tăng nhưng GuitarSet và timing Billboard giảm. Dừng nhánh E này; F frozen/E tạm thời, quay về khóa năm control student. Chưa chứng minh filter Root/Triad, chất lượng Extension/rare/timing hay lợi ích KD. Thiết kế CQT phía dưới là lịch sử, chưa triển khai/train student.
 
+## Gate qualification đề xuất — review nghiên cứu 9/12/2026
+
+[Review dùng skill nghiên cứu](../baselines/teacher-review/RESEARCH_DIRECTION_REVIEW-VIE.md) đề xuất bước rẻ hơn: kiểm tra E frozen chọn supervision Root/Triad đúng tốt hơn mask F-only khớp recording, component, phân bố chord đầy đủ F dự đoán và duration nhận hay không. Mới thiết kế, chưa chạy; không mở lại B20. Đạt thì pilot bốn arm hard-supervision (human-only, all-F, matched-F, real-E-filter); trượt thì ưu tiên supervised/F-only. E-only, ordinary FE, confidence/soft-KD vẫn cần cho claim rộng hơn, không đồng nhất với phép thử selector nhỏ này. Hai họ architecture là reference cố định; E chưa được chứng nhận teacher cuối. Protocol link dùng NNLS24, khác bản CQT lịch sử phía dưới; chưa implement student hay tạo notebook mới.
+
 ## 1. Ý tưởng chính
 
 Xây dựng một student nhận diện theo frame, gọn hơn teacher F, có thể chạy độc lập khi triển khai. Trước hết kiểm tra soft KD từ F; sau đó kiểm tra liệu E có giúp chọn những phần supervision đáng dùng từ F hay không, kể cả khi hai teacher không đồng ý về toàn hợp âm.

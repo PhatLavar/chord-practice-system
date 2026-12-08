@@ -4,6 +4,10 @@ Draft dated **5 December 2026**. [Vietnamese companion](STUDENT_SUPERVISION_DRAF
 
 **Current status — 9 December 2026:** B13 and the [B20 E warmup result](../baselines/E_ENCODER_WARMUP.md#verified-gpu-result--9-december-2026) are verified. B20 fails the fixed screen: Billboard/SWD recognition gains accompany GuitarSet and Billboard timing regression. End that E branch; keep F frozen/E provisional and return to prespecifying the five student controls. Root/Triad filtering, Extension/rare/timing quality and KD benefit remain unproven. The CQT design below is historical; no student implementation/training has run.
 
+## Proposed qualification gate — research review, 9 December 2026
+
+The [skills-based direction review](../baselines/teacher-review/RESEARCH_DIRECTION_REVIEW.md) recommends a cheaper prerequisite: test whether frozen E selects more correct Root/Triad supervision than F-only masks matched by recording, component, full F-predicted chord distribution and accepted duration. This new null analysis is designed, not run. It does not reopen failed B20. A positive result gates a four-arm hard-supervision student pilot (human-only, all-F, matched-F, real-E-filter); a negative result directs the immediate pilot to supervised/F-only evidence. E-only, ordinary FE and confidence/soft-KD controls remain required for broader claims, not silently equated with this minimal selector test. The current reference families are frozen, but E is not certified as a final teacher. The linked protocol proposes NNLS24, in contrast to the historical CQT design below; no student implementation or new notebook is created.
+
 ## 1. Idea and testable questions
 
 Train one compact frame recognizer that can run independently of the two teachers. Use the frozen frame teacher F as the first knowledge source, then test whether event teacher E helps select useful **partial** supervision where complete-chord agreement would reject everything.
