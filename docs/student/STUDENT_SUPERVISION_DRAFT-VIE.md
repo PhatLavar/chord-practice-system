@@ -2,6 +2,8 @@
 
 Ngày **5/12/2026**. [Bản tiếng Anh đầy đủ](STUDENT_SUPERVISION_DRAFT.md). Đây là bản thảo để trao đổi ý tưởng và chuẩn bị trình bày; **chưa triển khai student, chưa tạo pseudo-label train, chưa thêm config/notebook hoặc chạy thí nghiệm**. Việc triển khai vẫn sau buổi thuyết trình. Các lựa chọn dưới đây là đề xuất cần chốt protocol riêng.
 
+**Trạng thái hiện tại — 8/12/2026:** audit Billboard B13 đã hoàn tất; xem [kết quả](#kết-quả-audit-b13--8122026). Filter Root/Triad còn tạm thời, chưa chứng minh teacher Extension/rare/timing; việc tiếp theo là khóa protocol pilot student. Thiết kế CQT phía dưới là lịch sử, chưa triển khai/train student.
+
 ## 1. Ý tưởng chính
 
 Xây dựng một student nhận diện theo frame, gọn hơn teacher F, có thể chạy độc lập khi triển khai. Trước hết kiểm tra soft KD từ F; sau đó kiểm tra liệu E có giúp chọn những phần supervision đáng dùng từ F hay không, kể cả khi hai teacher không đồng ý về toàn hợp âm.
@@ -153,3 +155,10 @@ AAM là nguồn có audio khả thi để xem xét, chưa thay data thật: [rel
 Train teacher không được dùng nhãn final test để chọn; vẫn kiểm recording/edition và overlap composition. Evaluation gồm Tetrads/Root/MajMin/Triads, timing, quality, N/X và size/latency student. Đóng góp chính là chênh lệch student so với supervised-only, F-only và ordinary F/E, không chỉ accuracy teacher, oracle union hay trừ điểm HT paper. Trước hết làm supervised KD trên bài có nhãn; thêm unlabeled/SSL là câu hỏi sau. Billboard feature-based vẫn kiểm được giả thuyết KD; cần audio bài mới để xác nhận trọn đường extraction/player triển khai.
 
 Lượt này chỉ cập nhật đề xuất. Chưa tải corpus, tạo notebook train, thay teacher, chọn threshold hay triển khai student.
+
+
+## Kết quả audit B13 — 8/12/2026
+
+[Audit Billboard đã hoàn tất](../baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#audit-reliability-teacher-b13--hoàn-tất-8122026) cho cơ sở pilot filter Root/Triad tạm thời, chưa chốt teacher cuối. +Billboard component agreement P/C: Root 75,04/43,53%, Triad 84,90/75,76%, complete 61,67/41,42%; rare complete accepted đúng 0. Extension nhận 99,9878% none, chưa hơn comparator always-none trên cùng subset. Boundary F1 E ±0,2 giây 4,66%, F 43,60%. Không mặc định E cung cấp boundary tốt hơn hoặc nhãn rare/extension đáng tin. Duration chỉ E đúng là oracle diagnostic, không phải acceptance policy.
+
+Việc tiếp theo là khóa protocol student supervised train-only với đủ năm control phía trên và cùng loại target/loss; chưa triển khai target/student/notebook. Giữ F cố định, E tạm thời; không tự mở search E/data nữa. Comparator lọc theo confidence F cần thiết kế frozen-logit/calibration trước khi nói agreement tốt hơn. Báo lượng target nhận, mask N/X/OOV, lỗi common/rare và giới hạn development đã tiếp xúc. Annotation là supervised target; teacher bất đồng không được ghi đè nhãn thật đã biết. Can thiệp teacher sau này phải có control riêng.

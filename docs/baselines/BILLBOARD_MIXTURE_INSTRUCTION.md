@@ -308,3 +308,70 @@ Retain **pooled_tokens as the common two-corpus reference**. Preserve source_mea
 Next work should consolidate the teacher architecture/data/metric/control evidence and declare which corpus/application score is primary before another training condition. A GuitarSet-specific direction can be considered explicitly for the practice application, but it must be a newly stated objective rather than a retroactive B19 success. No new notebook, model training, dataset, architecture, decoder or student/KD is started by this import review. All findings are one seed on repeatedly used development splits, not significance or publication-benchmark superiority.
 
 Reproduce the artifact audit with `python tools/verify_source_loss.py`; use `--replay` only when the sealed local smoke bank and pinned author checkout are available. Both commands refuse existing completed output. Preserve the ZIPs/checkpoints and completed reports rather than rerunning B19 to obtain the same result.
+
+
+## Frozen B13 teacher reliability audit — completed 8 December 2026
+
+This completes the read-only task proposed in the [current teacher report](teacher-review/TEACHER_F_E_REPORT.md). [Protocol](../../configs/baselines/billboard-teacher-audit.json), [summary](../../reports/baselines/billboard-mixture/teacher-audit/summary.json), [independent verification](../../reports/baselines/billboard-mixture/teacher-audit/verification.json). No weights, decoder, dataset, normalization, selection rule or training notebook changed.
+
+Both originally selected pairs are fixed: control F update 1,600 / E 1,800; +Billboard F 2,000 / E 1,800. All 110 Billboard development representatives are included, covering 23,919.27 seconds. Checkpoint/result ZIP hashes match the prior passed audit; selected states, export-member hashes, cohort and references match the evidence ledger. This is exposed development, not preregistered untouched evaluation.
+
+### Method and verification
+
+The union of F/E predicted boundaries defines operational decision intervals. Reference boundaries are used only to intersect/scoring durations, never to select agreement. Reuse B3 Gate/Root/Triad/Extension/complete decomposition and missing-target rules: X/X never accepted; N has no chord Root/Triad/Extension; OOV retains valid Root/gate but masks unsupported components. Precision includes accepted chord-component predictions on known N as errors. Eligible coverage and audio coverage differ; selected-unscorable duration is reported. No per-component confidence is fabricated from hard labels.
+
+Four policies: F-only, E-only, complete-label agreement, component agreement. Complete agreement is identical under the last two policies. Rare means positive Billboard-train quality duration below 1% of supported-chord duration; zero support is unseen. This descriptive definition differs from old P1 event rarity. Reference quality is used only for reporting, never as an operational selector.
+
+Fifteen focused checks pass (agreement, interval scoring and new audit cases). Independent reference-by-reference intersections reproduce **840 metric rows, 210 complementarity rows and 45,114 decision intervals over 220 arm/recording pairs**. Boundary counts are independently matched with `mir_eval.util.match_events`. Full raw-reference Root/MajMin/Triads/Tetrads correct/eligible/excluded duration and scores reproduce the four original selected exports. The verifier checks source/input/output identities and prediction-only masks/edges. No model forward replay or soft-probability calibration was run.
+
+### Recognition and timing
+
+| Arm | Teacher | Raw Tetrads | Boundary P / R / F1 at ±0.2 s |
+|---|---|---:|---:|
+| control | F | 42.34% | 29.42% / 53.70% / 38.02% |
+| control | E | 17.94% | 18.63% / 6.33% / 9.45% |
+| billboard | F | 49.80% | 34.32% / 59.77% / 43.60% |
+| billboard | E | 25.13% | 20.21% / 2.63% / 4.66% |
+
+Internal boundaries exclude recording endpoints, merge identical holds, include raw N/X/OOV transitions and ignore chord identity. Matching is one-to-one, maximum cardinality at the declared tolerance; its error sum is not minimum-total-distance matching. All ±0.1/0.2/0.5-s counts are in the summary. Billboard's interpolated timestamps limit fine acoustic-boundary claims.
+
+The +Billboard E has only **1,450** internal predicted boundaries against **11,122** reference boundaries; its high oversegmentation score (94.67%) coexists with a poor undersegmentation score (24.52%). Improved recognition did not produce a useful timing teacher. The corresponding F count is 19,370: it still oversegments. Keep both failure modes.
+
+### Partial-supervision tradeoff for the +Billboard pair
+
+P = precision over selected scoreable seconds, including known-N errors; C = eligible component coverage. Triad means root-independent type, Extension a category, and complete a supported root/quality mapping without bass; these are not raw Tetrads.
+
+| Component | F-only P / C | Whole agreement P / C | Component agreement P / C |
+|---|---:|---:|---:|
+| root | 71.51% / 97.59% | 74.73% / 40.68% | 75.04% / 43.53% |
+| triad | 80.41% / 98.28% | 85.93% / 42.68% | 84.90% / 75.76% |
+| extension | 75.84% / 98.28% | 80.62% / 42.68% | 77.40% / 87.75% |
+| complete | 55.37% / 99.93% | 61.67% / 41.42% | 61.67% / 41.42% |
+Triad component agreement gains **33.08 coverage points** over whole agreement while losing **1.02 precision points**. Against F-only it gains 4.49 precision points but rejects about one quarter of eligible duration. Root precision gains 3.53 points over F-only with much lower coverage. These are filtering candidates, not student gains or calibrated targets. Complete agreement adds no complete-label coverage, and 61.67% precision is insufficient to call it verified gold.
+
+The component policy also selects 3.23 Root / 1,472.83 Triad / 1,901.38 Extension seconds with unavailable component truth; complete agreement selects 703.84 unscoreable seconds. Do not extrapolate scored precision into these regions. [All policies/scopes](../../reports/baselines/billboard-mixture/teacher-audit/metrics.csv).
+
+### Complementarity, defaults and rare qualities
+
+E-correct/F-wrong shares of eligible duration are Root **3.83%**, Triad **4.82%**, Extension **1.15%**, supported complete **2.79%** (the latter includes N). Control shares are 4.89/6.39/5.37/4.14%. Added Billboard improves individual accuracy but reduces these unique-correct shares. An oracle selector could identify them with ground truth; agreement does not recover disagreeing E-only corrections. The oracle union is not a deployable policy or an upper bound on a trained student. [Four-cell table](../../reports/baselines/billboard-mixture/teacher-audit/complementarity.csv).
+
+**93.05% of accepted Triad values are major; 99.9878% of accepted Extension values are none.** Derived default checks on the exact same component-selected subsets are: constant major-triad precision 80.31% versus actual 84.90%; constant none-extension 77.41% versus actual 77.40%. Derivation sums `selected_eligible_seconds` over quality rows with the fixed default component, divided by the ALL `scored_selected_seconds`; it uses references only to score the fixed comparator, not to choose a label or mask. The small Triad advantage over that default is real in this descriptive table; Extension supplies no measured advantage over always-none. [Accepted values](../../reports/baselines/billboard-mixture/teacher-audit/agreement_values.csv).
+
+Rare qualities under this rule are dim/aug/sus2/sus4/min6/minmaj7/hdim7/dim7. Rare complete agreement has **zero correct seconds**, with 38.94% eligible coverage. Rare Triad agreement precision is only **0.0864%**, despite 74.82% coverage; its 92.64% Extension precision mainly reflects none categories, not recognition of rare chord identities. On dominant-7 references, +Billboard F/E complete recall is 2.84%/0.70%; both have zero min7/maj7 complete recall. F's N recall is 53.57%, E's zero (E predicts no N). [Quality precision/recall](../../reports/baselines/billboard-mixture/teacher-audit/quality_metrics.csv), [train/development support](../../reports/baselines/billboard-mixture/teacher-audit/quality_support.csv), [recording summaries](../../reports/baselines/billboard-mixture/teacher-audit/recordings.csv).
+
+### Decision and next bounded task
+
+Keep F frozen as a research reference and E as an **unqualified Root/Triad-filter candidate**, not a qualified general-purpose/rare/timing teacher. The measured partial-label tradeoff motivates a small supervised student experiment; it does not establish that hard labels are sufficiently reliable for large unlabeled-data expansion. Extension and timing contributions cannot be advertised from this pair. Do not initiate another broad E architecture/data search or promote an EOS/loss variant across recipes.
+
+Next work is to freeze a train-only Root/Triad KD pilot protocol: supervised-only, F-only, E-only, ordinary F/E and selective F/E with identical student/data/update/loss definitions. Specify any F-confidence comparator separately using frozen logits and a declared calibration/selection budget; this audit provides no confidence threshold. A teacher-side intervention remains optional only when it targets a measured mechanism and has a matched bounded control. No student targets, student training or new notebook is generated by this audit. Current development exposure and the separate need for new mixed-song audio validation remain explicit.
+
+### Reproduction
+
+Run locally from repository root, using fresh paths to preserve the published report:
+
+```powershell
+.venv/Scripts/python.exe tools/analyze_billboard_teachers.py --output runs/b13-teacher-audit/recheck --decisions runs/b13-teacher-audit/recheck-decisions.csv
+.venv/Scripts/python.exe tools/verify_billboard_teachers.py --folder runs/b13-teacher-audit/recheck
+```
+
+Detailed decisions stay under ignored `runs/`; tables/provenance stay under `reports/`, readable documentation under `docs/`. No Kaggle session is required.

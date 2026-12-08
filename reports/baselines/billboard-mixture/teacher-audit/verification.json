@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "metric_rows": 840,
+  "complementarity_rows": 210,
+  "recording_pairs": 220,
+  "decisions": 45114,
+  "all_policy_masks_and_prediction_only_boundaries_verified": true,
+  "independent_reference_intersections": true,
+  "boundary_cardinality_independently_matched": true,
+  "verifier_sha256_lf": "07517ecd4dcb93e506ccbd289243698ba3d3b5d5b56b0da378d1979659c39f4d"
+}

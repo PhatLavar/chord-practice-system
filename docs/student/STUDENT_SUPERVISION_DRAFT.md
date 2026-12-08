@@ -2,6 +2,8 @@
 
 Draft dated **5 December 2026**. [Vietnamese companion](STUDENT_SUPERVISION_DRAFT-VIE.md). **Documentation only: no student implementation, training, transfer-label export or executable experiment protocol is introduced.** Implementation remains after the supervisor presentation. Proposed choices below must be reviewed and frozen in a separate protocol before running.
 
+**Current status — 8 December 2026:** the B13 Billboard audit is complete; see [measured outcome](#b13-audit-outcome--8-december-2026). Root/Triad filtering is provisional, Extension/rare/timing teacher quality is not established, and the next task is freezing a student pilot protocol. The CQT design below is historical; no student implementation/training has run.
+
 ## 1. Idea and testable questions
 
 Train one compact frame recognizer that can run independently of the two teachers. Use the frozen frame teacher F as the first knowledge source, then test whether event teacher E helps select useful **partial** supervision where complete-chord agreement would reject everything.
@@ -164,3 +166,10 @@ AAM is a feasible audio-access lead rather than a replacement for natural song d
 Teacher training does not require knowledge of final test labels; same-recording/edition and composition overlap checks remain necessary. Evaluation should report Tetrads/Root/MajMin/Triads, timing, per-quality behavior, N/X and student size/latency. The main claim is the paired student difference from supervised-only, F-only and ordinary two-teacher supervision, not teacher accuracy alone, an oracle union, or a subtraction from HT's published score. Supervised KD on labeled songs is the first study; unlabeled-data expansion/SSL is a separate later claim. A feature-based Billboard study can test the KD hypothesis, while new raw-song audio is needed to validate the deployed extraction/player path.
 
 This turn adds planning documentation only. No corpus acquisition, training notebook, teacher replacement, thresholds or student implementation is introduced.
+
+
+## B13 audit outcome — 8 December 2026
+
+The [completed Billboard audit](../baselines/BILLBOARD_MIXTURE_INSTRUCTION.md#frozen-b13-teacher-reliability-audit--completed-8-december-2026) supports a provisional Root/Triad filtering pilot, not qualified final teachers. +Billboard component agreement P/C is Root 75.04/43.53%, Triad 84.90/75.76%, complete 61.67/41.42%; rare complete accepted correctness is zero. Extension is 99.9878% none and fails to improve on a same-subset constant-none comparator. E boundary F1 ±0.2 s is 4.66%, F 43.60%. Do not assume E contributes better boundaries or reliable rare/extension supervision. E-only correct component seconds are an oracle diagnostic, not an acceptance policy.
+
+The next task is a prespecified train-only supervised student protocol with all five controls above and consistent target/loss types; no targets/student/notebook are implemented here. Keep F fixed and E provisional, without another automatic E/data search. A F-confidence filtering comparator needs an explicit frozen-logit/calibration design before any superiority claim for agreement filtering. Report accepted target mass, N/X/OOV exclusions, common/rare errors and exposed-development limits. Annotation supplies the supervised target; teacher disagreement must not overwrite known truth. Any future teacher intervention remains separately controlled.

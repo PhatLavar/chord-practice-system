@@ -90,9 +90,13 @@ Nguồn: [B12 repeat](../FRONTEND_REPEAT_INSTRUCTION.md#imported-gpu-result--7-d
 
 **Chưa chốt:** inference/fusion cuối cùng, corpus weight train cuối, acceptance threshold, tiêu chí teacher trên audio mixed-song mới thực sự chưa dùng, và student policy. Pool hiện tại đã xem nhiều lần. Seed mới/đổi tên stage/xoay fold không tạo evaluation chưa từng tiếp xúc. Cần admit tập audio/annotation full-song mới trước khi tuyên bố end-to-end generalization bài hát mới; lượt này không nói đã lấy được một dataset ngoài cụ thể.
 
-**Việc cụ thể tiếp theo là audit chỉ đọc trên Billboard B13**, chưa phải train B20: dùng 110 representative development đã export, so control G/S và +Billboard riêng F/E. Tính support/recall nhãn, precision theo quality được phát, X/N và segmentation; căn timeline F/E cố định trên interval dự đoán để đếm thành phần chỉ F đúng/chỉ E đúng/cả hai/không ai đúng. Báo component precision/coverage với mask OOV/N/X rõ ràng; không dùng oracle boundary hay gọi đó là confidence calibrated. Nếu xét confidence, cần protocol riêng vì export B13 cố ý không chứa full frame logits; phải replay frozen weights/feature. Giữ điểm G/S làm kiểm transfer, không tune threshold trên một Billboard “untouched test” giả định.
+### Audit reliability Billboard đã hoàn tất — 8/12/2026
 
-Sau audit mới chọn can thiệp giới hạn nếu nhắm đúng lỗi miền bài hát đã đo. Trước notebook train mới phải nêu domain, input contract, label policy, metric chính, control exposure/compute, rule checkpoint và ngưỡng thành công. Có thể cần review acquisition/admission audio bài hát; lượt này chưa tải dataset mới.
+[Audit B13 chi tiết](../BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#audit-reliability-teacher-b13--hoàn-tất-8122026) và [kiểm chứng độc lập](../../../reports/baselines/billboard-mixture/teacher-audit/verification.json) dùng đủ 110 representative development cho hai cặp đã chọn. Tái lập điểm recognition raw reference của cả bốn model; 840 dòng precision/coverage, 210 complementarity, 45.114 interval từ prediction, match boundary độc lập và 15 kiểm tra liên quan pass. Chưa train weights hay student mới.
+
++B có Root/Triad component agreement precision 75,04/84,90%, coverage 43,53/75,76%; whole agreement Triad 85,93%/42,68%. Duration chỉ E đúng Root/Triad là 3,83/4,82% eligibility, chỉ xác định được bằng ground truth. Complete agreement precision chỉ 61,67%; rare complete accepted đúng 0. Extension nhận 99,9878% none và chưa hơn comparator luôn-none trên cùng subset. Boundary F1 E ±0,2 giây chỉ 4,66%, F 43,60%; điểm oversegmentation cao của E che việc bỏ nhiều chuyển chord. E không phát N. Chỉ có cơ sở nghiên cứu filter Root/Triad tạm thời, chưa chốt teacher, nhãn rare hay lợi ích timing.
+
+**Việc cụ thể tiếp theo:** khóa protocol pilot student supervised train-only (CE, F, E, ordinary F/E, selective F/E) và control target alignment/loss trước implementation. Chưa suy threshold confidence; comparator frozen-logit/calibration là việc riêng. Giữ F cố định, E là ứng viên filter chưa qualified; không tự retrain E/thêm dataset/triển khai hard pseudo-label này. Vẫn cần evaluation bài hát độc lập và audio matching.
 
 ### Cách trình bày với giảng viên
 
@@ -102,7 +106,7 @@ Sau audit mới chọn can thiệp giới hạn nếu nhắm đúng lỗi miền
 4. Đưa đối chứng B13 gần miền bài hát trước; giữ bảng G/S/chẩn đoán E riêng.
 5. Trình bày bài học có control: frontend, target, stopping, loss; kèm screen trượt và chord hiếm còn yếu.
 6. Nêu khoảng trống: E đáng tin cậy và complementarity calibrated trên audio bài hát chưa được chứng minh.
-7. Nêu audit Billboard tiếp theo, train có kiểm soát và student sau đó như đề xuất, không phải kết quả đã làm.
+7. Trình bày audit reliability Billboard đã hoàn tất; tách protocol student đề xuất khỏi kết quả đã chạy.
 
 Có thể kết luận: “Đã triển khai và audit hệ thống frame/event dựa tài liệu, đo tác động khác nhau theo domain của data/recipe, và khoanh vùng điểm yếu E. Mục tiêu là accompaniment theo cả bài hát; kết quả pop-song dựa feature hiện có dẫn tới nghiên cứu reliability tập trung, còn teacher end-to-end đủ chuẩn và student gain vẫn cần bằng chứng.”
 
@@ -110,7 +114,7 @@ Có thể kết luận: “Đã triển khai và audit hệ thống frame/event 
 
 ## Tham khảo sản phẩm/model liên quan — 8/12/2026
 
-[Review DeChord tiếng Việt](DECHORD_REVIEW-VIE.md) và [bản tiếng Anh](DECHORD_REVIEW.md) truy adapter về lv-chordia pretrained (ensemble CNN/BiLSTM + HMM) và biểu diễn gốc. Có ích cho UX luyện theo bài hát và phương án Root/Triad/Bass/7/9/11/13 dự trù, chưa chứng minh KD F/E/student hay lý do tự thay teacher. Không triển khai UI/train mới. Tác vụ tiếp theo vẫn là audit reliability Billboard B13.
+[Review DeChord tiếng Việt](DECHORD_REVIEW-VIE.md) và [bản tiếng Anh](DECHORD_REVIEW.md) truy adapter về lv-chordia pretrained (ensemble CNN/BiLSTM + HMM) và biểu diễn gốc. Có ích cho UX luyện theo bài hát và phương án Root/Triad/Bass/7/9/11/13 dự trù, chưa chứng minh KD F/E/student hay lý do tự thay teacher. Không triển khai UI/train mới. Audit reliability Billboard B13 đã hoàn tất ở phần trạng thái hiện tại phía trên.
 
 ---
 

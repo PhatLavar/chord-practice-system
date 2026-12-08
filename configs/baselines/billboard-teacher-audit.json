@@ -1,0 +1,14 @@
+{
+  "protocol": "b13-billboard-hard-teacher-audit-v1",
+  "results": "runs/imports/b5-billboard-fe-seed20261119-results.zip",
+  "checkpoints": "runs/imports/b5-billboard-fe-seed20261119-results-checkpoints.zip",
+  "verification": "reports/baselines/billboard-mixture/result-verification.json",
+  "teacher_evidence": "reports/baselines/teacher-review/current-teacher-evidence.json",
+  "arms": ["control", "billboard"],
+  "corpus": "billboard",
+  "seed": 20261119,
+  "validation_recordings": 110,
+  "rare_fraction": 0.01,
+  "boundary_tolerances_seconds": [0.1, 0.2, 0.5],
+  "scope": "Frozen selected B13 pairs on exposed Billboard development only. Prediction-derived interval agreement, duration-weighted component precision/coverage and complementary correctness; raw-reference recognition/timing. No model inference, confidence calibration, threshold tuning, reselection, training or student targets."
+}

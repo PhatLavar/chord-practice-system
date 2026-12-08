@@ -308,3 +308,70 @@ Giữ **pooled_tokens làm reference chung hai corpus**. Giữ source_mean là *
 Bước tiếp theo nên tổng hợp bằng chứng teacher architecture/data/metric/đối chứng và khai báo corpus/điểm ứng dụng ưu tiên trước khi mở lượt train khác. Có thể xem hướng GuitarSet-specific cho ứng dụng luyện tập một cách công khai, nhưng đó là mục tiêu được xác lập mới, không phải đổi tiêu chí B19 hồi tố. Lượt import review không tạo notebook, train model, thêm data, đổi architecture/decoder hoặc student/KD. Tất cả vẫn là một seed trên development đã dùng nhiều lần, chưa significance hay vượt benchmark paper.
 
 Audit lại bằng `python tools/verify_source_loss.py`; `--replay` cần bank smoke local đã seal và checkout tác giả đã pin. Hai lệnh từ chối output hoàn tất đã tồn tại. Giữ ZIP/checkpoint/report, không cần chạy B19 lại để lấy cùng kết quả.
+
+
+## Audit reliability teacher B13 — hoàn tất 8/12/2026
+
+Đã làm xong tác vụ chỉ đọc trong [report hiện tại](teacher-review/TEACHER_F_E_REPORT-VIE.md). [Protocol](../../configs/baselines/billboard-teacher-audit.json), [summary](../../reports/baselines/billboard-mixture/teacher-audit/summary.json), [kiểm chứng độc lập](../../reports/baselines/billboard-mixture/teacher-audit/verification.json). Không đổi weights/decoder/dataset/normalization/rule chọn checkpoint hay notebook train.
+
+Giữ đúng hai cặp đã chọn: control F update 1.600 / E 1.800; +Billboard F 2.000 / E 1.800. Dùng toàn bộ 110 representative Billboard development, 23.919,27 giây. Hash hai ZIP, selected state, member export, cohort và reference khớp audit/evidence cũ. Đây là development đã được xem, không phải untouched evaluation.
+
+### Cách chấm và kiểm chứng
+
+Interval quyết định lấy union boundary prediction F/E; boundary thật chỉ chia duration lúc chấm, không chọn agreement. Tái sử dụng decomposition Gate/Root/Triad/Extension/complete và mask B3: X/X không nhận; N không có Root/Triad/Extension chord; OOV giữ Root/gate đã biết nhưng mask component không hỗ trợ. Precision tính dự đoán component chord trên N thật là lỗi. Coverage trên component hợp lệ khác coverage toàn audio; báo riêng duration không chấm được. Không suy confidence mềm từ hard label.
+
+Bốn policy: F-only, E-only, agreement cả chord, agreement component. Hai policy agreement có complete acceptance giống nhau. Rare = quality có duration train Billboard dương và dưới 1% tổng supported-chord duration; support 0 là unseen. Đây là mô tả khác định nghĩa rare event P1 cũ. Quality thật chỉ dùng chia bảng báo cáo, không làm selector lúc inference.
+
+15 kiểm tra liên quan pass. Bộ kiểm chứng tính giao từng reference interval độc lập tái lập **840 dòng metric, 210 dòng complementarity và 45.114 khoảng quyết định của 220 cặp arm/recording**. Cardinality boundary được chấm độc lập bằng `mir_eval.util.match_events`. Correct/eligible/excluded duration và Root/MajMin/Triads/Tetrads trên raw reference khớp cả bốn export gốc. Kiểm cả identity source/input/output và mask/boundary chỉ từ prediction. Chưa forward replay model hoặc calibrate probability.
+
+### Recognition và timing
+
+| Arm | Teacher | Raw Tetrads | Boundary P / R / F1 at ±0.2 s |
+|---|---|---:|---:|
+| control | F | 42.34% | 29.42% / 53.70% / 38.02% |
+| control | E | 17.94% | 18.63% / 6.33% / 9.45% |
+| billboard | F | 49.80% | 34.32% / 59.77% / 43.60% |
+| billboard | E | 25.13% | 20.21% / 2.63% / 4.66% |
+
+Boundary nội bộ không gồm hai đầu recording, gộp hold cùng label, gồm transition raw N/X/OOV, không xét identity chord. Match một-một tối đa số cặp trong tolerance; tổng sai lệch không phải nghiệm minimum-distance. Summary có đủ ±0,1/0,2/0,5 giây. Timestamp Billboard có phần nội suy nên đây là precision tương đối với reference, chưa xác nhận mọi acoustic boundary.
+
+E +Billboard chỉ có **1.450** boundary prediction so với **11.122** reference. Điểm oversegmentation 94,67% cao đi cùng undersegmentation chỉ 24,52%: E bỏ qua nhiều chuyển chord. Recognition tăng không biến E thành timing teacher tốt. F có 19.370 boundary, vẫn phân mảnh quá nhiều.
+
+### Tradeoff partial supervision của cặp +Billboard
+
+P = precision trên thời gian được nhận và chấm được, kể lỗi trên N; C = coverage component hợp lệ. Triad là loại triad độc lập root, Extension là category; complete là mapping root/quality hỗ trợ, không xét bass. Không coi các giá trị này là raw Tetrads.
+
+| Component | F-only P / C | Whole agreement P / C | Component agreement P / C |
+|---|---:|---:|---:|
+| root | 71.51% / 97.59% | 74.73% / 40.68% | 75.04% / 43.53% |
+| triad | 80.41% / 98.28% | 85.93% / 42.68% | 84.90% / 75.76% |
+| extension | 75.84% / 98.28% | 80.62% / 42.68% | 77.40% / 87.75% |
+| complete | 55.37% / 99.93% | 61.67% / 41.42% | 61.67% / 41.42% |
+Triad agreement component tăng **33,08 điểm coverage** so với agreement cả chord, mất **1,02 điểm precision**. So F-only, precision tăng 4,49 điểm nhưng bỏ khoảng một phần tư eligible duration. Root tăng 3,53 điểm precision so F-only, coverage giảm nhiều. Đây mới là ứng viên lọc supervision, chưa phải student tốt hơn hay target đã calibrate. Complete acceptance không tăng; precision 61,67% chưa thể gọi nhãn đúng đã kiểm chứng.
+
+Policy component còn nhận 3,23 giây Root / 1.472,83 giây Triad / 1.901,38 giây Extension thiếu truth tương ứng; complete agreement nhận 703,84 giây không chấm được. Không suy precision đo được sang vùng ấy. [Bảng mọi policy/scope](../../reports/baselines/billboard-mixture/teacher-audit/metrics.csv).
+
+### Complementarity, default và chord hiếm
+
+Phần eligible duration chỉ E đúng/F sai: Root **3,83%**, Triad **4,82%**, Extension **1,15%**, complete hỗ trợ **2,79%** (complete gồm N). Control lần lượt 4,89/6,39/5,37/4,14%. Thêm Billboard tăng accuracy từng model nhưng giảm phần đúng riêng của E. Oracle dùng ground truth để tìm được các khoảng này; agreement không lấy được correction từ E khi hai bên bất đồng. Oracle union không triển khai được và không phải trần điểm student. [Bảng bốn trường hợp](../../reports/baselines/billboard-mixture/teacher-audit/complementarity.csv).
+
+**93,05% giá trị Triad được nhận là major; 99,9878% Extension là none.** Trên đúng subset component agreement nhận, đoán hằng major-triad có precision 80,31% so actual 84,90%; đoán hằng none-extension 77,41% so actual 77,40%. Tính comparator bằng tổng `selected_eligible_seconds` ở quality có component bằng default đã cố định, chia ALL `scored_selected_seconds`; reference chỉ chấm comparator, không chọn label/mask. Triad có lợi thế nhỏ so default trong bảng mô tả; Extension chưa chứng minh hơn luôn đoán none. [Giá trị được nhận](../../reports/baselines/billboard-mixture/teacher-audit/agreement_values.csv).
+
+Rare theo rule này: dim/aug/sus2/sus4/min6/minmaj7/hdim7/dim7. Complete agreement rare có **0 giây đúng**, dù coverage 38,94%. Triad agreement rare precision chỉ **0,0864%**, coverage 74,82%; Extension rare precision 92,64% chủ yếu là category none, không phải nhận đúng chord hiếm. Dominant-7 complete recall F/E +Billboard chỉ 2,84%/0,70%; cả hai min7/maj7 recall 0. N recall F 53,57%, E 0 (E không phát N). [Quality precision/recall](../../reports/baselines/billboard-mixture/teacher-audit/quality_metrics.csv), [support train/development](../../reports/baselines/billboard-mixture/teacher-audit/quality_support.csv), [từng recording](../../reports/baselines/billboard-mixture/teacher-audit/recordings.csv).
+
+### Quyết định và tác vụ giới hạn kế tiếp
+
+Giữ F frozen làm reference nghiên cứu, E là **ứng viên filter Root/Triad chưa đủ chuẩn**, chưa chốt teacher tổng quát/chord hiếm/timing. Tradeoff partial-label cho cơ sở thử student supervised nhỏ, chưa xác nhận hard label đủ tin cậy để mở rộng unlabeled lớn. Không quảng bá lợi ích Extension hoặc timing của cặp này. Không tự mở thêm architecture/data search E hay ghép variant EOS/loss khác recipe vào bảng.
+
+Việc tiếp theo là khóa protocol pilot KD Root/Triad train-only: supervised-only, F-only, E-only, ordinary F/E và selective F/E với cùng student/data/update/định nghĩa loss. Nếu đối chiếu F-confidence, phải nêu frozen logits và budget calibration/selection riêng; audit này chưa cung cấp threshold confidence. Can thiệp teacher chỉ là tùy chọn nếu nhắm đúng cơ chế đã đo và có control giới hạn. Lượt này chưa sinh target student, train student hay notebook mới. Giữ rõ development đã tiếp xúc và nhu cầu audio mixed-song mới để xác nhận ứng dụng.
+
+### Chạy lại
+
+Từ root repo, dùng path mới để không ghi đè report:
+
+```powershell
+.venv/Scripts/python.exe tools/analyze_billboard_teachers.py --output runs/b13-teacher-audit/recheck --decisions runs/b13-teacher-audit/recheck-decisions.csv
+.venv/Scripts/python.exe tools/verify_billboard_teachers.py --folder runs/b13-teacher-audit/recheck
+```
+
+Decision chi tiết trong ignored `runs/`; bảng/provenance trong `reports/`; tài liệu đọc trong `docs/`. Không cần session Kaggle.

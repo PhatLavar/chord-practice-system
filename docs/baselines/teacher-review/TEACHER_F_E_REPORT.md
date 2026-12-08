@@ -90,9 +90,13 @@ Evidence: [B12 repeat](../FRONTEND_REPEAT_INSTRUCTION.md#imported-gpu-result--7-
 
 **Not fixed:** the final inference/fusion algorithm, final training corpus weights, acceptance thresholds, teacher qualification criteria on genuinely new mixed-song audio, and student supervision policy. The existing data pool has been examined repeatedly. A new seed, renamed phase or fold rotation does not create untouched evaluation. An admitted new full-song audio/annotation evaluation set is needed before a credible end-to-end new-song generalization claim; this review does not assert that a named external dataset has been obtained.
 
-**Next concrete work is a read-only B13 Billboard teacher audit**, not B20 training: use the already exported 110 Billboard development representatives and compare G/S control versus +Billboard separately for F and E. Recount quality support/recall and predicted-quality precision, X/N and segmentation; align the fixed F/E timelines on predicted intervals to count F-only/E-only/both/neither correct components. Report overlap-based component precision/coverage with explicit OOV/N/X masks, not oracle-boundary accuracy or calibrated confidence. Prespecify any confidence analysis separately because full frame logits were intentionally omitted from the B13 export and require a frozen-weight feature replay. Preserve the G/S scores as transfer checks and do not tune new thresholds using a supposed untouched Billboard test.
+### Completed Billboard reliability audit — 8 December 2026
 
-After that analysis, choose a bounded intervention only if it targets a measured song-domain weakness. Before a new training notebook, state the target domain, input contract, label policy, primary metric, source exposure/compute control, checkpoint rule and success threshold. A raw-audio song acquisition/admission review may be necessary; no new dataset is downloaded here.
+The [detailed B13 audit](../BILLBOARD_MIXTURE_INSTRUCTION.md#frozen-b13-teacher-reliability-audit--completed-8-december-2026) and [independent verification](../../../reports/baselines/billboard-mixture/teacher-audit/verification.json) cover all 110 development representatives for both selected pairs. All four raw-reference recognition scores reproduce; 840 precision/coverage and 210 complementarity rows, 45,114 prediction-derived intervals, independent boundary matching and 15 focused checks pass. No new weights or student training.
+
+For +Billboard, Root/Triad component agreement precision is 75.04/84.90%, coverage 43.53/75.76%; whole agreement Triad is 85.93%/42.68%. E-only correct Root/Triad duration is 3.83/4.82% of eligibility, a diagnostic requiring ground truth to identify. Complete agreement precision is only 61.67%; rare complete accepted correctness is zero. Extension acceptance is 99.9878% none and does not outperform an always-none comparator on its selected subset. E boundary F1 at ±0.2 seconds is 4.66%, versus F 43.60%; E's high oversegmentation score hides severe undersegmentation. E predicts no N. These findings support only a provisional Root/Triad filter study, not final teacher qualification, reliable rare labels or a timing advantage.
+
+**Next concrete work:** freeze the train-only supervised student pilot protocol (CE only, F only, E only, ordinary F/E, selective F/E) and specify teacher-target alignment/loss controls before implementation. No confidence threshold is inferred; a frozen-logit/calibration comparator is separate work. Keep F fixed and E as an unqualified filter candidate; do not automatically retrain E, expand datasets or deploy these hard pseudo-labels. The independent-song evaluation/audio admission limitation remains.
 
 ### Presentation narrative for the current state
 
@@ -102,7 +106,7 @@ After that analysis, choose a bounded intervention only if it targets a measured
 4. Present matched B13 song-domain controls first; keep the G/S and E diagnostic tables separate.
 5. Show controlled lessons: frontend, target policy, stopping and loss effects, including failed screens and sparse chord failures.
 6. State the present gap: reliable event predictions and calibrated useful complementarity on song audio are not yet demonstrated.
-7. Present the next read-only Billboard audit and later explicitly controlled training/student work as proposals, not completed results.
+7. Present the completed Billboard reliability audit; keep the proposed student controls distinct from executed results.
 
 A defensible closing: “We implemented and audited literature-based frame/event systems, showed that source composition and recipe choices have measurable domain-specific effects, and localized event-model weaknesses. The target is full-song accompaniment; current feature-based pop-song results motivate a focused reliability study, while qualified end-to-end teachers and student gains remain future evidence.”
 
@@ -110,7 +114,7 @@ The [literature comparison](LITERATURE_COMPARISON.md) retains published settings
 
 ## Related product/model reference — 8 December 2026
 
-[DeChord review](DECHORD_REVIEW.md) and [Vietnamese](DECHORD_REVIEW-VIE.md) trace the product adapter to pretrained lv-chordia (CNN/BiLSTM ensemble + HMM) and the original structural representation. It is relevant to song-practice UX and the parked Root/Triad/Bass/7/9/11/13 idea, not evidence of F/E/student KD or an automatic teacher replacement. No new training or UI implementation is introduced. The next task remains B13 Billboard reliability analysis.
+[DeChord review](DECHORD_REVIEW.md) and [Vietnamese](DECHORD_REVIEW-VIE.md) trace the product adapter to pretrained lv-chordia (CNN/BiLSTM ensemble + HMM) and the original structural representation. It is relevant to song-practice UX and the parked Root/Triad/Bass/7/9/11/13 idea, not evidence of F/E/student KD or an automatic teacher replacement. No new training or UI implementation is introduced. The B13 reliability audit is now complete in the current-status section above.
 
 ---
 
