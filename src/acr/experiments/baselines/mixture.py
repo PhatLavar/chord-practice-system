@@ -238,17 +238,28 @@ def complete(output, expected, kind):
     return record
 
 
-def train_step(model, optimizer, data, pools, family, draws, device, microbatch):
+def train_step(
+    model, optimizer, data, pools, family, draws, device, microbatch, source_weights=None
+):
     if family == "btc":
         x, y = (torch.stack(parts) for parts in zip(*(pools[c][i] for c, i in draws)))
         model.train()
         result = btc.optimizer_step(model, optimizer, x, y, microbatch)
         return dict(loss_sum=result["loss_sum"], units=result["scored_frames"])
     rows = [data["train"][c][i] for c, i in draws]
-    result = ted.token_loss(model, data["features"], rows, device, microbatch, optimizer, len(rows))
+    options = {}
+    if source_weights is not None:
+        rows = [dict(row, source=c) for row, (c, _) in zip(rows, draws, strict=True)]
+        options["source_weights"] = source_weights
+    result = ted.token_loss(
+        model, data["features"], rows, device, microbatch, optimizer, len(rows), **options
+    )
     if result["updates"] != 1:
         raise ValueError("Expected exactly one global optimizer update")
-    return dict(loss_sum=result["loss"] * result["tokens"], units=result["tokens"])
+    measured = dict(loss_sum=result["loss"] * result["tokens"], units=result["tokens"])
+    if "objective" in result:
+        measured["objective"] = result["objective"]
+    return measured
 
 
 def run(
@@ -341,7 +352,15 @@ def run(
             else:
                 draws = sampler.draw(settings["global_batch"])
             record["profile"] = train_step(
-                model, optimizer, data, pools, family, draws, device, settings["microbatch"]
+                model,
+                optimizer,
+                data,
+                pools,
+                family,
+                draws,
+                device,
+                settings["microbatch"],
+                cfg.get("source_loss_weights"),
             )
             record["profile"]["examples"] = len(draws)
             if recognition_selection is not None:
@@ -357,6 +376,7 @@ def run(
             seen = {c: set() for c in pools}
             sampled_hash = hashlib.sha256()
             loss_sum = units = 0
+            objective_sum = 0.0
             for step in range(1, settings["updates"] + 1):
                 lr = learning_rate(cfg["training"]["learning_rate"], step, settings["base_updates"])
                 for group in optimizer.param_groups:
@@ -376,10 +396,19 @@ def run(
                     exposure[corpus]["unique_examples"] = len(seen[corpus])
 
                 trained = train_step(
-                    model, optimizer, data, pools, family, draws, device, settings["microbatch"]
+                    model,
+                    optimizer,
+                    data,
+                    pools,
+                    family,
+                    draws,
+                    device,
+                    settings["microbatch"],
+                    cfg.get("source_loss_weights"),
                 )
                 loss_sum += trained["loss_sum"]
                 units += trained["units"]
+                objective_sum += trained.get("objective", 0.0)
 
                 if step % settings["check_every"] == 0:
                     value, per_source = monitor(model, data, family, device, settings["microbatch"])
@@ -403,6 +432,8 @@ def run(
                         sampled_sha256=sampled_hash.hexdigest(),
                         state_sha256=ted.state_hash(model),
                     )
+                    if cfg.get("source_loss_weights") is not None:
+                        row["training_objective"] = objective_sum / settings["check_every"]
                     if recognition_selection is not None:
                         row["recognition"] = recognition_selection.observe(
                             model, data, device, output, step, settings["max_tokens"]
@@ -411,6 +442,7 @@ def run(
                     btc.write_json(output / "history.json", history)
                     print(json.dumps(dict(family=family, arm=arm, **row)), flush=True)
                     loss_sum = units = 0
+                    objective_sum = 0.0
 
                 if step == settings["base_updates"]:
                     btc.write_json(

@@ -153,7 +153,7 @@ Giữ nguyên weights/kết quả B13. Thiết kế tiếp theo nên là **đố
 
 ## Audit coverage B13 và thiết kế lượt tiếp theo — 8/12/2026
 
-Trạng thái: **chỉ phân tích và thiết kế; chưa tạo notebook hoặc train mới**. Đính chính đề xuất vừa rồi: [B13 đã train cả GuitarSet + SWD + Billboard](BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b13-gpu-result--7-december-2026), không cần làm lại admission như một hướng mới. B16–B18 quay về hai corpus để chẩn đoán target/decoder/thành phần; checkpoint B18 không phải model ba corpus.
+Tại mốc thiết kế, bước này **chỉ phân tích**; phần triển khai và hướng dẫn B19 được ghi bên dưới. Đính chính đề xuất vừa rồi: [B13 đã train cả GuitarSet + SWD + Billboard](BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b13-gpu-result--7-december-2026), không cần làm lại admission như một hướng mới. B16–B18 quay về hai corpus để chẩn đoán target/decoder/thành phần; checkpoint B18 không phải model ba corpus.
 
 ### Dataset đầy đủ khác với số mẫu thực sự được xem
 
@@ -208,3 +208,32 @@ Chọn checkpoint vẫn là earliest strict minimum **mean G/S ordinary validati
 Tiêu chí screening tạm chốt trước triển khai: mean G/S Tetrads selected tăng ít nhất 1 điểm phần trăm và không corpus nào giảm (tolerance 1e-6 theo score). Giữ cả terminal và component tradeoff. Một seed/development tái dùng không chứng minh significance hay đủ chuẩn teacher. Nếu chỉ CE tăng, recognition một corpus giảm hoặc train conditional vẫn yếu, ghi rõ giới hạn; không tự tăng budget hay đổi sampler để cứu kết quả. Không tự mở seed sweep.
 
 Giữ B13 làm mốc Billboard. Chỉ quay lại phép so sánh ba corpus khi đã xét cặp E này, với recipe/control mới được khai báo rõ. Coverage Billboard của F là câu hỏi sampler riêng, chưa ghép F vào thí nghiệm loss E. **Bước triển khai sau:** thêm tùy chọn loss cô lập + kiểm gradient, rồi notebook session mới cho hai lượt. Lượt review này chưa viết code train, notebook hay chạy model mới.
+
+
+## B19 đã triển khai — 8/12/2026
+
+Dùng [notebook B19](../../notebooks/baselines/b19_e_source_loss.ipynb) trong **session Kaggle Linux mới, bật Internet và GPU**. Không cần gắn ZIP B16 hay giữ session cũ. Import notebook mới; git pull không tự thay cell notebook cũ. [Config cố định](../../configs/baselines/e-source-loss.json) và [runner](../../src/acr/experiments/baselines/source_loss.py) thực hiện đúng hai nhánh đã thiết kế ở trên.
+
+Chạy lần lượt các cell. Notebook kích hoạt package cho kernel đang chạy, cài requirements audio/evaluation cũ, kiểm source tác giả đã pin, tải waveform GuitarSet/SWD và dựng NNLS tools. Dựng lại bank B16 theo cùng contract, gồm cả artifact CQT/augmented đi kèm bank lịch sử; **B19 chỉ train bằng chroma original**, không augmentation. Chuẩn bị feature có thể lâu nhưng chưa phải train. Có thể dùng lại phần chuẩn bị đã seal và khớp identity; source/runtime/cache đổi thì dừng, không tự ghi đè.
+
+Có hai profile CPU và hai smoke hai-update riêng trước hai profile/lượt GPU đầy đủ. Full training gồm **một seed, 1.800 update/nhánh, tổng 3.600 update, không early stopping**. Profile/smoke là kiểm chạy, không phải kết quả accuracy. Hai model khởi tạo mới, global/microbatch 32/4, quota source 16/16. `training_loss` vẫn là ordinary pooled-token CE; candidate ghi thêm objective chuẩn hóa source trong `training_objective`. Hai nhánh chọn checkpoint theo cùng ordinary validation CE. Không resume optimizer; nếu train lỗi thì giữ output dang dở và dùng RUN_TAG mới. Stage hoàn tất chỉ dùng lại khi source/runtime/manifest/profile đều khớp.
+
+Sau recognition selected/terminal, CPU tính CE trên train/validation cố định và diagnostic native gold-prefix root/quality/time/EOS, không chọn lại checkpoint. Tiếp đó [tool component B19](../../tools/probe_source_loss.py) dùng lại nguyên `probe_event` B18 và manifest 486 event đã seal: tổng 972 lượt model–event, 316 crop feature cho hai model mới. Không chọn lại sample. Producer B18 cũ được giữ nguyên để audit lịch sử vẫn kiểm đúng hash source.
+
+Timeline selected còn được tính precision/coverage theo duration từng quality. Precision là thời lượng đúng toàn chord theo Tetrads chia thời lượng prediction quality đó có thể chấm; dự đoán chord trên reference N vẫn tính sai. Coverage chia thời lượng chord đã phát và chấm được cho toàn reference duration đủ điều kiện Tetrads, **kể cả N**. Đây là coverage của hard label, không có ngưỡng confidence hay calibration. Báo riêng prediction trên reference không chấm được và thời lượng X/N. Metric raw-reference cũ vẫn giữ recognition/quality recall.
+
+Tải đủ hai file trước khi end session:
+
+- `b19-e-source-loss-seed20261119-results.zip`
+- `b19-e-source-loss-seed20261119-results-checkpoints.zip`
+
+Thêm cả hai vào `runs/imports/` để review. Results có history, hash draws/exposure, prediction selected/terminal, CE/conditional/precision cố định, `matched-components.json`, snapshot source/config/split/manifest chọn event/notebook và content-hash manifest. ZIP checkpoint chỉ giữ hai model full được chọn; bỏ weights smoke/terminal, raw audio và feature bank. Export từ chối thiếu probe, probe lệch checkpoint hoặc archive đã tồn tại. `screen_pass=False` là kết quả âm hợp lệ, không phải lỗi hay lý do tự tăng budget.
+
+Tùy chọn loss nằm trong `acr.training.ted.token_loss`; mặc định đường gọi cũ vẫn pooled-token và giữ output cũ. Mỗi microbatch dùng mẫu số source đã tính cho **toàn global batch**, rồi cộng gradient. Adapter gắn source vào bản sao row, không sửa target cache. Dùng lại exporter target-policy với tên nhánh B19; mặc định strict/backoff cũ giữ nguyên. [Test](../../tests/test_source_loss.py) kiểm gradient microbatch 1/2/3/4 so với whole-batch, gradient pooled cũ, sequence dài ngắn/PAD/N/X/EOS, source thiếu/weight sai, tagging, routing notebook, budget đổi, precision và manifest/tách weights của hai ZIP.
+
+Kết quả GPU đầy đủ và toàn bộ 972 probe trên weights B19 mới vẫn đang chờ. Smoke local và fixture không chứng minh GPU Kaggle chạy y hệt, accuracy tốt hơn, tải output thành công hay đủ chuẩn teacher.
+
+
+### Kiểm chứng B19 local
+
+[Bằng chứng setup](../../reports/baselines/e-augmentation/source-loss-setup.json): 209 regression test qua; tám test source-loss cũng qua trong bản sao không có `runs/`, raw data hay cache. Hai profile CPU model thật và hai lượt hai-update qua kiểm khởi tạo/roster/draw/schedule khớp, đánh giá CE/precision/conditional cố định và tám probe component thật. Hash source hiện tại khớp các stage đó. Cache lịch sử lệch identity được giữ lại, smoke dùng bank riêng; lỗi kiểu interval trong precision được test mới bắt và sửa trước lần kiểm cuối. Hash LF producer B18 cũ không đổi. Chưa chạy cặp GPU đầy đủ, toàn bộ probe matched hoặc export/download Kaggle thật ở quy mô full.

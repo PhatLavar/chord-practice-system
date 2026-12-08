@@ -1,6 +1,6 @@
 # Chord Practice System
 
-[B18 matched component probe results](docs/baselines/E_COMPONENT_PROBE_PLAN.md#verified-b18-result--8-december-2026) are audited: 972 model-event probes, 316 crop identities and 124 matching first-root replay decisions. Both incomplete training classification and development gaps remain, especially SWD. Next: design one bounded fitting/optimization control; no new training is started by this review.
+[B19 E source-loss control](notebooks/baselines/b19_e_source_loss.ipynb) is implemented: two fresh chroma/backoff E runs, 1,800 updates each, one seed, no early stopping. Fresh Kaggle session with Internet + GPU; no prior ZIP Inputs. [Instructions and limits](docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md#implemented-b19--8-december-2026). Full GPU results are pending.
 
 B17 frozen EOS decoding is [verified](docs/baselines/E_EOS_REVIEW.md#verified-b17-result--8-december-2026): 332 zero-control sequences match, and all 12 endpoints rescore. Penalties improve Tetrads over each frozen checkpoint control with true-stop, fragmentation and quality tradeoffs; no final teacher promotion.
 

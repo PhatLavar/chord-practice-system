@@ -153,7 +153,7 @@ Keep B13 weights/results frozen. The next design should be an E-only **controlle
 
 ## B13 coverage audit and next experiment design — 8 December 2026
 
-Status: **analysis and design only; no new notebook or training**. This corrects the recent suggestion to admit Billboard as a new experiment: [B13 already trained all three corpora](#verified-b13-gpu-result--7-december-2026). B16–B18 deliberately returned to GuitarSet/SWD for target/decoder/component diagnosis. Do not repeat admission or call the B18 checkpoints three-corpus models.
+At the design milestone, this was **analysis only**; B19 implementation and instructions are recorded below. This corrects the recent suggestion to admit Billboard as a new experiment: [B13 already trained all three corpora](#verified-b13-gpu-result--7-december-2026). B16–B18 deliberately returned to GuitarSet/SWD for target/decoder/component diagnosis. Do not repeat admission or call the B18 checkpoints three-corpus models.
 
 ### What “all training data” means
 
@@ -208,3 +208,32 @@ Checkpoint selection remains earliest strict minimum **equal-G/S ordinary valida
 A provisional screening success requires selected equal-G/S mean Tetrads to rise by at least 1 percentage point while neither corpus regresses (numerical tolerance 1e-6 in score). Preserve terminal and component tradeoffs; one seed on reused development splits establishes no significance or teacher qualification. If only CE improves, recognition falls on either corpus, or conditional train errors remain, record that limitation rather than extending the budget or silently changing sampling. No automatic seed sweep follows.
 
 Billboard remains an existing B13 reference. Revisit three-corpus weighting only after this bounded E pair; use a new, explicitly matched comparison if the recipe changes. F's incomplete Billboard window coverage is a separate future sampler question, not a reason to bundle F training into the E objective experiment. **Next implementation step**, if proceeding: add the isolated loss option and gradient checks, then a fresh-session notebook with the two runs. None of those training changes is implemented in this review.
+
+
+## Implemented B19 — 8 December 2026
+
+Use [B19 E source loss](../../notebooks/baselines/b19_e_source_loss.ipynb) in a **fresh Kaggle Linux GPU session with Internet**. No B16 ZIP Input or retained session directory is required. Import the new notebook rather than expecting git pull to replace cells in an older notebook. [Frozen config](../../configs/baselines/e-source-loss.json) and [runner](../../src/acr/experiments/baselines/source_loss.py) implement the two-condition design above.
+
+Run cells in order. The notebook activates the editable package in the live kernel, installs the existing audio/evaluation requirements, verifies the pinned author source, downloads GuitarSet/SWD waveforms and builds pinned NNLS tools. It prepares the unchanged B16 banks (including historical paired CQT/augmented artifacts required by that bank contract); **only original chroma views** enter B19 training. Preparation can take time; it does not train a model. Matching sealed per-record preparation can be reused; changed source/runtime/cache identities stop reuse rather than being silently overwritten.
+
+Two separate CPU profiles and two-update smoke runs precede two separate full GPU profiles/runs. Full training is **one seed, 1,800 updates per condition, 3,600 updates total, no early stopping**; profiles/smokes are extra execution checks, not accuracy results. Both conditions start fresh. The fixed global batch is 32, microbatch 4 and source draw quota 16/16. Ordinary pooled-token CE stays in `training_loss`; candidate's source-normalized optimization value is separately logged as `training_objective`. Both branches use the same ordinary validation CE for selection. No optimizer resume is supported; preserve an incomplete training run and use a fresh RUN_TAG if it fails. Complete stages are reused only after manifest/source/runtime/profile checks.
+
+After selected and terminal recognition, fixed-set ordinary train/validation CE and native gold-prefix root/quality/time/EOS diagnostics run on CPU, without reselection. The notebook then invokes [the B19 component tool](../../tools/probe_source_loss.py), reusing the unchanged B18 `probe_event` implementation and sealed 486-event selection. This is 972 model-event probes across two newly selected models and 316 crop features; it is not a new matched sample. The raw B18 producer tool remains unchanged so its historical audit can still bind its source hash.
+
+Selected free-running timelines also yield per-quality duration precision and coverage. Precision counts correct full Tetrads duration among scored emissions of that quality, including false positives on reference N. Coverage divides those scored known-chord emissions by all Tetrads-eligible reference time, including N; it is **hard-label coverage without a confidence threshold**, not confidence calibration. Emissions on unscorable reference time are reported separately, as are predicted X/N seconds. Detailed raw-reference recognition and quality recall remain in the ordinary metrics.
+
+Download **both** files before ending the session:
+
+- `b19-e-source-loss-seed20261119-results.zip`
+- `b19-e-source-loss-seed20261119-results-checkpoints.zip`
+
+Place both in `runs/imports/` for review. Results contain histories, sampled/exposure hashes, selected/terminal raw-reference predictions, fixed-set CE/conditional/precision diagnostics, `matched-components.json`, source/config/split/selection/notebook snapshots and a content-hash manifest. The checkpoint archive contains only the two selected full weights, omitting smoke/terminal weights, raw audio and feature banks. Export refuses missing or checkpoint-mismatched component results and existing archives. A false `screen_pass` is a valid negative result, not a runtime failure or permission to extend the budget.
+
+The optional source-weight argument lives in `acr.training.ted.token_loss`; historical calls default to the original pooled-token calculation and output fields. Source loss divides each microbatch's token sums by fixed **global-batch source denominators** before accumulation. The experiment adapter supplies copied source-tagged rows, preserving cached targets. Export reuses the existing target-policy exporter with explicit B19 condition names; historical strict/backoff defaults remain intact. [Tests](../../tests/test_source_loss.py) cover gradients for microbatches 1/2/3/4 against a whole-batch reference, legacy pooled gradients, unequal lengths/PAD/N/X/EOS, missing-source/invalid-weight rejection, source tagging, notebook routing, changed-budget rejection, hard-label precision semantics and two-ZIP manifest/weight separation.
+
+Full GPU results and the complete 972-probe study on new B19 weights remain pending. Local smoke/fixture validation cannot prove Kaggle GPU numerical behavior, performance, download availability or teacher qualification.
+
+
+### B19 local verification
+
+[Setup proof](../../reports/baselines/e-augmentation/source-loss-setup.json): 209 regression tests pass; eight source-loss tests also pass in a tracked-files-style checkout without `runs/`, raw data or caches. Two isolated actual-model CPU profiles and two two-update runs pass paired initialization/roster/draw/schedule checks, fixed CE/precision/conditional evaluation and eight real component probes. Current source hashes match those actual stages. The stale historical local feature cache was preserved and a separate smoke bank prepared; a precision interval-type failure caught by the new test was corrected before final verification. The old B18 producer LF hash remains unchanged. The full GPU pair, complete matched probe and real full-size Kaggle export/download are still pending.

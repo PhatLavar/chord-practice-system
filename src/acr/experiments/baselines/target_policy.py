@@ -150,7 +150,9 @@ def compare(root, path, device, smoke=False):
     return result
 
 
-def export(root, path, destination):
+def export(
+    root, path, destination, *, conditions=("strict", "backoff"), compare_fn=None, extra_inputs=()
+):
     """Export results and selected weights separately after both matrices validate."""
     root, destination = Path(root), Path(destination)
     if (
@@ -160,8 +162,9 @@ def export(root, path, destination):
         raise FileExistsError("Preserve existing results archives")
     if destination.resolve().is_relative_to(root.resolve()):
         raise ValueError("Archive must be outside experiment directory")
+    compare_fn = compare if compare_fn is None else compare_fn
     for mode, device, smoke in (("smoke", "cpu", True), ("full", "cuda", False)):
-        write_json(root / (mode + "-summary.json"), compare(root / mode, path, device, smoke))
+        write_json(root / (mode + "-summary.json"), compare_fn(root / mode, path, device, smoke))
     plan = data.load_plan(path)
     inputs = root / "inputs"
     if inputs.exists():
@@ -174,6 +177,7 @@ def export(root, path, destination):
         Path("requirements-audio.txt"),
         Path("requirements-eval.txt"),
         Path("reports/baselines/ted-source.json"),
+        *(Path(p) for p in extra_inputs),
     }
     for spec in mixture.load_plan(plan["mixture_config"])["sources"].values():
         for family in ("btc", "ted"):
@@ -203,7 +207,7 @@ def export(root, path, destination):
     write_json(
         root / "export_manifest.json", {p.relative_to(root).as_posix(): digest(p) for p in files}
     )
-    weights = [root / "full" / policy / "train/best.pt" for policy in ("strict", "backoff")]
+    weights = [root / "full" / policy / "train/best.pt" for policy in conditions]
     weight_archive = destination.with_name(destination.stem + "-checkpoints.zip")
     for archive_path, members in (
         (destination, files + [root / "export_manifest.json"]),

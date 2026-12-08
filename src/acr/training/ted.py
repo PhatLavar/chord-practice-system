@@ -141,29 +141,80 @@ def batch(features, rows, device):
     return x, tokens
 
 
-def token_loss(model, features, rows, device, microbatch, optimizer=None, global_batch=None):
+def token_loss(
+    model,
+    features,
+    rows,
+    device,
+    microbatch,
+    optimizer=None,
+    global_batch=None,
+    source_weights=None,
+):
     training = optimizer is not None
+    if source_weights is not None:
+        if (
+            not training
+            or not source_weights
+            or any(not math.isfinite(w) or w <= 0 for w in source_weights.values())
+            or not math.isclose(sum(source_weights.values()), 1.0)
+            or any(row.get("source") not in source_weights for row in rows)
+        ):
+            raise ValueError(
+                "Source-normalized training needs positive unit-sum weights and tagged rows"
+            )
     model.train(training)
     total_loss = total_tokens = updates = 0
+    total_objective = 0.0
     group_size = global_batch if training else microbatch
     with torch.set_grad_enabled(training):
         for start in range(0, len(rows), group_size):
             group = rows[start : start + group_size]
             denominator = sum(len(row["tokens"]) - 1 for row in group)
+            if source_weights is not None:
+                source_tokens = {
+                    c: sum(len(r["tokens"]) - 1 for r in group if r["source"] == c)
+                    for c in source_weights
+                }
+                if any(n <= 0 for n in source_tokens.values()):
+                    raise ValueError("Each global batch must contain every weighted source")
             if training:
                 optimizer.zero_grad(set_to_none=True)
             for offset in range(0, len(group), microbatch):
-                x, tokens = batch(features, group[offset : offset + microbatch], device)
+                chunk = group[offset : offset + microbatch]
+                x, tokens = batch(features, chunk, device)
                 logits = model(spec_seq=x, dec_seq=tokens[:, :-1])["logits"]
-                loss = F.cross_entropy(
-                    logits.flatten(0, 1), tokens[:, 1:].flatten(), ignore_index=288, reduction="sum"
-                )
+                if source_weights is None:
+                    loss = F.cross_entropy(
+                        logits.flatten(0, 1),
+                        tokens[:, 1:].flatten(),
+                        ignore_index=288,
+                        reduction="sum",
+                    )
+                    objective = loss / denominator
+                else:
+                    per_row = (
+                        F.cross_entropy(
+                            logits.flatten(0, 1),
+                            tokens[:, 1:].flatten(),
+                            ignore_index=288,
+                            reduction="none",
+                        )
+                        .reshape(len(chunk), -1)
+                        .sum(1)
+                    )
+                    loss = per_row.sum()
+                    scales = per_row.new_tensor(
+                        [source_weights[r["source"]] / source_tokens[r["source"]] for r in chunk]
+                    )
+                    objective = (per_row * scales).sum()
                 if not torch.isfinite(loss):
                     raise ValueError("Nonfinite token loss")
                 total_loss += float(loss.detach())
                 total_tokens += int((tokens[:, 1:] != 288).sum())
                 if training:
-                    (loss / denominator).backward()
+                    objective.backward()
+                    total_objective += float(objective.detach())
             if training:
                 if any(
                     p.grad is not None and not torch.isfinite(p.grad).all()
@@ -174,7 +225,10 @@ def token_loss(model, features, rows, device, microbatch, optimizer=None, global
                 updates += 1
     if not total_tokens:
         raise ValueError("No supervised tokens")
-    return dict(loss=total_loss / total_tokens, tokens=total_tokens, updates=updates)
+    result = dict(loss=total_loss / total_tokens, tokens=total_tokens, updates=updates)
+    if source_weights is not None:
+        result["objective"] = total_objective / updates
+    return result
 
 
 def milestone(model, features, train, index, references, device, output, epoch, updates, effective):

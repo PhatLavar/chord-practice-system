@@ -1,0 +1,14 @@
+{
+  "protocol": "b19-e-source-loss-v1",
+  "recipe_plan": "configs/baselines/ted-augmentation.json",
+  "seed": 20261119,
+  "conditions": ["pooled_tokens", "source_mean"],
+  "target_policy": "backoff",
+  "source_weights": {"guitarset": 0.5, "swd": 0.5},
+  "updates": 1800,
+  "component_selection": "reports/baselines/e-augmentation/component-probe-plan.json",
+  "component_selection_sha256_lf": "52e8f8ef04eba6e09e746b8d42fbc67c63c15c5f25bfeeebd88c74e6a9e4932f",
+  "selection": "earliest strict minimum equal-corpus ordinary validation token CE",
+  "success_mean_tetrads_points": 1.0,
+  "scope": "Two fresh paired E runs; unchanged B16 backoff data/model/sampling/schedule. Only source normalization of training token CE changes. One-seed development screen, no Billboard/student."
+}

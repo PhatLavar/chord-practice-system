@@ -1,6 +1,6 @@
 # Chord Practice System
 
-[Kết quả B18](baselines/E_COMPONENT_PROBE_PLAN-VIE.md#kết-quả-b18-đã-kiểm-chứng--8122026) đã audit: 972 lượt model–event, 316 crop và 124 quyết định first-root đối chiếu khớp. E vừa chưa nhận tốt trên train, vừa giảm trên development, rõ nhất ở SWD. Tiếp theo: thiết kế một thí nghiệm fitting/optimization có đối chứng và giới hạn; lượt review này chưa bắt đầu train mới.
+[B19 đối chứng loss theo corpus cho E](../notebooks/baselines/b19_e_source_loss.ipynb) đã triển khai: hai lượt E chroma/backoff mới, mỗi lượt 1.800 update, một seed, không early stopping. Dùng session Kaggle mới có Internet + GPU; không cần ZIP Input cũ. [Hướng dẫn và giới hạn](baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#b19-đã-triển-khai--8122026). Chưa có kết quả GPU đầy đủ.
 
 B17 decoding EOS cố định đã [kiểm chứng](baselines/E_EOS_REVIEW-VIE.md#kết-quả-b17-đã-kiểm-chứng--8122026): 332 chuỗi zero khớp và 12 đầu ra chấm lại khớp. Penalty tăng Tetrads so với control mỗi checkpoint nhưng có đánh đổi EOS đúng/fragmentation/quality; chưa chốt teacher.
 

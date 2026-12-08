@@ -337,3 +337,8 @@ The planned diagnostic is complete. Next proposed stage is one bounded fitting/o
 ## B13 exposure review — 8 December 2026
 
 [Audited coverage and bounded E design](BILLBOARD_MIXTURE_INSTRUCTION.md#b13-coverage-audit-and-next-experiment-design--8-december-2026): three-corpus training already ran. E saw every eligible crop; F Billboard window coverage was 86.93%. Prioritize an isolated source-normalized E loss comparison on the unchanged B16 backoff data/architecture/budget. No new training notebook or model run is implemented by this analysis.
+
+
+## B19 implementation — 8 December 2026
+
+[Fresh-session B19](BILLBOARD_MIXTURE_INSTRUCTION.md#implemented-b19--8-december-2026) implements the two-run E source-loss design, gradient checks, fixed evaluation and the frozen B18 probe before split result/selected-checkpoint export. Historical notebook defaults and B18 producer code remain unchanged. Full GPU training/results are pending; no new corpus, architecture or student.

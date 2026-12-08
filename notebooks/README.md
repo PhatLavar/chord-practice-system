@@ -28,3 +28,5 @@ Setup pulls current source, installs the acr package and activates project/src i
 [B18 matched component probe](baselines/b18_matched_component_probe.ipynb) restores the original B16 ZIPs (including .zip.bin inputs) in a fresh session and probes train/development with shared strict prefixes. No training; download one result ZIP. See the component probe plan for conditional-metric limits.
 
 B18 returned results are audited in the component-probe instructions: both incomplete training classification and matched development gaps remain, especially SWD. The probe is complete; no repeat notebook run is needed.
+
+[B19 E source-loss control](baselines/b19_e_source_loss.ipynb) runs two fresh B16-backoff chroma models in a new session (1,800 updates each; one seed; no early stopping). No prior ZIP Inputs. Setup, smoke, fixed diagnostics and the B18 matched probe are included; download both result/checkpoint ZIPs. See [instructions](../docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md#implemented-b19--8-december-2026).

@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-08",
+  "status": "local checks passed; full Kaggle GPU runs pending",
+  "base_revision": "f49a0ca69b9c7d3036189da9876662d51687eee9",
+  "runtime": {
+    "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "device": "cpu"
+  },
+  "tests": {
+    "total": 209,
+    "passed": true,
+    "log": "runs/b19-tests-final.log",
+    "log_sha256": "98281aa9783ad39e34b392a742fd42e66fade66008be230697caabbdf5fd569c"
+  },
+  "fresh_checkout": {
+    "source_loss_tests": 8,
+    "passed": true,
+    "no_runs_or_raw_data": true,
+    "log_sha256": "f8a84f6ecdfefdec500525b522c3351cfd309fce031acf61802ee39526159117"
+  },
+  "smoke": {
+    "root": "runs\\b19-source-loss-smoke-v2",
+    "separate_local_cache": "data/processed/b19-local-smoke",
+    "stages": {
+      "pooled_tokens/profile": {
+        "run_sha256": "77d6ff371dfe99baf319148335abcf73f2d25b6ef88644def54376b88208749c",
+        "elapsed_seconds": 3.686683699954301,
+        "initial_state_sha256": "5b3d6121e11beae1cb17ce5701ec447087143e94192d14bd3ee4f32b5941451b",
+        "effective": {
+          "base_updates": 2,
+          "updates": 2,
+          "check_every": 1,
+          "global_batch": 4,
+          "microbatch": 2,
+          "max_tokens": 8
+        }
+      },
+      "pooled_tokens/train": {
+        "run_sha256": "f369d26764348a6e0fe07d5954730a87866def8c5505a4df5fac479397feaf21",
+        "elapsed_seconds": 29.699229600140825,
+        "initial_state_sha256": "5b3d6121e11beae1cb17ce5701ec447087143e94192d14bd3ee4f32b5941451b",
+        "effective": {
+          "base_updates": 2,
+          "updates": 2,
+          "check_every": 1,
+          "global_batch": 4,
+          "microbatch": 2,
+          "max_tokens": 8
+        }
+      },
+      "source_mean/profile": {
+        "run_sha256": "c16a3798cca20834d4bdd6ba7aa7f7323aae803502f7556eca3dbdf522ab9f5e",
+        "elapsed_seconds": 4.551475899992511,
+        "initial_state_sha256": "5b3d6121e11beae1cb17ce5701ec447087143e94192d14bd3ee4f32b5941451b",
+        "effective": {
+          "base_updates": 2,
+          "updates": 2,
+          "check_every": 1,
+          "global_batch": 4,
+          "microbatch": 2,
+          "max_tokens": 8
+        }
+      },
+      "source_mean/train": {
+        "run_sha256": "37794c092e89ba33d81ba4ad55e0d567b5b2da40cbe7c4a4ab4da0c2c30a18a6",
+        "elapsed_seconds": 20.457813899964094,
+        "initial_state_sha256": "5b3d6121e11beae1cb17ce5701ec447087143e94192d14bd3ee4f32b5941451b",
+        "effective": {
+          "base_updates": 2,
+          "updates": 2,
+          "check_every": 1,
+          "global_batch": 4,
+          "microbatch": 2,
+          "max_tokens": 8
+        }
+      }
+    },
+    "paired": {
+      "initialization": true,
+      "inputs": true,
+      "roster": true,
+      "draws": true,
+      "schedule": true
+    },
+    "fixed_evaluations": {
+      "pooled_tokens": "49c8815498d589059692f2f22fbd2bfb1d416fcec522852a5b8b148d10d0f70e",
+      "source_mean": "79ca8c75421cbcf7f93ce0b6d16db59d2dab9465180e8df73b04940abd24888d"
+    },
+    "component_events": 8,
+    "full_manifest_probed": false,
+    "component_sha256": "ba26b92afa59443f47a0c8cff848112c0de5d5bf7895111073ffa569d6636a7f"
+  },
+  "export": {
+    "fixture_test": true,
+    "two_archives": true,
+    "manifest_recounted": true,
+    "selected_weights_only": true,
+    "full_gpu_export_not_run": true
+  },
+  "b18_producer_unchanged": true,
+  "static": {
+    "notebooks": [
+      "notebooks/baselines/b01_btc_guitarset.ipynb",
+      "notebooks/baselines/b02_btc_guitarset_batch16.ipynb",
+      "notebooks/baselines/b03_btc_guitarset_seed_repeat.ipynb",
+      "notebooks/baselines/b04_ted_guitarset.ipynb",
+      "notebooks/baselines/b05_ted_budget300.ipynb",
+      "notebooks/baselines/b06_swd_fe.ipynb",
+      "notebooks/baselines/b07_ted_swd_long_fit_lr.ipynb",
+      "notebooks/baselines/b08_ted_swd_full_lr3e5.ipynb",
+      "notebooks/baselines/b09_fe_multicorpus.ipynb",
+      "notebooks/baselines/b10_ted_checkpoint_selection.ipynb",
+      "notebooks/baselines/b11_cqt_chroma_fe.ipynb",
+      "notebooks/baselines/b12_cqt_chroma_fe_seed_repeat.ipynb",
+      "notebooks/baselines/b13_billboard_chroma_fe.ipynb",
+      "notebooks/baselines/b14_e_waveform_augmentation.ipynb",
+      "notebooks/baselines/b15_e_target_policy.ipynb",
+      "notebooks/baselines/b16_e_full_common_prefix.ipynb",
+      "notebooks/baselines/b17_frozen_eos_screen.ipynb",
+      "notebooks/baselines/b18_matched_component_probe.ipynb",
+      "notebooks/baselines/b19_e_source_loss.ipynb",
+      "notebooks/p0/00_data_audit.ipynb",
+      "notebooks/p1/01_teacher_f.ipynb",
+      "notebooks/p1/01b_teacher_f_weighted.ipynb",
+      "notebooks/p1/01c_teacher_f_balanced.ipynb",
+      "notebooks/p1/01d_teacher_f_seed_repeat.ipynb",
+      "notebooks/p1/01e_teacher_f_transformer.ipynb",
+      "notebooks/p2/billboard/02_teacher_e_oracle.ipynb",
+      "notebooks/p2/billboard/02b_teacher_e_natural.ipynb",
+      "notebooks/p2/billboard/02c_teacher_e_seed_repeat.ipynb",
+      "notebooks/p2/billboard/02d_teacher_e_mixture25.ipynb",
+      "notebooks/p2/billboard/02e_teacher_e_mixture25_repeat.ipynb",
+      "notebooks/p2/guitarset/02h_guitarset_cqt_teachers.ipynb",
+      "notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb",
+      "notebooks/p2/guitarset/02j_guitarset_transposition_teachers.ipynb",
+      "notebooks/p2/guitarset/02k_guitarset_transposition_repeats.ipynb",
+      "notebooks/p2/jaah/02f_teacher_e_jaah_pilot.ipynb",
+      "notebooks/p2/jaah/02g_teachers_fe_jaah_pilot.ipynb"
+    ],
+    "code_cells_compile": true,
+    "notebook_cli_modules": [
+      "acr.data.billboard.prepare",
+      "acr.data.chroma",
+      "acr.data.guitarset.cqt",
+      "acr.data.guitarset.ted_cache",
+      "acr.data.jaah",
+      "acr.data.swd_cache",
+      "acr.data.teacher_recipes",
+      "acr.evaluation.frame",
+      "acr.experiments.baselines.billboard",
+      "acr.experiments.baselines.btc_repeat",
+      "acr.experiments.baselines.frontends",
+      "acr.experiments.baselines.mixture",
+      "acr.experiments.baselines.recipes",
+      "acr.experiments.baselines.source_loss",
+      "acr.experiments.baselines.target_policy",
+      "acr.experiments.baselines.ted_fit",
+      "acr.experiments.baselines.ted_selection",
+      "acr.experiments.billboard.mixtures",
+      "acr.experiments.billboard.repeat_event",
+      "acr.experiments.billboard.repeat_frame",
+      "acr.experiments.guitarset.repeat",
+      "acr.experiments.jaah.event",
+      "acr.experiments.jaah.pairs",
+      "acr.training.btc",
+      "acr.training.event",
+      "acr.training.frame",
+      "acr.training.guitarset",
+      "acr.training.ted"
+    ],
+    "local_documentation_links": 1026,
+    "configs_checked": 42
+  },
+  "source_sha256_lf": {
+    "src/acr/training/ted.py": "b0f4ff456c2400537ec13064833869adbdaae616151733b21383cacc23c89ef2",
+    "src/acr/experiments/baselines/mixture.py": "0d602ff9eff04c638d4129f6a27f9df9ce66f5f26a0cfa3ff1355639596ea7a5",
+    "src/acr/experiments/baselines/target_policy.py": "ebcb111d673fc7b25d12ef0a4d0efdefd4a14edf2a5aee63a7b639b8e721cf45",
+    "src/acr/experiments/baselines/source_loss.py": "fba2d460784e2b81fe79a5e1de05d5478a2d6d1865ec63e37c46e33753082755",
+    "tests/test_source_loss.py": "d0504f9949fa9f8c977811058a12e74feb3cf6f78bc198bc69701ab075a0c094",
+    "tools/probe_source_loss.py": "7470322d27dc1a079a4cf0fcf5d9d47212a72f911d89fe4dacc5131799decf4e",
+    "notebooks/baselines/b19_e_source_loss.ipynb": "d7998df59f75008b89c8e0f08e6f60d3298f758d628c2c6b08dfcd9a395073a4",
+    "configs/baselines/e-source-loss.json": "9fedacedb4afca305a0f873662f1b231a18af98996c744ffb15a59cf1822e6d6"
+  },
+  "development_fixes": [
+    "Original local cache source identity mismatch was preserved; fresh smoke bank was prepared separately with current pinned source/runtime.",
+    "WSL extraction required execution outside the sandbox and a workspace temporary WAV path.",
+    "A new precision test caught list versus ndarray interval input; fixed before final regression, fresh-checkout and real-model smoke passes. Earlier failed smoke outputs were retained."
+  ],
+  "limitations": [
+    "Two-update CPU smoke uses global/microbatch 4/2 and eight-token decoding, not full training performance.",
+    "Eight actual component probes check execution; the full sealed 972-event study on new weights remains pending Kaggle.",
+    "Fresh-checkout tests use installed local dependencies and mocked notebook launch/export fixtures; they do not establish fresh Kaggle GPU execution or networking.",
+    "No full GPU training, performance gain, independent seed confirmation, new corpus or student is claimed."
+  ]
+}
