@@ -32,3 +32,5 @@ B18 returned results are audited in the component-probe instructions: both incom
 [B19 E source-loss control](baselines/b19_e_source_loss.ipynb) runs two fresh B16-backoff chroma models in a new session (1,800 updates each; one seed; no early stopping). No prior ZIP Inputs. Setup, smoke, fixed diagnostics and the B18 matched probe are included; download both result/checkpoint ZIPs. See [instructions](../docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md#implemented-b19--8-december-2026).
 
 B19 returned results are [audited](../docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b19-gpu-result--8-december-2026): source_mean gains GuitarSet but regresses SWD and fails the joint screen. This experiment is complete; preserve both ZIPs and do not repeat the same notebook run.
+
+Application clarified after B19: full mixed-instrument songs, not isolated guitar. The [current teacher decision/report](../docs/baselines/teacher-review/TEACHER_F_E_REPORT.md#current-decision-for-song-to-chord-accompaniment--8-december-2026) prioritizes read-only B13 Billboard reliability analysis next. No new training notebook is required for this consolidation.

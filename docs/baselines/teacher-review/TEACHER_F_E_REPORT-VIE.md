@@ -1,5 +1,116 @@
 # Báo cáo teacher F/E cho buổi thuyết trình với giảng viên
 
+
+## Quyết định hiện tại cho phân tích hợp âm cả bài hát — 8/12/2026
+
+**Mục tiêu người dùng đã xác nhận:** nhận một bài hát có nhiều nhạc cụ, phân tích thành chuỗi hợp âm có mốc thời gian để người chơi đánh theo bài hát. Đây là nhận diện hòa âm của bản mix, không chỉ nhận diện tiếng guitar đơn. Vì vậy không chọn model ứng dụng chỉ bằng điểm GuitarSet. Phần này thay cho mô tả trạng thái/bước tiếp theo của snapshot 4–5/12 bên dưới; không xóa thí nghiệm cũ hay đổi tiêu chí thành công của chúng.
+
+[Bản tiếng Anh](TEACHER_F_E_REPORT.md) · [Bảng bằng chứng và định danh checkpoint](../../../reports/baselines/teacher-review/current-teacher-evidence.json) · [Research log](../BASELINE_RESEARCH_LOG.md)
+
+### Mục tiêu ứng dụng và ưu tiên đánh giá
+
+Luồng mong muốn là **audio bài hát nhiều nhạc cụ → tên hợp âm và thời điểm giữ/chuyển → hướng dẫn người chơi đánh theo**. Model phải suy ra thay đổi từ audio, không có boundary hoặc chord trước đó do ground truth cung cấp. Baseline bidirectional/crop-context hiện tại chưa chứng minh độ trễ cho nhận diện live/causal. Chưa có bằng chứng ứng dụng full-song đã đủ chất lượng hay hướng dẫn chord hiếm đáng tin cậy.
+
+**Miền chính** là bài hát phối nhiều nhạc cụ. Billboard là proxy development pop-song gần mục tiêu nhất trong nguồn đã admit, nhưng hiện chỉ có chroma/annotation chính thức, chưa có raw audio được admit. Điểm hiện có chứng minh recognition trên feature cung cấp sẵn, chưa xác nhận trọn đường trích feature/căn thời gian của bài hát mới. Billboard cũng chỉ đại diện một phần miền bài hát, không phải mọi thể loại. GuitarSet là miền phụ guitar acoustic; SWD là miền voice/piano và chuyển giao theo composition. Giữ ba bảng điểm riêng. Không dùng riêng điểm GuitarSet tốt hơn, điểm SWD cao hay mean G/S để gọi là chất lượng tổng thể của ứng dụng.
+
+Giữ **Tetrads theo duration trên raw reference** làm metric recognition nghiên cứu chính. Root/MajMin/Triads và support/precision/recall từng quality cho biết chord đơn giản/phức tạp tốt tới đâu, không thay Tetrads sau khi xem kết quả. Với đánh theo bài hát, giữ over/undersegmentation và precision/recall boundary nội bộ khớp một-một trong ±0,1/0,2/0,5 giây đã khai báo. Không phải mọi checkpoint mới đều đã có các điểm tolerance đó. X/đoạn thiếu nhãn khác N/không có chord; không tự điền chord khi thiếu coverage. Bass/inversion/voicing và các extension cao chưa có đầu dự đoán riêng.
+
+B19 vẫn **trượt** tiêu chí cũ: mean G/S tăng 0,72 điểm và SWD giảm. Làm rõ mục tiêu sản phẩm để định hướng việc sau, không đổi một screen đã thất bại thành thành công. Không chọn lại checkpoint/threshold theo Billboard hồi tố.
+
+### Architecture, thuật toán và frontend
+
+| Contract | Họ teacher F | Họ teacher E |
+|---|---|---|
+| Architecture | BTC bidirectional Transformer theo source tác giả; 8 block, width 128, config 4 attention head | TE-DS; 4 encoder + 4 causal decoder layer, 8 head, width 512, inner width 1.024 |
+| Input chroma hiện có | NNLS24 toàn recording: 12 bass + 12 treble; lấy thưa native grid theo timing F | B13: NNLS24 toàn recording lấy theo grid crop E. B16–B19: NNLS24 trích từ crop waveform gốc 25,6 giây |
+| Output | 170 class score/frame: 12 root × 14 quality, N và X | 289 token: 257 time, 13 root (N/X chung special root), 16 quality, SOS/EOS/PAD |
+| Train | Frame CE, bỏ OOV khỏi loss; Adam LR đầu 1e-4; full 2.000 update, batch/microbatch 16/16 | Teacher-forced token CE không PAD, giữ X/EOS; Adam LR đầu 1e-5; 1.800 update, 32/4 |
+| Chọn checkpoint | Earliest strict maximum mean G/S development Tetrads | Earliest strict minimum mean G/S ordinary development token CE |
+| Inference gốc | Argmax từng frame rồi dựng timeline | Sinh greedy time/Root/Quality với grammar tới EOS, dựng timeline không có gold boundary |
+
+Các điều kiện chroma này là **24 chiều, không phải CQT 144 bin**. Rollon, context audio, normalization, timing và label policy vẫn phân biệt từng thí nghiệm; cùng chiều input không phải cùng frontend. Scalar F B13 fit trên train G/S và dùng chung hai nhánh; E không có scalar đó. Source quota, LR milestones, mask và cap update là một phần của từng hệ thống. Không quy toàn bộ chênh lệch F/E cho architecture. Hai baseline hiện tại không có bốn head Gate/Root/Triad/Extension; các thành phần đó được suy từ chord dự đoán khi phân tích. TCN bốn head P1/P2 và oracle-event classifier là lịch sử, không phải cặp BTC/TE-DS hiện tại. Chưa triển khai encoder pretraining pTE-DS hay architecture mới.
+
+Nguồn/config: [BTC provenance](../../../src/acr/vendor/btc/UPSTREAM.md), [E provenance](../../../reports/baselines/ted-source.json), [config B13](../../../configs/baselines/billboard-mixture.json), [config B19](../../../configs/baselines/e-source-loss.json). JSON bằng chứng lưu state hash và member checkpoint chính xác, không âm thầm đổi tên một folder thành “best teacher”.
+
+### Dataset và giới hạn phải đi cùng điểm số
+
+| Corpus | Train / development đã admit | Vai trò và giới hạn |
+|---|---|---|
+| GuitarSet | Player 00–03: 240 recording / player 05: 60 | Excerpt guitar; miền phụ hữu ích, không bao phủ bài hát đa nhạc cụ. Role Stage B hiện tại không chứng minh evaluation nguyên vẹn sau lịch sử sử dụng. |
+| SWD | 19 composition, 38 recording / 5 composition, 10 recording | Voice/piano, hai performance cùng composition ở cùng role. Development fold 0, không phải five-fold benchmark. |
+| Billboard | 367 train / 110 development representative | Nhãn pop-song + chroma bass/treble có sẵn, B13 admit đủ 477 representative. Chưa có raw audio/đường CQT raw-audio khớp cho nghiên cứu này. Chưa chứng nhận hoàn toàn acoustic/work dedup xuyên corpus khi thiếu audio đó. |
+
+B13 train G/S quota 50/50 hoặc G/S/Billboard 25/25/50; toàn pool hợp lệ có thể được lấy mẫu có hoàn lại trong ngân sách update cố định. **Không phải giữ lại 25%/25%/50% dataset.** Việc thêm Billboard phân bổ lại mức tiếp xúc nguồn cũ, chưa cô lập tác dụng thêm data khi giữ nguyên tiếp xúc nguồn cũ. E B13 đã xem mọi crop hợp lệ; F xem 86,93% window Billboard. B16/B19 dùng common train crop 392/260 và CE-development 98/64; recognition vẫn đủ 100/66 crop audio. Crop, window F và recording là các đơn vị khác nhau.
+
+Strict target giữ exact pitch set; backoff E giữ nhãn đã hỗ trợ trước, chỉ rút về base quality phù hợp cho strict-X. Raw reference chi tiết không đổi. Không so B13 strict/whole-record với B19 backoff/crop-first như thể chỉ architecture đổi. JAAH thuộc nghiên cứu feature trước; SECD/isolated-guitar vẫn là kế hoạch auxiliary F. Clip một chord không thay được đánh giá full-song có boundary và accompaniment.
+
+### Bằng chứng chính gần miền bài hát: đối chứng B13
+
+Selected Tetrads theo duration (%), seed 20261119, **cùng contract B13**:
+
+| Họ model / train | Billboard development | GuitarSet development | SWD development |
+|---|---:|---:|---:|
+| F, control G/S | 42,34 | 25,42 | 53,96 |
+| F, +Billboard | 49,80 | 24,96 | 49,16 |
+| E, control G/S | 17,94 | 9,58 | 18,98 |
+| E, +Billboard | 25,13 | 7,01 | 26,07 |
+
+Thêm Billboard tăng **+7,46 điểm F / +7,19 E trên Billboard** trong recipe cố định này, kèm giảm ở một số miền khác. Đây là bằng chứng liên quan trực tiếp tới mục tiêu đã làm rõ, không chứng minh thêm dataset bất kỳ sẽ tốt. **B13 không chọn checkpoint bằng Billboard development**: vẫn giữ rule chọn G/S của F/E. Điểm Billboard đã được xem, không phải untouched test. Giữ cả hai nhánh làm phép so sánh miền bài hát; cặp +Billboard là candidate gần ứng dụng, chưa phải teacher cuối đủ chuẩn.
+
+E B13 vẫn yếu hơn F rõ rệt ở phép so sánh hệ thống này. E yếu hơn vẫn có thể sửa đúng một số thành phần, nhưng cần đo các trường hợp chỉ E đúng và precision/coverage ngay trên output Billboard của cặp này. Accuracy tổng quan cao/thấp không đủ chứng minh hay bác bỏ complementarity. Không chuyển kết quả agreement/calibration CQT B3 cũ sang cặp này.
+
+### Bằng chứng chẩn đoán E: giữ riêng với bảng miền bài hát
+
+| Điều kiện | Tetrads GuitarSet | Tetrads SWD | Ý nghĩa |
+|---|---:|---:|---|
+| B19 backoff pooled-token | 15,95% | 18,24% | Reference chẩn đoán G/S; state selected trùng B16 backoff |
+| B19 source-normalized loss | 18,77% | 16,85% | Joint screen trượt; candidate riêng GuitarSet, không phải mặc định ứng dụng |
+| B17 strict, EOS alpha 0,5 | 12,26% | 21,07% | Candidate decoder frozen, không có weights mới |
+| B17 backoff, EOS alpha 1 | 17,33% | 18,98% | Candidate decoder frozen, mean G/S cao nhất trong grid giới hạn đó; đã tune trên development |
+
+Đây không phải bốn nhánh cùng một architecture ablation. Không cộng gain loss B19 với gain decoder B17 hoặc giả định áp dụng được cho B13/Billboard; chưa chạy các tổ hợp đó. Giữ greedy control gốc và kết quả âm.
+
+Những kết luận có bằng chứng cụ thể:
+
+- **Frontend:** repeat B11/B12 cho F lợi ích chroma trên cả G/S ở ba seed; E tăng nhỏ/không nhất quán từng corpus. Recipe/context/rollon khác, không phải kết quả Billboard hay chứng minh chroma tương đương CQT mọi trường hợp.
+- **Target:** B15/B16 backoff giảm nhiều strict-X GuitarSet nhưng đánh đổi SWD. B16/B19 tái lập cùng một state; notebook lặp lại không phải seed độc lập.
+- **Decoder:** B17 giảm một phần early EOS và lấy lại boundary, nhưng correct stopping/overseg/root/quality vẫn yếu. EOS góp phần, không phải nguyên nhân duy nhất hay bug architecture đã chứng minh.
+- **Fitting:** B18 cho thấy root/quality yếu cả khi cấp prefix đúng, đồng thời có development gap. B19 giúp train/development GuitarSet nhưng hại SWD; chuẩn hóa source chưa chữa chung được E.
+- **Coverage:** E đã xem hết pool hợp lệ. Gộp epoch đổi cả trọng số nguồn và thứ tự/lặp mẫu; “dùng 100% data” chưa chứng minh chữa được E.
+- **Reliability còn mở:** chord hiếm, N/silence và calibration chưa được xác lập. Development G/S hiện không có duration reference N, nên không thể dùng nó để chứng nhận nhận diện im lặng.
+
+Nguồn: [B12 repeat](../FRONTEND_REPEAT_INSTRUCTION.md#imported-gpu-result--7-december-2026), [audit B13](../BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b13-gpu-result--7-december-2026), [B16](../E_TARGET_POLICY_PLAN-VIE.md), [B17](../E_EOS_REVIEW-VIE.md), [lỗi/boundary còn lại](../B17_ERROR_ANALYSIS-VIE.md), [B18](../E_COMPONENT_PROBE_PLAN-VIE.md), [B19](../BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#kết-quả-gpu-b19-đã-kiểm-chứng--8122026). Các đối chứng LR cao, budget dài, augmentation và checkpoint selection vẫn giữ trong report riêng; không rút thành “chưa từng augmentation” hay “thêm epoch sẽ sửa được”.
+
+### Những gì đã chốt và còn mở
+
+**Chốt cho báo cáo hiện tại:** BTC và TE-DS là hai họ đã triển khai; bằng chứng gần miền bài hát hiện tại là B13 chroma; giữ nguyên mọi control/kết quả. GuitarSet là miền phụ cho mục tiêu cả bài hát. B19 vẫn trượt screen cũ. Chưa tuyên bố teacher đủ chuẩn, E pretrained, vượt paper, pipeline pseudo-label calibrated hay student/KD tốt hơn. Không tráo checkpoint giữa bảng để tạo một cặp thắng.
+
+**Chưa chốt:** inference/fusion cuối cùng, corpus weight train cuối, acceptance threshold, tiêu chí teacher trên audio mixed-song mới thực sự chưa dùng, và student policy. Pool hiện tại đã xem nhiều lần. Seed mới/đổi tên stage/xoay fold không tạo evaluation chưa từng tiếp xúc. Cần admit tập audio/annotation full-song mới trước khi tuyên bố end-to-end generalization bài hát mới; lượt này không nói đã lấy được một dataset ngoài cụ thể.
+
+**Việc cụ thể tiếp theo là audit chỉ đọc trên Billboard B13**, chưa phải train B20: dùng 110 representative development đã export, so control G/S và +Billboard riêng F/E. Tính support/recall nhãn, precision theo quality được phát, X/N và segmentation; căn timeline F/E cố định trên interval dự đoán để đếm thành phần chỉ F đúng/chỉ E đúng/cả hai/không ai đúng. Báo component precision/coverage với mask OOV/N/X rõ ràng; không dùng oracle boundary hay gọi đó là confidence calibrated. Nếu xét confidence, cần protocol riêng vì export B13 cố ý không chứa full frame logits; phải replay frozen weights/feature. Giữ điểm G/S làm kiểm transfer, không tune threshold trên một Billboard “untouched test” giả định.
+
+Sau audit mới chọn can thiệp giới hạn nếu nhắm đúng lỗi miền bài hát đã đo. Trước notebook train mới phải nêu domain, input contract, label policy, metric chính, control exposure/compute, rule checkpoint và ngưỡng thành công. Có thể cần review acquisition/admission audio bài hát; lượt này chưa tải dataset mới.
+
+### Cách trình bày với giảng viên
+
+1. Mở bằng sản phẩm: bài hát nhiều nhạc cụ và timeline chord để đánh theo.
+2. Nêu giả thuyết frame/event và interface BTC/TE-DS thật; phân biệt conditional probe với inference chỉ audio.
+3. Trình bày contract dataset/input, Billboard feature-only và giới hạn held-out data.
+4. Đưa đối chứng B13 gần miền bài hát trước; giữ bảng G/S/chẩn đoán E riêng.
+5. Trình bày bài học có control: frontend, target, stopping, loss; kèm screen trượt và chord hiếm còn yếu.
+6. Nêu khoảng trống: E đáng tin cậy và complementarity calibrated trên audio bài hát chưa được chứng minh.
+7. Nêu audit Billboard tiếp theo, train có kiểm soát và student sau đó như đề xuất, không phải kết quả đã làm.
+
+Có thể kết luận: “Đã triển khai và audit hệ thống frame/event dựa tài liệu, đo tác động khác nhau theo domain của data/recipe, và khoanh vùng điểm yếu E. Mục tiêu là accompaniment theo cả bài hát; kết quả pop-song dựa feature hiện có dẫn tới nghiên cứu reliability tập trung, còn teacher end-to-end đủ chuẩn và student gain vẫn cần bằng chứng.”
+
+[Đối chiếu literature](LITERATURE_COMPARISON.md) giữ setting công bố và khác biệt protocol. Điểm paper và development project phải ở hai panel riêng; cùng tên model/metric chưa đủ để tuyên bố hơn paper.
+
+---
+
+## Snapshot thuyết trình lịch sử — 4–5/12/2026
+
+Giữ nguyên báo cáo gốc bên dưới để truy xuất. Các từ CQT/hiện tại/cuối/bước tiếp theo ở đó áp dụng cho snapshot cũ, không thay quyết định miền bài hát đã cập nhật ở trên.
+
 Protocol ngày 4/12/2026; **kết quả teacher cuối đã kiểm chứng ngày 5/12/2026**. [Bản tiếng Anh](TEACHER_F_E_REPORT.md). [Đối chiếu bài báo và khả năng so sánh](LITERATURE_COMPARISON.md).
 
 Chốt architecture, thuật toán, dữ liệu, định nghĩa metric và kết quả của phiên bản teacher để thuyết trình. **Đối chứng E cuối đã hoàn tất: CE và Tetrads chọn cùng checkpoint tại update 1.800, không tăng điểm.** Phần teacher của bản báo cáo này đã được chốt; sau buổi báo cáo mới bắt đầu student supervision, KD hoặc selective supervision. Chốt phiên bản nghiên cứu không có nghĩa teacher đã tối ưu hoặc đủ tin cậy để sinh nhãn chord hiếm.

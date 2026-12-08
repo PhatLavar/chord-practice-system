@@ -347,3 +347,8 @@ The planned diagnostic is complete. Next proposed stage is one bounded fitting/o
 ## B19 result decision — 8 December 2026
 
 [Audited result](BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b19-gpu-result--8-december-2026): Tetrads source_mean minus pooled is +2.82 points GuitarSet / −1.39 SWD, equal-corpus mean +0.72. Both prespecified requirements fail (at least +1 mean point, no source regression). Keep pooled E as common reference, source_mean as a GuitarSet-only candidate, without teacher promotion or automatic new runs. Consolidate teacher evidence and declare the primary application/corpus objective before any next training condition.
+
+
+## Application-domain decision — 8 December 2026
+
+The user confirmed **mixed-instrument song audio → timed chord timeline for accompaniment**, not isolated-guitar recognition. See the [current teacher decision](teacher-review/TEACHER_F_E_REPORT.md#current-decision-for-song-to-chord-accompaniment--8-december-2026) and [Vietnamese report](teacher-review/TEACHER_F_E_REPORT-VIE.md#quyết-định-hiện-tại-cho-phân-tích-hợp-âm-cả-bài-hát--8122026). Billboard is the current feature-based pop-song development proxy; GuitarSet/SWD are auxiliary/transfer domains. No raw Billboard audio or untouched song benchmark is claimed. B13 +Billboard F/E are song-domain candidates alongside their matched controls; B19 remains a failed joint screen and its GuitarSet-specific candidate is not the application default. Next work is read-only Billboard reliability/complementarity analysis, before any new training notebook or student. Historical milestones/splits/criteria remain unchanged.

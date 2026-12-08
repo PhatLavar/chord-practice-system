@@ -1,0 +1,459 @@
+{
+  "date": "2026-12-08",
+  "status": "consolidated existing evidence; no new training or final teacher qualification",
+  "application_goal": "Full mixed-instrument song audio -> timestamped chord timeline for play-along accompaniment, not isolated guitar recognition.",
+  "primary_domain": "Mixed-instrument songs; Billboard is the currently admitted target-domain development proxy using official features only, not an untouched audio test.",
+  "primary_metric": "Per-corpus duration-weighted raw-reference free-running Tetrads, with separate Root/MajMin/Triads and timing diagnostics.",
+  "historical_b19_gate_unchanged": true,
+  "b19_screen_pass": false,
+  "reference_policy": "Keep all historical matched controls. Use B13 control and +Billboard F/E as the song-domain comparison; B19 pooled remains the G/S diagnostic reference. No source_mean or EOS variant is combined or universally promoted.",
+  "variants": [
+    {
+      "id": "B13/btc/control",
+      "role": "matched two-source reference",
+      "architecture": "BTC",
+      "feature_contract": "whole-record NNLS24 rollon1; F decimated native grid / E sampled 0.1s",
+      "label_policy": "strict exact pitch set; F ignores OOV / E learns X",
+      "train_sources": [
+        "guitarset",
+        "swd"
+      ],
+      "source_draw_proportions": [
+        0.5,
+        0.5
+      ],
+      "seed": 20261119,
+      "budget_updates": 2000,
+      "selection": "equal-G/S Tetrads maximum",
+      "selected_update": 1600,
+      "state_sha256": "d93b715f1542a2c1afcc3fc74405be795ff49c0dbd1320ed08f311a38c49966b",
+      "checkpoint_archive": "runs/imports/b5-billboard-fe-seed20261119-results-checkpoints.zip",
+      "checkpoint_member": "b5-billboard-fe-seed20261119/full/control/btc/train/best.pt",
+      "checkpoint_archive_sha256": "f97e1e584946350319ca236898ab56265ffbba60f5d71e89c4f53d3b10bcf4d4",
+      "selected_metrics": {
+        "guitarset": {
+          "root": 0.45775411255748677,
+          "majmin": 0.4950290760871506,
+          "triads": 0.3175100283364752,
+          "tetrads": 0.254222183259626
+        },
+        "swd": {
+          "root": 0.711953530424847,
+          "majmin": 0.696073701370246,
+          "triads": 0.6250851060805799,
+          "tetrads": 0.5396411229587031
+        },
+        "billboard": {
+          "root": 0.6351769985205176,
+          "majmin": 0.5969578143516219,
+          "triads": 0.5405873241182819,
+          "tetrads": 0.42337406740673605
+        }
+      },
+      "source_report": "reports/baselines/billboard-mixture/result-verification.json"
+    },
+    {
+      "id": "B13/btc/billboard",
+      "role": "song-domain candidate",
+      "architecture": "BTC",
+      "feature_contract": "whole-record NNLS24 rollon1; F decimated native grid / E sampled 0.1s",
+      "label_policy": "strict exact pitch set; F ignores OOV / E learns X",
+      "train_sources": [
+        "guitarset",
+        "swd",
+        "billboard"
+      ],
+      "source_draw_proportions": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "seed": 20261119,
+      "budget_updates": 2000,
+      "selection": "equal-G/S Tetrads maximum",
+      "selected_update": 2000,
+      "state_sha256": "99eb953d49ff989c9f9ab7739729a309423f4253b1cf8e80f89e59d22cba5570",
+      "checkpoint_archive": "runs/imports/b5-billboard-fe-seed20261119-results-checkpoints.zip",
+      "checkpoint_member": "b5-billboard-fe-seed20261119/full/billboard/btc/train/best.pt",
+      "checkpoint_archive_sha256": "f97e1e584946350319ca236898ab56265ffbba60f5d71e89c4f53d3b10bcf4d4",
+      "selected_metrics": {
+        "guitarset": {
+          "root": 0.45714777624803754,
+          "majmin": 0.4827704843759153,
+          "triads": 0.30964740775595323,
+          "tetrads": 0.24958214244828844
+        },
+        "swd": {
+          "root": 0.6984920315116948,
+          "majmin": 0.6744750944497017,
+          "triads": 0.605689218157298,
+          "tetrads": 0.4915993030196357
+        },
+        "billboard": {
+          "root": 0.7066573906976229,
+          "majmin": 0.698562334030505,
+          "triads": 0.6325573879314791,
+          "tetrads": 0.49800845939143645
+        }
+      },
+      "source_report": "reports/baselines/billboard-mixture/result-verification.json"
+    },
+    {
+      "id": "B13/ted/control",
+      "role": "matched two-source reference",
+      "architecture": "TE-DS unknown289",
+      "feature_contract": "whole-record NNLS24 rollon1; F decimated native grid / E sampled 0.1s",
+      "label_policy": "strict exact pitch set; F ignores OOV / E learns X",
+      "train_sources": [
+        "guitarset",
+        "swd"
+      ],
+      "source_draw_proportions": [
+        0.5,
+        0.5
+      ],
+      "seed": 20261119,
+      "budget_updates": 1800,
+      "selection": "equal-G/S token CE minimum",
+      "selected_update": 1800,
+      "state_sha256": "734692ef4ba3764e62e58d7a6c2703566692f0f4da824d7066fccced34da1775",
+      "checkpoint_archive": "runs/imports/b5-billboard-fe-seed20261119-results-checkpoints.zip",
+      "checkpoint_member": "b5-billboard-fe-seed20261119/full/control/ted/train/best.pt",
+      "checkpoint_archive_sha256": "f97e1e584946350319ca236898ab56265ffbba60f5d71e89c4f53d3b10bcf4d4",
+      "selected_metrics": {
+        "guitarset": {
+          "root": 0.13493988001884008,
+          "majmin": 0.1803839013506574,
+          "triads": 0.115697643625297,
+          "tetrads": 0.09575261203766378
+        },
+        "swd": {
+          "root": 0.3493997981168955,
+          "majmin": 0.2573641425653448,
+          "triads": 0.23111703838273,
+          "tetrads": 0.18977274368065195
+        },
+        "billboard": {
+          "root": 0.2910160293677663,
+          "majmin": 0.2472785790735164,
+          "triads": 0.22391400802798048,
+          "tetrads": 0.17936387123694378
+        }
+      },
+      "source_report": "reports/baselines/billboard-mixture/result-verification.json"
+    },
+    {
+      "id": "B13/ted/billboard",
+      "role": "song-domain candidate",
+      "architecture": "TE-DS unknown289",
+      "feature_contract": "whole-record NNLS24 rollon1; F decimated native grid / E sampled 0.1s",
+      "label_policy": "strict exact pitch set; F ignores OOV / E learns X",
+      "train_sources": [
+        "guitarset",
+        "swd",
+        "billboard"
+      ],
+      "source_draw_proportions": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "seed": 20261119,
+      "budget_updates": 1800,
+      "selection": "equal-G/S token CE minimum",
+      "selected_update": 1800,
+      "state_sha256": "de872985864ef1f4620697dafa379fb5874921adb6346a384bbcc367489ddb29",
+      "checkpoint_archive": "runs/imports/b5-billboard-fe-seed20261119-results-checkpoints.zip",
+      "checkpoint_member": "b5-billboard-fe-seed20261119/full/billboard/ted/train/best.pt",
+      "checkpoint_archive_sha256": "f97e1e584946350319ca236898ab56265ffbba60f5d71e89c4f53d3b10bcf4d4",
+      "selected_metrics": {
+        "guitarset": {
+          "root": 0.0801854700934819,
+          "majmin": 0.11454295042461973,
+          "triads": 0.07346747330991474,
+          "tetrads": 0.07010935912192245
+        },
+        "swd": {
+          "root": 0.42044663683487193,
+          "majmin": 0.33093584489322675,
+          "triads": 0.2971855815034121,
+          "tetrads": 0.26072953570823826
+        },
+        "billboard": {
+          "root": 0.37518526692539145,
+          "majmin": 0.3402916592990283,
+          "triads": 0.3081385764089342,
+          "tetrads": 0.251279901514212
+        }
+      },
+      "source_report": "reports/baselines/billboard-mixture/result-verification.json"
+    },
+    {
+      "id": "B19/ted/pooled_tokens",
+      "role": "G/S diagnostic reference",
+      "architecture": "TE-DS unknown289",
+      "feature_contract": "crop-first original waveform -> NNLS24 rollon1; 257x24",
+      "label_policy": "exact-first/base-quality backoff; common target eligibility",
+      "train_sources": [
+        "guitarset",
+        "swd"
+      ],
+      "source_draw_proportions": [
+        0.5,
+        0.5
+      ],
+      "training_loss": "pooled-token CE",
+      "seed": 20261119,
+      "budget_updates": 1800,
+      "selection": "equal-G/S ordinary validation token CE minimum",
+      "selected_update": 1800,
+      "state_sha256": "d9daf205bb776461113fe1e66a09bc85d57e4acfdc40f5dcc2b837d7155cf53f",
+      "checkpoint_archive": "runs/imports/b19-e-source-loss-seed20261119-results-checkpoints.zip",
+      "checkpoint_member": "b19-e-source-loss-seed20261119/full/pooled_tokens/train/best.pt",
+      "checkpoint_archive_sha256": "2599e19694e4f84c034d7c64db6d5a10f36997db4c271effad41497e64f758e4",
+      "selected_metrics": {
+        "guitarset": {
+          "root": 0.29843217164489305,
+          "majmin": 0.34272946763530604,
+          "triads": 0.2198255582091771,
+          "tetrads": 0.15952274865745344
+        },
+        "swd": {
+          "root": 0.32212273915206463,
+          "majmin": 0.25403437871547124,
+          "triads": 0.22812685819746478,
+          "tetrads": 0.18237027566626024
+        }
+      },
+      "source_report": "reports/baselines/e-augmentation/b19-result.json"
+    },
+    {
+      "id": "B19/ted/source_mean",
+      "role": "failed joint screen; GuitarSet-specific candidate only",
+      "architecture": "TE-DS unknown289",
+      "feature_contract": "crop-first original waveform -> NNLS24 rollon1; 257x24",
+      "label_policy": "exact-first/base-quality backoff; common target eligibility",
+      "train_sources": [
+        "guitarset",
+        "swd"
+      ],
+      "source_draw_proportions": [
+        0.5,
+        0.5
+      ],
+      "training_loss": "equal-source token-mean CE",
+      "seed": 20261119,
+      "budget_updates": 1800,
+      "selection": "equal-G/S ordinary validation token CE minimum",
+      "selected_update": 1800,
+      "state_sha256": "6c197ba3c0c1273313588fae09adf985cac77c2121ff134aeae51c3d33620e8e",
+      "checkpoint_archive": "runs/imports/b19-e-source-loss-seed20261119-results-checkpoints.zip",
+      "checkpoint_member": "b19-e-source-loss-seed20261119/full/source_mean/train/best.pt",
+      "checkpoint_archive_sha256": "2599e19694e4f84c034d7c64db6d5a10f36997db4c271effad41497e64f758e4",
+      "selected_metrics": {
+        "guitarset": {
+          "root": 0.31790255512852944,
+          "majmin": 0.37432119417697685,
+          "triads": 0.24008838815995387,
+          "tetrads": 0.18769143571102298
+        },
+        "swd": {
+          "root": 0.29737013783969324,
+          "majmin": 0.2181337360622781,
+          "triads": 0.19588751776978247,
+          "tetrads": 0.1685133238911197
+        }
+      },
+      "source_report": "reports/baselines/e-augmentation/b19-result.json"
+    },
+    {
+      "id": "B17/ted/strict/alpha0.5",
+      "role": "development decoder candidate, not a newly trained checkpoint",
+      "architecture": "TE-DS unknown289",
+      "feature_contract": "B16 crop-first NNLS24",
+      "label_policy": "strict",
+      "eos_penalty": 0.5,
+      "seed": 20261119,
+      "new_training_updates": 0,
+      "training_origin": "B16 selected state",
+      "checkpoint_sha256": "b8a59166de923617cf2e3502b0cb77b7c6790095607c17b4e33ef4ff6edaddef",
+      "selected_metrics": {
+        "guitarset": {
+          "root": 0.1820400918567499,
+          "majmin": 0.23236874613456077,
+          "triads": 0.14904055283554016,
+          "tetrads": 0.12262884152134924
+        },
+        "swd": {
+          "root": 0.35255852050399894,
+          "majmin": 0.2756360389784086,
+          "triads": 0.24752548807012617,
+          "tetrads": 0.21074784695212964
+        }
+      },
+      "source_report": "reports/baselines/e-augmentation/b17-result.json",
+      "state_sha256": "43013fd9fed02b85ed6edb8d7144c355413619e70af07e1cc69f3e7bedcd7505",
+      "selected_update": 1800,
+      "checkpoint_archive": "runs/imports/b16-e-target-policy-full-prefix-seed20261119-results-checkpoints.zip",
+      "checkpoint_member": "b16-e-target-policy-full-prefix-seed20261119/full/strict/train/best.pt",
+      "checkpoint_archive_sha256": "29b6203795fee8b7d431fbbcabf232abaeb64585713829faf8a46ecd96d339a7"
+    },
+    {
+      "id": "B17/ted/backoff/alpha1.0",
+      "role": "development decoder candidate, not a newly trained checkpoint",
+      "architecture": "TE-DS unknown289",
+      "feature_contract": "B16 crop-first NNLS24",
+      "label_policy": "backoff",
+      "eos_penalty": 1.0,
+      "seed": 20261119,
+      "new_training_updates": 0,
+      "training_origin": "B16 selected state",
+      "checkpoint_sha256": "f0350ecee866c76ac6a460a5df66197a8b4230586aecf9471a17363cccac8b93",
+      "selected_metrics": {
+        "guitarset": {
+          "root": 0.3059762789645505,
+          "majmin": 0.3511155911868329,
+          "triads": 0.22520439039318743,
+          "tetrads": 0.17329411907833492
+        },
+        "swd": {
+          "root": 0.3388559344838132,
+          "majmin": 0.261279757754564,
+          "triads": 0.23463332226345354,
+          "tetrads": 0.1897643428232395
+        }
+      },
+      "source_report": "reports/baselines/e-augmentation/b17-result.json",
+      "state_sha256": "d9daf205bb776461113fe1e66a09bc85d57e4acfdc40f5dcc2b837d7155cf53f",
+      "selected_update": 1800,
+      "checkpoint_archive": "runs/imports/b16-e-target-policy-full-prefix-seed20261119-results-checkpoints.zip",
+      "checkpoint_member": "b16-e-target-policy-full-prefix-seed20261119/full/backoff/train/best.pt",
+      "checkpoint_archive_sha256": "29b6203795fee8b7d431fbbcabf232abaeb64585713829faf8a46ecd96d339a7"
+    }
+  ],
+  "frontend_selected_three_seed_rows": [
+    {
+      "seed": 20261119,
+      "stage": "selected",
+      "family": "btc",
+      "corpus": "guitarset",
+      "cqt": 23.442987655491386,
+      "chroma": 26.116530393236957,
+      "delta_points": 2.6735427377455707
+    },
+    {
+      "seed": 20261120,
+      "stage": "selected",
+      "family": "btc",
+      "corpus": "guitarset",
+      "cqt": 22.066836247988284,
+      "chroma": 25.44933420848859,
+      "delta_points": 3.382497960500306
+    },
+    {
+      "seed": 20261121,
+      "stage": "selected",
+      "family": "btc",
+      "corpus": "guitarset",
+      "cqt": 23.518298215434378,
+      "chroma": 25.566230605162655,
+      "delta_points": 2.0479323897282775
+    },
+    {
+      "seed": 20261119,
+      "stage": "selected",
+      "family": "btc",
+      "corpus": "swd",
+      "cqt": 48.5755864957967,
+      "chroma": 53.05729224322291,
+      "delta_points": 4.481705747426211
+    },
+    {
+      "seed": 20261120,
+      "stage": "selected",
+      "family": "btc",
+      "corpus": "swd",
+      "cqt": 45.40615301549214,
+      "chroma": 53.39332070579454,
+      "delta_points": 7.9871676903024
+    },
+    {
+      "seed": 20261121,
+      "stage": "selected",
+      "family": "btc",
+      "corpus": "swd",
+      "cqt": 46.923024081145265,
+      "chroma": 53.54646133571006,
+      "delta_points": 6.623437254564799
+    },
+    {
+      "seed": 20261119,
+      "stage": "selected",
+      "family": "ted",
+      "corpus": "guitarset",
+      "cqt": 8.325941104039197,
+      "chroma": 10.916140761346245,
+      "delta_points": 2.590199657307048
+    },
+    {
+      "seed": 20261120,
+      "stage": "selected",
+      "family": "ted",
+      "corpus": "guitarset",
+      "cqt": 8.458814211534575,
+      "chroma": 8.361555727456036,
+      "delta_points": -0.0972584840785391
+    },
+    {
+      "seed": 20261121,
+      "stage": "selected",
+      "family": "ted",
+      "corpus": "guitarset",
+      "cqt": 9.257123035755562,
+      "chroma": 11.686233065038914,
+      "delta_points": 2.4291100292833523
+    },
+    {
+      "seed": 20261119,
+      "stage": "selected",
+      "family": "ted",
+      "corpus": "swd",
+      "cqt": 16.45596703713572,
+      "chroma": 18.69839215464929,
+      "delta_points": 2.2424251175135694
+    },
+    {
+      "seed": 20261120,
+      "stage": "selected",
+      "family": "ted",
+      "corpus": "swd",
+      "cqt": 16.02573812689758,
+      "chroma": 17.538522525455257,
+      "delta_points": 1.5127843985576774
+    },
+    {
+      "seed": 20261121,
+      "stage": "selected",
+      "family": "ted",
+      "corpus": "swd",
+      "cqt": 15.951968097743983,
+      "chroma": 15.173891185269095,
+      "delta_points": -0.7780769124748872
+    }
+  ],
+  "source_report_sha256": {
+    "reports/baselines/billboard-mixture/result-verification.json": "5f1da747177079f39136a687babb52e4dd12439bf15ac4835e32282f08d124a3",
+    "reports/baselines/e-augmentation/b19-result.json": "cede5b1400cdd56960b816fd397a28ef931a6ae3472cbf7cdb59b949a37e0cb8",
+    "reports/baselines/e-augmentation/b17-result.json": "b923571238eb03c2edc2a66ff12168ca047afc62e1b3bbbd9a65024ebd4c247b",
+    "reports/baselines/frontend-comparison/repeat-comparison.json": "95ebedf543790046b363e2ca42a491ecbef167324b3dfe07644776ab07944471",
+    "reports/baselines/e-augmentation/b16-result.json": "d095135da41ffd329ba709f370e3633e6d5bd209e4e9358e0557fb7f8fa2152a"
+  },
+  "next_step": "Read-only B13 Billboard error and F/E complementarity analysis, retaining original boundaries and raw references, before new training.",
+  "limitations": [
+    "Repeated development use; no independent benchmark or significance claim.",
+    "No Billboard audio is admitted; its current scores use supplied features. Raw-audio full-song alignment/generalization remains unverified.",
+    "F/E input context, label treatment, selection, budgets and capacities differ; these are full-system comparisons.",
+    "Old CQT B3 confidence/coverage evidence cannot be transferred to current chroma/Billboard checkpoints.",
+    "No current proof of rare-chord reliability, N/silence robustness, calibrated pseudo labels or student/KD improvement."
+  ]
+}

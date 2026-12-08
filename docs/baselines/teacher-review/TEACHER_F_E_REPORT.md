@@ -1,5 +1,116 @@
 # Teacher F/E: implementation and evidence for the supervisor review
 
+
+## Current decision for song-to-chord accompaniment — 8 December 2026
+
+**Application confirmed by the user:** analyze a complete song recording containing multiple instruments and produce a timestamped chord timeline so a player can accompany it. The target is the song's harmony, not recognition of isolated guitar sounds. GuitarSet performance alone cannot select the application model. This section supersedes the current-status/next-step framing of the archived 4–5 December report below; it does not erase those experiments or change their success criteria.
+
+[Tiếng Việt](TEACHER_F_E_REPORT-VIE.md) · [Machine-readable evidence and checkpoint identities](../../../reports/baselines/teacher-review/current-teacher-evidence.json) · [Research log](../BASELINE_RESEARCH_LOG.md)
+
+### Product goal and evaluation priority
+
+The intended interface is **mixed-instrument song audio → time-aligned chord names/holds/changes → play-along guidance**. Models must infer changes from audio; reference event boundaries and previous gold chords are unavailable at use time. Current offline, bidirectional/crop-context baselines do not establish a live/causal latency guarantee. We have not yet demonstrated a qualified full-song application or reliable rare-chord playback guidance.
+
+The primary **domain** is mixed-instrument songs. Billboard is the closest currently admitted pop-song development proxy, but its available inputs are official chroma/annotations, not admitted raw audio. Its existing scores therefore validate recognition on supplied features, not the complete audio-extraction/alignment path for new songs. It covers part of the desired song domain, not all genres. GuitarSet remains an acoustic-guitar auxiliary domain; SWD remains a voice/piano/composition-transfer domain. Preserve all three separate scoreboards. Do not promote GuitarSet-only gains, a large SWD score or an equal-G/S average as the application's overall quality.
+
+Keep raw-reference duration-weighted **Tetrads** as the primary research recognition metric. Root/MajMin/Triads and per-quality support/precision/recall expose simpler/complex chord behavior; they cannot replace Tetrads after looking at results. For play-along timing, retain over/undersegmentation and one-to-one internal-boundary precision/recall at declared ±0.1/0.2/0.5-s tolerances. Not every newer checkpoint has those tolerance scores yet. Unknown X/gaps and no-chord N remain distinct; do not invent a chord where input/reference coverage is missing. Bass/inversion/voicing and higher extensions are not separately modeled by the current baselines.
+
+The old B19 screen remains **failed** (+0.72 equal-G/S points with SWD regression). Clarifying the application domain is a forward-looking design decision, not permission to turn that failed criterion into a pass. No new Billboard-selected checkpoint or threshold is retrospectively chosen here.
+
+### Architecture, algorithm and frontend ledger
+
+| Contract | F reference family | E reference family |
+|---|---|---|
+| Architecture | Author-family BTC bidirectional Transformer; 8 blocks, width 128, configured 4 attention heads | Author-family TE-DS; 4 encoder + 4 causal decoder layers, 8 heads, width 512, inner width 1,024 |
+| Current chroma input | Whole-record NNLS24, bass 12 + treble 12; native-grid decimation to F timing | B13: whole-record NNLS24 sampled onto E crop grids. B16–B19: NNLS24 extracted from original 25.6-s waveform crops |
+| Prediction | 170 categorical frame scores: 12 roots × 14 qualities, N and X | 289 tokens: 257 time bins, 13 roots (shared N/X special root), 16 qualities, SOS/EOS/PAD |
+| Training | Frame CE, OOV ignored; Adam initial LR 1e-4; full runs 2,000 updates, batch/microbatch 16/16 | Teacher-forced non-PAD token CE, X/EOS retained; Adam initial LR 1e-5; 1,800 updates, 32/4 |
+| Selection | Earliest strict maximum equal-G/S development Tetrads | Earliest strict minimum equal-G/S ordinary development token CE |
+| Baseline inference | Frame argmax and timeline construction | Greedy grammar-constrained time/Root/Quality triples until EOS; full timeline reconstruction without gold boundaries |
+
+The chroma conditions use **24 channels, not 144-bin CQT**. Rollon, audio context, normalization, timing and label semantics still distinguish experiments: equal input width is not an identical frontend. F's B13 scalar is fitted on G/S train and shared across arms; E has no such scalar. Their source quotas, learning-rate milestones, masks and fixed-update caps are part of each complete system. Family comparisons are not architecture-only ablations. Current baselines do not have Gate/Root/Triad/Extension classifier heads; those factors are derived from predicted chord labels for analysis. The old P1/P2 four-head TCN and oracle-event classifiers are historical experiments, not the current BTC/TE-DS pair. No pTE-DS encoder pretraining or new architecture is claimed.
+
+Source/config anchors: [BTC provenance](../../../src/acr/vendor/btc/UPSTREAM.md), [E provenance](../../../reports/baselines/ted-source.json), [B13 config](../../../configs/baselines/billboard-mixture.json), [B19 config](../../../configs/baselines/e-source-loss.json). The evidence JSON records exact selected-state hashes and archive member names, rather than silently naming a folder “best teacher.”
+
+### Datasets and limits that must accompany the scores
+
+| Corpus | Current admitted training / development | Role and limitation |
+|---|---|---|
+| GuitarSet | Players 00–03: 240 recordings / player 05: 60 | Guitar excerpts; useful auxiliary domain, not complete multi-instrument song coverage. Current Stage B roles do not certify pristine evaluation after historical exposure. |
+| SWD | 19 compositions, 38 recordings / 5 compositions, 10 recordings | Voice/piano; paired performances grouped by composition. Fold 0 development, not a five-fold benchmark. |
+| Billboard | 367 train / 110 development representatives | Pop-song labels + supplied bass/treble chroma; B13 admitted all 477 representatives. Raw audio and a matched raw-audio CQT route are not available in this study. Full cross-corpus acoustic/work deduplication remains uncertified without that audio. |
+
+B13 trains either G/S 50/50 source draws or G/S/Billboard 25/25/50, using all eligible pools with replacement at a fixed update budget. It is **not** 25%/25%/50% dataset retention. It reallocates old-source exposure; it does not isolate extra data at unchanged old-source exposure. E B13 sees every eligible crop; F sees 86.93% of Billboard windows. B16/B19 uses the paired common 392/260 train crops and 98/64 CE-development crops; free-running recognition still includes all 100/66 development audio crops. These are different units from recordings and from F windows.
+
+Strict targets preserve exact pitch-set semantics; E backoff first preserves supported chords, then reduces supported base quality only for strict-X chords. Detailed raw references remain unchanged. B13 strict whole-record features cannot be compared with B19 backoff crop-first features as if only the architecture changed. JAAH belongs to historical feature studies; SECD/isolated-guitar remain future F auxiliary plans. Single-chord clips cannot substitute for a labeled full-song evaluation of boundary prediction and accompaniment.
+
+### Main song-domain evidence: matched B13 controls
+
+Selected duration-weighted Tetrads (%), seed 20261119, within the **same B13 contract**:
+
+| Family / training arm | Billboard development | GuitarSet development | SWD development |
+|---|---:|---:|---:|
+| F, G/S control | 42.34 | 25.42 | 53.96 |
+| F, +Billboard | 49.80 | 24.96 | 49.16 |
+| E, G/S control | 17.94 | 9.58 | 18.98 |
+| E, +Billboard | 25.13 | 7.01 | 26.07 |
+
+Adding Billboard gains **+7.46 F / +7.19 E points on Billboard** in this fixed-budget recipe, with domain-specific regressions elsewhere. This is directly relevant to the clarified application; it is not proof that arbitrary extra datasets help. **Billboard development did not select B13 checkpoints**: F/E retained their G/S selection rules. Its scores have already been inspected and are not an untouched test. Keep both arms as the matched song-domain comparison, with +Billboard F/E as application-domain candidates, not qualified final teachers.
+
+E is still substantially weaker than F in that B13 system comparison. A weaker E could provide some useful component corrections, but its usefulness requires measured E-only correct cases and precision/coverage on these exact Billboard outputs. Higher/lower overall accuracy alone neither proves nor disproves selective complementarity. The older CQT B3 agreement/calibration results cannot be transferred to this pair.
+
+### E diagnostic evidence: separate from the song-domain table
+
+| Experiment / condition | GuitarSet Tetrads | SWD Tetrads | Interpretation |
+|---|---:|---:|---|
+| B19 pooled-token backoff | 15.95% | 18.24% | Common G/S diagnostic reference; selected state exactly repeats B16 backoff |
+| B19 source-normalized loss | 18.77% | 16.85% | Failed joint screen; GuitarSet-specific candidate, not the application's default |
+| B17 strict, EOS alpha 0.5 | 12.26% | 21.07% | Frozen decoder candidate; no new weights |
+| B17 backoff, EOS alpha 1 | 17.33% | 18.98% | Frozen decoder candidate; highest equal-G/S mean in that bounded grid, development-tuned |
+
+These are not four arms of one architecture experiment. Do not add the B19 loss gain to a B17 decoder gain or assume it transfers to B13/Billboard: those combinations have not run. Retain the unchanged greedy controls and all negative outcomes.
+
+The audited trail supports several specific findings:
+
+- **Frontend:** B11/B12 matched repeats favor chroma for F on both G/S corpora in all three seeds; E gains are small/inconsistent by corpus. This was a different frontend/context/rollon recipe, not a Billboard result or a proof of universal chroma–CQT equivalence.
+- **Targets:** B15/B16 backoff removes much GuitarSet strict-X behavior but trades against SWD recognition. B16/B19 reproduce one selected state; repeated notebooks are not independent seed evidence.
+- **Decoder:** B17 reduces some early EOS and recovers boundaries, but correct stopping, oversegmentation and root/quality errors remain. EOS is a contributing mechanism, not the sole cause or a demonstrated architecture defect.
+- **Fitting:** B18 finds weak root/quality classification even with correct prefixes, plus development gaps. B19 improves GuitarSet training and development while worsening SWD; source normalization is not a universal cure.
+- **Coverage:** E has already seen all eligible pools. Pooled epochs would change source weighting as well as order/replacement; “use 100% data” is not evidence that coverage fixes E.
+- **Unresolved reliability:** rare-quality recognition, N/silence robustness and confidence calibration remain unestablished. Current G/S development has zero N-reference duration; predicted-N behavior there cannot qualify silence detection.
+
+Evidence: [B12 repeat](../FRONTEND_REPEAT_INSTRUCTION.md#imported-gpu-result--7-december-2026), [B13 audit](../BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b13-gpu-result--7-december-2026), [B16](../E_TARGET_POLICY_PLAN.md), [B17](../E_EOS_REVIEW.md#verified-b17-result--8-december-2026), [remaining boundary/errors](../B17_ERROR_ANALYSIS.md), [B18](../E_COMPONENT_PROBE_PLAN.md), [B19](../BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b19-gpu-result--8-december-2026). Earlier higher-LR, longer-budget, augmentation and checkpoint-selection controls remain in their reports; their conditions must not be collapsed into “we never tried augmentation” or “more epochs will fix it.”
+
+### Decisions that are fixed, and questions that remain open
+
+**Fixed for current reporting:** BTC and TE-DS are the implemented research families; current song-domain evidence is chroma-based B13; all controls/results remain immutable. GuitarSet is auxiliary to the full-song goal. B19 fails its original joint screen. No final teacher qualification, pretrained E, paper superiority, calibrated pseudo-label pipeline or student/KD benefit is claimed. No checkpoint is substituted across tables to manufacture a winning pair.
+
+**Not fixed:** the final inference/fusion algorithm, final training corpus weights, acceptance thresholds, teacher qualification criteria on genuinely new mixed-song audio, and student supervision policy. The existing data pool has been examined repeatedly. A new seed, renamed phase or fold rotation does not create untouched evaluation. An admitted new full-song audio/annotation evaluation set is needed before a credible end-to-end new-song generalization claim; this review does not assert that a named external dataset has been obtained.
+
+**Next concrete work is a read-only B13 Billboard teacher audit**, not B20 training: use the already exported 110 Billboard development representatives and compare G/S control versus +Billboard separately for F and E. Recount quality support/recall and predicted-quality precision, X/N and segmentation; align the fixed F/E timelines on predicted intervals to count F-only/E-only/both/neither correct components. Report overlap-based component precision/coverage with explicit OOV/N/X masks, not oracle-boundary accuracy or calibrated confidence. Prespecify any confidence analysis separately because full frame logits were intentionally omitted from the B13 export and require a frozen-weight feature replay. Preserve the G/S scores as transfer checks and do not tune new thresholds using a supposed untouched Billboard test.
+
+After that analysis, choose a bounded intervention only if it targets a measured song-domain weakness. Before a new training notebook, state the target domain, input contract, label policy, primary metric, source exposure/compute control, checkpoint rule and success threshold. A raw-audio song acquisition/admission review may be necessary; no new dataset is downloaded here.
+
+### Presentation narrative for the current state
+
+1. Start with the product: a complete mixed-instrument song and a timed chord timeline for accompaniment.
+2. Explain the frame/event hypothesis and actual BTC/TE-DS interfaces; distinguish conditional probes from audio-only inference.
+3. Show the corpus/input contracts, including feature-only Billboard and the held-out-data limitation.
+4. Present matched B13 song-domain controls first; keep the G/S and E diagnostic tables separate.
+5. Show controlled lessons: frontend, target policy, stopping and loss effects, including failed screens and sparse chord failures.
+6. State the present gap: reliable event predictions and calibrated useful complementarity on song audio are not yet demonstrated.
+7. Present the next read-only Billboard audit and later explicitly controlled training/student work as proposals, not completed results.
+
+A defensible closing: “We implemented and audited literature-based frame/event systems, showed that source composition and recipe choices have measurable domain-specific effects, and localized event-model weaknesses. The target is full-song accompaniment; current feature-based pop-song results motivate a focused reliability study, while qualified end-to-end teachers and student gains remain future evidence.”
+
+The [literature comparison](LITERATURE_COMPARISON.md) retains published settings and protocol differences. Published scores and project development percentages must stay in separate panels; a shared model name or metric label is insufficient for a superiority claim.
+
+---
+
+## Archived supervisor-review snapshot — 4–5 December 2026
+
+The original report below is retained for provenance. Its CQT/current/final/next-step wording applies to that earlier snapshot, not the updated song-domain decisions above.
+
 Protocol snapshot: 4 December 2026; **final teacher result verified 5 December 2026**. [Vietnamese version](TEACHER_F_E_REPORT-VIE.md).
 
 This report closes the planned teacher-stage snapshot for the upcoming presentation. The chosen architecture families, implemented algorithms, admitted datasets and evaluation definitions are fixed for this report. Their accuracy and suitability for subsequent supervision remain research findings, not a claim of final teacher qualification. **The last bounded E checkpoint-selection experiment is verified: both criteria select the same update-1,800 state with no recognition gain. Student training, ordinary KD and selective supervision start after the presentation.** [Verified b10 result](../TE_DS_SELECTION_INSTRUCTION.md#verified-gpu-result--5-december-2026). No favorable checkpoint is retrospectively selected from historical runs.

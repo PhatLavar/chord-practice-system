@@ -56,3 +56,10 @@ For the presentation, use separate panels: **published reference results**, **ou
 ## Later frozen-E evidence — 7 December 2026
 
 The [b13 diagnostic](../BILLBOARD_MIXTURE_INSTRUCTION.md#frozen-e-diagnosis-and-paper-alignment--7-december-2026) reproduces initial-root/X and premature-continuation failures on the later shared-chroma/additional-Billboard recipe, including train/gold-prefix probes. It also quantifies conservative target versus base-quality differences. This strengthens localization of the current fitted system's failures; it does not show that the published TE-DS architecture fails, that missing pretraining explains the gap to unpretrained TE-DS, or that any proposed recipe change is already effective.
+
+
+## Current application and evidence addendum — 8 December 2026
+
+The user has confirmed full mixed-instrument song audio → timestamped chords for accompaniment. The [updated teacher report](TEACHER_F_E_REPORT.md#current-decision-for-song-to-chord-accompaniment--8-december-2026) consolidates B11–B19 and preserves the earlier CQT snapshot. In the historical tables above, “current project” describes that B2-era protocol, not every later chroma/backoff experiment. No external paper result is newly reproduced or reverified by this documentation update.
+
+For the song-domain question, matched B13 Billboard development Tetrads is F 42.34→49.80% and E 17.94→25.13% with the added-source recipe. The supplied official chroma is not proof of a validated raw-audio Billboard pipeline, published five-fold reproduction or generalization across all mixed-song genres. B13 checkpoints were selected on G/S; Billboard development has since been inspected. B19's GuitarSet gain/SWD regression remains a failed joint screen and does not measure Billboard. Keep published-reference tables, these internal controlled results, and future full-song validation as separate evidence. The existing warning against attributing all score differences to architecture remains in force.

@@ -1,6 +1,8 @@
 # Chord Practice System
 
-[Kết quả B19](baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#kết-quả-gpu-b19-đã-kiểm-chứng--8122026) đã audit: loss E chuẩn hóa theo source tăng Tetrads GuitarSet 15,95% → 18,77% nhưng giảm SWD 18,24% → 16,85%. Mean hai corpus tăng 0,72 điểm, trượt tiêu chí chung. Giữ pooled-token E làm reference hai corpus; không cần chạy B19 lại.
+Mục tiêu là **audio bài hát nhiều nhạc cụ → chuỗi hợp âm có thời gian để người chơi đánh theo**. [Quyết định teacher và bằng chứng hiện tại](baselines/teacher-review/TEACHER_F_E_REPORT-VIE.md#quyết-định-hiện-tại-cho-phân-tích-hợp-âm-cả-bài-hát--8122026) phân biệt candidate miền Billboard với chẩn đoán GuitarSet/SWD. Tiếp theo: audit reliability Billboard chỉ đọc, chưa có notebook train mới.
+
+[Kết quả B19](baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#kết-quả-gpu-b19-đã-kiểm-chứng--8122026) đã audit: loss E chuẩn hóa theo source tăng Tetrads GuitarSet 15,95% → 18,77% nhưng giảm SWD 18,24% → 16,85%. Mean hai corpus tăng 0,72 điểm, trượt tiêu chí chung. Giữ pooled-token E làm reference chẩn đoán G/S; không cần chạy B19 lại.
 
 B17 decoding EOS cố định đã [kiểm chứng](baselines/E_EOS_REVIEW-VIE.md#kết-quả-b17-đã-kiểm-chứng--8122026): 332 chuỗi zero khớp và 12 đầu ra chấm lại khớp. Penalty tăng Tetrads so với control mỗi checkpoint nhưng có đánh đổi EOS đúng/fragmentation/quality; chưa chốt teacher.
 
