@@ -52,3 +52,13 @@ Source anchors: [BTC inference/checkpoints](https://github.com/jayg996/BTC-ISMIR
 - For a credible new-song audio → chord claim, later admit matching mixed-instrument audio/labels or verified features under an explicit protocol. Audit edition/alignment and pretraining overlap. Chroma enables feature-only Billboard use but does not automatically make annotation-only Isophonics/USPOP/Robbie trainable.
 
 This review changes the recommendation's prerequisites, not any weights, results, corpus roles or success criteria. No new teacher or student experiment is started.
+
+
+## Follow-up: precomputed chroma leads — 8 December 2026
+
+The annotation-only provider review above is not an exhaustive claim that Isophonics/USPOP have no distributed chroma. A wider search found two primary-source leads:
+
+- [Columbia ELEN E4896, Chord Recognition practical](https://www.ee.columbia.edu/~dpwe/e4896/practicals.html) advertises `beatchromlabs.zip` (~8 MB), Beatles chroma and labels. The [generation notebook](https://github.com/dpwe/elene4896/blob/49e64315b7cd0da45449835d6e73f868e9b4268e/prac10/e4896_beat_sync_chroma.ipynb) processes 180 IDs in its saved output, uses audio-estimated beats and 12D `chroma_cqt` pooled by beat, and reduces most-overlapping raw labels to 25 categories, merging N/X and losing detailed qualities. This is a Beatles subset, not the complete Isophonics release, not NNLS24 and not pretrained BTC CQT. Raw detailed LAB references would have to be independently matched; the reduced labels cannot recover sevenths/rare-quality supervision or within-beat boundaries. Notebook output is not a verified archive inventory.
+- [LabROSA timbre/chroma project](https://www.labrosa.org/projects/timbrechroma/) advertises `chromfeats.tgz` (~114 MB), beat-synchronous chroma for an 18-artist USPOP2002 subset used for artist identification. Its overlap with MARL's 195 annotated songs or BTC's 185-song subset, recording/timing correspondence and actual usable chord coverage remain unknown. Artist labels are not chord annotations.
+
+The web reader could read the provider pages and Beatles generator but could not open either binary archive; neither archive has been downloaded, hash-checked, schema-audited or admitted. These are promising feature-access leads, not ready training corpora. Beat-averaged features may support a separately specified chroma experiment but cannot recreate missing CQT, bass-separated chroma or within-beat detail. No new training/adapter/notebook is introduced.

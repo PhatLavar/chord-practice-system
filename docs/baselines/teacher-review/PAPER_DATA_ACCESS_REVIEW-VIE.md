@@ -52,3 +52,13 @@ Code: [checkpoint BTC](https://github.com/jayg996/BTC-ISMIR19/tree/2682317be6680
 - Để kết luận audio bài hát mới → chord, sau này cần nhập audio đa nhạc cụ/annotation matching hoặc feature đã kiểm chứng theo protocol riêng; kiểm edition/alignment và overlap pretraining. Chroma giúp dùng Billboard có feature, nhưng không tự khiến Isophonics/USPOP/Robbie chỉ có annotation thành dữ liệu train được.
 
 Review điều chỉnh điều kiện của đề xuất, không đổi weights, kết quả, vai trò corpus hoặc tiêu chí thành công. Chưa bắt đầu thí nghiệm teacher/student mới.
+
+
+## Kiểm tra thêm: nguồn chroma tính sẵn — 8/12/2026
+
+Review provider annotation phía trên không có nghĩa Isophonics/USPOP hoàn toàn không có chroma phát hành. Tìm rộng hơn đã thấy hai nguồn chính:
+
+- [Practical Chord Recognition của Columbia ELEN E4896](https://www.ee.columbia.edu/~dpwe/e4896/practicals.html) giới thiệu `beatchromlabs.zip` (~8 MB), chroma và nhãn Beatles. [Notebook tạo dữ liệu](https://github.com/dpwe/elene4896/blob/49e64315b7cd0da45449835d6e73f868e9b4268e/prac10/e4896_beat_sync_chroma.ipynb) có output xử lý 180 ID, dùng beat ước lượng từ audio, gom `chroma_cqt` 12 chiều theo beat, rồi rút nhãn overlap nhiều nhất về 25 category, gộp N/X và mất chi tiết quality. Đây là subset Beatles, không phải toàn Isophonics, không phải NNLS24 hay CQT pretrained BTC. Muốn dùng task chi tiết phải đối chiếu LAB gốc riêng; nhãn đã rút gọn không khôi phục được seventh/chord hiếm hay boundary bên trong beat. Output notebook chưa phải inventory ZIP đã xác minh.
+- [Dự án timbre/chroma LabROSA](https://www.labrosa.org/projects/timbrechroma/) giới thiệu `chromfeats.tgz` (~114 MB), chroma theo beat của subset 18 artist USPOP2002, ban đầu dùng cho artist identification. Chưa biết giao với 195 bài có nhãn MARL/185 bài BTC, đúng recording/timestamp hay coverage chord thực tế. Nhãn artist không phải annotation hợp âm.
+
+Web reader đọc được trang nguồn và generator Beatles, nhưng không mở được hai archive binary. Chưa tải, kiểm hash/schema hay admit archive. Đây là hướng feature-access đáng kiểm tra, chưa phải corpus train sẵn. Feature trung bình theo beat có thể dùng trong thí nghiệm chroma riêng, nhưng không tái tạo CQT, bass chroma riêng hoặc chi tiết bên trong beat. Chưa thêm adapter, notebook hay train.
