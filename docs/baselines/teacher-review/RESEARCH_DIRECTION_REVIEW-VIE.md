@@ -108,3 +108,18 @@ Annotation + teacher trên cùng train có nhãn kiểm tra regularization/compr
 MSA tiếp tục là nhánh inference/baseline độc lập, có metric functional labels và section boundary riêng, sau đó ghép timestamp theo audio gốc. Chord boundary tốt hơn không đồng nghĩa nhận diện verse/chorus tốt hơn. Chưa chọn joint ACR/MSA training hay đổi MSA architecture trong review này.
 
 Việc được ưu tiên là **thiết kế/qualification A**, không phải thêm notebook train TE-DS. B20 giữ trạng thái đã đóng. A trượt thì ưu tiên bằng chứng supervised/F-only student; nếu đổi mục tiêu thành E độc lập mạnh hơn, E′ tham khảo HT phải có study riêng giữ nguồn/nhãn và control adaptation/architecture rõ ràng. Chưa có cơ sở gọi E hiện tại là “final” hoặc claim project hơn các hệ thống công bố.
+
+
+## Ý tưởng E′ kết hợp hai paper — trao đổi ngày 9/12/2026
+
+Người dùng đề xuất nghiên cứu architecture mới dựa trên Harmony Transformer và paper event-sequence. Đây là ứng viên có cơ sở, chưa phải model thay thế đã chọn, reproduction của hai paper hay chạy lại B20 đã thất bại. Cập nhật concept này chưa tạo code/config/notebook hoặc chạy thí nghiệm.
+
+Kế thừa **boundary dự đoán và tổng hợp thông tin vùng** từ [HT](https://archives.ismir.net/ismir2019/paper/000030.pdf), **nhận dạng theo event và chia sẻ Root/Quality** từ [paper event](https://arxiv.org/html/2604.24386v1). Ứng viên không nhất thiết giữ decoder autoregressive Time/Root/Quality. Luồng có thể là NNLS24 → temporal encoder chung → boundary head → segment pooling → một dự đoán Root/Quality cho mỗi đoạn → chord events có thời gian. Boundary phải do E′ tự dự đoán, không lấy F hay ground truth. Đây là output theo segment; chỉ thêm pooling kiểu HT rồi xuất nhãn từng frame thì vẫn là segmentation-aware frame model.
+
+Cách này bỏ kênh lỗi EOS/history của sequence decoder cũ, không tự giải quyết mọi lỗi recognition. B18 cảnh báo identity chord vẫn có thể yếu khi timing đúng. Bỏ sót boundary gộp nhiều chord thật vào một span; quá nhiều boundary làm vỡ hold. Cần chấm cả recognition, boundary, N/X và quality support, không chỉ độ mượt. Ban đầu giữ NNLS24 và 170 ký hiệu hợp lệ để dùng cả ba corpus đã admit. Head factorized phải giữ kết hợp Root/Quality hợp lệ, phân biệt N/X; không ghép tùy ý argmax của các component.
+
+Ablation tối thiểu sau này: (A) cùng encoder, readout flat170 theo frame và auxiliary boundary loss; (B) giữ như vậy nhưng segment pooling + flat170; (C) segment pooling + Root/Quality factorized. Giữ nguồn/split, policy khởi tạo, cơ hội tuning, exposure budget và cách weight loss; không âm thầm đổi duration-weighted thành event-weighted giữa A/B/C. Nhờ vậy tách được tác dụng pooling và factorization. TE-DS cũ chỉ là context lịch sử; muốn claim hơn TE-DS công bằng phải có lượt TE-DS mới cùng điều kiện.
+
+Gold spans được dùng supervise train và oracle diagnostic riêng, không dùng trong inference thực tế/target student. Train trên gold spans nhưng infer bằng predicted spans có exposure mismatch. Boundary hard-threshold/argmax không tự truyền gradient từ recognition về boundary head: phải thiết kế contract train hai giai đoạn hoặc approximation differentiable có cơ sở trước implementation. Có hai loss chưa đồng nghĩa đã joint end-to-end đúng.
+
+Bằng chứng operational là Tetrads với boundary tự dự đoán và boundary P/R/F1. Điểm oracle-boundary chỉ chẩn đoán: oracle cũng yếu thì chỉ cải thiện segmentation là chưa đủ; oracle mạnh nhưng predicted yếu thì localization/error propagation là nút thắt đáng kiểm tra tiếp. Chưa có claim E tốt hơn, chord hiếm, novelty hay KD benefit trước đối chứng. Proposal selector rẻ trước đó vẫn có thể chọn; nhánh architecture mới là cách phân bổ công sức khác, không tự mở cả hai study đồng thời.
