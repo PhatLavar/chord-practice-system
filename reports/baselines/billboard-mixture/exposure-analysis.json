@@ -1,0 +1,1000 @@
+{
+  "archive_sha256": "7cc19ecadf1f88daccdcba5a3e1e0ff002d065e88441d4afbe8e3c8addcb4534",
+  "runs": {
+    "control/btc": {
+      "settings": {
+        "base_updates": 2000,
+        "updates": 2000,
+        "check_every": 100,
+        "global_batch": 16,
+        "microbatch": 16,
+        "max_tokens": 512
+      },
+      "selection_metric": "equal-G/S Tetrads",
+      "best_update": 1600,
+      "pools": {
+        "guitarset": {
+          "eligible_examples": 740,
+          "examples": 16000,
+          "supervised_units": 1163887,
+          "unique_examples": 740,
+          "coverage_fraction": 1.0,
+          "mean_draws_per_example": 21.62162162162162,
+          "min_draws": 9,
+          "max_draws": 41,
+          "first_logged_full_coverage_update": 600,
+          "supervised_unit_fraction": 0.4288740594438835
+        },
+        "swd": {
+          "eligible_examples": 655,
+          "examples": 16000,
+          "supervised_units": 1549933,
+          "unique_examples": 655,
+          "coverage_fraction": 1.0,
+          "mean_draws_per_example": 24.427480916030536,
+          "min_draws": 10,
+          "max_draws": 46,
+          "first_logged_full_coverage_update": 600,
+          "supervised_unit_fraction": 0.5711259405561164
+        },
+        "billboard": {
+          "eligible_examples": 7837,
+          "examples": 0,
+          "supervised_units": 0,
+          "unique_examples": 0,
+          "coverage_fraction": 0.0,
+          "mean_draws_per_example": 0.0,
+          "min_draws": 0,
+          "max_draws": 0,
+          "first_logged_full_coverage_update": null,
+          "supervised_unit_fraction": 0.0
+        }
+      },
+      "learning_curve": [
+        {
+          "update": 100,
+          "learning_rate": 0.0001,
+          "training_loss": 4.131414458563621,
+          "selection": 0.16870514293323957,
+          "per_corpus_selection": {
+            "guitarset": 0.12911493505790966,
+            "swd": 0.20829535080856945
+          }
+        },
+        {
+          "update": 200,
+          "learning_rate": 0.0001,
+          "training_loss": 3.242552755973949,
+          "selection": 0.2234877498203895,
+          "per_corpus_selection": {
+            "guitarset": 0.14402176692567448,
+            "swd": 0.3029537327151045
+          }
+        },
+        {
+          "update": 300,
+          "learning_rate": 0.0001,
+          "training_loss": 2.856357280671424,
+          "selection": 0.26096342066758615,
+          "per_corpus_selection": {
+            "guitarset": 0.17548469924530138,
+            "swd": 0.3464421420898709
+          }
+        },
+        {
+          "update": 400,
+          "learning_rate": 0.0001,
+          "training_loss": 2.576899239598117,
+          "selection": 0.30151867804738575,
+          "per_corpus_selection": {
+            "guitarset": 0.19670914772592923,
+            "swd": 0.4063282083688423
+          }
+        },
+        {
+          "update": 500,
+          "learning_rate": 0.0001,
+          "training_loss": 2.3913787723723643,
+          "selection": 0.32105574505520124,
+          "per_corpus_selection": {
+            "guitarset": 0.21285247052863399,
+            "swd": 0.4292590195817685
+          }
+        },
+        {
+          "update": 600,
+          "learning_rate": 0.0001,
+          "training_loss": 2.286757681594859,
+          "selection": 0.32888582827136703,
+          "per_corpus_selection": {
+            "guitarset": 0.22532200297872274,
+            "swd": 0.43244965356401127
+          }
+        },
+        {
+          "update": 700,
+          "learning_rate": 0.0001,
+          "training_loss": 2.215700806157957,
+          "selection": 0.35687467805872203,
+          "per_corpus_selection": {
+            "guitarset": 0.2236036056137866,
+            "swd": 0.4901457505036575
+          }
+        },
+        {
+          "update": 800,
+          "learning_rate": 0.0001,
+          "training_loss": 2.0754920641933725,
+          "selection": 0.3658815606944029,
+          "per_corpus_selection": {
+            "guitarset": 0.24294876093888756,
+            "swd": 0.48881436044991833
+          }
+        },
+        {
+          "update": 900,
+          "learning_rate": 0.0001,
+          "training_loss": 1.9789301954597245,
+          "selection": 0.35700686723600017,
+          "per_corpus_selection": {
+            "guitarset": 0.23360936154192577,
+            "swd": 0.4804043729300746
+          }
+        },
+        {
+          "update": 1000,
+          "learning_rate": 0.0001,
+          "training_loss": 1.9285119061328038,
+          "selection": 0.3672116878892011,
+          "per_corpus_selection": {
+            "guitarset": 0.23590847526545114,
+            "swd": 0.4985149005129511
+          }
+        },
+        {
+          "update": 1100,
+          "learning_rate": 5e-05,
+          "training_loss": 1.8287919807273278,
+          "selection": 0.38790687293645965,
+          "per_corpus_selection": {
+            "guitarset": 0.2493816877340503,
+            "swd": 0.526432058138869
+          }
+        },
+        {
+          "update": 1200,
+          "learning_rate": 5e-05,
+          "training_loss": 1.8500794603791288,
+          "selection": 0.38396104988312746,
+          "per_corpus_selection": {
+            "guitarset": 0.2425267307728091,
+            "swd": 0.5253953689934459
+          }
+        },
+        {
+          "update": 1300,
+          "learning_rate": 5e-05,
+          "training_loss": 1.764809399157276,
+          "selection": 0.37914433233235145,
+          "per_corpus_selection": {
+            "guitarset": 0.2430187207570047,
+            "swd": 0.5152699439076982
+          }
+        },
+        {
+          "update": 1400,
+          "learning_rate": 5e-05,
+          "training_loss": 1.7428412971588028,
+          "selection": 0.38835886346857257,
+          "per_corpus_selection": {
+            "guitarset": 0.250944961083047,
+            "swd": 0.5257727658540982
+          }
+        },
+        {
+          "update": 1500,
+          "learning_rate": 5e-05,
+          "training_loss": 1.6729052625945988,
+          "selection": 0.38343459380885137,
+          "per_corpus_selection": {
+            "guitarset": 0.2487209291185555,
+            "swd": 0.5181482584991473
+          }
+        },
+        {
+          "update": 1600,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.6837436701736448,
+          "selection": 0.39693165310916456,
+          "per_corpus_selection": {
+            "guitarset": 0.254222183259626,
+            "swd": 0.5396411229587031
+          }
+        },
+        {
+          "update": 1700,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.6769982382196496,
+          "selection": 0.3957257642186406,
+          "per_corpus_selection": {
+            "guitarset": 0.25559076215875615,
+            "swd": 0.535860766278525
+          }
+        },
+        {
+          "update": 1800,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.6372977518661656,
+          "selection": 0.394407659637808,
+          "per_corpus_selection": {
+            "guitarset": 0.2594404232947176,
+            "swd": 0.5293748959808984
+          }
+        },
+        {
+          "update": 1900,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.6519997747172332,
+          "selection": 0.39649800191436535,
+          "per_corpus_selection": {
+            "guitarset": 0.2568723607100438,
+            "swd": 0.5361236431186869
+          }
+        },
+        {
+          "update": 2000,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.6310730943505147,
+          "selection": 0.39025243961251554,
+          "per_corpus_selection": {
+            "guitarset": 0.2510369612445056,
+            "swd": 0.5294679179805255
+          }
+        }
+      ]
+    },
+    "control/ted": {
+      "settings": {
+        "base_updates": 1800,
+        "updates": 1800,
+        "check_every": 100,
+        "global_batch": 32,
+        "microbatch": 4,
+        "max_tokens": 512
+      },
+      "selection_metric": "equal-G/S token CE",
+      "best_update": 1800,
+      "pools": {
+        "guitarset": {
+          "eligible_examples": 394,
+          "examples": 28800,
+          "supervised_units": 578175,
+          "unique_examples": 394,
+          "coverage_fraction": 1.0,
+          "mean_draws_per_example": 73.09644670050761,
+          "min_draws": 50,
+          "max_draws": 99,
+          "first_logged_full_coverage_update": 200,
+          "supervised_unit_fraction": 0.3309873547287956
+        },
+        "swd": {
+          "eligible_examples": 260,
+          "examples": 28800,
+          "supervised_units": 1168644,
+          "unique_examples": 260,
+          "coverage_fraction": 1.0,
+          "mean_draws_per_example": 110.76923076923077,
+          "min_draws": 77,
+          "max_draws": 140,
+          "first_logged_full_coverage_update": 100,
+          "supervised_unit_fraction": 0.6690126452712044
+        },
+        "billboard": {
+          "eligible_examples": 2870,
+          "examples": 0,
+          "supervised_units": 0,
+          "unique_examples": 0,
+          "coverage_fraction": 0.0,
+          "mean_draws_per_example": 0.0,
+          "min_draws": 0,
+          "max_draws": 0,
+          "first_logged_full_coverage_update": null,
+          "supervised_unit_fraction": 0.0
+        }
+      },
+      "learning_curve": [
+        {
+          "update": 100,
+          "learning_rate": 1e-05,
+          "training_loss": 4.3045534967122885,
+          "selection": 3.7976018293189044,
+          "per_corpus_selection": {
+            "guitarset": 3.7248055657209656,
+            "swd": 3.8703980929168433
+          }
+        },
+        {
+          "update": 200,
+          "learning_rate": 1e-05,
+          "training_loss": 3.545290460939731,
+          "selection": 3.34696332981851,
+          "per_corpus_selection": {
+            "guitarset": 3.296339511370984,
+            "swd": 3.3975871482660365
+          }
+        },
+        {
+          "update": 300,
+          "learning_rate": 1e-05,
+          "training_loss": 3.1401316123729277,
+          "selection": 3.036379699873214,
+          "per_corpus_selection": {
+            "guitarset": 2.9966881743007794,
+            "swd": 3.076071225445649
+          }
+        },
+        {
+          "update": 400,
+          "learning_rate": 1e-05,
+          "training_loss": 2.8578437840428816,
+          "selection": 2.8569993056567844,
+          "per_corpus_selection": {
+            "guitarset": 2.787569806558263,
+            "swd": 2.926428804755306
+          }
+        },
+        {
+          "update": 500,
+          "learning_rate": 1e-05,
+          "training_loss": 2.7039941544480492,
+          "selection": 2.744864712221225,
+          "per_corpus_selection": {
+            "guitarset": 2.6384549356082303,
+            "swd": 2.85127448883422
+          }
+        },
+        {
+          "update": 600,
+          "learning_rate": 1e-05,
+          "training_loss": 2.5946578916912566,
+          "selection": 2.6545666141208297,
+          "per_corpus_selection": {
+            "guitarset": 2.5035834057258533,
+            "swd": 2.8055498225158058
+          }
+        },
+        {
+          "update": 700,
+          "learning_rate": 1e-05,
+          "training_loss": 2.4946154986205187,
+          "selection": 2.5924338216129255,
+          "per_corpus_selection": {
+            "guitarset": 2.4099854172089166,
+            "swd": 2.7748822260169344
+          }
+        },
+        {
+          "update": 800,
+          "learning_rate": 1e-05,
+          "training_loss": 2.4139354307002354,
+          "selection": 2.541074612549626,
+          "per_corpus_selection": {
+            "guitarset": 2.320137270099844,
+            "swd": 2.7620119549994078
+          }
+        },
+        {
+          "update": 900,
+          "learning_rate": 1e-05,
+          "training_loss": 2.326367871200757,
+          "selection": 2.491246171784285,
+          "per_corpus_selection": {
+            "guitarset": 2.242579645274944,
+            "swd": 2.7399126982936264
+          }
+        },
+        {
+          "update": 1000,
+          "learning_rate": 5e-06,
+          "training_loss": 2.2615922260365005,
+          "selection": 2.4654263565281633,
+          "per_corpus_selection": {
+            "guitarset": 2.1950273243602902,
+            "swd": 2.735825388696036
+          }
+        },
+        {
+          "update": 1100,
+          "learning_rate": 5e-06,
+          "training_loss": 2.212924555807667,
+          "selection": 2.447528293889424,
+          "per_corpus_selection": {
+            "guitarset": 2.1599556201402437,
+            "swd": 2.735100967638605
+          }
+        },
+        {
+          "update": 1200,
+          "learning_rate": 5e-06,
+          "training_loss": 2.1778503073918514,
+          "selection": 2.428450435060209,
+          "per_corpus_selection": {
+            "guitarset": 2.118935195746727,
+            "swd": 2.7379656743736906
+          }
+        },
+        {
+          "update": 1300,
+          "learning_rate": 5e-06,
+          "training_loss": 2.15561101137857,
+          "selection": 2.41675515272856,
+          "per_corpus_selection": {
+            "guitarset": 2.091220049142587,
+            "swd": 2.742290256314533
+          }
+        },
+        {
+          "update": 1400,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.1105853293529453,
+          "selection": 2.3993756655109792,
+          "per_corpus_selection": {
+            "guitarset": 2.0631854026290077,
+            "swd": 2.7355659283929508
+          }
+        },
+        {
+          "update": 1500,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.0886770372643513,
+          "selection": 2.3901154621142817,
+          "per_corpus_selection": {
+            "guitarset": 2.0402368903785537,
+            "swd": 2.73999403385001
+          }
+        },
+        {
+          "update": 1600,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.072287465369416,
+          "selection": 2.3852683318793284,
+          "per_corpus_selection": {
+            "guitarset": 2.031461031214263,
+            "swd": 2.7390756325443935
+          }
+        },
+        {
+          "update": 1700,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.0459224526248336,
+          "selection": 2.3768912047702138,
+          "per_corpus_selection": {
+            "guitarset": 2.0149457176985046,
+            "swd": 2.7388366918419234
+          }
+        },
+        {
+          "update": 1800,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.038437121819922,
+          "selection": 2.3693120505789422,
+          "per_corpus_selection": {
+            "guitarset": 2.000228069261389,
+            "swd": 2.7383960318964955
+          }
+        }
+      ]
+    },
+    "billboard/btc": {
+      "settings": {
+        "base_updates": 2000,
+        "updates": 2000,
+        "check_every": 100,
+        "global_batch": 16,
+        "microbatch": 16,
+        "max_tokens": 512
+      },
+      "selection_metric": "equal-G/S Tetrads",
+      "best_update": 2000,
+      "pools": {
+        "guitarset": {
+          "eligible_examples": 740,
+          "examples": 8000,
+          "supervised_units": 584686,
+          "unique_examples": 740,
+          "coverage_fraction": 1.0,
+          "mean_draws_per_example": 10.81081081081081,
+          "min_draws": 3,
+          "max_draws": 22,
+          "first_logged_full_coverage_update": 1200,
+          "supervised_unit_fraction": 0.20263146494585796
+        },
+        "swd": {
+          "eligible_examples": 655,
+          "examples": 8000,
+          "supervised_units": 775328,
+          "unique_examples": 655,
+          "coverage_fraction": 1.0,
+          "mean_draws_per_example": 12.213740458015268,
+          "min_draws": 2,
+          "max_draws": 26,
+          "first_logged_full_coverage_update": 1200,
+          "supervised_unit_fraction": 0.2687012318638417
+        },
+        "billboard": {
+          "eligible_examples": 7837,
+          "examples": 16000,
+          "supervised_units": 1525451,
+          "unique_examples": 6813,
+          "coverage_fraction": 0.8693377567946918,
+          "mean_draws_per_example": 2.04159755008294,
+          "min_draws": 0,
+          "max_draws": 9,
+          "first_logged_full_coverage_update": null,
+          "supervised_unit_fraction": 0.5286673031903003
+        }
+      },
+      "learning_curve": [
+        {
+          "update": 100,
+          "learning_rate": 0.0001,
+          "training_loss": 4.165457270145774,
+          "selection": 0.13486764181455146,
+          "per_corpus_selection": {
+            "guitarset": 0.1161605219063627,
+            "swd": 0.1535747617227402
+          }
+        },
+        {
+          "update": 200,
+          "learning_rate": 0.0001,
+          "training_loss": 3.3466320670028153,
+          "selection": 0.22967906167351226,
+          "per_corpus_selection": {
+            "guitarset": 0.1506223546688862,
+            "swd": 0.3087357686781383
+          }
+        },
+        {
+          "update": 300,
+          "learning_rate": 0.0001,
+          "training_loss": 2.9843966418817898,
+          "selection": 0.2491137283311119,
+          "per_corpus_selection": {
+            "guitarset": 0.16882913744847836,
+            "swd": 0.3293983192137454
+          }
+        },
+        {
+          "update": 400,
+          "learning_rate": 0.0001,
+          "training_loss": 2.7675263857929493,
+          "selection": 0.27921393598018,
+          "per_corpus_selection": {
+            "guitarset": 0.19381417941218318,
+            "swd": 0.3646136925481768
+          }
+        },
+        {
+          "update": 500,
+          "learning_rate": 0.0001,
+          "training_loss": 2.590839448556672,
+          "selection": 0.2937177585645684,
+          "per_corpus_selection": {
+            "guitarset": 0.21366229389887587,
+            "swd": 0.3737732232302609
+          }
+        },
+        {
+          "update": 600,
+          "learning_rate": 0.0001,
+          "training_loss": 2.456209068208108,
+          "selection": 0.30153370160680004,
+          "per_corpus_selection": {
+            "guitarset": 0.22404443167607258,
+            "swd": 0.37902297153752745
+          }
+        },
+        {
+          "update": 700,
+          "learning_rate": 0.0001,
+          "training_loss": 2.3696044765186817,
+          "selection": 0.3244382812747305,
+          "per_corpus_selection": {
+            "guitarset": 0.2241297368270202,
+            "swd": 0.4247468257224408
+          }
+        },
+        {
+          "update": 800,
+          "learning_rate": 0.0001,
+          "training_loss": 2.308322623613332,
+          "selection": 0.32298903323711675,
+          "per_corpus_selection": {
+            "guitarset": 0.21907615829283544,
+            "swd": 0.42690190818139806
+          }
+        },
+        {
+          "update": 900,
+          "learning_rate": 0.0001,
+          "training_loss": 2.203589568350927,
+          "selection": 0.3348240425070935,
+          "per_corpus_selection": {
+            "guitarset": 0.22983965956125604,
+            "swd": 0.43980842545293103
+          }
+        },
+        {
+          "update": 1000,
+          "learning_rate": 0.0001,
+          "training_loss": 2.157545707245398,
+          "selection": 0.34862542001914076,
+          "per_corpus_selection": {
+            "guitarset": 0.23349997096993672,
+            "swd": 0.4637508690683448
+          }
+        },
+        {
+          "update": 1100,
+          "learning_rate": 5e-05,
+          "training_loss": 2.112607862985978,
+          "selection": 0.34699510879734125,
+          "per_corpus_selection": {
+            "guitarset": 0.2312370670168217,
+            "swd": 0.46275315057786076
+          }
+        },
+        {
+          "update": 1200,
+          "learning_rate": 5e-05,
+          "training_loss": 2.1378608597598947,
+          "selection": 0.3461081374814152,
+          "per_corpus_selection": {
+            "guitarset": 0.2363791302531128,
+            "swd": 0.45583714470971765
+          }
+        },
+        {
+          "update": 1300,
+          "learning_rate": 5e-05,
+          "training_loss": 2.123306508969607,
+          "selection": 0.3520066320409931,
+          "per_corpus_selection": {
+            "guitarset": 0.24204862730930685,
+            "swd": 0.4619646367726793
+          }
+        },
+        {
+          "update": 1400,
+          "learning_rate": 5e-05,
+          "training_loss": 2.0612600208958214,
+          "selection": 0.35433619836208174,
+          "per_corpus_selection": {
+            "guitarset": 0.2309210612265898,
+            "swd": 0.47775133549757365
+          }
+        },
+        {
+          "update": 1500,
+          "learning_rate": 5e-05,
+          "training_loss": 2.0191344153058717,
+          "selection": 0.3597723547562407,
+          "per_corpus_selection": {
+            "guitarset": 0.23535592533044264,
+            "swd": 0.4841887841820387
+          }
+        },
+        {
+          "update": 1600,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.9568622740247967,
+          "selection": 0.363316775270819,
+          "per_corpus_selection": {
+            "guitarset": 0.2455487956663843,
+            "swd": 0.48108475487525376
+          }
+        },
+        {
+          "update": 1700,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.971065575038851,
+          "selection": 0.3669765716431317,
+          "per_corpus_selection": {
+            "guitarset": 0.24327026296682086,
+            "swd": 0.49068288031944257
+          }
+        },
+        {
+          "update": 1800,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.928288723883501,
+          "selection": 0.36840904397085916,
+          "per_corpus_selection": {
+            "guitarset": 0.2449101409214761,
+            "swd": 0.4919079470202422
+          }
+        },
+        {
+          "update": 1900,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.9320830471380792,
+          "selection": 0.3705695743869561,
+          "per_corpus_selection": {
+            "guitarset": 0.2442756293029825,
+            "swd": 0.49686351947092966
+          }
+        },
+        {
+          "update": 2000,
+          "learning_rate": 2.5e-05,
+          "training_loss": 1.933775712041178,
+          "selection": 0.3705907227339621,
+          "per_corpus_selection": {
+            "guitarset": 0.24958214244828844,
+            "swd": 0.4915993030196357
+          }
+        }
+      ]
+    },
+    "billboard/ted": {
+      "settings": {
+        "base_updates": 1800,
+        "updates": 1800,
+        "check_every": 100,
+        "global_batch": 32,
+        "microbatch": 4,
+        "max_tokens": 512
+      },
+      "selection_metric": "equal-G/S token CE",
+      "best_update": 1800,
+      "pools": {
+        "guitarset": {
+          "eligible_examples": 394,
+          "examples": 14400,
+          "supervised_units": 289584,
+          "unique_examples": 394,
+          "coverage_fraction": 1.0,
+          "mean_draws_per_example": 36.54822335025381,
+          "min_draws": 21,
+          "max_draws": 55,
+          "first_logged_full_coverage_update": 400,
+          "supervised_unit_fraction": 0.1522062719176527
+        },
+        "swd": {
+          "eligible_examples": 260,
+          "examples": 14400,
+          "supervised_units": 581541,
+          "unique_examples": 260,
+          "coverage_fraction": 1.0,
+          "mean_draws_per_example": 55.38461538461539,
+          "min_draws": 34,
+          "max_draws": 81,
+          "first_logged_full_coverage_update": 200,
+          "supervised_unit_fraction": 0.30565980018669425
+        },
+        "billboard": {
+          "eligible_examples": 2870,
+          "examples": 28800,
+          "supervised_units": 1031451,
+          "unique_examples": 2870,
+          "coverage_fraction": 1.0,
+          "mean_draws_per_example": 10.034843205574912,
+          "min_draws": 1,
+          "max_draws": 23,
+          "first_logged_full_coverage_update": 1800,
+          "supervised_unit_fraction": 0.5421339278956531
+        }
+      },
+      "learning_curve": [
+        {
+          "update": 100,
+          "learning_rate": 1e-05,
+          "training_loss": 4.330998808533792,
+          "selection": 3.8352686868806987,
+          "per_corpus_selection": {
+            "guitarset": 3.7685667760474733,
+            "swd": 3.901970597713924
+          }
+        },
+        {
+          "update": 200,
+          "learning_rate": 1e-05,
+          "training_loss": 3.6105472412052246,
+          "selection": 3.4104068029355012,
+          "per_corpus_selection": {
+            "guitarset": 3.348279170449608,
+            "swd": 3.472534435421395
+          }
+        },
+        {
+          "update": 300,
+          "learning_rate": 1e-05,
+          "training_loss": 3.2442699937999877,
+          "selection": 3.094383444399977,
+          "per_corpus_selection": {
+            "guitarset": 3.0562554606610806,
+            "swd": 3.132511428138873
+          }
+        },
+        {
+          "update": 400,
+          "learning_rate": 1e-05,
+          "training_loss": 2.9935064650770338,
+          "selection": 2.9039123900129398,
+          "per_corpus_selection": {
+            "guitarset": 2.857122347212288,
+            "swd": 2.9507024328135913
+          }
+        },
+        {
+          "update": 500,
+          "learning_rate": 1e-05,
+          "training_loss": 2.844964065767201,
+          "selection": 2.8043841033106944,
+          "per_corpus_selection": {
+            "guitarset": 2.731089881184469,
+            "swd": 2.87767832543692
+          }
+        },
+        {
+          "update": 600,
+          "learning_rate": 1e-05,
+          "training_loss": 2.7673306763661203,
+          "selection": 2.7183267762219847,
+          "per_corpus_selection": {
+            "guitarset": 2.6330713830489554,
+            "swd": 2.8035821693950145
+          }
+        },
+        {
+          "update": 700,
+          "learning_rate": 1e-05,
+          "training_loss": 2.6838326612852486,
+          "selection": 2.6568697066672566,
+          "per_corpus_selection": {
+            "guitarset": 2.5593738896148777,
+            "swd": 2.754365523719635
+          }
+        },
+        {
+          "update": 800,
+          "learning_rate": 1e-05,
+          "training_loss": 2.624652398516912,
+          "selection": 2.607240029222421,
+          "per_corpus_selection": {
+            "guitarset": 2.49121377350526,
+            "swd": 2.7232662849395823
+          }
+        },
+        {
+          "update": 900,
+          "learning_rate": 1e-05,
+          "training_loss": 2.5750082880672296,
+          "selection": 2.568501248376943,
+          "per_corpus_selection": {
+            "guitarset": 2.4383437065612856,
+            "swd": 2.6986587901926002
+          }
+        },
+        {
+          "update": 1000,
+          "learning_rate": 5e-06,
+          "training_loss": 2.549180123257397,
+          "selection": 2.5468708138749045,
+          "per_corpus_selection": {
+            "guitarset": 2.4070479201870225,
+            "swd": 2.686693707562787
+          }
+        },
+        {
+          "update": 1100,
+          "learning_rate": 5e-06,
+          "training_loss": 2.5257333269230817,
+          "selection": 2.5310556160457747,
+          "per_corpus_selection": {
+            "guitarset": 2.3861244938180928,
+            "swd": 2.675986738273456
+          }
+        },
+        {
+          "update": 1200,
+          "learning_rate": 5e-06,
+          "training_loss": 2.497514955428268,
+          "selection": 2.509692405851296,
+          "per_corpus_selection": {
+            "guitarset": 2.355176975694558,
+            "swd": 2.6642078360080337
+          }
+        },
+        {
+          "update": 1300,
+          "learning_rate": 5e-06,
+          "training_loss": 2.4850128873330517,
+          "selection": 2.4965374197639294,
+          "per_corpus_selection": {
+            "guitarset": 2.33204868632874,
+            "swd": 2.661026153199119
+          }
+        },
+        {
+          "update": 1400,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.4693296632076476,
+          "selection": 2.4899058163773367,
+          "per_corpus_selection": {
+            "guitarset": 2.3226458618548333,
+            "swd": 2.6571657708998404
+          }
+        },
+        {
+          "update": 1500,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.461682418875951,
+          "selection": 2.4783830546071615,
+          "per_corpus_selection": {
+            "guitarset": 2.304415831911101,
+            "swd": 2.6523502773032224
+          }
+        },
+        {
+          "update": 1600,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.4527171651464124,
+          "selection": 2.4760757039342103,
+          "per_corpus_selection": {
+            "guitarset": 2.30087287478532,
+            "swd": 2.6512785330831004
+          }
+        },
+        {
+          "update": 1700,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.4355551186263664,
+          "selection": 2.472746440245059,
+          "per_corpus_selection": {
+            "guitarset": 2.295095277608129,
+            "swd": 2.6503976028819896
+          }
+        },
+        {
+          "update": 1800,
+          "learning_rate": 2.5e-06,
+          "training_loss": 2.437229566414907,
+          "selection": 2.4642383482725854,
+          "per_corpus_selection": {
+            "guitarset": 2.282694609442888,
+            "swd": 2.645782087102283
+          }
+        }
+      ]
+    }
+  },
+  "status": "passed",
+  "sampler_history_replayed": true,
+  "limitations": [
+    "No model inference or new training; supervised units are frames for BTC and non-PAD tokens for TE-DS.",
+    "Coverage is of eligible windows/crops, not all audio, all possible crops or all chord classes.",
+    "Training losses average the preceding 100-update random batches, not a fixed train evaluation set.",
+    "Frame pool sizes come from audited setup; frame-unit totals are saved logs, not replayed labels. Event token totals are independently replayed.",
+    "One seed and reused development splits; no causal attribution from curve trends."
+  ],
+  "b16_backoff_basis": {
+    "archive_sha256": "fcefca10cb772baa60ab1f3a1dbf01371cf274cad3d0974e61f4a232aae79d18",
+    "final_exposure": {
+      "guitarset": {
+        "examples": 28800,
+        "supervised_units": 649722,
+        "unique_examples": 392
+      },
+      "swd": {
+        "examples": 28800,
+        "supervised_units": 1168644,
+        "unique_examples": 260
+      }
+    },
+    "swd_token_fraction": 0.6426890955946163,
+    "note": "B16 cumulative counts copied from its audited history, not sampler-replayed in this B13 analysis."
+  },
+  "source_sha256_lf": "639e4ff0ea123fad786f0649e9d380d06931e8f7beff9cca93713e4e87aea715"
+}

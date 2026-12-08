@@ -103,3 +103,6 @@ The evidence does **not** support a decoder-only remedy or immediate architectur
 No new training experiment, notebook, loss, encoder, dataset or student is implemented by this import review. The planned diagnostic is complete; do not extend it indefinitely instead of making a stated, testable intervention. Preserve uncertainty about fitting versus representation versus domain causes. All evidence remains conditional, one seed and reused development data.
 
 Reproduce with `python tools/verify_component_probe.py` using the original B18/B16 result ZIPs and current sealed selection manifest; preserve completed output before rerunning and enable assertions.
+
+
+Follow-up design (8 December): the [B13 coverage audit](BILLBOARD_MIXTURE_INSTRUCTION.md#b13-coverage-audit-and-next-experiment-design--8-december-2026) confirms E saw all eligible crops. The concrete next candidate is an unchanged-budget source-normalized CE pair on B16 backoff, not a repeat of Billboard admission or a blanket LR/epoch increase. Design only; no training implementation yet.

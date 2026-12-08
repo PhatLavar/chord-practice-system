@@ -332,3 +332,8 @@ Scripted proof checks no target/future leakage and gold-root quality conditionin
 Backoff train→development root/quality is GuitarSet 72.73→63.64% / 64.39→56.06%, SWD 46.85→29.73% / 62.16→43.24%. Strict training is weaker too, especially SWD root 42.34%. Both incomplete train fitting and matched development gaps remain under correct prefixes; root/special-root gains from backoff do not repair quality learning uniformly. Macro-quality and tiny rare strata are retained, not hidden. Conditional gold-root quality/joint scores are not free-running chord accuracy.
 
 The planned diagnostic is complete. Next proposed stage is one bounded fitting/optimization intervention with a fresh unchanged-recipe control, unchanged data/architecture/raw-reference metrics, informed by existing negative SWD LR/budget controls. No decoder-only explanation, immediate encoder replacement, blind grid or automatic extra-data claim. No new training/notebook/model/dataset/student is launched by this review.
+
+
+## B13 exposure review — 8 December 2026
+
+[Audited coverage and bounded E design](BILLBOARD_MIXTURE_INSTRUCTION.md#b13-coverage-audit-and-next-experiment-design--8-december-2026): three-corpus training already ran. E saw every eligible crop; F Billboard window coverage was 86.93%. Prioritize an isolated source-normalized E loss comparison on the unchanged B16 backoff data/architecture/budget. No new training notebook or model run is implemented by this analysis.

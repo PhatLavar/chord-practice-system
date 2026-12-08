@@ -149,3 +149,62 @@ Lỗi population còn xuất hiện ở input full: candidate phát một X even
 Các cơ chế này phù hợp [diagnostic E ở B3 trước đây](TE_DS_MIXTURE_UNKNOWN_DIAGNOSTIC.md), nay lặp lại sau đổi frontend và thêm Billboard; không phải bug implementation mới được tìm ra. Test/micro-fit qua chỉ chứng minh chạy được, chưa chứng minh học đủ full source. Chưa có bằng chứng thêm data, đổi tiêu chí chọn validation hoặc tăng LR chung sẽ sửa được; giữ các đối chứng âm trước đó.
 
 Giữ nguyên weights/kết quả B13. Thiết kế tiếp theo nên là **đối chứng recipe E gần nguồn gốc hơn**, dựa preprocessing/augmentation tác giả, khai báo riêng điều kiện label policy nếu thử rút gọn. Trước tiên định nghĩa task đang tái lập, giữ raw-reference evaluation cũ bên cạnh diagnostic target-view mới. Tách thay đổi target, augmentation và budget để không gom thành một cải thiện architecture giả. Chưa xác nhận được biện pháp chữa hiệu quả; lượt này không chạy architecture mới/student hoặc benchmark paper. Muốn so trực tiếp cần tương thích audio, nhãn, split, train/inference, không chỉ tên model.
+
+
+## Audit coverage B13 và thiết kế lượt tiếp theo — 8/12/2026
+
+Trạng thái: **chỉ phân tích và thiết kế; chưa tạo notebook hoặc train mới**. Đính chính đề xuất vừa rồi: [B13 đã train cả GuitarSet + SWD + Billboard](BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b13-gpu-result--7-december-2026), không cần làm lại admission như một hướng mới. B16–B18 quay về hai corpus để chẩn đoán target/decoder/thành phần; checkpoint B18 không phải model ba corpus.
+
+### Dataset đầy đủ khác với số mẫu thực sự được xem
+
+B13 đưa toàn bộ window/crop train hợp lệ vào nguồn lấy mẫu. 25/25/50 là tỉ lệ **lượt lấy mẫu**, không phải chỉ giữ 25%/25%/50% dataset. Trong mỗi corpus, sampler lấy đồng đều có hoàn lại. Split, vùng feature quan sát được và khả năng mã hóa target vẫn quyết định mẫu hợp lệ; coverage 100% pool không có nghĩa mọi audio/chord chi tiết đều được dùng.
+
+[Report](../../reports/baselines/billboard-mixture/exposure-analysis.json) và [lệnh phân tích](../../tools/analyze_billboard_exposure.py) kiểm hash ZIP với audit cũ, replay mọi lượt lấy source/index và đối chiếu toàn bộ hash/counter đã log. Tổng token E được tính lại từ target index trong ZIP. Kích thước pool F lấy từ setup đã audit; tổng frame supervision F là số log, chưa tái dựng nhãn train gốc. NPZ cache local khác hash bản GPU; không thay thế chúng như feature byte-identical. Không forward hoặc cập nhật model.
+
+Số cuối lượt; trung bình là draws/pool, không đảm bảo từng mẫu được xem bằng nhau:
+
+| Nhánh / teacher | Corpus | Pool hợp lệ | Mẫu khác nhau đã xem | Coverage | Lượt lấy mẫu | Trung bình/mẫu |
+|---|---|---:|---:|---:|---:|---:|
+| Hai corpus F | GuitarSet | 740 | 740 | 100% | 16.000 | 21,62 |
+| Hai corpus F | SWD | 655 | 655 | 100% | 16.000 | 24,43 |
+| Ba corpus F | GuitarSet | 740 | 740 | 100% | 8.000 | 10,81 |
+| Ba corpus F | SWD | 655 | 655 | 100% | 8.000 | 12,21 |
+| Ba corpus F | Billboard | 7.837 | 6.813 | 86,93% | 16.000 | 2,04 |
+| Hai corpus E | GuitarSet | 394 | 394 | 100% | 28.800 | 73,10 |
+| Hai corpus E | SWD | 260 | 260 | 100% | 28.800 | 110,77 |
+| Ba corpus E | GuitarSet | 394 | 394 | 100% | 14.400 | 36,55 |
+| Ba corpus E | SWD | 260 | 260 | 100% | 14.400 | 55,38 |
+| Ba corpus E | Billboard | 2.870 | 2.870 | 100% | 28.800 | 10,03 |
+
+Pool F là window 108 frame, pool E là crop event mã hóa được; không dùng chung mẫu số. E ba corpus có số lần xem tối thiểu G/S/B là 21/34/1, tối đa 55/81/23. Billboard đạt đủ coverage tại check 1.800; G/S tại check 400/200. E đối chứng đạt đủ G/S tại check 200/100. Đây là check đầu tiên ghi nhận đủ, không phải update chính xác vừa chạm đủ. F còn 1.024 window Billboard chưa thấy; chưa biết chúng có chứa các chord quyết định hay không.
+
+Gộp pool rồi shuffle duyệt hết mỗi epoch là cách hợp lệ. Nhưng Billboard khi đó chiếm khoảng 84,89% mẫu F hoặc 81,44% mẫu E, thay vì 50%; ta thay đổi cả trọng số nguồn và thứ tự/lặp mẫu. Có thể cô lập việc tránh lặp bằng queue shuffle từng source với quota/budget cũ. Tuy nhiên E đã thấy đủ dữ liệu, nên đây chưa phải ưu tiên chữa E. Đã xem đủ không đồng nghĩa học đủ, dữ liệu đa dạng đủ hoặc nhận tốt từng chord.
+
+### Learning curve nói gì?
+
+Tại update 1.600/1.700/1.800, CE validation E hai corpus giảm 2,38527 → 2,37689 → 2,36931; E ba corpus giảm 2,47608 → 2,47275 → 2,46424. Cả hai chọn update cuối. Đây là dấu hiệu còn cải thiện theo CE, chưa chứng minh train lâu hơn sẽ tăng recognition. Loss train là trung bình các batch ngẫu nhiên trong 100 update trước đó, không phải đánh giá trên tập train cố định. Loss E ba corpus ở ba check là 2,4527 → 2,4356 → 2,4372, không giảm đơn điệu.
+
+F hai corpus chọn update 1.600 với mean G/S Tetrads 39,69%, kết thúc 39,03%. F ba corpus chọn 2.000 nhưng 1.900 → 2.000 chỉ tăng 37,057% → 37,059%. Không nên tăng ngân sách chung cho hai teacher chỉ vì một curve còn giảm. CE khác recognition/boundary.
+
+Giữ bằng chứng âm cũ: [SWD CQT LR 3e-5](TE_DS_SWD_FULL_LR.md#verified-full-corpus-result) làm Tetrads 19,51% → 17,20% dù CE giảm nhẹ. [B2 E budget gấp đôi](B2_MIXTURE_INSTRUCTION.md#verified-gpu-results) tăng GuitarSet 8,33% → 12,13% nhưng SWD 16,46% → 16,39%. Khác frontend/target/context nên không bác bỏ mọi thí nghiệm chroma sau này; nhưng không thể trình bày tăng LR/epoch như cách đã được chứng minh hiệu quả.
+
+### Thiết kế ưu tiên: đối chứng cách tổng hợp loss theo corpus cho E
+
+Dùng [recipe backoff B16](E_TARGET_POLICY_PLAN-VIE.md) và [kết quả B18](E_COMPONENT_PROBE_PLAN-VIE.md). Chỉ thử **một thay đổi: chuẩn hóa loss riêng từng source**, dựa implementation CE hiện có trong `src/acr/training/ted.py`; không phải architecture mới hay phương pháp đã được chứng minh chữa lỗi.
+
+50/50 crop không tạo 50/50 token: E đối chứng B13 có 33,10% token G / 66,90% S; nhánh ba corpus là 15,22/30,57/54,21%. B16 backoff cũng có 649.722/1.168.644 token G/S, khoảng 35,73/64,27%, dù mỗi source đều 28.800 lượt crop. Với mean CE gộp, tỉ trọng token mỗi global batch ảnh hưởng trọng số nguồn; tỉ lệ tích lũy này không phải trọng số gradient chính xác toàn lượt. Đây là cơ chế đo được, chưa phải nguyên nhân đã chứng minh; giảm trọng số SWD có thể làm SWD tệ hơn.
+
+| Điều kiện | Loss của một global batch |
+|---|---|
+| Đối chứng mới, recipe cũ | Tổng CE token hai source / tổng token không PAD |
+| Candidate | 0,5 × mean CE token G + 0,5 × mean CE token S |
+
+Cố định hai lượt: seed 20261119, toàn bộ khởi tạo giống nhau, cùng 392/260 crop train và 98/64 crop CE-development, recognition vẫn đủ 100/66 crop audio. Giữ NNLS24 crop-first original waveform B16, exact-first/backoff targets, TE-DS unknown289, Adam/LR milestones. Mỗi lượt 1.800 update, global/microbatch 32/4, sampler source 50/50 với cùng draws, monitor mỗi 100 update, không early stopping/resume. LR đầu 1e-5, giảm còn nửa ở B/2 và một phần tư ở 3B/4. Tổng ngân sách đề xuất là hai lượt 1.800 update, không mở rộng tự động. Không thêm corpus/augmentation/tokenizer/class balancing/decoder/EOS penalty/student. B16 cũ là mốc truy xuất, không thay lượt đối chứng mới.
+
+Mẫu số từng source phải tính trên **toàn global batch**, dùng cố định khi cộng gradient qua microbatch và chỉ optimizer step một lần. PAD loại khỏi loss; N/X, time/root/quality và EOS giữ quy tắc cũ; SOS chỉ là input. Log ordinary token CE riêng, tránh coi loss mới thấp hơn là thắng do đổi thang đo. Test bắt buộc trước triển khai: gradient microbatch tương đương whole-batch, có sequence dài ngắn khác nhau và PAD.
+
+Chọn checkpoint vẫn là earliest strict minimum **mean G/S ordinary validation token CE**, giống nhau hai nhánh; không chọn lại theo Tetrads/loss mới sau khi thấy kết quả. Báo selected/terminal Root/MajMin/Triads/Tetrads riêng từng corpus theo raw reference cũ, segmentation, X, EOS và quality precision/coverage/support. Chạy probe conditional B18 cố định sau train, giữ cảnh báo quality nhận gold root và shared strict prefix; probe không chọn checkpoint. Thêm CE native-policy trên tập train/validation cố định từng source để phân biệt fitting thật với loss batch ngẫu nhiên.
+
+Tiêu chí screening tạm chốt trước triển khai: mean G/S Tetrads selected tăng ít nhất 1 điểm phần trăm và không corpus nào giảm (tolerance 1e-6 theo score). Giữ cả terminal và component tradeoff. Một seed/development tái dùng không chứng minh significance hay đủ chuẩn teacher. Nếu chỉ CE tăng, recognition một corpus giảm hoặc train conditional vẫn yếu, ghi rõ giới hạn; không tự tăng budget hay đổi sampler để cứu kết quả. Không tự mở seed sweep.
+
+Giữ B13 làm mốc Billboard. Chỉ quay lại phép so sánh ba corpus khi đã xét cặp E này, với recipe/control mới được khai báo rõ. Coverage Billboard của F là câu hỏi sampler riêng, chưa ghép F vào thí nghiệm loss E. **Bước triển khai sau:** thêm tùy chọn loss cô lập + kiểm gradient, rồi notebook session mới cho hai lượt. Lượt review này chưa viết code train, notebook hay chạy model mới.

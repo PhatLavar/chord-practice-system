@@ -103,3 +103,6 @@ Chưa có cơ sở sửa decoder đơn thuần hoặc thay architecture ngay. Gi
 Lượt import review chưa triển khai train/notebook/loss/encoder/data/student mới. Diagnostic đã hoàn tất theo kế hoạch; không kéo dài vô hạn thay vì chọn can thiệp có giả thuyết kiểm được. Vẫn giữ uncertainty giữa fitting, representation và domain; đây là một seed, conditional và development đã dùng nhiều lần.
 
 Chạy lại bằng `python tools/verify_component_probe.py` khi có ZIP kết quả B18/B16 gốc và manifest đã seal; giữ output cũ trước khi chạy lại, bật assertion.
+
+
+Thiết kế tiếp nối (8/12): [audit coverage B13](BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#audit-coverage-b13-và-thiết-kế-lượt-tiếp-theo--8122026) xác nhận E đã thấy mọi crop hợp lệ. Candidate tiếp theo là cặp CE chuẩn hóa từng source trên B16 backoff với budget cũ; không lặp admission Billboard hay tăng LR/epoch chung. Mới thiết kế, chưa triển khai train.
