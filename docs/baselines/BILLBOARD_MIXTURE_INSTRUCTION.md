@@ -380,3 +380,8 @@ Detailed decisions stay under ignored `runs/`; tables/provenance stay under `rep
 ## B20 follow-up — one bounded E intervention, 8 December 2026
 
 At the user's request, [B20](E_ENCODER_WARMUP.md) precedes student implementation. Reuse the three-corpus B13 whole-record NNLS24 data, with two fresh E runs: 400 sequence-CE versus encoder-only frame-CE prefix updates, then the same 1,800 sequence updates. Both select on Billboard dev CE, so the fresh sequence-prefix run is the matched control; historical B13 is context. This released-code-inspired frame warmup is not paper MSE pretraining. F stays frozen. Failure of the fixed recognition/transfer/boundary screen ends this branch and returns to student; a pass needs seed confirmation. No full GPU result yet. The earlier audit and its negative findings stay unchanged.
+
+
+## B20 verified completion — 9 December 2026
+
+The [returned B20 study](E_ENCODER_WARMUP.md#verified-gpu-result--9-december-2026) fails its original screen: Billboard/SWD Tetrads +1.13/+1.33 points, GuitarSet −1.08, Billboard boundary F1 8.00% → 4.41%. Both selected states equal their update-1,800 terminal states. Archive/weight/source/draw/selection checks and independent token/timeline rescoring pass. Preserve the negative result and frozen B13 pair; no B20 promotion or more warmup seeds. Next is the student protocol with supervised/F/E/ordinary-FE/selective-FE controls.

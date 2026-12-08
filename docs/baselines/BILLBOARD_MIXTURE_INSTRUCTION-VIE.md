@@ -380,3 +380,8 @@ Decision chi tiết trong ignored `runs/`; bảng/provenance trong `reports/`; t
 ## B20 kế tiếp — một can thiệp E có giới hạn, 8/12/2026
 
 Theo yêu cầu mới, [B20](E_ENCODER_WARMUP-VIE.md) chạy trước student. Giữ data NNLS24 whole-record ba corpus B13, hai E mới: prefix 400 updates CE chuỗi so với CE frame chỉ encoder, rồi cùng 1.800 updates chuỗi. Cả hai chọn bằng Billboard dev CE; đối chứng chính là sequence-prefix mới, B13 cũ chỉ là tham khảo. Đây là warmup frame tham khảo code công khai, không tái lập MSE của paper. F cố định. Trượt screen recognition/transfer/boundary đã khóa thì dừng nhánh E và quay về student; đạt cần xác nhận seed. Chưa có kết quả GPU đầy đủ. Audit và kết quả âm trước đó giữ nguyên.
+
+
+## B20 đã kiểm chứng hoàn tất — 9/12/2026
+
+[B20 đã trả kết quả](E_ENCODER_WARMUP-VIE.md#kết-quả-gpu-đã-kiểm-chứng--09122026), trượt screen cũ: Billboard/SWD Tetrads +1,13/+1,33 điểm, GuitarSet −1,08; Billboard boundary F1 8,00% → 4,41%. Selected của hai bên trùng terminal ở update 1.800. Audit archive/weight/source/crop/selection và chấm lại độc lập token/timeline đều qua. Giữ kết quả âm và cặp B13 frozen; không nâng B20 thành teacher chính hay mở thêm seed warmup. Tiếp theo là protocol student với năm control supervised/F/E/ordinary-FE/selective-FE.

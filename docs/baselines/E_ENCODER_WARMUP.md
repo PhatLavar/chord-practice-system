@@ -2,7 +2,7 @@
 
 [Vietnamese](E_ENCODER_WARMUP-VIE.md) · [Notebook](../../notebooks/baselines/b20_e_encoder_warmup.ipynb) · [Fixed plan](../../configs/baselines/e-encoder-warmup.json) · [Implementation](../../src/acr/experiments/baselines/encoder_warmup.py)
 
-Status, 8 December 2026: protocol and runnable setup prepared; full GPU results pending. This is one bounded E investigation before student supervision, as requested. F stays frozen.
+Status, 9 December 2026: returned GPU archives verified; the prespecified development screen **failed**. Stop this E warmup branch and return to student-protocol design. F stays frozen; no B20 checkpoint is promoted.
 
 ## Why this experiment
 
@@ -60,8 +60,38 @@ The notebook prepares its own inputs after ending an older Kaggle session. GPU r
 
 ## Verification and results ledger
 
-Local verification is recorded under [setup evidence](../../reports/baselines/e-encoder-warmup/setup-verification.json). It covers targets, microbatch gradients, unchanged non-encoder weights, exact prefix transfer, source quotas, paired streams, selection scope, notebook routing and real full-topology smoke on all three existing caches. Full GPU recognition and the decision above remain pending.
+Local verification is recorded under [setup evidence](../../reports/baselines/e-encoder-warmup/setup-verification.json). It covers targets, microbatch gradients, unchanged non-encoder weights, exact prefix transfer, source quotas, paired streams, selection scope, notebook routing and real full-topology smoke on all three existing caches. The returned GPU recognition results and decision are recorded below.
 
 Append imported results and the resulting decision here and in the Vietnamese companion. Preserve the original screen and failed conditions; do not retrospectively replace thresholds or hide a corpus regression.
 
 Local setup completed: **41 focused tests passed**, including ten B20 tests; all **37 notebooks** compile and **44 configs** pass static reference checks. Both real full-topology CPU smoke chains finished (six stages), with matching initialization/draw streams, unchanged candidate non-encoder prefix weights, exact transfer, and Billboard-only common-stage selection. See the setup receipt for hashes and scope. No full GPU result is inferred from this proof.
+
+
+## Verified GPU result — 9 December 2026
+
+Both original archives from `runs/imports/` pass the [independent audit](../../reports/baselines/e-encoder-warmup/result-verification.json). The [verifier](../../tools/verify_encoder_warmup.py) checks ZIP CRC/inventory/manifest hashes, revision `695bf0e`, source/config/split/cache snapshots, all twelve smoke/full stage records, both selected checkpoint payload/state hashes, training-only rosters and reconstructed source draw/unit counts. It reconstructs crop tokens into full timelines and independently rescores **24 endpoint/corpus cases, 744 recording endpoints** including smoke, selected and terminal. Boundary cardinality is independently matched with `mir_eval.util.match_events`. No numerical model-forward replay or retraining occurs; omitted prefix/terminal weights cannot be independently replayed from these archives.
+
+Both fresh conditions select common-stage update **1,800**, so selected and terminal states/results coincide. Each received the declared 400 + 1,800 updates, not early stopping. These are one-seed results on reused development pools.
+
+| Selected result (%) | Sequence-prefix control | Frame-prefix candidate | Candidate − control, points |
+|---|---:|---:|---:|
+| Billboard Tetrads | 23.98 | 25.11 | +1.13 |
+| GuitarSet Tetrads | 9.18 | 8.10 | −1.08 |
+| SWD Tetrads | 24.79 | 26.12 | +1.33 |
+| Billboard boundary F1 ±0.2 s | 8.00 | 4.41 | −3.59 |
+
+**Screen failed:** Billboard recognition passes the ≥+1-point gate and SWD passes transfer. GuitarSet drops 1.079 points, exceeding the allowed one-point drop by about 0.079 point. Independently, Billboard timing clearly fails: 2,674 → 1,518 predicted internal boundaries, with 552 → 279 matches against 11,122 reference boundaries. Precision falls 20.64% → 18.38%; recall 4.96% → 2.51%. This is not just a borderline GuitarSet threshold outcome.
+
+The gain does not solve detailed harmony. Billboard major-quality duration recall rises 41.82% → 44.86%, while minor falls 20.69% → 17.02%. Dominant-7 recall falls 0.596% → 0.053%; min7 and maj7 remain zero, as do the other supported qualities apart from maj/min/7. Candidate predicted N duration is zero. Its predicted X duration rises 2,418.94 → 2,908.03 seconds. Some project-OOV references remain eligible under raw mir_eval Tetrads; do not equate their partial pitch-set matches with recognizing a new output class.
+
+Oversegmentation score rises 90.58% → 94.56%, but undersegmentation score falls 33.23% → 24.88%; the smoother output misses more real changes. The application needs timed changes for accompaniment, so a small Tetrads gain alone is insufficient. The two logged prefix + common-stage compute times are approximately 19.87/18.66 minutes on Tesla T4, excluding isolated profiles, preparation, downloads and export; equal updates did not imply equal compute.
+
+**Decision:** retain this negative result, do not repeat the unchanged B20 notebook or start additional warmup seeds, and do not replace the frozen B13 teacher pair with B20. Historical B13 E +Billboard Tetrads is about 25.13%, versus B20 candidate 25.11%, but recipe/selection/budget differ; this is context, not the matched comparison. The matched comparator remains the fresh B20 sequence-prefix run. No paper-MSE pretraining, event-model impossibility or independent-test claim follows from this result.
+
+Return to the [student supervision draft](../student/STUDENT_SUPERVISION_DRAFT.md): freeze the same student, train-only target alignment, loss/budget definitions and supervised-only/F-only/E-only/ordinary-FE/selective-FE controls before implementation. Keep E provisional and require the E-only/F-only controls to test whether it contributes anything. Reliable rare/Extension/timing supervision and KD benefit remain unproven. This audit does not create student targets or a new notebook.
+
+Recheck without overwriting the report:
+
+```powershell
+.venv/Scripts/python.exe tools/verify_encoder_warmup.py --output runs/b20-result-audit/recheck.json
+```

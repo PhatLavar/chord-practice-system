@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import sys
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -18,6 +19,9 @@ from torch.nn import functional as F
 
 from acr.data import chroma
 from acr.experiments.baselines import encoder_warmup as warmup, mixture
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from verify_encoder_warmup import boundary_check, history_check, screen_check
 
 
 class Model(nn.Module):
@@ -181,6 +185,68 @@ class EncoderWarmupTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "completed"):
                 warmup.compare(Path(directory), warmup.PLAN, "cpu", True)
             launch.assert_not_called()
+
+    def test_audit_screen_requires_all_prespecified_gates(self):
+        screen = warmup.load_plan(warmup.PLAN)["screen"]
+        passing = dict(guitarset=-1.0, swd=0.0, billboard=1.0)
+        self.assertTrue(all(screen_check(passing, 0.0, screen).values()))
+        for corpus, value in (("billboard", 0.99), ("guitarset", -1.01), ("swd", -1.01)):
+            measured = screen_check(dict(passing, **{corpus: value}), 0.0, screen)
+            self.assertFalse(all(measured.values()))
+        self.assertFalse(screen_check(passing, -0.01, screen)["billboard_timing"])
+
+    def test_audit_prefix_recounts_units_and_detects_changed_history(self):
+        # One slot per source gives a fixed stream independent of random sampling.
+        train = {
+            c: [
+                dict(
+                    partition="train",
+                    feature_coverage=True,
+                    duration=0.2,
+                    tokens=[286, 0, 257, 270, 287],
+                )
+            ]
+            for c in chroma.CORPORA
+        }
+        settings = dict(updates=2, global_batch=4)
+        draws = [("guitarset", 0), ("swd", 0), ("billboard", 0), ("billboard", 0)]
+        fingerprint = hashlib.sha256(
+            (json.dumps(draws, separators=(",", ":")) * 2).encode()
+        ).hexdigest()
+        row = dict(
+            update=2,
+            loss=1.0,
+            supervised_units=16,
+            units="frames",
+            exposure=dict(guitarset=2, swd=2, billboard=4),
+            sampled_sha256=fingerprint,
+        )
+        checked = history_check([row], train, settings, 20261119, True, True)
+        self.assertEqual(checked["exposure"]["billboard"]["supervised_units"], 8)
+        for key, value in (("supervised_units", 15), ("sampled_sha256", "wrong")):
+            with self.assertRaises(AssertionError):
+                history_check([dict(row, **{key: value})], train, settings, 20261119, True, True)
+
+    def test_audit_boundary_cardinality_and_N_duration(self):
+        refs = {
+            "s": dict(
+                duration=3.0,
+                events=[
+                    dict(time=0.0, duration=1.0, value="C:maj"),
+                    dict(time=1.0, duration=1.0, value="D:min"),
+                    dict(time=2.0, duration=1.0, value="N"),
+                ],
+            )
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "decisions.zip"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("p/s.lab", "0 0.9 C:maj\n0.9 1.1 D:min\n1.1 3 N\n")
+            with zipfile.ZipFile(path) as archive:
+                checked = boundary_check(archive, "p/", refs, 0.2)
+            self.assertEqual(checked["matched"], 1)
+            self.assertEqual(checked["f1"], 0.5)
+            self.assertAlmostEqual(checked["predicted_N_seconds"], 1.9)
 
     def test_export_binds_results_and_separates_two_selected_weights(self):
         project = Path.cwd()
