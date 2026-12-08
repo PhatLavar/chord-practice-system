@@ -126,3 +126,30 @@ Dừng sau các đối chứng đã định. Không tự tăng cap, thêm data, 
 [Review DeChord](../baselines/teacher-review/DECHORD_REVIEW-VIE.md) phân biệt ensemble/HMM năm model pretrained với student dự kiến học từ F/E và annotation thật. Bảy yếu tố Root/Triad/Bass/7/9/11/13 (Root+Triad gộp trong mạng tham khảo) là prior work, không phải đóng góp mới của bản thảo. Teacher hiện tại không cung cấp target Bass/9/11/13; thành phần thiếu phải mask, không bịa là vắng mặt. Notes/bass parse cho UI và confidence null không phải soft distribution. Review này chưa triển khai/cho chạy student vocabulary lớn hay teacher thứ ba.
 
 Bản thảo vẫn giữ thiết kế pilot CQT lịch sử. Mục tiêu đã làm rõ là bài hát đa nhạc cụ; candidate chroma/Billboard hiện tại không thừa hưởng bảo đảm confidence/coverage B3 cũ. Protocol student thực thi sau này cần chốt lại teacher/input/label, control supervised-only/ordinary KD, alignment thời gian và data role. CE annotation khác auxiliary teacher loss; không chạy draft cũ như protocol full-song hiện tại.
+
+
+## Lộ trình chốt teacher chroma và thí nghiệm KD
+
+Đề xuất trao đổi ngày 8/12/2026, chưa phải protocol thực thi đã khóa. Ưu tiên đóng góp chính của người dùng: supervision từ hai teacher; không mở tìm kiếm architecture vô hạn. Pilot CQT phía trên được giữ làm lịch sử, chưa phải recipe miền bài hát hiện tại đã chọn.
+
+**Representation:** giữ hướng audio → NNLS24 cả bài (bass + treble) → F/E → student để tận dụng Billboard chỉ có feature. Harmony Transformer cung cấp cơ sở cho chroma, nhưng task chord audio của bài gốc chỉ có 26 output (24 major/minor, others, N), chưa chứng minh task 14 quality hoặc TE-DS free-running của mình. [HT §§4.1.1 và 4.2.1](https://archives.ismir.net/ismir2019/paper/000030.pdf). Trước run mới phải khóa extractor/bin order/tuning/rollon/scaling, time origin, context crop và masks; giữ rõ khác biệt recipe B13/B16–19 lịch sử. Chroma là lựa chọn thực dụng, chưa chứng minh hơn CQT. BTC pretrained CQT là đối chứng tùy chọn trên audio đã admit, không thuộc contract chính.
+
+| Data | Vai trò đề xuất | Giới hạn |
+|---|---|---|
+| Billboard NNLS24 + nhãn chi tiết | Nguồn pop-song chính hiện chạy được cho teacher/KD development | Vai trò 367/110 cũ đã được xem nhiều lần, không phải untouched test; chưa admit raw audio |
+| GuitarSet / SWD | Tận dụng audio/nhãn hiện có để kiểm extraction và transfer | Miền phụ, không chọn model ứng dụng chỉ theo điểm các bộ này |
+| Audio bài hát đa nhạc cụ mới + nhãn matching | Pilot nhỏ kiểm alignment/extraction, sau đó có tập ứng dụng riêng được giữ lại | Kiểm version/recording, alignment và overlap; pilot nhỏ chưa là benchmark rộng |
+| Chroma Beatles / USPOP vừa tìm | Audit khả năng tải/schema trước, chưa thêm train | Theo beat, khác NNLS24; nhãn Beatles rút về 25 category; chưa biết overlap USPOP có chord labels |
+| AAM mix audio + chord labels | Đối chứng nguồn synthetic/pretraining cho cả F/E ở lượt sau, nếu cần | Chưa kiểm mapping quality/transfer; không thay test bài hát thật |
+
+AAM là nguồn có audio khả thi để xem xét, chưa thay data thật: [release v1.1.0](https://zenodo.org/records/5794629), [nghiên cứu ACR synthetic năm 2025](https://arxiv.org/html/2508.05878v1). Chưa tải/admit tại đây. Không thêm AAM cùng lúc với loss/model/decoder mới trong một thí nghiệm.
+
+**Việc đầu tiên: audit B13 Billboard với weights đã đóng băng.** Dùng prediction control/+Billboard và checkpoint identity hiện có. Đo Tetrads timeline đầy đủ, support/precision/recall từng quality, N/X, timing và duration F-only/E-only/both/neither đúng của các component thực sự hỗ trợ. Ground truth dùng chấm kết quả, không cấp boundary/prefix hay acceptance policy lúc triển khai. Diagnostic oracle chỉ là upper bound. Muốn confidence mềm phải có frozen replay riêng vì export thiếu toàn bộ logits F; không bịa probability từ label. Boundary Billboard có phần được provider nội suy, nên giới hạn phát biểu precision thời gian rất nhỏ.
+
+**Giới hạn công phát triển teacher.** Tạm đóng băng F để xem E. Không bắt E có accuracy tổng cao hơn F, nhưng cần chứng minh bổ sung đúng/timing có ích và precision/coverage để có cơ sở supervise. Nếu audit tìm được vấn đề cụ thể có thể sửa, chỉ đề xuất tối đa một can thiệp E có control/cost cố định, xác nhận khi có kết quả hứa hẹn trước khi chọn cặp. Chốt threshold/selection/budget trên development trước run. Nếu thất bại giữ kết quả âm và dừng mở rộng; không chọn E yếu chỉ vì thiết kế cần hai teacher. Train-fit/gold-prefix tốt chưa đủ đạt gate.
+
+**Sau đó khóa thí nghiệm student.** Giữ cùng student nhỏ, input/vocabulary, labeled examples, seed khởi tạo, optimizer/update budget và định nghĩa loss cho: (1) CE annotation, (2) CE + F, (3) CE + E, (4) CE + F/E thông thường, (5) CE + F/E có chọn lọc. Giữa ordinary và selective giữ nguyên loại target/loss, chỉ đổi selection; báo cáo lượng target được nhận và normalization. Phân biệt logits mềm với pseudo-label cứng. Target E lấy từ free-running prediction, có alignment thời gian, không từ gold prefix. Component thiếu phải mask. Chỉ tạo teacher targets cho recording train của student; calibration/selection tách final evaluation. Repeat ghép seed (ba seed cho so sánh hứa hẹn) kiểm khả năng lặp lại, không tự tạo dữ liệu đánh giá độc lập.
+
+Train teacher không được dùng nhãn final test để chọn; vẫn kiểm recording/edition và overlap composition. Evaluation gồm Tetrads/Root/MajMin/Triads, timing, quality, N/X và size/latency student. Đóng góp chính là chênh lệch student so với supervised-only, F-only và ordinary F/E, không chỉ accuracy teacher, oracle union hay trừ điểm HT paper. Trước hết làm supervised KD trên bài có nhãn; thêm unlabeled/SSL là câu hỏi sau. Billboard feature-based vẫn kiểm được giả thuyết KD; cần audio bài mới để xác nhận trọn đường extraction/player triển khai.
+
+Lượt này chỉ cập nhật đề xuất. Chưa tải corpus, tạo notebook train, thay teacher, chọn threshold hay triển khai student.
