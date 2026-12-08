@@ -1,0 +1,19 @@
+{
+  "protocol": "b21-boundary-segmental-chroma-v1",
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "seed": 20261119,
+  "conditions": ["frame_flat", "span_flat", "span_factor"],
+  "updates": 1800,
+  "check_every": 100,
+  "global_batch": 32,
+  "microbatch": 4,
+  "learning_rate": 0.0001,
+  "boundary_loss_weight": 1.0,
+  "boundary_positive_weight": "expected negative/positive grid counts under train-only 25/25/50 crop sampling",
+  "threshold": 0.5,
+  "peak_radius_frames": 1,
+  "source_proportions": {"guitarset": 1, "swd": 1, "billboard": 2},
+  "selection": "earliest strict maximum operational Billboard development Tetrads every 100 updates",
+  "screen": {"tetrads_gain_points": 1.0, "maximum_transfer_drop_points": 1.0, "maximum_boundary_f1_drop_points": 0.0},
+  "scope": "Three fresh encoder-only shared-backbone ablations on unchanged B13 NNLS24/splits/strict eligible train crops. Gold mapped spans train pooled recognition; own predicted boundaries at operational inference. Equal observed-frame-weighted chord CE and weighted boundary BCE, no gradient through hard cuts. No decoder/EOS, pretrained weights, new data, augmentation, F training or student. One exposed-development seed; no early stopping. Prefer pooled-flat if it passes unless factorization adds a further admitted one-point gain. Historical TE-DS is not a matched architecture-only comparator."
+}

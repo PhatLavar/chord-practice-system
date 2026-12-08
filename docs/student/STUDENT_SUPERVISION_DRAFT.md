@@ -4,6 +4,10 @@ Draft dated **5 December 2026**. [Vietnamese companion](STUDENT_SUPERVISION_DRAF
 
 **Current status — 9 December 2026:** B13 and the [B20 E warmup result](../baselines/E_ENCODER_WARMUP.md#verified-gpu-result--9-december-2026) are verified. B20 fails the fixed screen: Billboard/SWD recognition gains accompany GuitarSet and Billboard timing regression. End that E branch; keep F frozen/E provisional and return to prespecifying the five student controls. Root/Triad filtering, Extension/rare/timing quality and KD benefit remain unproven. The CQT design below is historical; no student implementation/training has run.
 
+## Current execution priority — B21 architectural screen
+
+Following the user's later choice, [B21 E′](../baselines/E_SEGMENTAL.md) is the active teacher-side study before student implementation. It tests the boundary/pooling/factorization concept; it is not a B20 retry or a qualified new teacher. The frozen-selector qualification proposal below remains an alternative, currently deferred. No student target generation/training runs in B21. Review the operational results before changing the frozen teacher pair or allocating student compute.
+
 ## Proposed qualification gate — research review, 9 December 2026
 
 The [skills-based direction review](../baselines/teacher-review/RESEARCH_DIRECTION_REVIEW.md) recommends a cheaper prerequisite: test whether frozen E selects more correct Root/Triad supervision than F-only masks matched by recording, component, full F-predicted chord distribution and accepted duration. This new null analysis is designed, not run. It does not reopen failed B20. A positive result gates a four-arm hard-supervision student pilot (human-only, all-F, matched-F, real-E-filter); a negative result directs the immediate pilot to supervised/F-only evidence. E-only, ordinary FE and confidence/soft-KD controls remain required for broader claims, not silently equated with this minimal selector test. The current reference families are frozen, but E is not certified as a final teacher. The linked protocol proposes NNLS24, in contrast to the historical CQT design below; no student implementation or new notebook is created.

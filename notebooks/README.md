@@ -39,3 +39,8 @@ Application clarified after B19: full mixed-instrument songs, not isolated guita
 ## B20: bounded three-corpus E encoder warmup
 
 [b20_e_encoder_warmup.ipynb](baselines/b20_e_encoder_warmup.ipynb) runs two fresh E conditions on Billboard + GuitarSet/SWD whole-record NNLS24. Each uses 400 prefix + 1,800 sequence updates; only the prefix objective changes. Frame-CE encoder warmup is inspired by released code, not a reproduction of paper MSE pretraining. Fresh-session setup prepares all inputs; no old ZIP Input is needed. Download both result/checkpoint ZIPs. See the [fixed screen, limits and stop rule](../docs/baselines/E_ENCODER_WARMUP.md). Returned [GPU results](../docs/baselines/E_ENCODER_WARMUP.md#verified-gpu-result--9-december-2026) fail the fixed screen: Billboard/SWD Tetrads improve but GuitarSet and Billboard timing regress. B20 is complete; preserve both ZIPs, do not repeat this unchanged run. Next is student-protocol design, not another E sweep.
+
+
+## B21: boundary-aware segmental E′
+
+[b21_e_segmental.ipynb](baselines/b21_e_segmental.ipynb) prepares three new conditions on Billboard + GuitarSet/SWD NNLS24: frame-flat, span-flat, span-factor. Each runs 1,800 updates, seed20261119, no early stopping; own-boundary Billboard Tetrads selects checkpoints. Gold-span training/oracle evaluation are explicitly separated from operational inference. Fresh session, no old ZIP Inputs. Download both results/checkpoint ZIPs (three selected full weights). [Protocol and limits](../docs/baselines/E_SEGMENTAL.md). Full GPU results pending; B20 remains closed.

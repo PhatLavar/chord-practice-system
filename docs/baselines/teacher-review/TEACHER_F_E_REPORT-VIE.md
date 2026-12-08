@@ -22,6 +22,10 @@ Trước implementation student, chạy [B20 warmup encoder](../E_ENCODER_WARMUP
 
 [Review bằng chứng và các hướng](RESEARCH_DIRECTION_REVIEW-VIE.md) thu hẹp “chốt architecture” thành chọn họ reference, chưa phải chốt teacher cuối đủ chuẩn. Ưu tiên qualification E frozen không train, so selector thật với F-only null khớp duration/phân bố chord F để tách thông tin thời điểm khỏi target mass/majority. Đạt mới có pilot student tối thiểu có điều kiện. E′ boundary-aware tham khảo Harmony Transformer là lựa chọn study riêng nếu đổi ưu tiên sang E độc lập mạnh hơn; chưa chọn architecture/train E mới. B20 vẫn trượt/đóng, cặp frozen giữ nguyên, semantic MSA tách riêng. Các thí nghiệm mới được thiết kế, chưa có kết quả.
 
+### Study architecture B21 đang thực hiện — theo lựa chọn người dùng
+
+Người dùng chọn hướng E′ dựa trên hai paper. [B21](../E_SEGMENTAL-VIE.md) triển khai ba control cùng encoder: frame-flat + boundary BCE, pooled-flat học gold spans, pooled-factorized Root/Quality. Giữ contract NNLS24 ba corpus; selection dùng Billboard Tetrads với boundary tự dự đoán, oracle tách riêng. Đây là adaptation ý tưởng, không reproduction hai full architecture. B20 vẫn trượt/đóng, F frozen, E′ chưa được promote. Proposal selector/student trước tạm hoãn trong lúc screen này được đánh giá, không tự mở hai study. Chờ kết quả GPU đầy đủ.
+
 ### Mục tiêu ứng dụng và ưu tiên đánh giá
 
 Luồng mong muốn là **audio bài hát nhiều nhạc cụ → tên hợp âm và thời điểm giữ/chuyển → hướng dẫn người chơi đánh theo**. Model phải suy ra thay đổi từ audio, không có boundary hoặc chord trước đó do ground truth cung cấp. Baseline bidirectional/crop-context hiện tại chưa chứng minh độ trễ cho nhận diện live/causal. Chưa có bằng chứng ứng dụng full-song đã đủ chất lượng hay hướng dẫn chord hiếm đáng tin cậy.

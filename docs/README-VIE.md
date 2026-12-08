@@ -117,3 +117,6 @@ Tiếng Anh là ngôn ngữ chính của dự án. Đặt tài liệu mới tron
 
 
 Theo yêu cầu mới, [B20 warmup encoder E](baselines/E_ENCODER_WARMUP-VIE.md) chạy trước student: hai E mới trên NNLS24 Billboard/GuitarSet/SWD giữ nguyên, prefix 400 updates CE chuỗi so với CE frame chỉ encoder, rồi cùng 1.800 updates chuỗi. [Notebook session mới](../notebooks/baselines/b20_e_encoder_warmup.ipynb) tự chuẩn bị data, không cần ZIP Input cũ. Kết quả GPU [đã kiểm chứng](baselines/E_ENCODER_WARMUP-VIE.md#kết-quả-gpu-đã-kiểm-chứng--09122026): Billboard/SWD Tetrads +1,13/+1,33 điểm, GuitarSet −1,08; Billboard boundary F1 8,00% → 4,41%. Screen trượt; dừng nhánh E, giữ cặp frozen và quay về thiết kế protocol student. Không nâng checkpoint B20 thành teacher chính.
+
+
+[B21 teacher E′ boundary-aware](baselines/E_SEGMENTAL-VIE.md) theo lựa chọn người dùng đang là screen trước student: ba control frame/pooling/factorization cùng encoder, NNLS24 Billboard/GuitarSet/SWD giữ nguyên. [Notebook](../notebooks/baselines/b21_e_segmental.ipynb) chạy 1.800 updates/nhánh, không early stopping, setup session mới, selection bằng boundary tự dự đoán và oracle tách riêng. Không cần ZIP Input cũ. Chờ kết quả GPU đầy đủ; F frozen và chưa promote teacher mới.

@@ -123,3 +123,8 @@ Ablation tối thiểu sau này: (A) cùng encoder, readout flat170 theo frame v
 Gold spans được dùng supervise train và oracle diagnostic riêng, không dùng trong inference thực tế/target student. Train trên gold spans nhưng infer bằng predicted spans có exposure mismatch. Boundary hard-threshold/argmax không tự truyền gradient từ recognition về boundary head: phải thiết kế contract train hai giai đoạn hoặc approximation differentiable có cơ sở trước implementation. Có hai loss chưa đồng nghĩa đã joint end-to-end đúng.
 
 Bằng chứng operational là Tetrads với boundary tự dự đoán và boundary P/R/F1. Điểm oracle-boundary chỉ chẩn đoán: oracle cũng yếu thì chỉ cải thiện segmentation là chưa đủ; oracle mạnh nhưng predicted yếu thì localization/error propagation là nút thắt đáng kiểm tra tiếp. Chưa có claim E tốt hơn, chord hiếm, novelty hay KD benefit trước đối chứng. Proposal selector rẻ trước đó vẫn có thể chọn; nhánh architecture mới là cách phân bổ công sức khác, không tự mở cả hai study đồng thời.
+
+
+## Implementation B21 theo lựa chọn người dùng
+
+Nhánh architecture phía trên đã được triển khai thành [B21](../E_SEGMENTAL-VIE.md): frame-flat/span-flat/span-factor cố định, balance chỉ train, selection bằng boundary tự dự đoán, oracle riêng. Ưu tiên execution mới này tạm hoãn proposal selector/student trước, không chạy cả hai nhánh hay đổi quyết định âm của B20. Kết quả GPU đầy đủ còn chờ.

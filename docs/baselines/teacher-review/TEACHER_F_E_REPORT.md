@@ -22,6 +22,10 @@ The [independently verified B20 result](../E_ENCODER_WARMUP.md#verified-gpu-resu
 
 The [new evidence/alternatives review](RESEARCH_DIRECTION_REVIEW.md) narrows “finalized architectures” to selected reference families, not qualified final teachers. It recommends a zero-training frozen-E selector qualification against duration/full-F-chord-matched F-only nulls before a conditional minimal student pilot. This separates temporal information from target mass and majority-class effects. A boundary-aware E′ inspired by Harmony Transformer is a separately scoped alternative if standalone E quality becomes the priority; no new E architecture or training is selected now. B20 remains failed/closed, the frozen pair is unchanged, and semantic MSA remains a separate branch. The proposed analysis and student conditions are not executed results.
 
+### Active architectural study B21 — user-selected follow-up
+
+The user chose the two-paper E′ architectural route. [B21](../E_SEGMENTAL.md) implements three new shared-encoder controls: frame-flat plus boundary BCE, gold-span-trained pooled-flat, and pooled-factorized Root/Quality. All use the existing three-corpus NNLS24 contract; operational selection uses own-boundary Billboard Tetrads, oracle diagnostics stay separate. This study adapts ideas rather than reproducing either original full architecture. B20 remains failed/closed, F stays frozen and E′ is not promoted. The earlier frozen-selector/student proposal is deferred while this authorized screen is evaluated; no two studies are launched implicitly. Full GPU results pending.
+
 ### Product goal and evaluation priority
 
 The intended interface is **mixed-instrument song audio → time-aligned chord names/holds/changes → play-along guidance**. Models must infer changes from audio; reference event boundaries and previous gold chords are unavailable at use time. Current offline, bidirectional/crop-context baselines do not establish a live/causal latency guarantee. We have not yet demonstrated a qualified full-song application or reliable rare-chord playback guidance.

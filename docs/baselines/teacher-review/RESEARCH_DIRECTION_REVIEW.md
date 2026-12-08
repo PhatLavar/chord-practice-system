@@ -123,3 +123,8 @@ Minimum future ablation: (A) shared encoder + frame-flat170 readout and auxiliar
 Gold spans may supervise training and a separately named oracle diagnostic, never operational inference or student target generation. A model trained with hard gold spans but inferred with predicted spans has exposure mismatch. Hard threshold/argmax boundaries do not automatically pass gradients from recognition to the boundary head: specify a two-stage training contract or a justified differentiable approximation before implementation. Do not claim end-to-end joint learning merely because the code contains two losses.
 
 Use predicted-boundary Tetrads plus boundary P/R/F1 as operational evidence. Oracle-boundary recognition only helps distinguish span classification from boundary errors. If oracle recognition is already weak, improving segmentation is insufficient; if oracle is strong but predicted-boundary output weak, localization/error propagation is the next measured bottleneck. No claim of better E, rare-chord recovery, novelty or KD benefit precedes these controls. The earlier cheap-selector proposal remains available; choosing this new architectural branch is a different allocation of project effort, not a reason to silently expand both studies.
+
+
+## B21 implementation following the user's choice
+
+The architectural branch above is now implemented as [B21](../E_SEGMENTAL.md), with fixed frame-flat/span-flat/span-factor controls, train-only balancing, own-boundary selection and separate oracle diagnostics. This newer user-directed execution priority defers the earlier selector/student proposal; it does not run both branches or alter B20's negative decision. Full GPU results remain pending.

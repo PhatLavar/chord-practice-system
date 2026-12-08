@@ -117,3 +117,6 @@ English is the primary language for project documentation. Place new documents u
 
 
 The user-requested [B20 E encoder-warmup study](docs/baselines/E_ENCODER_WARMUP.md) now precedes student implementation: two fresh E runs on unchanged Billboard/GuitarSet/SWD NNLS24, comparing a 400-update sequence prefix with encoder-only frame supervision before the same 1,800 sequence updates. [Fresh-session notebook](notebooks/baselines/b20_e_encoder_warmup.ipynb), no previous ZIP Input required. Returned GPU results are [verified](docs/baselines/E_ENCODER_WARMUP.md#verified-gpu-result--9-december-2026): Billboard/SWD Tetrads +1.13/+1.33 points, GuitarSet −1.08, Billboard boundary F1 8.00% → 4.41%. The fixed screen fails; stop this E branch, preserve the frozen pair and return to student-protocol design. No B20 checkpoint promoted.
+
+
+The user-selected [B21 boundary-aware E′ study](docs/baselines/E_SEGMENTAL.md) is now the active teacher-side screen before student work: three same-encoder frame/pooling/factorization controls on unchanged Billboard/GuitarSet/SWD NNLS24. [Notebook](notebooks/baselines/b21_e_segmental.ipynb): 1,800 updates each, no early stopping, fresh-session setup, own-boundary Billboard selection and separate oracle diagnostics. No previous ZIP Input needed. Full GPU results pending; F remains frozen and no new teacher is promoted.

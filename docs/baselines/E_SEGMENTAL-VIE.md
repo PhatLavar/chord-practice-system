@@ -1,0 +1,75 @@
+# B21 — Teacher E′ boundary-aware theo segment
+
+## Material Passport
+
+- Ngày: 09/12/2026. Skill: `brainstorming-research-ideas` (failure analysis, simplicity, decomposition), ARS experiment-agent plan và `lean-build` cho scope implementation.
+- Trạng thái: setup local đã kiểm chứng, chưa có kết quả GPU đầy đủ. Đây là study architecture mới theo lựa chọn người dùng, không chạy lại B20. Proposal selector frozen/student tạm hoãn trong lúc đánh giá B21.
+- [English](E_SEGMENTAL.md), [plan](../../configs/baselines/e-segmental.json), [notebook](../../notebooks/baselines/b21_e_segmental.ipynb).
+
+## Câu hỏi và ba đối chứng
+
+Boundary supervision + một dự đoán mỗi vùng có cải thiện recognition/timing trên ba corpus NNLS24 không? Root/Quality sharing có giúp thêm ngoài pooling không?
+
+| Điều kiện | Train recognition | Inference chính |
+|---|---|---|
+| A `frame_flat` | CE170 từng frame quan sát được | Argmax frame; boundary head chỉ auxiliary |
+| B `span_flat` | Pool embedding theo gold mapped-label spans, head flat170 | Pool theo boundary tự dự đoán, một chord/span |
+| C `span_factor` | Cùng gold spans, scores Root/Quality trên170 ký hiệu hợp lệ | Cùng own-boundary pooling, head factorized |
+
+Ba nhánh dùng **chỉ encoder** của source TE-DS đã pin: bốn lớp, width512, tám heads, inner1024, input LayerNorm gốc. Không giữ parameter decoder sequence không dùng. Encoder/boundary khởi tạo giống nhau; A/B còn có head flat khởi tạo giống nhau. Head C khác shape/parameter count và phải báo. Không pretrained weights, time tokens hay EOS. Giữ F nguyên trạng.
+
+[HT §§3.3–3.4](https://archives.ismir.net/ismir2019/paper/000030.pdf) là cơ sở boundary/region aggregation; [event SPLIT §2.2](https://arxiv.org/html/2604.24386v1) là cơ sở Root/Quality sharing. Đây là adaptation, không giữ nguyên hai model, không thử MSE pretraining hay claim reproduction/novelty chỉ vì ghép hai ý tưởng. Encoder gọi động qua adapter source tác giả đã pin, không vendoring implementation.
+
+C tính joint logits `root_score[root(c)] + quality_score[quality(c)]`, normalize trên170 ký hiệu project hợp lệ: N0,12×14 chord1…168,X169. Root có13 scores; Quality16 theo thứ tự14 quality project +N/X. Không phát tổ hợp component sai nghĩa. Đây là factorized readout, không phải chuỗi SPLIT autoregressive hay xác suất component độc lập đã calibration. Sau này có thể align theo cùng ký hiệu chord cho KD dễ hơn, nhưng integer order BTC/project vẫn cần mapping rõ; boundary uncertainty/calibration chưa được đo và export này chưa phải soft target student.
+
+## Data và nhãn cố định
+
+Dùng B13 NNLS24 whole-record rollon1, admission/raw/split cũ: GuitarSet240/60, SWD38/10, Billboard367/110 train/dev. Mọi nhánh dùng chung strict event-eligible, feature-covered train crop pools của B13 E. Lấy mẫu có hoàn lại trong nguồn, quota G/S/B25/25/50 theo crop; không bỏ từng đó phần trăm dataset. Không data mới, augmentation, backoff, scalar fitting hay student.
+
+Input257×24 trên lưới0,1s. Chỉ supervise frame nằm hẳn trong phần quan sát được:256 frame cho crop25,6s; endpoint là context. Annotation raw tại grid time map supported/N về project ID; OOV/X/gap thành X169, khác padding không quan sát. Gold spans là các run của mapped labels. Thay đổi quá ngắn bị mất trên lưới hoặc giữa hai chord đều OOV không khôi phục được từ contract này; giữ raw reference khi chấm để không che mất lỗi.
+
+Boundary target=1 khi mapped label đổi giữa hai frame quan sát liền nhau. Bỏ crop-start/padding, không coi là negative. Positive BCE weight bằng expected negative/positive frames dưới phân phối crop train25/25/50. Không dùng dev fit weight.
+
+## Contract train và inference
+
+`L = mean chord CE170 theo observed frames + weighted boundary BCE`, coefficient boundary1. Denominator toàn global batch giống nhau ba nhánh; logits pooled được lặp trên số frame của span để không tự đổi sang equal-event weighting. Frame cuối ngắn dùng cùng quy ước grid-unit giữa các nhánh; chấm bằng duration thật. Microbatch dùng denominator của toàn global batch.
+
+Đây là multitask shared-encoder với **recognizer học gold spans**. Chord loss cập nhật encoder/readout; BCE cập nhật encoder/boundary head. Không có chord-loss gradient qua hard cuts. Không claim recognition-through-segmentation differentiable hoàn toàn hay tái lập binary-neuron optimization của HT. Gold→predicted-span mismatch được giữ rõ và đo bằng oracle diagnostic; lượt đầu không thêm scheduled mixing hay giai đoạn train khác.
+
+Inference chính chỉ nhận feature/geometry. Boundary sigmoid threshold cố định `>0,5`, local peak radius1 frame, plateau lấy điểm đầu; không search threshold/min-duration. Output weighted-BCE không phải calibrated confidence. Luôn có edge đầu crop; internal cuts tạo pooled spans. Chord lặp trong span, stitch crop, merge nhãn giống nhau và điền X ở tail thiếu feature. A không dùng cuts cho recognition. Báo riêng boundary head P/R/F1 và final merged-chord P/R/F1; gate dùng loại sau. Boundary đầu crop không được học; seam artifacts vẫn nằm trong timeline chính.
+
+Chỉ B/C có thêm **oracle spans theo mapped-reference-grid ở checkpoint selected**. Chỉ cung cấp cuts, không cung cấp chord label cho readout. Lưu riêng `oracle/`, không chọn checkpoint/gate, claim timing thực tế hay tạo nhãn student từ oracle. Đây là diagnostic, không đảm bảo upper bound số học. A không có oracle. Oracle recognition yếu thì chữa boundary riêng chưa đủ; oracle cao nhưng operational thấp gợi ý span mismatch/localization, chưa chứng minh đó là nguyên nhân duy nhất.
+
+## Budget, selection và quyết định trước kết quả
+
+Seed20261119, **1.800 updates/nhánh, tổng5.400**, cộng ba profile độc lập một update. Global/microbatch32/4. Adam mới LR1e-4, betas(0,9;0,98), eps1e-9, weight decay0; LR còn nửa sau900, một phần tư sau1.350. Dùng scale LR frame classification, khác sequence-E lịch sử1e-5. Khớp khởi đầu RNG train, draw và budget; không early stopping/sweep. Khớp crop/update không đồng nghĩa cùng FLOPs/thời gian. TE-DS cũ là context, không phải đối chứng architecture-only khớp điều kiện.
+
+Chọn checkpoint bằng **Billboard dev Tetrads với boundary tự dự đoán**, best sớm nhất nếu bằng, mỗi100 updates: cùng18 cơ hội. Oracle không chọn. Báo selected/terminal Root/MajMin/Triads/Tetrads, duration quality hợp lệ/đúng, N/X trong timeline, over/undersegmentation, boundary P/R/F1 ±0,2s và tài nguyên trên cả ba nguồn.
+
+Tính B−A(pooling), C−B(factorization), C−A(combined). Span condition chỉ thành candidate development so A khi Billboard Tetrads tăng≥1 điểm, G/S không giảm>1 điểm, Billboard final-boundary F1 không giảm. Ưu tiên B đơn giản hơn nếu qua; chỉ chọn C khi B không qua hoặc C còn qua cùng safeguards với gain≥1 điểm so B. Giữ mọi contrast, không giấu factorization trượt. Một seed dương cần xác nhận seed ghép cặp trước promotion. Cả B/C không qua thì giữ kết quả âm và dừng screen; không tự tăng budget, tune threshold/loss hay thêm corpus.
+
+Đây là practical cost gate trên development đã tiếp xúc, không phải significance của test độc lập. Support rare nhỏ, khác parameter count, oracle mismatch và chưa có Billboard audio vẫn là giới hạn. E′ recognition tăng chưa chứng minh có ích cho KD.
+
+## Chạy, output và theo dõi
+
+Mở B21 trên Kaggle, bật Internet + một GPU. Setup session mới clone/pull repo, cài requirements, thêm `src` vào kernel đang chạy, kiểm tra source NNLS/tác giả đã pin, tải raw cũ. Không cần ZIP Input cũ hoặc giữ session trước. Chuẩn bị smoke cả ba corpus, chạy ba chuỗi CPU profile/train, rồi full cache và CUDA matrix. Smoke dùng topology encoder thật, hai updates/nhánh,batch4/micro2; không có ý nghĩa kết luận performance.
+
+Ví dụ stage full từ root repo sau setup data:
+
+```bash
+python -m acr.experiments.baselines.segmental --condition span_flat --stage profile --device cuda --output runs/b21-example/profile
+python -m acr.experiments.baselines.segmental --condition span_flat --stage train --device cuda --profile runs/b21-example/profile --output runs/b21-example/train
+```
+
+Notebook chạy đủ nhánh ở process riêng, có profile khớp. `history.json` log selection/exposure/loss mỗi100 updates; `run.json` lưu completion/error/time/memory và linkage nguồn/input/checkpoint. Trước log100 đầu có thể cần đợi; profile cung cấp thời gian đầu tiên, chưa hứa runtime. Nếu không tiến triển30 phút hoặc một arm quá hai GPU-giờ, giữ log/state và kiểm tra, không tự đổi budget/retry. Path lỗi/dở dang bị từ chối ghi đè; retry có chủ đích dùng run tag mới. Chỉ tái dùng stage hoàn tất khi identity/hash khớp.
+
+Tải **hai ZIP** `b21-e-segmental-seed20261119-results.zip` và `b21-e-segmental-seed20261119-results-checkpoints.zip`, thêm vào local `runs/imports/`. Results gồm comparison smoke/full, timeline selected/terminal operational và oracle riêng, crop decisions/log/snapshot code/config/data-metadata. Checkpoint ZIP đúng ba full selected weights. Không xuất raw audio/features,last/smoke weights; stage hash giữ linkage đã ghi. Export chưa tự promote teacher.
+
+## Sổ setup và kết quả
+
+Test cần kiểm tra endpoint/coverage/X/N, balance chỉ train, factor scores hợp lệ, peak picking, pooling gradient, microbatch/global objective, inference không đọc gold, admission, routing notebook fresh-session và manifest/tách ZIP. Phải qua smoke topology thật trên ba cache có sẵn trước khi publish setup. Kết quả GPU đầy đủ còn chờ; nhập kết quả sau và giữ nguyên các rule đã khóa.
+
+
+Bằng chứng release local: **44 test liên quan đều qua** (11 B21); hàm matrix notebook thật hoàn tất sáu stage smoke CPU encoder đầy đủ trên ba cache. Đã kiểm tra khớp khởi tạo encoder/boundary, head A/B, luồng crop/frame exposure, chọn operational sớm nhất, state selected finite không chứa decoder và oracle B/C tách riêng. Hai lần smoke tái lập selected/terminal state hash sau khi làm rõ metadata. Parameter active A/B **8.504.539**, C **8.432.206**, chưa phải claim latency GPU. `model_config` được ghi là cấu hình constructor upstream để trích/khởi tạo encoder tái lập, có cả field decoder/289 tokens không dùng; model giữ lại không có decoder, readout thực tế170 ký hiệu project.
+
+Preflight full cache/targets cũng qua, không update model: eligible train crop G/S/B394/260/2870; giữ toàn bộ validation crop100/66/985; train-only boundary positive weight22,8811847423. [Receipt setup](../../reports/baselines/e-segmental/setup-verification.json) ghi provenance và phạm vi. Còn chờ chạy GPU đầy đủ và quyết định admission; điểm smoke chưa chứng minh architecture có hiệu quả.
