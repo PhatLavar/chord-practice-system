@@ -1,12 +1,14 @@
 # Bản thảo student supervision và knowledge distillation
 
-Bản thảo ngày **5/12/2026**, cập nhật **9/12/2026**. [English](STUDENT_SUPERVISION_DRAFT.md). Các lựa chọn lịch sử bên dưới đã thu hẹp thành [pilot S1 ordinary hard transfer](S1_INSTRUCTION-VIE.md) có implementation. Setup/smoke local đã kiểm chứng; tạo target/train full Kaggle còn chờ. Soft KL và selective KD vẫn là giả thuyết tương lai, không phải kết quả đã chạy.
+Bản thảo ngày **5/12/2026**, cập nhật **9/12/2026**. [English](STUDENT_SUPERVISION_DRAFT.md). Các lựa chọn lịch sử bên dưới đã thu hẹp thành [pilot S1 ordinary hard transfer](S1_INSTRUCTION-VIE.md) có implementation. Output S1 Kaggle full đã audit; execution hoàn tất nhưng FE trượt screen cải thiện đã khóa. Soft KL và selective KD vẫn là giả thuyết tương lai, không phải kết quả đã chạy.
 
 **Trạng thái hiện tại — 9/12/2026:** screen teacher B20/B21 giữ đóng. Phân tích selector E đã xong: mean useful-supervision gain **+0,488 điểm**, interval mô tả95% **[+0,276;+0,710]**, chưa đạt gate thực dụng+1 điểm. E có tín hiệu dương nhỏ có điều kiện; chưa phải selective policy qua gate hay lợi ích student đã đo. Giữ frozen B13 F BTC / E TE-DS; đóng góp chính vẫn là student học cả hai kèm annotation thật. Không mở lại tối ưu teacher như điều kiện bắt buộc.
 
-## Execution hiện tại — S1 sẵn sàng cho Kaggle
+## Screen S1 đã hoàn tất — 09/12/2026
 
-[Qualification đã xong](E_SELECTOR_QUALIFICATION-VIE.md) giữ selective FE hoãn theo cost gate âm không đổi. [S1](S1_INSTRUCTION-VIE.md) đã implementation bốn student BTC nhỏ giống nhau: human, human+F, human+E, human+F+E; mọi arm có annotation CE và prediction B13 frozen train-only tạo mới. Student401.578 parameters, F3.021.482/E21.315.409. Smoke CPU notebook thật hoàn tất target generation và bốn chain profile/train;49 test liên quan qua. Full CUDA1seed2000updates/arm chưa chạy local. Dùng [s01_hard_transfer.ipynb](../../notebooks/student/s01_hard_transfer.ipynb) với gói Input gọn `s1-frozen-fe-teachers-v1.zip`; tải results và bốn selected weights student riêng. Setting execution hiện tại nằm ở S1; thiết kế CQT/hai corpus/selector lịch sử bên dưới không phải lệnh train đang dùng.
+[Kết quả S1](S1_INSTRUCTION-VIE.md) đã audit theo raw reference: Billboard Tetrads human/F/E/FE **46,606/46,752/46,343/46,567%**. Cả bốn chạy đủ 2.000 updates, chọn đúng mốc cuối. FE−human/F/E là −0,0386/−0,1848/+0,2244 điểm, không đạt screen +1 điểm trước mỗi control. [Receipt](../../reports/student/s1-hard-transfer/result-verification.json): kiểm chứng 48 bộ endpoint/corpus, 1.488 lượt bản thu, 645 record target train full và bốn selected weights; 56 test liên quan qua. Chưa replay numerical GPU forward/optimizer hay review khác họ model. Initialization dựng CPU bằng torch 2.15 khác Kaggle 2.11; kiểm tra common initialization theo log và exact selected weights là các bằng chứng riêng.
+
+Đóng recipe S1 y hệt, không tự mở thêm seed/loss/budget/data. Kết quả âm một seed với hard Root/Triad chưa bác bỏ toàn bộ hai-teacher KD. Đề xuất kế tiếp: so supervision E13/E21 không train, F giữ nguyên; sau review mới khóa protocol student đối chứng riêng. [Control và stopping đề xuất chi tiết](S1_INSTRUCTION-VIE.md) giữ nguyên screen cũ đã trượt. Chưa implementation notebook/config student mới; các lựa chọn trong draft lịch sử bên dưới không phải lệnh execution hiện tại.
 
 ## Qualification selector đã hoàn tất — 9/12/2026
 

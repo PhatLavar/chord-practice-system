@@ -36,3 +36,9 @@ Append-only index for research artifacts produced with installed ARIS skills. Pr
 | 2026-12-09 | surgical-patch | [docs/student/S1_INSTRUCTION.md](docs/student/S1_INSTRUCTION.md) | implementation | Corrected upload instructions and transport proof |
 | 2026-12-09 | surgical-patch | [docs/student/S1_INSTRUCTION-VIE.md](docs/student/S1_INSTRUCTION-VIE.md) | implementation | Vietnamese corrected upload instructions |
 | 2026-12-09 | surgical-patch | [docs/baselines/BASELINE_RESEARCH_LOG.md](docs/baselines/BASELINE_RESEARCH_LOG.md) | implementation | Observed Kaggle rejection, bounded repair and verification record |
+| 2026-12-09 | analyze-results | [tools/verify_student.py](tools/verify_student.py) | result-review | S1 archive/protocol/target/draw verification and saved-decision rescoring |
+| 2026-12-09 | analyze-results | [tests/test_student_audit.py](tests/test_student_audit.py) | result-review | Four known-answer geometry/label/admission checks |
+| 2026-12-09 | analyze-results | [reports/student/s1-hard-transfer/result-verification.json](reports/student/s1-hard-transfer/result-verification.json) | result-review | Verified exported evidence, negative fixed screen and explicit replay/reviewer limits |
+| 2026-12-09 | analyze-results + experiment-plan | [docs/student/S1_INSTRUCTION.md](docs/student/S1_INSTRUCTION.md) | result-review | Returned S1 metrics, diagnostics, negative decision and proposed bounded E21 follow-up |
+| 2026-12-09 | analyze-results + experiment-plan | [docs/student/S1_INSTRUCTION-VIE.md](docs/student/S1_INSTRUCTION-VIE.md) | result-review | Vietnamese S1 result and proposed follow-up |
+| 2026-12-09 | analyze-results + experiment-plan | [AI_HANDOFF.md](AI_HANDOFF.md) | result-review | Current verified S1 outcome and next proposed diagnostic; no new training |

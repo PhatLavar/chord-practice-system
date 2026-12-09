@@ -2,18 +2,24 @@
 
 **Read this first when joining or resuming the project.** This is the maintained context entry point for Codex, Claude or another assistant. It routes readers to protocols and evidence; it does not replace them.
 
-Last updated: **9 December 2026**, Asia/Bangkok. Implementation baseline: `421d83d` (S1 Input repair); initial S1 implementation: `65ba0ea`. This handoff changes documentation only.
+Last updated: **9 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. The current review adds an auditor, tests and evidence; training/model/notebook/config remain unchanged.
 
 ## 1. Current state and next authorized action
 
-**S1 OUTPUT FILES PRESENT — AUDIT PENDING. Keep S1 unchanged with frozen B13 F/E.** During this handoff task, both expected ZIPs appeared in local `runs/imports/`. Only file presence/names/sizes were checked, not contents, completeness, provenance or scores. Do not infer a completed/successful run yet. Finish this documentation; the next research action is verification of these outputs before another experiment, teacher replacement or seed expansion.
+**S1 AUDITED — EXECUTION COMPLETE, FIXED IMPROVEMENT SCREEN FAILED.** The user submitted both ZIPs and authorized result checking plus research-based next-direction analysis. [Bilingual result/proposed follow-up](docs/student/S1_INSTRUCTION.md), [receipt](reports/student/s1-hard-transfer/result-verification.json), [verifier](tools/verify_student.py).
 
-Files observed in local `runs/imports/` on 9 December 2026:
+All four students completed 2,000 updates and selected update 2,000. Billboard Tetrads human/F/E/FE: **46.606/46.752/46.343/46.567%**. FE−human/F/E: **−0.0386/−0.1848/+0.2244 percentage points**, below the fixed +1-point/all-control gate; FE also loses timing to F. Close the unchanged S1 recipe: no automatic extra seeds, loss/budget/data sweep or teacher promotion. This negative one-seed hard Root/Triad result does not disprove all two-teacher or soft KD.
 
-- `s1-hard-transfer-seed20261119-results.zip` — 52,327,352 bytes
-- `s1-hard-transfer-seed20261119-results-checkpoints.zip` — 5,971,897 bytes
+Verified 4,607 manifested result files, four selected weights, six smoke/645 full train target records, source/split/teacher identities, draw/exposure/selection logs and **48 endpoint/corpus cases (1,488 recording endpoints)** against raw references. **56 related tests pass.** No numerical GPU forward/optimizer replay or external different-family reviewer is claimed. Local initialization under torch 2.15.0+cpu differs from recorded Kaggle 2.11.0+cu130; the mismatch is retained, not presented as exact initialization reproduction.
 
-Next, verify integrity/manifests, run/config/source/checkpoint identities, execution completeness, selection and exported metrics before interpreting scores. Compare all four conditions, retain negative findings and update this handoff and S1 documentation. Received, verified and successful are different states.
+Train-only Billboard accepted/supported Root precision: F74.43%, E42.23%; coverage94.65%/84.88%. These conditional in-sample values use different accepted subsets, not calibrated confidence or held-out/matched-coverage teacher ranking. Weak E supervision is a plausible explanation, not an isolated causal finding.
+
+Original outputs remain local and unchanged:
+
+- `runs/imports/s1-hard-transfer-seed20261119-results.zip` — 52,327,352 bytes
+- `runs/imports/s1-hard-transfer-seed20261119-results-checkpoints.zip` — 5,971,897 bytes
+
+**Next proposed action, not yet executed:** no-training comparison of existing B13 E versus B21 B supervision, F fixed, same exposed dev recordings/native student grid; use B21's selected operational own-boundary outputs, never oracle cuts. Inspect component precision/coverage/complementarity before separately freezing a new student protocol. No E21 adapter, S2 notebook/config or new training is implemented in this review. The current user request ends with this audit/report; obtain their next direction before launching the proposed follow-up.
 
 The recent discussion reopened possible future use of B21 as teacher E. The user then explicitly chose to finish **existing S1 first**. B21 has not replaced B13; no revised student experiment was authorized by that discussion.
 
@@ -35,7 +41,7 @@ The broader ACR/MSA plan discusses musical section timelines. Current implemente
 
 Older documents contain superseded next-step statements. Latest explicit user instructions govern the next action. Protocols/configs describe intent; returned manifests, snapshots and verified outputs establish what ran. Resolve differences by date, run identity and scope. This summary cannot override evidence or silently resolve a material contradiction.
 
-## 4. Active S1 experiment
+## 4. Completed S1 experiment — reference contract
 
 Entry point: [s01_hard_transfer.ipynb](notebooks/student/s01_hard_transfer.ipynb), designed for a fresh Kaggle session.
 
@@ -57,7 +63,7 @@ S1 is **hard component transfer**, not soft KL or selective/agreement KD. No con
 
 Primary metric: raw-reference duration-weighted Tetrads. Report all three corpora, Root/MajMin/Triads, per-quality support, chord-boundary P/R/F1 ±0.2 seconds, over/undersegmentation, selected/terminal outputs and resources. Old P1 frame accuracy and P2 event accuracy are not the same metric. The fixed FE screen requires Billboard +1 percentage point against each human/F/E control, no G/S drop above one point and no Billboard boundary-F1 loss. Exact definitions remain in the protocol/config; do not change rules after results.
 
-[Initial setup receipt](reports/student/s1-hard-transfer/setup-verification.json): 49 related tests and real CPU teacher/student smoke. [Input repair receipt](reports/student/s1-hard-transfer/kaggle-input-verification.json): 52 related tests, exact ZIP/expanded restoration and a matching six-record CPU target replay. These are setup proofs, not full GPU scores. Development pools have been inspected repeatedly; no independent-test, annotation-saving or student benefit follows.
+[Initial setup receipt](reports/student/s1-hard-transfer/setup-verification.json): 49 related tests and real CPU teacher/student smoke. [Input repair receipt](reports/student/s1-hard-transfer/kaggle-input-verification.json): 52 related tests, exact ZIP/expanded restoration and a matching six-record CPU target replay. These are historical setup proofs; the new full-result receipt and limitations are summarized above. Development pools have been inspected repeatedly; no independent-test, annotation-saving or student benefit follows.
 
 ## 5. Kaggle Input and outputs
 
@@ -77,11 +83,11 @@ Original filenames begin `b5-billboard-fe-seed20261119`: **B13 is the notebook n
 | B21 | Boundary-aware segmental adaptation inspired by Harmony Transformer and the event paper; not a faithful reproduction of either full paper |
 | B21 B / C | Billboard operational Tetrads 48.25% / 44.96%; both fail improvement screen versus B21 frame control A, 50.50% |
 | Frozen-E selector | Mean useful-mass gain +0.488 points, below fixed +1-point gate; selective pilot deferred |
-| S1 | Ordinary four-condition student pilot implemented; output ZIPs present, audit pending |
+| S1 | Four-condition student outputs audited; fixed FE improvement screen failed, no automatic rerun |
 
 Details: [B13](docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md), [B20](docs/baselines/E_ENCODER_WARMUP.md), [B21](docs/baselines/E_SEGMENTAL.md), [selector](docs/student/E_SELECTOR_QUALIFICATION.md). B21 B pools predicted spans with a flat readout; C adds Root/Quality factorization. A remains a frame recognizer.
 
-A failed B21 improvement screen does not prove it cannot teach a student. Architecture inspiration also does not prove usefulness. Cross-study training/objectives/selection differ, so B13-versus-B21 scores do not isolate architecture. Possible later B21 teacher evaluation remains open, **after existing S1 is audited**. Preserve historical failed screens rather than relabeling them as passes.
+A failed B21 improvement screen does not prove it cannot teach a student. Architecture inspiration also does not prove usefulness. Cross-study training/objectives/selection differ, so B13-versus-B21 scores do not isolate architecture. S1 is now audited. The proposed next diagnostic concerns B21 supervision, not another teacher-training campaign or an already adopted checkpoint. Preserve historical failed screens rather than relabeling them as passes.
 
 ## 7. Data, repository and access
 
@@ -124,7 +130,8 @@ Update this file **in the same work unit** when user direction, active task, not
 | Date | Update |
 |---|---|
 | 2026-12-09 | Initial handoff: S1 unchanged with B13 F/E. B21 remains a future candidate discussion. Input repair baseline `421d83d`. |
-| 2026-12-09 | Final presence check found both expected S1 ZIPs locally (sizes recorded above). Updated state to audit pending; no result interpretation or new training. |
+| 2026-12-09 | Final presence check found both expected S1 ZIPs locally. Recorded audit-pending state. |
+| 2026-12-09 | User authorized S1 audit: exported evidence verified, 48 endpoint sets/1,488 recording endpoints, 56 tests; fixed improvement screen fails. Closed unchanged recipe; proposed no-training E21 diagnostic only. |
 
 ## 10. Copyable onboarding prompt
 
