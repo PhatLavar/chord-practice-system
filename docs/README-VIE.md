@@ -1,6 +1,8 @@
 # Chord Practice System
 
-Mục tiêu là **audio bài hát nhiều nhạc cụ → chuỗi hợp âm có thời gian để người chơi đánh theo**. [Quyết định teacher và bằng chứng hiện tại](baselines/teacher-review/TEACHER_F_E_REPORT-VIE.md#quyết-định-hiện-tại-cho-phân-tích-hợp-âm-cả-bài-hát--8122026) phân biệt candidate miền Billboard với chẩn đoán GuitarSet/SWD. Tiếp theo: audit reliability Billboard chỉ đọc, chưa có notebook train mới.
+**AI mới tiếp nhận: đọc [AI_HANDOFF.md](../AI_HANDOFF.md) trước.** Trạng thái 9/12/2026: S1 dùng F/E frozen từ B13 đã có hai ZIP output local, đang chờ kiểm chứng; chưa đổi teacher. File bàn giao ghi thứ tự đọc, quyết định mới nhất và quy tắc cập nhật; các bước tiếp theo trong tóm tắt lịch sử có thể đã được thay thế.
+
+Mục tiêu là **audio bài hát nhiều nhạc cụ → chuỗi hợp âm có thời gian để người chơi đánh theo**. [Quyết định teacher và bằng chứng hiện tại](baselines/teacher-review/TEACHER_F_E_REPORT-VIE.md#quyết-định-hiện-tại-cho-phân-tích-hợp-âm-cả-bài-hát--8122026) phân biệt candidate miền Billboard với chẩn đoán GuitarSet/SWD.
 
 [Kết quả B19](baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md#kết-quả-gpu-b19-đã-kiểm-chứng--8122026) đã audit: loss E chuẩn hóa theo source tăng Tetrads GuitarSet 15,95% → 18,77% nhưng giảm SWD 18,24% → 16,85%. Mean hai corpus tăng 0,72 điểm, trượt tiêu chí chung. Giữ pooled-token E làm reference chẩn đoán G/S; không cần chạy B19 lại.
 

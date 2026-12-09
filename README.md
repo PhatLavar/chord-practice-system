@@ -1,6 +1,8 @@
 # Chord Practice System
 
-The target is **mixed-instrument song audio → timestamped chords for play-along accompaniment**. [Current teacher decisions and evidence](docs/baselines/teacher-review/TEACHER_F_E_REPORT.md#current-decision-for-song-to-chord-accompaniment--8-december-2026) distinguish the Billboard song-domain candidates from GuitarSet/SWD diagnostics. Next: read-only Billboard reliability analysis; no new training notebook.
+**AI collaborators: read [AI_HANDOFF.md](AI_HANDOFF.md) first.** Current state (9 December 2026): S1 with frozen B13 F/E has both output ZIPs locally; verification is pending. The handoff provides the reading order, latest decisions and maintenance rules. Historical next-step statements below may be superseded.
+
+The target is **mixed-instrument song audio → timestamped chords for play-along accompaniment**. [Current teacher decisions and evidence](docs/baselines/teacher-review/TEACHER_F_E_REPORT.md#current-decision-for-song-to-chord-accompaniment--8-december-2026) distinguish the Billboard song-domain candidates from GuitarSet/SWD diagnostics.
 
 [B19 results](docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md#verified-b19-gpu-result--8-december-2026) are audited: source-normalized E loss improves GuitarSet Tetrads 15.95% → 18.77% but reduces SWD 18.24% → 16.85%. The +0.72-point equal-corpus mean fails the prespecified joint screen. Retain pooled-token E as the G/S diagnostic reference; no B19 rerun is needed.
 
