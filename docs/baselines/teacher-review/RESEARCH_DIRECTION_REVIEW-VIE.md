@@ -193,3 +193,61 @@ Hướng này thu hẹp claim thành **supervised compression dùng thông tin �
 ACR pseudo-label/selective KD đã có ở [Phan và cộng sự](https://arxiv.org/html/2602.19778v1); pipeline nhiều audio không nhãn của họ khác pilot đầy đủ annotation của ta. Tra cứu cũng thấy [abstract IEEE về Heterogeneous Knowledge Distillation for Automatic Chord Recognition](https://ieeexplore.ieee.org/abstract/document/11682444), mô tả teacher CNN/BLSTM/Transformer. Đây mới là **đầu mối trùng lặp ở mức abstract**; chưa lấy toàn văn và chưa đối chiếu metadata độc lập trong lượt này. Generic nhiều teacher/trọng số cũng đã có prior art. Không tuyên bố novelty chỉ từ số teacher hoặc vì search hẹp chưa ra đúng tên phương án.
 
 Khuyến nghị kế tiếp vẫn là **qualification nhỏ không train**, chưa tự mở architecture hoặc 8.000 updates mới. Kiểm tra E frozen có thêm thông tin region/component hữu ích so với F trên miền đã khớp không. Nếu chọn hướng privileged, cần khóa riêng controls trên và chấm student độc lập trên held-out Tetrads/timing trong budget cố định; gain oracle teacher khi train không phải endpoint. Có tín hiệu dương mới xác nhận seed cặp; nếu E không hơn control F-region/direct annotation liên quan thì không giữ E chỉ để bảo toàn câu chuyện hai teacher. Giữ các screen âm cũ và phương án supervised/F-only. Người dùng chưa chọn hướng rẽ này.
+
+
+## Phản biện giả thuyết frame/event — 9 December 2026
+
+Người dùng làm rõ cơ chế mong muốn: F cung cấp bằng chứng theo thời gian chi tiết; E tạo vùng hợp âm nhất quán; student học cả hai cùng annotation thật. Đây là **giả thuyết lỗi có thể bù nhau**, chưa phải hệ quả tất yếu của tên architecture. Phương án privileged-region ở phần trước vẫn là lựa chọn khác chưa được chọn. Lượt này chỉ phân tích và ghi docs, không đổi teacher, loss hay notebook.
+
+### Những điểm có thể làm hỏng lập luận
+
+- **Đầu ra theo frame không có nghĩa chỉ nhìn cục bộ.** BTC hiện tại có attention hai chiều trong108 frame. Đầu ra event cũng không bảo đảm đúng biên. Dự đoán một C:maj suốt chuỗi C:maj → G:maj → A:min rất ít phân mảnh nhưng bỏ cả hai lần đổi chord. Phải đo cả cắt thừa và gộp sai.
+- [B13](../BILLBOARD_MIXTURE_INSTRUCTION.md) trên Billboard có boundary F1 ±0,2s F43,60/E4,66%; recall biên của E chỉ2,63%. Chưa có cơ sở gọi E hiện tại là chuyên gia timing. [B21](../E_SEGMENTAL.md) span-flat tăng timing so với frame-flat đối chứng39,67/32,62% nhưng giảm Tetrads48,25/50,50%. Đây là đánh đổi đã quan sát, chưa phải bù trừ thành công. So B13 với B21 chỉ là bối cảnh lịch sử vì điều kiện train khác nhau.
+- **Lọc agreement khác với học sửa lỗi.** Nơi F sai/E đúng chính là nơi hai teacher bất đồng; mask chỉ giữ agreement loại luôn tín hiệu đó. Agreement có thể tăng precision nhãn, nhưng chưa chứng minh student học được phần E sửa cho F. Hai architecture khác nhau vẫn có thể sai cùng kiểu.
+- **S1 chỉ thử một phần ý tưởng.** Nó truyền nhãn cứng Root/Triad lên lưới frame, chưa có mục tiêu riêng cho boundary, duration hoặc quan hệ trong vùng. Nhãn đó có thể truyền timing gián tiếp, nhưng không cô lập cơ chế truyền cấu trúc event. Kết quả âm ở budget cố định vẫn phải giữ. Việc checkpoint tốt nhất nằm cuối và còn tăng giới hạn kết luận hội tụ, không tự cho phép kéo dài run.
+- Có thể gọi cách đó là **hard distillation / teacher-assisted supervision**. Soft KD cần phân phối; selective KD cần quy tắc chọn/trọng số rõ. S1 không phải soft KL distillation. Teacher và student dùng cùng tập có nhãn vẫn có thể giúp regularization/compression, nhưng chưa chứng minh thêm dữ liệu độc lập hoặc tiết kiệm annotation.
+
+### Xét các nguyên nhân người dùng nêu
+
+| Giả thuyết | Đánh giá dựa trên bằng chứng |
+|---|---|
+| Chroma làm mất thông tin quan trọng | Có thể đúng với một số phân biệt. Chroma gộp các cao độ cách nhau octave, không gộp mọi chord cùng root: C–E–G khác C–Eb–G. NNLS24 còn tách bass/treble nhưng mất chi tiết register/phổ. Hai teacher cùng đầu vào mất thông tin không thể tự tạo lại bằng chứng bị mất chỉ nhờ KD; ngữ cảnh vẫn có thể giúp giải mơ hồ. |
+| Vì chroma nên E yếu | Chưa cô lập được. [Ba seed đối chứng frontend](../FRONTEND_REPEAT_INSTRUCTION.md): CQT→chroma F GuitarSet23,01→25,71%, SWD46,97→53,33%; E8,68→10,32% và16,14→17,14%. Chroma có ích trong recipe này, chưa chứng minh luôn hơn hoặc tương đương CQT. |
+| Cần thử nhiều architecture hơn | Trước hết cần kiểm tra độ trung thành với cơ chế nguồn. TE-DS đã là encoder–decoder. B21 dùng encoder với pooling theo hard cuts; loss nhận diện không truyền gradient qua việc chọn cut. Đây là adaptation, không phải tái lập đầy đủ hai bài nguồn. LSTM/BiLSTM có thể là control nhưng chưa phải lời giải đã có bằng chứng. |
+| Metric của ta quá khắt khe | [HT](https://archives.ismir.net/ismir2019/paper/000030.pdf) dùng26 lớp thiên major/minor nên không thể so headline với170-symbol Tetrads. [Bài event](https://arxiv.org/html/2604.24386v1) đã chấm Tetrads và năm fold. Không thể giải thích khoảng cách với bài đó chỉ bằng metric nghiêm hơn. Cần khớp mapping, N/X, thời gian chấm, nguồn và split; giữ Tetrads chính, bổ sung timing. |
+| Chưa hề pitch augmentation | Không đúng cho toàn project; đúng với recipe S1 hiện tại. [Repeat CQT cũ](../../p2/guitarset/GUITARSET_TRANSPOSITION_REPEATS.md) cho E dùng biên thật+3,36 điểm, F−0,10; [B14](../E_AUGMENTATION_INSTRUCTION.md) trộn pitch/recrop cho kết quả không nhất quán. Chưa bảo đảm E tự dự đoán biên hiện tại sẽ cải thiện. Transpose đổi root, giữ quality, nên không tự cân bằng chord quality hiếm. |
+
+Nếu thử transpose chroma sau này: xoay riêng từng block12 bass/treble và đổi root/bass của nhãn tương ứng, giữ N/X. Xoay cả vector24 sẽ trộn vai trò hai block. Xoay feature không bảo đảm giống pitch-shift waveform rồi chạy lại NNLS. MusicGen/waveform features cần audio đã thu nhận; chroma Billboard không khôi phục được audio đó.
+
+[Bài2512.22621, §§5.3–5.7](https://arxiv.org/html/2512.22621v1) ghi nhận pitch có ích trong cấu hình của nó; generative features không giúp, beat-wise không tăng accuracy tổng thể. Điều kiện dùng transition thật là oracle. Các kỹ thuật này có bằng chứng khác nhau, không phải danh sách cải tiến chắc chắn đang thiếu. MusicGen đổi representation/pretraining; beat-wise thêm phụ thuộc vào nguồn timing, không đơn thuần là augmentation.
+
+### CSV của Billboard và windows của Harmony Transformer
+
+**Dữ liệu dạng số không cản trở tạo windows.** [Preprocessing chính tác giả](https://github.com/Tsung-Ping/Harmony-Transformer/blob/master/Preprocessing_Billboard.py) đọc `bothchroma.csv` bằng `np.genfromtxt`, tạo patch21×24 với hop5, trải thành504 giá trị và ghép100 patch token. [Mặc định model](https://github.com/Tsung-Ping/Harmony-Transformer/blob/master/Harmony_Transformer.py) khớp shape đó; tonal-centroid được chuẩn bị riêng. Heatmap chỉ là cách hiển thị số; MIDI piano roll là representation khác.
+
+```text
+Chroma số [T,24]
+    → các patch chồng lấn [21,24]
+    → token chroma [504]
+    → chuỗi [100,504]
+    → embedding của model
+```
+
+Project hiện chiếu từng frame24 chiều nên chưa có input contract y hệt patch trên. Khi tái lập phải khớp thứ tự kênh, timestamp, sampling, normalization, padding và nhãn. Code tác giả dùng straight-through gradient cho boundary nhị phân cùng slope annealing; hard cuts tách gradient của B21 không triển khai cơ chế đó. Tạo windows chỉ cần feature có sẵn, chưa cần audio Billboard.
+
+### Câu hỏi kế tiếp có giới hạn
+
+Chưa train mới: giữ F cố định, xét E13/E21-B **tự dự đoán biên** trên đúng development recordings khớp nhau. Đo complete-chord correctness gần biên thật và trong đoạn; boundary precision/recall, cắt thừa/gộp sai; thời lượng E đúng/F sai nơi F phân mảnh, và chiều ngược lại nơi E gộp mất thay đổi thật. Biên annotation chỉ chia nhóm để phân tích, không chọn target/mask hoặc trở thành biên dự đoán. Phân tầng theo corpus, quality, duration và coverage chung; accuracy toàn cục không phải oracle chọn teacher cho từng ví dụ.
+
+Có bằng chứng E bổ sung timing hữu ích mới khóa một test student truyền đúng loại thông tin đó, có control F-only temporal/region và smoothing/annotation trực tiếp. Nhờ vậy phân biệt kiến thức riêng E với regularization thời gian thông thường. Nếu không có tín hiệu bổ sung, phải bỏ teacher/cơ chế hiện tại, thay vì cứu giả thuyết bằng cách đổi cùng lúc data, architecture và metric. Privileged-training là hướng riêng, không chứng minh pseudo-label trên bài không nhãn. Lượt này chưa tạo output qualification mới, loss KD hay thí nghiệm.
+
+### Nguồn và giới hạn
+
+Đã áp dụng `research-lit` cùng góc nhìn problem-first/failure-analysis của `brainstorming-research-ideas`. Đọc nội dung web nguồn gốc và author code; PDF local chỉ kiểm kê, chưa parse. [Receipt nguồn](../../../reports/baselines/teacher-review/hypothesis-literature-review.json) giữ cả bốn nguồn dự kiến. Helper kiểm tra thư mục trả **VERIFY_PENDING cả bốn** do API tạm lỗi; không nâng thành đã verify chỉ vì đọc trực tiếp được. Chưa có review độc lập từ model family khác hoặc tìm kiếm novelty toàn diện.
+
+| Nguồn | Đã dùng trong lượt này | Trạng thái helper |
+|---|---|---|
+| HT ISMIR2019 + author code | Contract input/window và khác biệt adaptation | VERIFY_PENDING |
+| Event paper2604.24386v1 | Contract encoder–decoder, evaluation, training | VERIFY_PENDING |
+| Chord Recognition with Deep Learning2512.22621v1 | Kiểm tra kết quả augmentation/features/beats | VERIFY_PENDING |
+| BTC1907.02698 | Abstract về context/attention và code local đã xem | VERIFY_PENDING |

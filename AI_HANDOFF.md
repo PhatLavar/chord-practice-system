@@ -21,6 +21,8 @@ Original outputs remain local and unchanged:
 
 **Next proposed action, not yet executed:** no-training comparison of existing B13 E versus B21 B supervision, F fixed, same exposed dev recordings/native student grid; use B21's selected operational own-boundary outputs, never oracle cuts. Inspect component precision/coverage/complementarity before separately freezing a new student protocol. No E21 adapter, S2 notebook/config or new training is implemented in this review. The user subsequently requested a candid viability assessment and alternative ideas. The [post-S1 strategy discussion](docs/baselines/teacher-review/RESEARCH_DIRECTION_REVIEW.md) proposes role/granularity separation and a training-only privileged event teacher as an alternative, not an adopted replacement for this diagnostic. No new training or protocol has been selected; obtain the user's direction before implementation.
 
+Latest user clarification: the intended mechanism is operational F fine-time evidence plus E coherent predicted regions. The [hypothesis critique](docs/baselines/teacher-review/RESEARCH_DIRECTION_REVIEW.md#challenge-to-the-frameevent-hypothesis--9-december-2026) separates this from agreement selection and from the optional privileged-training pivot. E timing superiority is unproven; S1 does not explicitly distill temporal structure. Numeric Billboard CSV can form HT windows; current projection/hard-cut adaptation differs from author code. Prior chroma/CQT and augmentation findings constrain explanations. Research-only review completed; no new training/adapter/notebook selected. Bibliography helper pending for all4 sources despite direct primary-source reading; [receipt](reports/baselines/teacher-review/hypothesis-literature-review.json).
+
 The recent discussion reopened possible future use of B21 as teacher E. The user then explicitly chose to finish **existing S1 first**. B21 has not replaced B13; no revised student experiment was authorized by that discussion.
 
 ## 2. Application and research contribution
@@ -133,6 +135,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-09 | Final presence check found both expected S1 ZIPs locally. Recorded audit-pending state. |
 | 2026-12-09 | User authorized S1 audit: exported evidence verified, 48 endpoint sets/1,488 recording endpoints, 56 tests; fixed improvement screen fails. Closed unchanged recipe; proposed no-training E21 diagnostic only. |
 | 2026-12-09 | Candid viability/ideation discussion: generic multi-teacher KD is insufficient novelty; consider distinct frame/region knowledge or training-only privileged E with matched F-region controls. Proposed only; no architecture/loss/teacher/protocol adopted. |
+| 2026-12-09 | Frame/event mechanism critique: correct KD terminology, timing/agreement blind spots, frontend/metric/augmentation evidence and HT CSV/window contract. Original operational goal retained; no pivot adopted or training started. |
 
 ## 10. Copyable onboarding prompt
 

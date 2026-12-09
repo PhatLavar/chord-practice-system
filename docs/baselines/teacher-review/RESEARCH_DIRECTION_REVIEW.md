@@ -193,3 +193,61 @@ This proposal narrows the question to **supervised compression with training-onl
 ACR pseudo-labeling/selective KD is already studied in [Phan et al.](https://arxiv.org/html/2602.19778v1); its large unlabeled-audio pipeline is not the same as our fully labeled pilot. Search also returned an [IEEE abstract titled Heterogeneous Knowledge Distillation for Automatic Chord Recognition: A Dual-Path Multi-Teacher Framework](https://ieeexplore.ieee.org/abstract/document/11682444), describing CNN/BLSTM/Transformer teachers. This latter is an **abstract-level overlap lead only**: full text and independent bibliographic confirmation were not obtained in this pass. Generic multiple-teacher weighting also has prior work. Do not claim novelty from the teacher count or from this limited search's lack of an exact match.
 
 Next recommended decision remains a **small no-training qualification**, not a fresh architecture or automatic 8,000-update run. Examine whether the frozen E candidate supplies additional useful region/component information beyond F on matched domains. If moving to the privileged route, separately prespecify the region controls above and assess held-out student-only Tetrads and timing under fixed budgets; training-only teacher oracle gains are not its endpoint. A positive student screen needs paired-seed confirmation; an E that cannot outperform the relevant F-region/direct-annotation control should not be retained to preserve a two-teacher narrative. Preserve all failed historical screens and the supervised/F-only fallback. The user has not selected this pivot.
+
+
+## Challenge to the frame/event hypothesis — 9 December 2026
+
+The user clarified the intended mechanism: F supplies fine temporal evidence; E supplies coherent chord regions; one student learns both alongside human labels. This remains a plausible **hypothesis of complementary errors**, not a consequence of output granularity. The proposed privileged-region alternative above remains optional. This review changes no teacher, objective, notebook or training protocol.
+
+### Mechanism and its strongest failure cases
+
+- **Frame output does not mean local-only context.** Our BTC attends bidirectionally across a 108-frame input. An event output does not guarantee accurate cuts. Predicting one C:maj throughout C:maj → G:maj → A:min avoids fragmentation while missing both changes. Evaluate false merges as well as false cuts.
+- Existing [B13 evidence](../BILLBOARD_MIXTURE_INSTRUCTION.md) gives Billboard boundary F1 ±0.2s F43.60/E4.66%, with E boundary recall2.63%. E is not presently established as the timing expert. [B21](../E_SEGMENTAL.md) span-flat improves final timing over its matched frame-flat control (39.67 versus32.62%) while losing recognition (48.25 versus50.50% Tetrads). This is a real tradeoff, not successful compensation. Historical B13/B21 comparisons do not isolate architecture.
+- **Agreement filtering and correction are different mechanisms.** F≠E includes the useful E-correct/F-wrong cases; an agreement-only mask rejects them. Agreement can raise target precision, but that alone does not establish learning E's corrections. Different architectures can also share systematic errors.
+- **S1 is a limited test of this story.** It transfers hard Root/Triad labels on the frame grid, with no explicit boundary, duration or region-relation objective. Such labels can convey timing indirectly; the experiment does not isolate event-structure transfer. Its negative fixed-budget result remains valid. Selecting the last update while improving also limits a convergence claim, not a license for automatic extensions.
+- Hard-label transfer may reasonably be called **hard distillation / teacher-assisted supervision**. Soft KD requires distribution-based targets; selective KD requires a declared acceptance/weighting rule. Do not describe S1 as soft KL distillation. Same labeled songs can support useful regularization/compression, but do not establish new data or annotation savings.
+
+### Competing explanations, with evidence
+
+| Explanation | Assessment and next discriminating evidence |
+|---|---|
+| Chroma loses decisive information | Possible for some distinctions. It folds octave-related pitches, not all chords sharing a root: C–E–G and C–Eb–G differ. NNLS24 retains separate bass/treble profiles but loses fine register/spectral detail. Both teachers seeing the same lossy input cannot recreate missing evidence merely through KD. Context may still resolve some ambiguity. |
+| Chroma caused the weak E results | Not isolated. In [the matched three-seed frontend study](../FRONTEND_REPEAT_INSTRUCTION.md), CQT→chroma F Tetrads23.01→25.71% on GuitarSet and46.97→53.33% on SWD; E8.68→10.32% and16.14→17.14%. This supports chroma for that recipe, not universal frontend superiority or equivalence. |
+| We need more architectures | Architecture fidelity is a stronger first question than architecture count. Our TE-DS already has an encoder–decoder. B21 instead uses its encoder plus hard-cut span pooling; recognition loss does not differentiate the cuts. It is an adaptation, not a faithful reproduction of either source method. LSTM/BiLSTM remain candidate controls, not an explanation established by current failures. |
+| Metrics explain the gap | [HT](https://archives.ismir.net/ismir2019/paper/000030.pdf) evaluates a 26-class major/minor-oriented task; its headline scores cannot rank our 170-symbol Tetrads task. [The event paper](https://arxiv.org/html/2604.24386v1) already reports Tetrads with five folds. Its gap cannot be dismissed as simply our stricter metric. Match mapping, N/X eligibility, time coverage, sources and splits; retain primary Tetrads and complementary timing metrics. |
+| Pitch augmentation is missing everywhere | False project-wide, true of current S1's frozen recipe. [Earlier CQT repeats](../../p2/guitarset/GUITARSET_TRANSPOSITION_REPEATS.md) gave oracle-event E+3.36 points versus F−0.10; [B14](../E_AUGMENTATION_INSTRUCTION.md) mixed pitch/recrop changes were inconsistent. Neither proves the current autonomous E will improve. Pitch transposition changes root, not quality, so it does not by itself rebalance rare qualities. |
+
+For a future chroma transpose, rotate each 12-bin bass/treble block separately and transpose label roots/bass consistently, preserving N/X. A rotation over all24 bins mixes their roles. Feature rotation is not guaranteed identical to waveform shifting plus NNLS extraction. New waveform/MusicGen features require admitted audio; Billboard chroma cannot reconstruct it.
+
+The user's [2512.22621 reference, §§5.3–5.7](https://arxiv.org/html/2512.22621v1) reports pitch benefits in its setup, no gain from generative features, and no overall accuracy gain from beat-wise prediction. Its reference-transition condition is explicitly oracle. These are candidates with mixed evidence, not a list of established missing improvements. MusicGen features change representation/pretraining; beat prediction introduces a timing dependency. Neither is simply pitch augmentation.
+
+### Numeric Billboard features versus HT windows
+
+There is **no numeric-file-versus-image obstacle**. The [author's preprocessing](https://github.com/Tsung-Ping/Harmony-Transformer/blob/master/Preprocessing_Billboard.py) directly loads `bothchroma.csv` with `np.genfromtxt`. Its chroma route forms21×24 local patches at hop5, flattens each to504 values and groups100 patch tokens. [Model defaults](https://github.com/Tsung-Ping/Harmony-Transformer/blob/master/Harmony_Transformer.py) match that shape; tonal-centroid features are separately prepared. A heatmap is a visualization of the numbers, not another kind of training data; MIDI piano rolls are a different representation.
+
+```text
+Billboard numeric chroma [T,24]
+    → overlapping local patches [21,24]
+    → chroma tokens [504]
+    → sequences [100,504]
+    → model embedding
+```
+
+Our framewise24-dimensional projection is a different input contract from that patch construction. Channel order, native timestamps, sampling, normalization, padding and labels also need matching before claiming HT reproduction. Author code uses a straight-through gradient for binary boundaries and slope annealing; B21's detached hard cuts do not implement that mechanism. Windowing needs the existing feature sequence, not the missing audio.
+
+### Bounded next question, not another automatic training campaign
+
+First qualify **operational** E13/E21-B information with F fixed on matched development recordings: complete-chord correctness near reference changes versus interiors; boundary precision/recall, false cuts and false merges; E-only correct duration where F fragments; and the reverse errors where E merges real changes. Reference boundaries define analysis strata only, never operational predictions or target acceptance. Report corpus, quality, duration and shared-coverage strata; global teacher accuracy is not a per-example oracle router.
+
+If useful E-only temporal evidence exists, separately freeze a student test that transfers that evidence, with F-only temporal/region supervision and generic smoothing/direct-annotation controls. This distinguishes E knowledge from ordinary temporal regularization. If it does not exist, reject the present teacher/transfer mechanism rather than rescue it through changing data, metric and architecture together. The optional privileged-training route requires its own controls and does not establish pseudo-labeling on unlabeled songs. No new qualification output, KD objective or experiment is implemented here.
+
+### Source coverage and limits
+
+Applied installed `research-lit` and the problem-first/failure-analysis lens of `brainstorming-research-ideas`. Primary web text and author code contributed; local PDFs were inventoried, not parsed. Four planned sources are retained in the [coverage/provenance receipt](../../../reports/baselines/teacher-review/hypothesis-literature-review.json). The bibliography helper returned **VERIFY_PENDING for all four** after transient API failures; direct source reading is not promoted to successful helper verification. No independent different-family review or exhaustive novelty search is claimed.
+
+| Source | Contribution in this pass | Bibliographic helper status |
+|---|---|---|
+| HT, ISMIR2019, plus author code | Input/window contract and adaptation comparison | VERIFY_PENDING |
+| Event paper,2604.24386v1 | Encoder–decoder, evaluation and training contract | VERIFY_PENDING |
+| Chord Recognition with Deep Learning,2512.22621v1 | Augmentation/feature/beat outcome check | VERIFY_PENDING |
+| BTC,1907.02698 | Abstract-level contextual-attention check, plus inspected local implementation | VERIFY_PENDING |

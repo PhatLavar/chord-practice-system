@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-09",
+  "scope": "Targeted hypothesis critique, not exhaustive literature/novelty review or experiment execution",
+  "skills": [
+    "research-lit",
+    "brainstorming-research-ideas"
+  ],
+  "execution_mode": "sequential, no agents dispatched",
+  "coverage": {
+    "planned": [
+      "ht",
+      "event",
+      "review",
+      "btc"
+    ],
+    "covered": [
+      "ht",
+      "event",
+      "review",
+      "btc"
+    ],
+    "uncovered": [],
+    "coverage_complete_for_declared_scopes": true,
+    "btc_scope": "abstract only plus local implementation; not full paper extraction"
+  },
+  "source_availability": {
+    "web": "primary texts accessed",
+    "author_code": "GitHub connector read",
+    "local_pdfs": "inventory only; no PDF parser available, not claimed read",
+    "zotero_obsidian": "tools unavailable"
+  },
+  "bibliographic_verification": {
+    "verdict": "WARN",
+    "hallucination_rate": 0.0,
+    "pending_rate": 1.0,
+    "warnings": [
+      "transient_failures_present"
+    ],
+    "papers": [
+      {
+        "id": "ht",
+        "status": "verify_pending",
+        "method": null,
+        "confidence": null,
+        "reason": "s2_verify_pending",
+        "identifiers": {}
+      },
+      {
+        "id": "event",
+        "status": "verify_pending",
+        "method": null,
+        "confidence": null,
+        "reason": "arxiv_verify_pending",
+        "identifiers": {
+          "arxiv_id": "2604.24386"
+        }
+      },
+      {
+        "id": "review",
+        "status": "verify_pending",
+        "method": null,
+        "confidence": null,
+        "reason": "arxiv_verify_pending",
+        "identifiers": {
+          "arxiv_id": "2512.22621"
+        }
+      },
+      {
+        "id": "btc",
+        "status": "verify_pending",
+        "method": null,
+        "confidence": null,
+        "reason": "arxiv_verify_pending",
+        "identifiers": {
+          "arxiv_id": "1907.02698"
+        }
+      }
+    ]
+  },
+  "papers": [
+    {
+      "id": "ht",
+      "title": "Harmony Transformer: Incorporating Chord Segmentation into Harmony Recognition",
+      "url": "https://archives.ismir.net/ismir2019/paper/000030.pdf",
+      "problem": "Segmentation-aware recognition",
+      "method": "Joint segmentation/recognition",
+      "result_scope": "Different output task; no cross-study ranking",
+      "relevance": "Window and boundary-gradient contract",
+      "source": "web PDF text, author code",
+      "verification_status": "VERIFY_PENDING",
+      "evidence_status": "read_for_declared_scope"
+    },
+    {
+      "id": "event",
+      "title": "An Event-based Sequence Modeling Approach to Recognizing Non-Triad Chords with Oversegmentation Minimization",
+      "url": "https://arxiv.org/html/2604.24386v1",
+      "problem": "Fragmented chord predictions",
+      "method": "Autoregressive time/root/quality tokens",
+      "result_scope": "Reports Tetrads and segmentation",
+      "relevance": "Current adaptation is not a full reproduction",
+      "source": "web primary HTML",
+      "verification_status": "VERIFY_PENDING",
+      "evidence_status": "read_for_declared_scope"
+    },
+    {
+      "id": "review",
+      "title": "Chord Recognition with Deep Learning",
+      "url": "https://arxiv.org/html/2512.22621v1",
+      "problem": "ACR improvement candidates",
+      "method": "Feature, augmentation and timing experiments",
+      "result_scope": "Mixed outcomes, not uniformly beneficial",
+      "relevance": "Avoid assumed gains from a technique list",
+      "source": "web primary HTML, sections5.3–5.7",
+      "verification_status": "VERIFY_PENDING",
+      "evidence_status": "read_for_declared_scope"
+    },
+    {
+      "id": "btc",
+      "title": "A Bi-directional Transformer for Musical Chord Recognition",
+      "url": "https://arxiv.org/abs/1907.02698",
+      "problem": "Contextual chord recognition",
+      "method": "Bidirectional self-attention",
+      "result_scope": "Abstract describes contextual recognition",
+      "relevance": "Frame outputs are not local-only",
+      "source": "web abstract, local project implementation",
+      "verification_status": "VERIFY_PENDING",
+      "evidence_status": "read_for_declared_scope"
+    }
+  ],
+  "author_code": [
+    {
+      "url": "https://github.com/Tsung-Ping/Harmony-Transformer/blob/master/Preprocessing_Billboard.py",
+      "blob_sha": "b343ade2f708fc3bc072bb30984f5d8fcc9b0d3b",
+      "locations": {
+        "122-123": "bothchroma.csv loaded numerically",
+        "233-237": "patch, label and change construction",
+        "279-284": "sequence grouping",
+        "380": "patch hop5"
+      }
+    },
+    {
+      "url": "https://github.com/Tsung-Ping/Harmony-Transformer/blob/master/Harmony_Transformer.py",
+      "blob_sha": "2c6d4fbfc0e16e34330da67bdac555efa480082b",
+      "locations": {
+        "11-14": "24 channels, window21, steps100, classes26",
+        "27": "504-dimensional chroma patch",
+        "282-290": "straight-through boundary gradient",
+        "510-519": "slope schedule"
+      }
+    }
+  ],
+  "project_evidence": [
+    "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md",
+    "docs/baselines/E_SEGMENTAL.md",
+    "docs/baselines/FRONTEND_REPEAT_INSTRUCTION.md",
+    "docs/baselines/E_AUGMENTATION_INSTRUCTION.md",
+    "docs/p2/guitarset/GUITARSET_TRANSPOSITION_REPEATS.md",
+    "docs/student/S1_INSTRUCTION.md",
+    "src/acr/models/segmental.py",
+    "configs/student/s1-hard-transfer.json"
+  ],
+  "limitations": [
+    "Bibliography helper WARN/transient_failures_present; all4 pending, retry later; direct reading does not alter helper status",
+    "No independent different-family reviewer",
+    "No architecture or causal explanation proven by this review",
+    "No training, new predictions, notebook changes or proposed pivot adoption"
+  ]
+}
