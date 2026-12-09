@@ -43,6 +43,11 @@ Application clarified after B19: full mixed-instrument songs, not isolated guita
 
 ## B21: boundary-aware segmental E′
 
-The later [frozen-E selector qualification](../docs/student/E_SELECTOR_QUALIFICATION.md) runs locally with `python tools/qualify_e_selector.py`, **without a notebook or GPU**. It is complete: mean useful-mass gain+0.488 points, below its+1-point cost gate. Do not rerun B21 to proceed. A separately frozen student pilot using annotations and F/E is proposed next; no student notebook has been created yet.
+The later [frozen-E selector qualification](../docs/student/E_SELECTOR_QUALIFICATION.md) runs locally with `python tools/qualify_e_selector.py`, **without a notebook or GPU**. It is complete: mean useful-mass gain+0.488 points, below its+1-point cost gate. Do not rerun B21 to proceed. The separate ordinary student pilot now has the S1 notebook below; full CUDA results remain pending.
 
 [b21_e_segmental.ipynb](baselines/b21_e_segmental.ipynb) reproduces three Billboard + GuitarSet/SWD NNLS24 conditions: frame-flat, span-flat, span-factor. Each runs 1,800 updates, seed20261119, no early stopping; own-boundary Billboard Tetrads selects checkpoints. Gold-span training/oracle evaluation stay separate. Fresh session, no old ZIP Inputs; download both results/checkpoint ZIPs. [Verified result and limits](../docs/baselines/E_SEGMENTAL.md#verified-gpu-result--9-december-2026): Billboard Tetrads 50.50/48.25/44.96%, pooling and factorization fail the fixed admission screen. B21 is closed; rerunning is not the recommended next step. B20 remains closed too.
+
+
+## S1: compact student with human annotations and both frozen teachers
+
+[student/s01_hard_transfer.ipynb](student/s01_hard_transfer.ipynb) is ready for a fresh Kaggle session. Attach original `b5-billboard-fe-seed20261119-results.zip` and its `-checkpoints.zip` as Dataset Inputs; ZIP and expanded folders are verified. The notebook restores B13 F/E, prepares the existing three NNLS24 caches, generates a shared train-only target bank and profiles/trains human/F/E/FE students. Full:one seed,2000 updates/arm, no early stopping; smoke:two updates/arm, full topology. Download both `s1-hard-transfer-seed20261119-results.zip` and `s1-hard-transfer-seed20261119-results-checkpoints.zip` (four selected student weights only). [English protocol](../docs/student/S1_INSTRUCTION.md), [Vietnamese](../docs/student/S1_INSTRUCTION-VIE.md). Local49-test/real-CPU-smoke proof passes; full CUDA performance is pending.

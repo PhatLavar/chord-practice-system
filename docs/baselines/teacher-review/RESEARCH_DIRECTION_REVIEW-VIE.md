@@ -4,7 +4,7 @@
 
 - Ngày: 09/12/2026. Phạm vi: đọc bằng chứng, đề xuất/phản biện hướng nghiên cứu và thiết kế thí nghiệm code.
 - Skill áp dụng: `brainstorming-research-ideas`, `creative-thinking-for-research` trong AI Research Skills; `academic-research-suite`, workflow/template experiment-agent plan. Dùng failure analysis, tách thành phần, kiểm tra độ đơn giản và đối chứng có điều kiện dừng.
-- Review: **ANALYZED** trên bằng chứng hiện có và nguồn chính. Study selector frozen đã **IMPLEMENT / CHẠY / KIỂM CHỨNG**; training student vẫn **CHƯA IMPLEMENT / CHƯA CHẠY**; alternative architecture B21 thực hiện sau đó đã có kết quả âm được kiểm chứng, ghi bên dưới. Đây là review trong cùng agent, không phải đánh giá độc lập bởi model khác hay chứng nhận ARA.
+- Review: **ANALYZED** trên bằng chứng hiện có và nguồn chính. Study selector frozen đã **IMPLEMENT / CHẠY / KIỂM CHỨNG**; pilot student S1 thường đã **IMPLEMENT / SMOKE LOCAL KIỂM CHỨNG**, chờ CUDA full; alternative architecture B21 thực hiện sau đó đã có kết quả âm được kiểm chứng, ghi bên dưới. Đây là review trong cùng agent, không phải đánh giá độc lập bởi model khác hay chứng nhận ARA.
 - [English](RESEARCH_DIRECTION_REVIEW.md), [báo cáo teacher](TEACHER_F_E_REPORT-VIE.md), [student draft](../../student/STUDENT_SUPERVISION_DRAFT-VIE.md), [audit B20](../../../reports/baselines/e-encoder-warmup/result-verification.json).
 
 ## Khuyến nghị chính
@@ -137,3 +137,8 @@ Alternative architecture phía trên đã implementation và [kiểm chứng](..
 10 test,7.260 mask lưu và tally ALL audit cũ đều xác nhận; sweep interval gốc độc lập khớp264 row trên bốn bản thu. [Summary](../../../reports/student/e-selector-qualification/summary.json), [verification](../../../reports/student/e-selector-qualification/verification.json).90,23 giây CPU, không inference/update teacher hay train student. Giữ kết quả trượt gate thực dụng; không tune đến khi qua hoặc chạy experiment B có điều kiện như kết quả dương.
 
 Người dùng xác nhận đóng góp là hai teacher khác cách tiếp cận kèm annotation thật giám sát một student, không phải teacher standalone mạnh hơn. Vì vậy đề xuất protocol riêng **human-only / human+F / human+E / human+F+E** để thử ordinary transfer trực tiếp. Một cost gate selector không phủ định câu hỏi lớn này; lượt hiện tại cũng chưa đo nó. Giữ frozen F BTC/E TE-DS, B20/B21 đóng. Mọi arm có annotation CE, prediction teacher mới phải train-only. Hard-label transfer và soft KD có claim/export riêng; không average logits frame với token autoregressive không tương đương. Selective FE/matched-mask tiếp tục hoãn; command phân tích không ngầm mở sweep threshold/lambda hay training mới.
+
+
+## Implementation student thông thường S1 — 09/12/2026
+
+Người dùng đã cho làm [S1](../../student/S1_INSTRUCTION-VIE.md): bốn BTC student nhỏ khởi tạo mới, control human/F/E/FE luôn có annotation CE, ordinary hard Root/Triad transfer, G/S/B25/25/50 và B13 teacher frozen. Gate selector âm không đổi; không claim selective/confidence hay soft KL. Target train-only smoke thật và tám stage CPU đã hoàn tất;49 test liên quan qua. Preflight giữ9593 train windows (361 human-unknown-only) và3950 crop E inference trên645 recording train. Student401.578 parameters. [Notebook](../../../notebooks/student/s01_hard_transfer.ipynb), [receipt](../../../reports/student/s1-hard-transfer/setup-verification.json). CUDA full một seed2000updates/arm còn chờ; gain dương cần paired-seed/control realized target mass trước claim rộng hơn.

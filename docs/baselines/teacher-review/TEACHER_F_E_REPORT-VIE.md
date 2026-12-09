@@ -286,3 +286,8 @@ Thông điệp phù hợp: đã xây dựng và kiểm chứng hai hướng mode
 [Kiểm chứng setup b10](../../../reports/baselines/ted-selection/setup-verification.json): 159 tests qua, đã chạy CPU smoke với topology đầy đủ. [Audit ZIP GPU trả về](../../../reports/baselines/ted-selection/result-verification.json) kiểm tra bốn stage, sáu checkpoint, 73 file source, 18 mốc full và chấm lại toàn bộ 1.564 LAB. Giữ kết quả âm và các giới hạn literature trong báo cáo hoàn chỉnh; student supervision bắt đầu sau buổi thuyết trình.
 
 Phần ý tưởng tương lai được ghi riêng trong [bản thảo student supervision/KD](../../student/STUDENT_SUPERVISION_DRAFT-VIE.md). Đây là đề xuất để thảo luận với thầy, chưa triển khai và không mở lại các lượt teacher đã hoàn tất.
+
+
+## Implementation giai đoạn student S1 — 09/12/2026
+
+Dừng tối ưu teacher theo yêu cầu. [S1](../../student/S1_INSTRUCTION-VIE.md) triển khai human / human+F / human+E / human+F+E trên cùng student BTC401.578 parameters, hard component targets mới train-only và B13 F/E frozen.17 test mới/49 test liên quan cùng target/profile/train CPU smoke thật đều qua. Data/source exposure và init student khớp; lượng auxiliary label thực tế không được giả định khớp. Chưa có soft KL, selective gate qua hay kết quả chất lượng student. [Notebook](../../../notebooks/student/s01_hard_transfer.ipynb), [proof setup](../../../reports/student/s1-hard-transfer/setup-verification.json); target full Kaggle và8000updates student còn chờ. Giai đoạn này tập trung student học cả teacher và annotation, không gắn nhãn teacher đã tối ưu mới.

@@ -1,0 +1,30 @@
+{
+  "protocol": "s1-frozen-frame-event-hard-transfer-v1",
+  "seed": 20261119,
+  "conditions": ["human", "F", "E", "FE"],
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "upstream": "runs/external/ACR_seq2seq",
+  "teacher_evidence": "reports/student/e-selector-qualification/run.json",
+  "teachers": {
+    "root": "b5-billboard-fe-seed20261119",
+    "results": "runs/imports/b5-billboard-fe-seed20261119-results.zip",
+    "results_sha256": "7cc19ecadf1f88daccdcba5a3e1e0ff002d065e88441d4afbe8e3c8addcb4534",
+    "manifest_sha256": "13b3fa059929835e9859f61ab6193c8ea26e8cbfecffeae2677317ee935f9287",
+    "checkpoints": "runs/imports/b5-billboard-fe-seed20261119-results-checkpoints.zip",
+    "checkpoints_sha256": "f97e1e584946350319ca236898ab56265ffbba60f5d71e89c4f53d3b10bcf4d4"
+  },
+  "student": {"num_layers": 4, "hidden_size": 64, "total_key_depth": 64, "total_value_depth": 64, "filter_size": 64},
+  "updates": 2000,
+  "check_every": 100,
+  "global_batch": 16,
+  "microbatch": 16,
+  "learning_rate": 0.0001,
+  "auxiliary_weight": 0.1,
+  "components": ["root", "triad"],
+  "source_proportions": {"guitarset": 1, "swd": 1, "billboard": 2},
+  "max_tokens": 512,
+  "target_runtime_cap_seconds": 7200,
+  "training_runtime_cap_seconds": 5400,
+  "screen": {"billboard_gain_points": 1.0, "maximum_transfer_drop_points": 1.0, "maximum_boundary_f1_drop_points": 0.0},
+  "scope": "Four fresh compact BTC students, human CE in every condition. Duration-weighted hard Root/Triad teacher transfer, no soft KL, agreement, confidence, augmentation, hidden/test labels or new teacher training. Train-only fresh frozen B13 predictions, all observed feature windows including annotation-unknown windows. Fixed maximum auxiliary coefficient, not matched realized teacher coverage. One exposed-development seed, no early stopping; operational Billboard selection."
+}

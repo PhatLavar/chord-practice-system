@@ -1,12 +1,12 @@
 # Bản thảo student supervision và knowledge distillation
 
-Bản thảo ngày **5/12/2026**, cập nhật **9/12/2026**. [English](STUDENT_SUPERVISION_DRAFT.md). Architecture/loss/train student vẫn là đề xuất: chưa implementation model student, target train hay notebook train. Phần [kiểm tra selector E](E_SELECTOR_QUALIFICATION-VIE.md) riêng đã có code và chạy xong. Cần khóa protocol training trước khi train student.
+Bản thảo ngày **5/12/2026**, cập nhật **9/12/2026**. [English](STUDENT_SUPERVISION_DRAFT.md). Các lựa chọn lịch sử bên dưới đã thu hẹp thành [pilot S1 ordinary hard transfer](S1_INSTRUCTION-VIE.md) có implementation. Setup/smoke local đã kiểm chứng; tạo target/train full Kaggle còn chờ. Soft KL và selective KD vẫn là giả thuyết tương lai, không phải kết quả đã chạy.
 
 **Trạng thái hiện tại — 9/12/2026:** screen teacher B20/B21 giữ đóng. Phân tích selector E đã xong: mean useful-supervision gain **+0,488 điểm**, interval mô tả95% **[+0,276;+0,710]**, chưa đạt gate thực dụng+1 điểm. E có tín hiệu dương nhỏ có điều kiện; chưa phải selective policy qua gate hay lợi ích student đã đo. Giữ frozen B13 F BTC / E TE-DS; đóng góp chính vẫn là student học cả hai kèm annotation thật. Không mở lại tối ưu teacher như điều kiện bắt buộc.
 
-## Ưu tiên hiện tại — khóa pilot student từ hai teacher
+## Execution hiện tại — S1 sẵn sàng cho Kaggle
 
-[Qualification đã xong](E_SELECTOR_QUALIFICATION-VIE.md) dừng selective pilot có điều kiện theo rule gốc. Người dùng làm rõ tối ưu teacher không phải đóng góp chính. Bước đề xuất tiếp: cùng student với human-only, human+F, human+E, human+F+E; mọi nhánh có annotation CE. Đây là phép thử transfer thông thường từ hai cách tiếp cận khác nhau, không bị phủ định bởi selector trượt gate. Selective FE/matched-mask tiếp tục hoãn; pilot thường còn cần protocol riêng và prediction train-only mới. Runner phân tích không tự train student.
+[Qualification đã xong](E_SELECTOR_QUALIFICATION-VIE.md) giữ selective FE hoãn theo cost gate âm không đổi. [S1](S1_INSTRUCTION-VIE.md) đã implementation bốn student BTC nhỏ giống nhau: human, human+F, human+E, human+F+E; mọi arm có annotation CE và prediction B13 frozen train-only tạo mới. Student401.578 parameters, F3.021.482/E21.315.409. Smoke CPU notebook thật hoàn tất target generation và bốn chain profile/train;49 test liên quan qua. Full CUDA1seed2000updates/arm chưa chạy local. Dùng [s01_hard_transfer.ipynb](../../notebooks/student/s01_hard_transfer.ipynb) với hai ZIP B13 gốc; tải results và bốn selected weights student riêng. Setting execution hiện tại nằm ở S1; thiết kế CQT/hai corpus/selector lịch sử bên dưới không phải lệnh train đang dùng.
 
 ## Qualification selector đã hoàn tất — 9/12/2026
 

@@ -1,12 +1,12 @@
 # Student supervision and knowledge distillation: research draft
 
-Draft dated **5 December 2026**, updated **9 December 2026**. [Vietnamese companion](STUDENT_SUPERVISION_DRAFT-VIE.md). Student architecture/loss/training choices remain a draft: no student model, train-target export or training notebook has been implemented. The separate frozen-output [E-selector qualification](E_SELECTOR_QUALIFICATION.md) is now executable and complete. Freeze a training protocol before launching student runs.
+Draft dated **5 December 2026**, updated **9 December 2026**. [Vietnamese](STUDENT_SUPERVISION_DRAFT-VIE.md). The historical options below are now narrowed into the implemented [S1 ordinary hard-transfer pilot](S1_INSTRUCTION.md). Local setup/smoke is verified; full Kaggle target generation/training is pending. Soft KL and selective KD remain future hypotheses, not implemented results.
 
 **Current status — 9 December 2026:** B20/B21 teacher screens are closed. The frozen-E selector analysis is complete: mean useful-supervision gain **+0.488 points**, descriptive95% interval **[+0.276,+0.710]**, below the prespecified+1-point practical threshold. E has a small conditional signal, not a qualified selective-policy gain or a measured student benefit. Keep B13 BTC F / TE-DS E frozen; the primary contribution remains student transfer from both plus human annotations. Do not restart teacher optimization as a prerequisite.
 
-## Current priority — freeze an ordinary two-teacher student pilot
+## Current execution — S1 ready for Kaggle
 
-The [completed qualification](E_SELECTOR_QUALIFICATION.md#verified-result--9-december-2026) stops the conditional agreement-selection pilot under its original rule. The user clarified that teacher optimization is not the project contribution. Proposed next: matched human-only, human+F, human+E, human+F+E student controls, with human CE in every arm. This tests ordinary transfer from both distinct approaches; the selector failure does not logically reject it. Selective FE/matched-mask arms remain deferred, and the ordinary pilot still needs its own frozen protocol and train-only prediction generation. No student training starts in the analysis runner.
+The [completed qualification](E_SELECTOR_QUALIFICATION.md) keeps selective FE deferred under its unchanged negative cost gate. [S1](S1_INSTRUCTION.md) now implements four matched compact BTC students: human, human+F, human+E, human+F+E, with annotation CE in every arm and fresh train-only frozen B13 predictions. Student401,578 parameters; F3,021,482/E21,315,409. The actual notebook CPU smoke completes real target generation plus four profile/train chains;49 related tests pass. Full1-seed2000-updates/arm CUDA training is not run locally. Use [s01_hard_transfer.ipynb](../../notebooks/student/s01_hard_transfer.ipynb) with the two original B13 ZIP Inputs; download results and four selected student weights separately. All current execution choices are in S1; historical CQT/two-corpus/selector settings below are not active training instructions.
 
 ## Completed selector qualification — 9 December 2026
 

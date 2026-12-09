@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-09",
+  "status": "local setup verified; full Kaggle pending",
+  "base_revision": "8c00725f4e713032ef07eb07f8442e9417672368",
+  "scope": "Known-answer tests, actual full-topology CPU teacher/target/student smoke and no-update full-cache preflight. No full target-generation/8000-update CUDA result, GPU resource claim, soft/selective KD benefit or independent-song evaluation.",
+  "plan": "configs/student/s1-hard-transfer.json",
+  "plan_sha256": "589eee80cc55e8eee5fd1cef66fd884faeafe47b60b51f328b520abafb0e64d9",
+  "notebook": "notebooks/student/s01_hard_transfer.ipynb",
+  "notebook_sha256": "0dac0860f5a7f962034b8bdcf4270b250de3b01b7356d3934fb2a37a716ffdb3",
+  "code_sha256_lf": {
+    "src/acr/data/student.py": "0f731c583bf77ac829140e75eb7c3f53a058021b08a3debe9672c8ea6a9a833c",
+    "src/acr/training/student.py": "01697b8eaa8f8f39ca6ccd5b415f6ecd44b5e9a2b4709df4f980aca81027b0a8",
+    "src/acr/evaluation/student.py": "cf57d7a6971965adb1a11925326ff635f417186f7960cab37aa975caaa4ae091",
+    "src/acr/experiments/student.py": "8914f64883dd1f1549a9de66535d575e5a94e931d0dd051af98f183fbfbe86c5",
+    "src/acr/experiments/student_targets.py": "914a4cf2790ce48694ec7c954df1b47a7eb9938ad5765e695a5b5fc1b2e26b8f"
+  },
+  "tests": {
+    "passed": 49,
+    "new_student_tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "patterns": [
+      "test_student*.py",
+      "test_btc_b0.py",
+      "test_btc_training.py",
+      "test_agreement.py",
+      "test_billboard_mixture.py"
+    ],
+    "fixture_progress_captured_in_notebook_tests": true
+  },
+  "smoke": {
+    "path": "runs/s1-hard-transfer-release-final",
+    "target_recordings": 6,
+    "target_roles": "train only",
+    "targets_metadata_sha256": "dddb30ecb4995080e338d539693146d69efd9fef1d9c5140175288b13ec66a13",
+    "actual_notebook_orchestration": true,
+    "completed_profile_train_stages": 8,
+    "full_teacher_and_student_topology": true,
+    "initialization_draw_exposure_availability_equal": true,
+    "earliest_strict_operational_selection": true,
+    "teacher_bank": {
+      "guitarset/00_BN1-129-Eb_comp": {
+        "partition": "train",
+        "frames": 108,
+        "observed_seconds": 10.031022071838379,
+        "forced_stops": 0,
+        "crops": 1,
+        "component_seconds": {
+          "F": [
+            10.031022071838379,
+            10.031022071838379
+          ],
+          "E": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "guitarset/00_BN1-129-Eb_solo": {
+        "partition": "train",
+        "frames": 108,
+        "observed_seconds": 10.031022071838379,
+        "forced_stops": 0,
+        "crops": 1,
+        "component_seconds": {
+          "F": [
+            10.031022071838379,
+            10.031022071838379
+          ],
+          "E": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "swd/Schubert_D911-01_HU33": {
+        "partition": "train",
+        "frames": 108,
+        "observed_seconds": 10.031022071838379,
+        "forced_stops": 0,
+        "crops": 1,
+        "component_seconds": {
+          "F": [
+            8.823586463928223,
+            8.823586463928223
+          ],
+          "E": [
+            10.031022071838379,
+            10.031022071838379
+          ]
+        }
+      },
+      "swd/Schubert_D911-01_SC06": {
+        "partition": "train",
+        "frames": 108,
+        "observed_seconds": 10.031022071838379,
+        "forced_stops": 0,
+        "crops": 1,
+        "component_seconds": {
+          "F": [
+            10.031022071838379,
+            10.031022071838379
+          ],
+          "E": [
+            10.031022071838379,
+            10.031022071838379
+          ]
+        }
+      },
+      "billboard/0003": {
+        "partition": "train",
+        "frames": 108,
+        "observed_seconds": 10.031022071838379,
+        "forced_stops": 0,
+        "crops": 1,
+        "component_seconds": {
+          "F": [
+            10.031022071838379,
+            10.031022071838379
+          ],
+          "E": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "billboard/0006": {
+        "partition": "train",
+        "frames": 108,
+        "observed_seconds": 10.031022071838379,
+        "forced_stops": 0,
+        "crops": 1,
+        "component_seconds": {
+          "F": [
+            5.758548736572266,
+            5.758548736572266
+          ],
+          "E": [
+            10.031022071838379,
+            10.031022071838379
+          ]
+        }
+      }
+    },
+    "conditions": {
+      "human": {
+        "profile_sha256": "f59501c20a7b201623b8773f7c9f410f9cf82bff5099ff158d06a8a7f82a1752",
+        "train_sha256": "b4cbe3305f0f31a5ecc59a8cec775b25b5ed9ef587037cf66f1858b4ea37d209",
+        "parameter_count": 401578,
+        "selected_state_sha256": "7052a49b958cd047208e37581665ccdf36d3f7531918ad7fcdeb9cb163f18bb5",
+        "terminal_state_sha256": "2a090019a4ab86ae2600915d2735a63bee893ffb9bc4445200c56bfbfeac8e80",
+        "selected_update": 1,
+        "full_topology_two_updates": true,
+        "elapsed_seconds": 7.228952700039372
+      },
+      "F": {
+        "profile_sha256": "3bb5a59d83e04655aaf4a3cca1334407917cd04c5cf3a55737ea5bf9f6dd40e9",
+        "train_sha256": "3a349e852acd0cdc54c7e13a4226f34cd74ad91c21eed7cd64d131ea4f2a65bf",
+        "parameter_count": 401578,
+        "selected_state_sha256": "44435c7ade5bb8932520f87d1c0eb91930b7ad9ae7ca135af0305bb5b19c06a7",
+        "terminal_state_sha256": "5d93365e2fde81d337ac57cd5c89a1efcac960eea0e67d6da91aaccc2612628e",
+        "selected_update": 1,
+        "full_topology_two_updates": true,
+        "elapsed_seconds": 7.6174570000730455
+      },
+      "E": {
+        "profile_sha256": "a5c98a32d1b74103954fcd623c9d586e827e577467695f7f41862d2d52629563",
+        "train_sha256": "1aa6f0e06d0dfcf3b5303923cd1085cad02ac55bbbefef96500f9eceb68bac68",
+        "parameter_count": 401578,
+        "selected_state_sha256": "ad27b40eb0943eb4c13ec6736d70cff0ad1155a430e8fc21df2fa2427f17dd5a",
+        "terminal_state_sha256": "d2c6cd751b7bd57285218de794111e724965a981172c7f8aad5fd21a9aac3a4e",
+        "selected_update": 1,
+        "full_topology_two_updates": true,
+        "elapsed_seconds": 6.390160400187597
+      },
+      "FE": {
+        "profile_sha256": "cca6ca859747cfb47e034b2aeaa593b94ee01b181d9f16de7b47c27461db0f32",
+        "train_sha256": "dd11074de69b512afbe10bac71e0f73afd4ce1efbd52ae245613b0b0ba026d50",
+        "parameter_count": 401578,
+        "selected_state_sha256": "41a22fb417de265b6c7118acc0d2733bcf4258d8a766ef4a8a7b5384e1d118c2",
+        "terminal_state_sha256": "cbfbe5942e083d17b16aa1cb26cff4aae1885c7f74114e8341ad4e93bbc8f50f",
+        "selected_update": 1,
+        "full_topology_two_updates": true,
+        "elapsed_seconds": 7.191955300047994
+      }
+    },
+    "common_initial_state_sha256": "b4437c4d2a28907858c1d78c03d564cf2f8616026426bab2ffdeeebf0605e661",
+    "frozen_teacher_states": {
+      "F": "99eb953d49ff989c9f9ab7739729a309423f4253b1cf8e80f89e59d22cba5570",
+      "E": "de872985864ef1f4620697dafa379fb5874921adb6346a384bbcc367489ddb29"
+    },
+    "exact_repeat_selected_terminal_and_target_arrays": true
+  },
+  "full_preflight": {
+    "guitarset": {
+      "train_recordings": 240,
+      "validation_recordings": 60,
+      "train_windows": 848,
+      "human_unknown_only_windows": 108,
+      "all_train_inference_crops": 400,
+      "frames": 78856
+    },
+    "swd": {
+      "train_recordings": 38,
+      "validation_recordings": 10,
+      "train_windows": 666,
+      "human_unknown_only_windows": 11,
+      "all_train_inference_crops": 274,
+      "frames": 70431
+    },
+    "billboard": {
+      "train_recordings": 367,
+      "validation_recordings": 110,
+      "train_windows": 8079,
+      "human_unknown_only_windows": 242,
+      "all_train_inference_crops": 3276,
+      "frames": 852611
+    }
+  },
+  "parameters": {
+    "student": 401578,
+    "F": 3021482,
+    "E": 21315409
+  },
+  "export_fixture": {
+    "four_selected_full_student_weights_only": true,
+    "result_manifest_complete_and_hashes_checked": true,
+    "original_teacher_audio_features_and_last_smoke_weights_omitted": true
+  },
+  "pending": [
+    "Full fresh teacher targets on 645 train recordings / 3950 E crops",
+    "8000 student CUDA updates plus four isolated profiles",
+    "CUDA runtime/VRAM and real output ZIP size",
+    "Any student improvement / paired-seed confirmation / broader two-teacher-KD claim"
+  ],
+  "static": {
+    "local_links": 611,
+    "notebooks": 39,
+    "configs": 47,
+    "new_python_syntax_and_black": "passed"
+  }
+}
