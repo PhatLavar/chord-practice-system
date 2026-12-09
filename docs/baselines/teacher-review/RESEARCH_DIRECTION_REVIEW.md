@@ -4,7 +4,7 @@
 
 - Date: 2026-12-09. Mode: evidence review, structured ideation and proposed code-experiment plan.
 - Skills applied: `brainstorming-research-ideas` and `creative-thinking-for-research` from the installed AI Research Skills plugin; `academic-research-suite`, experiment-agent plan workflow/template. The first two supply failure analysis, decomposition, simplicity and alternative ranking; ARS supplies hypothesis/variables/controls/analysis/stopping fields.
-- Review status: **ANALYZED** against existing project evidence and primary literature. Proposed experiments: **UNVERIFIED / NOT IMPLEMENTED / NOT RUN**. This is an inline review, not an independent external-model review or ARA certification.
+- Review status: **ANALYZED** against existing project evidence and primary literature. The proposed selector/student study remains **NOT IMPLEMENTED / NOT RUN**; the later B21 architectural alternative has returned a verified negative result, recorded below. This is an inline review, not an independent external-model review or ARA certification.
 - [Vietnamese](RESEARCH_DIRECTION_REVIEW-VIE.md). Existing [teacher report](TEACHER_F_E_REPORT.md), [student draft](../../student/STUDENT_SUPERVISION_DRAFT.md), [B20 audit](../../../reports/baselines/e-encoder-warmup/result-verification.json).
 
 ## Recommendation
@@ -125,6 +125,6 @@ Gold spans may supervise training and a separately named oracle diagnostic, neve
 Use predicted-boundary Tetrads plus boundary P/R/F1 as operational evidence. Oracle-boundary recognition only helps distinguish span classification from boundary errors. If oracle recognition is already weak, improving segmentation is insufficient; if oracle is strong but predicted-boundary output weak, localization/error propagation is the next measured bottleneck. No claim of better E, rare-chord recovery, novelty or KD benefit precedes these controls. The earlier cheap-selector proposal remains available; choosing this new architectural branch is a different allocation of project effort, not a reason to silently expand both studies.
 
 
-## B21 implementation following the user's choice
+## B21 result following the user's choice
 
-The architectural branch above is now implemented as [B21](../E_SEGMENTAL.md), with fixed frame-flat/span-flat/span-factor controls, train-only balancing, own-boundary selection and separate oracle diagnostics. This newer user-directed execution priority defers the earlier selector/student proposal; it does not run both branches or alter B20's negative decision. Full GPU results remain pending.
+The architectural alternative above was implemented and [verified](../E_SEGMENTAL.md#verified-gpu-result--9-december-2026). Frame-flat/span-flat/span-factor Billboard Tetrads50.50/48.25/44.96%; final boundary F132.62/39.67/38.58%. Pooling helps final timing but harms recognition/SWD; factorization adds no admitted benefit. Both candidates fail the original fixed screen. Oracle span-flat Billboard56.25% highlights privileged-span mismatch, not a deployable teacher. Head-boundary F1 worsens despite smoother chord output. Close B21, no automatic threshold/loss/seed/data sweep or promotion. This adaptation does not refute either source paper or all event architectures. The original zero-training selector qualification is again the proposed next bounded study; it is still not implemented/run, and gates student training. B13 F/E remains provisional; A is another frame recognizer. Preserve all three conditions rather than treating A as proof of a new event teacher.

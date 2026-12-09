@@ -4,7 +4,7 @@
 
 - Ngày: 09/12/2026. Phạm vi: đọc bằng chứng, đề xuất/phản biện hướng nghiên cứu và thiết kế thí nghiệm code.
 - Skill áp dụng: `brainstorming-research-ideas`, `creative-thinking-for-research` trong AI Research Skills; `academic-research-suite`, workflow/template experiment-agent plan. Dùng failure analysis, tách thành phần, kiểm tra độ đơn giản và đối chứng có điều kiện dừng.
-- Review: **ANALYZED** trên bằng chứng hiện có và nguồn chính. Thí nghiệm đề xuất: **UNVERIFIED / CHƯA IMPLEMENT / CHƯA CHẠY**. Đây là review trong cùng agent, không phải đánh giá độc lập bởi model khác hay chứng nhận ARA.
+- Review: **ANALYZED** trên bằng chứng hiện có và nguồn chính. Study selector/student đề xuất vẫn **CHƯA IMPLEMENT / CHƯA CHẠY**; alternative architecture B21 thực hiện sau đó đã có kết quả âm được kiểm chứng, ghi bên dưới. Đây là review trong cùng agent, không phải đánh giá độc lập bởi model khác hay chứng nhận ARA.
 - [English](RESEARCH_DIRECTION_REVIEW.md), [báo cáo teacher](TEACHER_F_E_REPORT-VIE.md), [student draft](../../student/STUDENT_SUPERVISION_DRAFT-VIE.md), [audit B20](../../../reports/baselines/e-encoder-warmup/result-verification.json).
 
 ## Khuyến nghị chính
@@ -125,6 +125,6 @@ Gold spans được dùng supervise train và oracle diagnostic riêng, không d
 Bằng chứng operational là Tetrads với boundary tự dự đoán và boundary P/R/F1. Điểm oracle-boundary chỉ chẩn đoán: oracle cũng yếu thì chỉ cải thiện segmentation là chưa đủ; oracle mạnh nhưng predicted yếu thì localization/error propagation là nút thắt đáng kiểm tra tiếp. Chưa có claim E tốt hơn, chord hiếm, novelty hay KD benefit trước đối chứng. Proposal selector rẻ trước đó vẫn có thể chọn; nhánh architecture mới là cách phân bổ công sức khác, không tự mở cả hai study đồng thời.
 
 
-## Implementation B21 theo lựa chọn người dùng
+## Kết quả B21 theo lựa chọn người dùng
 
-Nhánh architecture phía trên đã được triển khai thành [B21](../E_SEGMENTAL-VIE.md): frame-flat/span-flat/span-factor cố định, balance chỉ train, selection bằng boundary tự dự đoán, oracle riêng. Ưu tiên execution mới này tạm hoãn proposal selector/student trước, không chạy cả hai nhánh hay đổi quyết định âm của B20. Kết quả GPU đầy đủ còn chờ.
+Alternative architecture phía trên đã implementation và [kiểm chứng](../E_SEGMENTAL-VIE.md). Billboard Tetrads frame-flat/span-flat/span-factor50,50/48,25/44,96%; boundary F1 cuối32,62/39,67/38,58%. Pooling giúp timing cuối nhưng giảm recognition/SWD; factorization không có lợi ích qua admission. Hai candidate trượt screen gốc. Oracle span-flat Billboard56,25% chỉ ra ảnh hưởng privileged-span mismatch, không phải teacher triển khai. F1 head boundary giảm dù output chord mượt hơn. Đóng B21, không tự sweep threshold/loss/seed/data hay promote. Adaptation này không bác bỏ hai paper hoặc mọi event architecture. Phép kiểm tra selector không train trước đó trở lại là study giới hạn đề xuất tiếp theo, vẫn chưa implementation/chạy và là gate trước student. Cặp B13 tạm thời giữ nguyên; A vẫn là frame recognizer. Giữ cả ba kết quả, không xem A là bằng chứng đã có event teacher mới.

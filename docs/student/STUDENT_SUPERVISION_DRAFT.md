@@ -4,9 +4,9 @@ Draft dated **5 December 2026**. [Vietnamese companion](STUDENT_SUPERVISION_DRAF
 
 **Current status — 9 December 2026:** B13 and the [B20 E warmup result](../baselines/E_ENCODER_WARMUP.md#verified-gpu-result--9-december-2026) are verified. B20 fails the fixed screen: Billboard/SWD recognition gains accompany GuitarSet and Billboard timing regression. End that E branch; keep F frozen/E provisional and return to prespecifying the five student controls. Root/Triad filtering, Extension/rare/timing quality and KD benefit remain unproven. The CQT design below is historical; no student implementation/training has run.
 
-## Current execution priority — B21 architectural screen
+## Current priority after verified B21 — qualify frozen E's incremental value
 
-Following the user's later choice, [B21 E′](../baselines/E_SEGMENTAL.md) is the active teacher-side study before student implementation. It tests the boundary/pooling/factorization concept; it is not a B20 retry or a qualified new teacher. The frozen-selector qualification proposal below remains an alternative, currently deferred. No student target generation/training runs in B21. Review the operational results before changing the frozen teacher pair or allocating student compute.
+The user-selected [B21 E′ screen](../baselines/E_SEGMENTAL.md#verified-gpu-result--9-december-2026) is verified and fails: pooling trades recognition for final timing, factorization adds no admitted benefit. No B21 checkpoint is promoted; A is a frame control, not a newly qualified event teacher. Close this architectural screen. The zero-training frozen-selector qualification below is again the proposed next step, still unimplemented/unrun; use its outcome before allocating student training. B13 remains the provisional reference pair. No student target generation or training occurred in B21 or its audit.
 
 ## Proposed qualification gate — research review, 9 December 2026
 

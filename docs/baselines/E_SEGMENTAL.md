@@ -3,7 +3,7 @@
 ## Material Passport
 
 - Date: 2026-12-09. Skills: installed `brainstorming-research-ideas` (failure analysis, simplicity, decomposition), ARS `experiment-agent` plan template, and `lean-build` for implementation scope.
-- Status: local setup verified; no full GPU result. This new architectural study follows the user's choice, not a retry of failed B20. The alternative frozen-selector/student study is deferred while B21 is evaluated.
+- Status: returned GPU results verified on 2026-12-09; **the fixed development screen fails**. Close this B21 architectural screen without promoting a checkpoint. The proposed frozen-selector qualification is the next bounded study; it has not run.
 - [Vietnamese](E_SEGMENTAL-VIE.md), [plan](../../configs/baselines/e-segmental.json), [notebook](../../notebooks/baselines/b21_e_segmental.ipynb).
 
 ## Research question and controlled conditions
@@ -67,9 +67,43 @@ Download **both** `b21-e-segmental-seed20261119-results.zip` and `b21-e-segmenta
 
 ## Setup and results ledger
 
-Target tests cover endpoint/coverage/X/N, train-only class balancing, legal factor scores, peak picking, pooling gradients, global/microbatch equivalence, GT-free operational inference, admission gates, fresh-session notebook routing and separate result/checkpoint manifests. Real full-topology smoke on the three existing caches is required before publishing the setup. Full GPU results remain pending; append returned outcomes without changing the prespecified rules.
+Target tests cover endpoint/coverage/X/N, train-only class balancing, legal factor scores, peak picking, pooling gradients, global/microbatch equivalence, GT-free operational inference, admission gates, fresh-session notebook routing and separate result/checkpoint manifests. The setup evidence below is historical; the returned GPU audit follows it without changing the prespecified rules.
 
 
 Local release proof: **44 focused tests pass** (11 B21), and the actual notebook matrix completes six full-encoder CPU smoke stages on all three caches. Encoder/boundary initialization, A/B flat-head initialization, source draws/frame exposure, earliest operational selection, finite selected states with no decoder weights, and separate B/C oracle outputs verify. Repeated smoke selected/terminal state hashes reproduce after the metadata clarification. Active parameter counts: A/B **8,504,539**, C **8,432,206**; this is not a GPU latency claim. The recorded `model_config` is the full upstream construction config used to extract/reproducibly initialize the encoder, including unused decoder/289-token fields; the retained model has no decoder and its active readout has170 project symbols.
 
-Full existing-cache/target preflight also passes without a model update: G/S/B eligible train crops394/260/2870, full validation crops100/66/985 retained; train-only positive boundary weight22.8811847423. [Setup receipt](../../reports/baselines/e-segmental/setup-verification.json) records provenance and exact scope. Full GPU runs and their admission decision remain pending; smoke scores are not evidence that the architecture works.
+Full existing-cache/target preflight also passes without a model update: G/S/B eligible train crops394/260/2870, full validation crops100/66/985 retained; train-only positive boundary weight22.8811847423. [Setup receipt](../../reports/baselines/e-segmental/setup-verification.json) records provenance and exact scope. Smoke scores are execution evidence; use the full results below for the development decision.
+
+## Verified GPU result — 9 December 2026
+
+Both returned ZIPs pass [the audit](../../reports/baselines/e-segmental/result-verification.json), using [verify_segmental.py](../../tools/verify_segmental.py). Training revision `ae0c8dbb591e932069913b13760a306362e499ff`, seed20261119. All three full conditions completed1,800 updates, with18 operational selection observations each; this is neither an interrupted run nor early stopping.
+
+Selected **duration-weighted Tetrads (%)**, scored against the original reference timelines:
+
+| Condition | Selected update | GuitarSet | SWD | Billboard | Billboard final boundary F1 ±0.2s |
+|---|---:|---:|---:|---:|---:|
+| A frame-flat | 1,200 | 23.70 | 58.88 | **50.50** | 32.62 |
+| B span-flat | 700 | 23.75 | 53.81 | 48.25 | **39.67** |
+| C span-factor | 700 | 23.70 | 46.88 | 44.96 | 38.58 |
+
+| Prespecified contrast | GuitarSet Δpp | SWD Δpp | Billboard Δpp | Billboard boundary F1 Δpp | Screen |
+|---|---:|---:|---:|---:|---|
+| Pooling B−A | +0.05 | −5.06 | −2.26 | +7.04 | Fail recognition and SWD safeguards |
+| Factorization C−B | −0.05 | −6.94 | −3.28 | −1.08 | Fail recognition, SWD and timing safeguards |
+| Combined C−A | +0.00 | −12.00 | −5.54 | +5.96 | Fail recognition and SWD safeguards |
+
+`candidate_for_confirmation = null`, `screen_pass = false`. Terminal-update Billboard Tetrads are49.83/48.00/44.15%; terminal evaluation does not reverse the recognition ordering. Do not choose terminal states instead of the frozen selection rule.
+
+**What the diagnostics explain.** Selected-checkpoint mapped-reference-grid oracle-span Tetrads for B/C are GuitarSet26.42/28.88%, SWD63.82/56.38%, Billboard56.25/53.21%. B's Billboard oracle versus operational gap is **8.01 points**, SWD **10.01**. Providing reference cuts helps this trained recognizer; gold/predicted-span mismatch and boundary localization matter. Oracle supplies privileged cuts and is not a deployable result, a guaranteed upper bound, or proof that improving the boundary head alone recovers the gap. C remains worse than B on Billboard and SWD even with those cuts, so a boundary-only account does not explain its factorization deficit.
+
+Pooling improves final chord-boundary F1 without improving raw head quality: B's Billboard head precision/recall/F1 are18.51/67.90/29.09%, versus A26.11/65.29/37.31%. B emits40,794 internal head cuts but19,212 final chord changes after equal-label merging; reference has11,122 changes. Thus the smoother final timeline must not be reported as a better boundary detector. Final-timeline precision/recall are31.31/54.09% for B versus21.75/65.20% for A: fewer false changes also lose true changes. Weighted-BCE outputs remain uncalibrated at the fixed threshold.
+
+Recognition remains quality-dependent. Billboard duration recall for major/minor/dominant7/min7/maj7 is A70.97/51.65/37.44/21.98/6.27%, B69.98/49.89/31.62/18.35/1.17%, C65.91/44.87/33.37/10.23/2.19%. Many rare qualities still have zero complete Tetrads recall; B's isolated hdim7 recall is not evidence of reliable rare supervision without precision/coverage. These are raw-reference duration metrics, not earlier event-accuracy or rare-macro-event metrics.
+
+**Cost and execution checks.** A/B/C training-stage elapsed time, including monitoring/final evaluation, is607.29/663.90/691.03 seconds; peak allocated CUDA memory324.74/324.74/323.64MiB. These are this run's measurements, not inference benchmarks. Each sees14,400/14,400/28,800 G/S/B examples and2,652,704/3,420,896/7,263,644 supervised frames; all394/260/2870 eligible crops are eventually sampled. Source quotas are exposure allocation, not discarding part of the data. Initial encoder/boundary states match across all three, and the complete initial A/B state matches.
+
+The audit checks CRC and complete manifests, pinned source/config/split/cache metadata, train-only positive weight, actual draw-stream hashes/frame exposure, schedule and earliest strict selection, profile linkage, three finite decoder-free selected checkpoints, and **48 endpoint/corpus sets** across smoke/full. It reconstructs each saved timeline from crop decisions and recomputes Root/MajMin/Triads/Tetrads, per-quality duration, segmentation and final/head boundary counts against raw references. Selected and terminal operational outputs and the separate B/C oracle outputs agree. Fourteen focused B21 tests pass, including three new known-answer checks for audit reconstruction, null/gate decision and draw/selection replay.
+
+The archive omits audio/features and terminal/smoke weights. The audit verifies exported decisions and provenance, **not an independent numerical model-forward replay**. One seed on reused development, Billboard-driven checkpoint selection, crop seams, the0.1-s target grid and privileged training spans limit generalization. Historical B13 F/E scores use different architectures, objectives and selection; A's50.50% cannot establish an architecture-only gain or superiority to a published benchmark. A is another frame recognizer, not a newly qualified event teacher.
+
+**Decision and next step.** Close this fixed B21 screen, keep all three outcomes, and do not expand seeds or tune thresholds/loss/budgets automatically. Keep the B13 pair as the provisional frozen reference; no B21 teacher is promoted. The next proposed work is the [zero-training E-selector qualification](teacher-review/RESEARCH_DIRECTION_REVIEW.md): compare actual Root/Triad agreement against F-only masks matched by recording, predicted chord and accepted duration. This tests the project's central two-teacher claim before further teacher training. That analysis still needs its implementation; no new notebook, student targets or student training is created by this result review. Failure would favor a supervised/F-only pilot rather than asserting a two-teacher benefit.

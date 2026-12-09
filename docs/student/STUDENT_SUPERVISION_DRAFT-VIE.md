@@ -4,9 +4,9 @@ Ngày **5/12/2026**. [Bản tiếng Anh đầy đủ](STUDENT_SUPERVISION_DRAFT.
 
 **Trạng thái hiện tại — 9/12/2026:** audit B13 và [kết quả warmup E B20](../baselines/E_ENCODER_WARMUP-VIE.md#kết-quả-gpu-đã-kiểm-chứng--09122026) đã kiểm chứng. B20 trượt screen: recognition Billboard/SWD tăng nhưng GuitarSet và timing Billboard giảm. Dừng nhánh E này; F frozen/E tạm thời, quay về khóa năm control student. Chưa chứng minh filter Root/Triad, chất lượng Extension/rare/timing hay lợi ích KD. Thiết kế CQT phía dưới là lịch sử, chưa triển khai/train student.
 
-## Ưu tiên execution hiện tại — screen architecture B21
+## Ưu tiên sau kết quả B21 — kiểm tra giá trị bổ sung của E frozen
 
-Theo lựa chọn mới hơn của người dùng, [E′ B21](../baselines/E_SEGMENTAL-VIE.md) là study teacher đang làm trước student: kiểm tra boundary/pooling/factorization, không chạy lại B20 và chưa có teacher mới qualified. Proposal selector bên dưới vẫn là alternative nhưng tạm hoãn. B21 không tạo target/train student. Xem kết quả operational trước khi đổi cặp frozen hay phân bổ compute student.
+[Screen E′ B21](../baselines/E_SEGMENTAL-VIE.md) theo lựa chọn người dùng đã kiểm chứng và trượt: pooling đổi recognition lấy timing cuối, factorization không có lợi ích qua admission. Không promote checkpoint B21; A là control frame, chưa phải event teacher mới qualified. Đóng screen architecture này. Phép kiểm tra selector frozen không train bên dưới trở lại là bước đề xuất tiếp, vẫn chưa implementation/chạy; xem kết quả đó trước khi phân bổ train student. Cặp B13 vẫn là reference tạm thời. B21 và audit chưa tạo target hay train student.
 
 ## Gate qualification đề xuất — review nghiên cứu 9/12/2026
 
