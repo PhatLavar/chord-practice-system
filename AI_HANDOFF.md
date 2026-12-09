@@ -19,7 +19,7 @@ Original outputs remain local and unchanged:
 - `runs/imports/s1-hard-transfer-seed20261119-results.zip` — 52,327,352 bytes
 - `runs/imports/s1-hard-transfer-seed20261119-results-checkpoints.zip` — 5,971,897 bytes
 
-**Next proposed action, not yet executed:** no-training comparison of existing B13 E versus B21 B supervision, F fixed, same exposed dev recordings/native student grid; use B21's selected operational own-boundary outputs, never oracle cuts. Inspect component precision/coverage/complementarity before separately freezing a new student protocol. No E21 adapter, S2 notebook/config or new training is implemented in this review. The current user request ends with this audit/report; obtain their next direction before launching the proposed follow-up.
+**Next proposed action, not yet executed:** no-training comparison of existing B13 E versus B21 B supervision, F fixed, same exposed dev recordings/native student grid; use B21's selected operational own-boundary outputs, never oracle cuts. Inspect component precision/coverage/complementarity before separately freezing a new student protocol. No E21 adapter, S2 notebook/config or new training is implemented in this review. The user subsequently requested a candid viability assessment and alternative ideas. The [post-S1 strategy discussion](docs/baselines/teacher-review/RESEARCH_DIRECTION_REVIEW.md) proposes role/granularity separation and a training-only privileged event teacher as an alternative, not an adopted replacement for this diagnostic. No new training or protocol has been selected; obtain the user's direction before implementation.
 
 The recent discussion reopened possible future use of B21 as teacher E. The user then explicitly chose to finish **existing S1 first**. B21 has not replaced B13; no revised student experiment was authorized by that discussion.
 
@@ -132,6 +132,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-09 | Initial handoff: S1 unchanged with B13 F/E. B21 remains a future candidate discussion. Input repair baseline `421d83d`. |
 | 2026-12-09 | Final presence check found both expected S1 ZIPs locally. Recorded audit-pending state. |
 | 2026-12-09 | User authorized S1 audit: exported evidence verified, 48 endpoint sets/1,488 recording endpoints, 56 tests; fixed improvement screen fails. Closed unchanged recipe; proposed no-training E21 diagnostic only. |
+| 2026-12-09 | Candid viability/ideation discussion: generic multi-teacher KD is insufficient novelty; consider distinct frame/region knowledge or training-only privileged E with matched F-region controls. Proposed only; no architecture/loss/teacher/protocol adopted. |
 
 ## 10. Copyable onboarding prompt
 

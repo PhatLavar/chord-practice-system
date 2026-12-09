@@ -1,5 +1,7 @@
 # Xem lại hướng ACR/MSA: E cần đóng góp điều gì?
 
+**Thảo luận mới nhất — 09/12/2026:** S1 đã audit và trượt screen cải thiện. Phần đánh giá sau S1 đề xuất xem E có biên ưu tiên chỉ khi train; chưa chốt protocol hoặc cho phép mở lượt train. Các bước tiếp theo lịch sử bên dưới được cập nhật trong [AI handoff](../../../AI_HANDOFF.md).
+
 ## Material Passport
 
 - Ngày: 09/12/2026. Phạm vi: đọc bằng chứng, đề xuất/phản biện hướng nghiên cứu và thiết kế thí nghiệm code.
@@ -142,3 +144,52 @@ Người dùng xác nhận đóng góp là hai teacher khác cách tiếp cận 
 ## Implementation student thông thường S1 — 09/12/2026
 
 Người dùng đã cho làm [S1](../../student/S1_INSTRUCTION-VIE.md): bốn BTC student nhỏ khởi tạo mới, control human/F/E/FE luôn có annotation CE, ordinary hard Root/Triad transfer, G/S/B25/25/50 và B13 teacher frozen. Gate selector âm không đổi; không claim selective/confidence hay soft KL. Target train-only smoke thật và tám stage CPU đã hoàn tất;49 test liên quan qua. Preflight giữ9593 train windows (361 human-unknown-only) và3950 crop E inference trên645 recording train. Student401.578 parameters. [Notebook](../../../notebooks/student/s01_hard_transfer.ipynb), [receipt](../../../reports/student/s1-hard-transfer/setup-verification.json). CUDA full một seed2000updates/arm còn chờ; gain dương cần paired-seed/control realized target mass trước claim rộng hơn.
+
+## Đánh giá thẳng sau S1 và các hướng rẽ — 09/12/2026
+
+**Chỉ thảo luận.** Người dùng yêu cầu nhận định thật lòng, phản biện và hướng đáng nghiên cứu hơn. Dùng skill `brainstorming-research-ideas` (bắt đầu từ vấn đề, phân tích thất bại, kiểm tra tính đơn giản) và `creative-thinking-for-research` (đổi cách đặt vấn đề, đảo giả định, đổi mức frame/event). Chưa chọn protocol hay thêm adapter/notebook/data/lượt train. S1 vẫn là screen âm đã hoàn tất.
+
+### Nhận định và phản biện
+
+Đề tài còn khả thi ở quy mô đồ án chuyên ngành, nhưng chưa có bằng chứng hai teacher cải thiện student. [S1](../../student/S1_INSTRUCTION-VIE.md) cho Billboard Tetrads human/F/E/FE46,606/46,752/46,343/46,567%, không đạt gate. Student nhỏ và kết quả âm có đối chứng là bằng chứng nghiên cứu/engineering, không phải chứng minh hai teacher hữu ích.
+
+Các phản biện chính: khác architecture chưa chắc khác lỗi một cách bổ sung; E yếu có thể truyền nhiễu; annotation đầy đủ đã có những hard component đang sao chép; S1 biến cả hai teacher thành Root/Triad cứng theo frame, chưa trực tiếp truyền cấu trúc event. Development đã xem nhiều lần nên không suy tổng quát hóa. Cả bốn chọn mốc cuối budget, chưa chứng minh hội tụ. FE còn giảm một nửa slot của F để thêm E, lượng auxiliary thực nhận khác nhau. Đó là lý do làm phép thử cơ chế có giới hạn, chưa phải căn cứ khẳng định soft KL, thêm data hay thêm epoch sẽ sửa được.
+
+Cách dẫn dắt nghiên cứu cũng cần thay đổi: chúng ta đã dành nhiều công cho standalone teacher trước khi đo lợi ích student. Cặp B13 là mốc tái lập, chưa được chứng minh tối ưu. Nên kiểm tra đúng loại kiến thức muốn truyền và có control F-only đủ mạnh trước khi mở chiến dịch teacher tiếp.
+
+Không mặc định E giỏi timing vì tên event-based. Boundary F1±0,2s của E B13 là4,66%, F43,60%; B21 B có final boundary F139,67% trong study khác. Đây chưa phải đối chứng riêng architecture, nhưng không chứng minh E là chuyên gia timing hơn F. Oracle-span Tetrads B21 B56,25 so với operational48,25% chỉ là chẩn đoán có thông tin ưu tiên, không phải score triển khai hay lời hứa student sẽ lấy lại được chênh lệch đó.
+
+### Các phương án đã cân nhắc
+
+| Phương án | Nhận định |
+|---|---|
+| Chạy thêm seed S1 y hệt | Không chọn sau screen âm; chưa có recipe thắng để xác nhận |
+| Thêm corpus ngay | Hoãn; đổi miền/support nhưng chưa tách lỗi supervision |
+| Tăng budget tất cả student | Có thể nghiên cứu optimization vì mốc cuối còn tăng; chưa chứng minh E sẽ giúp |
+| Dùng B21 B làm E thông thường | Diagnostic checkpoint có sẵn nhỏ nhất; standalone tốt chưa đủ kết luận transfer |
+| Ưu tiên cố định teacher theo Root/Triad | Ý tưởng cũ của người dùng; precision train có điều kiện chưa dùng làm trọng số deployment |
+| Routing teacher theo từng mẫu đã calibration | Cần calibration và control mass/composition |
+| F dạy chord, E dạy thời gian dự đoán | Chỉ đáng làm nếu E có thông tin timing bổ sung so với F |
+| Truyền quan hệ/consistency theo thời gian | Phải so với quan hệ từ F và smoothness thông thường |
+| E biết biên chuẩn chỉ trong train | Cách đổi vai trò đáng xem xét nhất trong setting đã có nhãn; mới đề xuất |
+| Giảm lượng nhãn cho student | Không gọi giảm tổng chi phí annotation nếu teacher đã học toàn bộ nhãn đó |
+| Soft KD toàn chord từ F | Comparator objective hữu ích; chưa chứng minh thêm E có lợi |
+| Student supervised/F-only + ứng dụng và phân tích âm | Phương án dự phòng hợp lý nếu các thử nghiệm E có giới hạn tiếp tục âm |
+
+### Hướng rẽ đề xuất: frame teacher và event teacher có thông tin ưu tiên trong train
+
+Teacher chỉ dùng khi train student không nhất thiết phải tự làm trọn bài toán nhận chord ở inference. Với bài **thuộc train đã có nhãn**, có thể dùng biên chord chuẩn để event recognizer frozen gom feature theo vùng, rồi cung cấp phân phối chord mềm hoặc representation đã học. F dạy mức frame, E dạy mức region. Student lúc validation/test/inference chỉ nhận feature thông thường, không có biên hay nhãn. Đây là quay lại ý tưởng oracle-event P2 dưới vai trò training-only khác, không phải một primitive chưa từng thử hay score teacher tự hoạt động.
+
+[Unifying distillation and privileged information](https://arxiv.org/abs/1511.03643) cung cấp nền tảng cho việc tận dụng thông tin chỉ có khi train. [Relational Knowledge Distillation](https://openaccess.thecvf.com/content_CVPR_2019/papers/Park_Relational_Knowledge_Distillation_CVPR_2019_paper.pdf) gợi ý xem xét quan hệ giữa biểu diễn thay vì chỉ argmax từng mẫu. Hai bài này không chứng minh adaptation ACR cụ thể của ta là mới hay sẽ thành công.
+
+Ưu tiên B21 B sẵn có để kiểm tra tính khả thi, chưa xây architecture khác. Giữ checkpoint selected đã khóa; không chọn lại bằng oracle validation. E phải tự dự đoán distribution/feature, không nhận sẵn chord identity làm output. Việc gộp region của student có thể chỉ dùng trong loss train, không bắt student có region khi inference.
+
+**Phản biện mạnh nhất:** annotation đã có biên, gain có thể chỉ từ segment regularization/gold pooling chứ không từ E. Không trình bày biên chuẩn như kiến thức do E khám phá. Control khái niệm tối thiểu: human-only; human+F theo frame; cùng baseline đó+F theo region; cùng baseline đó+E theo region. Hai nhánh cuối dùng **cùng biên train, duration, loại target/output, hệ số và normalization**. Như vậy mới hỏi E có giúp hơn việc cho F cùng thông tin region không. Nếu có tín hiệu dương, direct gold-region CE/regularization là comparator bổ sung cần xét. Trước implementation phải chốt vocabulary/order/probability alignment và N/X; không coi logits frame BTC bằng logits token TE-DS.
+
+Hướng này thu hẹp claim thành **supervised compression dùng thông tin ưu tiên chỉ trong train**. Không thể tự tạo pseudo-label E cho bài không nhãn nếu chưa có nguồn biên khác; không nhận claim tiết kiệm nhãn chỉ vì giảm nhãn student trong khi teacher đã thấy toàn bộ. Ứng dụng vẫn audio→chord vì triển khai mỗi student. Có thể giữ ba corpus/chroma hiện tại, chưa cần thêm audio Billboard.
+
+### Prior art, novelty và điều kiện dừng
+
+ACR pseudo-label/selective KD đã có ở [Phan và cộng sự](https://arxiv.org/html/2602.19778v1); pipeline nhiều audio không nhãn của họ khác pilot đầy đủ annotation của ta. Tra cứu cũng thấy [abstract IEEE về Heterogeneous Knowledge Distillation for Automatic Chord Recognition](https://ieeexplore.ieee.org/abstract/document/11682444), mô tả teacher CNN/BLSTM/Transformer. Đây mới là **đầu mối trùng lặp ở mức abstract**; chưa lấy toàn văn và chưa đối chiếu metadata độc lập trong lượt này. Generic nhiều teacher/trọng số cũng đã có prior art. Không tuyên bố novelty chỉ từ số teacher hoặc vì search hẹp chưa ra đúng tên phương án.
+
+Khuyến nghị kế tiếp vẫn là **qualification nhỏ không train**, chưa tự mở architecture hoặc 8.000 updates mới. Kiểm tra E frozen có thêm thông tin region/component hữu ích so với F trên miền đã khớp không. Nếu chọn hướng privileged, cần khóa riêng controls trên và chấm student độc lập trên held-out Tetrads/timing trong budget cố định; gain oracle teacher khi train không phải endpoint. Có tín hiệu dương mới xác nhận seed cặp; nếu E không hơn control F-region/direct annotation liên quan thì không giữ E chỉ để bảo toàn câu chuyện hai teacher. Giữ các screen âm cũ và phương án supervised/F-only. Người dùng chưa chọn hướng rẽ này.

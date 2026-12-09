@@ -1,5 +1,7 @@
 # ACR/MSA direction review: what should E contribute?
 
+**Latest discussion — 9 December 2026:** S1 is audited and its improvement screen failed. The appended post-S1 assessment explores a training-only privileged event teacher; it is not an adopted protocol or permission to launch training. Historical next-step statements below are superseded by [the AI handoff](../../../AI_HANDOFF.md).
+
 ## Material Passport
 
 - Date: 2026-12-09. Mode: evidence review, structured ideation and proposed code-experiment plan.
@@ -142,3 +144,52 @@ The user explicitly centers the contribution on two different teachers plus huma
 ## Ordinary student implementation S1 — 9 December 2026
 
 The user authorized [S1](../../student/S1_INSTRUCTION.md): four fresh compact BTC students, human/F/E/FE controls with human annotation CE throughout, ordinary hard Root/Triad transfer, source G/S/B25/25/50 and frozen B13 teachers. The negative selector cost gate is unchanged; no selective/confidence or soft-KL claim is introduced. Real train-only smoke targets and eight CPU stages complete;49 related tests pass. Full data preflight retains all9593 train windows (361 human-unknown-only) and3950 E inference crops across645 train recordings. Student401,578 parameters. [Notebook](../../../notebooks/student/s01_hard_transfer.ipynb), [setup receipt](../../../reports/student/s1-hard-transfer/setup-verification.json). Full one-seed2000-updates/arm CUDA performance remains pending; any positive result needs paired-seed and realized-target-mass qualification before a broader claim.
+
+## Candid post-S1 assessment and candidate pivots — 9 December 2026
+
+**Discussion only.** The user asked for an honest assessment, objections and more distinctive directions. Applied installed `brainstorming-research-ideas` (problem-first, failure analysis, simplicity) and `creative-thinking-for-research` (reformulation, inversion, granularity). No new protocol, student/teacher adapter, notebook, dataset or training is authorized/implemented by this discussion. S1 remains a completed negative screen.
+
+### Assessment and objections
+
+The project remains feasible as a specialized research project, but the evidence does not support an improvement claim for current dual-teacher supervision. [S1](../../student/S1_INSTRUCTION.md) gives Billboard human/F/E/FE Tetrads46.606/46.752/46.343/46.567%; the fixed gate fails. A small student and a controlled negative result are useful engineering/research evidence, not proof that two teachers help.
+
+Key objections: different architectures do not guarantee complementary errors; a weak teacher may add noise; full human annotation already contains the hard chord components being copied; S1 collapses both teachers to per-frame hard Root/Triad rather than directly transferring event structure; repeated development exposure limits generalization claims. All four S1 models select the budget cap, so convergence is unproven. Also, the source teacher quality and loss/auxiliary mass are confounded: FE halves F's slot and adds E. These facts motivate bounded mechanism tests, not an assumption that switching to soft KL, more data or more epochs must succeed.
+
+The advisory process itself should improve: much effort went to standalone teacher tuning before directly testing the student's benefit. The B13 pair was a reproducible reference, not an optimal pair. Future work should require evidence for the particular knowledge being transferred and a strong F-only control before another long teacher campaign.
+
+Timing specialization must be tested rather than assigned by architecture name. B13 E boundary F1±0.2s is4.66% versus F43.60%; B21 B final boundary F1 is39.67% in its separate study. The latter is not a matched architecture comparison, but these observations do not establish E as a better timing expert. B21 B oracle-span Tetrads56.25 versus operational48.25% is privileged diagnostic evidence, not deployable accuracy or a promise of recoverable student gain.
+
+### Candidate list retained before narrowing
+
+| Candidate | Assessment |
+|---|---|
+| Repeat unchanged S1 over more seeds | Not selected after its failed cost screen; no winning recipe to confirm |
+| Add more corpora immediately | Deferred; changes domain/support without isolating present supervision weakness |
+| Extend all student budgets | Possible optimization study because cap selections are increasing; not evidence E will help |
+| Existing B21 B as ordinary E | Smallest existing-checkpoint diagnostic; standalone quality does not prove transfer utility |
+| Global Root/Triad teacher preference | User's earlier idea remains possible; train conditional precision is not a valid deployment weight |
+| Per-example calibrated teacher routing | Conditional candidate; needs honest calibration and mass/composition controls |
+| F teaches identity, E predicted timing | Conditional candidate; incremental timing information beyond F must first exist |
+| Temporal relational/consistency transfer | Conditional; compare F-derived relations and generic smoothness, not only supervised-only |
+| Privileged event teacher for labeled training | Most interesting reformulation for the current labeled-data setting; proposed, not adopted |
+| Reduced student-label budget | Separate scope; teachers trained on full labels prevent a claim of lower total annotation cost |
+| Full-chord soft KD with F | Useful objective comparator; not evidence that adding E helps |
+| Compact supervised/F-only application plus negative findings | Legitimate fallback if bounded E contribution tests remain negative |
+
+### Proposed reformulation: frame teacher plus privileged region teacher
+
+A teacher used only during student training need not be a standalone autonomous song transcriber. For labeled training songs, use the available **training-only** chord boundaries to let a frozen event recognizer aggregate within regions and provide a learned soft chord distribution or representation. F teaches frame-level evidence; E teaches region-level harmonic evidence. At development/test/inference the student receives only ordinary features, never boundaries or labels. This revisits historical P2's oracle-event idea for a different training-only role; it is not a previously untried project primitive or an operational teacher score.
+
+[Unifying distillation and privileged information](https://arxiv.org/abs/1511.03643), especially its generalized-distillation construction, supplies a methodological precedent for training-only information. [Relational Knowledge Distillation](https://openaccess.thecvf.com/content_CVPR_2019/papers/Park_Relational_Knowledge_Distillation_CVPR_2019_paper.pdf) motivates considering transferred relationships instead of only individual argmax labels. Neither paper establishes this ACR adaptation's novelty or success.
+
+Use existing B21 B as a feasibility candidate rather than design another architecture from scratch. Freeze its already selected weights; supplying gold training spans must not silently reselect a checkpoint using oracle validation scores. E must predict its distributions/features, not receive the gold chord identity as its output. Student region aggregation may be a training-only loss, without requiring regions at student inference.
+
+**Strongest objection:** human annotation already supplies boundaries; an apparent gain might be ordinary segment regularization or privileged pooling, not E knowledge. Never transfer gold boundaries as if they were an E-discovered target. Minimum conceptual controls: human-only; human+F frame supervision; that same baseline+F region supervision; that same baseline+E region supervision. The last two use the **same training spans, observed duration, output/target type, auxiliary weight and normalization**. They ask whether E adds anything beyond the same region privilege given to F. If a candidate looks positive, direct gold-region CE/regularization is an additional relevant comparator. Vocabulary/order/probability alignment and N/X handling must be specified before implementation; do not equate BTC frame probabilities with TE-DS token logits.
+
+This proposal narrows the question to **supervised compression with training-only privileged information**. It cannot generate E pseudo-labels on unlabeled songs without another boundary source, and cannot claim annotation savings merely because the student receives fewer labels while its teachers saw the full annotation set. The application remains audio→chords because only the student is deployed. The current three-corpus chroma route can support the idea without new Billboard audio.
+
+### Prior art, novelty and stopping
+
+ACR pseudo-labeling/selective KD is already studied in [Phan et al.](https://arxiv.org/html/2602.19778v1); its large unlabeled-audio pipeline is not the same as our fully labeled pilot. Search also returned an [IEEE abstract titled Heterogeneous Knowledge Distillation for Automatic Chord Recognition: A Dual-Path Multi-Teacher Framework](https://ieeexplore.ieee.org/abstract/document/11682444), describing CNN/BLSTM/Transformer teachers. This latter is an **abstract-level overlap lead only**: full text and independent bibliographic confirmation were not obtained in this pass. Generic multiple-teacher weighting also has prior work. Do not claim novelty from the teacher count or from this limited search's lack of an exact match.
+
+Next recommended decision remains a **small no-training qualification**, not a fresh architecture or automatic 8,000-update run. Examine whether the frozen E candidate supplies additional useful region/component information beyond F on matched domains. If moving to the privileged route, separately prespecify the region controls above and assess held-out student-only Tetrads and timing under fixed budgets; training-only teacher oracle gains are not its endpoint. A positive student screen needs paired-seed confirmation; an E that cannot outperform the relevant F-region/direct-annotation control should not be retained to preserve a two-teacher narrative. Preserve all failed historical screens and the supervised/F-only fallback. The user has not selected this pivot.
