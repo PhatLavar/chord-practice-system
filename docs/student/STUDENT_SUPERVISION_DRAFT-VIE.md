@@ -1,22 +1,22 @@
 # Bản thảo student supervision và knowledge distillation
 
-Ngày **5/12/2026**. [Bản tiếng Anh đầy đủ](STUDENT_SUPERVISION_DRAFT.md). Đây là bản thảo để trao đổi ý tưởng và chuẩn bị trình bày; **chưa triển khai student, chưa tạo pseudo-label train, chưa thêm config/notebook hoặc chạy thí nghiệm**. Việc triển khai vẫn sau buổi thuyết trình. Các lựa chọn dưới đây là đề xuất cần chốt protocol riêng.
+Bản thảo ngày **5/12/2026**, cập nhật **9/12/2026**. [English](STUDENT_SUPERVISION_DRAFT.md). Architecture/loss/train student vẫn là đề xuất: chưa implementation model student, target train hay notebook train. Phần [kiểm tra selector E](E_SELECTOR_QUALIFICATION-VIE.md) riêng đã có code và chạy xong. Cần khóa protocol training trước khi train student.
 
-**Trạng thái hiện tại — 9/12/2026:** audit B13 và [kết quả warmup E B20](../baselines/E_ENCODER_WARMUP-VIE.md#kết-quả-gpu-đã-kiểm-chứng--09122026) đã kiểm chứng. B20 trượt screen: recognition Billboard/SWD tăng nhưng GuitarSet và timing Billboard giảm. Dừng nhánh E này; F frozen/E tạm thời, quay về khóa năm control student. Chưa chứng minh filter Root/Triad, chất lượng Extension/rare/timing hay lợi ích KD. Thiết kế CQT phía dưới là lịch sử, chưa triển khai/train student.
+**Trạng thái hiện tại — 9/12/2026:** screen teacher B20/B21 giữ đóng. Phân tích selector E đã xong: mean useful-supervision gain **+0,488 điểm**, interval mô tả95% **[+0,276;+0,710]**, chưa đạt gate thực dụng+1 điểm. E có tín hiệu dương nhỏ có điều kiện; chưa phải selective policy qua gate hay lợi ích student đã đo. Giữ frozen B13 F BTC / E TE-DS; đóng góp chính vẫn là student học cả hai kèm annotation thật. Không mở lại tối ưu teacher như điều kiện bắt buộc.
 
-## Ưu tiên sau kết quả B21 — kiểm tra giá trị bổ sung của E frozen
+## Ưu tiên hiện tại — khóa pilot student từ hai teacher
 
-[Screen E′ B21](../baselines/E_SEGMENTAL-VIE.md) theo lựa chọn người dùng đã kiểm chứng và trượt: pooling đổi recognition lấy timing cuối, factorization không có lợi ích qua admission. Không promote checkpoint B21; A là control frame, chưa phải event teacher mới qualified. Đóng screen architecture này. Phép kiểm tra selector frozen không train bên dưới trở lại là bước đề xuất tiếp, vẫn chưa implementation/chạy; xem kết quả đó trước khi phân bổ train student. Cặp B13 vẫn là reference tạm thời. B21 và audit chưa tạo target hay train student.
+[Qualification đã xong](E_SELECTOR_QUALIFICATION-VIE.md) dừng selective pilot có điều kiện theo rule gốc. Người dùng làm rõ tối ưu teacher không phải đóng góp chính. Bước đề xuất tiếp: cùng student với human-only, human+F, human+E, human+F+E; mọi nhánh có annotation CE. Đây là phép thử transfer thông thường từ hai cách tiếp cận khác nhau, không bị phủ định bởi selector trượt gate. Selective FE/matched-mask tiếp tục hoãn; pilot thường còn cần protocol riêng và prediction train-only mới. Runner phân tích không tự train student.
 
-## Gate qualification đề xuất — review nghiên cứu 9/12/2026
+## Qualification selector đã hoàn tất — 9/12/2026
 
-[Review dùng skill nghiên cứu](../baselines/teacher-review/RESEARCH_DIRECTION_REVIEW-VIE.md) đề xuất bước rẻ hơn: kiểm tra E frozen chọn supervision Root/Triad đúng tốt hơn mask F-only khớp recording, component, phân bố chord đầy đủ F dự đoán và duration nhận hay không. Mới thiết kế, chưa chạy; không mở lại B20. Đạt thì pilot bốn arm hard-supervision (human-only, all-F, matched-F, real-E-filter); trượt thì ưu tiên supervised/F-only. E-only, ordinary FE, confidence/soft-KD vẫn cần cho claim rộng hơn, không đồng nhất với phép thử selector nhỏ này. Hai họ architecture là reference cố định; E chưa được chứng nhận teacher cuối. Protocol link dùng NNLS24, khác bản CQT lịch sử phía dưới; chưa implement student hay tạo notebook mới.
+[Review nghiên cứu](../baselines/teacher-review/RESEARCH_DIRECTION_REVIEW-VIE.md) đã khóa đối chứng agreement Root/Triad với31 null mask khớp recording, component, chord F đầy đủ và thời lượng operational. Đã phân tích110 đại diện Billboard, kiểm tra identity nguồn, tái tạo tally cohort cũ và7.260 mask lưu. ΔU Root/Triad **+0,581/+0,394 điểm**, chênh precision **+1,297/+0,497 điểm**. Chỉ trượt gate mean gain; supported non-major gần0, chưa có rare supervision gain. [Protocol/kết quả](E_SELECTOR_QUALIFICATION-VIE.md), [summary](../../reports/student/e-selector-qualification/summary.json), [verification](../../reports/student/e-selector-qualification/verification.json). Đây là hard component selection, không phải soft KD/correction riêng E/tiết kiệm annotation. Hard-label export hiện tại không cung cấp phân bố soft F/E tương đương.
 
 ## 1. Ý tưởng chính
 
 Xây dựng một student nhận diện theo frame, gọn hơn teacher F, có thể chạy độc lập khi triển khai. Trước hết kiểm tra soft KD từ F; sau đó kiểm tra liệu E có giúp chọn những phần supervision đáng dùng từ F hay không, kể cả khi hai teacher không đồng ý về toàn hợp âm.
 
-Tách hai câu hỏi:
+Các câu hỏi selective lịch sử bên dưới tiếp tục hoãn; câu hỏi chính hiện tại là transfer hai teacher thông thường có hơn cùng student với từng teacher riêng hay không:
 
 1. Student học nhãn thật + soft KD từ F có tốt hơn cùng student chỉ học nhãn thật không?
 2. Đồng thuận từng thành phần có giúp hơn F-only và đồng thuận toàn chord không, khi giữ nguyên architecture, dạng loss và ngân sách train?

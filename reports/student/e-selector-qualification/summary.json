@@ -1,0 +1,127 @@
+{
+  "protocol": "e-selector-qualified-duration-v1",
+  "corpus": "billboard",
+  "split": "exposed development only",
+  "recordings": 110,
+  "groups": 110,
+  "mask_draws": 31,
+  "real": {
+    "root": {
+      "scope": "ALL",
+      "component": "root",
+      "policy": "real_E",
+      "audio_seconds": 23919.274444395996,
+      "eligible_seconds": 22690.30537640823,
+      "selected_seconds": 10146.322947778297,
+      "selected_eligible_seconds": 9876.7868589718,
+      "selected_known_absence_seconds": 266.3013257087068,
+      "selected_unscorable_seconds": 3.2347630977894726,
+      "scored_selected_seconds": 10143.08818468051,
+      "correct_seconds": 7611.4196460257745,
+      "precision": 0.7504045619480653,
+      "coverage": 0.4352866431335465,
+      "correct_coverage": 0.3354480920269848,
+      "audio_coverage": 0.4241902475497312,
+      "selected_scorable_fraction": 0.9996811886321344
+    },
+    "triad": {
+      "scope": "ALL",
+      "component": "triad",
+      "policy": "real_E",
+      "audio_seconds": 23919.274444395996,
+      "eligible_seconds": 19984.733169961917,
+      "selected_seconds": 16955.401269798593,
+      "selected_eligible_seconds": 15139.815908039787,
+      "selected_known_absence_seconds": 342.75062924887123,
+      "selected_unscorable_seconds": 1472.834732509929,
+      "scored_selected_seconds": 15482.56653728866,
+      "correct_seconds": 13144.940424557552,
+      "precision": 0.8490155939520039,
+      "coverage": 0.7575690793207942,
+      "correct_coverage": 0.6577491084201751,
+      "audio_coverage": 0.7088593472688317,
+      "selected_scorable_fraction": 0.913134775811329
+    }
+  },
+  "F_all": {
+    "root": {
+      "scope": "ALL",
+      "component": "root",
+      "policy": "F_all",
+      "audio_seconds": 23919.274444395996,
+      "eligible_seconds": 22690.30537640823,
+      "selected_seconds": 22698.75870745996,
+      "selected_eligible_seconds": 22144.19478148207,
+      "selected_known_absence_seconds": 547.1613684732342,
+      "selected_unscorable_seconds": 7.402557504656336,
+      "scored_selected_seconds": 22691.356149955303,
+      "correct_seconds": 16226.957917258876,
+      "precision": 0.7151162676229398,
+      "coverage": 0.9759319856711155,
+      "correct_coverage": 0.7151493842004664,
+      "audio_coverage": 0.9489735468451056,
+      "selected_scorable_fraction": 0.999673878312023
+    },
+    "triad": {
+      "scope": "ALL",
+      "component": "triad",
+      "policy": "F_all",
+      "audio_seconds": 23919.274444395996,
+      "eligible_seconds": 19984.733169961917,
+      "selected_seconds": 22698.75870745996,
+      "selected_eligible_seconds": 19641.19724406699,
+      "selected_known_absence_seconds": 547.1613684732342,
+      "selected_unscorable_seconds": 2510.4000949197443,
+      "scored_selected_seconds": 20188.358612540218,
+      "correct_seconds": 16233.856121868354,
+      "precision": 0.8041196628924809,
+      "coverage": 0.9828100819273744,
+      "correct_coverage": 0.8123128782258987,
+      "audio_coverage": 0.9489735468451056,
+      "selected_scorable_fraction": 0.8894036397640238
+    }
+  },
+  "decision": {
+    "status": "failed",
+    "screen_pass": false,
+    "mean_useful_mass_gain_points": 0.4876563146399726,
+    "component_useful_mass_gain_points": {
+      "root": 0.5808805519455507,
+      "triad": 0.39443207733439456
+    },
+    "component_precision_gain_points": {
+      "root": 1.2970512663699751,
+      "triad": 0.49668687276258616
+    },
+    "matched_null": {
+      "root": {
+        "mean_useful_mass": 0.32963928650752927,
+        "sample_std_useful_mass": 0.0005366834083695786,
+        "min_useful_mass": 0.3287312390032334,
+        "max_useful_mass": 0.3313130455880554,
+        "mean_precision": 0.7374340492843655
+      },
+      "triad": {
+        "mean_useful_mass": 0.6538047876468311,
+        "sample_std_useful_mass": 0.0004679691321586545,
+        "min_useful_mass": 0.6528069815160688,
+        "max_useful_mass": 0.654833969083302,
+        "mean_precision": 0.844048725224378
+      }
+    },
+    "bootstrap_95_points": {
+      "lower": 0.27564999206346535,
+      "upper": 0.7097742323335526,
+      "draws": 1000,
+      "seed": 20261209
+    },
+    "gates": {
+      "mean_gain": false,
+      "lower_bound": true,
+      "component_safeguard": true,
+      "precision_safeguard": true
+    }
+  },
+  "scope": "Frozen B13 +Billboard predictions, exposed development only. No inference, training, confidence, new teachers or student targets. E aggregate quotas are retained by randomized F-target controls; these are not deployable E-free selectors. A selector result does not decide every possible two-teacher KD objective.",
+  "interpretation": "This tests E-conditioned temporal selection only. It does not measure student improvement, soft KD, E-only correction, annotation savings, or a deployable E-free selector. Failure concerns this selection mechanism, not all two-teacher KD."
+}

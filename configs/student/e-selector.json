@@ -1,0 +1,27 @@
+{
+  "protocol": "e-selector-qualified-duration-v1",
+  "teacher_audit": "configs/baselines/billboard-teacher-audit.json",
+  "audit_run": "reports/baselines/billboard-mixture/teacher-audit/run.json",
+  "audit_metrics": "reports/baselines/billboard-mixture/teacher-audit/metrics.csv",
+  "quality_support": "reports/baselines/billboard-mixture/teacher-audit/quality_support.csv",
+  "split": "splits/billboard-v1.csv",
+  "arm": "billboard",
+  "corpus": "billboard",
+  "components": ["root", "triad"],
+  "recordings": 110,
+  "mask_seeds": [20261119, 20261120, 20261121, 20261122, 20261123, 20261124, 20261125, 20261126, 20261127, 20261128, 20261129, 20261130, 20261131, 20261132, 20261133, 20261134, 20261135, 20261136, 20261137, 20261138, 20261139, 20261140, 20261141, 20261142, 20261143, 20261144, 20261145, 20261146, 20261147, 20261148, 20261149],
+  "block_seconds": 1.0,
+  "null_rng": "NumPy PCG64; uint64 little-endian first 8 SHA256 bytes of seed:recording:component:F_symbol; shuffle absolute one-second-block intersections with F intervals; take left prefix of final block",
+  "quota": "Exact real-agreement operational seconds within recording x component x F complete-chord symbol, without reference eligibility/correctness matching",
+  "bootstrap_draws": 1000,
+  "bootstrap_seed": 20261209,
+  "bootstrap_unit": "Frozen Billboard duplicate/work group; paired Root/Triad pooled ratios with per-recording mean null numerators",
+  "screen": {
+    "mean_useful_mass_gain_points": 1.0,
+    "lower_95_bound_greater_than": 0.0,
+    "maximum_component_useful_mass_drop_points": 0.5,
+    "maximum_component_precision_drop_points": 1.0
+  },
+  "runtime_cap_seconds": 1800,
+  "scope": "Frozen B13 +Billboard predictions, exposed development only. No inference, training, confidence, new teachers or student targets. E aggregate quotas are retained by randomized F-target controls; these are not deployable E-free selectors. A selector result does not decide every possible two-teacher KD objective."
+}

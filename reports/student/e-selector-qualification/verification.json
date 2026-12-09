@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "artifact_and_source_hashes": true,
+  "all_saved_masks_checked": 7260,
+  "exact_per_symbol_operational_quota_checks": 7040,
+  "independent_raw_interval_sweep_rows": 264,
+  "probe_recordings": [
+    "0022",
+    "0055",
+    "0614",
+    "1286"
+  ],
+  "independent_gate_recomputed": true,
+  "selector_cost_gate": "failed",
+  "scope": "Verification of generated analysis, not a student experiment or independent-song test. Direct half-open sweeps check all 33 policies and both components on four fixed development representatives; remaining metric rows rely on tested integral scoring and reproduced prior full-cohort tallies.",
+  "unit_tests_passed": 10,
+  "analysis_run_sha256": "7b1a3152ff4a97a2dd9b5dd6fe9a8f470c1d4eebf5acac1e984ae338b7cad134",
+  "masks_sha256": "e22c20d3a2de0f54109b8a70e0f90b0eeba1f3aa6f8f93d8dd52f8a1e4f25842",
+  "static_checks": {
+    "local_doc_links": 564,
+    "notebook_syntax": 38,
+    "new_python_syntax_and_black": true
+  },
+  "related_tests_passed": 20
+}
