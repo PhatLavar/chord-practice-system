@@ -63,12 +63,17 @@ Full8000updates student cộng4profile, một pass tạo target teacher. Không 
 
 ## Notebook phát hành và proof setup local
 
-Mở [s01_hard_transfer.ipynb](../../notebooks/student/s01_hard_transfer.ipynb) trên Kaggle, bật Internet và một GPU. Thêm hai file gốc dưới dạng **Dataset Input**:
+Mở [s01_hard_transfer.ipynb đã cập nhật](../../notebooks/student/s01_hard_transfer.ipynb), bật Internet và một GPU. Upload **một file** `s1-frozen-fe-teachers-v1.zip` dưới dạng Dataset Input. Có thể giữ tên Dataset `chord-practice-system-frozen-fe-teachers-v1`; tên Dataset không ảnh hưởng việc tìm file.
 
-- `b5-billboard-fe-seed20261119-results.zip`
-- `b5-billboard-fe-seed20261119-results-checkpoints.zip`
+ZIP results đầy đủ có tên file GuitarSet chứa `#` nên Kaggle từ chối giải nén. Giữ ZIP gốc để audit local, **không dùng nó làm bản upload khuyến nghị nữa**. Gói gọn chỉ sao chép chín file cần thiết: manifest gốc, `run.json`/`metrics.json`/`inputs.json` của BTC và TE-DS cùng hai selected `best.pt`. Không đổi record ID, annotation, trọng số hay byte member gốc; `#` bên trong nội dung JSON vẫn giữ. Bỏ các file evaluation `.lab`/`.npz` không cần cho restore.
 
-Tên file thuộc export B13 lịch sử, không dùng output B16/B21/selector. Notebook tìm ZIP hoặc folder Kaggle tự giải nén và kiểm tra pin trước bước chuẩn bị data tốn thời gian. Folder giải nén không có hash ZIP gốc; manifest/member và byte selected checkpoint vẫn kiểm tra chính xác. Không cần giữ session Kaggle trước hoặc feature bank cũ. Setup cài package và thêm `src` vào kernel đang chạy trước khi import.
+Tạo gói từ root project (bản cho lượt này đã tạo tại ignored `runs/exports/`):
+
+```bash
+python -m acr.experiments.student --stage pack-inputs --output runs/exports/s1-frozen-fe-teachers-v1.zip
+```
+
+Notebook nhận ZIP gọn hoặc folder Kaggle tự giải nén, kiểm tra manifest gốc/metadata/byte selected weights chính xác. Hash ZIP gọn ghi riêng với hash hai archive gốc; folder giải nén không có archive hash. Restore hai archive gốc vẫn hỗ trợ cho tái lập local. Không cần session Kaggle trước hoặc feature bank cũ. Setup cài package và thêm `src` vào kernel đang chạy trước khi import.
 
 Run các cell theo thứ tự: restore teacher frozen, chuẩn bị cache smoke cũ, tạo target train-only, profile/train bốn nhánh CPU smoke; sau đó full caches và CUDA pilot. Mỗi arm full chạy đủ2000updates dù best checkpoint ở mốc sớm hơn; **một seed training**, không early stopping. Bank target teacher tạo một lần dùng chung bốn arm. Dropout giữ như F pinned (đều0,2), student chỉ đổi năm field width/depth đã khai báo.
 
@@ -77,3 +82,8 @@ Xong thì tải `s1-hard-transfer-seed20261119-results.zip` và `s1-hard-transfe
 [Proof setup local](../../reports/student/s1-hard-transfer/setup-verification.json): **49 test liên quan qua, gồm17 test S1 mới**. Hàm orchestration notebook thật hoàn tất một pass target từ teacher frozen thật trên sáu recording train và tám stage CPU topology đầy đủ (bốn profile/bốn train hai updates). Hash F/E không đổi; init/draw/exposure/target availability student khớp bốn arm; selected states finite và load lại được. Arrays target CPU và hash selected/terminal lặp chính xác sau khi ghi rõ runtime/precision metadata. Không suy chất lượng từ điểm smoke.
 
 Parameter active đo được: student **401.578**, F frozen **3.021.482**, E **21.315.409**; chưa phải benchmark tốc độ inference hay accuracy. Preflight cache full, không forward teacher/update optimizer, xác nhận G/S/B848/666/8079 windows và400/274/3276 crop E inference. Giữ toàn bộ361 window human unknown-only; không dùng gold-token eligibility để lọc inference teacher. Target full645 recordings, CUDA8000updates, GPU memory/runtime thật và lợi ích student còn **chờ Kaggle**.
+
+
+## Sửa transport Input — 09/12/2026
+
+Khuyến nghị upload ban đầu ở A11 được thay bằng gói gọn sau lỗi Kaggle cấm `#` đã quan sát. Data, weights, preprocessing, loss, sampling, selection và budget giữ nguyên. [Verification transport](../../reports/student/s1-hard-transfer/kaggle-input-verification.json) bổ sung receipt setup lịch sử, không đổi diễn giải score hay mở thí nghiệm train mới. Gói87,88MiB có chín member path ASCII an toàn. Upload server Kaggle thực tế vẫn do người dùng thực hiện; kiểm tra local xác nhận không còn tên gây lỗi và teacher/target gốc được giữ chính xác.

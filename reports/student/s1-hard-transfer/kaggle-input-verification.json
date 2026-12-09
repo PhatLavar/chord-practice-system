@@ -1,0 +1,44 @@
+{
+  "status": "verified",
+  "scope": "Kaggle-safe Input transport repair. Original archives/models/normalization/training protocol unchanged; no student optimizer updates or full CUDA run.",
+  "bundle": "runs/exports/s1-frozen-fe-teachers-v1.zip",
+  "bundle_sha256": "829b8fae54750bf6614d2933cea5bd04bf553486e18fa364f2bc9c96d9fe295d",
+  "bytes": 92148554,
+  "members": [
+    "b5-billboard-fe-seed20261119/export_manifest.json",
+    "b5-billboard-fe-seed20261119/full/billboard/btc/train/best.pt",
+    "b5-billboard-fe-seed20261119/full/billboard/btc/train/inputs.json",
+    "b5-billboard-fe-seed20261119/full/billboard/btc/train/metrics.json",
+    "b5-billboard-fe-seed20261119/full/billboard/btc/train/run.json",
+    "b5-billboard-fe-seed20261119/full/billboard/ted/train/best.pt",
+    "b5-billboard-fe-seed20261119/full/billboard/ted/train/inputs.json",
+    "b5-billboard-fe-seed20261119/full/billboard/ted/train/metrics.json",
+    "b5-billboard-fe-seed20261119/full/billboard/ted/train/run.json"
+  ],
+  "all_member_paths_ascii_safe": true,
+  "compact_zip_and_expanded_restore_match_original": true,
+  "teacher_checkpoint_sha256": {
+    "F": "8e0b61a34df388956069e6d8e302864583ce2141bcb8437d19ad10a1050a0b10",
+    "E": "de917d6bf8a39e20b8750e9f21cfb1992ea183b5f19f96bdaba944ef5fa83fb0"
+  },
+  "teacher_states_unchanged": {
+    "F": "99eb953d49ff989c9f9ab7739729a309423f4253b1cf8e80f89e59d22cba5570",
+    "E": "de872985864ef1f4620697dafa379fb5874921adb6346a384bbcc367489ddb29"
+  },
+  "actual_cpu_train_target_records": 6,
+  "all_target_arrays_match_original_setup": true,
+  "source_sha256_lf": {
+    "src\\acr\\experiments\\student_targets.py": "1ff6f5e23fce92c27b4ac23c289e9b6a859dc0679cc5f6267716ebebaafe87c5",
+    "src\\acr\\experiments\\student.py": "63d17057f74422a07260914c3871a2a1026f82af94dc62a27134ca87cfbaf926"
+  },
+  "notebook_sha256": "197398603e145662b20988d8049f0a709e4b841c5fc587f1d677261e4c8310ae",
+  "original_result_paths_with_hash_character": 96,
+  "base_revision": "65ba0ea8ff6a4a5dd70cfe595aec000dce2d6361",
+  "training_protocol_data_loss_and_controller_functions_unchanged": true,
+  "source_syntax_black_and_notebook_syntax_pass": true,
+  "related_tests": {
+    "passed": 52,
+    "new_packaging_regressions": 3,
+    "skipped": 0
+  }
+}

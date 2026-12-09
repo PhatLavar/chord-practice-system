@@ -6,7 +6,7 @@ Bản thảo ngày **5/12/2026**, cập nhật **9/12/2026**. [English](STUDENT_
 
 ## Execution hiện tại — S1 sẵn sàng cho Kaggle
 
-[Qualification đã xong](E_SELECTOR_QUALIFICATION-VIE.md) giữ selective FE hoãn theo cost gate âm không đổi. [S1](S1_INSTRUCTION-VIE.md) đã implementation bốn student BTC nhỏ giống nhau: human, human+F, human+E, human+F+E; mọi arm có annotation CE và prediction B13 frozen train-only tạo mới. Student401.578 parameters, F3.021.482/E21.315.409. Smoke CPU notebook thật hoàn tất target generation và bốn chain profile/train;49 test liên quan qua. Full CUDA1seed2000updates/arm chưa chạy local. Dùng [s01_hard_transfer.ipynb](../../notebooks/student/s01_hard_transfer.ipynb) với hai ZIP B13 gốc; tải results và bốn selected weights student riêng. Setting execution hiện tại nằm ở S1; thiết kế CQT/hai corpus/selector lịch sử bên dưới không phải lệnh train đang dùng.
+[Qualification đã xong](E_SELECTOR_QUALIFICATION-VIE.md) giữ selective FE hoãn theo cost gate âm không đổi. [S1](S1_INSTRUCTION-VIE.md) đã implementation bốn student BTC nhỏ giống nhau: human, human+F, human+E, human+F+E; mọi arm có annotation CE và prediction B13 frozen train-only tạo mới. Student401.578 parameters, F3.021.482/E21.315.409. Smoke CPU notebook thật hoàn tất target generation và bốn chain profile/train;49 test liên quan qua. Full CUDA1seed2000updates/arm chưa chạy local. Dùng [s01_hard_transfer.ipynb](../../notebooks/student/s01_hard_transfer.ipynb) với gói Input gọn `s1-frozen-fe-teachers-v1.zip`; tải results và bốn selected weights student riêng. Setting execution hiện tại nằm ở S1; thiết kế CQT/hai corpus/selector lịch sử bên dưới không phải lệnh train đang dùng.
 
 ## Qualification selector đã hoàn tất — 9/12/2026
 

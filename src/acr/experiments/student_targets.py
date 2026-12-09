@@ -21,16 +21,27 @@ from acr.models.ted import greedy_tokens, load_author
 from acr.training.btc import device_info, state_hash, write_json
 from acr.training.student import load_plan
 
+INPUT_NAME = "s1-frozen-fe-teachers-v1.zip"
+
+
+def input_members():
+    """Only original pinned metadata and the two selected weights are required."""
+    return {"export_manifest.json"} | {
+        f"full/billboard/{family}/train/{name}"
+        for family in ("btc", "ted")
+        for name in ("run.json", "metrics.json", "inputs.json", "best.pt")
+    }
+
 
 class Bundle:
-    """A pinned original ZIP or its Kaggle-expanded directory; never extract files."""
+    """Original/compact pinned ZIP or expanded directory; never extract files."""
 
     def __init__(self, path, spec, kind):
         self.path, self.archive = Path(path), None
+        self.compact, self.archive_sha256 = False, None
         self.root = spec["root"] + "/"
         if self.path.is_file():
-            if digest(self.path) != spec[kind + "_sha256"]:
-                raise ValueError("Original archive checksum differs: " + str(path))
+            self.archive_sha256 = digest(self.path)
             self.archive = zipfile.ZipFile(self.path)
             for name in self.archive.namelist():
                 p = PurePosixPath(name)
@@ -48,6 +59,33 @@ class Bundle:
             ):
                 self.archive.close()
                 raise ValueError("Duplicate or corrupt input ZIP")
+            if self.archive_sha256 != spec[kind + "_sha256"]:
+                try:
+                    expected = {self.root + name for name in input_members()}
+                    if set(self.archive.namelist()) != expected:
+                        raise ValueError("Not an original archive or exact compact teacher bundle")
+                    manifest_raw = self.read("export_manifest.json")
+                    if hashlib.sha256(manifest_raw).hexdigest() != spec["manifest_sha256"]:
+                        raise ValueError("Compact bundle original manifest differs")
+                    manifest = json.loads(manifest_raw)
+                    for family in ("btc", "ted"):
+                        stem = f"full/billboard/{family}/train/"
+                        for name in ("run.json", "metrics.json", "inputs.json"):
+                            if (
+                                hashlib.sha256(self.read(stem + name)).hexdigest()
+                                != manifest[stem + name]
+                            ):
+                                raise ValueError("Compact bundle metadata differs: " + stem + name)
+                        run = json.loads(self.read(stem + "run.json"))
+                        if (
+                            hashlib.sha256(self.read(stem + "best.pt")).hexdigest()
+                            != run["artifact_sha256"]["best.pt"]
+                        ):
+                            raise ValueError("Compact bundle selected weight differs")
+                    self.compact = True
+                except Exception:
+                    self.archive.close()
+                    raise
         elif self.path.is_dir():
             if (self.path / spec["root"]).is_dir():
                 self.path = self.path / spec["root"]
@@ -70,8 +108,16 @@ class Bundle:
 
 
 def find_inputs(root, plan):
-    """Prefer original ZIPs; otherwise find expanded members with exact frozen pins."""
+    """Prefer the Kaggle-safe compact ZIP; expanded/original inputs also retain pins."""
     root, spec = Path(root), plan["teachers"]
+    compact = sorted(p for p in root.rglob(INPUT_NAME) if p.is_file())
+    if compact:
+        if len(compact) != 1:
+            raise FileNotFoundError("Attach exactly one " + INPUT_NAME)
+        with Bundle(compact[0], spec, "results") as bundle:
+            if not bundle.compact:
+                raise ValueError("Expected the compact nine-member teacher bundle")
+        return dict(results=compact[0], checkpoints=compact[0])
     evidence = read(plan["teacher_evidence"])["teachers"]
     found = {}
     for kind in ("results", "checkpoints"):
@@ -100,7 +146,7 @@ def find_inputs(root, plan):
         unique = sorted(set(p.resolve() for p in candidates))
         if len(unique) != 1:
             raise FileNotFoundError(
-                f"Attach one original B13 {Path(spec[kind]).name} or its expanded contents; matched: {unique}"
+                f"Attach {INPUT_NAME} (recommended), or original B13 {Path(spec[kind]).name}/expanded contents; matched: {unique}"
             )
         found[kind] = unique[0]
     return found
@@ -160,15 +206,39 @@ def restore(plan_path, output, results_source=None, checkpoints_source=None):
         for kind, bundle in (("results", result), ("checkpoints", weights)):
             info["sources"][kind] = dict(
                 path=str(bundle.path),
-                format="zip" if bundle.archive else "expanded",
-                archive_sha256=spec[kind + "_sha256"] if bundle.archive else None,
-                verification="Pinned manifest/consumed members and both selected checkpoint bytes; expanded input has no original archive-level hash",
+                format="compact_zip" if bundle.compact else "zip" if bundle.archive else "expanded",
+                archive_sha256=bundle.archive_sha256,
+                original_archive_sha256=spec[kind + "_sha256"],
+                verification="Pinned original manifest/consumed members and both selected checkpoint bytes; compact archive has its own hash, expanded input has no archive-level hash",
             )
     output.mkdir(parents=True)
     for teacher, payload in payloads.items():
         (output / (teacher + ".pt")).write_bytes(payload)
     write_json(output / "info.json", info)
     return info
+
+
+def package_inputs(plan_path, output):
+    """Copy nine original members unchanged; do not rename record IDs or alter models."""
+    plan, output = load_plan(plan_path), Path(output)
+    if output.name != INPUT_NAME or output.exists() or output.with_suffix(".zip.part").exists():
+        raise ValueError("Use a fresh output path named " + INPUT_NAME)
+    spec = plan["teachers"]
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_suffix(".zip.part")
+    with Bundle(spec["results"], spec, "results") as results, Bundle(
+        spec["checkpoints"], spec, "checkpoints"
+    ) as weights:
+        with zipfile.ZipFile(temporary, "x", zipfile.ZIP_DEFLATED) as archive:
+            for name in sorted(input_members()):
+                source = weights if name.endswith(".pt") else results
+                archive.writestr(spec["root"] + "/" + name, source.read(name))
+    # Verify complete compact inventory, original metadata and selected weight bytes.
+    with Bundle(temporary, spec, "results") as verified:
+        if not verified.compact:
+            raise ValueError("Packaging did not produce a compact bundle")
+    temporary.replace(output)
+    return output
 
 
 def frozen_model(folder, teacher, plan, device):

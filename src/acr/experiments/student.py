@@ -21,7 +21,13 @@ from acr.data.student import StudentWindows, load_inputs, project_components
 from acr.evaluation.btc import evaluate as monitor_frames
 from acr.evaluation.student import evaluate
 from acr.experiments.baselines import mixture
-from acr.experiments.student_targets import generate, restore, target_identity, validate_targets
+from acr.experiments.student_targets import (
+    generate,
+    package_inputs,
+    restore,
+    target_identity,
+    validate_targets,
+)
 from acr.training import btc
 from acr.training.student import CONDITIONS, PLAN, load_plan, optimizer_step
 
@@ -445,9 +451,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, default=PLAN)
     parser.add_argument(
-        "--stage", choices=("restore", "targets", "profile", "train"), required=True
+        "--stage", choices=("pack-inputs", "restore", "targets", "profile", "train"), required=True
     )
-    parser.add_argument("--teachers", type=Path, required=True)
+    parser.add_argument("--teachers", type=Path)
     parser.add_argument("--targets", type=Path)
     parser.add_argument("--condition", choices=CONDITIONS)
     parser.add_argument("--output", type=Path)
@@ -457,7 +463,13 @@ if __name__ == "__main__":
     parser.add_argument("--results-source", type=Path)
     parser.add_argument("--checkpoints-source", type=Path)
     args = parser.parse_args()
-    if args.stage == "restore":
+    if args.stage == "pack-inputs":
+        if args.output is None:
+            parser.error("--output is required for pack-inputs")
+        print(package_inputs(args.plan, args.output))
+    elif args.teachers is None:
+        parser.error("--teachers is required")
+    elif args.stage == "restore":
         restore(args.plan, args.teachers, args.results_source, args.checkpoints_source)
     elif args.stage == "targets":
         if args.targets is None:

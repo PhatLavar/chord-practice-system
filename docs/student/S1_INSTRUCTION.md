@@ -80,12 +80,17 @@ Full compute:8000 student updates plus four profile updates and one teacher targ
 
 ## Released notebook and local setup proof
 
-Open [s01_hard_transfer.ipynb](../../notebooks/student/s01_hard_transfer.ipynb) on Kaggle with Internet and one GPU. Add both original files as **Dataset Input**:
+Open the updated [s01_hard_transfer.ipynb](../../notebooks/student/s01_hard_transfer.ipynb) on Kaggle with Internet and one GPU. Upload **one** `s1-frozen-fe-teachers-v1.zip` as Dataset Input. Suggested Dataset name: `chord-practice-system-frozen-fe-teachers-v1`. The Dataset name does not affect lookup.
 
-- `b5-billboard-fe-seed20261119-results.zip`
-- `b5-billboard-fe-seed20261119-results-checkpoints.zip`
+The original full results ZIP contains GuitarSet evaluation filenames with `#`, which Kaggle rejects when unpacking. It remains the immutable local audit source, **not the recommended upload**. The compact bundle copies only nine required files: original export manifest, BTC/TE-DS `run.json`, `metrics.json`, `inputs.json` and each selected `best.pt`. No record IDs, annotations, weights or original member bytes are renamed/changed; `#` inside JSON text is retained. Evaluation `.lab`/`.npz` files are omitted.
 
-These names belong to the historical B13 export. Use the originals, not B16/B21/selector output. The notebook detects ZIPs or Kaggle-expanded folders and verifies pinned members before extraction work. Expanded inputs cannot supply an original archive-level hash, so their manifest and exact selected-weight byte pins are checked explicitly. No previous Kaggle working session or old feature bank is required. Setup installs the package and adds `src` to the running kernel before imports.
+Create the bundle locally from repository root (already generated for this release under ignored `runs/exports/`):
+
+```bash
+python -m acr.experiments.student --stage pack-inputs --output runs/exports/s1-frozen-fe-teachers-v1.zip
+```
+
+The notebook accepts this compact ZIP or Kaggle's expanded folder and verifies the pinned original manifest, consumed metadata and exact selected weights. Compact archive hash is recorded separately from the original ZIP hashes; expanded folders have no archive-level hash. Original two-archive restoration remains supported for local reproduction. No previous Kaggle working session or old feature bank is required. Setup installs the package and adds `src` to the running kernel before imports.
 
 Run cells in order. The notebook restores the frozen pair, prepares the existing smoke caches, generates train-only targets, profiles/trains four CPU smoke conditions, then prepares full caches and runs the CUDA pilot. Each full arm executes all2000 updates even if its selected checkpoint is earlier; there is **one training seed**, no early stopping. The teacher-target bank is generated once and shared, not regenerated per arm. Dropouts remain the pinned F settings (all0.2); only the declared five width/depth fields change for the student.
 
@@ -94,3 +99,8 @@ At completion download `s1-hard-transfer-seed20261119-results.zip` and `s1-hard-
 Local release evidence: [setup-verification.json](../../reports/student/s1-hard-transfer/setup-verification.json). **49 focused tests pass, including17 new S1 checks**. The actual notebook orchestration completes one real frozen-teacher target pass on six train recordings and eight full-topology CPU student stages (four profiles/four two-update runs). F/E state hashes remain exact; initial student weights/draws/exposure/target availability match across arms; selected states are finite and reload. CPU target arrays and selected/terminal hashes repeat exactly after recording explicit runtime/precision metadata. No smoke score is a quality claim.
 
 Measured active parameters: student **401,578**, frozen F **3,021,482**, E **21,315,409**. This is parameter reduction, not an inference-speed or accuracy benchmark. Full-cache preflight, without teacher inference or optimizer updates, confirms G/S/B848/666/8079 windows and400/274/3276 E inference crops. All361 human-unknown-only windows remain admitted; no gold-token eligibility filters teacher inference. Full645-record target generation,8000-update CUDA training, real GPU memory/runtime and student benefit remain **pending Kaggle**.
+
+
+## Input transport correction — 9 December 2026
+
+Assumption A11's original-upload recommendation is superseded by the compact transport above after an observed Kaggle `#` filename rejection. All data, weights, preprocessing, losses, sampling, selection and budgets remain fixed. [Transport verification](../../reports/student/s1-hard-transfer/kaggle-input-verification.json) supplements the historical setup receipt; it does not reinterpret any score or introduce a new training experiment. The compact bundle has87.88MiB and nine ASCII-safe member paths. Kaggle server-side acceptance is confirmed only by the user's upload; local checks establish the forbidden paths are absent and exact original teachers/targets are retained.

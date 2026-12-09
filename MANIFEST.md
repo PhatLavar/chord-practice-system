@@ -28,3 +28,11 @@ Append-only index for research artifacts produced with installed ARIS skills. Pr
 | 2026-12-09 | aris:experiment-plan | [docs/baselines/teacher-review/RESEARCH_DIRECTION_REVIEW-VIE.md](docs/baselines/teacher-review/RESEARCH_DIRECTION_REVIEW-VIE.md) | implementation | Vietnamese direction status |
 | 2026-12-09 | aris:experiment-plan | [docs/baselines/teacher-review/TEACHER_F_E_REPORT.md](docs/baselines/teacher-review/TEACHER_F_E_REPORT.md) | implementation | Teacher freeze and student implementation record |
 | 2026-12-09 | aris:experiment-plan | [docs/baselines/teacher-review/TEACHER_F_E_REPORT-VIE.md](docs/baselines/teacher-review/TEACHER_F_E_REPORT-VIE.md) | implementation | Vietnamese teacher/student record |
+| 2026-12-09 | surgical-patch | [reports/student/s1-hard-transfer/kaggle-input-verification.json](reports/student/s1-hard-transfer/kaggle-input-verification.json) | implementation | Compact Input inventory, exact teacher restoration and real six-record target replay |
+| 2026-12-09 | surgical-patch | [src/acr/experiments/student_targets.py](src/acr/experiments/student_targets.py) | implementation | Nine-member byte-preserving teacher packaging and compact Input verification |
+| 2026-12-09 | surgical-patch | [src/acr/experiments/student.py](src/acr/experiments/student.py) | implementation | Local pack-inputs command; training path unchanged |
+| 2026-12-09 | surgical-patch | [tests/test_student.py](tests/test_student.py) | implementation | Forbidden-name, compact/expanded replay and tamper regressions |
+| 2026-12-09 | surgical-patch | [notebooks/student/s01_hard_transfer.ipynb](notebooks/student/s01_hard_transfer.ipynb) | implementation | Recommended single compact Dataset Input |
+| 2026-12-09 | surgical-patch | [docs/student/S1_INSTRUCTION.md](docs/student/S1_INSTRUCTION.md) | implementation | Corrected upload instructions and transport proof |
+| 2026-12-09 | surgical-patch | [docs/student/S1_INSTRUCTION-VIE.md](docs/student/S1_INSTRUCTION-VIE.md) | implementation | Vietnamese corrected upload instructions |
+| 2026-12-09 | surgical-patch | [docs/baselines/BASELINE_RESEARCH_LOG.md](docs/baselines/BASELINE_RESEARCH_LOG.md) | implementation | Observed Kaggle rejection, bounded repair and verification record |

@@ -213,6 +213,7 @@ class StudentInputTests(unittest.TestCase):
                         arm="billboard", plan=dict(seed=20261119), frontend=dict(model_config={})
                     ),
                     parameter_count=10,
+                    artifact_sha256={"best.pt": evidence[teacher]["checkpoint_sha256"]},
                 )
             ).encode()
             result_files[stem + "metrics.json"] = json.dumps(
@@ -220,6 +221,7 @@ class StudentInputTests(unittest.TestCase):
             ).encode()
             result_files[stem + "inputs.json"] = json.dumps(dict(normalization=None)).encode()
             weight_files[stem + "best.pt"] = payload
+        result_files["unused/guitarset/05_Rock-C#_comp.lab"] = b"fixture evaluation only"
         manifest = json.dumps(
             {p: hashlib.sha256(b).hexdigest() for p, b in result_files.items()}
         ).encode()
@@ -234,8 +236,79 @@ class StudentInputTests(unittest.TestCase):
                     expanded.parent.mkdir(parents=True, exist_ok=True)
                     expanded.write_bytes(payload)
             spec[kind + "_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+            spec[kind] = str(path)
         write_json(root / "evidence.json", dict(teachers=evidence))
         return dict(teachers=spec, teacher_evidence=str(root / "evidence.json"))
+
+    def test_compact_bundle_removes_forbidden_paths_and_preserves_every_needed_byte(self):
+        with tempfile.TemporaryDirectory(prefix="s1-compact-", dir=Path.cwd()) as folder:
+            root = Path(folder)
+            plan = self.fixture(root)
+            path = root / "plan.json"
+            write_json(path, plan)
+            with patch.object(targets, "load_plan", return_value=plan):
+                compact = targets.package_inputs(path, root / targets.INPUT_NAME)
+                found = targets.find_inputs(root, plan)
+                self.assertEqual(found["results"], found["checkpoints"])
+                original = targets.restore(
+                    path,
+                    root / "old",
+                    root / plan["teachers"]["results"],
+                    root / plan["teachers"]["checkpoints"],
+                )
+                packed = targets.restore(
+                    path, root / "new", **dict(results_source=compact, checkpoints_source=compact)
+                )
+                self.assertEqual(packed["sources"]["results"]["format"], "compact_zip")
+                for teacher in ("F", "E"):
+                    self.assertEqual(packed[teacher], original[teacher])
+                    self.assertEqual(
+                        (root / "old" / (teacher + ".pt")).read_bytes(),
+                        (root / "new" / (teacher + ".pt")).read_bytes(),
+                    )
+            with zipfile.ZipFile(compact) as archive:
+                self.assertEqual(len(archive.namelist()), 9)
+                self.assertFalse(any("#" in name for name in archive.namelist()))
+                expanded = root / "compact-expanded"
+                archive.extractall(expanded)
+            found = targets.find_inputs(expanded, plan)
+            with patch.object(targets, "load_plan", return_value=plan):
+                restored = targets.restore(
+                    path, root / "from-expanded", found["results"], found["checkpoints"]
+                )
+            self.assertEqual(restored["F"], original["F"])
+            self.assertEqual(restored["E"], original["E"])
+
+    def test_compact_bundle_rejects_modified_checkpoint_even_with_valid_manifest(self):
+        with tempfile.TemporaryDirectory(prefix="s1-corrupt-", dir=Path.cwd()) as folder:
+            root = Path(folder)
+            plan = self.fixture(root)
+            path = root / "plan.json"
+            write_json(path, plan)
+            with patch.object(targets, "load_plan", return_value=plan):
+                compact = targets.package_inputs(path, root / targets.INPUT_NAME)
+            with zipfile.ZipFile(compact) as archive:
+                contents = {name: archive.read(name) for name in archive.namelist()}
+            contents["original/full/billboard/ted/train/best.pt"] = b"changed"
+            bad = root / "bad.zip"
+            with zipfile.ZipFile(bad, "w") as archive:
+                for name, value in contents.items():
+                    archive.writestr(name, value)
+            with self.assertRaisesRegex(ValueError, "weight differs"):
+                targets.Bundle(bad, plan["teachers"], "results")
+
+    def test_compact_bundle_rejects_extra_or_renamed_members(self):
+        with tempfile.TemporaryDirectory(prefix="s1-extra-", dir=Path.cwd()) as folder:
+            root = Path(folder)
+            plan = self.fixture(root)
+            path = root / "plan.json"
+            write_json(path, plan)
+            with patch.object(targets, "load_plan", return_value=plan):
+                compact = targets.package_inputs(path, root / targets.INPUT_NAME)
+            with zipfile.ZipFile(compact, "a") as archive:
+                archive.writestr("original/unused-C#_comp.lab", b"unexpected")
+            with self.assertRaisesRegex(ValueError, "exact compact"):
+                targets.Bundle(compact, plan["teachers"], "results")
 
     def test_zip_and_kaggle_expanded_inputs_restore_identical_pinned_bytes(self):
         with tempfile.TemporaryDirectory(prefix="s1-input-", dir=Path.cwd()) as folder:
