@@ -1,0 +1,490 @@
+{
+  "date": "2026-12-11",
+  "status": "locally checked; full Kaggle training pending (user running)",
+  "protocol": ".claude/handoff/01-protocol-designer.md (LOCKED 2026-12-11)",
+  "protocol_sha256": "9c42929dc9726f1f77924d3f7673bac0d9c8f6004677e9261ffafd41ea460b01",
+  "base_revision": "e1a18c8c7e4b6c0af0870894158a47394439d5b3",
+  "committed": false,
+  "plan": "configs/student/s2a-pseudo-labels.json",
+  "plan_sha256_lf": "f2361fc97e11f56374e078eafc4750586d5fbadf1428787dd808786fa413ee42",
+  "notebook": "notebooks/student/s02a_pseudo_labels.ipynb",
+  "notebook_sha256_lf": "4a52e80e2262855eed8920c072ed3315d0aebcebcf36e0b6eae003302f0d1e48",
+  "code_sha256_lf": {
+    "src/acr/data/pseudo.py": "1ed8b311046f05d1f3ae13c4d567a24817bab5308c938976cd75be11a7ebd31d",
+    "src/acr/training/pseudo.py": "d1e0735ac732d5550b006f84bfda18dbb494cd81a9182032c1ffd6c696ad8f91",
+    "src/acr/experiments/pseudo_targets.py": "5385ef183dc0af0ede61103a46661b07b8a1f825ff3bb7ace5b383ea0dcfc2a0",
+    "src/acr/experiments/s2a.py": "77dfd82828b6b0dfd565c3d0b6190889ff5583c407f9ae32fc3360c577b1838d",
+    "src/acr/evaluation/btc.py": "6c1e7dac5e6b50e5b7003537b7e336b9408af3a78aed066cedd34d45142a3f2e",
+    "src/acr/evaluation/student.py": "17f7c2be22eecad56166764ca28eab5ab74810161145ed99b756a92c972a85bd",
+    "tests/test_pseudo_labels.py": "3cf2a5aa51759853a1044e90c383270fb35c58135751c20ef712b6d2a2d5c4ce"
+  },
+  "tests": {
+    "command": ".venv/Scripts/python -m unittest tests.test_pseudo_labels tests.test_student tests.test_student_pipeline tests.test_student_audit tests.test_f_hmm_control tests.test_btc_b0 tests.test_btc_training tests.test_billboard_mixture tests.test_agreement tests.test_notebook_setup tests.test_repository_layout",
+    "ran": 102,
+    "failures": 0,
+    "errors": 0,
+    "new_s2a_tests": 23,
+    "black_check": "7 changed/new files unchanged"
+  },
+  "hidden_label_guard": {
+    "rule": "Hidden/test reference labels never opened",
+    "feature_only_reader": "acr.data.pseudo.hidden_features opens only billboard-2.0-chordino.tar.xz",
+    "unit_test": "tests/test_pseudo_labels.py::HiddenFeatureTests.test_hidden_reader_never_opens_annotation_archive (audit hook on file opens)",
+    "generation_open_audit": {
+      "full": {
+        "tar_archives_opened": [
+          "billboard-2.0-chordino.tar.xz",
+          "python313.zip",
+          "s1-frozen-fe-teachers-v1.zip"
+        ],
+        "full_tar_xz_opened": false,
+        "files_opened": 3804
+      },
+      "smoke": {
+        "tar_archives_opened": [
+          "billboard-2.0-chordino.tar.xz",
+          "python313.zip",
+          "s1-frozen-fe-teachers-v1.zip"
+        ],
+        "full_tar_xz_opened": false,
+        "files_opened": 1892
+      }
+    },
+    "dev_labels_used_for": "F replay scoring only (validity check)"
+  },
+  "pseudo_bank": {
+    "full_metadata_sha256": "fb9b240d4ccc4e6e2af08867844d47053e495290c7f9b3df41ca1bf49e37aea1",
+    "smoke_metadata_sha256": "4fc26386413d2fbb4579d47270cc93ba296fea7492d621c88b1140c38b9b3482",
+    "local_path": "runs/s2a-pseudo-labels-v1/bank/{full,smoke}",
+    "records": 146,
+    "hidden_hours": 9.001654290093317,
+    "frames": 348902,
+    "record_npz_sha256": {
+      "billboard/0004.npz": "e08d5cb0e1f1b14b256c2c4a7b29ea6a968d11624153b9c8f60668a81b34a2e2",
+      "billboard/0012.npz": "089ee8dc9162149a8f455768a262f09c73defdc4da0cc45131a5ef06b4ca9846",
+      "billboard/0025.npz": "7fad61d8a2122d9a9017c18fedbb8c78d28b22eaf9a459718cfd6bb42f57fc4c",
+      "billboard/0026.npz": "8b47b01295f1d02d65ddda6a00d6f32e27836a8cc340f1d56d24137d4627b77d",
+      "billboard/0029.npz": "4a245bcb62ee25cb8d3c1bdb44133065a2e74a718e72a81b12a59359dee1b885",
+      "billboard/0041.npz": "b4150ec5a97ced9d0846ffcdd5678be23f9b3598d21582116bcde26325bbd8d7",
+      "billboard/0068.npz": "0d3e6e4559b0ff1e31c358413125b9d971d760b68dbcfef24b716ab1bcfbf9e1",
+      "billboard/0070.npz": "2eec47bf9d21772a496f828b874b03e017cac394eb422596775a8d6b3b4114f2",
+      "billboard/0071.npz": "a3936f0a9374faf471f168fce300a7c9551f79f9c692e78503eb40bf97956c11",
+      "billboard/0077.npz": "6542f18947f59d42dca895f16dc300be614232e4846a1715595afa5da6f1f569",
+      "billboard/0085.npz": "7cb2b824db505813155b43317ba8a7fc7fe0f3e0bb986545fab41d01489c7e03",
+      "billboard/0091.npz": "40b39f851d02bf8902e073fa979a149a13467cb610c1c2f2dd4c1d8ff43144c5",
+      "billboard/0094.npz": "92d4926885236812d15ecbfdea4c765dcd9e5391d35ffb035845db0977180d64",
+      "billboard/0099.npz": "30abd7f71833a8dfa85dddf094ac20e8fe382382cad464c93f2d0f9979068980",
+      "billboard/0100.npz": "5db5bb8d913f532249d44903372010f2e408ccf352d7acb571e80dccd033aa33",
+      "billboard/0112.npz": "07030ebe9586bf3a8e3757784859cd7c10816e108298be9f8728fdef04f23b9e",
+      "billboard/0114.npz": "ff1f14afbe6076dc5a11eb787191564b56f63b37c9278558d3fe891daded365a",
+      "billboard/0115.npz": "228d42791225025dcd5b9b0f23f8f55ccb951e59f30f345bd6e4ec75b409916f",
+      "billboard/0126.npz": "1a4adf5835a3fbd602e4a602ed34bb67a6a3166bd3b83ff306dc46efdf0682f3",
+      "billboard/0131.npz": "6b083d9b5ed1f57edd5ac2d1103bbb60486ab6b71dbb78113faa33855d0600c4",
+      "billboard/0140.npz": "b292df1cd9b50a41e724598f0c78d328b4862f8184f068ef93abe452879d5725",
+      "billboard/0167.npz": "c4a757f6ccaa92fab200aaa86c06a82abc0645f3f0dc4179b36d74e62acf3b49",
+      "billboard/0176.npz": "4ae545dcabb8621387f51348b9e973c206fb1c9815a12d25c86ff59767b2849f",
+      "billboard/0182.npz": "343ebbc899d2473d5c500b593dd4b1c99074918142f544695e73821a230bf915",
+      "billboard/0184.npz": "cac523669b501b1beeeb6251eeea38a71e691cbfff64adfdb0c155a4f2f98bdf",
+      "billboard/0194.npz": "aecdfcb45fe3cef9120b4263b43dcd51514d9f531a20b000a9c4521f10aa3be4",
+      "billboard/0204.npz": "63c630867e2b3f83c7d1f7219294d274da490feefad6cd2846fefd798b57b2a2",
+      "billboard/0206.npz": "de065d2cc3fa8e898f82f49c3cb8a8ac5ede406f01814e238f564a8b394a1042",
+      "billboard/0208.npz": "f399709765b9723e7be228ccec8dda5ec61e35242a1ce11eea4713c70b349dda",
+      "billboard/0215.npz": "ac4202741ddf3a680a6fe30401eea9bf31a0aec3a06e7559a42f51e0f59f6cab",
+      "billboard/0220.npz": "9da1bea2ec27f073812960b8afce330fbd776989da948a167b017b45b80fa338",
+      "billboard/0222.npz": "f5f358a6f3e329bd7ca9e895bc17681b78a93563921b9bef4b5e0ff2aff91ec7",
+      "billboard/0223.npz": "b82bedeac419d247f047351bc8a094f8cbab58e8bef06f4f1c28a121ceff45e3",
+      "billboard/0229.npz": "ec0639286198572e259f73a0a94b0b3307071a40ce835f2877e18bc0663f32bc",
+      "billboard/0246.npz": "93424f81a866a8e6c1f8676196f84ea08840daeb556963864d41f0817fc20a52",
+      "billboard/0250.npz": "067d901681459eaa0b4a0c3b85ceebec44e1155ccc993854c227ebbd17cea350",
+      "billboard/0251.npz": "102ad67e6f646d2c06ef43f43793f1e0cd1e4c3778ae0ce9682cd08ddb10d8a9",
+      "billboard/0269.npz": "428bfe8c60855ade43024662fb1d40e186b20a71f894549d3caf73c33a855561",
+      "billboard/0276.npz": "072a361b486698884bf5c2adfddf942fd3455259245864a062c308b5788f978a",
+      "billboard/0291.npz": "9f535691164a4765de23fc46609a7b7f11de0ff7ac23f9f78791a548738917da",
+      "billboard/0315.npz": "22120d3ed3960ac566440527d9339524d90525f069fe89465fadc5bdcf2be968",
+      "billboard/0322.npz": "83bd035561ca5d3bd8d75c24871df99782a6834bff0146e1c24c55ffc88c50b9",
+      "billboard/0345.npz": "8119b5ec0b4f735969fd50c9a08a802bbab56f0dce12826955252452c124f14f",
+      "billboard/0356.npz": "51d12508ecb29fc5c4f02fa53b77a1af1c6473231f6706e8d3c9755454c468a9",
+      "billboard/0359.npz": "6975165cae5295293e7f87a8d8f3539c8f1e60177ee915d05e00000526126125",
+      "billboard/0361.npz": "2b0d8b90dcfad44377dc4365ff39bf8988f359570e3205c780beb694a33566e3",
+      "billboard/0386.npz": "aa896ad1f3662b6ef9c86e69a9e3fe46ef4b4cb37e60acafadf60e302fe14969",
+      "billboard/0390.npz": "55d9abef0b46b7559cb44cfb485775f54f42bc4cbced957ff175f21e82628b95",
+      "billboard/0391.npz": "3a3036bea4284e20c179cbedb4bb88718da8cd2092507ec6f8c2eda5c2496783",
+      "billboard/0393.npz": "a3fb22f6908b4a6fcba4d3ab76100c2cfbc859b211a31ce67363298f6ffa954c",
+      "billboard/0397.npz": "2f2ea6002f4b18a2ab4910ec2cc318609cdfeab890ceff64f68211af1645b89e",
+      "billboard/0406.npz": "c8fc9913e9fd9ce1f0a0bf16dcd23df39566c36b6a74c237889d6934ad8c3920",
+      "billboard/0425.npz": "8e4afe7ee093cb1b12d31d43e8d75aac27933e9347620392ba8d9c62a0ec81e0",
+      "billboard/0426.npz": "726b3925b009cfef2a4bc96de0e26d256d17debda456ba5c46a3f28e406768a8",
+      "billboard/0432.npz": "78d036515a45da9c346f20d9a0f1ac8c7e836c94e3ec5e39f09b3ca3f0cd9c69",
+      "billboard/0443.npz": "dd3d4ba30cf1209d1fda48e4fc361436105fdfeec94fd45abc746ee3cf940c04",
+      "billboard/0461.npz": "414e4a0e61916da0bfcaee3ce2e0193ae21df0a69956ffe10c62dca2c5cb62df",
+      "billboard/0478.npz": "1a694b001e647f853fdbbc6b686c904ed730d1da88654edce6c01eb7ccab3e0c",
+      "billboard/0480.npz": "4835e922583239419991019a51ac6ab939d32be7da4a8bcff51b7b54ac6dd674",
+      "billboard/0482.npz": "9ee8edd0c36a29d2f61a9ef80349e632d5a13e0120edb769b8652f47d9038cce",
+      "billboard/0483.npz": "34e36177ebda5af8d6596d10eff5e3311747fb4c239e5443e4e61b0ab9c8b689",
+      "billboard/0507.npz": "09b6e655e885ac2fa54fbc0bf989d6ff4bf99734b231d304953e4f6591b69aaa",
+      "billboard/0515.npz": "c0ccc31d0d150b7d7ae391bb571d57eb4d03db2fddaac4a26277b4942fe3e526",
+      "billboard/0539.npz": "fcae4787bd4325f5b62548ecb9896dd8e6e963edd9929c6770570b9b19ebf55c",
+      "billboard/0543.npz": "c29f1df87ae344112169e7cbdab37046d89bc79fec8a141b1a304ab1c7d26549",
+      "billboard/0549.npz": "89dc73983cde641ff92ead0856d9da1bfa5ac19be81a84b53d16f55173357508",
+      "billboard/0555.npz": "e3d51b819a5288acb3c6b3c4df618ea0e3940a24a5d08fed533693dab6fbc46d",
+      "billboard/0583.npz": "c02304555e54cb644d75600206786f4dc16b611bb2ef25b0f7821ebed66fc868",
+      "billboard/0598.npz": "64c366c6ca3aa5d6772819666869b68a5cbd271f3b663e7b34357e82f390b82d",
+      "billboard/0601.npz": "0d2f30d45663fbc6f226525da74285ae32a319b3a4f9aee3d2f6c345094ebc49",
+      "billboard/0610.npz": "08eca8e9d7210a67b1fa7b50f17675884539609ff2e72c501773d97726b132d2",
+      "billboard/0620.npz": "f1648e29c3ba7385515a5f30c923b9b0bad83fa622921977bb7b6be7b23ecefc",
+      "billboard/0621.npz": "acab9d2794493004cda79d2fd8665084b2d1a99720ff4e4c4a5a0157df3b37d4",
+      "billboard/0631.npz": "fe0c08f32d7e3717b4e1ea7e29289cfb27259c37cd929505faba8d30a9e397f9",
+      "billboard/0647.npz": "ac513bbc05b965fe5b28125fb50eb23f6a6dd4815d44a2a2faa82545c575b7fb",
+      "billboard/0649.npz": "a71b6eef1c7c906d9f550b698f0f189d4fe8af46ff71af2505b858030cef8469",
+      "billboard/0656.npz": "2734511d73f962b26fc1061854f56dd981176efa0bacf7c773c1cbf2b7d272a2",
+      "billboard/0681.npz": "02d3981b6b563c362071f82993981dd51c5d5cb65ca4e41e359c87656cb76618",
+      "billboard/0683.npz": "a52de9b29b498663e4177eab4799584f45820d4dcf77d05cdebfb5c11b07e4a1",
+      "billboard/0687.npz": "13db4291ac118f927fdbcbabdd621c325e59e6f40283eb4fbb8c40cebe7ba98a",
+      "billboard/0691.npz": "c1f6bb9e492e1539b82eb287dd4999dd9fd5a2b59c4e02b23e40261bee5aa3cc",
+      "billboard/0705.npz": "21eb045cae2d728821f82fdce0b0b9f4c81241fec4b6bdabb798ce8cf9bb5380",
+      "billboard/0706.npz": "360d19ddba83f54ad30e544f318da0c95e0df8072e166f306fc04f365f97ed06",
+      "billboard/0711.npz": "2b3e0df237e70bb2ce06c6625442c75aa94fb809f3da684b29184437c876fb9d",
+      "billboard/0729.npz": "8dc8cf97dcc998697ce284819a255b30b7abc5945bbec89cefd3af52668b04eb",
+      "billboard/0735.npz": "552abf5e5beaf3c2ffc63dddbc434c854c65bc0dbe3853955d7d292e567af9b1",
+      "billboard/0740.npz": "39746d12128dbba38441eb4aa7dc69e0477560eb8ab0b5b06291e25cee2bf5a2",
+      "billboard/0758.npz": "5de1c84b893e904c02867274a824b3a02a0e39834d46cf178e5ceca4f1e1a07e",
+      "billboard/0770.npz": "6d50d516a068f549a0e8246fed80caa3d67326e0bc24c98e981d5b80c262916a",
+      "billboard/0772.npz": "4c6cba033c2e8e4f10a6b14c88b06a7c9966d95a4cdf7a1d13af90c97287c59b",
+      "billboard/0791.npz": "0a5c9581e61064fa000d163e0e60b5da4b9f4c17b87d2c4963db1fa62545353f",
+      "billboard/0804.npz": "8ff868984ced908e677624fc4ab5673dd8aa3a178f469824e97999d9674dbc48",
+      "billboard/0810.npz": "94d8e2f87c0105d192356b9e951ac048914c029cba6345adcc400c9a35bee521",
+      "billboard/0811.npz": "ee767615e910149363d5c9c11abfc4fe01af4b8ca46cdb476181ee21ac78bb3c",
+      "billboard/0824.npz": "94991af7cef3ed88e47967c7f378a7321918a3f3c6bdb542b2c2671cc0b82fc1",
+      "billboard/0847.npz": "5cb6a08930821df3d4f40b1f255b429d2e1b117363a662a53aa477318bc0bcd9",
+      "billboard/0865.npz": "7c9dbb68bc8f93d7f9fe8f0b8e7335c967181d0e2304c27d80e4430b2faf34df",
+      "billboard/0872.npz": "d5ebb65a123b41b0656b4831e39199fc4f6c78f61447c5812f7140c7b1e58ce8",
+      "billboard/0879.npz": "1c89c33c591522d54166466184a4640926f19b9dcc341ac206d25631edaee299",
+      "billboard/0895.npz": "08f043a81e711197dd7c02561b39decd983a4c4b92cd0daf6cbb2fbc497b01bb",
+      "billboard/0898.npz": "c6d838700a836dd6cb92d287042b2ed09c7aba37fe982ab6e8fc21e654eb4a31",
+      "billboard/0902.npz": "316503c7bc16754cc130b7665fa42ca0b3fd90ecee3c5c1c362f19c7593542ab",
+      "billboard/0920.npz": "e880f95d6fe86434de46797710277032d8bf34034e792fe7cb78c266b3fbc1f5",
+      "billboard/0925.npz": "cfa951173dd9664adb4f52c24e570779f16f8f79b305a19d0a8077c6e3539e68",
+      "billboard/0926.npz": "67b1bcc907a14f04ed2b9b6d9404de4dfd023f51f84f060d6baa75b7db4526b9",
+      "billboard/0929.npz": "36c8fbaebfc366e2cc10c21251ee624ae48871ba7ec5373dcba45a7d2d2a0780",
+      "billboard/0935.npz": "42dc9be5307fdafbf18ab9c167c975b87a9f9c86aa0509c0aab47b13f5578533",
+      "billboard/0965.npz": "24680940d10f162093e5e3068cc847f3231a29e665f86dc22bc1317f166ac659",
+      "billboard/0973.npz": "410af1c5fd5f3bf5f8ddbefa2430f4f9fed4bbf618291f8b3f8e8feaf922a3ea",
+      "billboard/0978.npz": "b2988e0a6b52dd70751d8d56a40f5abe3e06cd3ff537441392d1914ae2646510",
+      "billboard/0985.npz": "c42e9cfbea670bc0da60ecedf2f8036bcbce849c131008e463f4cd9bda897071",
+      "billboard/0990.npz": "7a38feda9bbece21dd9475afdb9b26128c5b585523a1683501413657a1c4fa9b",
+      "billboard/0993.npz": "b4fc1c86c14fc2bbd5da6d193e36fa166d05ca72d18fe1f5a0f26ec319afbf3c",
+      "billboard/0995.npz": "1e64a2e8b321d56fdc6ec7d82dae3204adc8bd34e15b559cf7d336c5ae4c9c71",
+      "billboard/1018.npz": "1188cceda1c3e459a640d374474b6e2c73810682ea3fa3f806d22b68b87b22de",
+      "billboard/1021.npz": "cf53fad889e5f23070b357f26279bd811380d87e274e63bcd56b0a915b604388",
+      "billboard/1024.npz": "a957aeaf9eb2ec2aa680c97f753060982bd05d8ac39adfee879648c9c0ac5e8b",
+      "billboard/1031.npz": "818bd261713a90275ddb0db2dfec733ce4a32458f170a56d9decd462bfdfb589",
+      "billboard/1037.npz": "8cdf17fcf365bbcc8c6f4020db312db60c9b2cad2eecb3e6266264c69a97919d",
+      "billboard/1039.npz": "f9313c6295f32dbfd0d37f13e5bfd1bf9797fc61994d69142228b96dba90710d",
+      "billboard/1045.npz": "782b23109cffef1e7053d1c1b2d9786a4ba61ec525388d41c041ed77bc442f80",
+      "billboard/1053.npz": "4a246aa22eecc3ad9b556df151112a29d1b2474503fdf84a0ec8fd3f089a28fb",
+      "billboard/1054.npz": "1e0f2444237d8833fb9ab239e394906d2142c99c69f89500c0f9bb4608134404",
+      "billboard/1059.npz": "3dc12c9a15a064fe6f69e32bfedfd7b786a67002fb0dbbb5e8f32f6a86b2f54b",
+      "billboard/1076.npz": "a318ba39138822ed2982716a543835a0ce3e9d9cb27eaa6ccaf0053b62d95ffd",
+      "billboard/1089.npz": "5a51ace72fc13ee22dc3b06c648b70bff4982916224c16a5ce6f5cf0f87039d4",
+      "billboard/1094.npz": "ab80a6a2cc7251af7f3cacf3f791e4a712cadebb7d69522b68bbf6ceb384370d",
+      "billboard/1113.npz": "984172590f8cf3c1ecbc85976334ae55751ee048c9c39e983bec9bbae344dc41",
+      "billboard/1119.npz": "f777a77c518456d24f885b0a040cf9411574b0b2896159d925b54b1b6df3409d",
+      "billboard/1126.npz": "eac153d139643031cf27b6346ebab90e118176f322d52023482e3dc8ba6ac27b",
+      "billboard/1127.npz": "0711e6bbe584569d5c4e985809ff6b8a5b7bd9c3efa678166fe187adeb3e59de",
+      "billboard/1135.npz": "253526a2217217c9af5827a6945e2dfe14d0da05e3e79f3db760c03ce199d4bb",
+      "billboard/1140.npz": "44f1af55703c17b02f8ce21b30be462c68485890bef55bb176a649774ce425a5",
+      "billboard/1141.npz": "2ff2aceac05df42076bee31081fd9f36b71b02e24ba3009bda1f5a80f01f1efc",
+      "billboard/1145.npz": "13dacc28785abd204e8e7f36b4cb998602ea5d30a270bab00ffbcab19587c612",
+      "billboard/1149.npz": "2d5e99a7efd414f238ef7283a12d13484b03ebfc64d6222eee908a801383b7ba",
+      "billboard/1160.npz": "69266292c5772cf19fc9c52873aa8bd7f7cd231f3f3e57720cda6e4f75a2ef5b",
+      "billboard/1161.npz": "1551fa33c3c966c597f4ff1f62f20d079afe3051a33d53d12703503bcd0463d6",
+      "billboard/1188.npz": "4f362eabc93191ded25e33bdaa940a274d300bf19eb5419271404dadb2efc0ff",
+      "billboard/1194.npz": "ea5cfd33365d3c6f68aea35a9a8deb4abcc4acbff3ea262771500f593f773176",
+      "billboard/1201.npz": "51e1799420f5b45cf76b3d9e6aaa0c706d8a859432cc96b605c0dc04563aebfd",
+      "billboard/1234.npz": "3ff9e5dfc4ff3e74537a061a1185cf13348ba74c34f23376dae691566ba91c26",
+      "billboard/1240.npz": "cef6c3e67a53104c20cf67f9f2273ae6e6aef567d38503e06143902b04fe0536",
+      "billboard/1268.npz": "f1143d5851cb8575f5712d2b8ca735e8dbd52e258837632da2f8a8bd811ed4bf",
+      "billboard/1290.npz": "fadfd359932a6fa847821f8d310d7007780bebc35935750c16ae99e78f9dbd81",
+      "billboard/1292.npz": "392e694958202d09c40088559bfa2833b937c76deadc33f629b39f135f7f6983"
+    },
+    "viterbi_lambda": 3.034423828125,
+    "sigma_frames": 4.14892578125,
+    "sigma_calibration": {
+      "status": "matched",
+      "target": 14424,
+      "changes": 14568,
+      "penalty": 4.14892578125
+    },
+    "pooled": {
+      "b": {
+        "changes": 28209,
+        "changes_per_song": 193.2123287671233,
+        "change_rate": 0.08088462994185046,
+        "unknown_fraction": 0.0,
+        "no_chord_fraction": 0.03856670368393567
+      },
+      "d": {
+        "changes": 14424,
+        "changes_per_song": 98.79452054794521,
+        "change_rate": 0.04135842824209476,
+        "unknown_fraction": 0.0,
+        "no_chord_fraction": 0.03828582324227608
+      },
+      "c": {
+        "changes": 14568,
+        "changes_per_song": 99.78082191780823,
+        "change_rate": 0.04177132436431201,
+        "unknown_fraction": 0.0,
+        "no_chord_fraction": 0.037603682972831697
+      },
+      "agreement": {
+        "b-c": 0.8966070572426814,
+        "b-d": 0.9291806790847195,
+        "c-d": 0.940524843435267
+      }
+    },
+    "f_replay": {
+      "recordings": 110,
+      "tetrads": 49.80084593914364,
+      "reference": 49.80084593914364,
+      "abs_points": 0.0,
+      "passed": true,
+      "cache_metadata_sha256": "762a4a0aa1d98eeab008e16ae489a28bd38e6259d763a49318a03ad97891ee41"
+    },
+    "cpu_seconds": 465.5079251999996,
+    "runtime": {
+      "seconds": 465.5079251999996,
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+      "threads": 4,
+      "device": "cpu"
+    },
+    "smoke_sigma_note": "Smoke bank (3 clipped songs) used nearest sigma: skipped_band"
+  },
+  "kaggle_input": {
+    "path": "runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip",
+    "sha256": "fee7abc8a41b40cc3d22b498ac58dcb7f7892ec49876e32bc51314be045f2045",
+    "bytes": 27135663
+  },
+  "smoke": {
+    "path": "runs/s2a-pseudo-labels-v1-local-smoke",
+    "what": "Notebook code cells 'install bank' (from the packaged ZIP), 'functions' and 'smoke' executed locally on CPU; Kaggle-only cells (git clone/pip, apt/NNLS bootstrap, downloads) skipped; local caches reused",
+    "completed_stages": 30,
+    "stages": [
+      "20261119/a/hmm",
+      "20261119/a/profile",
+      "20261119/a/train",
+      "20261119/b/profile",
+      "20261119/b/train",
+      "20261119/c/profile",
+      "20261119/c/train",
+      "20261119/d/hmm",
+      "20261119/d/profile",
+      "20261119/d/train",
+      "20261120/a/hmm",
+      "20261120/a/profile",
+      "20261120/a/train",
+      "20261120/b/profile",
+      "20261120/b/train",
+      "20261120/c/profile",
+      "20261120/c/train",
+      "20261120/d/hmm",
+      "20261120/d/profile",
+      "20261120/d/train",
+      "20261121/a/hmm",
+      "20261121/a/profile",
+      "20261121/a/train",
+      "20261121/b/profile",
+      "20261121/b/train",
+      "20261121/c/profile",
+      "20261121/c/train",
+      "20261121/d/hmm",
+      "20261121/d/profile",
+      "20261121/d/train"
+    ],
+    "comparison_sha256": "2afc0b6d3e400e7fa44a9f3411c6e2391aa2b1b7b48cca786a1085e088e68909",
+    "verdict": "SMOKE_ONLY",
+    "rows": {
+      "20261119": {
+        "a": {
+          "tetrads": 0.0,
+          "boundary_f1": 0.0,
+          "guitarset": 0.0,
+          "swd": 0.0,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 0.0,
+            "guitarset": 0.0,
+            "swd": 0.0
+          },
+          "selected_update": 1
+        },
+        "b": {
+          "tetrads": 0.0,
+          "boundary_f1": 0.0,
+          "guitarset": 0.0,
+          "swd": 0.0,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 0.0,
+            "guitarset": 0.0,
+            "swd": 0.0
+          },
+          "selected_update": 1
+        },
+        "c": {
+          "tetrads": 0.0,
+          "boundary_f1": 0.0,
+          "guitarset": 0.0,
+          "swd": 0.0,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 0.0,
+            "guitarset": 0.0,
+            "swd": 0.0
+          },
+          "selected_update": 1
+        },
+        "d": {
+          "tetrads": 0.0,
+          "boundary_f1": 0.0,
+          "guitarset": 0.0,
+          "swd": 0.0,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 0.0,
+            "guitarset": 0.0,
+            "swd": 0.0
+          },
+          "selected_update": 1
+        },
+        "a_hmm": 0.0,
+        "d_hmm": 0.0
+      },
+      "20261120": {
+        "a": {
+          "tetrads": 0.0,
+          "boundary_f1": 6.896551724137931,
+          "guitarset": 0.0,
+          "swd": 6.957373256234092,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 6.896551724137931,
+            "guitarset": 0.0,
+            "swd": 5.486362504598722
+          },
+          "selected_update": 1
+        },
+        "b": {
+          "tetrads": 0.0,
+          "boundary_f1": 5.714285714285714,
+          "guitarset": 0.0,
+          "swd": 5.486362504598722,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 8.0,
+            "guitarset": 0.0,
+            "swd": 5.486362504598722
+          },
+          "selected_update": 1
+        },
+        "c": {
+          "tetrads": 0.0,
+          "boundary_f1": 6.451612903225806,
+          "guitarset": 0.0,
+          "swd": 5.9766994218105145,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 8.0,
+            "guitarset": 0.0,
+            "swd": 5.486362504598722
+          },
+          "selected_update": 1
+        },
+        "d": {
+          "tetrads": 0.0,
+          "boundary_f1": 5.714285714285714,
+          "guitarset": 0.0,
+          "swd": 5.486362504598722,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 8.0,
+            "guitarset": 0.0,
+            "swd": 5.486362504598722
+          },
+          "selected_update": 1
+        },
+        "a_hmm": 0.0,
+        "d_hmm": 0.0
+      },
+      "20261121": {
+        "a": {
+          "tetrads": 0.0,
+          "boundary_f1": 2.564102564102564,
+          "guitarset": 0.0,
+          "swd": 0.0,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 2.7777777777777777,
+            "guitarset": 0.0,
+            "swd": 0.0
+          },
+          "selected_update": 1
+        },
+        "b": {
+          "tetrads": 0.0,
+          "boundary_f1": 2.857142857142857,
+          "guitarset": 0.0,
+          "swd": 0.0,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 2.7777777777777777,
+            "guitarset": 0.0,
+            "swd": 0.0
+          },
+          "selected_update": 1
+        },
+        "c": {
+          "tetrads": 0.0,
+          "boundary_f1": 0.0,
+          "guitarset": 0.0,
+          "swd": 0.0,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 0.0,
+            "guitarset": 0.0,
+            "swd": 0.0
+          },
+          "selected_update": 1
+        },
+        "d": {
+          "tetrads": 0.0,
+          "boundary_f1": 2.941176470588235,
+          "guitarset": 0.0,
+          "swd": 0.0,
+          "terminal": {
+            "tetrads": 0.0,
+            "boundary_f1": 0.0,
+            "guitarset": 0.0,
+            "swd": 0.0
+          },
+          "selected_update": 1
+        },
+        "a_hmm": 0.0,
+        "d_hmm": 0.0
+      }
+    },
+    "log": "runs/s2a-pseudo-labels-v1/notebook-smoke.log",
+    "log_sha256": "07d9cd0a23bc83c6008b000279ba9b7450ebeba2beaed97d5bf1d140b4cf2baf"
+  },
+  "not_verified": [
+    "Full 2,000-update CUDA training, GPU runtime (est. ~22 min/run) and the 45-minute cap",
+    "Kaggle-side git clone/pip/apt/downloads and Kaggle Input upload/expansion",
+    "export() ZIP creation (needs a full matrix)",
+    "Student lambda calibration reaching the +-1% band on full Billboard train (smoke used nearest penalty)",
+    "Billboard test scoring (deferred; not implemented, gated on dev PASS/PARTIAL)",
+    "S2 result verifier tool (analogue of tools/verify_student.py) not written"
+  ]
+}

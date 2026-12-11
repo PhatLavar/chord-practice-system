@@ -15,7 +15,8 @@ from acr.vocabulary import QUALITIES, chord_label
 
 
 @torch.no_grad()
-def evaluate(model, songs, references, output=None, *, save_logits=True):
+def evaluate(model, songs, references, output=None, *, save_logits=True, decode=None):
+    """decode(recording, logits) -> BTC ids replaces the frame argmax (e.g. a Viterbi path)."""
     model.eval()
     totals, per_song, rows = {}, {}, []
     quality = defaultdict(lambda: dict(events=0, correct=0, predicted=0))
@@ -32,7 +33,9 @@ def evaluate(model, songs, references, output=None, *, save_logits=True):
         if logits.shape != (170, len(times)) or not torch.isfinite(logits).all():
             raise ValueError("BTC did not return a finite logit for every real frame")
 
-        ids = logits.argmax(0)
+        ids = logits.argmax(0) if decode is None else decode(recording, logits)
+        if ids.shape != (len(times),) or ids.dtype != torch.long:
+            raise ValueError("Decoder must return one BTC id per real frame")
         labels = btc_symbols(ids)
         coverage = song.get("coverage_end", duration)
         if not times[-1] < coverage <= duration:

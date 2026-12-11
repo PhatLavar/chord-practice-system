@@ -1,0 +1,113 @@
+{
+  "protocol": "s2a-segment-structured-pseudo-labels-v1",
+  "kind": "Adaptation, not a reproduction: Phan et al. stage-1 hard pseudo-labels adapted to single-stage joint training with HMM-structured (F + Viterbi) targets. Segment-structured pseudo-labeling / self-training, not two-teacher KD.",
+  "locked": {
+    "date": "2026-12-11",
+    "by": "human",
+    "protocol_note": ".claude/handoff/01-protocol-designer.md LOCKED block",
+    "decisions": "S2a on Billboard train_hidden only; three seeds; arm e dropped; alpha 0.3 and 8 pseudo windows per update; c matched to d by predicted change count without labels; margins 0.5/0.3, 2-of-3 seeds and the a+HMM condition as written; Billboard test scored exactly once only after PASS or PARTIAL; S2b not authorized."
+  },
+  "seeds": [20261119, 20261120, 20261121],
+  "arms": {
+    "a": "none (human-only control, fresh replication of the S1 human arm)",
+    "b": "F frame argmax on train_hidden",
+    "c": "Gaussian-smoothed F posteriors, then argmax; sigma matched label-free to d's pooled changes",
+    "d": "F + Viterbi, lambda fixed from Step 0 H1 (treatment)"
+  },
+  "hmm_controls": ["a", "d"],
+  "s1_plan": "configs/student/s1-hard-transfer.json",
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "teacher": {
+    "name": "frozen B13 +Billboard F (S1 pins)",
+    "bundle": "runs/exports/s1-frozen-fe-teachers-v1.zip",
+    "bundle_sha256": "829b8fae54750bf6614d2933cea5bd04bf553486e18fa364f2bc9c96d9fe295d",
+    "checkpoint_sha256": "8e0b61a34df388956069e6d8e302864583ce2141bcb8437d19ad10a1050a0b10",
+    "state_sha256": "99eb953d49ff989c9f9ab7739729a309423f4253b1cf8e80f89e59d22cba5570",
+    "normalization": {"mean": 0.4142470895443604, "std": 0.7744170711982774, "fit_partition": "train"}
+  },
+  "student": {"num_layers": 4, "hidden_size": 64, "total_key_depth": 64, "total_value_depth": 64, "filter_size": 64},
+  "updates": 2000,
+  "check_every": 100,
+  "global_batch": 16,
+  "microbatch": 16,
+  "learning_rate": 0.0001,
+  "source_proportions": {"guitarset": 1, "swd": 1, "billboard": 2},
+  "pseudo": {
+    "split": "splits/billboard-v1.csv",
+    "partition": "train_hidden",
+    "representatives": 146,
+    "features": "data/raw/billboard-2.0-chordino.tar.xz",
+    "features_sha256": "ad115a9a6bdc88e6dad73512e434461d78c6531638a59e6fded7ee7268b59ca6",
+    "labels_archive_forbidden": "data/raw/full.tar.xz",
+    "extent": "feature extent (ledger A6): every Chordino frame kept; coverage = last stride-2 time + 2048/22050",
+    "frame_stride": 2,
+    "window_frames": 108,
+    "windows_per_update": 8,
+    "window_policy": "all non-overlapping 108-frame windows of every hidden representative; no confidence or label-based admission",
+    "draws": "numpy default_rng(seed + rng_seed_offset).integers(window_count, size=8) per update (with replacement, as the human SourceSampler)",
+    "rng_seed_offset": 1,
+    "alpha": 0.3,
+    "objective": "arm a: L_h; arms b-d: (1 - alpha) * L_h + alpha * L_p",
+    "loss": "hard 170-class BTC CE, frame-duration weighted and normalized by pseudo-labeled seconds; BTC X (168) ignored, N (169) kept; no confidence filtering"
+  },
+  "viterbi": {
+    "lambda": 3.034423828125,
+    "source": "reports/baselines/step0-f-hmm-control/analysis/summary.json calibration.lambda_count.penalty (Step 0 H1, train-calibrated)",
+    "emission": "log_softmax of F logits (float64)"
+  },
+  "smoothing": {
+    "domain": "F softmax posteriors (float64) on the stride-2 frame grid",
+    "filter": "scipy.ndimage.gaussian_filter1d along time, mode nearest, truncate 4.0; sigma 0 is the unsmoothed argmax",
+    "target": "pooled train_hidden frame-label changes of arm d",
+    "sigma_grid_frames": [0, 0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32],
+    "bisection_steps": 12,
+    "count_tolerance": 0.01,
+    "rule": "Step 0 calibrate(): smallest sigma whose pooled changes are within +-1% of d's pooled changes; grid then bisection on changes <= target * 1.01. Unmatched -> STOP, no grid extension.",
+    "note": "Grid, filter mode and truncation are implementation details fixed before any pseudo-label was generated; the protocol fixes only the label-free +-1% change-count match."
+  },
+  "student_hmm": {
+    "arms": ["a", "d"],
+    "checkpoint": "selected (best.pt)",
+    "lambda_grid": [0, 0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32],
+    "bisection_steps": 12,
+    "count_tolerance": 0.01,
+    "rule": "Step 0 lambda_count rule per student: pooled Billboard train (367) student Viterbi frame-grid changes within +-1% of pooled train reference frame-grid changes (cached y[::2]); decode Billboard dev with it. No dev-based choice."
+  },
+  "selection": "As S1: earliest strict maximum of Billboard dev Tetrads (student argmax), checked every 100 updates; terminal also reported.",
+  "metrics": {
+    "primary": "Billboard raw-reference duration-weighted Tetrads, student argmax",
+    "secondary": ["root", "majmin", "triads", "boundary P/R/F1 at 0.1/0.2/0.5 s", "over/under segmentation and Seg", "changes per song", "per-quality recall", "GuitarSet/SWD Tetrads", "pseudo-label change rate and b/c/d agreement"],
+    "gate_boundary_tolerance_seconds": 0.2
+  },
+  "gate": {
+    "validity": {
+      "replay_reference_a0_tetrads_points": 49.80084593914364,
+      "replay_max_abs_tetrads_points": 0.05,
+      "s1_human_billboard_tetrads_points": 46.606105864105213,
+      "s1_human_flag_points": 0.5,
+      "s1_human_seed": 20261119
+    },
+    "d_minus_a": 0.5,
+    "d_minus_b": 0.3,
+    "d_minus_c": 0.3,
+    "d_minus_a_hmm": 0.3,
+    "minimum_seeds": 2,
+    "guard_boundary_f1_drop": 1.0,
+    "guard_transfer_drop": 1.0,
+    "partial_pseudo_gain": 0.5,
+    "fail_pseudo_gain": 0.5,
+    "rules": {
+      "statistic": "Delta = mean over seeds of paired-seed differences of Billboard dev Tetrads (percentage points); seed count = seeds whose paired difference meets the same margin",
+      "PASS": "Delta(d-a) >= 0.5, Delta(d-b) >= 0.3, Delta(d-c) >= 0.3, Delta(d - (a+HMM)) >= 0.3, each also in >= 2 of 3 seeds; guards mean(BF1_0.2(d) - BF1_0.2(a)) >= -1.0 and mean GuitarSet and SWD Tetrads drop of d vs a <= 1.0",
+      "PARTIAL": "max(Delta(b-a), Delta(c-a)) >= 0.5 and d fails a d-versus-b/c condition",
+      "FAIL": "no pseudo arm reaches Delta >= 0.5 over a",
+      "UNCLASSIFIED": "any other outcome; reported to the human without a verdict",
+      "validity_flag": "a(seed 20261119) outside +-0.5 of S1 human 46.606 is flagged only"
+    }
+  },
+  "bootstrap": {"unit": "recording, paired, per seed", "resamples": 10000, "seed": 20261119, "interval": [2.5, 97.5], "gating": false},
+  "test": "Billboard test (111) scored exactly once, only after a dev PASS or PARTIAL. Not implemented in this stage: no test features or labels are read.",
+  "training_runtime_cap_seconds": 2700,
+  "max_gpu_hours": 6,
+  "scope": "Billboard train_hidden pseudo-labels from frozen F; Billboard 110 dev is exposed development; three seeds. No soft targets, confidence filtering, two-stage training, region filtering, arm e or S2b."
+}
