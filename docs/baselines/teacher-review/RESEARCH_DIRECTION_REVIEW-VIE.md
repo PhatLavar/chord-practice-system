@@ -251,3 +251,7 @@ Có bằng chứng E bổ sung timing hữu ích mới khóa một test student 
 | Event paper2604.24386v1 | Contract encoder–decoder, evaluation, training | VERIFY_PENDING |
 | Chord Recognition with Deep Learning2512.22621v1 | Kiểm tra kết quả augmentation/features/beats | VERIFY_PENDING |
 | BTC1907.02698 | Abstract về context/attention và code local đã xem | VERIFY_PENDING |
+
+## Kết quả Step 0: control F + HMM — 11/12/2026
+
+[Control Step 0](../STEP0_F_HMM_CONTROL-VIE.md) đã khóa, không train, kiểm tra xem lợi thế segmentation của E có còn sau khi giải mã có cấu trúc trên F hay không. Trên Billboard dev, F + HMM calibrate trên train đạt Tetrads 50.14 (F argmax 49.80) và boundary F1 ±0.2 s 52.12, so với E13 4.66 và B21-B 39.67, và không E nào có lợi thế mạch lạc. Gate đã khóa cho kết quả **REFUTED cả hai**: bỏ vai trò biên/vùng của E trong review này; mọi vai trò của E chỉ có thể là identity, cần bằng chứng mới. Một seed trên dev đã lộ; chỉ là screen. Bước tiếp theo đề xuất (S2 pseudo-label trên bài không nhãn, dùng F + HMM làm bộ phân đoạn) đang chờ người dùng cho phép.

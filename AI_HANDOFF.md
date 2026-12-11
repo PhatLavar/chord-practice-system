@@ -2,9 +2,15 @@
 
 **Read this first when joining or resuming the project.** This is the maintained context entry point for Codex, Claude or another assistant. It routes readers to protocols and evidence; it does not replace them.
 
-Last updated: **9 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. The current review adds an auditor, tests and evidence; training/model/notebook/config remain unchanged.
+Last updated: **11 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control added on top of `e623835` (zero training; no notebook or training config changed).
 
 ## 1. Current state and next authorized action
+
+**STEP 0 F + HMM CONTROL VERIFIED — E BOUNDARY ROLE REFUTED (2026-12-11).** [Bilingual protocol and results](docs/baselines/STEP0_F_HMM_CONTROL.md) ([Vietnamese](docs/baselines/STEP0_F_HMM_CONTROL-VIE.md)), [config](configs/baselines/step0-f-hmm-control.json), [result receipt](reports/baselines/step0-f-hmm-control/result-verification.json). Run `step0-f-hmm-control-v1`: locked protocol, CPU only, no training. Viterbi on frozen B13 F with a train-calibrated penalty (H1, λ = 3.034) gives Billboard-dev Tetrads 50.14 (A0 argmax 49.80), boundary F1 ±0.2 s 52.12 and Seg 78.52, versus E13 25.13/4.66/24.52 and B21-B 48.25/39.67/70.15. Locked gate: **REFUTED for E13 and for B21-B**. Locked outcome: drop E's boundary role; future pseudo-label designs use F + HMM segmentation as default and mandatory control; any E role must be identity-only with new evidence. One seed on exposed dev: a screen, not significance. Local cache accepted by content equivalence (human decision), not byte SHA-256. The new config/code/tests/receipts are untracked until committed.
+
+**Next action: PROPOSED, awaiting explicit human authorization.** Design S2: segment-consistent pseudo-labels on unlabeled songs with F + HMM as the segmenter, plus preparation of a CC-licensed unlabeled audio source. Rationale from the 2026-12-11 discussion: frame/event complementarity must beat structured decoding of F; KD on fully labeled same songs carries no new information; Phan et al. (arXiv 2602.19778) gains come from ~1,000+ h of unlabeled audio (recorded from discussion, not re-read). No S2 protocol, code, data download or training is authorized yet. The earlier proposals below (E13/B21 supervision comparison, privileged event teacher) are historical context; Step 0's locked outcome drops any E boundary role.
+
+### Previous state (9 December 2026)
 
 **S1 AUDITED — EXECUTION COMPLETE, FIXED IMPROVEMENT SCREEN FAILED.** The user submitted both ZIPs and authorized result checking plus research-based next-direction analysis. [Bilingual result/proposed follow-up](docs/student/S1_INSTRUCTION.md), [receipt](reports/student/s1-hard-transfer/result-verification.json), [verifier](tools/verify_student.py).
 
@@ -36,6 +42,7 @@ The broader ACR/MSA plan discusses musical section timelines. Current implemente
 ## 3. Read order and conflicting context
 
 1. This file: current state, latest user decision and working conventions.
+   Latest experiment: [Step 0 F + HMM control](docs/baselines/STEP0_F_HMM_CONTROL.md).
 2. [S1 instructions](docs/student/S1_INSTRUCTION.md), [Vietnamese](docs/student/S1_INSTRUCTION-VIE.md), [fixed config](configs/student/s1-hard-transfer.json).
 3. [Student draft](docs/student/STUDENT_SUPERVISION_DRAFT.md): broader proposals, not all implemented.
 4. [Teacher report](docs/baselines/teacher-review/TEACHER_F_E_REPORT.md) and [dated research log](docs/baselines/BASELINE_RESEARCH_LOG.md).
@@ -86,6 +93,7 @@ Original filenames begin `b5-billboard-fe-seed20261119`: **B13 is the notebook n
 | B21 B / C | Billboard operational Tetrads 48.25% / 44.96%; both fail improvement screen versus B21 frame control A, 50.50% |
 | Frozen-E selector | Mean useful-mass gain +0.488 points, below fixed +1-point gate; selective pilot deferred |
 | S1 | Four-condition student outputs audited; fixed FE improvement screen failed, no automatic rerun |
+| Step 0 | F + HMM (train-calibrated λ) matches or beats E13 and B21-B on Billboard-dev segmentation without losing Tetrads; locked gate refutes E's boundary role for both |
 
 Details: [B13](docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md), [B20](docs/baselines/E_ENCODER_WARMUP.md), [B21](docs/baselines/E_SEGMENTAL.md), [selector](docs/student/E_SELECTOR_QUALIFICATION.md). B21 B pools predicted spans with a flat readout; C adds Root/Quality factorization. A remains a frame recognizer.
 
@@ -136,6 +144,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-09 | User authorized S1 audit: exported evidence verified, 48 endpoint sets/1,488 recording endpoints, 56 tests; fixed improvement screen fails. Closed unchanged recipe; proposed no-training E21 diagnostic only. |
 | 2026-12-09 | Candid viability/ideation discussion: generic multi-teacher KD is insufficient novelty; consider distinct frame/region knowledge or training-only privileged E with matched F-region controls. Proposed only; no architecture/loss/teacher/protocol adopted. |
 | 2026-12-09 | Frame/event mechanism critique: correct KD terminology, timing/agreement blind spots, frontend/metric/augmentation evidence and HT CSV/window contract. Original operational goal retained; no pivot adopted or training started. |
+| 2026-12-11 | Step 0 F + HMM control (`step0-f-hmm-control-v1`) locked, implemented, run on CPU and verified: REFUTED for E13 and B21-B; E boundary role dropped. Next action (S2 pseudo-labels with F + HMM segmenter, CC-licensed unlabeled audio) proposed, awaiting human authorization. |
 
 ## 10. Copyable onboarding prompt
 

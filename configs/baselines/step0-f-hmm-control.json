@@ -1,0 +1,97 @@
+{
+  "protocol": "step0-f-hmm-control-v1",
+  "kind": "Adaptation, not a reproduction of any paper decoder. Zero-training CPU analysis of frozen B13 +Billboard F.",
+  "locked": {
+    "date": "2026-12-11",
+    "by": "human",
+    "decisions": "Margins 1.0 / 0.5 / 2.0 percentage points approved as written; diagnostic D2 kept and approved. No other changes."
+  },
+  "question": "Does Viterbi decoding of frozen B13 +Billboard F with a fixed self-transition penalty give Billboard-dev segmentation at least as good as E13 and B21-B without losing Tetrads?",
+  "anti_claim": "E adds segmentation information, when E's apparent coherence only reflects a lower change rate that F + HMM can match.",
+  "sources": {
+    "b13_results": "runs/imports/b5-billboard-fe-seed20261119-results.zip",
+    "b13_verification": "reports/baselines/billboard-mixture/result-verification.json",
+    "b13_root": "b5-billboard-fe-seed20261119/",
+    "f_bundle": "runs/exports/s1-frozen-fe-teachers-v1.zip",
+    "f_bundle_sha256": "829b8fae54750bf6614d2933cea5bd04bf553486e18fa364f2bc9c96d9fe295d",
+    "f_checkpoint_sha256": "8e0b61a34df388956069e6d8e302864583ce2141bcb8437d19ad10a1050a0b10",
+    "f_weight_pin": "billboard/btc",
+    "b21_results": "runs/imports/b21-e-segmental-seed20261119-results.zip",
+    "b21_verification": "reports/baselines/e-segmental/result-verification.json",
+    "b21_root": "b21-e-segmental-seed20261119/",
+    "b21_arm": "span_flat",
+    "cache": "data/processed/whole-record-nnls1/full/billboard",
+    "cache_check": "Local NPZ bytes must match B13 cache metadata artifact_sha256; JSON artifacts compared after CRLF->LF. Content-equivalent fallback only with an explicit human-approved flag, recorded in run.json."
+  },
+  "data": {
+    "corpus": "billboard",
+    "split": "splits/billboard-v1.csv",
+    "train_recordings": 367,
+    "validation_recordings": 110,
+    "frame_stride": 2,
+    "frame_hop_seconds": 0.09287981859410431,
+    "dev_labels_used_for": "scoring only",
+    "train_labels_used_for": "lambda_count target and lambda_stat self-transition rate only"
+  },
+  "hmm": {
+    "states": 170,
+    "emission": "log_softmax of F logits (posterior-as-emission, no class-prior division)",
+    "start": "uniform",
+    "transition": "uniform off-diagonal; path score = sum log p - lambda * #changes",
+    "ties": "prefer stay, then lowest state index"
+  },
+  "arms": {
+    "A0": "F argmax, CPU replay; baseline and replay check",
+    "H1": "F + Viterbi, lambda_count (train-calibrated); primary, gated",
+    "H2": "F + Viterbi, lambda_stat = log(p / ((1 - p) / 169)), p = pooled train reference self-transition rate on F grid; secondary",
+    "E13": "B13 billboard-arm TE-DS selected operational dev timelines (recorded)",
+    "B21B": "B21 span_flat selected operational own-boundary dev timelines (recorded)",
+    "D1": "dev lambda sweep on the same grid; diagnostic only, non-gating",
+    "D2": "lambda matched to each E's predicted dev change count (no dev labels); diagnostic, human-approved"
+  },
+  "selection": {
+    "lambda_grid": [0, 0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32],
+    "bisection_steps": 12,
+    "count_tolerance": 0.01,
+    "rule": "lambda_count is the smallest lambda whose pooled train F + HMM frame-grid label changes are within +-1% of pooled train reference frame-grid label changes (reference = cached frame labels y[::2]). Grid first; then bisect the bracket on changes <= target * 1.01 exactly bisection_steps times. No dev-based choice.",
+    "d2_rule": "Same grid/bisection on pooled dev internal boundaries of the merged decoded timeline vs pooled internal boundaries of each E's merged dev timeline. If unreached, report unmatched; no grid extension."
+  },
+  "metrics": {
+    "primary": "duration-weighted raw-reference Tetrads",
+    "secondary": ["root", "majmin", "triads", "boundary P/R/F1", "over/under segmentation", "Seg = min(over, under)", "changes per song", "per-quality complete recall"],
+    "boundary_tolerances_seconds": [0.1, 0.2, 0.5],
+    "gate_boundary_tolerance_seconds": 0.2,
+    "evaluator": "B13 audit code (tools/analyze_billboard_teachers.py helpers): continuous(), score(), match_boundaries on internal boundaries, mir_eval over/underseg duration-weighted, quality_rows",
+    "rare_fraction": 0.01
+  },
+  "bootstrap": {
+    "unit": "recording, paired",
+    "resamples": 10000,
+    "seed": 20261119,
+    "interval": [2.5, 97.5],
+    "gating": false
+  },
+  "gate": {
+    "replay_min_frame_agreement": 0.999,
+    "replay_max_abs_tetrads_points": 0.05,
+    "tetrads": -0.5,
+    "boundary_f1": -1.0,
+    "seg": -1.0,
+    "coherence_over": 2.0,
+    "coherence_under": 2.0,
+    "rules": {
+      "replay": "A0 frame-label agreement with recorded B13 F export >= 99.9% of duration and |Tet(A0) - Tet(recorded F)| <= 0.05 pp; otherwise STOP",
+      "coherence_advantage": "over(E) - over(H1) > 2.0 and under(E) >= under(H1) - 2.0",
+      "REFUTED": "dT >= -0.5 and dB >= -1.0 and dS >= -1.0 and no coherence advantage",
+      "NOT_REFUTED": "dT >= -0.5 and any other condition fails",
+      "INVALID": "dT < -0.5: report H2; no dev retuning",
+      "d2_matches": "Interpretation for the Outcomes table: D2 meets the H1 refutation conditions dB >= -1.0, dS >= -1.0 and no coherence advantage against the same E"
+    }
+  },
+  "budget": {
+    "device": "cpu",
+    "max_cpu_hours": 4,
+    "training": "none"
+  },
+  "scope": "Billboard only; one seed on exposed development: a screen, not significance or generalization."
+}

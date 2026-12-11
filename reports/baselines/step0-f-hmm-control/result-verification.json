@@ -1,0 +1,108 @@
+{
+  "protocol": "step0-f-hmm-control-v1",
+  "date": "2026-12-11",
+  "verifier": "independent result verifier (03)",
+  "status": "passed verification",
+  "verdict": "REFUTED for E13 and REFUTED for B21B (locked gate, H1 vs each E_k)",
+  "scope": "Billboard only; 110 exposed dev representatives; one seed; a screen, not significance or generalization.",
+  "repository": {
+    "head": "e62383551b78dc49c7868884bab3efc411eeec38",
+    "git_status": "only untracked experiment files: configs/baselines/step0-f-hmm-control.json, reports/baselines/step0-f-hmm-control/, src/acr/evaluation/hmm.py, tests/test_f_hmm_control.py, tools/analyze_f_hmm_control.py",
+    "committed_locked_versions": false,
+    "note": "Config, analysis code and protocol are NOT committed (protocol lives in a gitignored handoff file). Identity is established by sha256 only: plan and LF code hashes recorded in run.json equal the current working files."
+  },
+  "inputs": {
+    "protocol": {"path": ".claude/handoff/01-protocol-designer.md", "sha256": "c58f3314c94113c1495d6634e2e885c52d6f3b0163d2b79376db10f62e9b5f32", "locked_line_present": true},
+    "config": {"path": "configs/baselines/step0-f-hmm-control.json", "sha256": "7d04fbd4caf0f5c3e2fa17730dd821f6624a4a13710662440dae8db3c5d2caaf", "equals_run_json_plan_sha256": true},
+    "code_sha256_lf_equal_run_json": {
+      "tools/analyze_f_hmm_control.py": "25f718c1ffec5932ebbd710a1922e3dac0a51e0a40123464727d762f1f77c185",
+      "src/acr/evaluation/hmm.py": "31c9245ee14d6a799003331cd7c03ff220f3a29cfc7ed529d2fa728dfdb8a302",
+      "src/acr/evaluation/agreement.py": "75b08b7dba17efefe61dd27ab17e24bfefc178d0ffccf9b7f68afd60f478c2d7",
+      "src/acr/evaluation/intervals.py": "332735d7409577ec18dda8336a19ea73232563ddaf6982193acff88e8150f66a",
+      "src/acr/models/btc.py": "5b5295a5cdcfac623893b54b56d1007af9a19bab96762f887fe48481a1b43888",
+      "tools/analyze_billboard_teachers.py": "30f843cf670fbd084837465c60e71f6965105a9aa50b035198847c7587308a52",
+      "tools/analyze_eos_errors.py": "b859a06677281951c3bb7367d0ff50cfb98c7a214d7e9b28cb4f31725e01f732"
+    },
+    "outputs": {
+      "reports/baselines/step0-f-hmm-control/analysis/summary.json": {"sha256": "39a994b66de748384264324b1c2c5d1914b7c64c99051e53e8ec0da16592c5bd", "equals_run_json": true},
+      "reports/baselines/step0-f-hmm-control/analysis/recordings.csv": {"sha256": "46daf335fd1263c4b56c8debaca14d76cc5433009c2d20b5748a9b1302b6bfe2", "equals_run_json": true},
+      "reports/baselines/step0-f-hmm-control/analysis/run.json": {"sha256": "cde541bf378969f3be8ece08b2445897eca75cee8655d4de2f93e7dc3889503d"},
+      "runs/step0-f-hmm-control/full-run.log": {"sha256": "cab70f808ea4909da38fd927ff719fa01c2a4332d2b1fcbcf030ab1e84392877", "exit": 0}
+    },
+    "upstream": {
+      "runs/imports/b5-billboard-fe-seed20261119-results.zip": {"sha256": "7cc19ecadf1f88daccdcba5a3e1e0ff002d065e88441d4afbe8e3c8addcb4534", "equals_b13_verification": true, "crc_ok": true},
+      "runs/imports/b5-billboard-fe-seed20261119-results-checkpoints.zip": {"sha256": "f97e1e584946350319ca236898ab56265ffbba60f5d71e89c4f53d3b10bcf4d4", "equals_b13_verification": true, "used_by_analysis": false},
+      "runs/imports/b21-e-segmental-seed20261119-results.zip": {"sha256": "87cdc07c3505c4f7e545b6a7760788d11c32925e990e5660a8920087b63f62c5", "equals_b21_verification": true, "crc_ok": true},
+      "runs/imports/b21-e-segmental-seed20261119-results-checkpoints.zip": {"sha256": "464aca27fdb7dd210699a2fe1db1ec6c6531980bab08d5739856c339a9f4eef5", "equals_b21_verification": true, "used_by_analysis": false},
+      "runs/exports/s1-frozen-fe-teachers-v1.zip": {"sha256": "829b8fae54750bf6614d2933cea5bd04bf553486e18fa364f2bc9c96d9fe295d", "equals_config": true, "crc_ok": true, "best_pt_sha256": "8e0b61a34df388956069e6d8e302864583ce2141bcb8437d19ad10a1050a0b10"},
+      "splits/billboard-v1.csv": {"sha256": "b5015fb99982eb7fef3705faa5328c6dd49347fdcc31704fae13b71d8f36e0f0"},
+      "data/raw/full.tar.xz": {"sha256": "718f870cbe37134c3f3a52add7c46058ad313f1a568518438887fcd2dcf27d01", "equals_cache_source_pin": true},
+      "data/processed/whole-record-nnls1/full/billboard": {"accepted_by": "content_equivalence_human_flag", "npz_byte_mismatches": 477, "human_approved_before_run": true}
+    }
+  },
+  "contract": {
+    "cohort": {"dev": 110, "train": 367, "dev_equals_splits_validation_representatives": true, "train_equals_splits_train_labeled_representatives": true, "train_hidden_or_test_used": false},
+    "replay": {"frame_agreement": 1.0, "abs_tetrads_points": 2.842170943040401e-14, "threshold": "agreement >= 0.999 and |dT| <= 0.05", "result": "PASS", "independently_recomputed_agreement": 1.0},
+    "lambda_count": {
+      "train_reference_changes": 33645,
+      "selected": 3.034423828125,
+      "train_changes_at_selected": 33981,
+      "upper_bound": 33981.45,
+      "train_changes_at_3.0": 34089,
+      "bisection_steps": 12,
+      "independently_recomputed": {"target": 33645, "changes_lambda0": 66938, "changes_3.0": 34089, "changes_selected": 33981},
+      "train_only": true,
+      "result": "PASS (smallest within +-1% up to bisection resolution 2.4e-4)"
+    },
+    "lambda_stat": {"p": 0.9605218693238087, "value": 8.321628600742498, "independently_recomputed": true},
+    "dev_labels": "used only by the scorer; D2 targets are comparator predicted boundaries (E13 1450, B21B 19212); human-approved diagnostic",
+    "d2": {"E13": "unreached on grid (min 3679 changes at lambda 32 vs target 1450); no grid extension, as locked", "B21B": "matched at lambda 0 (19370 vs 19212, +0.82%); D2-B21B identical to A0"},
+    "comparators": "recorded selected operational dev timelines, rescored (A5); not re-inferred",
+    "oracle_inputs_at_inference": false,
+    "budget": {"total_seconds": 490.1, "limit_cpu_hours": 4, "training": "none", "result": "PASS"},
+    "bootstrap": {"seed": 20261119, "resamples": 10000, "gating": false, "recomputed": false}
+  },
+  "independent_rescore": {
+    "method": "scratch script (not committed): raw references parsed from data/raw/full.tar.xz full.lab (110/110 equal to B13 references.json events), own BTC index->label map (170/170 equal), F forward via repo BTCFrame/predict_frames on local cache, own numpy Viterbi, own timelines, mir_eval tetrads/root/majmin/triads, mir_eval.util.match_events on internal boundaries, mir_eval over/underseg duration-weighted",
+    "script_sha256": "63eb17c873c164b2dbefe5b64ddb1463b4afbc2fc88eebf992cd0a5638dab19e",
+    "max_abs_difference_vs_summary_points": 5e-13,
+    "internal_boundary_counts_equal": true,
+    "arms": {
+      "A0":   {"tetrads": 49.8008, "boundary_f1_0.2": 43.6049, "precision": 34.32, "recall": 59.77, "over": 76.0274, "under": 84.6597, "seg": 76.0274, "changes_per_song": 176.09},
+      "H1":   {"tetrads": 50.1421, "boundary_f1_0.2": 52.1183, "precision": 54.23, "recall": 50.16, "over": 85.2104, "under": 78.5218, "seg": 78.5218, "changes_per_song": 93.52},
+      "H2":   {"tetrads": 49.6018, "boundary_f1_0.2": 49.8670, "precision": 61.06, "recall": 42.14, "over": 89.5087, "under": 71.5704, "seg": 71.5704, "changes_per_song": 69.78},
+      "E13":  {"tetrads": 25.1280, "boundary_f1_0.2": 4.6612, "precision": 20.21, "recall": 2.63, "over": 94.6668, "under": 24.5233, "seg": 24.5233, "changes_per_song": 13.18},
+      "B21B": {"tetrads": 48.2452, "boundary_f1_0.2": 39.6651, "precision": 31.31, "recall": 54.09, "over": 70.1480, "under": 83.9471, "seg": 70.1480, "changes_per_song": 174.65},
+      "D2-B21B": {"tetrads": 49.8008, "boundary_f1_0.2": 43.6049, "over": 76.0274, "under": 84.6597, "seg": 76.0274}
+    },
+    "also_matched": "root/majmin/triads and boundary F1 at 0.1 s and 0.5 s for all six arms (|diff| < 5e-13)"
+  },
+  "gate": {
+    "dT_H1_minus_A0": {"value": 0.3413, "threshold": ">= -0.5", "pass": true},
+    "E13": {
+      "dB": {"value": 47.4571, "threshold": ">= -1.0", "pass": true},
+      "dS": {"value": 53.9986, "threshold": ">= -1.0", "pass": true},
+      "coherence_advantage": {"over_E_minus_over_H1": 9.4564, "over_rule": "> 2.0 -> true", "under_E": 24.5233, "under_H1_minus_2": 76.5218, "under_rule": "under_E >= under_H1 - 2.0 -> false", "value": false},
+      "verdict": "REFUTED"
+    },
+    "B21B": {
+      "dB": {"value": 12.4532, "threshold": ">= -1.0", "pass": true},
+      "dS": {"value": 8.3739, "threshold": ">= -1.0", "pass": true},
+      "coherence_advantage": {"over_E_minus_over_H1": -15.0625, "value": false},
+      "verdict": "REFUTED"
+    },
+    "d2_diagnostic": {"E13": "unmatched", "B21B": {"dB": 3.9398, "dS": 5.8794, "coherence_advantage": false, "d2_matches": true}},
+    "h2_report_only": {"E13": "REFUTED", "B21B": "REFUTED", "dT": -0.199},
+    "summary_json_gates_agree": true,
+    "overall": "Refuted for both",
+    "locked_outcome_row": "Drop E's boundary role. The pseudo-label design uses F + HMM segmentation as its default and as a mandatory control. Any E role must be identity-only, with new evidence."
+  },
+  "not_verified": [
+    "Byte-level identity of local cache NPZ arrays with the B13 Kaggle cache (accepted by content equivalence under a human flag; my rescore reused the same local cache, so it is not independent of it; train x arrays are certified only by recipe/source hashes)",
+    "GPU forward replay; only CPU torch 2.15.0 replay was done",
+    "Bootstrap intervals and per-quality recall (non-gating) were not recomputed",
+    "E13 and B21B selected-state pins beyond result-ZIP sha256 equality with prior verification records (the analysis tool checked them; I did not re-check)",
+    "That config/code/protocol are the committed locked versions: they are untracked; identity is hash-only",
+    "Generalization: one seed, exposed dev, no test set"
+  ]
+}

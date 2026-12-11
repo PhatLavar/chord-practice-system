@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-11",
+  "protocol": "step0-f-hmm-control-v1",
+  "status": "implemented; locally checked (known-answer tests); real-data smoke STOPPED at the cache gate by design; full analysis NOT run",
+  "base_revision": "e623835",
+  "plan": "configs/baselines/step0-f-hmm-control.json",
+  "plan_sha256": "7d04fbd4caf0f5c3e2fa17730dd821f6624a4a13710662440dae8db3c5d2caaf",
+  "code_sha256_lf": {
+    "src/acr/evaluation/hmm.py": "31c9245ee14d6a799003331cd7c03ff220f3a29cfc7ed529d2fa728dfdb8a302",
+    "tools/analyze_f_hmm_control.py": "25f718c1ffec5932ebbd710a1922e3dac0a51e0a40123464727d762f1f77c185",
+    "tests/test_f_hmm_control.py": "a83a9e6e56a4b02eb2b389b0dc698d2b3ec1ba371218e3f4de74ad7615997b4e"
+  },
+  "tests": {
+    "command": ".venv/Scripts/python -m unittest tests/test_f_hmm_control.py tests/test_billboard_teacher_audit.py tests/test_agreement.py tests/test_interval_metrics.py tests/test_btc_b0.py tests/test_repository_layout.py tests/test_eos_screen.py",
+    "passed": 43,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "new_step0_tests": 18,
+    "known_answers": "Viterbi vs brute force (20 random 5x3 cases, 4 penalties), lambda=0 equals argmax, blip removal threshold at half the log-odds gain, huge penalty gives constant best state, change/self-transition counts, lambda_stat closed form, calibration bracket/bisection precision and unreached/skipped-band reporting, frame timeline X tail, duration-weighted frame agreement, gate REFUTED/NOT_REFUTED/INVALID/coherence cases, locked config values, synthetic end-to-end analyze() incl. replay STOP, zero-width bootstrap for identical systems"
+  },
+  "smoke": {
+    "command": ".venv/Scripts/python tools/analyze_f_hmm_control.py --smoke 2 2 --output <scratch>",
+    "exit_code": 1,
+    "log": "runs/step0-f-hmm-control/smoke-strict.log",
+    "passed_before_stop": [
+      "B13 and B21 result ZIP sha256 equal verification records",
+      "manifest-pinned members",
+      "selected F/E13/B21-B state hashes and updates equal verification pins",
+      "110 dev timelines present for F, E13, B21-B",
+      "B21 and B13 Billboard references.json identical",
+      "frozen F bundle sha256, checkpoint sha256, vendor and loaded state digest equal B13 pin",
+      "F bundle normalization equals B13 export"
+    ],
+    "stopped_at": "check_cache: 477/477 local NPZ byte sha256 differ from B13 cache metadata",
+    "cache_report": {
+      "cache": "data/processed/whole-record-nnls1/full/billboard",
+      "status": "complete",
+      "identity_match": {
+        "protocol": true,
+        "corpus": true,
+        "smoke": true,
+        "roles": true,
+        "sources": true,
+        "source_sha256_lf": true,
+        "tools_except_transform": true
+      },
+      "json_artifacts_match_after_lf": {
+        "references.json": true,
+        "index.json": true,
+        "audio.json": true
+      },
+      "npz_artifacts": 477,
+      "npz_byte_mismatches": 477,
+      "local_metadata_seals_local_files": true,
+      "dev_times_and_frame_labels_equal_recorded_export": 110,
+      "dev_recordings": 110,
+      "local_numpy": "2.5.5",
+      "exported_numpy": "2.1.3",
+      "accepted_by": "byte_sha256"
+    }
+  },
+  "npz_container_check": {
+    "log": "runs/step0-f-hmm-control/npz-container-check.log",
+    "finding": "Local NPZs (numpy 2.5.5) have fixed 1980-01-01 member timestamps and rewrite byte-identically; B13 cache was written with numpy 2.1.3 on Kaggle. Container bytes are therefore not reproducible locally; array-level identity for x cannot be certified from B13 metadata, only via the A0 replay gate (dev) and recipe/source hashes (train)."
+  },
+  "runtime_estimate": {
+    "viterbi_benchmark_log": "runs/step0-f-hmm-control/viterbi-benchmark.log",
+    "viterbi_seconds_T2300_K170": {
+      "L1": 0.019,
+      "L14": 0.034
+    },
+    "f_inference_seconds_per_song_prior_replay": 1.3,
+    "estimated_full_minutes": "about 15 (477 F forwards ~10 min, calibration ~2 min, scoring ~3 min); below the 60 min limit; not measured"
+  },
+  "not_verified": [
+    "Full analysis on 367 train + 110 dev (not run: cache gate)",
+    "A0 replay agreement on this CPU/torch 2.15",
+    "Real-data timing",
+    "B21-B/E13 labels through components(prediction=True) beyond the B13 audit precedent"
+  ]
+}

@@ -251,3 +251,7 @@ Applied installed `research-lit` and the problem-first/failure-analysis lens of 
 | Event paper,2604.24386v1 | Encoder–decoder, evaluation and training contract | VERIFY_PENDING |
 | Chord Recognition with Deep Learning,2512.22621v1 | Augmentation/feature/beat outcome check | VERIFY_PENDING |
 | BTC,1907.02698 | Abstract-level contextual-attention check, plus inspected local implementation | VERIFY_PENDING |
+
+## Step 0 result: F + HMM control — 11 December 2026
+
+The locked, zero-training [Step 0 control](../STEP0_F_HMM_CONTROL.md) tested whether E's segmentation advantage survives structured decoding of F. On Billboard dev, train-calibrated F + HMM reached Tetrads 50.14 (F argmax 49.80) and boundary F1 ±0.2 s 52.12, versus E13 4.66 and B21-B 39.67, with no coherence advantage for either E. The locked gate is **REFUTED for both**: E's boundary/region role in this review is dropped; any E role must be identity-only with new evidence. One seed on exposed dev; a screen only. The proposed follow-up (S2 pseudo-labels on unlabeled songs with F + HMM as segmenter) awaits human authorization.
