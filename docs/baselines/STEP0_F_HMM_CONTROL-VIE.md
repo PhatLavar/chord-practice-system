@@ -18,7 +18,7 @@
 
 Protocol khóa được soạn trong một handoff note tạm, bị gitignore (sha256 `c58f3314…5f32`, ghi trong result receipt). Mục dưới đây là bản chép lại lâu dài; không sửa sau khi có kết quả.
 
-## 1. Protocol đã khóa (người dùng khóa ngày 11/12/2026)
+## 1. Protocol đã khóa (PhatLavar khóa ngày 11/12/2026)
 
 Quyết định khi khóa: duyệt nguyên margins 1.0 / 0.5 / 2.0 điểm phần trăm; giữ và duyệt diagnostic D2 (F + HMM chỉnh theo số lần đổi hợp âm **dự đoán** của từng E trên dev, không dùng nhãn dev). Không thay đổi gì khác.
 

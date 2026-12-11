@@ -21,7 +21,7 @@ Source of truth: `AI_HANDOFF.md`. Plans and protocols state intent; only verifie
 
 ## Git and shared work
 14. Run `git status` before editing. If files outside your scope are modified, stop and report: another person or AI may be working.
-15. Never overwrite others' work, `git reset --hard`, force-push, or rewrite history. Commits happen only from the main session after human approval.
+15. Never overwrite others' work, `git reset --hard`, force-push, or rewrite history. Only the main session commits; by standing instruction it commits and pushes after every completed stage or small task.
 16. Keep data, weights and ZIPs out of Git.
 
 ## Style

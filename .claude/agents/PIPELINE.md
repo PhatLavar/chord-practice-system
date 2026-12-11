@@ -24,11 +24,11 @@ A zero-training analysis (e.g. a frozen-output diagnostic) still uses mode A, th
 
 | ID | When | Human action |
 |---|---|---|
-| H1 | After 01 | Approve, edit or reject the protocol. On approval the main session appends `LOCKED by human on <date>` to the 01 handoff. |
-| H2 | After 04 in mode A | Review `git diff`; approve commit/push. |
+| H1 | After 01 | Approve, edit or reject the protocol. On approval the main session appends `LOCKED by PhatLavar on <date>` to the 01 handoff. |
+| H2 | After 04 in mode A | Main session commits and pushes (standing approval); human reviews the pushed commit. |
 | H3 | After H2 | Upload Kaggle Input, run the notebook, put the returned ZIPs in `runs/imports/`, tell the main session. |
 | H4 | After 03 | Read the gate verdict; decide the next direction (recorded by 04). |
-| H5 | After 04 in mode B | Approve commit/push. |
+| H5 | After 04 in mode B | Main session commits and pushes (standing approval); human reviews the pushed commit. |
 
 Any download, external service call or training also needs explicit human approval at the moment it is needed.
 
@@ -40,7 +40,7 @@ Any download, external service call or training also needs explicit human approv
 4. For `result-verifier`, pass only the protocol doc path, config path and ZIP paths. Never paste the implementer's handoff.
 5. Read the agent's handoff file, summarize it to the human in Vietnamese, and stop at the checkpoint.
 6. If an agent stopped early, report the blocker to the human; do not run the next stage.
-7. Commit only after the human approves, with the subject proposed by `doc-keeper`.
+7. Standing instruction from PhatLavar (2026-12-11): after every stage or small task that changes tracked files, commit and push to `origin main` without asking (subject proposed by `doc-keeper` when it ran). Fetch first; never force-push.
 
 ## Known limits
 

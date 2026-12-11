@@ -18,7 +18,7 @@ This is an adaptation, not a reproduction of any paper's decoder.
 
 The locked protocol was drafted in a temporary, gitignored handoff note (sha256 `c58f3314…5f32`, recorded in the result receipt). The section below is its durable transcription. It was not edited after results.
 
-## 1. Locked protocol (locked by the human on 2026-12-11)
+## 1. Locked protocol (locked by PhatLavar on 2026-12-11)
 
 Human decisions at lock: margins 1.0 / 0.5 / 2.0 percentage points approved as written; diagnostic D2 (F + HMM tuned to each E's predicted change count on dev, no dev labels) kept and approved. No other changes.
 
