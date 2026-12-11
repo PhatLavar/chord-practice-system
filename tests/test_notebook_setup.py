@@ -1,5 +1,6 @@
 """Notebook setup must expose a late editable install to its already running kernel."""
 
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -8,6 +9,31 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+LEGACY = "legacy/pre-refactor-2026-12-11"
+S2A = "exp/s2a-pseudo-labels-v1"
+# The S2a tag is cut by the main session on the commit that pins its notebook.
+PENDING_TAGS = {S2A}
+EXPECTED_REVISIONS = {"notebooks/student/s02a_pseudo_labels.ipynb": S2A}
+
+
+def load_verify_structure():
+    spec = importlib.util.spec_from_file_location(
+        "verify_structure", ROOT / "tools/verify_structure.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def tag_exists(tag):
+    result = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", tag + "^{commit}"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    return result.returncode == 0
+
 
 # Pip/network/Git and ML libraries are isolated here. A separate real-pip reproducer
 # records the same failure; these fast tests exercise each actual setup cell.
@@ -27,7 +53,9 @@ sys.path.append(str(site_packages))
 assert importlib.util.find_spec('acr') is None
 
 fake_subprocess = ModuleType('subprocess')
+commands = []
 def run(command, check):
+    commands.append([str(part) for part in command])
     if 'pip' in command and '-e' in command:
         (site_packages / 'late-editable.pth').write_text(str(project / 'src') + '\n')
     return SimpleNamespace(returncode=0)
@@ -71,6 +99,12 @@ else:
     import acr
     assert Path(acr.__file__).resolve().is_relative_to((project / 'src').resolve())
     assert identity == 'fixture-identity' and validate_complete == 'fixture-validator'
+    assert not any('pull' in command for command in commands), commands
+    git = [command for command in commands if command[0] == 'git']
+    fetch = git.index(['git', 'fetch', '--tags', 'origin'])
+    checkout = [i for i, command in enumerate(git) if command[:3] == ['git', 'checkout', '--detach']]
+    assert len(checkout) == 1 and checkout[0] > fetch, git
+    print('PINNED', git[checkout[0]][3])
     print('KERNEL_IMPORT_OK')
 """
 
@@ -117,6 +151,86 @@ class NotebookSetup(unittest.TestCase):
                 result = self.run_kernel(notebook, "with-activation")
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("KERNEL_IMPORT_OK", result.stdout)
+                expected = EXPECTED_REVISIONS.get(notebook.relative_to(ROOT).as_posix(), LEGACY)
+                self.assertIn("PINNED " + expected, result.stdout)
+
+
+class NotebookPinning(unittest.TestCase):
+    """Every notebook runs code from a fixed Git tag, never from moving main."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.verify = load_verify_structure()
+        cls.notebooks = sorted((ROOT / "notebooks").rglob("*.ipynb"))
+
+    def test_every_notebook_defines_the_expected_revision(self):
+        self.assertEqual(len(self.notebooks), 40)
+        for notebook in self.notebooks:
+            relative = notebook.relative_to(ROOT).as_posix()
+            with self.subTest(notebook=relative):
+                revisions, _, _ = self.verify.notebook_references(notebook)
+                self.assertEqual(revisions, [EXPECTED_REVISIONS.get(relative, LEGACY)])
+                text = notebook.read_text(encoding="utf-8")
+                self.assertNotIn('\\"pull\\"', text)
+
+    def test_pinned_tags_exist_locally(self):
+        tags = {self.verify.notebook_references(n)[0][0] for n in self.notebooks}
+        self.assertEqual(tags, {LEGACY, S2A})
+        for tag in sorted(tags):
+            with self.subTest(tag=tag):
+                if tag in PENDING_TAGS and not tag_exists(tag):
+                    self.skipTest(f"{tag} not created yet; main session tags the pinning commit")
+                self.assertTrue(tag_exists(tag), tag)
+
+    def test_referenced_modules_and_tools_exist_at_pinned_tag(self):
+        trees = {}
+        for notebook in self.notebooks:
+            relative = notebook.relative_to(ROOT).as_posix()
+            revisions, modules, tools = self.verify.notebook_references(notebook)
+            revision = revisions[0]
+            with self.subTest(notebook=relative, revision=revision):
+                if revision not in trees:
+                    trees[revision] = self.verify.revision_files(revision)
+                files = trees[revision]
+                if files is None and revision in PENDING_TAGS:
+                    self.skipTest(f"{revision} not created yet; cannot list its tree")
+                self.assertIsNotNone(files, revision)
+                if relative.startswith("notebooks/p0/"):
+                    self.assertIn("acr.data.billboard.audit", modules)
+                else:
+                    self.assertIn("acr", modules)
+                for module in sorted(modules):
+                    self.assertTrue(self.verify.module_present(module, files), module)
+                for tool in sorted(tools):
+                    self.assertIn(tool, files)
+
+    def test_reference_extraction_and_tree_lookup_known_answer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            notebook = Path(directory) / "n.ipynb"
+            source = (
+                'REVISION = "tag/x"\n'
+                "import acr.training.btc\n"
+                "from acr.data import chroma\n"
+                'run([sys.executable, "-m", "acr.experiments.s2a", "--stage", "train"])\n'
+                'run([sys.executable, "tools/probe.py"])\n'
+                'name = f"acr.training.{kind}"\n'
+            )
+            notebook.write_text(
+                json.dumps(dict(cells=[dict(cell_type="code", source=[source])])),
+                encoding="utf-8",
+            )
+            revisions, modules, tools = self.verify.notebook_references(notebook)
+        self.assertEqual(revisions, ["tag/x"])
+        self.assertEqual(modules, {"acr.training.btc", "acr.data", "acr.experiments.s2a"})
+        self.assertEqual(tools, {"tools/probe.py"})
+        files = {"src/acr/data/__init__.py", "src/acr/experiments/s2a.py"}
+        self.assertTrue(self.verify.module_present("acr.data", files))
+        self.assertTrue(self.verify.module_present("acr.experiments.s2a", files))
+        self.assertFalse(self.verify.module_present("acr.training.btc", files))
+        self.assertIsNone(self.verify.revision_files("no-such-tag/never-created"))
+        legacy = self.verify.revision_files(LEGACY)
+        self.assertIn("src/acr/training/btc.py", legacy)
+        self.assertIn("tools/verify_structure.py", legacy)
 
 
 if __name__ == "__main__":

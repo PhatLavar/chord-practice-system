@@ -2,19 +2,91 @@
 
 import argparse
 import ast
-import importlib.util
 import json
 from pathlib import Path
 import re
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+MODULE = re.compile(r"acr(\.[A-Za-z_]\w*)+")
+
+
+def notebook_references(path):
+    """Pinned REVISION plus acr modules and tools/ scripts referenced by a notebook."""
+    revisions, modules, tools = [], set(), set()
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    for cell in doc["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        for node in ast.walk(ast.parse("".join(cell["source"]))):
+            if (
+                isinstance(node, ast.Assign)
+                and any(isinstance(t, ast.Name) and t.id == "REVISION" for t in node.targets)
+                and isinstance(node.value, ast.Constant)
+            ):
+                revisions.append(node.value.value)
+            elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+                if MODULE.fullmatch(node.value):
+                    modules.add(node.value)
+                elif node.value.startswith("tools/") and node.value.endswith(".py"):
+                    tools.add(node.value)
+            elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+                if node.module.split(".")[0] == "acr":
+                    modules.add(node.module)
+            elif isinstance(node, ast.Import):
+                modules.update(a.name for a in node.names if a.name.split(".")[0] == "acr")
+    return revisions, modules, tools
+
+
+def revision_files(revision):
+    """Tracked paths at a local tag/commit, or None when it is not available locally."""
+    result = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", revision + "^{commit}"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        return None
+    return set(result.stdout.splitlines())
+
+
+def module_present(module, files):
+    base = "src/" + module.replace(".", "/")
+    return base + ".py" in files or base + "/__init__.py" in files
 
 
 def check_static():
     notebooks = []
     commands = set()
     links = 0
+    pinned = {}
+    unavailable = set()
+    trees = {}
     for path in sorted((ROOT / "notebooks").rglob("*.ipynb")):
+        revisions, modules, tools = notebook_references(path)
+        if len(revisions) != 1:
+            raise ValueError(f"Notebook must define exactly one REVISION: {path}")
+        revision = revisions[0]
+        if revision not in trees:
+            trees[revision] = revision_files(revision)
+        files = trees[revision]
+        if files is None:
+            # Tag not created/fetched yet: check the working tree it will be cut from.
+            unavailable.add(revision)
+            files = {
+                p.relative_to(ROOT).as_posix()
+                for folder in ("src", "tools")
+                for p in (ROOT / folder).rglob("*")
+                if p.is_file()
+            }
+        for module in sorted(modules):
+            if not module_present(module, files):
+                raise ValueError(f"Missing module {module} at {revision} for {path}")
+        for tool in sorted(tools):
+            if tool not in files:
+                raise ValueError(f"Missing tool {tool} at {revision} for {path}")
+        pinned[path.relative_to(ROOT).as_posix()] = revision
         doc = json.loads(path.read_text(encoding="utf-8"))
         for i, cell in enumerate(doc["cells"]):
             if cell["cell_type"] != "code":
@@ -33,8 +105,7 @@ def check_static():
                             if item.value.startswith("src/acr/"):
                                 raise ValueError(f"Legacy script CLI in {path}")
                             if item.value.startswith("acr."):
-                                if importlib.util.find_spec(item.value) is None:
-                                    raise ValueError(f"Missing module {item.value}")
+                                # Existence is checked above against the pinned revision.
                                 commands.add(item.value)
         notebooks.append(path.relative_to(ROOT).as_posix())
     for path in [
@@ -65,6 +136,8 @@ def check_static():
         config_refs(json.loads(path.read_text(encoding="utf-8")))
     return dict(
         notebooks=notebooks,
+        notebook_revisions=pinned,
+        revisions_checked_in_working_tree=sorted(unavailable),
         code_cells_compile=True,
         notebook_cli_modules=sorted(commands),
         local_documentation_links=links,
@@ -103,6 +176,12 @@ def run_smoke(output):
                     and isinstance(node.value.func, ast.Name)
                     and node.value.func.id == "display"
                 ):
+                    return None
+                return self.generic_visit(node)
+
+            def visit_If(self, node):
+                # The pinned-HEAD guard targets interactive use; smoke checks this checkout.
+                if ast.unparse(node.test) == "head != pinned":
                     return None
                 return self.generic_visit(node)
 
