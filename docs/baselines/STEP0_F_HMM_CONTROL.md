@@ -54,7 +54,9 @@ Human decisions at lock: margins 1.0 / 0.5 / 2.0 percentage points approved as w
 
 ### Selection
 
-λ_count is the smallest λ for which pooled internal F + HMM changes on train come within ±1% of the train reference changes (following 2512.22621 §5.1, which matched transition counts). No dev-based choice.
+λ_count is the smallest λ for which pooled internal F + HMM changes on train come within ±1% of the train reference changes (following 2512.22621 §5.1, which matched transition counts)\*. No dev-based choice.
+
+> \*Correction (2026-12-11, recorded during T1 documentation): the parenthetical above is wrong about the source. arXiv 2512.22621 §5.1 uses a **fixed** self-transition probability (β = 0.15), which gives about 102 changes per song in that paper; it does not match transition counts. Choosing λ by matching train change counts is this project's adaptation. The locked selection rule, its execution and all Step 0 results are unchanged. See [T1](../teachers/T1_FROZEN_TEACHER_BASELINE.md).
 
 ### Gate (H1 vs each E_k separately; percentage points)
 

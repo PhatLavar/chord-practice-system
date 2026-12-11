@@ -17,13 +17,14 @@ received, verified, deferred.
 | `s1` | `s1-frozen-frame-event-hard-transfer-v1` | verified; FE improvement screen failed, closed | [s1-hard-transfer.json](../configs/student/s1-hard-transfer.json) | [s01](../notebooks/student/s01_hard_transfer.ipynb) | [S1](student/S1_INSTRUCTION.md) | [s1-hard-transfer](../reports/student/s1-hard-transfer) | `legacy/pre-refactor-2026-12-11` | `421d83d` (verified run) |
 | `step0` | `step0-f-hmm-control-v1` | verified (CPU, no Kaggle step) | [step0-f-hmm-control.json](../configs/baselines/step0-f-hmm-control.json) | none (CPU only) | [Step 0](baselines/STEP0_F_HMM_CONTROL.md) | [step0-f-hmm-control](../reports/baselines/step0-f-hmm-control) | `exp/step0-f-hmm-control-v1`; live as `acr.experiments.step0` | `9b62336` (verified run) |
 | `s2a` | `s2a-segment-structured-pseudo-labels-v1` | implemented, locally checked; Kaggle run pending | [s2a-pseudo-labels.json](../configs/student/s2a-pseudo-labels.json) | [s02a](../notebooks/student/s02a_pseudo_labels.ipynb) | [S2a](student/S2A_INSTRUCTION.md) | [s2a-pseudo-labels](../reports/student/s2a-pseudo-labels) | `exp/s2a-pseudo-labels-v1`; live as `acr.experiments.s2a` | `3208916` (tag commit; no run yet) |
-| `t01` | `t01-frozen-teacher-baseline` | protocol locked by PhatLavar 2026-12-11; next for implementation, not implemented | not yet created | none (CPU only) | not yet written | not yet created | none yet | none |
+| `t01` | `t01-frozen-teacher-baseline-v1` | verified (CPU, no Kaggle step); KEEP-HMM on Billboard test (one shot) | [t01-frozen-teacher-baseline.json](../configs/teachers/t01-frozen-teacher-baseline.json) | none (CPU only) | [T1](teachers/T1_FROZEN_TEACHER_BASELINE.md) | [t01-frozen-teacher-baseline](../reports/teachers/t01-frozen-teacher-baseline) | none; live as `acr.experiments.t01` | `4e78cb2` (implementation), `8e7bf61` (run outputs), `6c17fda` (verification) |
 
 ## Live commands
 
 | ID | Command | Purpose |
 |---|---|---|
 | `step0` | `python -m acr.experiments.step0.run --output <fresh folder>` | Re-run the Step 0 analysis (CPU) |
+| `t01` | `python -m acr.experiments.t01.run --accept-content-equivalent-cache` | The single T1 run (CPU). Refuses to start if `test-ledger.json` or the test cache already exists; a re-run needs a new run ID |
 | `s2a` | `python -m acr.experiments.s2a.targets --stage generate\|package ...` | Build or package the train-only pseudo-label bank |
 | `s2a` | `python -m acr.experiments.s2a.run --stage profile\|train\|hmm ...` | One isolated S2a stage; the notebook runs these at its pinned tag |
 

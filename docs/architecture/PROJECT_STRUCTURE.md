@@ -135,7 +135,7 @@ From the repository root:
 .venv/Scripts/python.exe tools/verify_structure.py
 ```
 
-Use `requirements.txt` instead of `requirements-audio.txt` when audio processing is unnecessary. The static check compiles every notebook's code cells. It also checks each notebook's `REVISION` and modules at that tag, current config references and local Markdown links in `README.md`, `docs/` and `notebooks/`. `tools/verify_structure.py --smoke` executes legacy P0/P2 notebook cells against the working tree. After step 2d it is expected to fail, because those modules now exist only at the legacy tag.
+Use `requirements.txt` instead of `requirements-audio.txt` when audio processing is unnecessary. The static check compiles every notebook's code cells. It also checks each notebook's `REVISION` and modules at that tag, current config references and local Markdown links in `README.md`, `docs/` and `notebooks/`. `tools/verify_structure.py --smoke` executes smoke notebook cells against the working tree. Since the T1 implementation (`4e78cb2`) it skips, with a message, every notebook pinned to a legacy tag, because those modules exist only at that tag; currently all 5 smoke notebooks are legacy-pinned, so nothing is executed and the check passes. Running a legacy notebook requires its tag (see the legacy worktree recipe above).
 
 Refactor golden checks were run after each step:
 

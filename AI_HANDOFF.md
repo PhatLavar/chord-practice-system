@@ -2,9 +2,27 @@
 
 **Read this first when joining or resuming the project.** This is the maintained context entry point for Codex, Claude or another assistant. It routes readers to protocols and evidence; it does not replace them.
 
-Last updated: **11 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`). Refactor: notebooks pinned to tags `3208916`; shared modules (2a–2c) `1cc124a`; retirement and experiment packages (2d–2e) plus doc update (2f) pending commit.
+Last updated: **11 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`). Refactor: notebooks pinned to tags `3208916`; shared modules (2a–2c) `1cc124a`; retirement and experiment packages (2d–2e) plus doc update (2f) `f19f4fb`. T1 frozen-teacher baseline: implementation `4e78cb2`, run outputs `8e7bf61`, verification `6c17fda`.
 
 ## 1. Current state and next authorized action
+
+**T1 FROZEN-TEACHER BASELINE VERIFIED — KEEP-HMM (2026-12-11).** [Bilingual protocol and results](docs/teachers/T1_FROZEN_TEACHER_BASELINE.md) ([Vietnamese](docs/teachers/T1_FROZEN_TEACHER_BASELINE-VIE.md)), [config](configs/teachers/t01-frozen-teacher-baseline.json), [setup receipt](reports/teachers/t01-frozen-teacher-baseline/setup-verification.json), [result receipt](reports/teachers/t01-frozen-teacher-baseline/result-verification.json). Run `t01-frozen-teacher-baseline-v1`, an adaptation; zero training, CPU only, no Kaggle step. Commits: implementation `4e78cb2`, run outputs `8e7bf61`, verification receipt `6c17fda`. Protocol locked by PhatLavar with D1–D8 as recommended (handoff sha256 `abfddf12…`; the committed config repeats D1–D8).
+
+- **Teacher for the project: frozen B13 +Billboard F + HMM (Viterbi), λ = 3.0344 on Billboard** (3.034423828125, recomputed from train only). σ for the count-matched Gaussian control S1: 4.30517578125.
+- Billboard test, 111 representatives, scored once (ledger, 111 `full.lab` members read). Tetrads / BF1@0.2 / Seg: A0 47.30/43.90/74.17, S1 47.50/40.60/75.32, H1 47.73/51.29/76.97.
+- Gate: G1 ΔTet(H1 − A0) +0.42; G2 ΔBF1@0.2 +7.39 [paired 95% CI 5.82, 8.96], ΔSeg +2.81 (song-wise mir_eval Seg: +1.40, also passes); G3 vs S1 ΔBF1@0.2 +10.69, ΔTet +0.23. **KEEP-HMM**, the only matching row; verifier rescored independently (max |diff| 1.4e-13). Locked consequence: the premise of S2a arm d is supported; no S2a setting changes (D5: T1 did not consume S2a's test shot).
+- Dev rows reproduce Step 0 (A0 49.80, H1 50.14 Tetrads). GuitarSet/SWD dev rows are selection-exposed, report only, NOT independently verified.
+- The Step 0 doc now carries a dated correction: arXiv 2512.22621 uses a fixed self-transition probability (β = 0.15), not count matching; count matching is this project's adaptation. Step 0 results unchanged.
+- NOT verified: GuitarSet/SWD numbers and λ/σ, λ-curve points and per-quality recall, independent BTC implementation, re-audit of the content-equivalent cache decision, process-level proof of no earlier test read, GPU replay. One frozen F, one seed.
+
+**Next actions: both PROPOSED, awaiting PhatLavar.**
+
+- (a) Checkpoint H3: PhatLavar runs S2a on Kaggle. Upload the bank ZIP `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip` (sha256 `4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2`) and run `notebooks/student/s02a_pseudo_labels.ipynb`, pinned to tag `exp/s2a-pseudo-labels-v1` ([steps](docs/student/S2A_INSTRUCTION.md#4-kaggle-steps-for-phatlavar-checkpoint-h3)). Then S2a verification; the S2a verifier (`acr.experiments.s2a.verify`) does not exist yet and must be written first.
+- (b) Draft the specialized-project report outline in `docs/report/` (directory does not exist yet).
+
+No S2b download, extra training, re-run of T1 or further test scoring is authorized.
+
+### Previous state (11 December 2026, refactor and T1 lock)
 
 **REFACTOR PHASE 2 (2a–2f) LOCALLY CHECKED; T1 PROTOCOL LOCKED BY PHATLAVAR (2026-12-11).** Maintenance approved by PhatLavar; not an experiment, no result changed. The experiment registry is [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md), and the layout guide is [PROJECT_STRUCTURE.md](docs/architecture/PROJECT_STRUCTURE.md).
 
@@ -23,7 +41,7 @@ Last updated: **11 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 - 2f: the 57 broken documentation links now point to tag permalinks (removed files) or to new locations (moved files). Only link targets changed.
 - NOT verified: any Kaggle/GPU run; the legacy worktree smoke; `tools/verify_structure.py --smoke` (expected to fail now, because it runs legacy cells against `main`); S2a `prepare_inputs` (NNLS) on this machine.
 
-**Next authorized action: Phase 3, implement T1 (`t01-frozen-teacher-baseline`).** PhatLavar locked T1's protocol on 2026-12-11. The implementer writes `acr.experiments.t01` on the refactored code (`teachers.frame`, `decoding`, `evaluation.metrics`), with tests, a CPU smoke and the full CPU run. The result-verifier then re-scores independently and applies the locked gate. The doc-keeper records the result. Billboard test is scored exactly once. The T1 config and document do not exist yet. In the same phase, write `acr.experiments.s2a.verify`. The S2a Kaggle run (checkpoint H3, below) is unaffected by the refactor and can run at its tag whenever PhatLavar is ready.
+**Next authorized action recorded at that time (done: T1 implemented, run and verified above; the S2a verifier was not written): Phase 3, implement T1 (`t01-frozen-teacher-baseline`).** PhatLavar locked T1's protocol on 2026-12-11. The implementer writes `acr.experiments.t01` on the refactored code (`teachers.frame`, `decoding`, `evaluation.metrics`), with tests, a CPU smoke and the full CPU run. The result-verifier then re-scores independently and applies the locked gate. The doc-keeper records the result. Billboard test is scored exactly once. The T1 config and document do not exist yet. In the same phase, write `acr.experiments.s2a.verify`. The S2a Kaggle run (checkpoint H3, below) is unaffected by the refactor and can run at its tag whenever PhatLavar is ready.
 
 ### Previous state (11 December 2026, S2a)
 
@@ -178,6 +196,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-11 | PhatLavar authorized and locked S2a (`s2a-segment-structured-pseudo-labels-v1`, all eight recommended decisions). Implemented in `e6a16d3`, locally checked (CPU bank, tests, smoke). State: pending Kaggle run by PhatLavar (checkpoint H3). |
 | 2026-12-11 | PhatLavar asked that every lock attribution name "PhatLavar". S2a: config `locked.by` changed, banks, notebook pins and Kaggle ZIP regenerated (`70622bd`; new ZIP sha256 `4f99a20e…81a2`, labels byte-identical). Step 0: config changed, analysis re-run and re-verified (`bcf1504`; results and REFUTED gate unchanged). Docs updated. State unchanged: pending Kaggle run (checkpoint H3). |
 | 2026-12-11 | Refactor (maintenance approved by PhatLavar): notebooks pinned to tags (`3208916`); shared modules 2a–2c (`1cc124a`); closed code retired and experiment packages added in 2d–2e; 57 doc links repointed, structure guide, registry and notebook README updated in 2f (2d–2f pending commit). Golden checks passed. T1 protocol locked by PhatLavar; next: implement T1. S2a Kaggle run (H3) still open. |
+| 2026-12-11 | T1 frozen-teacher baseline (`t01-frozen-teacher-baseline-v1`) implemented (`4e78cb2`), run once on CPU (`8e7bf61`) and verified (`6c17fda`): **KEEP-HMM** on Billboard test (ΔBF1@0.2 +7.39 [5.82, 8.96], ΔTet +0.42; vs count-matched smoothing ΔBF1 +10.69). Project teacher: frozen F + HMM, λ 3.0344. Step 0 doc corrected (2512.22621 uses fixed β = 0.15). Next, both proposed awaiting PhatLavar: S2a Kaggle run (H3) then S2a verifier and verification; report outline in `docs/report/`. |
 
 ## 10. Copyable onboarding prompt
 

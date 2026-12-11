@@ -54,7 +54,9 @@ Quyết định khi khóa: duyệt nguyên margins 1.0 / 0.5 / 2.0 điểm phầ
 
 ### Chọn λ
 
-λ_count là λ nhỏ nhất sao cho tổng số lần đổi nội bộ của F + HMM trên train nằm trong ±1% số lần đổi của reference train (theo 2512.22621 §5.1, khớp số transition). Không chọn dựa trên dev.
+λ_count là λ nhỏ nhất sao cho tổng số lần đổi nội bộ của F + HMM trên train nằm trong ±1% số lần đổi của reference train (theo 2512.22621 §5.1, khớp số transition)\*. Không chọn dựa trên dev.
+
+> \*Đính chính (11/12/2026, ghi khi viết tài liệu T1): chú thích trong ngoặc ở trên sai về nguồn. arXiv 2512.22621 §5.1 dùng xác suất tự chuyển **cố định** (β = 0.15), cho khoảng 102 lần đổi mỗi bài trong paper đó; paper không khớp số transition. Chọn λ bằng cách khớp số lần đổi trên train là adaptation của dự án này. Quy tắc chọn đã khóa, cách thực hiện và mọi kết quả Step 0 không đổi. Xem [T1](../teachers/T1_FROZEN_TEACHER_BASELINE-VIE.md).
 
 ### Gate (H1 so với từng E_k; điểm phần trăm)
 
