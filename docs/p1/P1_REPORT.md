@@ -396,7 +396,7 @@ The initial project-specific Transformer encoder is implemented for teacher F. I
 
 Architecture: project each 24-bin chroma frame to width 48, add sinusoidal positions, pass through two independently initialized bidirectional TransformerEncoderLayer blocks with four attention heads, feed-forward width 96, GELU, pre-layer normalization and zero dropout, then apply final layer normalization and the existing four head dimensions (2,12,6,5). Parameters total 40,441 versus the TCN's 37,225 (about 8.6% more). No pretrained checkpoint is used.
 
-[Implementation](../../src/acr/models/transformer.py) · [PyTorch encoder layer](https://docs.pytorch.org/docs/stable/generated/torch.nn.TransformerEncoderLayer.html)
+[Implementation](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/models/transformer.py) · [PyTorch encoder layer](https://docs.pytorch.org/docs/stable/generated/torch.nn.TransformerEncoderLayer.html)
 
 ### Context, padding and inference
 

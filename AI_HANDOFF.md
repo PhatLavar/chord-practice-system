@@ -2,13 +2,34 @@
 
 **Read this first when joining or resuming the project.** This is the maintained context entry point for Codex, Claude or another assistant. It routes readers to protocols and evidence; it does not replace them.
 
-Last updated: **11 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`).
+Last updated: **11 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`). Refactor: notebooks pinned to tags `3208916`; shared modules (2a–2c) `1cc124a`; retirement and experiment packages (2d–2e) plus doc update (2f) pending commit.
 
 ## 1. Current state and next authorized action
 
+**REFACTOR PHASE 2 (2a–2f) LOCALLY CHECKED; T1 PROTOCOL LOCKED BY PHATLAVAR (2026-12-11).** Maintenance approved by PhatLavar; not an experiment, no result changed. The experiment registry is [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md), and the layout guide is [PROJECT_STRUCTURE.md](docs/architecture/PROJECT_STRUCTURE.md).
+
+- Tags: `legacy/pre-refactor-2026-12-11` (`8764dd1`), `exp/step0-f-hmm-control-v1` (`bcf1504`), `exp/s2a-pseudo-labels-v1` (`3208916`).
+- `3208916`: every notebook pins `REVISION` to a tag instead of pulling `main` (p0/p1/p2/b01–b21/s01 at the legacy tag, s02a at the S2a tag).
+- `1cc124a` (2a–2c): `acr.common`, `acr.evaluation.metrics`, `acr.decoding`, `acr.teachers.frame`. [Receipt](reports/refactor/phase2-abc/setup-verification.json).
+- 2d–2e, uncommitted on base `1cc124a`:
+  - 115 closed-experiment paths were removed from `src/`, `tools/` and `tests/`. They are listed with hashes at the legacy tag in [removed-files.json](reports/refactor/phase2-de/removed-files.json).
+  - New packages: `acr.experiments.step0.run`, `acr.experiments.s2a.{targets,run}`, `acr.verification`, `acr.evaluation.quality` and `acr.training.loop`. `tools/` holds only `verify_structure.py`.
+  - The hash-pinned data-recipe files are byte-identical.
+  - [Receipt](reports/refactor/phase2-de/setup-verification.json).
+- Golden checks at 2d–2e, all passed:
+  - Step 0 re-run: `summary.json` (`39a994b6…`) and `recordings.csv` (`46daf335…`) are byte-identical.
+  - S2a full bank: 146/146 `.npz` files are byte-identical, sigma is equal, and `full.tar.xz` was never opened.
+  - S2a smoke: 3/3 bank `.npz` files are identical, and the `comparison.json` rows, gate, verdict, bootstrap and `metrics_sha256` are equal.
+- 2f: the 57 broken documentation links now point to tag permalinks (removed files) or to new locations (moved files). Only link targets changed.
+- NOT verified: any Kaggle/GPU run; the legacy worktree smoke; `tools/verify_structure.py --smoke` (expected to fail now, because it runs legacy cells against `main`); S2a `prepare_inputs` (NNLS) on this machine.
+
+**Next authorized action: Phase 3, implement T1 (`t01-frozen-teacher-baseline`).** PhatLavar locked T1's protocol on 2026-12-11. The implementer writes `acr.experiments.t01` on the refactored code (`teachers.frame`, `decoding`, `evaluation.metrics`), with tests, a CPU smoke and the full CPU run. The result-verifier then re-scores independently and applies the locked gate. The doc-keeper records the result. Billboard test is scored exactly once. The T1 config and document do not exist yet. In the same phase, write `acr.experiments.s2a.verify`. The S2a Kaggle run (checkpoint H3, below) is unaffected by the refactor and can run at its tag whenever PhatLavar is ready.
+
+### Previous state (11 December 2026, S2a)
+
 **S2a IMPLEMENTED, LOCALLY CHECKED, PENDING KAGGLE (2026-12-11).** [Bilingual protocol and instructions](docs/student/S2A_INSTRUCTION.md) ([Vietnamese](docs/student/S2A_INSTRUCTION-VIE.md)), [config](configs/student/s2a-pseudo-labels.json), [notebook](notebooks/student/s02a_pseudo_labels.ipynb), [setup receipt](reports/student/s2a-pseudo-labels/setup-verification.json). Run `s2a-segment-structured-pseudo-labels-v1`, an adaptation: segment-structured pseudo-labeling / self-training (teacher = frozen B13 F + HMM decoding, not two-teacher KD). PhatLavar authorized the S2 design and locked the protocol on 2026-12-11 with all eight recommended decisions: S2a on Billboard `train_hidden` (146 songs) first, S2b not authorized; three seeds; arm e dropped; α 0.3 and 8 pseudo windows; c matched to d by change count without labels; margins 0.5/0.3, 2-of-3 seeds and the a+HMM condition; Billboard test scored once only after PASS/PARTIAL; NC-license question deferred. Arms a (human only), b (F argmax), c (Gaussian-smoothed F, σ 4.149 frames), d (F + Viterbi, λ 3.0344), plus a+HMM and d+HMM. Local evidence: pseudo bank 146 records / 9.00 h generated on CPU with `full.tar.xz` never opened; F replay on dev 49.80085 = Step 0 A0; 102 tests, 0 failures (23 new); main session re-ran 41 S2a/Step 0 and 24 S1 student tests (pass); CPU notebook smoke 30 stages, `SMOKE_ONLY`. Kaggle input ZIP `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip` sha256 `4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2` (27,135,666 bytes), regenerated on 2026-12-11 after `locked.by` changed from "human" to "PhatLavar" (`70622bd`); pseudo-label `.npz` files byte-identical, the old ZIP `fee7abc8…2045` is superseded. NOT verified: CUDA training/runtime, Kaggle setup/upload, `export()`, full-train student λ band, test scoring (not implemented), S2 result verifier (not written).
 
-**Next authorized action: checkpoint H3, PhatLavar runs Kaggle.** Confirm GitHub `main` contains `70622bd`, upload the bank ZIP (sha256 `4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2`) as a Dataset Input, run `notebooks/student/s02a_pseudo_labels.ipynb` with GPU and Internet (12 runs × 2,000 updates, 45-min cap per stage), and download `s2a-pseudo-labels-results.zip` and `s2a-pseudo-labels-results-checkpoints.zip` into `runs/imports/`. Steps: [S2a instructions section 4](docs/student/S2A_INSTRUCTION.md#4-kaggle-steps-for-phatlavar-checkpoint-h3). After the ZIPs return (separate stage): an S2 result verifier is still needed, and results are interpreted only after verification against the locked gate. No S2b download, test scoring or extra training is authorized.
+**Next authorized action recorded at that time (still open): checkpoint H3, PhatLavar runs Kaggle.** Confirm GitHub `main` contains `70622bd`, upload the bank ZIP (sha256 `4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2`) as a Dataset Input, run `notebooks/student/s02a_pseudo_labels.ipynb` with GPU and Internet (12 runs × 2,000 updates, 45-min cap per stage), and download `s2a-pseudo-labels-results.zip` and `s2a-pseudo-labels-results-checkpoints.zip` into `runs/imports/`. Steps: [S2a instructions section 4](docs/student/S2A_INSTRUCTION.md#4-kaggle-steps-for-phatlavar-checkpoint-h3). After the ZIPs return (separate stage): an S2 result verifier is still needed, and results are interpreted only after verification against the locked gate. No S2b download, test scoring or extra training is authorized.
 
 ### Previous state (11 December 2026, Step 0)
 
@@ -18,7 +39,7 @@ Next action recorded at that time (since authorized by PhatLavar and superseded 
 
 ### Previous state (9 December 2026)
 
-**S1 AUDITED — EXECUTION COMPLETE, FIXED IMPROVEMENT SCREEN FAILED.** The user submitted both ZIPs and authorized result checking plus research-based next-direction analysis. [Bilingual result/proposed follow-up](docs/student/S1_INSTRUCTION.md), [receipt](reports/student/s1-hard-transfer/result-verification.json), [verifier](tools/verify_student.py).
+**S1 AUDITED — EXECUTION COMPLETE, FIXED IMPROVEMENT SCREEN FAILED.** The user submitted both ZIPs and authorized result checking plus research-based next-direction analysis. [Bilingual result/proposed follow-up](docs/student/S1_INSTRUCTION.md), [receipt](reports/student/s1-hard-transfer/result-verification.json), [verifier](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/verify_student.py).
 
 All four students completed 2,000 updates and selected update 2,000. Billboard Tetrads human/F/E/FE: **46.606/46.752/46.343/46.567%**. FE−human/F/E: **−0.0386/−0.1848/+0.2244 percentage points**, below the fixed +1-point/all-control gate; FE also loses timing to F. Close the unchanged S1 recipe: no automatic extra seeds, loss/budget/data sweep or teacher promotion. This negative one-seed hard Root/Triad result does not disprove all two-teacher or soft KD.
 
@@ -47,7 +68,7 @@ The broader ACR/MSA plan discusses musical section timelines. Current implemente
 
 ## 3. Read order and conflicting context
 
-1. This file: current state, latest user decision and working conventions.
+1. This file: current state, latest user decision and working conventions. Then the [experiment registry](docs/EXPERIMENTS.md) and the [structure guide](docs/architecture/PROJECT_STRUCTURE.md).
    Latest experiment: [S2a pseudo-labels](docs/student/S2A_INSTRUCTION.md); previous: [Step 0 F + HMM control](docs/baselines/STEP0_F_HMM_CONTROL.md).
 2. [S1 instructions](docs/student/S1_INSTRUCTION.md), [Vietnamese](docs/student/S1_INSTRUCTION-VIE.md), [fixed config](configs/student/s1-hard-transfer.json).
 3. [Student draft](docs/student/STUDENT_SUPERVISION_DRAFT.md): broader proposals, not all implemented.
@@ -111,11 +132,14 @@ Billboard currently contributes official annotations and Chordino/NNLS chroma, n
 
 | Path | Purpose |
 |---|---|
-| `src/acr/data/` | Source preparation, label/window contracts |
-| `src/acr/models/`, `src/acr/training/`, `src/acr/evaluation/` | Architectures, optimization/losses and metrics |
-| `src/acr/experiments/` | Orchestration; `student.py`, `student_targets.py` route S1 |
+| `src/acr/common/` | JSON IO, hashing, safe archives |
+| `src/acr/data/` | Source preparation, label/window contracts; hash-pinned recipe files stay byte-identical |
+| `src/acr/models/`, `src/acr/training/`, `src/acr/evaluation/` | Architectures, optimization/losses (`training/loop.py`) and metrics (`evaluation/metrics.py`) |
+| `src/acr/decoding/`, `src/acr/teachers/` | Viterbi/smoothing decoders; frozen teacher F |
+| `src/acr/verification/` | Archive, identity and gate checks for experiment verifiers |
+| `src/acr/experiments/<id>/` | One package per live experiment (`step0`, `s2a`), `python -m acr.experiments.<id>.<cmd>`; closed-experiment code (S1 included) is at tag `legacy/pre-refactor-2026-12-11` |
 | `configs/`, `splits/` | Protocols and frozen partitions |
-| `notebooks/`, `tests/`, `tools/` | Entry points, checks and audit utilities |
+| `notebooks/`, `tests/`, `tools/` | Entry points pinned to tags (`REVISION`), checks, `tools/verify_structure.py` only |
 | `docs/`, `reports/` | Human-readable documents / machine-readable evidence |
 | `data/`, `runs/` | Local data, caches, ZIPs, weights, execution artifacts; not assumed in a clone |
 
@@ -153,6 +177,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-11 | Step 0 F + HMM control (`step0-f-hmm-control-v1`) locked, implemented, run on CPU and verified: REFUTED for E13 and B21-B; E boundary role dropped. Next action (S2 pseudo-labels with F + HMM segmenter, CC-licensed unlabeled audio) proposed, awaiting human authorization. |
 | 2026-12-11 | PhatLavar authorized and locked S2a (`s2a-segment-structured-pseudo-labels-v1`, all eight recommended decisions). Implemented in `e6a16d3`, locally checked (CPU bank, tests, smoke). State: pending Kaggle run by PhatLavar (checkpoint H3). |
 | 2026-12-11 | PhatLavar asked that every lock attribution name "PhatLavar". S2a: config `locked.by` changed, banks, notebook pins and Kaggle ZIP regenerated (`70622bd`; new ZIP sha256 `4f99a20e…81a2`, labels byte-identical). Step 0: config changed, analysis re-run and re-verified (`bcf1504`; results and REFUTED gate unchanged). Docs updated. State unchanged: pending Kaggle run (checkpoint H3). |
+| 2026-12-11 | Refactor (maintenance approved by PhatLavar): notebooks pinned to tags (`3208916`); shared modules 2a–2c (`1cc124a`); closed code retired and experiment packages added in 2d–2e; 57 doc links repointed, structure guide, registry and notebook README updated in 2f (2d–2f pending commit). Golden checks passed. T1 protocol locked by PhatLavar; next: implement T1. S2a Kaggle run (H3) still open. |
 
 ## 10. Copyable onboarding prompt
 

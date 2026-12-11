@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-11",
+  "status": "locally checked; not committed",
+  "task": "Refactor Phase 2 steps 2d (retire closed code) and 2e (experiment packages, acr.verification, registry); maintenance approved by PhatLavar",
+  "base_revision": "1cc124a60b79aeb631844e18274f62cf13063506",
+  "committed": false,
+  "removed_files": "reports/refactor/phase2-de/removed-files.json (115 paths, hashes at legacy/pre-refactor-2026-12-11)",
+  "golden_checks": {
+    "step0": {
+      "command": ".venv/Scripts/python -m acr.experiments.step0.run --output runs/refactor-golden/step0-2de --accept-content-equivalent-cache",
+      "accept_content_equivalent_cache": "PhatLavar standing decision for this cache",
+      "reference": "reports/baselines/step0-f-hmm-control/analysis",
+      "files": {
+        "summary.json": {
+          "identical": true,
+          "sha256": "39a994b66de748384264324b1c2c5d1914b7c64c99051e53e8ec0da16592c5bd"
+        },
+        "recordings.csv": {
+          "identical": true,
+          "sha256": "46daf335fd1263c4b56c8debaca14d76cc5433009c2d20b5748a9b1302b6bfe2"
+        }
+      },
+      "passed": true
+    },
+    "s2a_bank_full": {
+      "command": "acr.experiments.s2a.targets.generate(configs/student/s2a-pseudo-labels.json, runs/refactor-golden/bank-full-2de, fresh teachers dir runs/refactor-golden/teachers-2de) under sys.addaudithook file-open audit",
+      "reference": "runs/s2a-pseudo-labels-v1/bank/full",
+      "comparison": {
+        "reference_npz": 146,
+        "regenerated_npz": 146,
+        "same_names": true,
+        "byte_mismatches": [],
+        "metadata_top_level_diff_keys": [
+          "identity",
+          "runtime"
+        ],
+        "identity_diff_keys": [
+          "source_sha256_lf"
+        ],
+        "sigma_equal": true,
+        "sigma": 4.14892578125,
+        "full_tar_xz_opened": false,
+        "archives_opened": [
+          "billboard-2.0-chordino.tar.xz",
+          "python313.zip",
+          "s1-frozen-fe-teachers-v1.zip"
+        ],
+        "files_opened": 3108,
+        "status": "complete"
+      },
+      "note": "metadata differs only in identity.source_sha256_lf (IDENTITY_FILES now pin src/acr/experiments/s2a/targets.py) and runtime.seconds",
+      "passed": true
+    },
+    "s2a_notebook_smoke": {
+      "command": "notebook cell-6 run_matrix('smoke','cpu',True) logic via python -m acr.experiments.s2a.run (12 arm/seed runs x profile+train, 6 hmm) then acr.experiments.s2a.run.compare; smoke bank freshly generated with acr.experiments.s2a.targets (prepare_inputs skipped: existing smoke caches used, NNLS host tools are Linux-only)",
+      "reference": "runs/s2a-pseudo-labels-v1-local-smoke/smoke/comparison.json",
+      "output": "runs/refactor-golden/s2a-smoke-2de",
+      "result": {
+        "smoke_bank": {
+          "reference_npz": 3,
+          "regenerated_npz": 3,
+          "same_names": true,
+          "byte_mismatches": []
+        },
+        "comparison_keys_equal": {
+          "plan_sha256_lf": true,
+          "smoke": true,
+          "rows": true,
+          "gate": true,
+          "verdict": true,
+          "bootstrap": true,
+          "metrics_sha256": true,
+          "scope": true
+        },
+        "metrics_sha256_mismatches": 0
+      },
+      "passed": true
+    },
+    "unit_tests": {
+      "command": ".venv/Scripts/python -m unittest discover -s tests",
+      "ran": 171,
+      "failures": 0,
+      "errors": 1,
+      "error": "test_repository_layout.test_notebook_commands_configs_and_documentation_links: broken documentation links only (docs point at removed/moved files); doc-keeper fixes in 2f",
+      "structure_check_without_links": "check_static with link failures ignored: 40 notebooks pinned, all notebook modules present at their tags, 49 configs checked",
+      "new_tests": {
+        "tests/test_verification.py": 5,
+        "tests/test_repository_layout.py": 1
+      }
+    }
+  },
+  "frozen_data_recipe_files_unchanged": {
+    "src/acr/data/chroma.py": true,
+    "src/acr/data/nnls.py": true,
+    "src/acr/data/billboard/admission.py": true,
+    "src/acr/data/guitarset/cqt.py": true,
+    "src/acr/data/swd_cache.py": true,
+    "src/acr/data/swd.py": true,
+    "src/acr/data/guitarset/labels.py": true,
+    "src/acr/data/guitarset/event_crops.py": true,
+    "src/acr/data/event_tokens.py": true,
+    "src/acr/models/ted.py": true,
+    "src/acr/data/guitarset/ted_cache.py": true
+  },
+  "broken_documentation_links": [
+    {
+      "document": "docs/baselines/B17_ERROR_ANALYSIS-VIE.md",
+      "link": "../../tools/analyze_eos_errors.py"
+    },
+    {
+      "document": "docs/baselines/B17_ERROR_ANALYSIS.md",
+      "link": "../../tools/analyze_eos_errors.py"
+    },
+    {
+      "document": "docs/baselines/B2_MIXTURE_INSTRUCTION.md",
+      "link": "../../src/acr/experiments/baselines/mixture.py"
+    },
+    {
+      "document": "docs/baselines/BASELINE_RESEARCH_LOG.md",
+      "link": "../../tools/verify_ted_selection.py"
+    },
+    {
+      "document": "docs/baselines/BASELINE_RESEARCH_LOG.md",
+      "link": "../../tools/analyze_billboard_teachers.py"
+    },
+    {
+      "document": "docs/baselines/BASELINE_RESEARCH_LOG.md",
+      "link": "../../tools/verify_billboard_teachers.py"
+    },
+    {
+      "document": "docs/baselines/BASELINE_RESEARCH_LOG.md",
+      "link": "../../tools/verify_encoder_warmup.py"
+    },
+    {
+      "document": "docs/baselines/BASELINE_RESEARCH_LOG.md",
+      "link": "../../tools/verify_segmental.py"
+    },
+    {
+      "document": "docs/baselines/BASELINE_RESEARCH_LOG.md",
+      "link": "../../tools/verify_student.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md",
+      "link": "../../tools/diagnose_billboard_ted.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md",
+      "link": "../../tools/analyze_billboard_exposure.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md",
+      "link": "../../src/acr/experiments/baselines/source_loss.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md",
+      "link": "../../tools/probe_source_loss.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md",
+      "link": "../../tests/test_source_loss.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION-VIE.md",
+      "link": "../../tools/verify_source_loss.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md",
+      "link": "../../tools/diagnose_billboard_ted.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md",
+      "link": "../../tools/analyze_billboard_exposure.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md",
+      "link": "../../src/acr/experiments/baselines/source_loss.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md",
+      "link": "../../tools/probe_source_loss.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md",
+      "link": "../../tests/test_source_loss.py"
+    },
+    {
+      "document": "docs/baselines/BILLBOARD_MIXTURE_INSTRUCTION.md",
+      "link": "../../tools/verify_source_loss.py"
+    },
+    {
+      "document": "docs/baselines/E_COMPONENT_PROBE_PLAN-VIE.md",
+      "link": "../../tools/plan_teacher_component_probe.py"
+    },
+    {
+      "document": "docs/baselines/E_COMPONENT_PROBE_PLAN.md",
+      "link": "../../tools/plan_teacher_component_probe.py"
+    },
+    {
+      "document": "docs/baselines/E_ENCODER_WARMUP-VIE.md",
+      "link": "../../src/acr/experiments/baselines/encoder_warmup.py"
+    },
+    {
+      "document": "docs/baselines/E_ENCODER_WARMUP-VIE.md",
+      "link": "../../tools/verify_encoder_warmup.py"
+    },
+    {
+      "document": "docs/baselines/E_ENCODER_WARMUP.md",
+      "link": "../../src/acr/experiments/baselines/encoder_warmup.py"
+    },
+    {
+      "document": "docs/baselines/E_ENCODER_WARMUP.md",
+      "link": "../../tools/verify_encoder_warmup.py"
+    },
+    {
+      "document": "docs/baselines/E_EOS_REVIEW-VIE.md",
+      "link": "../../src/acr/training/ted.py"
+    },
+    {
+      "document": "docs/baselines/E_EOS_REVIEW.md",
+      "link": "../../src/acr/training/ted.py"
+    },
+    {
+      "document": "docs/baselines/E_SEGMENTAL-VIE.md",
+      "link": "../../tools/verify_segmental.py"
+    },
+    {
+      "document": "docs/baselines/E_SEGMENTAL.md",
+      "link": "../../tools/verify_segmental.py"
+    },
+    {
+      "document": "docs/baselines/E_TARGET_POLICY_PLAN-VIE.md",
+      "link": "../../tools/audit_e_target_policy.py"
+    },
+    {
+      "document": "docs/baselines/E_TARGET_POLICY_PLAN-VIE.md",
+      "link": "../../tools/probe_target_policy.py"
+    },
+    {
+      "document": "docs/baselines/E_TARGET_POLICY_PLAN.md",
+      "link": "../../tools/audit_e_target_policy.py"
+    },
+    {
+      "document": "docs/baselines/E_TARGET_POLICY_PLAN.md",
+      "link": "../../tools/probe_target_policy.py"
+    },
+    {
+      "document": "docs/baselines/FRONTEND_COMPARISON_INSTRUCTION.md",
+      "link": "../../src/acr/experiments/baselines/frontends.py"
+    },
+    {
+      "document": "docs/baselines/FRONTEND_COMPARISON_INSTRUCTION.md",
+      "link": "../../tools/replay_frontends.py"
+    },
+    {
+      "document": "docs/baselines/STEP0_F_HMM_CONTROL-VIE.md",
+      "link": "../../src/acr/evaluation/hmm.py"
+    },
+    {
+      "document": "docs/baselines/STEP0_F_HMM_CONTROL-VIE.md",
+      "link": "../../tools/analyze_f_hmm_control.py"
+    },
+    {
+      "document": "docs/baselines/STEP0_F_HMM_CONTROL.md",
+      "link": "../../src/acr/evaluation/hmm.py"
+    },
+    {
+      "document": "docs/baselines/STEP0_F_HMM_CONTROL.md",
+      "link": "../../tools/analyze_f_hmm_control.py"
+    },
+    {
+      "document": "docs/baselines/TE_DS_SELECTION_INSTRUCTION.md",
+      "link": "../../src/acr/experiments/baselines/ted_selection.py"
+    },
+    {
+      "document": "docs/baselines/TE_DS_SELECTION_INSTRUCTION.md",
+      "link": "../../src/acr/experiments/baselines/mixture.py"
+    },
+    {
+      "document": "docs/baselines/TE_DS_SELECTION_INSTRUCTION.md",
+      "link": "../../tools/verify_ted_selection.py"
+    },
+    {
+      "document": "docs/baselines/TE_DS_SWD_DIAGNOSTIC.md",
+      "link": "../../src/acr/experiments/baselines/ted_fit.py"
+    },
+    {
+      "document": "docs/p1/P1_REPORT.md",
+      "link": "../../src/acr/models/transformer.py"
+    },
+    {
+      "document": "docs/student/E_SELECTOR_QUALIFICATION-VIE.md",
+      "link": "../../src/acr/evaluation/selector.py"
+    },
+    {
+      "document": "docs/student/E_SELECTOR_QUALIFICATION-VIE.md",
+      "link": "../../tools/qualify_e_selector.py"
+    },
+    {
+      "document": "docs/student/E_SELECTOR_QUALIFICATION-VIE.md",
+      "link": "../../tests/test_selector.py"
+    },
+    {
+      "document": "docs/student/E_SELECTOR_QUALIFICATION.md",
+      "link": "../../src/acr/evaluation/selector.py"
+    },
+    {
+      "document": "docs/student/E_SELECTOR_QUALIFICATION.md",
+      "link": "../../tools/qualify_e_selector.py"
+    },
+    {
+      "document": "docs/student/E_SELECTOR_QUALIFICATION.md",
+      "link": "../../tests/test_selector.py"
+    },
+    {
+      "document": "docs/student/S1_INSTRUCTION-VIE.md",
+      "link": "../../tools/verify_student.py"
+    },
+    {
+      "document": "docs/student/S1_INSTRUCTION.md",
+      "link": "../../tools/verify_student.py"
+    },
+    {
+      "document": "docs/baselines/teacher-review/TEACHER_F_E_REPORT.md",
+      "link": "../../../src/acr/evaluation/ted.py"
+    },
+    {
+      "document": "docs/baselines/teacher-review/TEACHER_F_E_REPORT.md",
+      "link": "../../../src/acr/experiments/baselines/mixture.py"
+    },
+    {
+      "document": "docs/baselines/teacher-review/TEACHER_F_E_REPORT.md",
+      "link": "../../../src/acr/evaluation/intervals.py"
+    }
+  ],
+  "code_sha256_lf": {
+    "docs/EXPERIMENTS.md": "d8fe043851504f01ee423052f015557c68c8713217fc582bd878fd47d6cb86a9",
+    "src/acr/evaluation/quality.py": "8b038a8b56ad4e15715a6eda8b4aba16bd1a512c4a707cc36156e6a7298711b5",
+    "src/acr/experiments/s2a/__init__.py": "b146c53369f74990b8282740c70667a026182f19fd292d12058ec8511dce102d",
+    "src/acr/experiments/s2a/run.py": "4d3d44c3af4d504d9965050a9785efbabdef4cad9dcdbdbdf05dd4a7a9abcc7d",
+    "src/acr/experiments/s2a/targets.py": "ed2c7adacfb4dc0cb44e5d62e0b5abd79346abb04be26f7ff0884429fc42ac0e",
+    "src/acr/experiments/step0/__init__.py": "03129fbce36518e99301832cc8a8ecc09321090c285eada1540a03fb0c31e8eb",
+    "src/acr/experiments/step0/run.py": "3e497786b00400ee9875dd8362743ceb1e5388b5ffdd5ee20f0226cdd9766e14",
+    "src/acr/training/loop.py": "9cfa8ebad6c685fbc7d46f3cdaeddecac2332608d4283936750022867df56c23",
+    "src/acr/verification/__init__.py": "2a4e97ef34fcd69130051016898e9b08a53024553be852003f468b5bddbc6955",
+    "src/acr/verification/archives.py": "a3eb593e9cba218e66a5c0f064b7be985c3166648425da9efa748dbb62bddaf5",
+    "src/acr/verification/gates.py": "a3358951a99593d13c20422eb46c9ef0394892ec02fc1dbb1d5977a2cbe183e0",
+    "src/acr/verification/identity.py": "c6ecbe9e1c962195ad5c71b1b277de1bf3177e9ac397fdcf1d3c4279f4b2acbc",
+    "tests/test_billboard_mixture.py": "9053bd7c7a05124393d21d9cf28432c0b631c89eaf5bdcae785409e01b37ec44",
+    "tests/test_billboard_teacher_audit.py": "beaff0ce554e98ccde06c53cd254e6605e762492d80631460f72cc61fe91660d",
+    "tests/test_f_hmm_control.py": "15b25f3f5d3ed96f914033874806e2f4c24616f8d6e96c65478e3a032c73be44",
+    "tests/test_frontends.py": "9aa4f7c9f2c6a60d770eac1b18c767d580cec37655a1e7eb8adffddfe6ba572a",
+    "tests/test_guitarset_cqt.py": "a615ec854ddd82ddaa34adff5c4a40d289ecc115a0d7d918cfd012ec1040b2ca",
+    "tests/test_interval_metrics.py": "c96f3ee63cf2671088231bbb64ddd9bb4610a517aea6f10e7e95025d0843c5b4",
+    "tests/test_multicorpus.py": "f4246f5701a67e933c528a49d04c6480e9672f2e2ff0e4dae748d10bfc3a7b68",
+    "tests/test_pseudo_labels.py": "afaf810c71bee5d096c67eca6ee3d0a60e30d3be354e49aead27f478f289b3ac",
+    "tests/test_repository_layout.py": "71f05706f2f882db88b016842034e8cf3b858f78ce25fc7900c6bc5ef0ae350f",
+    "tests/test_student.py": "415616431c6bc053c43b60cac99c2845fd143bb83be0ecede701470059cc8cd9",
+    "tests/test_student_pipeline.py": "93475827a980ac76b2c36fe5515ca240a59355a1a577ac92b8869272e59cfdd1",
+    "tests/test_swd.py": "814dbc76b22989de7f49e5b53bdfd0e5c519e50fe8a0bb1c96245841e0e1569e",
+    "tests/test_ted_training.py": "8650854311f588f1eff4fe56f83964321228431b044e83039fa883e27a00e422",
+    "tests/test_verification.py": "b68aa91db2e57a716f6c08e73a95e992b8332d238fdcd91de5320158c1f7137b"
+  },
+  "not_verified": [
+    "Any Kaggle/GPU run",
+    "Legacy notebook smoke in a worktree at the legacy tag",
+    "tools/verify_structure.py --smoke (executes legacy P0/P2 notebook cells against main; now expected to fail because their modules were retired)",
+    "S2a prepare_inputs (NNLS chroma extraction) on this machine"
+  ]
+}

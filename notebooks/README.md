@@ -1,5 +1,18 @@
 # Notebook entry points
 
+## Pinned revisions (since 11 December 2026)
+
+Every notebook runs the code of a fixed git tag, not the current `main`. Its setup cell sets `REVISION`, runs `git fetch --tags origin` and `git checkout --detach REVISION`, and prints the revision before installing the package. Refactoring `main` therefore cannot change what an existing notebook runs.
+
+| Notebooks | `REVISION` |
+|---|---|
+| p0/, p1/, p2/, baselines/ (b01–b21), student/s01 | `legacy/pre-refactor-2026-12-11` |
+| student/s02a | `exp/s2a-pseudo-labels-v1` |
+
+Code for closed experiments was removed from `main` on 11 December 2026 and exists only at the legacy tag. That includes the `tools/*.py` and `acr.experiments.*` commands named in the sections below. To run one outside Kaggle, use a `git worktree` at that tag, as described in the [structure guide](../docs/architecture/PROJECT_STRUCTURE.md#reproducing-a-retired-experiment). A new experiment notebook pins its own `exp/<id>-v<N>` tag. The [experiment registry](../docs/EXPERIMENTS.md) lists each experiment's notebook, tag and revision. Re-import a notebook into Kaggle after its setup cell changes; an older saved draft that still pulls `main` will run the wrong code.
+
+## History
+
 [b14 E waveform augmentation](baselines/b14_e_waveform_augmentation.ipynb) has verified GPU results in its [English](../docs/baselines/E_AUGMENTATION_INSTRUCTION.md) and [Vietnamese](../docs/baselines/E_AUGMENTATION_INSTRUCTION-VIE.md) instructions. The four E-only conditions complete 1,800 updates each; all 32 endpoints independently rescore and 24 selected-checkpoint sample sequences replay exactly. Chroma augmentation helps SWD but hurts GuitarSet, and premature EOS increases. Keep the fresh chroma control as the B6 reference. No next GPU run is launched; SECD/isolated-guitar remain a separate future F proposal.
 
 The [E target-policy comparison](../docs/baselines/E_TARGET_POLICY_PLAN.md) is implemented in [B15](baselines/b15_e_target_policy.ipynb): two fresh chroma E runs on common crops, 1,800 updates each, one seed, no early stopping. GPU results are verified: backoff-minus-strict Tetrads is +4.093 points GuitarSet / −0.961 SWD. The instruction page records X, EOS and quality tradeoffs; no next run is launched.
@@ -19,7 +32,7 @@ Notebooks are grouped by phase and source. Import the desired file into Kaggle a
 
 The latest historical repeat notebook is [02k](p2/guitarset/02k_guitarset_transposition_repeats.ipynb); its results are already verified. Current Stage B uses [b01 BTC](baselines/b01_btc_guitarset.ipynb): CPU smoke, GPU profile, one-seed GuitarSet screening and export. Read [B1 instructions](../docs/baselines/B1_BTC_INSTRUCTION.md) before running it; GPU/full-screening results do not exist yet. See [the structure guide](../docs/architecture/PROJECT_STRUCTURE.md) and [Stage B plan](../docs/baselines/BASELINE_AND_CORPUS_PLAN.md).
 
-Setup pulls current source, installs the acr package and activates project/src in the already running notebook kernel. The explicit activation is needed because a newly installed editable .pth is not automatically re-read in that process. Setup prints the imported package path; CLI subprocesses continue to use the installed package. Project CLI calls use python -m acr..., while reusable implementations stay under src/acr/. Historical run data/config hashes are not rewritten during the file migration. Existing saved Kaggle drafts need updated cells; see the [live-kernel import fix](../docs/baselines/B1_BTC_INSTRUCTION.md#fixing-a-missing-acr-import-in-an-existing-draft).
+Setup checks out the pinned `REVISION` (see above), installs the acr package and activates project/src in the already running notebook kernel. The explicit activation is needed because a newly installed editable .pth is not automatically re-read in that process. Setup prints the imported package path; CLI subprocesses continue to use the installed package. Project CLI calls use python -m acr..., while reusable implementations stay under src/acr/. Historical run data/config hashes are not rewritten during the file migration. Existing saved Kaggle drafts need updated cells; see the [live-kernel import fix](../docs/baselines/B1_BTC_INSTRUCTION.md#fixing-a-missing-acr-import-in-an-existing-draft).
 
 [B16 complete run plus diagnosis](baselines/b16_e_full_common_prefix.ipynb) now includes B15 setup/data/two fresh training runs followed by frozen full-prefix CPU diagnosis. Run it in a fresh Internet/GPU session; the diagnosis JSON is included in the two-file result export. Prior session assets are unnecessary. Full B16 results are verified: identical B15 selected states/scores, with new common-prefix EOS evidence on all 98/64 eligible validation crops. See the E target-policy instructions; this is the same seed, not a new independent seed.
 

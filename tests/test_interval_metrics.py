@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 try:
-    from acr.evaluation.intervals import score
+    from acr.evaluation.metrics import score
 except ModuleNotFoundError as error:
     if error.name != "mir_eval":
         raise

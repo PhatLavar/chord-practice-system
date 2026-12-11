@@ -35,7 +35,7 @@ Decision from the frozen analysis: both chord classification and temporal contin
 
 ## Prespecified train-only long-sequence gate
 
-The original [B0.2 gate](B0_2_TE_DS_UNKNOWN_FIT.md) fits two 2-s X-transition clips. Its success does not certify full 25.6-s multi-event learning. The new [long-fit config](../../configs/baselines/ted-swd-long-fit.json) and [CLI](../../src/acr/experiments/baselines/ted_fit.py) reuse the existing full-size native model, Adam recipe, weighted token loss and strict SOS-only decoder.
+The original [B0.2 gate](B0_2_TE_DS_UNKNOWN_FIT.md) fits two 2-s X-transition clips. Its success does not certify full 25.6-s multi-event learning. The new [long-fit config](../../configs/baselines/ted-swd-long-fit.json) and [CLI](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/experiments/baselines/ted_fit.py) reuse the existing full-size native model, Adam recipe, weighted token loss and strict SOS-only decoder.
 
 Selection is deterministic before observing fitting outputs: full-duration encodable train crops, 8–20 events, at least three supported roots and two supported qualities, hash-order salt/seed 20261119, four distinct compositions. The selected crops have 14, 10, 17 and 17 events. No validation data or recognition outcome chooses them. The model starts from fresh weights, with no pretrained/selected checkpoint, global batch 4 / microbatch 2 and original dropout/LR. Maximum 300 updates; observe update 1 and every 25. Stop only at the first 4/4 exact complete token sequences without forced termination. There is no validation scheduler, reselection or adaptive cap increase. Use the full 512-token budget; the old short-fit helper's 32-token limit would be inappropriate here.
 

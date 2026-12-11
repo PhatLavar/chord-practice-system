@@ -27,7 +27,7 @@ Use the following policy in a future isolated adapter, preserving original symbo
 
 This is a conservative **project backoff policy**, not an exact author implementation or a seven-component decomposition. It deliberately changes the intended target for some detailed chords; lower X support alone does not mean better ground truth.
 
-The read-only [auditor](../../tools/audit_e_target_policy.py) uses only the source-bound B14 train/development references and control index, checks the pinned loader hash, rederives strict targets and runs representative mapping/failure assertions. It writes no feature cache and reads no protected player/test annotation. Percentages below use annotated interval duration, excluding annotation gaps; they are not train-crop exposure or recognition scores.
+The read-only [auditor](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/audit_e_target_policy.py) uses only the source-bound B14 train/development references and control index, checks the pinned loader hash, rederives strict targets and runs representative mapping/failure assertions. It writes no feature cache and reads no protected player/test annotation. Percentages below use annotated interval duration, excluding annotation gaps; they are not train-crop exposure or recognition scores.
 
 | Corpus/partition | Strict X | Backoff X | X→known seconds |
 |---|---:|---:|---:|
@@ -114,7 +114,7 @@ Reproduce the artifact audit with `python tools/verify_target_policy.py` and the
 
 ## Frozen common-strict-prefix probe — 8 December 2026
 
-The [bounded CPU probe](../../reports/baselines/e-augmentation/common-prefix-probe.json), implemented in [the read-only tool](../../tools/probe_target_policy.py), loads the two audited selected checkpoints and reconstructs audio features for 12 common-eligible development crops per corpus. Selection precedes inference: first six lexicographic crop IDs in each strict first-root stratum (known chord or X). This includes multiple crops/paired performances from some recordings and is not an independent-song or representative-rate sample. Both checkpoints see identical local chroma arrays, strict token sequences and continuation positions. Weights remain unchanged, no gradients/optimizer/reselection occur.
+The [bounded CPU probe](../../reports/baselines/e-augmentation/common-prefix-probe.json), implemented in [the read-only tool](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/probe_target_policy.py), loads the two audited selected checkpoints and reconstructs audio features for 12 common-eligible development crops per corpus. Selection precedes inference: first six lexicographic crop IDs in each strict first-root stratum (known chord or X). This includes multiple crops/paired performances from some recordings and is not an independent-song or representative-rate sample. Both checkpoints see identical local chroma arrays, strict token sequences and continuation positions. Weights remain unchanged, no gradients/optimizer/reselection occur.
 
 | Corpus | Shared continuation positions | Strict premature EOS | Backoff premature EOS | Corrected by backoff | New EOS errors |
 |---|---:|---:|---:|---:|---:|

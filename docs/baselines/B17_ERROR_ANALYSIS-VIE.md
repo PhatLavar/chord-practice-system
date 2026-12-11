@@ -6,7 +6,7 @@ Trạng thái 8/12/2026: chỉ phân tích output đã lưu. Không trích featu
 
 ## Phương pháp và mẫu số
 
-[Tool chỉ đọc](../../tools/analyze_eos_errors.py) kiểm hash ZIP B17/B16 với audit đã có, align LAB dự đoán với detailed reference gốc. Chia thời lượng **chỉ trên chord reference được strict mapper hỗ trợ** theo thứ tự không trùng nhau: dự đoán X, N, sai root, đúng root/sai triad, đúng root+triad/sai extension, hoặc đúng cả thành phần. Nhóm trước ưu tiên; khi root sai thì chưa đếm thêm quality sai. Reference OOV/N/X được giữ riêng trong report, không âm thầm loại khỏi toàn phân tích.
+[Tool chỉ đọc](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/analyze_eos_errors.py) kiểm hash ZIP B17/B16 với audit đã có, align LAB dự đoán với detailed reference gốc. Chia thời lượng **chỉ trên chord reference được strict mapper hỗ trợ** theo thứ tự không trùng nhau: dự đoán X, N, sai root, đúng root/sai triad, đúng root+triad/sai extension, hoặc đúng cả thành phần. Nhóm trước ưu tiên; khi root sai thì chưa đếm thêm quality sai. Reference OOV/N/X được giữ riêng trong report, không âm thầm loại khỏi toàn phân tích.
 
 Thời lượng reference được hỗ trợ là **1.165,523 giây GuitarSet / 1.449,469 giây SWD**. Mẫu số này khác metric raw reference chính thức: tỷ lệ đúng thành phần bên dưới **không phải Tetrads**, không dùng thay điểm đó. Boundary sai cũng có thể tạo overlap sai root/quality; đây chưa phải phân rã nguyên nhân độc lập.
 

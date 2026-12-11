@@ -49,9 +49,9 @@ Pass → justify a bounded student selection pilot; require ordinary F/E and E-o
 
 ## Implementation and execution
 
-- [Evaluation module](../../src/acr/evaluation/selector.py): prediction-only masks, quota randomization, interval-integral scorer, paired bootstrap and gate.
-- [Local runner](../../tools/qualify_e_selector.py): read/verify pinned artifacts, analyze all recordings and write results; no model forward.
-- [Known-answer tests](../../tests/test_selector.py): fractional/full/empty quotas, full chord matching, deterministic reference-free masks, direct interval intersections, N/X/OOV, bootstrap pairing and unchanged gates.
+- [Evaluation module](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/evaluation/selector.py): prediction-only masks, quota randomization, interval-integral scorer, paired bootstrap and gate.
+- [Local runner](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/qualify_e_selector.py): read/verify pinned artifacts, analyze all recordings and write results; no model forward.
+- [Known-answer tests](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tests/test_selector.py): fractional/full/empty quotas, full chord matching, deterministic reference-free masks, direct interval intersections, N/X/OOV, bootstrap pairing and unchanged gates.
 
 ```bash
 python -m unittest discover -s tests -p test_selector.py

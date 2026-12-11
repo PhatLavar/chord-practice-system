@@ -65,27 +65,6 @@ class SWDInventory(unittest.TestCase):
         )
         self.assertFalse(inspect_crop(collision, 0.0, 25.6)["accepted_289"])
 
-    def test_ce_subset_is_explicit_and_full_validation_index_survives(self):
-        from acr.training.ted import validation_targets
-        import json
-
-        cfg = json.loads(Path("configs/baselines/ted-swd.json").read_text())
-        rows = [
-            dict(partition="validation", tokens=[286, 0, 257, 270, 287], feature=0, duration=25.6),
-            dict(partition="validation", tokens=None, feature=1, duration=25.6),
-        ]
-        selected, coverage = validation_targets(rows, cfg)
-        self.assertEqual(len(selected), 1)
-        self.assertEqual(len(rows), 2)
-        self.assertEqual(coverage["audio_crops"], 2)
-        self.assertEqual(coverage["seconds"], 25.6)
-        cfg["protocol"] = "ted-unknown289-guitarset-screen-v1"
-        with self.assertRaisesRegex(ValueError, "declared CE subset"):
-            validation_targets(rows, cfg)
-        rows[1]["feature"] = None
-        with self.assertRaisesRegex(ValueError, "validation audio"):
-            validation_targets(rows, cfg)
-
     def test_native_cache_preserves_invalid_target_audio_and_rejects_tampering(self):
         import json
         import numpy as np
@@ -113,10 +92,13 @@ class SWDInventory(unittest.TestCase):
                 (cache / "metadata.json").write_text(json.dumps(meta))
 
             save_meta()
-            with patch(
-                "acr.data.swd_cache.cache_identity",
-                side_effect=lambda cfg, family, smoke: dict(smoke=smoke),
-            ), patch("acr.data.swd_cache.selected_roles", return_value=dict(heldout="validation")):
+            with (
+                patch(
+                    "acr.data.swd_cache.cache_identity",
+                    side_effect=lambda cfg, family, smoke: dict(smoke=smoke),
+                ),
+                patch("acr.data.swd_cache.selected_roles", return_value=dict(heldout="validation")),
+            ):
                 features, rows, _, _ = load_cache(cache, {})
                 self.assertEqual(rows[0]["feature"], 0)
                 self.assertIsNone(rows[0]["tokens"])
@@ -132,102 +114,6 @@ class SWDInventory(unittest.TestCase):
                 (cache / "index.json").write_text("[]")
                 with self.assertRaisesRegex(ValueError, "artifact changed"):
                     load_cache(cache, {})
-
-    def test_notebook_export_verifies_eight_stages_and_rejects_extra_inputs(self):
-        import ast
-        import json
-        import zipfile
-        from types import SimpleNamespace
-        from unittest.mock import patch
-        from acr.data.guitarset.cqt import digest
-        from acr.training.btc import finish, validate_complete
-        from acr.training.ted import complete
-
-        notebook = json.loads(Path("notebooks/baselines/b06_swd_fe.ipynb").read_text())
-        with tempfile.TemporaryDirectory() as directory:
-            working = Path(directory)
-            experiment = working / "run"
-            experiment.mkdir()
-
-            def cache_path(family, smoke):
-                return working / (family + str(smoke))
-
-            calls = []
-
-            def verify(folder, expected, kind):
-                calls.append((folder, kind))
-                return (validate_complete if folder.parent.name == "btc" else complete)(
-                    folder, expected, kind
-                )
-
-            scope = dict(
-                Path=Path,
-                json=json,
-                experiment=experiment,
-                RUN_TAG="run",
-                configs=dict(btc={}, ted={}),
-                cache_path=cache_path,
-                config_paths={f: Path(f"configs/baselines/{f}-swd.json") for f in ("btc", "ted")},
-                load_cache=lambda *a, **k: None,
-                digest=digest,
-                btc=SimpleNamespace(identity=lambda *a: {}, validate_complete=verify),
-                ted=SimpleNamespace(identity=lambda *a: {}, complete=verify),
-            )
-
-            class LocalArchive(ast.NodeTransformer):
-                def visit_Constant(self, node):
-                    if node.value == "/kaggle/working":
-                        node.value = str(working)
-                    return node
-
-            source = compile(
-                ast.fix_missing_locations(
-                    LocalArchive().visit(ast.parse("".join(notebook["cells"][-1]["source"])))
-                ),
-                "swd-export",
-                "exec",
-            )
-            with patch("zipfile.ZipFile") as archive:
-                with self.assertRaises(FileNotFoundError):
-                    exec(source, scope)
-                archive.assert_not_called()
-            for family in ("btc", "ted"):
-                for smoke in (True, False):
-                    cache = cache_path(family, smoke)
-                    cache.mkdir()
-                    for name in ("metadata.json", "references.json", "index.json"):
-                        (cache / name).write_text("{}")
-                    profile, training = (
-                        ("smoke-profile", "smoke") if smoke else ("profile", "screening")
-                    )
-                    p, t = experiment / family / profile, experiment / family / training
-                    p.mkdir(parents=True)
-                    t.mkdir()
-                    (p / "profile.json").write_text("{}")
-                    finish(p, dict(identity={}, kind="profile"))
-                    (t / "metrics.json").write_text(
-                        json.dumps(dict(profile_manifest_sha256=digest(p / "run.json")))
-                    )
-                    if family == "btc":
-                        (t / "prediction.npz").write_bytes(b"model outputs")
-                    finish(
-                        t,
-                        dict(
-                            identity={},
-                            kind="training" if family == "btc" else "train",
-                            profile_sha256=digest(p / "profile.json"),
-                        ),
-                    )
-            exec(source, scope)
-            self.assertEqual(len(calls), 8)
-            with zipfile.ZipFile(working / "run-results.zip") as archive:
-                self.assertIsNone(archive.testzip())
-                self.assertFalse(any(n.endswith((".wav", ".npy")) for n in archive.namelist()))
-            (experiment / "inputs/extra.json").write_text("{}")
-            with patch("zipfile.ZipFile") as archive:
-                with self.assertRaisesRegex(ValueError, "input metadata inventory"):
-                    exec(source, scope)
-                archive.assert_not_called()
 
     def test_absolute_bass_conversion_preserves_extended_degrees(self):
         self.assertEqual(normalize_symbol("B:dim7/C"), "B:dim7/b2")

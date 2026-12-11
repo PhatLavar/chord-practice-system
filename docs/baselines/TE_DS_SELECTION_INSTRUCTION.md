@@ -38,7 +38,7 @@ Import [b10_ted_checkpoint_selection.ipynb](../../notebooks/baselines/b10_ted_ch
 
 The ZIP includes four sealed stages (CPU profile/train, full profile/train), checkpoint states, histories, every observation timeline, endpoint metrics and data/config/split snapshots. Audio, input features and external author source are excluded. Completed identical stages can be verified/reused; changed or interrupted stages require a fresh `RUN_TAG`. There is no partial optimizer resume. Old notebooks remain historical conditions and need not be rerun.
 
-The [selection module](../../src/acr/experiments/baselines/ted_selection.py) reuses the [B2 training loop](../../src/acr/experiments/baselines/mixture.py), input adapter, optimizer, scorer and protected observation context. Its optional hook is restricted to E/mixture and leaves the default B2 behavior intact.
+The [selection module](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/experiments/baselines/ted_selection.py) reuses the [B2 training loop](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/experiments/baselines/mixture.py), input adapter, optimizer, scorer and protected observation context. Its optional hook is restricted to E/mixture and leaves the default B2 behavior intact.
 
 ## Local proof and pending work
 
@@ -50,7 +50,7 @@ At protocol declaration, the full CUDA trajectory, recognition-selected E result
 
 ## Verified GPU result — 5 December 2026
 
-The returned `b3-ted-selection-seed20261119-results.zip` executes revision b63f96a, seed 20261119, on a Tesla T4. The independent [verification tool](../../tools/verify_ted_selection.py) checks CRC, all 1,746 exported hashes and exact inventories, four sealed profile/train stages, 73 source files against the recorded Git revision, six checkpoint state hashes, frozen configs/splits/cache manifests, profile initialization links, and all 18 full / two smoke observations. It reconstructs every source draw, token exposure, LR step and earliest strict-best decision. All 1,564 LAB timelines round-trip from tokens and are independently rescored, including per-quality/per-song metrics, segmentation and full 100/66 audio-crop coverage. [Machine audit and observation history](../../reports/baselines/ted-selection/result-verification.json)
+The returned `b3-ted-selection-seed20261119-results.zip` executes revision b63f96a, seed 20261119, on a Tesla T4. The independent [verification tool](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/verify_ted_selection.py) checks CRC, all 1,746 exported hashes and exact inventories, four sealed profile/train stages, 73 source files against the recorded Git revision, six checkpoint state hashes, frozen configs/splits/cache manifests, profile initialization links, and all 18 full / two smoke observations. It reconstructs every source draw, token exposure, LR step and earliest strict-best decision. All 1,564 LAB timelines round-trip from tokens and are independently rescored, including per-quality/per-song metrics, segmentation and full 100/66 audio-crop coverage. [Machine audit and observation history](../../reports/baselines/ted-selection/result-verification.json)
 
 | Endpoint | Update | GuitarSet Tetrads | SWD Tetrads | Equal-corpus mean |
 |---|---:|---:|---:|---:|

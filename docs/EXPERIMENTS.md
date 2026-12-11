@@ -1,0 +1,43 @@
+# Experiment registry
+
+One row per experiment identity. Code for closed experiments was removed from `main` on
+2026-12-11 and is preserved at tag `legacy/pre-refactor-2026-12-11`; every notebook pins the
+tag it must run at (`REVISION` in its setup cell). Live experiments are packages
+`src/acr/experiments/<id>/`, run from the repository root as `python -m acr.experiments.<id>.<cmd>`.
+Layout, naming, the rule for adding an experiment and how to reproduce a retired one from its
+tag: [project structure](architecture/PROJECT_STRUCTURE.md). Notebook pinning: [notebooks/README.md](../notebooks/README.md).
+
+Status words follow the project rules: proposed, implemented, locally checked, user running,
+received, verified, deferred.
+
+| ID | Protocol | Status | Config | Notebook | Document | Report | Code tag | Original revision |
+|---|---|---|---|---|---|---|---|---|
+| `b13` | `b5-three-corpus-nnls1-v1` | verified, closed | [billboard-mixture.json](../configs/baselines/billboard-mixture.json) | [b13](../notebooks/baselines/b13_billboard_chroma_fe.ipynb) | [instruction](baselines/BILLBOARD_MIXTURE_INSTRUCTION.md) | [billboard-mixture](../reports/baselines/billboard-mixture) | `legacy/pre-refactor-2026-12-11` | `d46707d` (verified run) |
+| `b21` | `b21-boundary-segmental-chroma-v1` | verified; development screen failed, closed | [e-segmental.json](../configs/baselines/e-segmental.json) | [b21](../notebooks/baselines/b21_e_segmental.ipynb) | [E segmental](baselines/E_SEGMENTAL.md) | [e-segmental](../reports/baselines/e-segmental) | `legacy/pre-refactor-2026-12-11` | `ae0c8db` (verified run) |
+| `s1` | `s1-frozen-frame-event-hard-transfer-v1` | verified; FE improvement screen failed, closed | [s1-hard-transfer.json](../configs/student/s1-hard-transfer.json) | [s01](../notebooks/student/s01_hard_transfer.ipynb) | [S1](student/S1_INSTRUCTION.md) | [s1-hard-transfer](../reports/student/s1-hard-transfer) | `legacy/pre-refactor-2026-12-11` | `421d83d` (verified run) |
+| `step0` | `step0-f-hmm-control-v1` | verified (CPU, no Kaggle step) | [step0-f-hmm-control.json](../configs/baselines/step0-f-hmm-control.json) | none (CPU only) | [Step 0](baselines/STEP0_F_HMM_CONTROL.md) | [step0-f-hmm-control](../reports/baselines/step0-f-hmm-control) | `exp/step0-f-hmm-control-v1`; live as `acr.experiments.step0` | `9b62336` (verified run) |
+| `s2a` | `s2a-segment-structured-pseudo-labels-v1` | implemented, locally checked; Kaggle run pending | [s2a-pseudo-labels.json](../configs/student/s2a-pseudo-labels.json) | [s02a](../notebooks/student/s02a_pseudo_labels.ipynb) | [S2a](student/S2A_INSTRUCTION.md) | [s2a-pseudo-labels](../reports/student/s2a-pseudo-labels) | `exp/s2a-pseudo-labels-v1`; live as `acr.experiments.s2a` | `3208916` (tag commit; no run yet) |
+| `t01` | `t01-frozen-teacher-baseline` | protocol locked by PhatLavar 2026-12-11; next for implementation, not implemented | not yet created | none (CPU only) | not yet written | not yet created | none yet | none |
+
+## Live commands
+
+| ID | Command | Purpose |
+|---|---|---|
+| `step0` | `python -m acr.experiments.step0.run --output <fresh folder>` | Re-run the Step 0 analysis (CPU) |
+| `s2a` | `python -m acr.experiments.s2a.targets --stage generate\|package ...` | Build or package the train-only pseudo-label bank |
+| `s2a` | `python -m acr.experiments.s2a.run --stage profile\|train\|hmm ...` | One isolated S2a stage; the notebook runs these at its pinned tag |
+
+The S2a notebook runs `python -m acr.experiments.s2a` at tag `exp/s2a-pseudo-labels-v1`, where
+S2a was still a single module. Banks and results produced there validate only at that tag.
+
+## Shared library used by live experiments
+
+| Package | Role |
+|---|---|
+| `acr.common` | JSON IO, hashing, safe archives |
+| `acr.data` | Billboard/GuitarSet/SWD caches and loaders (recipe files are hash-pinned in cache identities and must stay byte-identical) |
+| `acr.decoding` | Viterbi with a change penalty, Gaussian smoothing |
+| `acr.teachers.frame` | Frozen F teacher: restore, predict, decode |
+| `acr.evaluation` | `metrics` (mir_eval timelines, boundaries, segmentation), `quality`, `agreement`, `btc`, `student` |
+| `acr.training` | BTC student loop, S1/S2a objectives, `loop` (sampling, schedule, observation) |
+| `acr.verification` | Archive integrity, identity pins, paired-bootstrap intervals for verifiers |

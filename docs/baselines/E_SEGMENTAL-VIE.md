@@ -76,7 +76,7 @@ Preflight full cache/targets cũng qua, không update model: eligible train crop
 
 ## Kết quả GPU đã kiểm chứng — 09/12/2026
 
-Hai ZIP đều qua [audit](../../reports/baselines/e-segmental/result-verification.json) bằng [verify_segmental.py](../../tools/verify_segmental.py). Revision train `ae0c8dbb591e932069913b13760a306362e499ff`, seed20261119. Ba nhánh đều hoàn tất1.800 updates, mỗi nhánh18 lần selection operational; không phải chạy dở hay early stopping.
+Hai ZIP đều qua [audit](../../reports/baselines/e-segmental/result-verification.json) bằng [verify_segmental.py](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/verify_segmental.py). Revision train `ae0c8dbb591e932069913b13760a306362e499ff`, seed20261119. Ba nhánh đều hoàn tất1.800 updates, mỗi nhánh18 lần selection operational; không phải chạy dở hay early stopping.
 
 **Tetrads theo thời lượng (%) tại checkpoint được chọn**, so với annotation gốc:
 

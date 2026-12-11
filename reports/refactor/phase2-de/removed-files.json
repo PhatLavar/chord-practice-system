@@ -1,0 +1,706 @@
+{
+  "date": "2026-12-11",
+  "task": "Refactor Phase 2 step 2d: retire closed-experiment code from main",
+  "legacy_tag": "legacy/pre-refactor-2026-12-11",
+  "legacy_commit": "8764dd152db1b1d6ed77ad8047e31f3932c1290f",
+  "base_revision": "1cc124a60b79aeb631844e18274f62cf13063506",
+  "hash_note": "legacy_blob is the git blob id at the legacy tag (LF, as stored); legacy_sha256 is sha256 of those stored bytes; base_blob is the blob at the refactor base revision.",
+  "count": 115,
+  "removed": [
+    {
+      "path": "src/acr/data/augmentation.py",
+      "legacy_blob": "5e32130c1bc53621652944db259a37f5b8c8e6f2",
+      "legacy_sha256": "38202ed48e1ad874129c8cc8bfa37b9d25aed903038e2a95cb04ea1776faf746",
+      "base_blob": "5e32130c1bc53621652944db259a37f5b8c8e6f2"
+    },
+    {
+      "path": "src/acr/data/billboard/prepare.py",
+      "legacy_blob": "466048cb301b737856e37b2f288c76366105d24b",
+      "legacy_sha256": "49f7cea25ffb75a9b6a192206bd5409ac1c6f96fcaa9faee4549bba80caf10ec",
+      "base_blob": "466048cb301b737856e37b2f288c76366105d24b"
+    },
+    {
+      "path": "src/acr/data/event_target_policy.py",
+      "legacy_blob": "473bfdbf9f441ca658ac659b8bf6a20f08bc4229",
+      "legacy_sha256": "f3a5b4e99d71b283a7d8b170f987705684d704f7dd39dfc4aeec57a5b2236d68",
+      "base_blob": "473bfdbf9f441ca658ac659b8bf6a20f08bc4229"
+    },
+    {
+      "path": "src/acr/data/events.py",
+      "legacy_blob": "93673491b5e956f0f7e5dc0c0baffddd5d5b2091",
+      "legacy_sha256": "d53819d21a5657a14b4bb1f505d129230327f067c40038a471048c55f395deb5",
+      "base_blob": "93673491b5e956f0f7e5dc0c0baffddd5d5b2091"
+    },
+    {
+      "path": "src/acr/data/jaah.py",
+      "legacy_blob": "ed3a9bf923d95a755bc1f43d1b0f57fa79fcebba",
+      "legacy_sha256": "c2dbe8ed9c931ff57d1e581e101c7c69fe70c5f9700a2252af8165047bd49812",
+      "base_blob": "a452112a321cfcae5a8a2fa8e3672dc03daa4c13"
+    },
+    {
+      "path": "src/acr/data/segmental.py",
+      "legacy_blob": "338ec0bd8a6539bcadc2845907c1c1e5e74571dc",
+      "legacy_sha256": "384005b78e24c5340e1fd9182157df4c3354d3c375500c0f36cfde8f931e0a75",
+      "base_blob": "338ec0bd8a6539bcadc2845907c1c1e5e74571dc"
+    },
+    {
+      "path": "src/acr/data/teacher_recipes.py",
+      "legacy_blob": "8fa26f77cd2126960310319f508d0b3c15f5197e",
+      "legacy_sha256": "5408e177007e9050b50e7182e3db06921f4a0362c039f1f9c199046a5f0efaa9",
+      "base_blob": "8fa26f77cd2126960310319f508d0b3c15f5197e"
+    },
+    {
+      "path": "src/acr/evaluation/confidence.py",
+      "legacy_blob": "fd64decd3d33ded181938a96a722b3666605c91e",
+      "legacy_sha256": "77aca92e16c0d38ee49c7c2c676b651f04ea0cd4bd27dd5d20b2d6f57c860fe2",
+      "base_blob": "4f2dd55a6bb69f92de7831cf102b76539afca1bc"
+    },
+    {
+      "path": "src/acr/evaluation/exposure.py",
+      "legacy_blob": "08cdac3a2d910d05e5adf619585d53eaae9327a7",
+      "legacy_sha256": "421d76c1dbc8b69d5a9c048b49a77cf09dba72d777fc9b04480fa334f855da56",
+      "base_blob": "08cdac3a2d910d05e5adf619585d53eaae9327a7"
+    },
+    {
+      "path": "src/acr/evaluation/frame.py",
+      "legacy_blob": "68966a0c796f85a96013e6018b681c6aeb379f5b",
+      "legacy_sha256": "bed80f0e6d9cf95574d0d1d5bb761572119fbbef05adfee63e248396d5c3ab58",
+      "base_blob": "68966a0c796f85a96013e6018b681c6aeb379f5b"
+    },
+    {
+      "path": "src/acr/evaluation/guitarset.py",
+      "legacy_blob": "15cdd005061fda9509e71e3b58e4cc86a0e6f880",
+      "legacy_sha256": "197c121ed229b44bbb0e6094a96b24d38fdb88b29b61059104e7bb7c0b0f8e72",
+      "base_blob": "4a265f82b0f5a525d3f7087d4a31d69133525c24"
+    },
+    {
+      "path": "src/acr/evaluation/hmm.py",
+      "legacy_blob": "482049e604b933998b0b996ce344a3a17bf0ffb9",
+      "legacy_sha256": "31c9245ee14d6a799003331cd7c03ff220f3a29cfc7ed529d2fa728dfdb8a302",
+      "base_blob": "29ed53523f87c978d1890978dc7b2e4e4a4c686d"
+    },
+    {
+      "path": "src/acr/evaluation/intervals.py",
+      "legacy_blob": "6577e7a9c80293599452389e99ad13072776f40d",
+      "legacy_sha256": "332735d7409577ec18dda8336a19ea73232563ddaf6982193acff88e8150f66a",
+      "base_blob": "3ed6d664d7b653564a88bf35902291d1c30421a4"
+    },
+    {
+      "path": "src/acr/evaluation/segmental.py",
+      "legacy_blob": "f16d3490d0911336ca96a16032773ec65ad0d99d",
+      "legacy_sha256": "00ee230f3e6286955ff6ac78c95c1668154a57a1a2ed7fb59f19ea2bd784696a",
+      "base_blob": "f16d3490d0911336ca96a16032773ec65ad0d99d"
+    },
+    {
+      "path": "src/acr/evaluation/selector.py",
+      "legacy_blob": "ff565fdf89ff1745843f7d4ff2518be7178f8cd0",
+      "legacy_sha256": "65832987bf2397561d822f6b46de99b60d260f22e7e432f5ae4a3a07eca53ed6",
+      "base_blob": "ff565fdf89ff1745843f7d4ff2518be7178f8cd0"
+    },
+    {
+      "path": "src/acr/evaluation/ted.py",
+      "legacy_blob": "fc14705e33a743a7330bb9f21b178904b483065c",
+      "legacy_sha256": "fe67b7b2895869740091a982ca76ed1fc324062f1de76eb48b05261049b8de12",
+      "base_blob": "7a19bd21fee26ae1dabcdb64b5df3fc0c5832acb"
+    },
+    {
+      "path": "src/acr/evaluation/ted_unknown.py",
+      "legacy_blob": "8f19d34deaab7719e388ae6e4e792ccc9d88b256",
+      "legacy_sha256": "27faa2d42223e8956e930e05c9e22253ea40287e6fdc3210d909951523f5a56c",
+      "base_blob": "8f19d34deaab7719e388ae6e4e792ccc9d88b256"
+    },
+    {
+      "path": "src/acr/evaluation/training_fit.py",
+      "legacy_blob": "a164f557e4646a78785212e7bae72be5a575ae8a",
+      "legacy_sha256": "e7157517f679d44a0932b8c97b69d6b5513cf3c30f269ff8c51c26ec82a1d420",
+      "base_blob": "a164f557e4646a78785212e7bae72be5a575ae8a"
+    },
+    {
+      "path": "src/acr/experiments/baselines/__init__.py",
+      "legacy_blob": "7bec4d57722c7d4742ee9e0b2466110321997bac",
+      "legacy_sha256": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+      "base_blob": "7bec4d57722c7d4742ee9e0b2466110321997bac"
+    },
+    {
+      "path": "src/acr/experiments/baselines/billboard.py",
+      "legacy_blob": "e1ae2b40a9f84790d1b64f8658792ed11388a492",
+      "legacy_sha256": "c6ba2487fb9bca1afb9d9c3f74c75113345ac5845d307c3178f5dbdaf127811e",
+      "base_blob": "e1ae2b40a9f84790d1b64f8658792ed11388a492"
+    },
+    {
+      "path": "src/acr/experiments/baselines/btc_check.py",
+      "legacy_blob": "9f837e10ad7f2ac5a1ba074673e94bc0cf057367",
+      "legacy_sha256": "c807afe89a73b5f7bbf151a5190b770c617b29374d0b2bac21479a0fbc6a1b3b",
+      "base_blob": "9f837e10ad7f2ac5a1ba074673e94bc0cf057367"
+    },
+    {
+      "path": "src/acr/experiments/baselines/btc_repeat.py",
+      "legacy_blob": "d0eae09af0da909d870b4ee0d90852f0794273f2",
+      "legacy_sha256": "05bd29f0c7ae8e41b3bb307c8536777ae8ad52aa5597593e2791afe04b71b2e5",
+      "base_blob": "d0eae09af0da909d870b4ee0d90852f0794273f2"
+    },
+    {
+      "path": "src/acr/experiments/baselines/encoder_warmup.py",
+      "legacy_blob": "2854a5bd365eaf6f3cc676198b175522d6a70c14",
+      "legacy_sha256": "c1c588713b6c66f42c0794a3ce7a9538a70464a4972e51eda59e2c42449a009f",
+      "base_blob": "2854a5bd365eaf6f3cc676198b175522d6a70c14"
+    },
+    {
+      "path": "src/acr/experiments/baselines/frontends.py",
+      "legacy_blob": "c6f7926b4b81ed8a4f15111c526363cd26c7ae45",
+      "legacy_sha256": "9cdc1608edbaf31970b2d4c27526bce13a968a9b5a7397596db3c994c978d5b8",
+      "base_blob": "c6f7926b4b81ed8a4f15111c526363cd26c7ae45"
+    },
+    {
+      "path": "src/acr/experiments/baselines/mixture.py",
+      "legacy_blob": "3517014fd595e9e5b46a5971df52ee28bb4e9660",
+      "legacy_sha256": "afac78d1018ff11925eadbaa8a999c0b81abe134662dd8289979d395396e56ce",
+      "base_blob": "3517014fd595e9e5b46a5971df52ee28bb4e9660",
+      "pieces_kept": "learning_rate, SourceSampler, observation, complete -> src/acr/training/loop.py"
+    },
+    {
+      "path": "src/acr/experiments/baselines/recipes.py",
+      "legacy_blob": "a10fb6dc8ef5262dd70d5bb54f144c2c046150c9",
+      "legacy_sha256": "79182f35ca2bf51692ed01f608ed9de720982e4a13d4fc9e66c79e918e8faf76",
+      "base_blob": "a10fb6dc8ef5262dd70d5bb54f144c2c046150c9"
+    },
+    {
+      "path": "src/acr/experiments/baselines/segmental.py",
+      "legacy_blob": "3ea2cde08bf06f0257825156dd18b807521af11a",
+      "legacy_sha256": "8ad07afbb2cae5a0e23487aebc8047fd5147f270616f98841ac6b353072bff56",
+      "base_blob": "3ea2cde08bf06f0257825156dd18b807521af11a"
+    },
+    {
+      "path": "src/acr/experiments/baselines/source_loss.py",
+      "legacy_blob": "95160c3ecfb418b31a538fbc8bd69d0a37585f52",
+      "legacy_sha256": "fba2d460784e2b81fe79a5e1de05d5478a2d6d1865ec63e37c46e33753082755",
+      "base_blob": "95160c3ecfb418b31a538fbc8bd69d0a37585f52"
+    },
+    {
+      "path": "src/acr/experiments/baselines/target_policy.py",
+      "legacy_blob": "6d79d52cda524c98805c01976a08ed48011f9647",
+      "legacy_sha256": "ebcb111d673fc7b25d12ef0a4d0efdefd4a14edf2a5aee63a7b639b8e721cf45",
+      "base_blob": "6d79d52cda524c98805c01976a08ed48011f9647"
+    },
+    {
+      "path": "src/acr/experiments/baselines/ted_admission.py",
+      "legacy_blob": "bdb31bbe7d4eb9c27a127425388333af6383c027",
+      "legacy_sha256": "f5317249dcea9b8da9d5d41b761cfe73c029c54951da52bab1997eaf51479996",
+      "base_blob": "bdb31bbe7d4eb9c27a127425388333af6383c027"
+    },
+    {
+      "path": "src/acr/experiments/baselines/ted_check.py",
+      "legacy_blob": "d5b250e784ab85831a73a1ff2939c7a88b68f617",
+      "legacy_sha256": "745b8bb276c160abaffb8128f4fe06b288169b920e73ac2f07dad2810a245c9c",
+      "base_blob": "d5b250e784ab85831a73a1ff2939c7a88b68f617"
+    },
+    {
+      "path": "src/acr/experiments/baselines/ted_fit.py",
+      "legacy_blob": "0d5ea2efba7074a90d09e760c5f19fa6d0d673cc",
+      "legacy_sha256": "83f1346e489625ce6116e0f627be8e5d274c4ba0d1e178ee91c9ce781c24e097",
+      "base_blob": "0d5ea2efba7074a90d09e760c5f19fa6d0d673cc"
+    },
+    {
+      "path": "src/acr/experiments/baselines/ted_lr.py",
+      "legacy_blob": "fcdcc8955de1052adef1e83dc6a643d9ea841c64",
+      "legacy_sha256": "3171b88bad00c5a9f2c351f610a486be1f266d52789d4f064e7533176aff2808",
+      "base_blob": "fcdcc8955de1052adef1e83dc6a643d9ea841c64"
+    },
+    {
+      "path": "src/acr/experiments/baselines/ted_selection.py",
+      "legacy_blob": "02ac8ac96087cfac214c46f8fd45e44fbac48983",
+      "legacy_sha256": "20a7ac01e98d62cdf9f5caf30c91ef8125f0d614737a7ddb8bfd410f3a31cca8",
+      "base_blob": "02ac8ac96087cfac214c46f8fd45e44fbac48983"
+    },
+    {
+      "path": "src/acr/experiments/baselines/transfer.py",
+      "legacy_blob": "dd378e62183291df7dfb7246ccd2ef94c831f60f",
+      "legacy_sha256": "50fbba68ca1686c81f265fc009bc7363e1b83b47308a1996f858ca17903b660d",
+      "base_blob": "dd378e62183291df7dfb7246ccd2ef94c831f60f"
+    },
+    {
+      "path": "src/acr/experiments/billboard/__init__.py",
+      "legacy_blob": "7bec4d57722c7d4742ee9e0b2466110321997bac",
+      "legacy_sha256": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+      "base_blob": "7bec4d57722c7d4742ee9e0b2466110321997bac"
+    },
+    {
+      "path": "src/acr/experiments/billboard/mixtures.py",
+      "legacy_blob": "19547288a5fce6528632cc2a87655f1e72f8ed4e",
+      "legacy_sha256": "4722ad4e7cf7c862a14f22e656166cb20b9562af774545045b761e3ad9603ee2",
+      "base_blob": "19547288a5fce6528632cc2a87655f1e72f8ed4e"
+    },
+    {
+      "path": "src/acr/experiments/billboard/reference.py",
+      "legacy_blob": "2d512a25048e44b7730507baed6f223408a5a469",
+      "legacy_sha256": "ea98a14147c50ee5fa59265b59ae9b203ab9beb1961920e913ff355e8930aa49",
+      "base_blob": "2d512a25048e44b7730507baed6f223408a5a469"
+    },
+    {
+      "path": "src/acr/experiments/billboard/repeat_event.py",
+      "legacy_blob": "d8c4434346bbf6a3f5ee1d784712802fda4c33cc",
+      "legacy_sha256": "17103f51a84c79c6ba59ef19fb661cac67bd61dbb39a5dc1972ddec38b8d8926",
+      "base_blob": "d8c4434346bbf6a3f5ee1d784712802fda4c33cc"
+    },
+    {
+      "path": "src/acr/experiments/billboard/repeat_frame.py",
+      "legacy_blob": "797c86ee729edffcdac36cf317f291417669e972",
+      "legacy_sha256": "b0e985e8ec6a285d45b0e41f45704ad15a6c5f16254906c827fe7c6371b436f7",
+      "base_blob": "797c86ee729edffcdac36cf317f291417669e972"
+    },
+    {
+      "path": "src/acr/experiments/guitarset/__init__.py",
+      "legacy_blob": "7bec4d57722c7d4742ee9e0b2466110321997bac",
+      "legacy_sha256": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+      "base_blob": "7bec4d57722c7d4742ee9e0b2466110321997bac"
+    },
+    {
+      "path": "src/acr/experiments/guitarset/memorization.py",
+      "legacy_blob": "ddbf5ded95f6244343b3bedb54617e2c96f5cefe",
+      "legacy_sha256": "645744d6d4a65bbfda28db042bb699ddfdb9c901b876f625df3601ec8b6881fc",
+      "base_blob": "ddbf5ded95f6244343b3bedb54617e2c96f5cefe"
+    },
+    {
+      "path": "src/acr/experiments/guitarset/repeat.py",
+      "legacy_blob": "f117effa40ad0e9fb82d63e1fa8574abb72a2be4",
+      "legacy_sha256": "54db4f3f59dfbca9838c48042341b814efd6b19436dfdb0742904f812f42a9b9",
+      "base_blob": "f117effa40ad0e9fb82d63e1fa8574abb72a2be4"
+    },
+    {
+      "path": "src/acr/experiments/jaah/__init__.py",
+      "legacy_blob": "7bec4d57722c7d4742ee9e0b2466110321997bac",
+      "legacy_sha256": "90aa05300dce29f77210b30d922cb5863f6b39ceb30a8252907f923becc057c5",
+      "base_blob": "7bec4d57722c7d4742ee9e0b2466110321997bac"
+    },
+    {
+      "path": "src/acr/experiments/jaah/event.py",
+      "legacy_blob": "973c7b14ec2fb074e8b3fbb49a5ebc1fdaa36c9c",
+      "legacy_sha256": "c8e89a663346e593a9c8a3dd2a69b8c6bc0241424eccc23faf5043ba547faac5",
+      "base_blob": "973c7b14ec2fb074e8b3fbb49a5ebc1fdaa36c9c"
+    },
+    {
+      "path": "src/acr/experiments/jaah/frame.py",
+      "legacy_blob": "dbd8307ad204eb930e87de821a0e7262935970ac",
+      "legacy_sha256": "7438d877e14b15fff065ab51c107ee32686cf8294bc77cabe26c380061cc16d5",
+      "base_blob": "dbd8307ad204eb930e87de821a0e7262935970ac"
+    },
+    {
+      "path": "src/acr/experiments/jaah/pairs.py",
+      "legacy_blob": "01014b862a84067a53ca93273e1a8d62815a4edc",
+      "legacy_sha256": "788e067d3fd274a779f47d2de582a5c7d49f952a2464c67395f8e078f2af1165",
+      "base_blob": "01014b862a84067a53ca93273e1a8d62815a4edc"
+    },
+    {
+      "path": "src/acr/experiments/pseudo_targets.py",
+      "legacy_blob": "0ae67dccca1f50ebf293c3ed9cc8cb80e2693de9",
+      "legacy_sha256": "5385ef183dc0af0ede61103a46661b07b8a1f825ff3bb7ace5b383ea0dcfc2a0",
+      "base_blob": "d076d1f3e9ef21e342209d12cdfd118b955fa964",
+      "moved_to": "src/acr/experiments/s2a/targets.py"
+    },
+    {
+      "path": "src/acr/experiments/s2a.py",
+      "legacy_blob": "16581ca107d6fb4ccca92cc8d1d488399d2da8d7",
+      "legacy_sha256": "77dfd82828b6b0dfd565c3d0b6190889ff5583c407f9ae32fc3360c577b1838d",
+      "base_blob": "62bbe9364fe5cfad769b0029118e86934c3c0b31",
+      "moved_to": "src/acr/experiments/s2a/run.py"
+    },
+    {
+      "path": "src/acr/experiments/student.py",
+      "legacy_blob": "b9537ae8c56a7eca863a8c2d929b33106d6ca61f",
+      "legacy_sha256": "63d17057f74422a07260914c3871a2a1026f82af94dc62a27134ca87cfbaf926",
+      "base_blob": "2b06a8dcecc92c98d30c327edc27517a4949204a"
+    },
+    {
+      "path": "src/acr/experiments/student_targets.py",
+      "legacy_blob": "5959876f654e26b0f1ce7da3630ffadf9c0b9b5e",
+      "legacy_sha256": "1ff6f5e23fce92c27b4ac23c289e9b6a859dc0679cc5f6267716ebebaafe87c5",
+      "base_blob": "b16a304269d66afd0a51c144dbf2c38afbdd4916"
+    },
+    {
+      "path": "src/acr/models/components.py",
+      "legacy_blob": "0e3454acd8548075177878c3269e80c66cf01711",
+      "legacy_sha256": "f6619891daf1d0da8779e091353575de658016a5ae222d0f0fbd1fdd655fb6c6",
+      "base_blob": "0e3454acd8548075177878c3269e80c66cf01711"
+    },
+    {
+      "path": "src/acr/models/segmental.py",
+      "legacy_blob": "5c88bb2608695014ab494c517acd11faa4abd28f",
+      "legacy_sha256": "8fca49a9cd000dc34a823c63fcae450bd51e54a69696b20a0695b0e84ac4da8f",
+      "base_blob": "5c88bb2608695014ab494c517acd11faa4abd28f"
+    },
+    {
+      "path": "src/acr/models/tcn.py",
+      "legacy_blob": "1e2309f4329a6483f710eaef2743e1a0e873e6c6",
+      "legacy_sha256": "5b7b019110f2fb6d25bb4d0b599537404f84da902e3fb35cf146f65ed59a89eb",
+      "base_blob": "1e2309f4329a6483f710eaef2743e1a0e873e6c6"
+    },
+    {
+      "path": "src/acr/models/transformer.py",
+      "legacy_blob": "5b879b27c6a7fdc6c8000f2834180b98e69fd0cf",
+      "legacy_sha256": "41f9e2db5bf169657cdbfd61ab34f69d7a2af18973193427b7d34c12bebfb991",
+      "base_blob": "5b879b27c6a7fdc6c8000f2834180b98e69fd0cf"
+    },
+    {
+      "path": "src/acr/training/event.py",
+      "legacy_blob": "817716058a2e39463e0eb3e03f94f9cb822b445c",
+      "legacy_sha256": "8cefb835959ec8192668b7738541977b915fc4cddf538a4a6576c5390ce83450",
+      "base_blob": "817716058a2e39463e0eb3e03f94f9cb822b445c"
+    },
+    {
+      "path": "src/acr/training/frame.py",
+      "legacy_blob": "a4d4f709609011e941102f1cb30fd746396b4dc9",
+      "legacy_sha256": "8a4cfe70d79bd73ff7cde45551a7164f294d0b13c832e2037ed1120003f1f441",
+      "base_blob": "a4d4f709609011e941102f1cb30fd746396b4dc9"
+    },
+    {
+      "path": "src/acr/training/guitarset.py",
+      "legacy_blob": "f9ba333f44854baf3ccd5b0093927a0a0ff64217",
+      "legacy_sha256": "9546c80df431122a7fed5d70eb9902187d639f2619bafe07deb2ac81c4b9e41d",
+      "base_blob": "f9ba333f44854baf3ccd5b0093927a0a0ff64217"
+    },
+    {
+      "path": "src/acr/training/ted.py",
+      "legacy_blob": "4ab5cb540d5252eeb1e108bf4f84bdae7344d159",
+      "legacy_sha256": "b0f4ff456c2400537ec13064833869adbdaae616151733b21383cacc23c89ef2",
+      "base_blob": "4ab5cb540d5252eeb1e108bf4f84bdae7344d159"
+    },
+    {
+      "path": "tests/test_btc_repeat.py",
+      "legacy_blob": "51ff162570301195a99ecd4dc812e55ad205272f",
+      "legacy_sha256": "8fc7b7a811c4374285ab42e8e6ad6521fcf16147782f3a156a1b0f4ce9397ca5",
+      "base_blob": "51ff162570301195a99ecd4dc812e55ad205272f"
+    },
+    {
+      "path": "tests/test_component_probe.py",
+      "legacy_blob": "16296bec6a08af9a51988cb94e50a77fd987c713",
+      "legacy_sha256": "cbedcdb654e183b3ab232acbd8c87d2691bb971c9acb602689dddc2266b12043",
+      "base_blob": "16296bec6a08af9a51988cb94e50a77fd987c713"
+    },
+    {
+      "path": "tests/test_confidence.py",
+      "legacy_blob": "f9431f9c7ab406e4b670e75fec93f577c03c3295",
+      "legacy_sha256": "9e6d2134778df1dddbdf36a19c51eb5c9e7129a7b14d7e846f9362e5ebccf62b",
+      "base_blob": "f9431f9c7ab406e4b670e75fec93f577c03c3295"
+    },
+    {
+      "path": "tests/test_e_mixtures.py",
+      "legacy_blob": "16efa66273105d5d663acd5ca77c0532490423c8",
+      "legacy_sha256": "bce8c9cfc8231e366faf0193c88dbc1043c52e8465bd3a5460b1210e782f8b0d",
+      "base_blob": "16efa66273105d5d663acd5ca77c0532490423c8"
+    },
+    {
+      "path": "tests/test_encoder_warmup.py",
+      "legacy_blob": "71777326f8ffc1ca3eeb1a9160661f0000c38b9c",
+      "legacy_sha256": "c0f4ff9e9a4ced7001c731b1c744c72bcefd617e4ff2f247b9f35c3e00146926",
+      "base_blob": "71777326f8ffc1ca3eeb1a9160661f0000c38b9c"
+    },
+    {
+      "path": "tests/test_event_target_policy.py",
+      "legacy_blob": "0ff9f46c5a5da276049b981110210c105fbd4dbe",
+      "legacy_sha256": "36c658eda510089a6ae93e7206783cb4a3621cbdba87a5b5b9412f7c6555680e",
+      "base_blob": "0ff9f46c5a5da276049b981110210c105fbd4dbe"
+    },
+    {
+      "path": "tests/test_jaah.py",
+      "legacy_blob": "cc511f1f2e89cdca4d8ac1b1303163c1b87178f1",
+      "legacy_sha256": "8a2b7d13c9ec44ce80928638acf215487ec29aa584f053414ee7297621ae74f9",
+      "base_blob": "cc511f1f2e89cdca4d8ac1b1303163c1b87178f1"
+    },
+    {
+      "path": "tests/test_jaah_pairs.py",
+      "legacy_blob": "cca8cb1a8b62248df3c71b98f70a15517f7b7f7d",
+      "legacy_sha256": "710a401a087a0f86c3b60a85b70d4c0b362d00c4eb9e4b608fe38a6c323ebe5a",
+      "base_blob": "cca8cb1a8b62248df3c71b98f70a15517f7b7f7d"
+    },
+    {
+      "path": "tests/test_p1.py",
+      "legacy_blob": "b04990742d6ed9ce0610d06b1186f4fbf6945027",
+      "legacy_sha256": "e8141054c7e7c471a133292c1347665054ff52173fa45ff78608ee1fab539f0c",
+      "base_blob": "b04990742d6ed9ce0610d06b1186f4fbf6945027"
+    },
+    {
+      "path": "tests/test_p2.py",
+      "legacy_blob": "86a9af9bb70f0aa4ff530a4450cf629fe8bac077",
+      "legacy_sha256": "cc3d440922fa0123d356e801aa9561d1cda14c0c874f130859b955760f78f72f",
+      "base_blob": "86a9af9bb70f0aa4ff530a4450cf629fe8bac077"
+    },
+    {
+      "path": "tests/test_repeat_e.py",
+      "legacy_blob": "300a6866c5f1cf2c4e09edd36c7c87bbd50c4f90",
+      "legacy_sha256": "94b64a5802a3dad0398d636161a54a9be2d9e427f3d0e59c70fa2aa19d82d416",
+      "base_blob": "300a6866c5f1cf2c4e09edd36c7c87bbd50c4f90"
+    },
+    {
+      "path": "tests/test_repeat_seeds.py",
+      "legacy_blob": "d124afab5fa9116e42376dc5b2c94b792a139417",
+      "legacy_sha256": "ac4756fa0b7a23b7df9ddaa1bd540ee93aff2e95b70a228b763c78f703104823",
+      "base_blob": "d124afab5fa9116e42376dc5b2c94b792a139417"
+    },
+    {
+      "path": "tests/test_segmental.py",
+      "legacy_blob": "7274de33939d28af8ddff4b7e839774436deef34",
+      "legacy_sha256": "85bb17a4ae5fe55c588f2ef956aea2aea3f8e1e13ffe364869cf7b463aad9ced",
+      "base_blob": "7274de33939d28af8ddff4b7e839774436deef34"
+    },
+    {
+      "path": "tests/test_selector.py",
+      "legacy_blob": "0a12af95f933a308429a5b80d20d24791286e05b",
+      "legacy_sha256": "814f064cf09c2749388e37d3eade1aded1cb474966c0190b44faaece41cceaa4",
+      "base_blob": "0a12af95f933a308429a5b80d20d24791286e05b"
+    },
+    {
+      "path": "tests/test_source_loss.py",
+      "legacy_blob": "21dfbac7aa0bc90549af3524a25c8b71b1a9675b",
+      "legacy_sha256": "d0504f9949fa9f8c977811058a12e74feb3cf6f78bc198bc69701ab075a0c094",
+      "base_blob": "21dfbac7aa0bc90549af3524a25c8b71b1a9675b"
+    },
+    {
+      "path": "tests/test_student_audit.py",
+      "legacy_blob": "d2dfd8a3dd405966986e9c0a248760e0aa9794bc",
+      "legacy_sha256": "b431dd75b6973289bfaad62bcb79971ca8d35ab69915187a1b027158089ae9fd",
+      "base_blob": "d2dfd8a3dd405966986e9c0a248760e0aa9794bc"
+    },
+    {
+      "path": "tests/test_teacher_recipes.py",
+      "legacy_blob": "8e264796aa02190ed1529422896fe37e85eea15e",
+      "legacy_sha256": "3bd2ded0cd41cc7fd78d84d2c90f6399d5cf6ff224702c9db484b72a711b1ec3",
+      "base_blob": "8e264796aa02190ed1529422896fe37e85eea15e"
+    },
+    {
+      "path": "tests/test_ted_budget.py",
+      "legacy_blob": "0d414e71a5c31774097caa2b9e60710b87a4e763",
+      "legacy_sha256": "40bdb4aa276ddf4ae9265a5e36d821e01a03b1370dc7d9323044d730dbc8ff8c",
+      "base_blob": "0d414e71a5c31774097caa2b9e60710b87a4e763"
+    },
+    {
+      "path": "tests/test_ted_fit.py",
+      "legacy_blob": "68680c821791d0aadf25155d93f2707e06d1fcf9",
+      "legacy_sha256": "0efcbb065074e0874982e69a9bb7f42fb03835e22ed0b41474f639984b10b4da",
+      "base_blob": "68680c821791d0aadf25155d93f2707e06d1fcf9"
+    },
+    {
+      "path": "tests/test_ted_lr.py",
+      "legacy_blob": "afc57b76ff70952f0f5a5ff71d88a06ab0c22fde",
+      "legacy_sha256": "ca40d2dab356392e791bf38c6b27a72639b485b30470d380a0f730a39c225c28",
+      "base_blob": "afc57b76ff70952f0f5a5ff71d88a06ab0c22fde"
+    },
+    {
+      "path": "tests/test_ted_selection.py",
+      "legacy_blob": "fe5eaa920b785d1672abc66648d187053d70c745",
+      "legacy_sha256": "582650ce5f71920acb8608cb1a2da3439186b6c28624ddc154ad8400b15e882c",
+      "base_blob": "fe5eaa920b785d1672abc66648d187053d70c745"
+    },
+    {
+      "path": "tests/test_ted_unknown.py",
+      "legacy_blob": "21d33741838bb7094cd8db77482a2e53410ac05b",
+      "legacy_sha256": "bed2219e6218827b1f91f9a42e0f2c88fd5676c2a8094ccd65ea303f067a9db1",
+      "base_blob": "21d33741838bb7094cd8db77482a2e53410ac05b"
+    },
+    {
+      "path": "tests/test_transfer.py",
+      "legacy_blob": "2755acf1530429436f106a529d70bd6e51be68e8",
+      "legacy_sha256": "d9fac2109d9599ad368db94e66eb5807b253f70106725c89f0581a15a0f35714",
+      "base_blob": "2755acf1530429436f106a529d70bd6e51be68e8"
+    },
+    {
+      "path": "tests/test_transformer.py",
+      "legacy_blob": "e5ee260c05dc5722229546955bcba2b8bc408cd6",
+      "legacy_sha256": "0b21c38d2c11bde7d7f8d48b4693b51557182706234673f3e08e6f8fe6d7e6a7",
+      "base_blob": "e5ee260c05dc5722229546955bcba2b8bc408cd6"
+    },
+    {
+      "path": "tools/analyze_billboard_exposure.py",
+      "legacy_blob": "01cdf0751b682daab40b4d5a3fcb47c8f5ddc417",
+      "legacy_sha256": "639e4ff0ea123fad786f0649e9d380d06931e8f7beff9cca93713e4e87aea715",
+      "base_blob": "01cdf0751b682daab40b4d5a3fcb47c8f5ddc417"
+    },
+    {
+      "path": "tools/analyze_billboard_teachers.py",
+      "legacy_blob": "3645f3f4780498cdf6b749695ab658a77f85c642",
+      "legacy_sha256": "30f843cf670fbd084837465c60e71f6965105a9aa50b035198847c7587308a52",
+      "base_blob": "af9f4271e8ad2b9849c7352d0c4f3f8caf19579a",
+      "pieces_kept": "quality_rows -> src/acr/evaluation/quality.py"
+    },
+    {
+      "path": "tools/analyze_eos_errors.py",
+      "legacy_blob": "69a20fd78a64006559103075efd8d6bfcf090dfb",
+      "legacy_sha256": "b859a06677281951c3bb7367d0ff50cfb98c7a214d7e9b28cb4f31725e01f732",
+      "base_blob": "7d6fe11412649a188409cc9adcd3681b23162035"
+    },
+    {
+      "path": "tools/analyze_f_hmm_control.py",
+      "legacy_blob": "7233e5f4fbc93d8c6a1670ca2418f5bd921fe552",
+      "legacy_sha256": "25f718c1ffec5932ebbd710a1922e3dac0a51e0a40123464727d762f1f77c185",
+      "base_blob": "91062d51167c9c4eca0e43173a74dfc766ea895a",
+      "moved_to": "src/acr/experiments/step0/run.py"
+    },
+    {
+      "path": "tools/audit_e_target_policy.py",
+      "legacy_blob": "f7acfcdfa5947fd92c07735d57d224072f975200",
+      "legacy_sha256": "2e451e151bc8af5522d258bf2b6bd44addf8ca0edb355c75a34d94253b79409a",
+      "base_blob": "f7acfcdfa5947fd92c07735d57d224072f975200"
+    },
+    {
+      "path": "tools/diagnose_billboard_ted.py",
+      "legacy_blob": "bf94ba14bd1c469a1e925f6e28f3c1445dd4f55f",
+      "legacy_sha256": "5e5ecae331003268637bd49fbe524ee949fe00ba85911ea24b83d6aaa7a21004",
+      "base_blob": "bf94ba14bd1c469a1e925f6e28f3c1445dd4f55f"
+    },
+    {
+      "path": "tools/plan_teacher_component_probe.py",
+      "legacy_blob": "45142981fe5c517897969e242a9318392175e187",
+      "legacy_sha256": "24c30e589fb6de00e12c7572fbf9bfc827d9e8b6e1be6b0305211bd7bf0e36b3",
+      "base_blob": "45142981fe5c517897969e242a9318392175e187"
+    },
+    {
+      "path": "tools/probe_billboard_recipe.py",
+      "legacy_blob": "2c26d2744a359b87f990ef72fac1c2b08cafe127",
+      "legacy_sha256": "ce1d177d3a3521acd938012fa64da39f8cad07386a1d32ba0813f9651746831d",
+      "base_blob": "2c26d2744a359b87f990ef72fac1c2b08cafe127"
+    },
+    {
+      "path": "tools/probe_components.py",
+      "legacy_blob": "c2ea4166e08a1e2f5ed0b22724e6fe7b4859ffd1",
+      "legacy_sha256": "a20eaeac04a34d3c448efdf5c9f0bb6d6fea6c65f107b87fc9a702dd7f936f6c",
+      "base_blob": "c2ea4166e08a1e2f5ed0b22724e6fe7b4859ffd1"
+    },
+    {
+      "path": "tools/probe_source_loss.py",
+      "legacy_blob": "4a7aa70c43f8e4b572e2a1bd4d6832a8778dd1c9",
+      "legacy_sha256": "7470322d27dc1a079a4cf0fcf5d9d47212a72f911d89fe4dacc5131799decf4e",
+      "base_blob": "4a7aa70c43f8e4b572e2a1bd4d6832a8778dd1c9"
+    },
+    {
+      "path": "tools/probe_target_policy.py",
+      "legacy_blob": "78f50260fdbe3bc26af57ead26adcb3fa30f51f5",
+      "legacy_sha256": "942e92cc805f5e19ab94a7b9794ce8f1c857b9db35ed4da3c392019dce3a54c5",
+      "base_blob": "78f50260fdbe3bc26af57ead26adcb3fa30f51f5"
+    },
+    {
+      "path": "tools/probe_target_policy_full.py",
+      "legacy_blob": "33e18d0c424a82a4c22754e38045562f8b230155",
+      "legacy_sha256": "b9eeb602be2ff2c49fc9919aede15b037098a02092c0352210dfbf229471c324",
+      "base_blob": "33e18d0c424a82a4c22754e38045562f8b230155"
+    },
+    {
+      "path": "tools/qualify_e_selector.py",
+      "legacy_blob": "ddea73b65b0e29f1673b08a42469158cc947284e",
+      "legacy_sha256": "6976546b2cc14076b2289399953ac1a08f26bdf2693378accc715924ba97e378",
+      "base_blob": "ddea73b65b0e29f1673b08a42469158cc947284e"
+    },
+    {
+      "path": "tools/replay_billboard_samples.py",
+      "legacy_blob": "03f05e1d843d68d3b74aab1b83a07a4386949466",
+      "legacy_sha256": "7f1f75579e54d53f3dafe4a76e192a2d6c830c4f5d42b5bec0db1bee6a66c054",
+      "base_blob": "03f05e1d843d68d3b74aab1b83a07a4386949466"
+    },
+    {
+      "path": "tools/replay_frontends.py",
+      "legacy_blob": "d93960c80c3d44810f95a894acae29f42bb86859",
+      "legacy_sha256": "80da1c4499c5aef5bb36f48163f38e43ed8d145c689d5a407f9611bf37dd3fdd",
+      "base_blob": "d93960c80c3d44810f95a894acae29f42bb86859"
+    },
+    {
+      "path": "tools/screen_eos.py",
+      "legacy_blob": "1b072e4bb596a28b585bf4f52b17b664f4c4b452",
+      "legacy_sha256": "14039e36b13219c2c7f71e21a7c08c11f1d73672ce67ca431333442541057915",
+      "base_blob": "1b072e4bb596a28b585bf4f52b17b664f4c4b452"
+    },
+    {
+      "path": "tools/summarize_frontend_repeats.py",
+      "legacy_blob": "88a5b60f5811930bf21a5b2554c8f04fef259b6b",
+      "legacy_sha256": "b1a7e6f3b8ac1d139efcff042646ad2d835925411361b8e758eb96a283816c8d",
+      "base_blob": "88a5b60f5811930bf21a5b2554c8f04fef259b6b"
+    },
+    {
+      "path": "tools/verify_agreement.py",
+      "legacy_blob": "8ba24ee246cab2dcd8579a66d56c558de6bfb16e",
+      "legacy_sha256": "3cfc82f9473903cd094ca407e6bd1265664c58c9dff71bb68ed7489a7eb59e26",
+      "base_blob": "8ba24ee246cab2dcd8579a66d56c558de6bfb16e"
+    },
+    {
+      "path": "tools/verify_billboard_mixture.py",
+      "legacy_blob": "ca6f85a18920644eeda7ac6b206a20f9603437c6",
+      "legacy_sha256": "8fc4ac41ef741c21a6fb623d06972a03c92e53f80c68ba5748372922096c54e2",
+      "base_blob": "ca6f85a18920644eeda7ac6b206a20f9603437c6"
+    },
+    {
+      "path": "tools/verify_billboard_teachers.py",
+      "legacy_blob": "9c49f69e1a0c250e9683d5ca222817939b8e91b5",
+      "legacy_sha256": "07517ecd4dcb93e506ccbd289243698ba3d3b5d5b56b0da378d1979659c39f4d",
+      "base_blob": "9c49f69e1a0c250e9683d5ca222817939b8e91b5"
+    },
+    {
+      "path": "tools/verify_component_probe.py",
+      "legacy_blob": "536f163bc7d8d5c86859ad320be6854e2291a7b4",
+      "legacy_sha256": "459cd06be49af4004f039fa46e9dca3b5b6a747ba06221518f6034e79087d35b",
+      "base_blob": "536f163bc7d8d5c86859ad320be6854e2291a7b4"
+    },
+    {
+      "path": "tools/verify_encoder_warmup.py",
+      "legacy_blob": "cf1b850e54751d672177b9925d2362bb5cecbec0",
+      "legacy_sha256": "813da1ee5320dcdbfb12f6dab98e87b0468980b9cd30eff83a26b93b366e8f30",
+      "base_blob": "cf1b850e54751d672177b9925d2362bb5cecbec0"
+    },
+    {
+      "path": "tools/verify_eos_screen.py",
+      "legacy_blob": "600926b727a08ecbe9b9b73e9956307b77c71325",
+      "legacy_sha256": "dbf20e60d1239245dbc2746e431051f04520e2a47149a51a0caac642bba5a475",
+      "base_blob": "600926b727a08ecbe9b9b73e9956307b77c71325"
+    },
+    {
+      "path": "tools/verify_frontends.py",
+      "legacy_blob": "4024f80f8d4d55c567abb2f4c1672dedd201d434",
+      "legacy_sha256": "518547661893c2e9e3383d44e6d9be9026487f1a00b6ab61bbf9c33938db68cc",
+      "base_blob": "5218ccf7d4aca3b370cc554c25686716942f4363"
+    },
+    {
+      "path": "tools/verify_mixture.py",
+      "legacy_blob": "0d1db21496631cd3917083dd9921310361f34a25",
+      "legacy_sha256": "bda5659e618a1f04c167127433786d079022ed28a69a795193b4fd8e04416bf2",
+      "base_blob": "4954f9baac3390f62ae13ceae95c7fe299ea8be4"
+    },
+    {
+      "path": "tools/verify_segmental.py",
+      "legacy_blob": "9922ca9f474540658e187fd618d3191ee116dc42",
+      "legacy_sha256": "6ee1cd2c069a6ca58bb988b712cc2d927572ced61a69ec0bc2b2664683826e05",
+      "base_blob": "9922ca9f474540658e187fd618d3191ee116dc42"
+    },
+    {
+      "path": "tools/verify_source_loss.py",
+      "legacy_blob": "95e697018dc56edb7c9112d4806949f5a80b78c3",
+      "legacy_sha256": "eef917b5302288281b88516c591c6b805746bc5be58d634cd62a57bf99e831c5",
+      "base_blob": "95e697018dc56edb7c9112d4806949f5a80b78c3"
+    },
+    {
+      "path": "tools/verify_student.py",
+      "legacy_blob": "de293ebde47c0227b22a5f3e655befb055b83390",
+      "legacy_sha256": "f6f667dc62907da6b87fe1537c8080b7511bf386933c7cb986d04c3a1a4d7cdb",
+      "base_blob": "de293ebde47c0227b22a5f3e655befb055b83390"
+    },
+    {
+      "path": "tools/verify_target_policy.py",
+      "legacy_blob": "7c3b036cde67502e48d423715db387829f980127",
+      "legacy_sha256": "19fb6b67698be8df05069919c1e67778e4f6361330eb97eae2e21640725c2e94",
+      "base_blob": "7c3b036cde67502e48d423715db387829f980127"
+    },
+    {
+      "path": "tools/verify_teacher_recipes.py",
+      "legacy_blob": "f2e36be8456c245e2c1ad42b43e3f5d3f6839a38",
+      "legacy_sha256": "ec2193b590a2c347d906f0c3e39cb7471a2a4849b2147ece9408aa943fcbf035",
+      "base_blob": "f2e36be8456c245e2c1ad42b43e3f5d3f6839a38"
+    },
+    {
+      "path": "tools/verify_ted_selection.py",
+      "legacy_blob": "2b21cd566440d75075762de35ae0a565aabcf975",
+      "legacy_sha256": "15b5c51cc836d2f038f70cbef3adba61011dc8002e7a7b310da11cdf7a0df011",
+      "base_blob": "2b21cd566440d75075762de35ae0a565aabcf975"
+    },
+    {
+      "path": "tools/verify_transfer.py",
+      "legacy_blob": "873a7003b24ed33feb536d583c6a16fd5293d0f9",
+      "legacy_sha256": "9a2ac7f6710d0b6bbae820452b217483f1f802d50428c35db9c0367c7f4cacc4",
+      "base_blob": "873a7003b24ed33feb536d583c6a16fd5293d0f9"
+    }
+  ]
+}

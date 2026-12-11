@@ -12,7 +12,7 @@ Giữ roster strict chung: 392/260 crop train và 98/64 crop development encode 
 
 ## Chọn mẫu trước inference
 
-[Planner chỉ đọc](../../tools/plan_teacher_component_probe.py) kiểm ZIP B16 với audit, dựng target strict chung và địa chỉ recording/crop/event. Khớp **corpus × quality × root pitch class × event đầu/sau**. Mỗi ô lấy tối đa hai event mỗi partition, tối đa một event mỗi recording trong ô, xếp SHA-256 của seed 20261119 và event ID. Lấy cùng số nhỏ hơn giữa train/development. Ô thiếu một phía ghi riêng, không fill/đổi nhãn/lấy lại để hợp kết quả. Không dùng dự đoán/độ đúng để chọn.
+[Planner chỉ đọc](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/plan_teacher_component_probe.py) kiểm ZIP B16 với audit, dựng target strict chung và địa chỉ recording/crop/event. Khớp **corpus × quality × root pitch class × event đầu/sau**. Mỗi ô lấy tối đa hai event mỗi partition, tối đa một event mỗi recording trong ô, xếp SHA-256 của seed 20261119 và event ID. Lấy cùng số nhỏ hơn giữa train/development. Ô thiếu một phía ghi riêng, không fill/đổi nhãn/lấy lại để hợp kết quả. Không dùng dự đoán/độ đúng để chọn.
 
 | Corpus | Ô khớp | Event mỗi bên train/dev | Crop train/dev | Recording train/dev |
 |---|---:|---:|---:|---:|

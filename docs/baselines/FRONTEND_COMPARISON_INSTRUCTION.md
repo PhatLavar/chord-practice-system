@@ -60,7 +60,7 @@ This is one seed on reused development validation. A promising tradeoff motivate
 ## Implementation
 
 - [Feature extraction/cache integrity](../../src/acr/data/nnls.py)
-- [Paired experiment and export](../../src/acr/experiments/baselines/frontends.py)
+- [Paired experiment and export](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/experiments/baselines/frontends.py)
 - [Prespecified config](../../configs/baselines/frontend-comparison.json)
 - [Regression and full-model checks](../../tests/test_frontends.py)
 
@@ -120,4 +120,4 @@ Before admitting Billboard, resolve extractor compatibility: this screen uses au
 
 Following user authorization, [b12 paired-seed confirmation](FRONTEND_REPEAT_INSTRUCTION.md) for seeds 20261120/20261121 has now been imported, audited and independently rescored. The three-seed analysis supports repeatable F recognition gains; E corpus-specific gains are inconsistent. The historical b11 notebook/config remain intact. The [SECD/isolated-guitar proposal](F_AUXILIARY_DATA_PLAN.md) remains documentation only, and the pre-presentation teacher snapshot remains historical. No extra training is started by this result review.
 
-Reproduce the archive audit with `python tools/verify_frontends.py`. Selected replay uses [replay_frontends.py](../../tools/replay_frontends.py): `prepare`, then `extract`, then `score`; it requires existing admitted raw audio/local CQT validation caches, pinned external E/NNLS sources, and Linux or the documented Ubuntu WSL toolchain. These commands verify existing models and contain no optimizer/training path.
+Reproduce the archive audit with `python tools/verify_frontends.py`. Selected replay uses [replay_frontends.py](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/replay_frontends.py): `prepare`, then `extract`, then `score`; it requires existing admitted raw audio/local CQT validation caches, pinned external E/NNLS sources, and Linux or the documented Ubuntu WSL toolchain. These commands verify existing models and contain no optimizer/training path.

@@ -29,6 +29,17 @@ class RepositoryLayout(unittest.TestCase):
         self.assertGreater(len(report["notebook_cli_modules"]), 10)
         self.assertGreater(report["local_documentation_links"], 30)
 
+    def test_tools_and_experiment_packages(self):
+        tools = sorted(p.name for p in (ROOT / "tools").glob("*.py"))
+        self.assertEqual(tools, ["verify_structure.py"])
+        experiments = ROOT / "src/acr/experiments"
+        self.assertEqual(sorted(p.name for p in experiments.glob("*.py")), ["__init__.py"])
+        for folder in sorted(p for p in experiments.iterdir() if p.is_dir()):
+            if folder.name == "__pycache__":
+                continue
+            self.assertTrue((folder / "__init__.py").is_file(), folder.name)
+            self.assertTrue((folder / "run.py").is_file(), folder.name)
+
     def test_data_and_models_do_not_import_training_modules(self):
         import ast
 

@@ -9,8 +9,8 @@
 | Mục | Đường dẫn |
 |---|---|
 | Config | [configs/baselines/step0-f-hmm-control.json](../../configs/baselines/step0-f-hmm-control.json) |
-| Viterbi, calibration, gate | [src/acr/evaluation/hmm.py](../../src/acr/evaluation/hmm.py) |
-| Điều phối | [tools/analyze_f_hmm_control.py](../../tools/analyze_f_hmm_control.py) |
+| Viterbi, calibration, gate | [src/acr/evaluation/hmm.py](../../src/acr/decoding/hmm.py) |
+| Điều phối | [tools/analyze_f_hmm_control.py](../../src/acr/experiments/step0/run.py) |
 | Tests | [tests/test_f_hmm_control.py](../../tests/test_f_hmm_control.py) |
 | Setup receipt | [setup-verification.json](../../reports/baselines/step0-f-hmm-control/setup-verification.json) |
 | Result receipt | [result-verification.json](../../reports/baselines/step0-f-hmm-control/result-verification.json) |

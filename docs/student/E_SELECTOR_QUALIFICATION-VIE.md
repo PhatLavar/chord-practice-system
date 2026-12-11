@@ -49,9 +49,9 @@ Qua → có cơ sở chạy pilot student chọn supervision giới hạn; cần
 
 ## Code và cách chạy
 
-- [Evaluation](../../src/acr/evaluation/selector.py): mask chỉ từ prediction, quota, tích phân interval, bootstrap và gate.
-- [Runner local](../../tools/qualify_e_selector.py): kiểm tra artifact frozen, phân tích toàn bộ cohort, không forward model.
-- [Tests đáp án biết trước](../../tests/test_selector.py): quota lẻ/0/toàn bộ, full chord, reference independence, trực tiếp giao interval, N/X/OOV, group bootstrap và gate cố định.
+- [Evaluation](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/evaluation/selector.py): mask chỉ từ prediction, quota, tích phân interval, bootstrap và gate.
+- [Runner local](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/qualify_e_selector.py): kiểm tra artifact frozen, phân tích toàn bộ cohort, không forward model.
+- [Tests đáp án biết trước](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tests/test_selector.py): quota lẻ/0/toàn bộ, full chord, reference independence, trực tiếp giao interval, N/X/OOV, group bootstrap và gate cố định.
 
 ```bash
 python -m unittest discover -s tests -p test_selector.py

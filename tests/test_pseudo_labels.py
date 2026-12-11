@@ -22,7 +22,7 @@ from acr.data import pseudo
 from acr.data.student import StudentWindows
 from acr.decoding import hmm
 from acr.decoding.smoothing import smooth_argmax
-from acr.experiments import pseudo_targets, s2a
+from acr.experiments.s2a import run as s2a, targets as pseudo_targets
 from acr.models.btc import project_to_btc
 from acr.training import pseudo as objective
 from acr.training import student as s1
@@ -86,7 +86,7 @@ class HiddenFeatureTests(unittest.TestCase):
     def test_feature_modules_do_not_reference_label_loaders(self):
         for path in (
             "src/acr/data/pseudo.py",
-            "src/acr/experiments/pseudo_targets.py",
+            "src/acr/experiments/s2a/targets.py",
             "src/acr/teachers/frame.py",
             "src/acr/decoding/smoothing.py",
         ):

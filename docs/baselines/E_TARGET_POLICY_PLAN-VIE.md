@@ -27,7 +27,7 @@ Khi triển khai thí nghiệm riêng sau này, giữ symbol gốc và dùng lu�
 
 Đây là **policy backoff của project**, chưa phải bản sao code tác giả hoặc decomposition bảy thành phần. Với một số chord chi tiết, nó thay đổi target mà ta yêu cầu model học; giảm X chưa đồng nghĩa nhãn đúng hơn.
 
-[Auditor chỉ đọc](../../tools/audit_e_target_policy.py) dùng reference/index control train/development của B14 đã kiểm chứng, kiểm tra hash loader, dựng lại strict target và tự kiểm các ví dụ/cú pháp lỗi. Không ghi cache và không đọc annotation player/test được bảo vệ. Bảng dưới tính trên thời lượng interval annotation, không gồm gap; đây chưa phải exposure crop hoặc accuracy model.
+[Auditor chỉ đọc](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/audit_e_target_policy.py) dùng reference/index control train/development của B14 đã kiểm chứng, kiểm tra hash loader, dựng lại strict target và tự kiểm các ví dụ/cú pháp lỗi. Không ghi cache và không đọc annotation player/test được bảo vệ. Bảng dưới tính trên thời lượng interval annotation, không gồm gap; đây chưa phải exposure crop hoặc accuracy model.
 
 | Corpus/partition | Strict X | Backoff X | Số giây X→known |
 |---|---:|---:|---:|
@@ -114,7 +114,7 @@ Chạy lại audit bằng `python tools/verify_target_policy.py` khi ZIP gốc �
 
 ## Probe checkpoint cố định với strict prefix chung — 8/12/2026
 
-[Probe CPU giới hạn](../../reports/baselines/e-augmentation/common-prefix-probe.json), chạy bằng [tool chỉ đọc](../../tools/probe_target_policy.py), load hai selected checkpoint đã audit và dựng feature audio cho 12 crop development hợp lệ chung mỗi corpus. Chọn trước inference: sáu crop ID đầu theo thứ tự chữ ở mỗi nhóm strict first-root (chord đã biết hoặc X). Một số crop/comp-solo cùng bản thu xuất hiện nhiều lần; đây không phải mẫu bài độc lập hay ước lượng tỷ lệ toàn corpus. Hai model dùng cùng array chroma local, chuỗi strict token và vị trí continuation. Weights giữ nguyên, không gradient/optimizer/chọn lại checkpoint.
+[Probe CPU giới hạn](../../reports/baselines/e-augmentation/common-prefix-probe.json), chạy bằng [tool chỉ đọc](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/probe_target_policy.py), load hai selected checkpoint đã audit và dựng feature audio cho 12 crop development hợp lệ chung mỗi corpus. Chọn trước inference: sáu crop ID đầu theo thứ tự chữ ở mỗi nhóm strict first-root (chord đã biết hoặc X). Một số crop/comp-solo cùng bản thu xuất hiện nhiều lần; đây không phải mẫu bài độc lập hay ước lượng tỷ lệ toàn corpus. Hai model dùng cùng array chroma local, chuỗi strict token và vị trí continuation. Weights giữ nguyên, không gradient/optimizer/chọn lại checkpoint.
 
 | Corpus | Vị trí continuation chung | EOS sớm strict | EOS sớm backoff | Backoff sửa được | Lỗi EOS mới |
 |---|---:|---:|---:|---:|---:|

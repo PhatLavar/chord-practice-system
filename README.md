@@ -88,14 +88,14 @@ The [student supervision/KD draft](docs/student/STUDENT_SUPERVISION_DRAFT.md) pr
 | `reports/p0/` | Versioned P0 audit tables and summary. |
 | `src/acr/` | Dataset readers, time alignment, label mapping, models, and evaluation. Add modules as each milestone begins. |
 | `src/acr/data/`, `models/`, `training/`, `evaluation/` | Readers/datasets, model families, optimizer loops and scoring have separate ownership. |
-| `src/acr/experiments/` | Repeat/ablation controllers and B0 diagnostics; imported through the installed `acr` package. |
+| `src/acr/experiments/<id>/` | One package per live experiment, run as `python -m acr.experiments.<id>.<cmd>`. Closed-experiment code lives at tag `legacy/pre-refactor-2026-12-11`; see the [experiment registry](docs/EXPERIMENTS.md). |
 | `notebooks/p0/`, `p1/`, `p2/` | Phase/corpus entry points; notebooks call package modules rather than duplicating implementations. |
 | `notebooks/baselines/` | Stage B screening, starting with the BTC GuitarSet notebook. |
 | `configs/p1/`, `p2/`, `baselines/`, `splits/` | Experiment settings grouped by stage; frozen song/player manifests remain in splits. |
 | `data/raw/`, `data/processed/` | Original data and local caches. |
 | `runs/<run_id>/` | Configuration, Git commit, data version, metrics, figures, and checkpoints for one run. |
 
-Read [the structure guide](docs/architecture/PROJECT_STRUCTURE.md) for module ownership, migration and notebook verification. After installation, run commands from the repository root, for example `python -m acr.training.frame --help`. Import updated notebooks into Kaggle; old saved drafts with flat script paths require updating. Historical run metadata and checkpoints are preserved rather than rewritten to appear current.
+Read [the structure guide](docs/architecture/PROJECT_STRUCTURE.md) for module ownership, migration and notebook verification. After installation, run commands from the repository root, for example `python -m acr.experiments.step0.run --help`. Every notebook pins the git tag it runs at (`REVISION`); the [experiment registry](docs/EXPERIMENTS.md) lists experiments, tags and revisions. Import updated notebooks into Kaggle; old saved drafts that pull `main` require updating. Historical run metadata and checkpoints are preserved rather than rewritten to appear current.
 
 Kaggle setup also activates the source path in the running kernel after editable installation. If an older draft reports `No module named acr`, use the [kernel import fix](docs/baselines/B1_BTC_INSTRUCTION.md#fixing-a-missing-acr-import-in-an-existing-draft).
 

@@ -1,6 +1,6 @@
 # B20 — Warmup encoder E với ba corpus
 
-[English](E_ENCODER_WARMUP.md) · [Notebook](../../notebooks/baselines/b20_e_encoder_warmup.ipynb) · [Kế hoạch cố định](../../configs/baselines/e-encoder-warmup.json) · [Code](../../src/acr/experiments/baselines/encoder_warmup.py)
+[English](E_ENCODER_WARMUP.md) · [Notebook](../../notebooks/baselines/b20_e_encoder_warmup.ipynb) · [Kế hoạch cố định](../../configs/baselines/e-encoder-warmup.json) · [Code](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/experiments/baselines/encoder_warmup.py)
 
 Trạng thái ngày 09/12/2026: đã kiểm chứng ZIP GPU; screen development đã khóa **không đạt**. Dừng nhánh warmup E này, quay về thiết kế protocol student. F giữ cố định; không nâng checkpoint B20 thành teacher chính.
 
@@ -69,7 +69,7 @@ Khi nhập kết quả, cập nhật ở đây và bản tiếng Anh; giữ nguy
 
 ## Kết quả GPU đã kiểm chứng — 09/12/2026
 
-Hai ZIP gốc trong `runs/imports/` qua [audit độc lập](../../reports/baselines/e-encoder-warmup/result-verification.json). [Verifier](../../tools/verify_encoder_warmup.py) kiểm tra CRC/inventory/hash manifest, revision `695bf0e`, snapshot code/config/split/cache, đủ 12 stage smoke/full, byte/state hash của hai checkpoint được chọn, roster train và tính lại luồng crop/đơn vị giám sát từng nguồn. Dựng lại timeline từ token và chấm lại độc lập **24 trường hợp endpoint/corpus, 744 recording endpoints**, gồm smoke, selected và terminal. Boundary được ghép lại bằng maximum-cardinality matching của `mir_eval.util.match_events`. Không chạy lại model forward số học hay train; prefix/terminal weights không có trong export nên không replay độc lập các weights đó.
+Hai ZIP gốc trong `runs/imports/` qua [audit độc lập](../../reports/baselines/e-encoder-warmup/result-verification.json). [Verifier](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/verify_encoder_warmup.py) kiểm tra CRC/inventory/hash manifest, revision `695bf0e`, snapshot code/config/split/cache, đủ 12 stage smoke/full, byte/state hash của hai checkpoint được chọn, roster train và tính lại luồng crop/đơn vị giám sát từng nguồn. Dựng lại timeline từ token và chấm lại độc lập **24 trường hợp endpoint/corpus, 744 recording endpoints**, gồm smoke, selected và terminal. Boundary được ghép lại bằng maximum-cardinality matching của `mir_eval.util.match_events`. Không chạy lại model forward số học hay train; prefix/terminal weights không có trong export nên không replay độc lập các weights đó.
 
 Cả hai điều kiện chọn **update 1.800 của giai đoạn chung**, vì vậy selected trùng terminal cả state lẫn kết quả. Mỗi bên đã chạy đúng 400 + 1.800 updates, không early stopping. Một seed, trên development đã xem nhiều lần.
 

@@ -1,103 +1,146 @@
 # Project structure and refactor contract
 
-Updated 28 November 2026. This structure separates model research responsibilities while preserving the original experiment history. The refactor changes imports, invocation and file ownership; it does not change architectures, mathematical kernels, training hyperparameters, split membership or recorded results.
+Updated 11 December 2026 after refactor Phase 2 (steps 2a–2e). Live code on `main` serves only the experiments that are still open: Step 0, S2a and the next one, T1. Code for closed experiments was removed from `main` and is preserved at tag `legacy/pre-refactor-2026-12-11`. The registry of every experiment, its tag and its revision is [EXPERIMENTS.md](../EXPERIMENTS.md).
+
+The refactor changes file ownership, imports and invocation. It does not change architectures, mathematical kernels, training hyperparameters, split membership or recorded results. Golden checks prove this for the live experiments (see "Verification" below).
 
 ## Source ownership
 
 ```text
 src/acr/
-  vocabulary.py          # Shared symbols, decomposition and complete-label IDs
-  provenance.py          # Historical config-path resolution
-  data/
-    billboard/           # Audit, corpus manifest and feature-cache preparation
-    guitarset/           # Release audit, label mapping, CQT/cache and event crop admission
-    jaah.py              # Jazz source reader/preparation
-    events.py            # Event dataset and collation
-    windows.py           # Frame windows and balanced sampling
-    augmentation.py      # CQT/root transposition
-    event_tokens.py      # Explicit template-288 and unknown-289 TE-DS codecs
-    nnls.py              # Pinned NNLS tools, timestamp alignment and chroma caches
+  vocabulary.py          # Shared complete-chord vocabulary and decomposition; no data/model imports
+  provenance.py          # Repository paths shared by current commands and historical run readers
+  common/                # No research-layer dependencies
+    io.py                # JSON/CSV reading and atomic writing
+    hashing.py           # sha256_file, lf_sha256 (line-ending-normalized sources), model-state hashes
+    archives.py          # Safe ZIP reading: member names, CRC, pinned manifests, safe extraction
+  data/                  # Billboard/GuitarSet/SWD readers, caches, windows; S1/S2a student windows
   models/
-    tcn.py               # FrameTeacher + EventTeacher sharing the TCN family
-    components.py        # Factor targets, losses and constrained decoding
-    transformer.py       # Historical compact project Transformer
-    btc.py               # Project adapter for the pinned author BTC
-    ted.py               # Verified external TE-DS loading and project greedy grammar
-  training/              # Frame, event, GuitarSet TCN and BTC optimizer loops
-  evaluation/            # Interval metrics, saved-logit diagnostics and train-fit checks
+    btc.py               # Project I/O for the pinned author BTC
+    ted.py               # TE-DS loader; kept because hash-pinned recipe files import it
+  decoding/
+    hmm.py               # Fixed-penalty Viterbi on frame posteriors (moved from evaluation/hmm.py)
+    smoothing.py         # Gaussian smoothing of posteriors, then argmax
+  teachers/
+    frame.py             # Frozen frame teacher F (B13 +Billboard BTC): restore bundle, predict, decode
+  evaluation/
+    metrics.py           # The one timeline scorer: mir_eval metrics, multi-tolerance boundaries, Seg
+    quality.py           # Per-quality recall/precision of frame-aligned decisions
+    agreement.py, btc.py, student.py
+  training/
+    loop.py              # Fixed-update helpers: source sampler, LR schedule, observation, completion
+    btc.py, student.py   # BTC loop; S1 objective (kept: the S2a test proves arm a matches S1)
+    pseudo.py            # S2a objective
+  verification/          # Generic checks for experiment verifiers
+    archives.py          # Integrity of returned result archives and selected checkpoints
+    identity.py          # Compare a local cache or run against pinned identities and hashes
+    gates.py             # Paired bootstrap intervals for pooled per-song statistics
   experiments/
-    billboard/           # Repeat controllers, mixture comparisons, frozen reference
-    jaah/                # Frame/event auxiliary-source experiments and pair analysis
-    guitarset/           # Memorization and seed-repeat orchestration
-    baselines/           # BTC diagnostics/repeats and TE-DS compatibility/admission
+    step0/run.py         # Step 0 F + HMM control
+    s2a/{targets,run}.py # S2a pseudo-label bank and student stages
   vendor/btc/            # Pinned upstream code and MIT/provenance files, unchanged
+tools/verify_structure.py  # The only tool left in tools/
 ```
 
-Group code by responsibility and corpus, not by a new class/file for each run. FrameTeacher and EventTeacher now live together because they share the TCN backbone. The window datasets no longer live inside the training script. Vocabulary no longer depends on Billboard preparation. Interval reading belongs to data, while scoring and confusion analysis belong to evaluation. Data/model modules must not import optimizer-loop modules; a test checks this boundary.
+Layering rules:
 
-Do not merge unrelated CLI scripts into one large class just to reduce the file count. Sampling policies, training and statistical comparisons have different state and verification needs. Add configuration to an existing experiment family when behavior is shared; create a new module only for a distinct responsibility. Package __init__.py files mark boundaries and do not eagerly import GPU/audio dependencies.
+- `common/` imports nothing from the research layers.
+- `data/` and `models/` must not import `acr.training`; `tests/test_repository_layout.py` checks this.
+- Scoring lives in `evaluation/metrics.py` only. Do not write another mir_eval or boundary scorer inside an experiment.
+- Decoders (`decoding/`) and frozen teachers (`teachers/`) never read reference labels at inference.
+- Package `__init__.py` files mark boundaries and do not eagerly import GPU or audio dependencies.
 
-## Python readability
+### Hash-pinned data-recipe files stay byte-identical
 
-Use four-space indentation, spaces around operators and after commas, and one statement per line. Expand inline if/else/raise/continue bodies. Inside functions, separate meaningful steps with a blank line, such as validation, batch preparation, transformation, optimization and result writing. Keep closely related operations together; a blank line after every statement adds noise. Wrap long expressions instead of compressing them onto one line.
+Cache and bank identities hash some source files. If those bytes change, existing caches and banks no longer validate. The 2d–2e receipt confirms these files are unchanged: `src/acr/data/chroma.py`, `nnls.py`, `swd.py`, `swd_cache.py`, `event_tokens.py`, `billboard/admission.py`, `guitarset/cqt.py`, `guitarset/labels.py`, `guitarset/event_crops.py`, `guitarset/ted_cache.py` and `src/acr/models/ted.py` ([receipt](../../reports/refactor/phase2-de/setup-verification.json), key `frozen_data_recipe_files_unchanged`). Do not reformat, rename or "clean up" these files. A change to one of them needs a new cache identity, which means a new run identity. The S2a bank also hashes its own `IDENTITY_FILES` (see `src/acr/experiments/s2a/targets.py`). Banks built before the refactor validate only at tag `exp/s2a-pseudo-labels-v1`.
 
-Black settings in pyproject.toml define a 100-character target and Python 3.11 syntax. Black is an optional local development tool, not a training dependency. The formatting pass on 28 November 2026 used Black 26.10.1. After installing that tool, run python -m black src/acr tests tools and use --check for a formatting check. Notebook code cells follow the same style. Add blank lines between logical steps manually: the formatter preserves those groupings rather than deciding them. Pinned vendor code is excluded so its provenance remains intact. Formatting changes must preserve parsed Python behavior and pass the existing tests.
+## Experiment packages
+
+Each live experiment is a package `src/acr/experiments/<id>/` with one module per command. Possible modules are `plan`, `targets`, `run` and `verify`; every package has at least `run.py`, which a layout test enforces. Run from the repository root:
+
+```powershell
+.venv/Scripts/python.exe -m acr.experiments.step0.run --output <fresh folder>
+.venv/Scripts/python.exe -m acr.experiments.s2a.targets --stage generate ...
+.venv/Scripts/python.exe -m acr.experiments.s2a.run --stage train ...
+```
+
+Experiment modules compose the shared library (`teachers`, `decoding`, `evaluation.metrics`, `training.loop`, `verification`). They do not copy its functions. A verifier for a new experiment lives in `experiments/<id>/verify.py` and uses `acr.verification`.
+
+### Adding a new experiment
+
+A new experiment consists of:
+
+1. a config `configs/<stage>/<id>.json` holding the locked protocol;
+2. a package `src/acr/experiments/<id>/` with its tests;
+3. a notebook `notebooks/<stage>/<id>_*.ipynb` whose `REVISION` is the experiment's `exp/` tag (only when it needs Kaggle; CPU-only experiments have no notebook);
+4. an instruction document, English plus `-VIE.md`;
+5. a row in [EXPERIMENTS.md](../EXPERIMENTS.md).
+
+Naming: new IDs use a zero-padded stage prefix, `t01-…` for teacher studies and `s02a-…` for student studies. The tag is `exp/<id>-v<N>`. It is created on the commit the notebook pins, and it is never moved; a changed condition needs a new run identity and a new tag. Older IDs (`b13`, `b21`, `s1`, `step0`) keep their names.
+
+## Notebooks pinned to tags
+
+Every notebook's setup cell sets `REVISION = "<tag>"`, runs `git fetch --tags origin` and `git checkout --detach REVISION`, and prints the revision. It no longer pulls `main`. Refactoring `main` therefore cannot break a notebook. The notebooks pin these tags:
+
+| Notebooks | `REVISION` |
+|---|---|
+| p0, p1, p2, b01–b21, s01 | `legacy/pre-refactor-2026-12-11` (`8764dd1`) |
+| s02a | `exp/s2a-pseudo-labels-v1` (`3208916`) |
+
+`tools/verify_structure.py` (static check) and `tests/test_notebook_setup.py` require exactly one `REVISION` per notebook. They also check that every `acr` module and `tools/` script the notebook calls exists at that tag (`git ls-tree`). Setup still installs the package editable and activates `src` in the running kernel with `site.addsitedir`, because a running kernel does not re-read a new `.pth`. See [notebooks/README.md](../../notebooks/README.md).
+
+## Reproducing a retired experiment
+
+Closed-experiment code is not on `main`. Every removed path and its blob/sha256 at the legacy tag is listed in [removed-files.json](../../reports/refactor/phase2-de/removed-files.json). Old documents link to it with GitHub permalinks of the form `https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/<path>`. To run it locally, check out the tag in a separate worktree. Do not check out the tag in the main checkout:
+
+```powershell
+git fetch --tags origin
+git worktree add ../cps-legacy legacy/pre-refactor-2026-12-11
+cd ../cps-legacy
+$env:PYTHONPATH = "src"   # put the worktree's src ahead of the editable main install
+<path-to-main>/.venv/Scripts/python.exe -m <legacy module> ...
+```
+
+Write outputs to a fresh folder. Remove the worktree afterwards with `git worktree remove ../cps-legacy`. On Kaggle, the pinned notebook already does the equivalent. Status: this recipe is documented but not yet exercised. The legacy worktree smoke is NOT verified (see the 2d–2e receipt).
 
 ## Experiments, instructions and evidence
 
 ```text
-configs/{p1,p2,baselines}/
-notebooks/
-  p0/
-  p1/
-  p2/{billboard,jaah,guitarset}/
-  baselines/             # Stage B model/corpus screening entry points
+configs/{p1,p2,baselines,student}/   # Locked protocols; never edited after a run
+notebooks/{p0,p1,p2/...,baselines,student}/
 docs/
+  EXPERIMENTS.md         # Registry: id, status, config, notebook, doc, report, tag, revision
   architecture/          # This guide
-  evaluation/            # Common metric contract
-  p0/, p1/
-  p2/{guitarset,jaah,research}/
-  baselines/             # Current Stage B plan, source review, instructions and log
+  evaluation/, p0/, p1/, p2/, baselines/, student/
 reports/                 # Versioned machine evidence, grouped by experiment
+  refactor/phase2-abc/, refactor/phase2-de/   # Refactor receipts
 data/{raw,processed}/    # Local sources/caches, ignored by Git
 runs/                    # Local immutable run artifacts, ignored by Git
-tools/verify_structure.py
 ```
 
-Historical report JSON/CSV, raw data, split manifests and checkpoints retain their paths and contents. Numerous history/metric files are evidence, not necessarily redundant code: do not merge or delete them because source folders were reorganized. Future experiment evidence should use a run/condition subfolder when it grows. Changing recorded source hashes or old metadata paths would destroy provenance, so those literal historical values are intentionally not rewritten. Documentation links and current executable recipes are updated.
+Configs, notebooks, reports and documents of closed experiments stay on `main` as evidence. Historical report JSON/CSV, split manifests and recorded hashes are never rewritten. In historical documents, only the link targets to removed files were changed, to tag permalinks; links to moved files were changed to their new location. The earlier 28 November 2026 migration map remains in [structure-migration.json](../../reports/maintenance/structure-migration.json) and [structure-verification.json](../../reports/maintenance/structure-verification.json).
 
-The exact old→new file/module map is [structure-migration.json](../../reports/maintenance/structure-migration.json), including symbol extractions. This is an intentional CLI migration with no collection of duplicate flat-script wrappers. Reproduce an archived run with its recorded source revision; use current commands and fresh outputs for new runs. The config resolver recognizes earlier flat p1/p2 references when reading archived cache_config metadata without modifying that metadata.
+## Python readability
 
-## Install and invoke
+Use four-space indentation, spaces around operators and after commas, and one statement per line. Expand inline if/else/raise/continue bodies. Inside functions, separate meaningful steps with a blank line. Wrap long expressions instead of compressing them. Black settings in `pyproject.toml` set a 100-character line and Python 3.11 syntax, and exclude pinned vendor code. Run `python -m black src/acr tests tools` (`--check` to check only), but never on the hash-pinned recipe files listed above.
+
+## Install and verify
 
 From the repository root:
 
 ```powershell
 .venv/Scripts/python.exe -m pip install -r requirements-audio.txt
 .venv/Scripts/python.exe -m pip install --no-deps -e .
-.venv/Scripts/python.exe -m acr.training.frame --help
-.venv/Scripts/python.exe -m acr.training.event --help
-.venv/Scripts/python.exe -m acr.training.guitarset --help
-.venv/Scripts/python.exe -m acr.experiments.baselines.btc_check --help
-```
-
-Use requirements.txt instead of requirements-audio.txt when audio processing is unnecessary. pyproject.toml defines the editable src-layout package; it does not introduce a second set of runtime dependency versions. Imports are fully qualified, such as from acr.models.tcn import FrameTeacher. Run project commands at the repository root because relative data/config paths intentionally refer to that root.
-
-For example, the player experiment config is configs/p2/p2-guitarset-cqt-player.json; the notebook is notebooks/p2/guitarset/02i_guitarset_player_teachers.ipynb. Kaggle notebook setup clones/pulls the repository, installs the local package, activates project/src in the current kernel with site.addsitedir and then imports project code. This activation is a notebook bootstrap step: a new editable .pth is processed by fresh CLI subprocesses but is not automatically re-read by a kernel that was already running. Setup probes the kernel import and prints acr.__file__, rather than relying only on subprocess tests. The P0 audit notebook also locates the repository root when opened from its nested folder.
-
-Reimport updated notebooks into Kaggle. A previously saved draft with flat script paths cannot be updated by moving files in this checkout. Completed-run provenance guards still reject stale code/config reuse; preserve old artifacts and select a fresh run path when required. Do not disable those guards to make a saved notebook appear compatible.
-
-## Verification commands and limits
-
-```powershell
 .venv/Scripts/python.exe -m unittest discover -s tests
 .venv/Scripts/python.exe tools/verify_structure.py
-.venv/Scripts/python.exe tools/verify_structure.py --smoke --output runs/notebook-smoke-fresh
 ```
 
-Static validation compiles every notebook's Python cells, resolves their package CLI modules, checks current config references and checks local Markdown links. The optional smoke command requires existing local source archives/caches. It executes the actual P0 audit cell without IPython rendering and input/cache plus CPU smoke cells 2/3 from 02h–02k, routing output into a fresh directory. These include natural/transposition F/E training and matched-seed repeat orchestration. It does not clone/pull remotely, reinstall dependencies, render plots, replay full GPU training or claim a Kaggle browser execution.
+Use `requirements.txt` instead of `requirements-audio.txt` when audio processing is unnecessary. The static check compiles every notebook's code cells. It also checks each notebook's `REVISION` and modules at that tag, current config references and local Markdown links in `README.md`, `docs/` and `notebooks/`. `tools/verify_structure.py --smoke` executes legacy P0/P2 notebook cells against the working tree. After step 2d it is expected to fail, because those modules now exist only at the legacy tag.
 
-Pre/post proof uses the same deterministic inputs/seeds to compare exact logits, state-dict keys and parameter counts for F, E, compact Transformer and author BTC. Sixteen moved model/data/scoring kernels retain identical ASTs; all 19 configs retain identical values after reversing path translation. Packaging, CLI import checks, unit tests and real notebook smoke execution complement that proof. Verification evidence is [structure-verification.json](../../reports/maintenance/structure-verification.json); it records observed completion and limitations rather than treating syntax checks as a full training run.
+Refactor golden checks were run after each step:
 
+- Step 0 re-run gives byte-identical `summary.json` and `recordings.csv`.
+- The regenerated S2a bank matches 146/146 `.npz` files byte for byte.
+- S2a smoke comparison rows are equal.
 
-B2 mixture work adds data/multicorpus.py for validated source inputs, source-only pooled normalization and read-only native feature routing. experiments/baselines/mixture.py owns the fixed-update arm orchestration, isolated profiling, selection, exposure accounting and export. It calls existing BTC/TE-DS optimizer/evaluation kernels; it does not modify historical data/training modules. One shared configuration and b09 notebook cover both families and all four arms. See [the B2 execution guide](../baselines/B2_MIXTURE_INSTRUCTION.md).
+Evidence: [phase 2a–2c](../../reports/refactor/phase2-abc/setup-verification.json) and [phase 2d–2e](../../reports/refactor/phase2-de/setup-verification.json). These are CPU checks, not Kaggle runs.

@@ -207,11 +207,11 @@ E represents onsets on a 0.1-s grid. Its project unknown-289 adaptation separate
 | Train audio crops / encodable training targets | 400 / 394 | 274 / 259 |
 | Validation audio crops / encodable CE targets | 100 / 100 | 66 / 64 |
 
-Free-running E inference starts with SOS and audio geometry, without reference boundaries or previous gold tokens. Strict greedy masks enforce valid token order and increasing times. EOS holds the last predicted chord to the real crop endpoint; adjacent identical labels merge after stitching crops. All validation audio is scored, including SWD's two invalid-target crops. Teacher-forced CE and oracle-boundary results are separate diagnostics. [Codec](../../../src/acr/data/event_tokens.py), [E evaluator](../../../src/acr/evaluation/ted.py)
+Free-running E inference starts with SOS and audio geometry, without reference boundaries or previous gold tokens. Strict greedy masks enforce valid token order and increasing times. EOS holds the last predicted chord to the real crop endpoint; adjacent identical labels merge after stitching crops. All validation audio is scored, including SWD's two invalid-target crops. Teacher-forced CE and oracle-boundary results are separate diagnostics. [Codec](../../../src/acr/data/event_tokens.py), [E evaluator](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/evaluation/ted.py)
 
 ## 4. Training algorithms and controls
 
-The main matched-source comparison is the already executed [B2 protocol](../../../configs/baselines/mixture.json), implemented by [the shared controller](../../../src/acr/experiments/baselines/mixture.py) and [b09 notebook](../../../notebooks/baselines/b09_fe_multicorpus.ipynb).
+The main matched-source comparison is the already executed [B2 protocol](../../../configs/baselines/mixture.json), implemented by [the shared controller](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/experiments/baselines/mixture.py) and [b09 notebook](../../../notebooks/baselines/b09_fe_multicorpus.ipynb).
 
 | B2 setting | F | E |
 |---|---|---|
@@ -231,7 +231,7 @@ Historical B1 screens used epoch caps, patience and source-specific selection. D
 
 ## 5. Metrics fixed for reporting
 
-Recognition uses mir_eval 0.8.2 on aligned full timelines. For each criterion, corpus score is total correct eligible seconds divided by total eligible reference seconds. It is not an unweighted mean over songs or over discrete chord events. [Project scorer](../../../src/acr/evaluation/intervals.py), [official metric definitions](https://mir-eval.readthedocs.io/stable/api/chord.html)
+Recognition uses mir_eval 0.8.2 on aligned full timelines. For each criterion, corpus score is total correct eligible seconds divided by total eligible reference seconds. It is not an unweighted mean over songs or over discrete chord events. [Project scorer](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/evaluation/intervals.py), [official metric definitions](https://mir-eval.readthedocs.io/stable/api/chord.html)
 
 | Metric | What it answers | Role |
 |---|---|---|

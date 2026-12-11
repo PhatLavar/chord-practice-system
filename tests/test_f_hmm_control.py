@@ -4,16 +4,15 @@ from itertools import product
 import json
 import math
 from pathlib import Path
-import sys
 import unittest
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-from analyze_f_hmm_control import SongScorer, analyze, bootstrap, gate, merged
 from acr.decoding import hmm
 from acr.evaluation.metrics import frame_agreement, frame_timeline
+from acr.experiments.step0.run import SongScorer, analyze, bootstrap, gate, merged
+
+ROOT = Path(__file__).resolve().parents[1]
 
 PLAN = json.loads((ROOT / "configs/baselines/step0-f-hmm-control.json").read_text("utf-8"))
 MARGINS = PLAN["gate"]

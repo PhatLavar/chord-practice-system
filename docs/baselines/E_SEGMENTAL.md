@@ -76,7 +76,7 @@ Full existing-cache/target preflight also passes without a model update: G/S/B e
 
 ## Verified GPU result — 9 December 2026
 
-Both returned ZIPs pass [the audit](../../reports/baselines/e-segmental/result-verification.json), using [verify_segmental.py](../../tools/verify_segmental.py). Training revision `ae0c8dbb591e932069913b13760a306362e499ff`, seed20261119. All three full conditions completed1,800 updates, with18 operational selection observations each; this is neither an interrupted run nor early stopping.
+Both returned ZIPs pass [the audit](../../reports/baselines/e-segmental/result-verification.json), using [verify_segmental.py](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/verify_segmental.py). Training revision `ae0c8dbb591e932069913b13760a306362e499ff`, seed20261119. All three full conditions completed1,800 updates, with18 operational selection observations each; this is neither an interrupted run nor early stopping.
 
 Selected **duration-weighted Tetrads (%)**, scored against the original reference timelines:
 

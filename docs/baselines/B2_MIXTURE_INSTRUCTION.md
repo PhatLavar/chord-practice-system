@@ -63,7 +63,7 @@ Keep per-song LABs, F logits and E generated tokens so the imported ZIP can be i
 5. Run verify/export. It checks 32 stages across smoke/full modes, profile links, initialization, budgets, prefix sampling, raw frame/event reference equality and artifact inventories. Export checkpoints, source metadata/index/reference/config/split snapshots, histories and predictions; exclude audio, native features and upstream code.
 6. Download **`b2-fe-mixture-seed20261119-results.zip`** and place it in local `runs/imports/`. Independent verification must precede any claim of improvement.
 
-From an installed local environment, a single smoke arm can also be exercised through `python -m acr.experiments.baselines.mixture --help`. New code lives in [the input adapter](../../src/acr/data/multicorpus.py) and [one experiment controller](../../src/acr/experiments/baselines/mixture.py); historical training/data modules are unchanged.
+From an installed local environment, a single smoke arm can also be exercised through `python -m acr.experiments.baselines.mixture --help`. New code lives in [the input adapter](../../src/acr/data/multicorpus.py) and [one experiment controller](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/experiments/baselines/mixture.py); historical training/data modules are unchanged.
 
 ## Decision and limits
 

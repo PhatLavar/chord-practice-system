@@ -1,15 +1,12 @@
-"""Known-answer checks for B13 audit denominators and timing; no training artifacts."""
+"""Known-answer checks for per-quality denominators and boundary timing; no artifacts."""
 
-from collections import Counter, defaultdict
-from pathlib import Path
-import sys
+from collections import defaultdict
 import unittest
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from analyze_billboard_teachers import agreement_totals, cell_row, quality_rows
 from acr.evaluation.agreement import decisions, scoring_slices
+from acr.evaluation.quality import quality_rows
 from acr.evaluation.metrics import boundary_rates, match_boundaries, reference_timeline
 
 
@@ -43,23 +40,6 @@ class BillboardTeacherAudit(unittest.TestCase):
         self.assertIsNone(rows["7"]["complete_precision"])
         self.assertEqual(rows["7"]["unscorable_prediction_seconds"], 1)
         self.assertIsNone(rows["N"]["complete_precision"])
-
-    def test_complementarity_uses_all_eligible_seconds_and_rare_scope(self):
-        metrics, cells = defaultdict(Counter), defaultdict(Counter)
-        agreement_totals(self.sliced, {"maj": "common", "7": "rare"}, metrics, cells)
-        row = cell_row("test", "ALL", "root", cells[("ALL", "root")])
-        self.assertEqual(row["eligible_seconds"], 3)
-        self.assertEqual(row["both_correct_seconds"], 1)
-        self.assertEqual(row["F_only_correct_seconds"], 1)
-        self.assertEqual(row["E_only_correct_seconds"], 1)
-        self.assertEqual(row["both_wrong_seconds"], 0)
-        self.assertEqual(row["oracle_union_accuracy"], 1)
-        self.assertEqual(cells[("RARE", "root")]["eligible_seconds"], 1)
-        # F's root prediction on known N is an error, not an unscored observation.
-        self.assertEqual(metrics[("ALL", "root", "F_only")]["scored_selected_seconds"], 4)
-        self.assertEqual(metrics[("ALL", "root", "F_only")]["correct_seconds"], 2)
-        for field, value in metrics[("ALL", "complete", "whole_agreement")].items():
-            self.assertEqual(value, metrics[("ALL", "complete", "component_agreement")][field])
 
     def test_boundary_matching_is_one_to_one_and_empty_denominators_are_null(self):
         counts = match_boundaries([1.0], [0.95, 1.05], 0.1)

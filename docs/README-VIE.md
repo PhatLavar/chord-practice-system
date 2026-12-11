@@ -88,14 +88,14 @@ Bản thuyết trình teacher đã được chốt trong [báo cáo F/E tiếng 
 | `reports/p0/` | Các bảng và số liệu P0 đã chốt, lưu trên Git. |
 | `src/acr/` | Reader, căn thời gian, ánh xạ nhãn, mô hình và đánh giá. Thêm từng module khi đến mốc tương ứng. |
 | `src/acr/data/`, `models/`, `training/`, `evaluation/` | Tách reader/dataset, kiến trúc model, vòng tối ưu và phần đánh giá theo trách nhiệm. |
-| `src/acr/experiments/` | Bộ điều khiển repeat/ablation và kiểm tra B0; import qua package acr đã cài. |
+| `src/acr/experiments/<id>/` | Mỗi thí nghiệm đang mở là một package, chạy bằng `python -m acr.experiments.<id>.<cmd>`. Code của thí nghiệm đã đóng nằm ở tag `legacy/pre-refactor-2026-12-11`; xem [sổ đăng ký thí nghiệm](EXPERIMENTS.md). |
 | `notebooks/p0/`, `p1/`, `p2/` | Notebook theo giai đoạn/corpus, gọi module chung thay vì sao chép implementation. |
 | `notebooks/baselines/` | Thí nghiệm Stage B, bắt đầu bằng notebook BTC trên GuitarSet. |
 | `configs/p1/`, `p2/`, `baselines/`, `splits/` | Cấu hình chia theo giai đoạn; manifest bài hát/người chơi cố định vẫn ở splits. |
 | `data/raw/`, `data/processed/` | Dữ liệu gốc và cache cục bộ. |
 | `runs/<run_id>/` | Cấu hình, Git commit, phiên bản dữ liệu, metrics, hình và checkpoint của một lần chạy. |
 
-Xem [hướng dẫn cấu trúc](architecture/PROJECT_STRUCTURE.md) để biết trách nhiệm từng module, đường dẫn mới và cách kiểm tra notebook. Sau khi cài, chạy lệnh từ thư mục gốc, ví dụ python -m acr.training.frame --help. Cần import notebook mới vào Kaggle; draft cũ dùng đường dẫn script phẳng phải được cập nhật. Metadata và checkpoint của các lượt cũ được giữ nguyên lịch sử.
+Xem [hướng dẫn cấu trúc](architecture/PROJECT_STRUCTURE.md) để biết trách nhiệm từng module, đường dẫn mới và cách kiểm tra notebook. Sau khi cài, chạy lệnh từ thư mục gốc, ví dụ `python -m acr.experiments.step0.run --help`. Mỗi notebook ghim vào git tag mà nó chạy (`REVISION`); [sổ đăng ký thí nghiệm](EXPERIMENTS.md) liệt kê thí nghiệm, tag và revision. Cần import notebook mới vào Kaggle; draft cũ còn pull `main` phải được cập nhật. Metadata và checkpoint của các lượt cũ được giữ nguyên lịch sử.
 
 Cell setup Kaggle cũng kích hoạt đường dẫn source trong kernel đang chạy sau khi cài editable. Nếu draft cũ báo `No module named acr`, xem [cách sửa import trong kernel](baselines/B1_BTC_INSTRUCTION.md#fixing-a-missing-acr-import-in-an-existing-draft).
 

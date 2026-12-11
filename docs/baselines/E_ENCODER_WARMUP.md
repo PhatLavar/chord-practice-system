@@ -1,6 +1,6 @@
 # B20 — Three-corpus E encoder warmup
 
-[Vietnamese](E_ENCODER_WARMUP-VIE.md) · [Notebook](../../notebooks/baselines/b20_e_encoder_warmup.ipynb) · [Fixed plan](../../configs/baselines/e-encoder-warmup.json) · [Implementation](../../src/acr/experiments/baselines/encoder_warmup.py)
+[Vietnamese](E_ENCODER_WARMUP-VIE.md) · [Notebook](../../notebooks/baselines/b20_e_encoder_warmup.ipynb) · [Fixed plan](../../configs/baselines/e-encoder-warmup.json) · [Implementation](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/src/acr/experiments/baselines/encoder_warmup.py)
 
 Status, 9 December 2026: returned GPU archives verified; the prespecified development screen **failed**. Stop this E warmup branch and return to student-protocol design. F stays frozen; no B20 checkpoint is promoted.
 
@@ -69,7 +69,7 @@ Local setup completed: **41 focused tests passed**, including ten B20 tests; all
 
 ## Verified GPU result — 9 December 2026
 
-Both original archives from `runs/imports/` pass the [independent audit](../../reports/baselines/e-encoder-warmup/result-verification.json). The [verifier](../../tools/verify_encoder_warmup.py) checks ZIP CRC/inventory/manifest hashes, revision `695bf0e`, source/config/split/cache snapshots, all twelve smoke/full stage records, both selected checkpoint payload/state hashes, training-only rosters and reconstructed source draw/unit counts. It reconstructs crop tokens into full timelines and independently rescores **24 endpoint/corpus cases, 744 recording endpoints** including smoke, selected and terminal. Boundary cardinality is independently matched with `mir_eval.util.match_events`. No numerical model-forward replay or retraining occurs; omitted prefix/terminal weights cannot be independently replayed from these archives.
+Both original archives from `runs/imports/` pass the [independent audit](../../reports/baselines/e-encoder-warmup/result-verification.json). The [verifier](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/verify_encoder_warmup.py) checks ZIP CRC/inventory/manifest hashes, revision `695bf0e`, source/config/split/cache snapshots, all twelve smoke/full stage records, both selected checkpoint payload/state hashes, training-only rosters and reconstructed source draw/unit counts. It reconstructs crop tokens into full timelines and independently rescores **24 endpoint/corpus cases, 744 recording endpoints** including smoke, selected and terminal. Boundary cardinality is independently matched with `mir_eval.util.match_events`. No numerical model-forward replay or retraining occurs; omitted prefix/terminal weights cannot be independently replayed from these archives.
 
 Both fresh conditions select common-stage update **1,800**, so selected and terminal states/results coincide. Each received the declared 400 + 1,800 updates, not early stopping. These are one-seed results on reused development pools.
 

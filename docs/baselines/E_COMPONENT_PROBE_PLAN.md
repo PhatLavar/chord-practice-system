@@ -12,7 +12,7 @@ Reuse the original common strict rosters (392/260 train crops, 98/64 eligible de
 
 ## Selection fixed before inference
 
-The [read-only planner](../../tools/plan_teacher_component_probe.py) verifies the original B16 archive against its audit, reconstructs common strict targets and addresses each known event by recording/crop/event index. Match **corpus × quality × root pitch class × first/later event**. In each cell select at most two events per partition, with at most one event per recording within that cell, ordered by SHA-256 of seed 20261119 and event identity. Take the same smaller count in train/development. Cells without support on either side are listed, not filled, relabeled or resampled. No prediction or correctness enters selection.
+The [read-only planner](https://github.com/PhatLavar/chord-practice-system/blob/legacy/pre-refactor-2026-12-11/tools/plan_teacher_component_probe.py) verifies the original B16 archive against its audit, reconstructs common strict targets and addresses each known event by recording/crop/event index. Match **corpus × quality × root pitch class × first/later event**. In each cell select at most two events per partition, with at most one event per recording within that cell, ordered by SHA-256 of seed 20261119 and event identity. Take the same smaller count in train/development. Cells without support on either side are listed, not filled, relabeled or resampled. No prediction or correctness enters selection.
 
 | Corpus | Matched cells | Train/dev events each | Train/dev crops | Train/dev recordings |
 |---|---:|---:|---:|---:|
