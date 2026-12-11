@@ -1,8 +1,8 @@
 {
   "status": "complete",
   "protocol": "step0-f-hmm-control-v1",
-  "revision": "e62383551b78dc49c7868884bab3efc411eeec38",
-  "plan_sha256": "7d04fbd4caf0f5c3e2fa17730dd821f6624a4a13710662440dae8db3c5d2caaf",
+  "revision": "9b623362a096f7b4fe84b99821ee823aa8a58382",
+  "plan_sha256": "eb4786495c46be2b6ec783728e2a2c2d32dca5060589665a1b9a2268dcce72b4",
   "accept_content_equivalent_cache": true,
   "f": {
     "bundle_sha256": "829b8fae54750bf6614d2933cea5bd04bf553486e18fa364f2bc9c96d9fe295d",
@@ -482,9 +482,9 @@
     "summary.json": "39a994b66de748384264324b1c2c5d1914b7c64c99051e53e8ec0da16592c5bd"
   },
   "seconds": {
-    "dev_inference": 89.43603870000516,
-    "all_inference": 305.8222034000064,
-    "total": 490.14478690001124
+    "dev_inference": 205.0939032000024,
+    "all_inference": 922.7973732999963,
+    "total": 1471.691955199989
   },
   "runtime": {
     "torch": "2.15.0+cpu",

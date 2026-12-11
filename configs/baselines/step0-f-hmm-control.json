@@ -3,7 +3,7 @@
   "kind": "Adaptation, not a reproduction of any paper decoder. Zero-training CPU analysis of frozen B13 +Billboard F.",
   "locked": {
     "date": "2026-12-11",
-    "by": "human",
+    "by": "PhatLavar",
     "decisions": "Margins 1.0 / 0.5 / 2.0 percentage points approved as written; diagnostic D2 kept and approved. No other changes."
   },
   "question": "Does Viterbi decoding of frozen B13 +Billboard F with a fixed self-transition penalty give Billboard-dev segmentation at least as good as E13 and B21-B without losing Tetrads?",
