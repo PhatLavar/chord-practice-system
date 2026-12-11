@@ -1,0 +1,1458 @@
+{
+  "verifier": "acr.experiments.s2a.verify",
+  "verifier_sha256_lf": "29ac4720116894ef081d21548a58eeff77bef0092bbd66f5a973659fd27fa17c",
+  "date": "2026-12-12",
+  "mode": "smoke",
+  "label": "SMOKE: execution check of the verifier on a local smoke export; not evidence of results",
+  "results": {
+    "path": "runs/s2a-verifier-smoke/export/s2a-pseudo-labels-results.zip",
+    "sha256": "a840fc5717df57ac67028d89edf1fb017aa2306beaa14ee541d44857d9316164",
+    "bytes": 960570
+  },
+  "checkpoints": {
+    "path": "runs/s2a-verifier-smoke/export/s2a-pseudo-labels-results-checkpoints.zip",
+    "sha256": "2c77603a651d0ccf883fc3aee7860aa5b51f779e13146742885e704f22cf61a0",
+    "bytes": 17782809
+  },
+  "pins": {
+    "plan_sha256_lf": "254fed5625e1d37648c6b12d92daab8ab072381dd45ba681bb88848cf6b89892",
+    "bank_metadata_sha256": "9c1e59999a06337cf788a427cab2bb000cb523654b82dede73ee08d7528f0e8f",
+    "revision": "3208916e98998bdbd337da6922aafdb273985fc5",
+    "source_sha256_lf_files": 99
+  },
+  "runtime": {
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "mir_eval": "0.8.2"
+  },
+  "status": "passed",
+  "failures": [],
+  "checks": {
+    "results_manifest": {
+      "passed": true,
+      "members": 567,
+      "unlisted": [],
+      "missing": [],
+      "changed": []
+    },
+    "checkpoint_members": {
+      "passed": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "bank_pin": {
+      "passed": true,
+      "archived": "9c1e59999a06337cf788a427cab2bb000cb523654b82dede73ee08d7528f0e8f",
+      "pinned": "9c1e59999a06337cf788a427cab2bb000cb523654b82dede73ee08d7528f0e8f"
+    },
+    "config_pin": {
+      "passed": true,
+      "pinned": "254fed5625e1d37648c6b12d92daab8ab072381dd45ba681bb88848cf6b89892"
+    },
+    "completeness": {
+      "passed": true,
+      "expected_stages": 30,
+      "complete_stages": 30,
+      "problems": [],
+      "inventories": {}
+    },
+    "identity_pins": {
+      "passed": true,
+      "problems": [],
+      "revision": "3208916e98998bdbd337da6922aafdb273985fc5"
+    },
+    "schedule_replay": {
+      "passed": true,
+      "problems": []
+    },
+    "selection_and_pairing": {
+      "passed": true,
+      "problems": [],
+      "selected": {
+        "20261119/a": {
+          "selected_update": 1,
+          "selected_state_sha256": "7052a49b958cd047208e37581665ccdf36d3f7531918ad7fcdeb9cb163f18bb5"
+        },
+        "20261119/b": {
+          "selected_update": 1,
+          "selected_state_sha256": "b8f0989c81a482f6af16747b1a6fd85b8be2862ba8a7896887a42700495a788e"
+        },
+        "20261119/c": {
+          "selected_update": 1,
+          "selected_state_sha256": "18751c1ba6d28422599006b42a11bcd277d9b166a8981dfffd08159123d54fb4"
+        },
+        "20261119/d": {
+          "selected_update": 1,
+          "selected_state_sha256": "b8f0989c81a482f6af16747b1a6fd85b8be2862ba8a7896887a42700495a788e"
+        },
+        "20261120/a": {
+          "selected_update": 1,
+          "selected_state_sha256": "438bba997af04180a6403205875027d319974ecc5f9b0ce6ba82decaceb0e28f"
+        },
+        "20261120/b": {
+          "selected_update": 1,
+          "selected_state_sha256": "4e8df40a9568b634b19ad7b2f083b38d102b52a21e2b95d32d96eff95231be04"
+        },
+        "20261120/c": {
+          "selected_update": 1,
+          "selected_state_sha256": "274980fa07f5eba2f67df64cbc384bb63123efae72c279236ec7671816804e04"
+        },
+        "20261120/d": {
+          "selected_update": 1,
+          "selected_state_sha256": "5963f15a43c878a152303f62fa1a51ff61a12422b1b5a796c8bb2ced2a0576a0"
+        },
+        "20261121/a": {
+          "selected_update": 1,
+          "selected_state_sha256": "107f86c1c0c772fd77e4751be48cb4120a2c3ad7a54129e9e27ff70867c4beb1"
+        },
+        "20261121/b": {
+          "selected_update": 1,
+          "selected_state_sha256": "cffb84cad279a3f11fe3bde8815fba4186e714d7a55a1866b3a910395ce91b1d"
+        },
+        "20261121/c": {
+          "selected_update": 1,
+          "selected_state_sha256": "ea05b36739f801df9480f49357ef09d2db98d89d373e14c016833a12f3c2aba4"
+        },
+        "20261121/d": {
+          "selected_update": 1,
+          "selected_state_sha256": "ee9e7f5051086840d59ec17cf22a88711aef0b659b3e00b5101ad9c817899b12"
+        }
+      }
+    },
+    "selected_checkpoints": {
+      "passed": true,
+      "loaded": 12,
+      "problems": []
+    },
+    "unexpected_members": {
+      "passed": true,
+      "members": []
+    },
+    "teacher_replay_validity": {
+      "passed": true,
+      "replay": {
+        "recordings": 2,
+        "tetrads": 96.29629629983867,
+        "reference": 49.80084593914364,
+        "abs_points": 46.49545036069503,
+        "passed": null,
+        "cache_metadata_sha256": "32ae7e72b0cae3a43549fdda93816e13395613168db7b5c8786e0d6ef8e22ad4"
+      },
+      "note": "Smoke banks skip the dev replay (passed is null by design)."
+    },
+    "local_inputs": {
+      "passed": true,
+      "corpora": {
+        "guitarset": {
+          "references.json": true,
+          "index.json": true,
+          "identity_equal_except_tools": true,
+          "feature_bytes_identical": true
+        },
+        "swd": {
+          "references.json": true,
+          "index.json": true,
+          "identity_equal_except_tools": true,
+          "feature_bytes_identical": true
+        },
+        "billboard": {
+          "references.json": true,
+          "index.json": true,
+          "identity_equal_except_tools": true,
+          "feature_bytes_identical": true
+        }
+      },
+      "note": "Feature NPZ bytes may differ between Kaggle and local builds of the same recipe; numerical agreement is checked by rescoring."
+    },
+    "test_protection": {
+      "passed": true,
+      "archived_test_recordings": [],
+      "local_test_recordings": [],
+      "test_scored": false
+    },
+    "rescoring": {
+      "passed": true,
+      "tolerance_points": 0.05,
+      "max_abs_difference_points": {
+        "root": 1.7763568394002505e-15,
+        "majmin": 8.881784197001252e-16,
+        "triads": 8.881784197001252e-16,
+        "tetrads": 8.881784197001252e-16,
+        "boundary_f1": 3.552713678800501e-15
+      },
+      "per_song_tetrads_max_abs_points": 0.0,
+      "endpoints": 42
+    },
+    "student_hmm_lambda": {
+      "passed": true,
+      "students": {
+        "20261119/a": {
+          "status": "skipped_band",
+          "penalty": 1.46630859375,
+          "rule_replayed": true,
+          "target_recomputed": 4,
+          "target_matches": true,
+          "recorded_changes": 3,
+          "cpu_changes": 3,
+          "cpu_relative_change_difference": 0.0
+        },
+        "20261119/d": {
+          "status": "skipped_band",
+          "penalty": 2.1240234375,
+          "rule_replayed": true,
+          "target_recomputed": 4,
+          "target_matches": true,
+          "recorded_changes": 3,
+          "cpu_changes": 3,
+          "cpu_relative_change_difference": 0.0
+        },
+        "20261120/a": {
+          "status": "matched",
+          "penalty": 0.7877197265625,
+          "rule_replayed": true,
+          "target_recomputed": 4,
+          "target_matches": true,
+          "recorded_changes": 4,
+          "cpu_changes": 4,
+          "cpu_relative_change_difference": 0.0
+        },
+        "20261120/d": {
+          "status": "matched",
+          "penalty": 0.6370849609375,
+          "rule_replayed": true,
+          "target_recomputed": 4,
+          "target_matches": true,
+          "recorded_changes": 4,
+          "cpu_changes": 4,
+          "cpu_relative_change_difference": 0.0
+        },
+        "20261121/a": {
+          "status": "matched",
+          "penalty": 0.802490234375,
+          "rule_replayed": true,
+          "target_recomputed": 4,
+          "target_matches": true,
+          "recorded_changes": 4,
+          "cpu_changes": 4,
+          "cpu_relative_change_difference": 0.0
+        },
+        "20261121/d": {
+          "status": "matched",
+          "penalty": 0.949462890625,
+          "rule_replayed": true,
+          "target_recomputed": 4,
+          "target_matches": true,
+          "recorded_changes": 4,
+          "cpu_changes": 4,
+          "cpu_relative_change_difference": 0.0
+        }
+      },
+      "rule": "recorded lambda re-derived from the recorded trace by hmm.calibrate; train target recomputed from cached labels; CPU changes at lambda within count_tolerance of the record"
+    },
+    "gate": {
+      "passed": true,
+      "archived_verdict": "SMOKE_ONLY",
+      "recomputed_verdict": "FAIL",
+      "rows_match_metrics": true,
+      "inconsistent_rows": [],
+      "archive_rows_recomputation_differences": [],
+      "rescored_recomputation_differences": [],
+      "header_consistent": true
+    }
+  },
+  "rescoring_endpoints": {
+    "20261119/a/selected/guitarset": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 3.278688524590164
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 3.278688524590164
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/a/selected/swd": {
+      "rescored": {
+        "root": 1.961347656145817,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 28.571428571428573
+      },
+      "archived": {
+        "root": 1.961347656145817,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 28.57142857142857
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 3.552713678800501e-15
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/a/selected/billboard": {
+      "rescored": {
+        "root": 3.240740740133424,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 3.2407407401334245,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 4.440892098500626e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/a+HMM/billboard": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/b/selected/guitarset": {
+      "rescored": {
+        "root": 0.9259259299325614,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.797101449275362
+      },
+      "archived": {
+        "root": 0.9259259299325614,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.797101449275362
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/b/selected/swd": {
+      "rescored": {
+        "root": 0.980673832280756,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 27.692307692307693
+      },
+      "archived": {
+        "root": 0.9806738322807561,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 27.692307692307693
+      },
+      "abs_difference": {
+        "root": 1.1102230246251565e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/b/selected/billboard": {
+      "rescored": {
+        "root": 1.8518518500806591,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 1.851851850080659,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 2.220446049250313e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/c/selected/guitarset": {
+      "rescored": {
+        "root": 0.9259259299325614,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.714285714285714
+      },
+      "archived": {
+        "root": 0.9259259299325614,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.714285714285714
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/c/selected/swd": {
+      "rescored": {
+        "root": 0.980673832280756,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 26.865671641791046
+      },
+      "archived": {
+        "root": 0.9806738322807561,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 26.865671641791046
+      },
+      "abs_difference": {
+        "root": 1.1102230246251565e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/c/selected/billboard": {
+      "rescored": {
+        "root": 1.8518518500806591,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 1.851851850080659,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 2.220446049250313e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/d/selected/guitarset": {
+      "rescored": {
+        "root": 0.9259259299325614,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.797101449275362
+      },
+      "archived": {
+        "root": 0.9259259299325614,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.797101449275362
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/d/selected/swd": {
+      "rescored": {
+        "root": 0.980673832280756,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 27.692307692307693
+      },
+      "archived": {
+        "root": 0.9806738322807561,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 27.692307692307693
+      },
+      "abs_difference": {
+        "root": 1.1102230246251565e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/d/selected/billboard": {
+      "rescored": {
+        "root": 1.8518518500806591,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 1.851851850080659,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 2.220446049250313e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261119/d+HMM/billboard": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/a/selected/guitarset": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 4.761904761904762
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 4.761904761904762
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/a/selected/swd": {
+      "rescored": {
+        "root": 19.886418054710767,
+        "majmin": 6.957373256234091,
+        "triads": 6.957373256234091,
+        "tetrads": 6.957373256234091,
+        "boundary_f1": 27.586206896551722
+      },
+      "archived": {
+        "root": 19.886418054710767,
+        "majmin": 6.957373256234092,
+        "triads": 6.957373256234092,
+        "tetrads": 6.957373256234092,
+        "boundary_f1": 27.586206896551722
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 8.881784197001252e-16,
+        "triads": 8.881784197001252e-16,
+        "tetrads": 8.881784197001252e-16,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/a/selected/billboard": {
+      "rescored": {
+        "root": 11.574074075465473,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 6.896551724137931
+      },
+      "archived": {
+        "root": 11.574074075465473,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 6.896551724137931
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/a+HMM/billboard": {
+      "rescored": {
+        "root": 10.185185185412706,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 10.185185185412706,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/b/selected/guitarset": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 4.081632653061225
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 4.081632653061225
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/b/selected/swd": {
+      "rescored": {
+        "root": 14.312426977456148,
+        "majmin": 5.486362504598722,
+        "triads": 5.486362504598722,
+        "tetrads": 5.486362504598722,
+        "boundary_f1": 28.571428571428573
+      },
+      "archived": {
+        "root": 14.31242697745615,
+        "majmin": 5.486362504598722,
+        "triads": 5.486362504598722,
+        "tetrads": 5.486362504598722,
+        "boundary_f1": 28.57142857142857
+      },
+      "abs_difference": {
+        "root": 1.7763568394002505e-15,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 3.552713678800501e-15
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/b/selected/billboard": {
+      "rescored": {
+        "root": 11.574074075465473,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.714285714285714
+      },
+      "archived": {
+        "root": 11.574074075465473,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.714285714285714
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/c/selected/guitarset": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/c/selected/swd": {
+      "rescored": {
+        "root": 15.293100811879738,
+        "majmin": 5.976699421810515,
+        "triads": 5.976699421810515,
+        "tetrads": 5.976699421810515,
+        "boundary_f1": 23.728813559322035
+      },
+      "archived": {
+        "root": 15.293100811879738,
+        "majmin": 5.9766994218105145,
+        "triads": 5.9766994218105145,
+        "tetrads": 5.9766994218105145,
+        "boundary_f1": 23.728813559322035
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 8.881784197001252e-16,
+        "triads": 8.881784197001252e-16,
+        "tetrads": 8.881784197001252e-16,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/c/selected/billboard": {
+      "rescored": {
+        "root": 11.574074075465473,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 6.451612903225806
+      },
+      "archived": {
+        "root": 11.574074075465473,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 6.451612903225806
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/d/selected/guitarset": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 4.081632653061225
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 4.081632653061225
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/d/selected/swd": {
+      "rescored": {
+        "root": 14.312426977456148,
+        "majmin": 5.486362504598722,
+        "triads": 5.486362504598722,
+        "tetrads": 5.486362504598722,
+        "boundary_f1": 28.571428571428573
+      },
+      "archived": {
+        "root": 14.31242697745615,
+        "majmin": 5.486362504598722,
+        "triads": 5.486362504598722,
+        "tetrads": 5.486362504598722,
+        "boundary_f1": 28.57142857142857
+      },
+      "abs_difference": {
+        "root": 1.7763568394002505e-15,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 3.552713678800501e-15
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/d/selected/billboard": {
+      "rescored": {
+        "root": 11.574074075465473,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.714285714285714
+      },
+      "archived": {
+        "root": 11.574074075465473,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 5.714285714285714
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261120/d+HMM/billboard": {
+      "rescored": {
+        "root": 10.185185185412706,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 40.0
+      },
+      "archived": {
+        "root": 10.185185185412706,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 40.0
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/a/selected/guitarset": {
+      "rescored": {
+        "root": 0.4629629649662729,
+        "majmin": 1.793628455321302,
+        "triads": 0.4629629649662729,
+        "tetrads": 0.0,
+        "boundary_f1": 4.761904761904762
+      },
+      "archived": {
+        "root": 0.462962964966273,
+        "majmin": 1.793628455321302,
+        "triads": 0.462962964966273,
+        "tetrads": 0.0,
+        "boundary_f1": 4.761904761904762
+      },
+      "abs_difference": {
+        "root": 5.551115123125783e-17,
+        "majmin": 0.0,
+        "triads": 5.551115123125783e-17,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/a/selected/swd": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 25.714285714285715
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 25.71428571428571
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 3.552713678800501e-15
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/a/selected/billboard": {
+      "rescored": {
+        "root": 4.869249135713293,
+        "majmin": 3.2407407451179626,
+        "triads": 3.2407407451179626,
+        "tetrads": 0.0,
+        "boundary_f1": 2.5641025641025643
+      },
+      "archived": {
+        "root": 4.869249135713294,
+        "majmin": 3.2407407451179626,
+        "triads": 3.2407407451179626,
+        "tetrads": 0.0,
+        "boundary_f1": 2.564102564102564
+      },
+      "abs_difference": {
+        "root": 8.881784197001252e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 4.440892098500626e-16
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/a+HMM/billboard": {
+      "rescored": {
+        "root": 2.0914713556077658,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 2.0914713556077653,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 4.440892098500626e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/b/selected/guitarset": {
+      "rescored": {
+        "root": 0.4629629649662729,
+        "majmin": 1.793628455321302,
+        "triads": 0.4629629649662729,
+        "tetrads": 0.0,
+        "boundary_f1": 4.819277108433735
+      },
+      "archived": {
+        "root": 0.462962964966273,
+        "majmin": 1.793628455321302,
+        "triads": 0.462962964966273,
+        "tetrads": 0.0,
+        "boundary_f1": 4.819277108433735
+      },
+      "abs_difference": {
+        "root": 5.551115123125783e-17,
+        "majmin": 0.0,
+        "triads": 5.551115123125783e-17,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/b/selected/swd": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 23.68421052631579
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 23.684210526315788
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 3.552713678800501e-15
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/b/selected/billboard": {
+      "rescored": {
+        "root": 2.314814815093094,
+        "majmin": 1.388888890052762,
+        "triads": 1.388888890052762,
+        "tetrads": 0.0,
+        "boundary_f1": 2.857142857142857
+      },
+      "archived": {
+        "root": 2.3148148150930936,
+        "majmin": 1.388888890052762,
+        "triads": 1.388888890052762,
+        "tetrads": 0.0,
+        "boundary_f1": 2.857142857142857
+      },
+      "abs_difference": {
+        "root": 4.440892098500626e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/c/selected/guitarset": {
+      "rescored": {
+        "root": 0.4629629649662729,
+        "majmin": 1.793628455321302,
+        "triads": 0.4629629649662729,
+        "tetrads": 0.0,
+        "boundary_f1": 4.878048780487805
+      },
+      "archived": {
+        "root": 0.462962964966273,
+        "majmin": 1.793628455321302,
+        "triads": 0.462962964966273,
+        "tetrads": 0.0,
+        "boundary_f1": 4.878048780487805
+      },
+      "abs_difference": {
+        "root": 5.551115123125783e-17,
+        "majmin": 0.0,
+        "triads": 5.551115123125783e-17,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/c/selected/swd": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 24.65753424657534
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 24.65753424657534
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/c/selected/billboard": {
+      "rescored": {
+        "root": 2.314814815093094,
+        "majmin": 1.388888890052762,
+        "triads": 1.388888890052762,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 2.3148148150930936,
+        "majmin": 1.388888890052762,
+        "triads": 1.388888890052762,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 4.440892098500626e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/d/selected/guitarset": {
+      "rescored": {
+        "root": 0.4629629649662729,
+        "majmin": 1.793628455321302,
+        "triads": 0.4629629649662729,
+        "tetrads": 0.0,
+        "boundary_f1": 4.651162790697675
+      },
+      "archived": {
+        "root": 0.462962964966273,
+        "majmin": 1.793628455321302,
+        "triads": 0.462962964966273,
+        "tetrads": 0.0,
+        "boundary_f1": 4.651162790697675
+      },
+      "abs_difference": {
+        "root": 5.551115123125783e-17,
+        "majmin": 0.0,
+        "triads": 5.551115123125783e-17,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/d/selected/swd": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 26.666666666666668
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 26.666666666666668
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/d/selected/billboard": {
+      "rescored": {
+        "root": 2.314814815093094,
+        "majmin": 1.388888890052762,
+        "triads": 1.388888890052762,
+        "tetrads": 0.0,
+        "boundary_f1": 2.9411764705882355
+      },
+      "archived": {
+        "root": 2.3148148150930936,
+        "majmin": 1.388888890052762,
+        "triads": 1.388888890052762,
+        "tetrads": 0.0,
+        "boundary_f1": 2.941176470588235
+      },
+      "abs_difference": {
+        "root": 4.440892098500626e-16,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 4.440892098500626e-16
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    },
+    "20261121/d+HMM/billboard": {
+      "rescored": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "archived": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "abs_difference": {
+        "root": 0.0,
+        "majmin": 0.0,
+        "triads": 0.0,
+        "tetrads": 0.0,
+        "boundary_f1": 0.0
+      },
+      "recordings_match": true,
+      "per_song_tetrads_max_abs_points": 0.0
+    }
+  },
+  "gate": {
+    "recomputed_from_rescored": {
+      "verdict": "FAIL",
+      "contrasts": {
+        "d_minus_a": {
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "margin": 0.5,
+          "seeds_meeting": 0,
+          "holds": false
+        },
+        "d_minus_a_hmm": {
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "margin": 0.3,
+          "seeds_meeting": 0,
+          "holds": false
+        },
+        "d_minus_b": {
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "margin": 0.3,
+          "seeds_meeting": 0,
+          "holds": false
+        },
+        "d_minus_c": {
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "margin": 0.3,
+          "seeds_meeting": 0,
+          "holds": false
+        }
+      },
+      "pseudo_minus_a_means": {
+        "b": 0.0,
+        "c": 0.0
+      },
+      "guards": {
+        "boundary_f1": true,
+        "guitarset": true,
+        "swd": true
+      },
+      "a_hmm_available": true,
+      "s1_human_replication_flag": true,
+      "test_authorized": false
+    },
+    "archived": {
+      "verdict": "FAIL",
+      "contrasts": {
+        "d_minus_a": {
+          "name": "d-a",
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "margin": 0.5,
+          "seeds_meeting": 0,
+          "holds": false
+        },
+        "d_minus_b": {
+          "name": "d-b",
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "margin": 0.3,
+          "seeds_meeting": 0,
+          "holds": false
+        },
+        "d_minus_c": {
+          "name": "d-c",
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "margin": 0.3,
+          "seeds_meeting": 0,
+          "holds": false
+        },
+        "d_minus_a_hmm": {
+          "name": "d-(a+HMM)",
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "margin": 0.3,
+          "seeds_meeting": 0,
+          "holds": false
+        }
+      },
+      "pseudo_minus_a_means": {
+        "b": 0.0,
+        "c": 0.0
+      },
+      "guards": {
+        "boundary_f1": true,
+        "guitarset": true,
+        "swd": true
+      },
+      "a_hmm_available": true,
+      "s1_human_replication_flag": true,
+      "test_authorized": false
+    }
+  },
+  "test": {
+    "scored": false,
+    "statement": "Billboard test (111) was not opened or scored by this verifier. It is scored exactly once, only after a verified dev PASS or PARTIAL, in a later locked step."
+  },
+  "not_verified": [
+    "Training itself is not re-run; selection is replayed from recorded history only.",
+    "Bitwise CUDA reproduction: rescoring runs on CPU within the stated tolerance.",
+    "Feature NPZ byte identity between Kaggle and local caches (same recipe; see local_inputs).",
+    "Full student lambda bisection is not re-run; the recorded trace is replayed and the selected lambda is recounted on CPU.",
+    "Non-gating paired bootstrap intervals are not recomputed.",
+    "Terminal-checkpoint metrics are not rescored (terminal weights are not exported).",
+    "Billboard test: not opened or scored.",
+    "Smoke metrics carry no performance meaning."
+  ]
+}
