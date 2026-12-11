@@ -1,0 +1,141 @@
+# S2a — Pseudo-label có cấu trúc đoạn trên Billboard train_hidden
+
+**Trạng thái 11/12/2026: đã implement, đã kiểm tra local, chờ chạy Kaggle.** Chưa chạy full S2a, chưa có kết quả S2a nào. Bước tiếp theo: PhatLavar chạy notebook trên Kaggle (checkpoint H3).
+
+[English](S2A_INSTRUCTION.md). Run `s2a-segment-structured-pseudo-labels-v1`. Config [s2a-pseudo-labels.json](../../configs/student/s2a-pseudo-labels.json). Notebook [s02a_pseudo_labels.ipynb](../../notebooks/student/s02a_pseudo_labels.ipynb). Receipt [setup-verification.json](../../reports/student/s2a-pseudo-labels/setup-verification.json). Commit implement `e6a16d3` (base revision trong receipt: `e1a18c8`).
+
+Loại: **adaptation, không phải reproduction.** Pseudo-label hard ở stage 1 của Phan et al. (arXiv 2602.19778) được chuyển sang train joint một stage với target có cấu trúc HMM (F + Viterbi). Thuật ngữ trong báo cáo: **segment-structured pseudo-labeling / self-training**, không gọi là two-teacher KD. Teacher là B13 F frozen cộng HMM decoding (một teacher cộng decode có cấu trúc).
+
+Bằng chứng trước: S1 KD trên cùng bài đã có nhãn không có gain ([S1](S1_INSTRUCTION-VIE.md)). Step 0 bỏ vai trò boundary của E và đặt F + HMM làm segmenter bắt buộc ([Step 0](../baselines/STEP0_F_HMM_CONTROL-VIE.md)). Billboard `train_hidden` (146 bài đại diện) được giữ cho pseudo-labeling từ P0; F chưa từng train trên tập này.
+
+## 1. Protocol đã khóa (khóa bởi PhatLavar ngày 2026-12-11)
+
+**Câu hỏi.** Khi student nhỏ học pseudo-label từ F frozen trên bài chưa từng thấy, nhãn được làm nhất quán theo đoạn bằng F + HMM (Step 0 H1, λ = 3.0344) có giúp hơn nhãn F argmax hoặc nhãn F làm mượt Gaussian có cùng tỉ lệ đổi hợp âm không? Gain có vượt student chỉ học nhãn người rồi decode bằng HMM không?
+
+**Anti-claim cần loại trừ.** "Pseudo-label nhất quán theo đoạn có ích." Gain có thể chỉ đến từ (i) thêm feature in-domain hay self-training, (ii) giảm tỉ lệ đổi hợp âm nói chung, hoặc (iii) làm mượt output mà HMM lúc inference đã cho.
+
+### Các arm
+
+Luồng nhãn người giống hệt ở mọi arm: student S1, draw G/S/B 25/25/50 như S1, batch 16, CE full chord của người. Arm b–d thêm luồng pseudo: 8 window 108 frame không chồng lấn mỗi update, RNG riêng (seed + 1). Window giống nhau giữa b–d; chỉ nhãn khác. Loss L = (1−α)L_h + αL_p với α = 0.3, CE hard 170 class trên luồng pseudo, không lọc confidence, X pseudo bị bỏ qua, N giữ lại.
+
+| ID | Pseudo-label | Vai trò |
+|---|---|---|
+| a | không | đối chứng chỉ nhãn người; lặp lại mới arm human của S1 (không dùng lại) |
+| b | F argmax từng frame trên `train_hidden` | adapt từ Phan et al. |
+| c | Posterior F làm mượt Gaussian (σ theo frame) rồi argmax | đối chứng làm mượt; σ chọn không dùng nhãn sao cho tổng số lần đổi trên `train_hidden` trong ±1% của d |
+| d | F + Viterbi, λ = 3.0344 (Step 0 H1, calibrate trên train) | **treatment** |
+| a+HMM, d+HMM | Viterbi trên posterior của student đã chọn; λ mỗi student calibrate trên Billboard train theo quy tắc Step 0 | loại trừ giải thích bằng làm mượt lúc inference (CPU, không train) |
+
+Arm e (nhãn kiểu d trên bài `train_labeled`) **đã bị bỏ** khi khóa.
+
+### Dữ liệu, metric, ngân sách, selection
+
+| Mục | Giá trị |
+|---|---|
+| Pool không nhãn | 146 bài `train_hidden` (`splits/billboard-v1.csv`). Chỉ đọc feature: không bao giờ mở `full.tar.xz` cho hidden hay test. Cắt theo độ dài feature, không theo annotation (A6) |
+| Sinh pseudo-label | CPU, local, B13 F frozen (pin S1). Một bank nhãn b/c/d, có hash từng record |
+| Dev | GuitarSet 60, SWD 10, Billboard 110 (đã lộ nhiều lần) |
+| Held-out | Billboard `test` 111, chấm **đúng một lần**, chỉ sau PASS hoặc PARTIAL trên dev |
+| Chính | Tetrads Billboard theo raw reference, weighted theo thời lượng, student argmax |
+| Phụ | Root/MajMin/Triads; BF1 ±0.2 s (và ±0.1/0.5); over/under-segmentation và Seg; số lần đổi mỗi bài; recall theo quality; Tetrads G/S; tỉ lệ đổi của pseudo-label và độ trùng b/c/d |
+| Seed | 20261119, 20261120, 20261121. Một seed chỉ là screen |
+| Ngân sách | 2.000 update mỗi run; 12 run (a–d × 3 seed). Ước tính ~22 phút/run pseudo trên T4, cap 45 phút/run, ≤ 6 GPU-giờ, không tự kéo dài |
+| Selection | Như S1: maximum strict sớm nhất của Tetrads Billboard dev, kiểm mỗi 100 update. Báo cả output cuối |
+| Bất định | Bootstrap theo recording, ghép cặp, 10.000 lần, không dùng làm gate |
+
+### Gate (điểm phần trăm, cố định trước mọi output S2)
+
+Mọi Δ là trung bình hiệu ghép cặp theo seed của Tetrads Billboard dev.
+
+| Kiểm tra | Quy tắc |
+|---|---|
+| Validity | F replay CPU trên dev khớp Step 0 A0 (Tetrads lệch ≤ 0.05 điểm). Không có nhãn hidden, dev hay test trong target. a(seed 20261119) trong ±0.5 của S1 human 46.606; nếu ngoài khoảng thì **chỉ gắn cờ** |
+| PASS (claim về đoạn) | Δ(d−a) ≥ +0.5, Δ(d−b) ≥ +0.3, Δ(d−c) ≥ +0.3 và Tet(d) ≥ Tet(a+HMM) + 0.3, mỗi điều kiện đúng ở ≥ 2/3 seed. Guard: BF1 của d ≥ BF1 của a − 1.0; G/S giảm ≤ 1.0 so với a |
+| PARTIAL (pseudo-label có ích, phân đoạn thì không) | max(b, c) − a ≥ +0.5 nhưng d trượt một điều kiện d so với b/c |
+| FAIL | Không arm pseudo nào đạt +0.5 so với a |
+| Test (một lần) | Chỉ khi PASS hoặc PARTIAL: chấm a, b, c, d (mọi seed) trên `test`. Xác nhận nếu dấu của contrast đạt giữ nguyên và Δ ≥ +0.3 |
+
+### Kết cục
+
+| Kết quả | Tiếp theo |
+|---|---|
+| PASS và test xác nhận | Đề xuất S2b (mở rộng bằng audio CC, cùng arm) và target soft hoặc forward-backward |
+| PARTIAL | Bác bỏ claim phân đoạn ở quy mô này; giữ pseudo-labeling như gain chung. PhatLavar quyết định S2b |
+| FAIL | Giữ kết quả. Không sweep α, λ hay σ. Pool chỉ khoảng 0.7% quy mô của Phan et al., nên fail không đóng câu hỏi quy mô; S2b chỉ khi có quyết định mới của người |
+
+### Sổ giả định
+
+| ID | Lựa chọn | Nguồn / ý nghĩa |
+|---|---|---|
+| A1 | Pseudo-label hard 170 class ở b–d | Đường Viterbi là hard; Phan stage 1 dùng argmax hard. Nhãn soft hoãn lại |
+| A2 | Không chọn theo confidence | Phan stage 1 giữ 100% frame; quy tắc selective-KD (0.1/0.9) của Phan là trọng số KD stage 2, không dùng |
+| A3 | Train joint, α = 0.3 | Giá trị Eq. 3 của Phan, mượn cho vai trò khác (adaptation). Phan train hai stage |
+| A4 | λ = 3.0344 cố định | Calibrate trên train ở Step 0; không tune trên dev |
+| A5 | σ của c khớp số lần đổi của d trên dữ liệu không nhãn | Không dùng nhãn; tách Viterbi khỏi làm mượt ở cùng tỉ lệ đổi |
+| A6 | Feature hidden cắt theo độ dài feature | Bài có nhãn cắt theo annotation nên hình học hơi khác; im lặng cuối bài có thể vào như N |
+| A7 | 2.000 update, student và scaler của S1 | So sánh được với S1. S1 chọn đúng cap, nên chưa chứng minh hội tụ |
+| A8 | Ngưỡng +0.5 / +0.3 | Chọn trước; nhỏ hơn +1.0 của S1 vì 3 seed và pool nhỏ. Không suy từ output S2 nào |
+
+### Quyết định khi khóa (PhatLavar, 2026-12-11)
+
+PhatLavar cho phép thiết kế S2 và khóa protocol với cả tám quyết định được đề xuất:
+
+1. Chạy S2a trên Billboard `train_hidden` trước. S2b (audio CC) **chưa được phép**, cần duyệt download riêng.
+2. Ba seed (20261119/20/21).
+3. Bỏ arm e. Các arm: a, b, c, d cùng đối chứng HMM lúc inference a+HMM và d+HMM.
+4. Giữ α = 0.3 và 8 window pseudo mỗi update.
+5. Khớp c với d theo số lần đổi dự đoán, không dùng nhãn.
+6. Giữ ngưỡng 0.5 / 0.3, quy tắc 2/3 seed và điều kiện a+HMM như đã viết.
+7. Billboard `test` chỉ được chấm đúng một lần, chỉ sau PASS hoặc PARTIAL.
+8. Câu hỏi giấy phép NC cho S2b hoãn lại (S2b chưa được phép).
+
+Làm rõ khi khóa: teacher là F + HMM decoding (một teacher cộng decode có cấu trúc), train joint một stage, nhãn Viterbi hard, không lọc confidence. Lọc theo vùng, train hai stage và soft KD trung bình theo đoạn hoãn sang vòng sau.
+
+## 2. Implementation
+
+Mới: `src/acr/data/pseudo.py` (đọc feature hidden, không đọc nhãn), `src/acr/training/pseudo.py`, `src/acr/experiments/pseudo_targets.py` (sinh và đóng gói bank), `src/acr/experiments/s2a.py` (ma trận run, đối chứng HMM, so sánh, export), `tests/test_pseudo_labels.py`, notebook và setup receipt. Sửa thêm, không đổi mặc định: `src/acr/evaluation/btc.py` (hook `decode=`) và `src/acr/evaluation/student.py` (truyền decode; BF1 ở 0.1/0.2/0.5 s).
+
+### Diễn giải và ghi chú của implementer (không đổi protocol)
+
+1. RNG pseudo `seed + 1` trùng seed với generator luồng SWD của S1, nên các draw có tương quan; chúng giống hệt nhau giữa b–d.
+2. Lưới σ, filter mode (`nearest`) và truncation (4.0) là chi tiết implementation, cố định trước khi sinh pseudo-label nào; đã ghi trong config.
+3. Kết cục gate mà protocol không bao phủ trả về UNCLASSIFIED và được báo cho PhatLavar, không kèm verdict. Guard dùng hiệu trung bình.
+4. Smoke dùng σ/λ gần nhất khi không đạt dải ±1% (bank smoke: 3 bài bị cắt, `skipped_band`).
+
+## 3. Bằng chứng local (setup receipt)
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Chặn nhãn hidden | Reader chỉ mở `billboard-2.0-chordino.tar.xz`. Unit test dùng audit hook chứng minh `full.tar.xz` không bao giờ được mở; cả hai lần sinh thật được audit với `full_tar_xz_opened: false` |
+| Bank pseudo (full) | 146 record, 9.00 giờ, 348.902 frame; CPU 465.5 s; metadata sha256 `fb9b240d4ccc4e6e2af08867844d47053e495290c7f9b3df41ca1bf49e37aea1` (smoke `4fc26386413d2fbb4579d47270cc93ba296fea7492d621c88b1140c38b9b3482`) |
+| Validity F replay | 110 bài Billboard dev, Tetrads 49.80085 so với Step 0 A0 49.80085, lệch 0.0 điểm: đạt |
+| Calibrate σ | khớp: σ = 4.149 frame; c 14.568 lần đổi so với target d 14.424 |
+| Pseudo-label gộp | số lần đổi b/c/d 28.209 / 14.568 / 14.424; độ trùng b–c 0.897, b–d 0.929, c–d 0.941 |
+| Test (implementer) | 102 chạy, 0 failure, 0 error; 23 test S2a mới; Black không đổi 7 file |
+| Test (main session chạy lại) | 41 test S2a/Step 0 và 24 test student S1 hiện có đều pass |
+| Smoke notebook (CPU) | 30 stage hoàn tất (3 seed × 4 arm profile + train, cộng 6 HMM); verdict `SMOKE_ONLY`. Điểm smoke không mang ý nghĩa chất lượng |
+| ZIP input Kaggle | `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip`, 27.135.663 byte, sha256 `fee7abc8a41b40cc3d22b498ac58dcb7f7892ec49876e32bc51314be045f2045` (main session xác nhận độc lập) |
+
+`"committed": false` trong receipt phản ánh trạng thái lúc viết; các file đã được commit sau đó trong `e6a16d3`.
+
+## 4. Các bước Kaggle cho PhatLavar (checkpoint H3)
+
+1. Kiểm tra `main` trên GitHub có `e6a16d3` (đã push). Notebook lấy code từ GitHub, và identity của bank cần hash LF giống hệt.
+2. Upload `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip` (sha256 `fee7abc8…2045`, 27 MB) làm Kaggle Dataset và gắn làm Input. Dạng ZIP và dạng Kaggle tự giải nén đều được nhận và kiểm theo pin metadata.
+3. Mở `notebooks/student/s02a_pseudo_labels.ipynb` trên Kaggle, bật **GPU và Internet**. Chạy cell theo thứ tự: setup, chuẩn bị route NNLS, smoke, rồi ma trận full (12 run train, mỗi run 2.000 update, cap 45 phút/stage, không tự kéo dài; sau đó a+HMM và d+HMM).
+4. Tải `s2a-pseudo-labels-results.zip` và `s2a-pseudo-labels-results-checkpoints.zip` về `runs/imports/` local.
+5. Báo lại. Kết quả chỉ được diễn giải sau lượt verify theo gate đã khóa.
+
+## 5. Chưa kiểm chứng
+
+- Train CUDA full 2.000 update, thời gian GPU (ước ~22 phút/run) và cap 45 phút.
+- Phía Kaggle: git clone/pip/apt/download và upload/giải nén Input.
+- Tạo ZIP bằng `export()` (cần ma trận full).
+- Calibrate λ của student đạt dải ±1% trên Billboard train full (smoke dùng penalty gần nhất).
+- Chấm Billboard `test`: hoãn, chưa implement; phụ thuộc PASS hoặc PARTIAL trên dev.
+- Chưa viết verifier kết quả S2 (tương tự `tools/verify_student.py`).
+- Tài liệu: chưa chạy skill `novelty-check`, `ablation-planner` và `research-lit`; không chứng nhận novelty.
+
+## 6. Kết quả trả về
+
+**Đang chờ.** Chưa nhận hay verify lượt chạy Kaggle nào. Mục này sẽ được bổ sung sau khi verify các ZIP trả về; không sửa protocol đã khóa ở trên.
