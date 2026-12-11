@@ -1,0 +1,4647 @@
+{
+  "protocol": "t01-frozen-teacher-baseline-v1",
+  "smoke": null,
+  "validity_only": false,
+  "cache": {
+    "billboard": {
+      "cache": "data/processed/whole-record-nnls1/full/billboard",
+      "status": "complete",
+      "identity_match": {
+        "protocol": true,
+        "corpus": true,
+        "smoke": true,
+        "roles": true,
+        "sources": true,
+        "source_sha256_lf": true,
+        "tools_except_transform": true
+      },
+      "json_artifacts_match_after_lf": {
+        "references.json": true,
+        "index.json": true,
+        "audio.json": true
+      },
+      "npz_artifacts": 477,
+      "npz_byte_mismatches": 477,
+      "local_metadata_seals_local_files": true,
+      "dev_times_and_frame_labels_equal_recorded_export": 110,
+      "dev_recordings": 110,
+      "local_numpy": "2.5.5",
+      "exported_numpy": "2.1.3",
+      "accepted_by": "content_equivalence_human_flag"
+    },
+    "guitarset": {
+      "cache": "data/processed/whole-record-nnls1/full/guitarset",
+      "status": "complete",
+      "identity_match": {
+        "protocol": true,
+        "corpus": true,
+        "smoke": true,
+        "roles": true,
+        "sources": true,
+        "source_sha256_lf": true,
+        "tools_except_transform": true
+      },
+      "json_artifacts_match_after_lf": {
+        "references.json": true,
+        "index.json": true,
+        "audio.json": true
+      },
+      "npz_artifacts": 300,
+      "npz_byte_mismatches": 300,
+      "local_metadata_seals_local_files": true,
+      "dev_times_and_frame_labels_equal_recorded_export": 60,
+      "dev_recordings": 60,
+      "local_numpy": "2.5.5",
+      "exported_numpy": "2.1.3",
+      "accepted_by": "content_equivalence_human_flag"
+    },
+    "swd": {
+      "cache": "data/processed/whole-record-nnls1/full/swd",
+      "status": "complete",
+      "identity_match": {
+        "protocol": true,
+        "corpus": true,
+        "smoke": true,
+        "roles": true,
+        "sources": true,
+        "source_sha256_lf": true,
+        "tools_except_transform": true
+      },
+      "json_artifacts_match_after_lf": {
+        "references.json": true,
+        "index.json": true,
+        "audio.json": true
+      },
+      "npz_artifacts": 48,
+      "npz_byte_mismatches": 48,
+      "local_metadata_seals_local_files": true,
+      "dev_times_and_frame_labels_equal_recorded_export": 10,
+      "dev_recordings": 10,
+      "local_numpy": "2.5.5",
+      "exported_numpy": "2.1.3",
+      "accepted_by": "content_equivalence_human_flag"
+    }
+  },
+  "test_members_missing_names_only": {
+    "labels": [],
+    "features": []
+  },
+  "calibration": {
+    "billboard": {
+      "train_recordings": 367,
+      "train_reference_changes": 33645,
+      "lambda_count": {
+        "status": "matched",
+        "penalty": 3.034423828125,
+        "changes": 33981,
+        "nearest_penalty": 3.034423828125,
+        "target": 33645,
+        "trace": [
+          {
+            "stage": "grid",
+            "penalty": 0.0,
+            "changes": 66938
+          },
+          {
+            "stage": "grid",
+            "penalty": 0.5,
+            "changes": 50474
+          },
+          {
+            "stage": "grid",
+            "penalty": 1.0,
+            "changes": 44433
+          },
+          {
+            "stage": "grid",
+            "penalty": 2.0,
+            "changes": 37931
+          },
+          {
+            "stage": "grid",
+            "penalty": 3.0,
+            "changes": 34089
+          },
+          {
+            "stage": "grid",
+            "penalty": 4.0,
+            "changes": 31463
+          },
+          {
+            "stage": "grid",
+            "penalty": 6.0,
+            "changes": 27689
+          },
+          {
+            "stage": "grid",
+            "penalty": 8.0,
+            "changes": 25081
+          },
+          {
+            "stage": "grid",
+            "penalty": 12.0,
+            "changes": 21335
+          },
+          {
+            "stage": "grid",
+            "penalty": 16.0,
+            "changes": 18682
+          },
+          {
+            "stage": "grid",
+            "penalty": 24.0,
+            "changes": 14895
+          },
+          {
+            "stage": "grid",
+            "penalty": 32.0,
+            "changes": 11957
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.5,
+            "changes": 32637
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.25,
+            "changes": 33333
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.125,
+            "changes": 33704
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.0625,
+            "changes": 33907
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.03125,
+            "changes": 33992
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.046875,
+            "changes": 33941
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.0390625,
+            "changes": 33969
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.03515625,
+            "changes": 33976
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.033203125,
+            "changes": 33988
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.0341796875,
+            "changes": 33983
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.03466796875,
+            "changes": 33981
+          },
+          {
+            "stage": "bisection",
+            "penalty": 3.034423828125,
+            "changes": 33981
+          }
+        ]
+      },
+      "sigma": {
+        "status": "matched",
+        "penalty": 4.30517578125,
+        "changes": 33980,
+        "nearest_penalty": 4.30517578125,
+        "target": 33645,
+        "trace": [
+          {
+            "stage": "grid",
+            "penalty": 0.0,
+            "changes": 66938
+          },
+          {
+            "stage": "grid",
+            "penalty": 0.5,
+            "changes": 64511
+          },
+          {
+            "stage": "grid",
+            "penalty": 1.0,
+            "changes": 58350
+          },
+          {
+            "stage": "grid",
+            "penalty": 2.0,
+            "changes": 47840
+          },
+          {
+            "stage": "grid",
+            "penalty": 3.0,
+            "changes": 40279
+          },
+          {
+            "stage": "grid",
+            "penalty": 4.0,
+            "changes": 35186
+          },
+          {
+            "stage": "grid",
+            "penalty": 6.0,
+            "changes": 28672
+          },
+          {
+            "stage": "grid",
+            "penalty": 8.0,
+            "changes": 24344
+          },
+          {
+            "stage": "grid",
+            "penalty": 12.0,
+            "changes": 18265
+          },
+          {
+            "stage": "grid",
+            "penalty": 16.0,
+            "changes": 14357
+          },
+          {
+            "stage": "grid",
+            "penalty": 24.0,
+            "changes": 9874
+          },
+          {
+            "stage": "grid",
+            "penalty": 32.0,
+            "changes": 7186
+          },
+          {
+            "stage": "bisection",
+            "penalty": 5.0,
+            "changes": 31554
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.5,
+            "changes": 33200
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.25,
+            "changes": 34172
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.375,
+            "changes": 33677
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.3125,
+            "changes": 33944
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.28125,
+            "changes": 34067
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.296875,
+            "changes": 34005
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.3046875,
+            "changes": 33982
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.30859375,
+            "changes": 33963
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.306640625,
+            "changes": 33973
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.3056640625,
+            "changes": 33980
+          },
+          {
+            "stage": "bisection",
+            "penalty": 4.30517578125,
+            "changes": 33980
+          }
+        ]
+      }
+    },
+    "guitarset": {
+      "train_recordings": 240,
+      "train_reference_changes": 2114,
+      "lambda_count": {
+        "status": "matched",
+        "penalty": 9.2490234375,
+        "changes": 2134,
+        "nearest_penalty": 9.2490234375,
+        "target": 2114,
+        "trace": [
+          {
+            "stage": "grid",
+            "penalty": 0.0,
+            "changes": 8032
+          },
+          {
+            "stage": "grid",
+            "penalty": 0.5,
+            "changes": 5768
+          },
+          {
+            "stage": "grid",
+            "penalty": 1.0,
+            "changes": 4961
+          },
+          {
+            "stage": "grid",
+            "penalty": 2.0,
+            "changes": 4033
+          },
+          {
+            "stage": "grid",
+            "penalty": 3.0,
+            "changes": 3480
+          },
+          {
+            "stage": "grid",
+            "penalty": 4.0,
+            "changes": 3121
+          },
+          {
+            "stage": "grid",
+            "penalty": 6.0,
+            "changes": 2624
+          },
+          {
+            "stage": "grid",
+            "penalty": 8.0,
+            "changes": 2294
+          },
+          {
+            "stage": "grid",
+            "penalty": 12.0,
+            "changes": 1869
+          },
+          {
+            "stage": "grid",
+            "penalty": 16.0,
+            "changes": 1612
+          },
+          {
+            "stage": "grid",
+            "penalty": 24.0,
+            "changes": 1284
+          },
+          {
+            "stage": "grid",
+            "penalty": 32.0,
+            "changes": 1080
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.0,
+            "changes": 2066
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.0,
+            "changes": 2152
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.5,
+            "changes": 2109
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.25,
+            "changes": 2134
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.125,
+            "changes": 2144
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.1875,
+            "changes": 2139
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.21875,
+            "changes": 2137
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.234375,
+            "changes": 2137
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.2421875,
+            "changes": 2136
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.24609375,
+            "changes": 2136
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.248046875,
+            "changes": 2136
+          },
+          {
+            "stage": "bisection",
+            "penalty": 9.2490234375,
+            "changes": 2134
+          }
+        ]
+      },
+      "sigma": {
+        "status": "matched",
+        "penalty": 10.1982421875,
+        "changes": 2133,
+        "nearest_penalty": 10.1982421875,
+        "target": 2114,
+        "trace": [
+          {
+            "stage": "grid",
+            "penalty": 0.0,
+            "changes": 8032
+          },
+          {
+            "stage": "grid",
+            "penalty": 0.5,
+            "changes": 7699
+          },
+          {
+            "stage": "grid",
+            "penalty": 1.0,
+            "changes": 6956
+          },
+          {
+            "stage": "grid",
+            "penalty": 2.0,
+            "changes": 5541
+          },
+          {
+            "stage": "grid",
+            "penalty": 3.0,
+            "changes": 4576
+          },
+          {
+            "stage": "grid",
+            "penalty": 4.0,
+            "changes": 3805
+          },
+          {
+            "stage": "grid",
+            "penalty": 6.0,
+            "changes": 3003
+          },
+          {
+            "stage": "grid",
+            "penalty": 8.0,
+            "changes": 2502
+          },
+          {
+            "stage": "grid",
+            "penalty": 12.0,
+            "changes": 1929
+          },
+          {
+            "stage": "grid",
+            "penalty": 16.0,
+            "changes": 1594
+          },
+          {
+            "stage": "grid",
+            "penalty": 24.0,
+            "changes": 1150
+          },
+          {
+            "stage": "grid",
+            "penalty": 32.0,
+            "changes": 864
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.0,
+            "changes": 2174
+          },
+          {
+            "stage": "bisection",
+            "penalty": 11.0,
+            "changes": 2026
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.5,
+            "changes": 2085
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.25,
+            "changes": 2128
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.125,
+            "changes": 2149
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.1875,
+            "changes": 2139
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.21875,
+            "changes": 2131
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.203125,
+            "changes": 2133
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.1953125,
+            "changes": 2136
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.19921875,
+            "changes": 2133
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.197265625,
+            "changes": 2136
+          },
+          {
+            "stage": "bisection",
+            "penalty": 10.1982421875,
+            "changes": 2133
+          }
+        ]
+      }
+    },
+    "swd": {
+      "train_recordings": 38,
+      "train_reference_changes": 3394,
+      "lambda_count": {
+        "status": "matched",
+        "penalty": 1.235107421875,
+        "changes": 3426,
+        "nearest_penalty": 1.235107421875,
+        "target": 3394,
+        "trace": [
+          {
+            "stage": "grid",
+            "penalty": 0.0,
+            "changes": 5400
+          },
+          {
+            "stage": "grid",
+            "penalty": 0.5,
+            "changes": 4097
+          },
+          {
+            "stage": "grid",
+            "penalty": 1.0,
+            "changes": 3605
+          },
+          {
+            "stage": "grid",
+            "penalty": 2.0,
+            "changes": 3091
+          },
+          {
+            "stage": "grid",
+            "penalty": 3.0,
+            "changes": 2786
+          },
+          {
+            "stage": "grid",
+            "penalty": 4.0,
+            "changes": 2553
+          },
+          {
+            "stage": "grid",
+            "penalty": 6.0,
+            "changes": 2181
+          },
+          {
+            "stage": "grid",
+            "penalty": 8.0,
+            "changes": 1919
+          },
+          {
+            "stage": "grid",
+            "penalty": 12.0,
+            "changes": 1575
+          },
+          {
+            "stage": "grid",
+            "penalty": 16.0,
+            "changes": 1364
+          },
+          {
+            "stage": "grid",
+            "penalty": 24.0,
+            "changes": 1077
+          },
+          {
+            "stage": "grid",
+            "penalty": 32.0,
+            "changes": 872
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.5,
+            "changes": 3292
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.25,
+            "changes": 3424
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.125,
+            "changes": 3494
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.1875,
+            "changes": 3456
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.21875,
+            "changes": 3434
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.234375,
+            "changes": 3428
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.2421875,
+            "changes": 3426
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.23828125,
+            "changes": 3426
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.236328125,
+            "changes": 3426
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.2353515625,
+            "changes": 3426
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.23486328125,
+            "changes": 3428
+          },
+          {
+            "stage": "bisection",
+            "penalty": 1.235107421875,
+            "changes": 3426
+          }
+        ]
+      },
+      "sigma": {
+        "status": "matched",
+        "penalty": 2.8779296875,
+        "changes": 3425,
+        "nearest_penalty": 2.8779296875,
+        "target": 3394,
+        "trace": [
+          {
+            "stage": "grid",
+            "penalty": 0.0,
+            "changes": 5400
+          },
+          {
+            "stage": "grid",
+            "penalty": 0.5,
+            "changes": 5225
+          },
+          {
+            "stage": "grid",
+            "penalty": 1.0,
+            "changes": 4746
+          },
+          {
+            "stage": "grid",
+            "penalty": 2.0,
+            "changes": 3962
+          },
+          {
+            "stage": "grid",
+            "penalty": 3.0,
+            "changes": 3360
+          },
+          {
+            "stage": "grid",
+            "penalty": 4.0,
+            "changes": 2872
+          },
+          {
+            "stage": "grid",
+            "penalty": 6.0,
+            "changes": 2172
+          },
+          {
+            "stage": "grid",
+            "penalty": 8.0,
+            "changes": 1767
+          },
+          {
+            "stage": "grid",
+            "penalty": 12.0,
+            "changes": 1335
+          },
+          {
+            "stage": "grid",
+            "penalty": 16.0,
+            "changes": 1047
+          },
+          {
+            "stage": "grid",
+            "penalty": 24.0,
+            "changes": 745
+          },
+          {
+            "stage": "grid",
+            "penalty": 32.0,
+            "changes": 572
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.5,
+            "changes": 3651
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.75,
+            "changes": 3503
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.875,
+            "changes": 3428
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.9375,
+            "changes": 3393
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.90625,
+            "changes": 3415
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.890625,
+            "changes": 3417
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.8828125,
+            "changes": 3421
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.87890625,
+            "changes": 3421
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.876953125,
+            "changes": 3428
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.8779296875,
+            "changes": 3425
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.87744140625,
+            "changes": 3428
+          },
+          {
+            "stage": "bisection",
+            "penalty": 2.877685546875,
+            "changes": 3428
+          }
+        ]
+      }
+    }
+  },
+  "parameters": {
+    "billboard": {
+      "lambda": 3.034423828125,
+      "sigma": 4.30517578125
+    },
+    "guitarset": {
+      "lambda": 9.2490234375,
+      "sigma": 10.1982421875
+    },
+    "swd": {
+      "lambda": 1.235107421875,
+      "sigma": 2.8779296875
+    }
+  },
+  "validity": {
+    "frame_agreement": 1.0,
+    "a0_tetrads": 49.80084593914364,
+    "h1_tetrads": 50.142140345169175,
+    "lambda_count": 3.034423828125,
+    "checks": {
+      "a0_frame_agreement": true,
+      "a0_tetrads": true,
+      "h1_tetrads": true,
+      "lambda_count": true
+    },
+    "passed": true
+  },
+  "replay": {
+    "billboard": {
+      "frame_agreement": 1.0,
+      "a0_tetrads": 49.80084593914364,
+      "recorded_tetrads": 49.80084593914364
+    },
+    "guitarset": {
+      "frame_agreement": 1.0,
+      "a0_tetrads": 24.958214244828845,
+      "recorded_tetrads": 24.958214244828845
+    },
+    "swd": {
+      "frame_agreement": 1.0,
+      "a0_tetrads": 49.159930301963584,
+      "recorded_tetrads": 49.15993030196357
+    }
+  },
+  "billboard_train_rarity": {
+    "maj": "common",
+    "min": "common",
+    "dim": "rare",
+    "aug": "rare",
+    "sus2": "rare",
+    "sus4": "rare",
+    "maj6": "common",
+    "min6": "rare",
+    "7": "common",
+    "min7": "common",
+    "maj7": "common",
+    "minmaj7": "rare",
+    "hdim7": "rare",
+    "dim7": "rare"
+  },
+  "step0_dev_reference_rows": {
+    "E13": {
+      "recordings": 110,
+      "seconds": 23919.274444395996,
+      "changes_per_song": 13.181818181818182,
+      "internal_boundaries": 1450,
+      "root": 37.51852669253915,
+      "majmin": 34.02916592990283,
+      "triads": 30.81385764089342,
+      "tetrads": 25.1279901514212,
+      "boundary_0.1": {
+        "reference": 11122,
+        "predicted": 1450,
+        "matched": 140,
+        "absolute_error_seconds": 7.346685225041201,
+        "missed": 10982,
+        "extra": 1310,
+        "precision": 0.09655172413793103,
+        "recall": 0.012587664089192591,
+        "f1": 0.022271714922048998,
+        "mean_absolute_error_seconds": 0.052476323036008576
+      },
+      "boundary_0.2": {
+        "reference": 11122,
+        "predicted": 1450,
+        "matched": 293,
+        "absolute_error_seconds": 30.360610459147537,
+        "missed": 10829,
+        "extra": 1157,
+        "precision": 0.20206896551724138,
+        "recall": 0.026344182700953067,
+        "f1": 0.04661151765828826,
+        "mean_absolute_error_seconds": 0.10361983091859228
+      },
+      "boundary_0.5": {
+        "reference": 11122,
+        "predicted": 1450,
+        "matched": 653,
+        "absolute_error_seconds": 161.64296569472157,
+        "missed": 10469,
+        "extra": 797,
+        "precision": 0.4503448275862069,
+        "recall": 0.0587124617874483,
+        "f1": 0.10388164174355712,
+        "mean_absolute_error_seconds": 0.24753899800110502
+      },
+      "over": 94.66682485711355,
+      "under": 24.523277334907984,
+      "seg": 24.523277334907984,
+      "quality_recall": {
+        "maj": 0.4582233830229214,
+        "min": 0.16420258799801876,
+        "dim": 0.0,
+        "aug": 0.0,
+        "sus2": 0.0,
+        "sus4": 0.0,
+        "maj6": 0.0,
+        "min6": 0.0,
+        "7": 0.00704547716010916,
+        "min7": 0.0,
+        "maj7": 0.0,
+        "minmaj7": 0.0,
+        "hdim7": 0.0,
+        "dim7": 0.0,
+        "N": 0.0,
+        "X": null,
+        "OOV": null
+      }
+    },
+    "B21B": {
+      "recordings": 110,
+      "seconds": 23919.274444395996,
+      "changes_per_song": 174.65454545454546,
+      "internal_boundaries": 19212,
+      "root": 68.30122649198597,
+      "majmin": 65.52541342431738,
+      "triads": 59.34123765601121,
+      "tetrads": 48.245150010737845,
+      "boundary_0.1": {
+        "reference": 11122,
+        "predicted": 19212,
+        "matched": 3618,
+        "absolute_error_seconds": 183.4462918258729,
+        "missed": 7504,
+        "extra": 15594,
+        "precision": 0.18831980012492192,
+        "recall": 0.3253012048192771,
+        "f1": 0.23854420781960836,
+        "mean_absolute_error_seconds": 0.05070378436314895
+      },
+      "boundary_0.2": {
+        "reference": 11122,
+        "predicted": 19212,
+        "matched": 6016,
+        "absolute_error_seconds": 552.1871025867146,
+        "missed": 5106,
+        "extra": 13196,
+        "precision": 0.31313762231938375,
+        "recall": 0.540909908289876,
+        "f1": 0.3966506230632294,
+        "mean_absolute_error_seconds": 0.09178641997784484
+      },
+      "boundary_0.5": {
+        "reference": 11122,
+        "predicted": 19212,
+        "matched": 8717,
+        "absolute_error_seconds": 1792.2298987735292,
+        "missed": 2405,
+        "extra": 10495,
+        "precision": 0.45372683739329583,
+        "recall": 0.7837619133249416,
+        "f1": 0.5747346212171162,
+        "mean_absolute_error_seconds": 0.2056016862192875
+      },
+      "over": 70.14796111261435,
+      "under": 83.94705546850672,
+      "seg": 70.14796111261435,
+      "quality_recall": {
+        "maj": 0.7087562387588813,
+        "min": 0.5075504575900516,
+        "dim": 0.0,
+        "aug": 0.0,
+        "sus2": 0.0,
+        "sus4": 0.0,
+        "maj6": 0.0,
+        "min6": 0.0,
+        "7": 0.31616350039520835,
+        "min7": 0.18354439432192834,
+        "maj7": 0.011684035426994048,
+        "minmaj7": 0.0,
+        "hdim7": 0.10332261964756645,
+        "dim7": 0.0,
+        "N": 0.2329972387652999,
+        "X": null,
+        "OOV": null
+      }
+    }
+  },
+  "splits": {
+    "billboard_dev": {
+      "systems": {
+        "A0": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 176.0909090909091,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 19370,
+          "reference_internal_boundaries": 11122,
+          "root": 70.6657390697623,
+          "majmin": 69.8562334030505,
+          "triads": 63.25573879314791,
+          "sevenths": 55.65321726286101,
+          "tetrads": 49.80084593914364,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 19370,
+            "matched": 4258,
+            "absolute_error_seconds": 207.66848108773203,
+            "missed": 6864,
+            "extra": 15112,
+            "precision": 0.21982447083118223,
+            "recall": 0.38284481208415755,
+            "f1": 0.2792863701954611,
+            "mean_absolute_error_seconds": 0.04877136709434759,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 19370,
+            "matched": 6648,
+            "absolute_error_seconds": 606.96296968773,
+            "missed": 4474,
+            "extra": 12722,
+            "precision": 0.34321115126484253,
+            "recall": 0.5977342204639453,
+            "f1": 0.4360487996851633,
+            "mean_absolute_error_seconds": 0.09130008569310019,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 19370,
+            "matched": 8855,
+            "absolute_error_seconds": 1670.1361803941118,
+            "missed": 2267,
+            "extra": 10515,
+            "precision": 0.45715023231801755,
+            "recall": 0.7961697536414314,
+            "f1": 0.5808080808080808,
+            "mean_absolute_error_seconds": 0.18860939360746604,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 76.0273871722424,
+          "under": 84.65974985071999,
+          "seg": 76.0273871722424,
+          "quality_recall": {
+            "maj": 0.7876859062558185,
+            "min": 0.5086916461541061,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.028447434881136133,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5357066661931071,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@0": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 176.0909090909091,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 19370,
+          "reference_internal_boundaries": 11122,
+          "root": 70.6657390697623,
+          "majmin": 69.8562334030505,
+          "triads": 63.25573879314791,
+          "sevenths": 55.65321726286101,
+          "tetrads": 49.80084593914364,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 19370,
+            "matched": 4258,
+            "absolute_error_seconds": 207.66848108773203,
+            "missed": 6864,
+            "extra": 15112,
+            "precision": 0.21982447083118223,
+            "recall": 0.38284481208415755,
+            "f1": 0.2792863701954611,
+            "mean_absolute_error_seconds": 0.04877136709434759,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 19370,
+            "matched": 6648,
+            "absolute_error_seconds": 606.96296968773,
+            "missed": 4474,
+            "extra": 12722,
+            "precision": 0.34321115126484253,
+            "recall": 0.5977342204639453,
+            "f1": 0.4360487996851633,
+            "mean_absolute_error_seconds": 0.09130008569310019,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 19370,
+            "matched": 8855,
+            "absolute_error_seconds": 1670.1361803941118,
+            "missed": 2267,
+            "extra": 10515,
+            "precision": 0.45715023231801755,
+            "recall": 0.7961697536414314,
+            "f1": 0.5808080808080808,
+            "mean_absolute_error_seconds": 0.18860939360746604,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 76.0273871722424,
+          "under": 84.65974985071999,
+          "seg": 76.0273871722424,
+          "quality_recall": {
+            "maj": 0.7876859062558185,
+            "min": 0.5086916461541061,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.028447434881136133,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5357066661931071,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@0.5": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 134.56363636363636,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 14802,
+          "reference_internal_boundaries": 11122,
+          "root": 70.81651322911553,
+          "majmin": 70.09782377740157,
+          "triads": 63.474502056931655,
+          "sevenths": 55.82488140525504,
+          "tetrads": 49.95445825356315,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 14802,
+            "matched": 3894,
+            "absolute_error_seconds": 189.09526432861122,
+            "missed": 7228,
+            "extra": 10908,
+            "precision": 0.2630725577624645,
+            "recall": 0.3501168854522568,
+            "f1": 0.3004166023761765,
+            "mean_absolute_error_seconds": 0.04856067394160535,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 14802,
+            "matched": 6331,
+            "absolute_error_seconds": 565.7485062227099,
+            "missed": 4791,
+            "extra": 8471,
+            "precision": 0.4277124712876638,
+            "recall": 0.5692321524905593,
+            "f1": 0.48842771177287453,
+            "mean_absolute_error_seconds": 0.08936163421619174,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 14802,
+            "matched": 8511,
+            "absolute_error_seconds": 1498.7791435322385,
+            "missed": 2611,
+            "extra": 6291,
+            "precision": 0.5749898662342927,
+            "recall": 0.7652400647365581,
+            "f1": 0.6566116340070977,
+            "mean_absolute_error_seconds": 0.17609906515476895,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 79.50648620920097,
+          "under": 82.74575710128559,
+          "seg": 79.50648620920097,
+          "quality_recall": {
+            "maj": 0.790580824171639,
+            "min": 0.5110005547471544,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.0248468604630737,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5360566630767878,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@1": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 120.2,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 13222,
+          "reference_internal_boundaries": 11122,
+          "root": 70.88591287188399,
+          "majmin": 70.17493634367263,
+          "triads": 63.54432850064452,
+          "sevenths": 55.899019226171525,
+          "tetrads": 50.02079990242575,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 13222,
+            "matched": 3729,
+            "absolute_error_seconds": 180.3481124050929,
+            "missed": 7393,
+            "extra": 9493,
+            "precision": 0.2820299500831947,
+            "recall": 0.3352814242042798,
+            "f1": 0.3063588563917187,
+            "mean_absolute_error_seconds": 0.04836366650713138,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 13222,
+            "matched": 6128,
+            "absolute_error_seconds": 542.481651835307,
+            "missed": 4994,
+            "extra": 7094,
+            "precision": 0.4634699742852821,
+            "recall": 0.55098003956123,
+            "f1": 0.5034505422280644,
+            "mean_absolute_error_seconds": 0.08852507373291564,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 13222,
+            "matched": 8266,
+            "absolute_error_seconds": 1396.1301196198272,
+            "missed": 2856,
+            "extra": 4956,
+            "precision": 0.6251701709272425,
+            "recall": 0.7432116525804712,
+            "f1": 0.6790995727900099,
+            "mean_absolute_error_seconds": 0.1689003290128027,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 81.05843048919606,
+          "under": 81.60741208277366,
+          "seg": 81.05843048919606,
+          "quality_recall": {
+            "maj": 0.7919438813684605,
+            "min": 0.5128428658891045,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.023358557934003415,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5359858999650262,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@12": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 60.836363636363636,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 6692,
+          "reference_internal_boundaries": 11122,
+          "root": 68.67736138015981,
+          "majmin": 68.31096485762282,
+          "triads": 61.85647778646197,
+          "sevenths": 54.49138122963848,
+          "tetrads": 48.761186057060364,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 6692,
+            "matched": 2531,
+            "absolute_error_seconds": 120.25313451432527,
+            "missed": 8591,
+            "extra": 4161,
+            "precision": 0.3782127913927077,
+            "recall": 0.22756698435533176,
+            "f1": 0.284158527001235,
+            "mean_absolute_error_seconds": 0.04751210371960698,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 6692,
+            "matched": 4156,
+            "absolute_error_seconds": 356.8246866637516,
+            "missed": 6966,
+            "extra": 2536,
+            "precision": 0.6210400478182905,
+            "recall": 0.3736737996763172,
+            "f1": 0.46659930391826654,
+            "mean_absolute_error_seconds": 0.08585772056394408,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 6692,
+            "matched": 5720,
+            "absolute_error_seconds": 856.0743740218602,
+            "missed": 5402,
+            "extra": 972,
+            "precision": 0.8547519426180514,
+            "recall": 0.5142959899298687,
+            "f1": 0.6421915347479511,
+            "mean_absolute_error_seconds": 0.14966335210172382,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 90.83702510202863,
+          "under": 67.45582311435759,
+          "seg": 67.45582311435759,
+          "quality_recall": {
+            "maj": 0.7731657106331996,
+            "min": 0.5039150150895936,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.01780310084015709,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5218448172026273,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@16": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 53.09090909090909,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 5840,
+          "reference_internal_boundaries": 11122,
+          "root": 67.1223606309466,
+          "majmin": 66.82115098167253,
+          "triads": 60.50743171288131,
+          "sevenths": 53.36625229319247,
+          "tetrads": 47.754373233266755,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 5840,
+            "matched": 2250,
+            "absolute_error_seconds": 107.32483756323461,
+            "missed": 8872,
+            "extra": 3590,
+            "precision": 0.3852739726027397,
+            "recall": 0.20230174429059522,
+            "f1": 0.26529890343119916,
+            "mean_absolute_error_seconds": 0.04769992780588205,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 5840,
+            "matched": 3663,
+            "absolute_error_seconds": 312.1691888602387,
+            "missed": 7459,
+            "extra": 2177,
+            "precision": 0.6272260273972603,
+            "recall": 0.329347239705089,
+            "f1": 0.43190661478599224,
+            "mean_absolute_error_seconds": 0.08522227378111895,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 5840,
+            "matched": 5046,
+            "absolute_error_seconds": 754.6171771150063,
+            "missed": 6076,
+            "extra": 794,
+            "precision": 0.864041095890411,
+            "recall": 0.4536953785290415,
+            "f1": 0.5949770074283693,
+            "mean_absolute_error_seconds": 0.14954759752576421,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 91.98268776323216,
+          "under": 63.18093286879724,
+          "seg": 63.18093286879724,
+          "quality_recall": {
+            "maj": 0.7579738429285954,
+            "min": 0.48670882958651507,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.015368194856954074,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5155038654190316,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@2": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 103.18181818181819,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 11350,
+          "reference_internal_boundaries": 11122,
+          "root": 71.0274702735687,
+          "majmin": 70.37228911681902,
+          "triads": 63.7230340342828,
+          "sevenths": 56.00736010627665,
+          "tetrads": 50.11774789113846,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 11350,
+            "matched": 3505,
+            "absolute_error_seconds": 169.14458807847973,
+            "missed": 7617,
+            "extra": 7845,
+            "precision": 0.30881057268722467,
+            "recall": 0.31514116166157163,
+            "f1": 0.3119437522249911,
+            "mean_absolute_error_seconds": 0.0482580850437888,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 11350,
+            "matched": 5817,
+            "absolute_error_seconds": 510.78786228736953,
+            "missed": 5305,
+            "extra": 5533,
+            "precision": 0.512511013215859,
+            "recall": 0.5230174429059522,
+            "f1": 0.5177109291562834,
+            "mean_absolute_error_seconds": 0.08780950013535663,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 11350,
+            "matched": 7951,
+            "absolute_error_seconds": 1282.8356861005102,
+            "missed": 3171,
+            "extra": 3399,
+            "precision": 0.7005286343612335,
+            "recall": 0.7148894083797878,
+            "f1": 0.7076361694553222,
+            "mean_absolute_error_seconds": 0.1613426847063904,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 83.63976992653689,
+          "under": 79.99461320025746,
+          "seg": 79.99461320025746,
+          "quality_recall": {
+            "maj": 0.7938216063169501,
+            "min": 0.5148773892405274,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.02266091473272156,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5352434595968768,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@24": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 41.40909090909091,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 4555,
+          "reference_internal_boundaries": 11122,
+          "root": 64.20876274547636,
+          "majmin": 64.02275704516845,
+          "triads": 57.97344917095828,
+          "sevenths": 51.014065863823774,
+          "tetrads": 45.649537614584446,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 4555,
+            "matched": 1785,
+            "absolute_error_seconds": 86.47969225705727,
+            "missed": 9337,
+            "extra": 2770,
+            "precision": 0.3918770581778266,
+            "recall": 0.16049271713720553,
+            "f1": 0.22772214071569816,
+            "mean_absolute_error_seconds": 0.04844800686669875,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 4555,
+            "matched": 2876,
+            "absolute_error_seconds": 245.00049323399782,
+            "missed": 8246,
+            "extra": 1679,
+            "precision": 0.6313940724478595,
+            "recall": 0.25858658514655636,
+            "f1": 0.3669069337245646,
+            "mean_absolute_error_seconds": 0.08518793227885876,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 4555,
+            "matched": 3960,
+            "absolute_error_seconds": 588.8711995881123,
+            "missed": 7162,
+            "extra": 595,
+            "precision": 0.8693743139407245,
+            "recall": 0.3560510699514476,
+            "f1": 0.5051986987306245,
+            "mean_absolute_error_seconds": 0.14870484838083645,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 93.95939222176557,
+          "under": 55.686257204368616,
+          "seg": 55.686257204368616,
+          "quality_recall": {
+            "maj": 0.7248773890434153,
+            "min": 0.4579225466033402,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.012341979913015888,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5089941167732056,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@3": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 93.67272727272727,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 10304,
+          "reference_internal_boundaries": 11122,
+          "root": 71.03128195970442,
+          "majmin": 70.42756085676898,
+          "triads": 63.77308332229329,
+          "sevenths": 56.026664032647034,
+          "tetrads": 50.13502185858317,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 10304,
+            "matched": 3368,
+            "absolute_error_seconds": 161.53781572051426,
+            "missed": 7754,
+            "extra": 6936,
+            "precision": 0.3268633540372671,
+            "recall": 0.3028232332314332,
+            "f1": 0.3143843927938019,
+            "mean_absolute_error_seconds": 0.04796253435882252,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 10304,
+            "matched": 5583,
+            "absolute_error_seconds": 486.38999025431553,
+            "missed": 5539,
+            "extra": 4721,
+            "precision": 0.5418284161490683,
+            "recall": 0.5019780614997302,
+            "f1": 0.5211425371044526,
+            "mean_absolute_error_seconds": 0.08711982630383584,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 10304,
+            "matched": 7660,
+            "absolute_error_seconds": 1204.221379177229,
+            "missed": 3462,
+            "extra": 2644,
+            "precision": 0.7434006211180124,
+            "recall": 0.6887250494515375,
+            "f1": 0.7150191356296088,
+            "mean_absolute_error_seconds": 0.1572090573338419,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 85.1930066489831,
+          "under": 78.53883583877108,
+          "seg": 78.53883583877108,
+          "quality_recall": {
+            "maj": 0.7942423096665224,
+            "min": 0.516582831138727,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.020024623585901548,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5336096736668746,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@32": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 33.445454545454545,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 3679,
+          "reference_internal_boundaries": 11122,
+          "root": 61.57951548105982,
+          "majmin": 61.44356508152128,
+          "triads": 55.637956900590204,
+          "sevenths": 48.942691762324436,
+          "tetrads": 43.795984709927126,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 3679,
+            "matched": 1435,
+            "absolute_error_seconds": 69.73581009669181,
+            "missed": 9687,
+            "extra": 2244,
+            "precision": 0.3900516444686056,
+            "recall": 0.12902355691422407,
+            "f1": 0.19390581717451524,
+            "mean_absolute_error_seconds": 0.04859638334264237,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 3679,
+            "matched": 2320,
+            "absolute_error_seconds": 197.90561915716847,
+            "missed": 8802,
+            "extra": 1359,
+            "precision": 0.6306061429736342,
+            "recall": 0.20859557633519152,
+            "f1": 0.31349233159921625,
+            "mean_absolute_error_seconds": 0.08530414618843468,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 3679,
+            "matched": 3161,
+            "absolute_error_seconds": 464.6176087892816,
+            "missed": 7961,
+            "extra": 518,
+            "precision": 0.8592008698015765,
+            "recall": 0.28421147275669845,
+            "f1": 0.42713330180393216,
+            "mean_absolute_error_seconds": 0.1469843748147047,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 94.83531845535428,
+          "under": 49.848280265896165,
+          "seg": 49.848280265896165,
+          "quality_recall": {
+            "maj": 0.6955357336551822,
+            "min": 0.4354605148125346,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.013616209600426084,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.501968471025117,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@4": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 86.7090909090909,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 9538,
+          "reference_internal_boundaries": 11122,
+          "root": 70.8365426288962,
+          "majmin": 70.28136955404759,
+          "triads": 63.64070517351137,
+          "sevenths": 55.93454069615569,
+          "tetrads": 50.05258601185869,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 9538,
+            "matched": 3253,
+            "absolute_error_seconds": 155.745614866115,
+            "missed": 7869,
+            "extra": 6285,
+            "precision": 0.34105682533025794,
+            "recall": 0.292483366301025,
+            "f1": 0.3149080348499516,
+            "mean_absolute_error_seconds": 0.0478775330052613,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 9538,
+            "matched": 5390,
+            "absolute_error_seconds": 468.7300889018597,
+            "missed": 5732,
+            "extra": 4148,
+            "precision": 0.5651079890962466,
+            "recall": 0.48462506743391476,
+            "f1": 0.5217812197483059,
+            "mean_absolute_error_seconds": 0.08696291074246006,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 9538,
+            "matched": 7405,
+            "absolute_error_seconds": 1146.4965948252348,
+            "missed": 3717,
+            "extra": 2133,
+            "precision": 0.7763682113650661,
+            "recall": 0.6657975184319367,
+            "f1": 0.7168441432720233,
+            "mean_absolute_error_seconds": 0.15482735919314447,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 86.42084410938848,
+          "under": 77.07956792129457,
+          "seg": 77.07956792129457,
+          "quality_recall": {
+            "maj": 0.792869201295251,
+            "min": 0.5164946999455986,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.0208196836051653,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5333022266077785,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@6": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 77.2909090909091,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 8502,
+          "reference_internal_boundaries": 11122,
+          "root": 70.61049098320214,
+          "majmin": 70.1222409463595,
+          "triads": 63.496612124801466,
+          "sevenths": 55.83182231177895,
+          "tetrads": 49.96066926944823,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 8502,
+            "matched": 3070,
+            "absolute_error_seconds": 146.9308181731177,
+            "missed": 8052,
+            "extra": 5432,
+            "precision": 0.3610915078804987,
+            "recall": 0.27602949109872327,
+            "f1": 0.3128821850794945,
+            "mean_absolute_error_seconds": 0.04786020135932172,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 8502,
+            "matched": 5060,
+            "absolute_error_seconds": 437.39912831877496,
+            "missed": 6062,
+            "extra": 3442,
+            "precision": 0.5951540813926135,
+            "recall": 0.4549541449379608,
+            "f1": 0.515695067264574,
+            "mean_absolute_error_seconds": 0.08644251547801876,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 8502,
+            "matched": 6957,
+            "absolute_error_seconds": 1053.4978428538773,
+            "missed": 4165,
+            "extra": 1545,
+            "precision": 0.8182780522230063,
+            "recall": 0.6255169933465204,
+            "f1": 0.70902975947819,
+            "mean_absolute_error_seconds": 0.15142990410433768,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 88.1306279238766,
+          "under": 74.29585618813923,
+          "seg": 74.29585618813923,
+          "quality_recall": {
+            "maj": 0.792006872333223,
+            "min": 0.5152280022497113,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.02006946543336935,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5326193707300898,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@8": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 70.72727272727273,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 7780,
+          "reference_internal_boundaries": 11122,
+          "root": 70.08895520238264,
+          "majmin": 69.65980814191937,
+          "triads": 63.07787313384736,
+          "sevenths": 55.499132131861415,
+          "tetrads": 49.66296406550137,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 7780,
+            "matched": 2886,
+            "absolute_error_seconds": 137.47256614680302,
+            "missed": 8236,
+            "extra": 4894,
+            "precision": 0.3709511568123393,
+            "recall": 0.25948570401007015,
+            "f1": 0.30536451169188444,
+            "mean_absolute_error_seconds": 0.04763429180415905,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 7780,
+            "matched": 4747,
+            "absolute_error_seconds": 408.62361585217525,
+            "missed": 6375,
+            "extra": 3033,
+            "precision": 0.6101542416452442,
+            "recall": 0.42681172450998023,
+            "f1": 0.5022748915458681,
+            "mean_absolute_error_seconds": 0.08608039095263856,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 7780,
+            "matched": 6526,
+            "absolute_error_seconds": 980.2407901829964,
+            "missed": 4596,
+            "extra": 1254,
+            "precision": 0.8388174807197943,
+            "recall": 0.5867649703290775,
+            "f1": 0.6905089408528198,
+            "mean_absolute_error_seconds": 0.15020545359837517,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 89.3243004021256,
+          "under": 72.02472412389159,
+          "seg": 72.02472412389159,
+          "quality_recall": {
+            "maj": 0.7863901281019671,
+            "min": 0.5157827182199659,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.019766489599007838,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5290698231528596,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "H1": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 93.51818181818182,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 10287,
+          "reference_internal_boundaries": 11122,
+          "root": 71.0360712943042,
+          "majmin": 70.434110326585,
+          "triads": 63.77901395341571,
+          "sevenths": 56.03461905174526,
+          "tetrads": 50.142140345169175,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 10287,
+            "matched": 3363,
+            "absolute_error_seconds": 161.50947104801403,
+            "missed": 7759,
+            "extra": 6924,
+            "precision": 0.32691746864975213,
+            "recall": 0.30237367379967633,
+            "f1": 0.3141669391377458,
+            "mean_absolute_error_seconds": 0.048025415119837656,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 10287,
+            "matched": 5579,
+            "absolute_error_seconds": 486.5166807280655,
+            "missed": 5543,
+            "extra": 4708,
+            "precision": 0.5423349859045397,
+            "recall": 0.5016184139543247,
+            "f1": 0.5211826801812321,
+            "mean_absolute_error_seconds": 0.0872049974418472,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 10287,
+            "matched": 7658,
+            "absolute_error_seconds": 1203.975032803729,
+            "missed": 3464,
+            "extra": 2629,
+            "precision": 0.7444347234373481,
+            "recall": 0.6885452256788347,
+            "f1": 0.715400065393059,
+            "mean_absolute_error_seconds": 0.15721794630500507,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 85.21042216796351,
+          "under": 78.52184031344191,
+          "seg": 78.52184031344191,
+          "quality_recall": {
+            "maj": 0.7943685982509215,
+            "min": 0.5166729220336068,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.020024623585901548,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5336865354318555,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "S1": {
+          "recordings": 110,
+          "seconds": 23919.274444395996,
+          "changes_per_song": 93.64545454545454,
+          "reference_changes_per_song": 101.10909090909091,
+          "internal_boundaries": 10301,
+          "reference_internal_boundaries": 11122,
+          "root": 70.26284025783684,
+          "majmin": 69.89717651750803,
+          "triads": 63.29281332218186,
+          "sevenths": 55.62854035376483,
+          "tetrads": 49.7787640001544,
+          "boundary_0.1": {
+            "reference": 11122,
+            "predicted": 10301,
+            "matched": 2392,
+            "absolute_error_seconds": 118.86162111638095,
+            "missed": 8730,
+            "extra": 7909,
+            "precision": 0.23221046500339773,
+            "recall": 0.21506923215249055,
+            "f1": 0.22331139429585026,
+            "mean_absolute_error_seconds": 0.049691313175744545,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11122,
+            "predicted": 10301,
+            "matched": 4337,
+            "absolute_error_seconds": 410.62717890006985,
+            "missed": 6785,
+            "extra": 5964,
+            "precision": 0.4210270847490535,
+            "recall": 0.3899478511059162,
+            "f1": 0.40489193857069505,
+            "mean_absolute_error_seconds": 0.09468000435786715,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11122,
+            "predicted": 10301,
+            "matched": 7215,
+            "absolute_error_seconds": 1394.9512933495403,
+            "missed": 3907,
+            "extra": 3086,
+            "precision": 0.700417435200466,
+            "recall": 0.6487142600251753,
+            "f1": 0.6735751295336787,
+            "mean_absolute_error_seconds": 0.19334044259868888,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 84.21462657547866,
+          "under": 76.31357175618822,
+          "seg": 76.31357175618822,
+          "quality_recall": {
+            "maj": 0.791633401086129,
+            "min": 0.5021845542094759,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.0175116267833333,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.536229503927298,
+            "X": null,
+            "OOV": null
+          }
+        }
+      },
+      "gate_views": {
+        "A0": {
+          "tetrads": 49.80084593914364,
+          "boundary_f1": 43.60487996851633,
+          "over": 76.0273871722424,
+          "under": 84.65974985071999,
+          "seg": 76.0273871722424
+        },
+        "D1@0": {
+          "tetrads": 49.80084593914364,
+          "boundary_f1": 43.60487996851633,
+          "over": 76.0273871722424,
+          "under": 84.65974985071999,
+          "seg": 76.0273871722424
+        },
+        "D1@0.5": {
+          "tetrads": 49.95445825356315,
+          "boundary_f1": 48.84277117728745,
+          "over": 79.50648620920097,
+          "under": 82.74575710128559,
+          "seg": 79.50648620920097
+        },
+        "D1@1": {
+          "tetrads": 50.02079990242575,
+          "boundary_f1": 50.34505422280644,
+          "over": 81.05843048919606,
+          "under": 81.60741208277366,
+          "seg": 81.05843048919606
+        },
+        "D1@12": {
+          "tetrads": 48.761186057060364,
+          "boundary_f1": 46.659930391826656,
+          "over": 90.83702510202863,
+          "under": 67.45582311435759,
+          "seg": 67.45582311435759
+        },
+        "D1@16": {
+          "tetrads": 47.754373233266755,
+          "boundary_f1": 43.190661478599225,
+          "over": 91.98268776323216,
+          "under": 63.18093286879724,
+          "seg": 63.18093286879724
+        },
+        "D1@2": {
+          "tetrads": 50.11774789113846,
+          "boundary_f1": 51.77109291562834,
+          "over": 83.63976992653689,
+          "under": 79.99461320025746,
+          "seg": 79.99461320025746
+        },
+        "D1@24": {
+          "tetrads": 45.649537614584446,
+          "boundary_f1": 36.690693372456465,
+          "over": 93.95939222176557,
+          "under": 55.686257204368616,
+          "seg": 55.686257204368616
+        },
+        "D1@3": {
+          "tetrads": 50.13502185858317,
+          "boundary_f1": 52.114253710445254,
+          "over": 85.1930066489831,
+          "under": 78.53883583877108,
+          "seg": 78.53883583877108
+        },
+        "D1@32": {
+          "tetrads": 43.795984709927126,
+          "boundary_f1": 31.349233159921624,
+          "over": 94.83531845535428,
+          "under": 49.848280265896165,
+          "seg": 49.848280265896165
+        },
+        "D1@4": {
+          "tetrads": 50.05258601185869,
+          "boundary_f1": 52.178121974830596,
+          "over": 86.42084410938848,
+          "under": 77.07956792129457,
+          "seg": 77.07956792129457
+        },
+        "D1@6": {
+          "tetrads": 49.96066926944823,
+          "boundary_f1": 51.569506726457405,
+          "over": 88.1306279238766,
+          "under": 74.29585618813923,
+          "seg": 74.29585618813923
+        },
+        "D1@8": {
+          "tetrads": 49.66296406550137,
+          "boundary_f1": 50.22748915458681,
+          "over": 89.3243004021256,
+          "under": 72.02472412389159,
+          "seg": 72.02472412389159
+        },
+        "H1": {
+          "tetrads": 50.142140345169175,
+          "boundary_f1": 52.11826801812322,
+          "over": 85.21042216796351,
+          "under": 78.52184031344191,
+          "seg": 78.52184031344191
+        },
+        "S1": {
+          "tetrads": 49.7787640001544,
+          "boundary_f1": 40.48919385706951,
+          "over": 84.21462657547866,
+          "under": 76.31357175618822,
+          "seg": 76.31357175618822
+        }
+      },
+      "bootstrap": {
+        "units": 110,
+        "recordings": 110,
+        "per_arm": {
+          "A0": {
+            "tetrads": [
+              45.434637769831774,
+              54.03122124710717
+            ],
+            "boundary_f1": [
+              40.81777684076796,
+              46.33114560390279
+            ],
+            "over": [
+              73.20272880177012,
+              78.54096280298485
+            ],
+            "under": [
+              82.54878008230094,
+              86.55574302556266
+            ],
+            "seg": [
+              73.20272880177012,
+              78.54096280298485
+            ]
+          },
+          "H1": {
+            "tetrads": [
+              45.77261930982204,
+              54.37685921463915
+            ],
+            "boundary_f1": [
+              49.18578384195956,
+              55.008692013195486
+            ],
+            "over": [
+              83.10166384164498,
+              87.02885859390385
+            ],
+            "under": [
+              75.7830887892081,
+              80.96425238064133
+            ],
+            "seg": [
+              75.7830887892081,
+              80.96425238064133
+            ]
+          },
+          "S1": {
+            "tetrads": [
+              45.46090690810888,
+              53.9856706127873
+            ],
+            "boundary_f1": [
+              37.92961962424744,
+              43.06438533926342
+            ],
+            "over": [
+              82.02753564077459,
+              86.07039954691396
+            ],
+            "under": [
+              73.61493443097473,
+              78.78213535746644
+            ],
+            "seg": [
+              73.61493443097473,
+              78.78213535746644
+            ]
+          }
+        },
+        "paired": {
+          "H1-A0": {
+            "tetrads": [
+              0.1376734536808934,
+              0.5478198178733252
+            ],
+            "boundary_f1": [
+              6.950477808869063,
+              10.087148780109501
+            ],
+            "over": [
+              8.215636252880032,
+              10.175941764035125
+            ],
+            "under": [
+              -7.005974936353221,
+              -5.3456386833210106
+            ],
+            "seg": [
+              -1.629034595113167,
+              6.6209075198601
+            ]
+          },
+          "H1-S1": {
+            "tetrads": [
+              0.1811757839465457,
+              0.5606342945099577
+            ],
+            "boundary_f1": [
+              10.27713660677852,
+              12.983273618643233
+            ],
+            "over": [
+              0.6228590679551598,
+              1.3609693681997714
+            ],
+            "under": [
+              1.5720577263693039,
+              2.8983485661938326
+            ],
+            "seg": [
+              1.5720577263693039,
+              2.8983485661938326
+            ]
+          }
+        }
+      }
+    },
+    "guitarset_dev": {
+      "systems": {
+        "A0": {
+          "recordings": 60,
+          "seconds": 1828.0726984126977,
+          "changes_per_song": 36.083333333333336,
+          "reference_changes_per_song": 11.266666666666667,
+          "internal_boundaries": 2165,
+          "reference_internal_boundaries": 676,
+          "root": 45.71477762480376,
+          "majmin": 48.27704843759153,
+          "triads": 30.964740775595324,
+          "sevenths": 43.76628325783083,
+          "tetrads": 24.958214244828845,
+          "boundary_0.1": {
+            "reference": 676,
+            "predicted": 2165,
+            "matched": 266,
+            "absolute_error_seconds": 13.563453454241207,
+            "missed": 410,
+            "extra": 1899,
+            "precision": 0.12286374133949192,
+            "recall": 0.39349112426035504,
+            "f1": 0.1872580077437522,
+            "mean_absolute_error_seconds": 0.050990426519703785,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 676,
+            "predicted": 2165,
+            "matched": 412,
+            "absolute_error_seconds": 39.02769664790446,
+            "missed": 264,
+            "extra": 1753,
+            "precision": 0.19030023094688223,
+            "recall": 0.6094674556213018,
+            "f1": 0.2900387187609996,
+            "mean_absolute_error_seconds": 0.0947274190483118,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 676,
+            "predicted": 2165,
+            "matched": 552,
+            "absolute_error_seconds": 117.14437477627709,
+            "missed": 124,
+            "extra": 1613,
+            "precision": 0.25496535796766745,
+            "recall": 0.8165680473372781,
+            "f1": 0.3885955649419219,
+            "mean_absolute_error_seconds": 0.21221807024687878,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 61.539777215666696,
+          "under": 89.20001961521388,
+          "seg": 61.539777215666696,
+          "quality_recall": {
+            "maj": 0.6165290930569861,
+            "min": 0.48002028000420455,
+            "dim": null,
+            "aug": null,
+            "sus2": null,
+            "sus4": null,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.006422803819344773,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": null,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": null,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "H1": {
+          "recordings": 60,
+          "seconds": 1828.0726984126977,
+          "changes_per_song": 9.333333333333334,
+          "reference_changes_per_song": 11.266666666666667,
+          "internal_boundaries": 560,
+          "reference_internal_boundaries": 676,
+          "root": 45.7400631624296,
+          "majmin": 50.10372953404079,
+          "triads": 32.136368049047036,
+          "sevenths": 46.427887100945256,
+          "tetrads": 26.476023709250843,
+          "boundary_0.1": {
+            "reference": 676,
+            "predicted": 560,
+            "matched": 136,
+            "absolute_error_seconds": 7.035935496218045,
+            "missed": 540,
+            "extra": 424,
+            "precision": 0.24285714285714285,
+            "recall": 0.20118343195266272,
+            "f1": 0.22006472491909385,
+            "mean_absolute_error_seconds": 0.05173481982513268,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 676,
+            "predicted": 560,
+            "matched": 234,
+            "absolute_error_seconds": 20.753040437910244,
+            "missed": 442,
+            "extra": 326,
+            "precision": 0.41785714285714287,
+            "recall": 0.34615384615384615,
+            "f1": 0.3786407766990291,
+            "mean_absolute_error_seconds": 0.08868820699961642,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 676,
+            "predicted": 560,
+            "matched": 346,
+            "absolute_error_seconds": 57.94769481885358,
+            "missed": 330,
+            "extra": 214,
+            "precision": 0.6178571428571429,
+            "recall": 0.5118343195266272,
+            "f1": 0.5598705501618123,
+            "mean_absolute_error_seconds": 0.1674788867596924,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 85.19272419298888,
+          "under": 71.37996172438153,
+          "seg": 71.37996172438153,
+          "quality_recall": {
+            "maj": 0.6515605996003464,
+            "min": 0.5155695806444409,
+            "dim": null,
+            "aug": null,
+            "sus2": null,
+            "sus4": null,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.0,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": null,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": null,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "S1": {
+          "recordings": 60,
+          "seconds": 1828.0726984126977,
+          "changes_per_song": 9.6,
+          "reference_changes_per_song": 11.266666666666667,
+          "internal_boundaries": 576,
+          "reference_internal_boundaries": 676,
+          "root": 44.64662657521413,
+          "majmin": 49.219561213868275,
+          "triads": 31.569265383863854,
+          "sevenths": 45.60966464998,
+          "tetrads": 26.00942317315286,
+          "boundary_0.1": {
+            "reference": 676,
+            "predicted": 576,
+            "matched": 77,
+            "absolute_error_seconds": 3.837552769759633,
+            "missed": 599,
+            "extra": 499,
+            "precision": 0.13368055555555555,
+            "recall": 0.11390532544378698,
+            "f1": 0.12300319488817892,
+            "mean_absolute_error_seconds": 0.04983834765921601,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 676,
+            "predicted": 576,
+            "matched": 151,
+            "absolute_error_seconds": 14.823798945435101,
+            "missed": 525,
+            "extra": 425,
+            "precision": 0.2621527777777778,
+            "recall": 0.22337278106508876,
+            "f1": 0.24121405750798722,
+            "mean_absolute_error_seconds": 0.09817085394327882,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 676,
+            "predicted": 576,
+            "matched": 287,
+            "absolute_error_seconds": 62.697929758113794,
+            "missed": 389,
+            "extra": 289,
+            "precision": 0.4982638888888889,
+            "recall": 0.4245562130177515,
+            "f1": 0.4584664536741214,
+            "mean_absolute_error_seconds": 0.21845968556834075,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 83.55573058354364,
+          "under": 68.827912642069,
+          "seg": 68.827912642069,
+          "quality_recall": {
+            "maj": 0.64421351008198,
+            "min": 0.48404858161390274,
+            "dim": null,
+            "aug": null,
+            "sus2": null,
+            "sus4": null,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.0,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": null,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": null,
+            "X": null,
+            "OOV": null
+          }
+        }
+      },
+      "gate_views": {
+        "A0": {
+          "tetrads": 24.958214244828845,
+          "boundary_f1": 29.003871876099964,
+          "over": 61.539777215666696,
+          "under": 89.20001961521388,
+          "seg": 61.539777215666696
+        },
+        "H1": {
+          "tetrads": 26.476023709250843,
+          "boundary_f1": 37.86407766990291,
+          "over": 85.19272419298888,
+          "under": 71.37996172438153,
+          "seg": 71.37996172438153
+        },
+        "S1": {
+          "tetrads": 26.00942317315286,
+          "boundary_f1": 24.121405750798722,
+          "over": 83.55573058354364,
+          "under": 68.827912642069,
+          "seg": 68.827912642069
+        }
+      },
+      "bootstrap": {
+        "units": 30,
+        "recordings": 60,
+        "per_arm": {
+          "A0": {
+            "tetrads": [
+              15.619689553258427,
+              34.33026663764118
+            ],
+            "boundary_f1": [
+              25.93495332131498,
+              32.019986551226
+            ],
+            "over": [
+              58.27758730630646,
+              64.57046988299007
+            ],
+            "under": [
+              86.89713921975958,
+              91.29669201224102
+            ],
+            "seg": [
+              58.27758730630646,
+              64.57046988299007
+            ]
+          },
+          "H1": {
+            "tetrads": [
+              16.55755683846512,
+              36.55990749502251
+            ],
+            "boundary_f1": [
+              32.22996515679443,
+              43.31312040894411
+            ],
+            "over": [
+              82.95481939198459,
+              87.3165968911838
+            ],
+            "under": [
+              66.45253527062752,
+              76.16560139032556
+            ],
+            "seg": [
+              66.45253527062752,
+              76.16560139032556
+            ]
+          },
+          "S1": {
+            "tetrads": [
+              16.29845182630184,
+              35.879001880575814
+            ],
+            "boundary_f1": [
+              19.865319865319865,
+              28.353658536585368
+            ],
+            "over": [
+              81.5708511853191,
+              85.32277566391309
+            ],
+            "under": [
+              63.79235635249439,
+              73.86415824938966
+            ],
+            "seg": [
+              63.79235635249439,
+              73.86415824938966
+            ]
+          }
+        },
+        "paired": {
+          "H1-A0": {
+            "tetrads": [
+              0.6924072101090116,
+              2.4749945703377834
+            ],
+            "boundary_f1": [
+              4.588783161200697,
+              12.97894833411441
+            ],
+            "over": [
+              21.441723102828956,
+              25.818708676705022
+            ],
+            "under": [
+              -20.972894362353134,
+              -14.61010861489233
+            ],
+            "seg": [
+              3.715177893500889,
+              16.06688390669531
+            ]
+          },
+          "H1-S1": {
+            "tetrads": [
+              -0.08801049059510596,
+              1.07264825630283
+            ],
+            "boundary_f1": [
+              9.645583638174507,
+              18.135211534806984
+            ],
+            "over": [
+              0.5521067679819688,
+              2.750318630336579
+            ],
+            "under": [
+              0.7873844619157641,
+              4.524150533479455
+            ],
+            "seg": [
+              0.7873844619157641,
+              4.524150533479455
+            ]
+          }
+        }
+      }
+    },
+    "swd_dev": {
+      "systems": {
+        "A0": {
+          "recordings": 10,
+          "seconds": 1583.3367800453516,
+          "changes_per_song": 134.8,
+          "reference_changes_per_song": 80.2,
+          "internal_boundaries": 1348,
+          "reference_internal_boundaries": 802,
+          "root": 69.8492031511695,
+          "majmin": 67.44750944497015,
+          "triads": 60.56892181572982,
+          "sevenths": 54.74284111319063,
+          "tetrads": 49.159930301963584,
+          "boundary_0.1": {
+            "reference": 802,
+            "predicted": 1348,
+            "matched": 259,
+            "absolute_error_seconds": 12.114965986999888,
+            "missed": 543,
+            "extra": 1089,
+            "precision": 0.19213649851632048,
+            "recall": 0.3229426433915212,
+            "f1": 0.24093023255813953,
+            "mean_absolute_error_seconds": 0.046775930451737016,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 802,
+            "predicted": 1348,
+            "matched": 404,
+            "absolute_error_seconds": 35.742766439000015,
+            "missed": 398,
+            "extra": 944,
+            "precision": 0.2997032640949555,
+            "recall": 0.5037406483790524,
+            "f1": 0.3758139534883721,
+            "mean_absolute_error_seconds": 0.08847219415594063,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 802,
+            "predicted": 1348,
+            "matched": 547,
+            "absolute_error_seconds": 110.76920634699997,
+            "missed": 255,
+            "extra": 801,
+            "precision": 0.40578635014836795,
+            "recall": 0.6820448877805486,
+            "f1": 0.5088372093023256,
+            "mean_absolute_error_seconds": 0.20250311946435096,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 71.53563231689148,
+          "under": 82.27957455783411,
+          "seg": 71.53563231689148,
+          "quality_recall": {
+            "maj": 0.8075058445382324,
+            "min": 0.6095522687828249,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": null,
+            "sus4": null,
+            "maj6": null,
+            "min6": null,
+            "7": 0.07045217818652258,
+            "min7": 0.0,
+            "maj7": null,
+            "minmaj7": null,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": null,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "H1": {
+          "recordings": 10,
+          "seconds": 1583.3367800453516,
+          "changes_per_song": 82.3,
+          "reference_changes_per_song": 80.2,
+          "internal_boundaries": 823,
+          "reference_internal_boundaries": 802,
+          "root": 70.06022218833016,
+          "majmin": 68.08441326536844,
+          "triads": 61.14087144024956,
+          "sevenths": 55.454045019835334,
+          "tetrads": 49.798602569792095,
+          "boundary_0.1": {
+            "reference": 802,
+            "predicted": 823,
+            "matched": 220,
+            "absolute_error_seconds": 10.736235827999867,
+            "missed": 582,
+            "extra": 603,
+            "precision": 0.267314702308627,
+            "recall": 0.2743142144638404,
+            "f1": 0.27076923076923076,
+            "mean_absolute_error_seconds": 0.04880107194545394,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 802,
+            "predicted": 823,
+            "matched": 344,
+            "absolute_error_seconds": 28.932517007999905,
+            "missed": 458,
+            "extra": 479,
+            "precision": 0.41798298906439857,
+            "recall": 0.428927680798005,
+            "f1": 0.42338461538461536,
+            "mean_absolute_error_seconds": 0.08410615409302298,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 802,
+            "predicted": 823,
+            "matched": 481,
+            "absolute_error_seconds": 84.59827664599985,
+            "missed": 321,
+            "extra": 342,
+            "precision": 0.5844471445929527,
+            "recall": 0.5997506234413965,
+            "f1": 0.592,
+            "mean_absolute_error_seconds": 0.1758799930270267,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 78.72614441247603,
+          "under": 78.44908379134898,
+          "seg": 78.44908379134898,
+          "quality_recall": {
+            "maj": 0.8151552690568511,
+            "min": 0.6215785652138723,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": null,
+            "sus4": null,
+            "maj6": null,
+            "min6": null,
+            "7": 0.07005606422113855,
+            "min7": 0.0,
+            "maj7": null,
+            "minmaj7": null,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": null,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "S1": {
+          "recordings": 10,
+          "seconds": 1583.3367800453516,
+          "changes_per_song": 83.0,
+          "reference_changes_per_song": 80.2,
+          "internal_boundaries": 830,
+          "reference_internal_boundaries": 802,
+          "root": 69.52757865785014,
+          "majmin": 67.61187329188084,
+          "triads": 60.71652312932596,
+          "sevenths": 55.11998372446803,
+          "tetrads": 49.49861028472081,
+          "boundary_0.1": {
+            "reference": 802,
+            "predicted": 830,
+            "matched": 164,
+            "absolute_error_seconds": 7.870929706000044,
+            "missed": 638,
+            "extra": 666,
+            "precision": 0.19759036144578312,
+            "recall": 0.20448877805486285,
+            "f1": 0.20098039215686275,
+            "mean_absolute_error_seconds": 0.04799347381707344,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 802,
+            "predicted": 830,
+            "matched": 285,
+            "absolute_error_seconds": 26.25646258300007,
+            "missed": 517,
+            "extra": 545,
+            "precision": 0.3433734939759036,
+            "recall": 0.3553615960099751,
+            "f1": 0.3492647058823529,
+            "mean_absolute_error_seconds": 0.09212793888771954,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 802,
+            "predicted": 830,
+            "matched": 457,
+            "absolute_error_seconds": 95.74761904699987,
+            "missed": 345,
+            "extra": 373,
+            "precision": 0.5506024096385542,
+            "recall": 0.5698254364089775,
+            "f1": 0.5600490196078431,
+            "mean_absolute_error_seconds": 0.2095133895995621,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 78.94933905757856,
+          "under": 76.75571690876878,
+          "seg": 76.75571690876878,
+          "quality_recall": {
+            "maj": 0.824880225877837,
+            "min": 0.6094254974100777,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": null,
+            "sus4": null,
+            "maj6": null,
+            "min6": null,
+            "7": 0.05817507319336223,
+            "min7": 0.0,
+            "maj7": null,
+            "minmaj7": null,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": null,
+            "X": null,
+            "OOV": null
+          }
+        }
+      },
+      "gate_views": {
+        "A0": {
+          "tetrads": 49.159930301963584,
+          "boundary_f1": 37.58139534883721,
+          "over": 71.53563231689148,
+          "under": 82.27957455783411,
+          "seg": 71.53563231689148
+        },
+        "H1": {
+          "tetrads": 49.798602569792095,
+          "boundary_f1": 42.33846153846154,
+          "over": 78.72614441247603,
+          "under": 78.44908379134898,
+          "seg": 78.44908379134898
+        },
+        "S1": {
+          "tetrads": 49.49861028472081,
+          "boundary_f1": 34.92647058823529,
+          "over": 78.94933905757856,
+          "under": 76.75571690876878,
+          "seg": 76.75571690876878
+        }
+      },
+      "bootstrap": {
+        "units": 5,
+        "recordings": 10,
+        "per_arm": {
+          "A0": {
+            "tetrads": [
+              40.0711249025377,
+              58.933474754533414
+            ],
+            "boundary_f1": [
+              32.16400911161731,
+              43.23040380047506
+            ],
+            "over": [
+              64.52439851386463,
+              77.53857888219027
+            ],
+            "under": [
+              73.09173068703407,
+              88.31156776833697
+            ],
+            "seg": [
+              64.52439851386463,
+              77.53857888219027
+            ]
+          },
+          "H1": {
+            "tetrads": [
+              40.84231318544672,
+              59.4592329664926
+            ],
+            "boundary_f1": [
+              35.426958362738176,
+              47.85498489425982
+            ],
+            "over": [
+              71.56221927222394,
+              84.14439204958182
+            ],
+            "under": [
+              67.21122873956878,
+              85.7615387757597
+            ],
+            "seg": [
+              67.21122873956878,
+              79.95212155238825
+            ]
+          },
+          "S1": {
+            "tetrads": [
+              40.758263751692624,
+              58.83049043518712
+            ],
+            "boundary_f1": [
+              28.24372759856631,
+              40.24024024024024
+            ],
+            "over": [
+              72.23434551027664,
+              84.93329384223397
+            ],
+            "under": [
+              64.53532681209143,
+              84.67138120843245
+            ],
+            "seg": [
+              64.53532681209143,
+              79.1315652819823
+            ]
+          }
+        },
+        "paired": {
+          "H1-A0": {
+            "tetrads": [
+              0.293464155888735,
+              0.9737314473884524
+            ],
+            "boundary_f1": [
+              1.7097473253161652,
+              7.036287386282972
+            ],
+            "over": [
+              5.344190458311232,
+              9.090552449682932
+            ],
+            "under": [
+              -5.880501947465291,
+              -2.3485591396857046
+            ],
+            "seg": [
+              -5.612399644034724,
+              8.375234801155486
+            ]
+          },
+          "H1-S1": {
+            "tetrads": [
+              -0.1873567900433315,
+              0.705840618413113
+            ],
+            "boundary_f1": [
+              7.033825250947935,
+              7.984519328163032
+            ],
+            "over": [
+              -1.115277637296714,
+              0.4150279344671759
+            ],
+            "under": [
+              1.0984725409965392,
+              2.6285917779929093
+            ],
+            "seg": [
+              -0.5350400510504301,
+              2.6285917779929093
+            ]
+          }
+        }
+      }
+    },
+    "billboard_test": {
+      "systems": {
+        "A0": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 192.80180180180182,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 21401,
+          "reference_internal_boundaries": 11946,
+          "root": 69.78020177575213,
+          "majmin": 66.803317655764,
+          "triads": 61.35941864224882,
+          "sevenths": 52.630904700074716,
+          "tetrads": 47.301900311849266,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 21401,
+            "matched": 4663,
+            "absolute_error_seconds": 226.2890860445651,
+            "missed": 7283,
+            "extra": 16738,
+            "precision": 0.2178870146254848,
+            "recall": 0.3903398627155533,
+            "f1": 0.2796653372117432,
+            "mean_absolute_error_seconds": 0.04852864809019196,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 21401,
+            "matched": 7320,
+            "absolute_error_seconds": 661.2478420528918,
+            "missed": 4626,
+            "extra": 14081,
+            "precision": 0.3420400915845054,
+            "recall": 0.6127574083375188,
+            "f1": 0.4390200017992623,
+            "mean_absolute_error_seconds": 0.09033440465203439,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 21401,
+            "matched": 9621,
+            "absolute_error_seconds": 1845.4749904905973,
+            "missed": 2325,
+            "extra": 11780,
+            "precision": 0.44955843184897903,
+            "recall": 0.8053741838272225,
+            "f1": 0.577023420397637,
+            "mean_absolute_error_seconds": 0.19181737766246723,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 74.16717673401487,
+          "under": 84.74169369448731,
+          "seg": 74.16717673401487,
+          "quality_recall": {
+            "maj": 0.7508170078004285,
+            "min": 0.5425213862361737,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.019478524662419578,
+            "min7": 0.00018125143231508442,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5767344443629868,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@0": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 192.80180180180182,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 21401,
+          "reference_internal_boundaries": 11946,
+          "root": 69.78020177575213,
+          "majmin": 66.803317655764,
+          "triads": 61.35941864224882,
+          "sevenths": 52.630904700074716,
+          "tetrads": 47.301900311849266,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 21401,
+            "matched": 4663,
+            "absolute_error_seconds": 226.2890860445651,
+            "missed": 7283,
+            "extra": 16738,
+            "precision": 0.2178870146254848,
+            "recall": 0.3903398627155533,
+            "f1": 0.2796653372117432,
+            "mean_absolute_error_seconds": 0.04852864809019196,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 21401,
+            "matched": 7320,
+            "absolute_error_seconds": 661.2478420528918,
+            "missed": 4626,
+            "extra": 14081,
+            "precision": 0.3420400915845054,
+            "recall": 0.6127574083375188,
+            "f1": 0.4390200017992623,
+            "mean_absolute_error_seconds": 0.09033440465203439,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 21401,
+            "matched": 9621,
+            "absolute_error_seconds": 1845.4749904905973,
+            "missed": 2325,
+            "extra": 11780,
+            "precision": 0.44955843184897903,
+            "recall": 0.8053741838272225,
+            "f1": 0.577023420397637,
+            "mean_absolute_error_seconds": 0.19181737766246723,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 74.16717673401487,
+          "under": 84.74169369448731,
+          "seg": 74.16717673401487,
+          "quality_recall": {
+            "maj": 0.7508170078004285,
+            "min": 0.5425213862361737,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.019478524662419578,
+            "min7": 0.00018125143231508442,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5767344443629868,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@0.5": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 144.97297297297297,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 16092,
+          "reference_internal_boundaries": 11946,
+          "root": 69.99143448534504,
+          "majmin": 67.02759500849383,
+          "triads": 61.56541930899772,
+          "sevenths": 52.83259211480618,
+          "tetrads": 47.4831663957243,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 16092,
+            "matched": 4246,
+            "absolute_error_seconds": 205.33946752282594,
+            "missed": 7700,
+            "extra": 11846,
+            "precision": 0.2638578175490927,
+            "recall": 0.35543278084714547,
+            "f1": 0.3028746700905913,
+            "mean_absolute_error_seconds": 0.04836068476750493,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 16092,
+            "matched": 6867,
+            "absolute_error_seconds": 605.2324565891433,
+            "missed": 5079,
+            "extra": 9225,
+            "precision": 0.4267337807606264,
+            "recall": 0.5748367654445002,
+            "f1": 0.48983522362508025,
+            "mean_absolute_error_seconds": 0.08813637055324644,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 16092,
+            "matched": 9150,
+            "absolute_error_seconds": 1626.0273099991623,
+            "missed": 2796,
+            "extra": 6942,
+            "precision": 0.5686055182699478,
+            "recall": 0.7659467604218986,
+            "f1": 0.6526856409158999,
+            "mean_absolute_error_seconds": 0.1777079027321489,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 78.00773434059249,
+          "under": 82.48727389400251,
+          "seg": 78.00773434059249,
+          "quality_recall": {
+            "maj": 0.7539572925047845,
+            "min": 0.5470247501059713,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.016850520835823397,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5804459970786665,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@1": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 126.8018018018018,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 14075,
+          "reference_internal_boundaries": 11946,
+          "root": 70.09203438677504,
+          "majmin": 67.19012075404801,
+          "triads": 61.714700596388084,
+          "sevenths": 52.968613696712296,
+          "tetrads": 47.6054154686644,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 14075,
+            "matched": 3984,
+            "absolute_error_seconds": 190.96279550863153,
+            "missed": 7962,
+            "extra": 10091,
+            "precision": 0.2830550621669627,
+            "recall": 0.33350075339025614,
+            "f1": 0.3062142115983244,
+            "mean_absolute_error_seconds": 0.04793242859152398,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 14075,
+            "matched": 6573,
+            "absolute_error_seconds": 573.7344137696037,
+            "missed": 5373,
+            "extra": 7502,
+            "precision": 0.4669982238010657,
+            "recall": 0.5502260170768458,
+            "f1": 0.505207332539103,
+            "mean_absolute_error_seconds": 0.0872865379232624,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 14075,
+            "matched": 8821,
+            "absolute_error_seconds": 1504.2368714174713,
+            "missed": 3125,
+            "extra": 5254,
+            "precision": 0.6267140319715808,
+            "recall": 0.7384061610580948,
+            "f1": 0.6779908535413705,
+            "mean_absolute_error_seconds": 0.17052906375892432,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 79.98775943410453,
+          "under": 80.94158184938166,
+          "seg": 79.98775943410453,
+          "quality_recall": {
+            "maj": 0.7562673775798743,
+            "min": 0.5477690591732852,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.01668333114482504,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5805751785467118,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@12": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 58.0990990990991,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 6449,
+          "reference_internal_boundaries": 11946,
+          "root": 67.34111833116954,
+          "majmin": 65.15263998125157,
+          "triads": 59.843257079798605,
+          "sevenths": 51.36673203880741,
+          "tetrads": 46.16572814188567,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 6449,
+            "matched": 2494,
+            "absolute_error_seconds": 120.35789570693892,
+            "missed": 9452,
+            "extra": 3955,
+            "precision": 0.38672662428283455,
+            "recall": 0.20877281098275574,
+            "f1": 0.2711606414786627,
+            "mean_absolute_error_seconds": 0.048258979834378074,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 6449,
+            "matched": 4064,
+            "absolute_error_seconds": 348.5122565996747,
+            "missed": 7882,
+            "extra": 2385,
+            "precision": 0.6301752209644906,
+            "recall": 0.3401975556671689,
+            "f1": 0.44185920086980157,
+            "mean_absolute_error_seconds": 0.08575596865149475,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 6449,
+            "matched": 5481,
+            "absolute_error_seconds": 810.7322269012066,
+            "missed": 6465,
+            "extra": 968,
+            "precision": 0.8498992091797178,
+            "recall": 0.45881466599698645,
+            "f1": 0.5959228051100842,
+            "mean_absolute_error_seconds": 0.14791684490078572,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 91.20292410980164,
+          "under": 64.47061464640429,
+          "seg": 64.47061464640429,
+          "quality_recall": {
+            "maj": 0.7368804782790479,
+            "min": 0.511897648992296,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.011819800462929101,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.584039280268664,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@16": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 49.68468468468468,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 5515,
+          "reference_internal_boundaries": 11946,
+          "root": 65.67777914602051,
+          "majmin": 63.63027849797135,
+          "triads": 58.44495503649632,
+          "sevenths": 50.202471394949434,
+          "tetrads": 45.11935165972915,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 5515,
+            "matched": 2165,
+            "absolute_error_seconds": 104.75317725231469,
+            "missed": 9781,
+            "extra": 3350,
+            "precision": 0.3925657298277425,
+            "recall": 0.18123221161895195,
+            "f1": 0.24798121527976633,
+            "mean_absolute_error_seconds": 0.048384839377512555,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 5515,
+            "matched": 3531,
+            "absolute_error_seconds": 304.3980547134786,
+            "missed": 8415,
+            "extra": 1984,
+            "precision": 0.6402538531278332,
+            "recall": 0.2955801104972376,
+            "f1": 0.40444418990893993,
+            "mean_absolute_error_seconds": 0.08620732220715904,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 5515,
+            "matched": 4731,
+            "absolute_error_seconds": 693.3893112222411,
+            "missed": 7215,
+            "extra": 784,
+            "precision": 0.8578422484134179,
+            "recall": 0.3960321446509292,
+            "f1": 0.5418933623503809,
+            "mean_absolute_error_seconds": 0.14656294889499918,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 92.55787813175685,
+          "under": 60.23903367817782,
+          "seg": 60.23903367817782,
+          "quality_recall": {
+            "maj": 0.7198397297208744,
+            "min": 0.4946900217304793,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.013399702220770223,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5746090877849614,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@2": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 107.68468468468468,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 11953,
+          "reference_internal_boundaries": 11946,
+          "root": 70.2377372173067,
+          "majmin": 67.42283012486587,
+          "triads": 61.92844614387074,
+          "sevenths": 53.12035514141717,
+          "tetrads": 47.741792730873904,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 11953,
+            "matched": 3696,
+            "absolute_error_seconds": 178.16668382517244,
+            "missed": 8250,
+            "extra": 8257,
+            "precision": 0.30921107671714215,
+            "recall": 0.30939226519337015,
+            "f1": 0.30930164442026864,
+            "mean_absolute_error_seconds": 0.04820527159771982,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 11953,
+            "matched": 6148,
+            "absolute_error_seconds": 536.0051047850494,
+            "missed": 5798,
+            "extra": 5805,
+            "precision": 0.5143478624613068,
+            "recall": 0.5146492549807467,
+            "f1": 0.5144985145822001,
+            "mean_absolute_error_seconds": 0.08718365399886946,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 11953,
+            "matched": 8314,
+            "absolute_error_seconds": 1359.3956959998295,
+            "missed": 3632,
+            "extra": 3639,
+            "precision": 0.6955576006023593,
+            "recall": 0.69596517662816,
+            "f1": 0.6957613289258965,
+            "mean_absolute_error_seconds": 0.16350681934085032,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 82.74481558880504,
+          "under": 78.72903169352627,
+          "seg": 78.72903169352627,
+          "quality_recall": {
+            "maj": 0.7587400627852942,
+            "min": 0.5509189876242966,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.015036918434961058,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5827245032789546,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@24": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 38.387387387387385,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 4261,
+          "reference_internal_boundaries": 11946,
+          "root": 62.69065510688537,
+          "majmin": 60.65806875420158,
+          "triads": 55.714954965237816,
+          "sevenths": 47.97248126906709,
+          "tetrads": 43.115153342561605,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 4261,
+            "matched": 1660,
+            "absolute_error_seconds": 80.84248452817937,
+            "missed": 10286,
+            "extra": 2601,
+            "precision": 0.3895799108190566,
+            "recall": 0.13895864724594006,
+            "f1": 0.2048497562781514,
+            "mean_absolute_error_seconds": 0.048700291884445406,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 4261,
+            "matched": 2711,
+            "absolute_error_seconds": 234.5098914235526,
+            "missed": 9235,
+            "extra": 1550,
+            "precision": 0.6362356254400375,
+            "recall": 0.22693788715888163,
+            "f1": 0.3345468007651015,
+            "mean_absolute_error_seconds": 0.08650309532406956,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 4261,
+            "matched": 3653,
+            "absolute_error_seconds": 536.2608828696711,
+            "missed": 8293,
+            "extra": 608,
+            "precision": 0.8573104904951889,
+            "recall": 0.30579273396952955,
+            "f1": 0.4507928672795706,
+            "mean_absolute_error_seconds": 0.14680013218441587,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 94.04094421463233,
+          "under": 53.05164024091887,
+          "seg": 53.05164024091887,
+          "quality_recall": {
+            "maj": 0.6860018357618911,
+            "min": 0.47154114970053207,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.011889462425798048,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5650853564007766,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@3": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 97.03603603603604,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 10771,
+          "reference_internal_boundaries": 11946,
+          "root": 70.16032907748877,
+          "majmin": 67.42776915098922,
+          "triads": 61.93298268160903,
+          "sevenths": 53.09399418642613,
+          "tetrads": 47.71810088532771,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 10771,
+            "matched": 3504,
+            "absolute_error_seconds": 168.69674110840074,
+            "missed": 8442,
+            "extra": 7267,
+            "precision": 0.32531798347414354,
+            "recall": 0.2933199397287795,
+            "f1": 0.30849143813003477,
+            "mean_absolute_error_seconds": 0.048144047119977385,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 10771,
+            "matched": 5824,
+            "absolute_error_seconds": 506.3503575842925,
+            "missed": 6122,
+            "extra": 4947,
+            "precision": 0.5407111688793984,
+            "recall": 0.48752720575924996,
+            "f1": 0.5127437601796012,
+            "mean_absolute_error_seconds": 0.08694202568411616,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 10771,
+            "matched": 7921,
+            "absolute_error_seconds": 1260.6334857361796,
+            "missed": 4025,
+            "extra": 2850,
+            "precision": 0.7354006127564757,
+            "recall": 0.663067135442826,
+            "f1": 0.6973632081700929,
+            "mean_absolute_error_seconds": 0.1591507998656962,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 84.48613989728315,
+          "under": 77.048164036643,
+          "seg": 77.048164036643,
+          "quality_recall": {
+            "maj": 0.7586598291000132,
+            "min": 0.5492588240594933,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.015319944095896054,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5840071224869084,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@32": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 31.63963963963964,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 3512,
+          "reference_internal_boundaries": 11946,
+          "root": 60.31799696339285,
+          "majmin": 58.31776122726297,
+          "triads": 53.565362484861325,
+          "sevenths": 46.20341965844291,
+          "tetrads": 41.52521343124661,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 3512,
+            "matched": 1330,
+            "absolute_error_seconds": 64.86300797060275,
+            "missed": 10616,
+            "extra": 2182,
+            "precision": 0.3787015945330296,
+            "recall": 0.11133433785367487,
+            "f1": 0.17207918230042696,
+            "mean_absolute_error_seconds": 0.04876917892526523,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 3512,
+            "matched": 2211,
+            "absolute_error_seconds": 194.42938492418756,
+            "missed": 9735,
+            "extra": 1301,
+            "precision": 0.6295558086560364,
+            "recall": 0.1850828729281768,
+            "f1": 0.28606546771898045,
+            "mean_absolute_error_seconds": 0.08793730661428655,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 3512,
+            "matched": 2982,
+            "absolute_error_seconds": 439.57858245478235,
+            "missed": 8964,
+            "extra": 530,
+            "precision": 0.8490888382687927,
+            "recall": 0.24962330487192366,
+            "f1": 0.38581964031569416,
+            "mean_absolute_error_seconds": 0.1474106581001953,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 94.80133304000262,
+          "under": 47.559614418644216,
+          "seg": 47.559614418644216,
+          "quality_recall": {
+            "maj": 0.6589183720993865,
+            "min": 0.45435458765274866,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.007579888421283715,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5649806481120377,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@4": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 89.65765765765765,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 9952,
+          "reference_internal_boundaries": 11946,
+          "root": 70.02636678934425,
+          "majmin": 67.3760418502274,
+          "triads": 61.88547071343054,
+          "sevenths": 53.041444693824566,
+          "tetrads": 47.67087215394559,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 9952,
+            "matched": 3363,
+            "absolute_error_seconds": 161.62013540549918,
+            "missed": 8583,
+            "extra": 6589,
+            "precision": 0.3379220257234727,
+            "recall": 0.28151682571572073,
+            "f1": 0.30715133802173716,
+            "mean_absolute_error_seconds": 0.04805832155976782,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 9952,
+            "matched": 5570,
+            "absolute_error_seconds": 482.41891613620777,
+            "missed": 6376,
+            "extra": 4382,
+            "precision": 0.5596864951768489,
+            "recall": 0.4662648585300519,
+            "f1": 0.5087222577404329,
+            "mean_absolute_error_seconds": 0.08661021833684161,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 9952,
+            "matched": 7590,
+            "absolute_error_seconds": 1185.4733882346484,
+            "missed": 4356,
+            "extra": 2362,
+            "precision": 0.7626607717041801,
+            "recall": 0.6353591160220995,
+            "f1": 0.6932139921454014,
+            "mean_absolute_error_seconds": 0.1561888522048285,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 85.8419494294144,
+          "under": 75.54044094239728,
+          "seg": 75.54044094239728,
+          "quality_recall": {
+            "maj": 0.7588972196922751,
+            "min": 0.5456955772741472,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.014613023115515166,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5853714195129209,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@6": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 78.82882882882883,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 8750,
+          "reference_internal_boundaries": 11946,
+          "root": 69.55946179489692,
+          "majmin": 66.98748378333387,
+          "triads": 61.52857680561298,
+          "sevenths": 52.78852976268352,
+          "tetrads": 47.44356546164404,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 8750,
+            "matched": 3116,
+            "absolute_error_seconds": 149.0067733751954,
+            "missed": 8830,
+            "extra": 5634,
+            "precision": 0.3561142857142857,
+            "recall": 0.26084044868575257,
+            "f1": 0.3011209895632006,
+            "mean_absolute_error_seconds": 0.04781988875969043,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 8750,
+            "matched": 5152,
+            "absolute_error_seconds": 444.5391783938149,
+            "missed": 6794,
+            "extra": 3598,
+            "precision": 0.5888,
+            "recall": 0.43127406663318263,
+            "f1": 0.4978739853111712,
+            "mean_absolute_error_seconds": 0.08628477841494854,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 8750,
+            "matched": 7036,
+            "absolute_error_seconds": 1078.9743636336957,
+            "missed": 4910,
+            "extra": 1714,
+            "precision": 0.8041142857142857,
+            "recall": 0.5889837602544785,
+            "f1": 0.6799381522999614,
+            "mean_absolute_error_seconds": 0.15335053491098574,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 87.85081172391187,
+          "under": 72.84744700544378,
+          "seg": 72.84744700544378,
+          "quality_recall": {
+            "maj": 0.7565847181237577,
+            "min": 0.5382908607920337,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.013445798899736143,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5832440418348205,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "D1@8": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 70.63963963963964,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 7841,
+          "reference_internal_boundaries": 11946,
+          "root": 68.86927229806304,
+          "majmin": 66.49605738165383,
+          "triads": 61.0771974524509,
+          "sevenths": 52.417923002175705,
+          "tetrads": 47.11048351786334,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 7841,
+            "matched": 2916,
+            "absolute_error_seconds": 139.53852555791875,
+            "missed": 9030,
+            "extra": 4925,
+            "precision": 0.37189134039025634,
+            "recall": 0.2440984429934706,
+            "f1": 0.29473897003082833,
+            "mean_absolute_error_seconds": 0.04785271795539052,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 7841,
+            "matched": 4770,
+            "absolute_error_seconds": 409.1862733557416,
+            "missed": 7176,
+            "extra": 3071,
+            "precision": 0.6083407728606045,
+            "recall": 0.3992968357609242,
+            "f1": 0.48213473492697223,
+            "mean_absolute_error_seconds": 0.08578328581881375,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 7841,
+            "matched": 6472,
+            "absolute_error_seconds": 976.228377781817,
+            "missed": 5474,
+            "extra": 1369,
+            "precision": 0.8254049228414743,
+            "recall": 0.5417713042022434,
+            "f1": 0.654166877242634,
+            "mean_absolute_error_seconds": 0.15083874811214726,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 89.27895064518157,
+          "under": 69.79095835530279,
+          "seg": 69.79095835530279,
+          "quality_recall": {
+            "maj": 0.7512431811076906,
+            "min": 0.5314284810390492,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.011378779731948655,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5871927142774307,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "H1": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 96.63963963963964,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 10727,
+          "reference_internal_boundaries": 11946,
+          "root": 70.15789218638763,
+          "majmin": 67.43364416030481,
+          "triads": 61.93837892791493,
+          "sevenths": 53.103184546824295,
+          "tetrads": 47.726360699858,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 10727,
+            "matched": 3498,
+            "absolute_error_seconds": 168.15467043910056,
+            "missed": 8448,
+            "extra": 7229,
+            "precision": 0.32609303626363384,
+            "recall": 0.292817679558011,
+            "f1": 0.3085608432937856,
+            "mean_absolute_error_seconds": 0.048071661074642814,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 10727,
+            "matched": 5815,
+            "absolute_error_seconds": 505.49344305306363,
+            "missed": 6131,
+            "extra": 4912,
+            "precision": 0.5420900531369441,
+            "recall": 0.4867738155030973,
+            "f1": 0.5129449124509329,
+            "mean_absolute_error_seconds": 0.08692922494463691,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 10727,
+            "matched": 7904,
+            "absolute_error_seconds": 1254.8193484941082,
+            "missed": 4042,
+            "extra": 2823,
+            "precision": 0.7368322923464156,
+            "recall": 0.6616440649589821,
+            "f1": 0.6972169540863582,
+            "mean_absolute_error_seconds": 0.15875750866575256,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 84.55091786346414,
+          "under": 76.97360418308939,
+          "seg": 76.97360418308939,
+          "quality_recall": {
+            "maj": 0.7589283838743899,
+            "min": 0.5490611144393005,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.015319944095896054,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.5838267188046803,
+            "X": null,
+            "OOV": null
+          }
+        },
+        "S1": {
+          "recordings": 111,
+          "seconds": 23572.78224485001,
+          "changes_per_song": 96.78378378378379,
+          "reference_changes_per_song": 107.62162162162163,
+          "internal_boundaries": 10743,
+          "reference_internal_boundaries": 11946,
+          "root": 69.4974112220974,
+          "majmin": 66.99644800219237,
+          "triads": 61.53681051730636,
+          "sevenths": 52.85070637891137,
+          "tetrads": 47.49944654746801,
+          "boundary_0.1": {
+            "reference": 11946,
+            "predicted": 10743,
+            "matched": 2511,
+            "absolute_error_seconds": 123.0927537983701,
+            "missed": 9435,
+            "extra": 8232,
+            "precision": 0.23373359396816532,
+            "recall": 0.2101958814665997,
+            "f1": 0.22134073780245933,
+            "mean_absolute_error_seconds": 0.04902140732710876,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.2": {
+            "reference": 11946,
+            "predicted": 10743,
+            "matched": 4606,
+            "absolute_error_seconds": 437.28918173047697,
+            "missed": 7340,
+            "extra": 6137,
+            "precision": 0.42874429861305036,
+            "recall": 0.38556839109325297,
+            "f1": 0.4060117237427828,
+            "mean_absolute_error_seconds": 0.0949390320734861,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "boundary_0.5": {
+            "reference": 11946,
+            "predicted": 10743,
+            "matched": 7479,
+            "absolute_error_seconds": 1431.8421666154622,
+            "missed": 4467,
+            "extra": 3264,
+            "precision": 0.6961742530019548,
+            "recall": 0.6260673028628829,
+            "f1": 0.6592621975406585,
+            "mean_absolute_error_seconds": 0.19144834424595028,
+            "songs_with_mir_eval_count_mismatch": 0
+          },
+          "over": 83.5638057055402,
+          "under": 75.31803587806468,
+          "seg": 75.31803587806468,
+          "quality_recall": {
+            "maj": 0.7589230538093467,
+            "min": 0.5327279921921007,
+            "dim": 0.0,
+            "aug": 0.0,
+            "sus2": 0.0,
+            "sus4": 0.0,
+            "maj6": 0.0,
+            "min6": 0.0,
+            "7": 0.010785134839325073,
+            "min7": 0.0,
+            "maj7": 0.0,
+            "minmaj7": 0.0,
+            "hdim7": 0.0,
+            "dim7": 0.0,
+            "N": 0.584440092645043,
+            "X": null,
+            "OOV": null
+          }
+        }
+      },
+      "gate_views": {
+        "A0": {
+          "tetrads": 47.301900311849266,
+          "boundary_f1": 43.90200017992623,
+          "over": 74.16717673401487,
+          "under": 84.74169369448731,
+          "seg": 74.16717673401487
+        },
+        "D1@0": {
+          "tetrads": 47.301900311849266,
+          "boundary_f1": 43.90200017992623,
+          "over": 74.16717673401487,
+          "under": 84.74169369448731,
+          "seg": 74.16717673401487
+        },
+        "D1@0.5": {
+          "tetrads": 47.4831663957243,
+          "boundary_f1": 48.983522362508026,
+          "over": 78.00773434059249,
+          "under": 82.48727389400251,
+          "seg": 78.00773434059249
+        },
+        "D1@1": {
+          "tetrads": 47.6054154686644,
+          "boundary_f1": 50.5207332539103,
+          "over": 79.98775943410453,
+          "under": 80.94158184938166,
+          "seg": 79.98775943410453
+        },
+        "D1@12": {
+          "tetrads": 46.16572814188567,
+          "boundary_f1": 44.185920086980154,
+          "over": 91.20292410980164,
+          "under": 64.47061464640429,
+          "seg": 64.47061464640429
+        },
+        "D1@16": {
+          "tetrads": 45.11935165972915,
+          "boundary_f1": 40.44441899089399,
+          "over": 92.55787813175685,
+          "under": 60.23903367817782,
+          "seg": 60.23903367817782
+        },
+        "D1@2": {
+          "tetrads": 47.741792730873904,
+          "boundary_f1": 51.44985145822001,
+          "over": 82.74481558880504,
+          "under": 78.72903169352627,
+          "seg": 78.72903169352627
+        },
+        "D1@24": {
+          "tetrads": 43.115153342561605,
+          "boundary_f1": 33.45468007651015,
+          "over": 94.04094421463233,
+          "under": 53.05164024091887,
+          "seg": 53.05164024091887
+        },
+        "D1@3": {
+          "tetrads": 47.71810088532771,
+          "boundary_f1": 51.27437601796012,
+          "over": 84.48613989728315,
+          "under": 77.048164036643,
+          "seg": 77.048164036643
+        },
+        "D1@32": {
+          "tetrads": 41.52521343124661,
+          "boundary_f1": 28.606546771898046,
+          "over": 94.80133304000262,
+          "under": 47.559614418644216,
+          "seg": 47.559614418644216
+        },
+        "D1@4": {
+          "tetrads": 47.67087215394559,
+          "boundary_f1": 50.87222577404329,
+          "over": 85.8419494294144,
+          "under": 75.54044094239728,
+          "seg": 75.54044094239728
+        },
+        "D1@6": {
+          "tetrads": 47.44356546164404,
+          "boundary_f1": 49.78739853111712,
+          "over": 87.85081172391187,
+          "under": 72.84744700544378,
+          "seg": 72.84744700544378
+        },
+        "D1@8": {
+          "tetrads": 47.11048351786334,
+          "boundary_f1": 48.213473492697226,
+          "over": 89.27895064518157,
+          "under": 69.79095835530279,
+          "seg": 69.79095835530279
+        },
+        "H1": {
+          "tetrads": 47.726360699858,
+          "boundary_f1": 51.29449124509329,
+          "over": 84.55091786346414,
+          "under": 76.97360418308939,
+          "seg": 76.97360418308939
+        },
+        "S1": {
+          "tetrads": 47.49944654746801,
+          "boundary_f1": 40.601172374278285,
+          "over": 83.5638057055402,
+          "under": 75.31803587806468,
+          "seg": 75.31803587806468
+        }
+      },
+      "bootstrap": {
+        "units": 111,
+        "recordings": 111,
+        "per_arm": {
+          "A0": {
+            "tetrads": [
+              42.25683323303703,
+              52.16418732078959
+            ],
+            "boundary_f1": [
+              41.3516895086423,
+              46.42544503162304
+            ],
+            "over": [
+              71.57344460379298,
+              76.54652270227876
+            ],
+            "under": [
+              83.29118772305368,
+              86.13291310047899
+            ],
+            "seg": [
+              71.57344460379298,
+              76.54652270227876
+            ]
+          },
+          "H1": {
+            "tetrads": [
+              42.60381999933642,
+              52.679375869839056
+            ],
+            "boundary_f1": [
+              48.3356460861634,
+              54.34036903588752
+            ],
+            "over": [
+              82.25409167772227,
+              86.43382700848262
+            ],
+            "under": [
+              74.63977255628767,
+              79.1955450805614
+            ],
+            "seg": [
+              74.63977255628767,
+              79.1955450805614
+            ]
+          },
+          "S1": {
+            "tetrads": [
+              42.371282353163245,
+              52.459381154433345
+            ],
+            "boundary_f1": [
+              38.2218268809779,
+              43.00605791322057
+            ],
+            "over": [
+              81.3079531833868,
+              85.46381507592412
+            ],
+            "under": [
+              73.04590038715308,
+              77.4959936832059
+            ],
+            "seg": [
+              73.04590038715308,
+              77.4959936832059
+            ]
+          }
+        },
+        "paired": {
+          "H1-A0": {
+            "tetrads": [
+              0.14521926196315588,
+              0.7075978260764059
+            ],
+            "boundary_f1": [
+              5.824200346246917,
+              8.959876483874845
+            ],
+            "over": [
+              9.365616714854339,
+              11.438537150495177
+            ],
+            "under": [
+              -8.915922880999345,
+              -6.713190741623078
+            ],
+            "seg": [
+              -0.4356838297466268,
+              6.211165753517335
+            ]
+          },
+          "H1-S1": {
+            "tetrads": [
+              0.024727056834853656,
+              0.4467764918115383
+            ],
+            "boundary_f1": [
+              9.323429341478537,
+              12.175761786864117
+            ],
+            "over": [
+              0.5709530180345382,
+              1.4038009541306429
+            ],
+            "under": [
+              1.1183685477332346,
+              2.202946301955341
+            ],
+            "seg": [
+              1.1183685477332346,
+              2.202946301955341
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposure": {
+    "billboard_dev": "exposed development (Step 0)",
+    "billboard_test": "held-out, one shot; the only gated split",
+    "guitarset_dev": "selection-exposed dev (F's checkpoint-selection set); report only",
+    "swd_dev": "selection-exposed dev (F's selection set); report only"
+  },
+  "test_opened": true,
+  "test_ledger": "reports/teachers/t01-frozen-teacher-baseline/test-ledger.json",
+  "gate": {
+    "deltas": {
+      "g1_tetrads": 0.42446038800873254,
+      "g2_boundary_f1": 7.392491065167057,
+      "g2_boundary_f1_ci_lower": 5.824200346246917,
+      "g2_seg": 2.806427449074519,
+      "g3_boundary_f1": 10.693318870815006,
+      "g3_tetrads": 0.22691415238998758
+    },
+    "verdict": "KEEP-HMM",
+    "matching": [
+      "KEEP-HMM"
+    ],
+    "G1": true,
+    "G2": true
+  },
+  "timelines": {
+    "first": "0010",
+    "median": "1182",
+    "median_delta": 0.17393399940992538,
+    "excluded_without_eligible_seconds": []
+  },
+  "test_cache": {
+    "path": "data/processed/t01-billboard-test-nnls1",
+    "recordings": 111,
+    "label_members_read": 111,
+    "artifact_sha256": {
+      "0010.npz": "bbe03de13ee39e7681bb4d2dc9d65c703be8d837bb8720b597ba0399a1601a0f",
+      "0023.npz": "6eae080b616b6e5162b3bb04b8cf2bc6b4a5bbd1eea6590385b4477eb25ec885",
+      "0027.npz": "960576c90adb2702009a621f6e8f0c2c199770d1ed054f17c2a78a4a8649c3eb",
+      "0043.npz": "f6bd334b008bb02cc8784086e4cc27cdcec711bdc33506ad24932995ca4c59b4",
+      "0081.npz": "30c4ff1a15c60cccdac387f10e1e7d3370101079cd8a0b470025a7eeec52f78d",
+      "0088.npz": "0d5a9d94539aeee0c63a2a8399cdcc1c9dc98f867038617dab4af532b2ef3d2e",
+      "0102.npz": "3eb7ca8b5dee4b3180401d9c358b3f339b10f4520129076421b1ccfeec6c3299",
+      "0116.npz": "dc162de43a6d99a25d85e970be7a8cccc9e08831c6309bdf024e322b8ba4fe5f",
+      "0120.npz": "e5c5dd1465f6235248c5bbab9417b0310d7bdb6a908b946235c8eaccbcce44cc",
+      "0124.npz": "15332ebd7f2add604c89eeb697235df3ca0350e3df27738ab652d53a925fd981",
+      "0127.npz": "0af55a88255a7b9e148b5c658864c7cfc27274020874b492d5cad8f4c06bf4aa",
+      "0148.npz": "80910cc8dd7639eddf9715dea17bf6017b1e02f9ee8c3f9de56b17bc847fff6a",
+      "0155.npz": "96ed82c56ee4717bafc614bc351c9317f2378ced6110841197d30686b1dc8a2f",
+      "0162.npz": "7d5233495dda5e2f0be6ae5bafa3171962b7d559ef0816c5868cc7f797de54a7",
+      "0191.npz": "e50e78aada44cbae866f0010b493276b9079afc61c31355a060e0f0f33e209c8",
+      "0196.npz": "dc6996912ce882629540403ad534386e367d2e0d9aaad3d946852b98c7e78454",
+      "0199.npz": "9545d5ee2f14f6c47b1956463fd8272958e783bf4cf585f12587f2c55cf24dea",
+      "0202.npz": "573e92f0e0969cbc946597c0fcebc07fb20434f0ce406baa02f030d0812b978a",
+      "0207.npz": "a77bbb340272b007c38556873738747de0373163e20ad0c9797caa41ee4092ec",
+      "0209.npz": "36ff0eaa4202573adc411c4e2954e59213a30cbfcb07ff95e9fb318730443c44",
+      "0214.npz": "73e0eede8dafe01d25a1800ff51b2f0e5c1f43e9cc85d407f343740a3f332ffc",
+      "0217.npz": "99f75826c861de539232a0645b33c3bec6c8c7878da1e1d84911224efefb52ed",
+      "0228.npz": "f57f81afc1c6b74f5a0986fce570a0fc82fb0ab050f5dd5ebd2fdeaf11c24fdd",
+      "0235.npz": "1bfb1aaf622a4376ea9673bd3b63c605a296243a0126bb5814cd941791e8564f",
+      "0261.npz": "3d4b9ae86b7b6adeb0237de040f561772ac9f21175c40f3118fcdfd9414b1263",
+      "0263.npz": "0656e05b1c2a0b0692b3e86bc26eb1761f4eeb5552b7e37df2d148bcc2fff28d",
+      "0270.npz": "86cd877227be589c98ef0fe971833463c6acfd9d737b73b077fcbb025eab7143",
+      "0278.npz": "ae2c5637a7f40a2660ff1f64acb1ed7a71dce504e126a6bac5dea16a49a62457",
+      "0284.npz": "7a1ea9bc4148ea85ad1d1b05e175f35e698474f545a9fd3e9dc90b8c8172d6d2",
+      "0300.npz": "b71fd83552c7dd3c4981acc68b18b9ffec12628c63fc11ac0e6697f813ec4396",
+      "0302.npz": "de24719561f78d31bc78c793f7be8b1dce297e585ffec57aa15ce49ec0ce3440",
+      "0309.npz": "85eb7d477b6d8cf7c3384208a021590bd97e61133bc02f75b1d15b4a4f1cdbe1",
+      "0324.npz": "0193e3871c01f0e4837d51324b9f0dbef7c593dcefb2b9d32b124a9830d8f377",
+      "0326.npz": "70a3a268df7271c7e33b36dbdd6eb35ac7fb12c87db32888b48a8672d6194cfc",
+      "0347.npz": "e09881f6fec7374b867ed41f5f0d78d3aa934eef3b67ea85746e5a8165b280bd",
+      "0348.npz": "0e916ba1fb71fc418ff0a7790f4df3ab145aaee229d8228bbc43607fd258cd30",
+      "0380.npz": "b0e7fa3099d9ff98350427211ec068eea109691581838dd855f2f465846bc3a4",
+      "0381.npz": "4e2d1ad2efaa92920bbd4e665bd171fd8ab178ac9393e26bb1ae1ba1adb28881",
+      "0404.npz": "ef845fe3ad38e1dcd8f2d2f3eae96b10b9a98a1584ef1ec076bedfe86690efc4",
+      "0415.npz": "04937f65888e0c9e40739f79394fda2e693a3e5ee03ae450d5c4a4396024368c",
+      "0463.npz": "4ca50d2fd61a29448e1353354e42bff0827c4c82c9d18ab07a0da6ab1cb53ea3",
+      "0467.npz": "c8117b59c0e6739bb599f5ae71e1d4456d7f9862f44831d9b1564a442ce07145",
+      "0476.npz": "141e3ea3caa29460a6bf2ff002ccd006e448a23ffb5b3d0ccfcd6d46a1c7ef5c",
+      "0479.npz": "6b96edd6a410132821f5c13cd37032c3c68920489bc573c3f8105ecaeaf67421",
+      "0481.npz": "850365bc3ae33cf2491f2eff082bcf0dbdc680f3fde1059b24464a3051219cae",
+      "0490.npz": "b2648560b2174d38a3bb7fdd29add1c9b3ff383fb24a56921e92d6f995d34731",
+      "0492.npz": "b1ed1edd4da74a9e2882a0cd4c2326fd96c9213f1f77451056d65bbdd6e97584",
+      "0494.npz": "2ffdf248de885d0d110c300df80f27517ecad766fc89b92857c4262548844e3e",
+      "0502.npz": "e41c5bccad8056e949e4495e3990831013fd81d938518d2cdfae09b4e59f084d",
+      "0525.npz": "616a97dcfc93be8ddfb7ed24e69993b6833b5a2bb2053dd3007bdaf7c24babc1",
+      "0547.npz": "98aefe78aa86eb1337dbebe4f1e1a3c10b18cbfd33114fb954aacff73c48ad34",
+      "0553.npz": "e2ce70e30a29d7f9b52938e62bc7994fe3063999aaeabbc39668e021c7d4fae8",
+      "0572.npz": "2850d9b01091f333931ab4a04a5adab5637c0d9cc7ed13d1ab1e096403e01aa4",
+      "0573.npz": "7f0f54c1f386733068c962974155e3b29bd1cb9480f5444f18891bff4df3aee0",
+      "0577.npz": "3b55bf0b143c03af24a55000b7b6248f35a923c48b91c5769d6a91a6193e3cdf",
+      "0579.npz": "e88683b2433576bdb1dfe8ce4a015d76f33a08aa9cb539bfb2796f1ab44db720",
+      "0585.npz": "318c9340b4e9690aa76c3533e3a36266550a1ca59228544553294f6860bdc004",
+      "0590.npz": "c602a149e769d6055ec7460a0c3432621a19ff7432f311cb4b449ef7b8707634",
+      "0591.npz": "405e64fab957c26ee5c687346a85b9cd23a19ce27e58438b012e5ffc49255f64",
+      "0618.npz": "ec8d49ed0d36cdd0a21a9aa6fdab97d94462365e98663358b6cde332fd21111d",
+      "0625.npz": "004358d92d93845404b2e2172c23c2bf010794babcb381d87e81e6a479e871b1",
+      "0640.npz": "72a170249836ba260d90e380c9062c12356e323ca50737333a56c4bca96a6057",
+      "0643.npz": "a82871fb9a913fc1e64013ed1c390786b64a3f554afd1063878d7ef970d1f2ea",
+      "0658.npz": "dac67f3cbb978a74bd2c40a3f13e7502565733cd32784d40e91de34e28929c4d",
+      "0671.npz": "aae7ee7bf4ceae836ce9ef0525e4a2786b00a7740ff8dfd6caa9185c644f8b2b",
+      "0707.npz": "02fc684c887261f8364dbd45be74e55f86d2e3708392ef879ddbeb79076414a2",
+      "0716.npz": "1202ce06556e2e87412ef583af696e82ab37cbb66892ff7f2c797696ec28941e",
+      "0743.npz": "6d9ff7b0887766483585c9ab2259167856fcea996a7944cb6413cc9608dd3392",
+      "0777.npz": "e8a077a26f7cd7e5a582811f2f86608a91b7f3d7a3becc2e4b87c8b1d421c52e",
+      "0806.npz": "38afe46b58376fe76a4d0d348a0eb8220d0af81456066229f04a1579036473c9",
+      "0813.npz": "9f087853921d17def0b8f8456428bfbabb7e1ffcd2074389ef03e5eefbcd8941",
+      "0834.npz": "4cf03a478a2ebf81b8a867afa2d97195b2ff1169ed7e895b999ffdffbf6cef84",
+      "0843.npz": "9968f489fba39db91270e47a0a7b346824eaedbafed4610c7422c9ab699009e0",
+      "0844.npz": "d871107fd83413a6b40efed6eef7bc225a4f7e97837e0db3eb653454c1d9657a",
+      "0845.npz": "3e48c8e60ffdd53d425b43b9af367eebcb559a78e8da851259d3c8518ac9f99b",
+      "0891.npz": "bee2f9eaeaf6b42e97a4c01c4fb7edcc06163ed0f9ed7e769fb4cacd90165635",
+      "0893.npz": "5ee8e353923499fa97385d45f48a0f2cbd35067894578b1581233ef6e3ccadae",
+      "0894.npz": "83143de5fff00f9bdf72aecb6f7133079c91f178d8602d212a649153e487219b",
+      "0900.npz": "3e4bfaac9474fe0698d64ee6463ecec2399c24c1b761643d3d8e551bdbef0b3f",
+      "0901.npz": "0dea50e7c3db9633e2d8ce4f0a0d1c66db1585382a904f03e0df5d84ec4a07f4",
+      "0947.npz": "dcf961f3815c5508089e50d602b77b6b2ad114b30bca3d9ef15e1956ebc5ce4c",
+      "0956.npz": "c9d1009e21f6d1b2191e773ffcd0b7720d2ea32b26e077ead19ad556d79aec22",
+      "0963.npz": "f69144a51aa757e951eefc307f7a7d337df7e661cbb35e785363612f46986a3b",
+      "0981.npz": "42845d57bcaf0e8d3c3f51062e4905c171cb54004ee8ee1a826c5d8897ee5e6e",
+      "0984.npz": "b835dc16a9afcbcd52146948405c789e201c1f00f2f1ceb2c4a664e2b98fdaf2",
+      "0992.npz": "1df6f320598bf1d74399ca629d29ce0d83c904c87212df33d93dbdb5a0d62303",
+      "1006.npz": "795d512d955565f8e49dbbbec11ad4b15d4f3ebe99655d86abcc896682ed017f",
+      "1012.npz": "b12bd90fa07f12f165fcd7088732ec8446729369876803a82809e9b2bf09420a",
+      "1013.npz": "f47bae3db15aca452d592c17253be3aca27b8f2bdad051035b903102162cb6cb",
+      "1041.npz": "405b52e56e2633b5523ceaf20d8539041bf7bd4846e52a0021d8a998b8f99a1d",
+      "1043.npz": "3a83f44fcafe695ba744a81d13e8d408d7359ab179c85746fcf547e9bbde3230",
+      "1044.npz": "301332bfb66be4ec321232090b2719a05ca840ef666a8ec9fec7640ca91956de",
+      "1066.npz": "84cef6e8e1248a136841a0016ced439ab46dd564b118aab3168f0033cce6c68c",
+      "1085.npz": "7f0c6e3773cc8d300e698d35b75e3259f9fe4340256b5627168a64c6c55d6202",
+      "1096.npz": "248f2f94d4a86695695a11bfbc93db0028a56093166990dc7fd5c6fad4690b73",
+      "1109.npz": "aa875d7704648a419b66e05ba51e51e52a2225c4e58615b0db7124a26f5274d2",
+      "1121.npz": "3f9559e3b35ef1e463cd84ba324fa6ad1b3820f96f197b3d8c27d15cbad89aef",
+      "1124.npz": "8bdb7cdcd970028ddb65a618303a33dce95fd13b5a808004730563846e4a536c",
+      "1134.npz": "919d64b2da17cd6eeb01e5d217c029f2bc9a6afa85be4d85964e0b7724954707",
+      "1138.npz": "d9faefde1849ce0e33aa504f79b9b6cd09f8c9faee003efe12bd3273ad8b8c19",
+      "1170.npz": "c6b5cc1b2e8b7a8ba91175244589bfd1a43f19b7d5984c8677109c72399c6c0a",
+      "1171.npz": "f19917cb2ea4a673501b77ebf9a1eb739638dff86b555cf57ebc8b958b82bd2a",
+      "1174.npz": "2e7f1e74befcfbc33469bef4a7f1dea7b054346c80eaa25baaafd5414175af98",
+      "1182.npz": "5f0e08a364f76ca3db0059821afa987f6a473d4862e4abc928e343a784cfa08a",
+      "1193.npz": "8e62be9f412da05d088bac765aaa6b895bb6935411a51e847c40f791ae39ce56",
+      "1200.npz": "01df33d739fe9b7d38346952443d9c61c03b7b6d87aa1b990871c778eb350173",
+      "1232.npz": "6b2abfed1fcb3de42941b07de40a4c277e41eb729d817a4862b64bd6a0265215",
+      "1257.npz": "39c6ddaea573a629cfd6ded195d57efab3e2d6ef454c9a0cbe9c45672370a74d",
+      "1267.npz": "432146b90003147f1373cc170f2b4bac7f109485953b839d143b3825c7536b34",
+      "1269.npz": "a8b525f2d27b83eed69a75c89147c9ccc0c10a2f0987320ab04a4b8689597938",
+      "1289.npz": "39350066c96562522a7cb20fbf30f6498008e94d3f3ab8549fe024145cc191e8",
+      "references.json": "fa436f22d932fe5ee08dc20c7a2329b052fc5daa254c96a5a52fd546858a1614",
+      "members-read.json": "aeb6f301669eb722d2b33ac75785e7b809abaaaf3cbee083d60bcb997fb0d4fc"
+    }
+  },
+  "frozen_parameters_sha256": "c9498948318ba22c94323de1d6b549612530debf9ffe70306d7852ba64a103fe",
+  "limitations": [
+    "One frozen F, one shot on Billboard test; CIs are a paired cluster bootstrap, not significance.",
+    "lambda and sigma are calibrated on in-sample train posteriors (assumption A2).",
+    "GuitarSet/SWD are F's selection sets: selection-exposed dev, report only.",
+    "Test lambda-curve points are report-only (D6); no lambda is chosen from them."
+  ],
+  "status": "complete"
+}
