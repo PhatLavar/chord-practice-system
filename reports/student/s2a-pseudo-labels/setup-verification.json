@@ -1,14 +1,14 @@
 {
   "date": "2026-12-11",
-  "status": "locally checked; full Kaggle training pending (user running)",
+  "status": "locally checked (regenerated after lock attribution fix); full Kaggle training pending (user running)",
   "protocol": ".claude/handoff/01-protocol-designer.md (LOCKED 2026-12-11)",
   "protocol_sha256": "9c42929dc9726f1f77924d3f7673bac0d9c8f6004677e9261ffafd41ea460b01",
-  "base_revision": "e1a18c8c7e4b6c0af0870894158a47394439d5b3",
+  "base_revision": "9b623362a096f7b4fe84b99821ee823aa8a58382",
   "committed": false,
   "plan": "configs/student/s2a-pseudo-labels.json",
-  "plan_sha256_lf": "f2361fc97e11f56374e078eafc4750586d5fbadf1428787dd808786fa413ee42",
+  "plan_sha256_lf": "254fed5625e1d37648c6b12d92daab8ab072381dd45ba681bb88848cf6b89892",
   "notebook": "notebooks/student/s02a_pseudo_labels.ipynb",
-  "notebook_sha256_lf": "4a52e80e2262855eed8920c072ed3315d0aebcebcf36e0b6eae003302f0d1e48",
+  "notebook_sha256_lf": "607b78e99d4fdfd64d1398830ddb26dce59e05c9bdb815fe65dded1a0c0a57db",
   "code_sha256_lf": {
     "src/acr/data/pseudo.py": "1ed8b311046f05d1f3ae13c4d567a24817bab5308c938976cd75be11a7ebd31d",
     "src/acr/training/pseudo.py": "d1e0735ac732d5550b006f84bfda18dbb494cd81a9182032c1ffd6c696ad8f91",
@@ -22,9 +22,11 @@
     "command": ".venv/Scripts/python -m unittest tests.test_pseudo_labels tests.test_student tests.test_student_pipeline tests.test_student_audit tests.test_f_hmm_control tests.test_btc_b0 tests.test_btc_training tests.test_billboard_mixture tests.test_agreement tests.test_notebook_setup tests.test_repository_layout",
     "ran": 102,
     "failures": 0,
-    "errors": 0,
+    "errors": 1,
     "new_s2a_tests": 23,
-    "black_check": "7 changed/new files unchanged"
+    "black_check": "7 changed/new files unchanged",
+    "test_pseudo_labels": "23 ran, OK",
+    "error_note": "tests.test_repository_layout documentation-link check fails only because reports/baselines/step0-f-hmm-control/analysis/*.json|csv were deleted in the working tree by a concurrent, out-of-scope Step 0 change (not made by this task); S2a code does not read those files"
   },
   "hidden_label_guard": {
     "rule": "Hidden/test reference labels never opened",
@@ -53,8 +55,8 @@
     "dev_labels_used_for": "F replay scoring only (validity check)"
   },
   "pseudo_bank": {
-    "full_metadata_sha256": "fb9b240d4ccc4e6e2af08867844d47053e495290c7f9b3df41ca1bf49e37aea1",
-    "smoke_metadata_sha256": "4fc26386413d2fbb4579d47270cc93ba296fea7492d621c88b1140c38b9b3482",
+    "full_metadata_sha256": "221b4a51bec05aeede4e21daa84601aa8cb4886573b535de53b29011fe68a6ad",
+    "smoke_metadata_sha256": "9c1e59999a06337cf788a427cab2bb000cb523654b82dede73ee08d7528f0e8f",
     "local_path": "runs/s2a-pseudo-labels-v1/bank/{full,smoke}",
     "records": 146,
     "hidden_hours": 9.001654290093317,
@@ -251,9 +253,9 @@
       "passed": true,
       "cache_metadata_sha256": "762a4a0aa1d98eeab008e16ae489a28bd38e6259d763a49318a03ad97891ee41"
     },
-    "cpu_seconds": 465.5079251999996,
+    "cpu_seconds": 784.2198305000056,
     "runtime": {
-      "seconds": 465.5079251999996,
+      "seconds": 784.2198305000056,
       "torch": "2.15.0+cpu",
       "numpy": "2.5.5",
       "scipy": "1.18.1",
@@ -265,12 +267,12 @@
   },
   "kaggle_input": {
     "path": "runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip",
-    "sha256": "fee7abc8a41b40cc3d22b498ac58dcb7f7892ec49876e32bc51314be045f2045",
-    "bytes": 27135663
+    "sha256": "4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2",
+    "bytes": 27135666
   },
   "smoke": {
     "path": "runs/s2a-pseudo-labels-v1-local-smoke",
-    "what": "Notebook code cells 'install bank' (from the packaged ZIP), 'functions' and 'smoke' executed locally on CPU; Kaggle-only cells (git clone/pip, apt/NNLS bootstrap, downloads) skipped; local caches reused",
+    "what": "Notebook code cells 'install bank' (from the regenerated packaged ZIP), 'functions' and 'smoke' executed locally on CPU (375 s wall); Kaggle-only cells (git clone/pip, apt/NNLS bootstrap, downloads) skipped; local caches reused",
     "completed_stages": 30,
     "stages": [
       "20261119/a/hmm",
@@ -304,7 +306,7 @@
       "20261121/d/profile",
       "20261121/d/train"
     ],
-    "comparison_sha256": "2afc0b6d3e400e7fa44a9f3411c6e2391aa2b1b7b48cca786a1085e088e68909",
+    "comparison_sha256": "b911f5cca515ca99d88e7479298e5eefbb84c1ca90004abdc5367dbb0a635a9c",
     "verdict": "SMOKE_ONLY",
     "rows": {
       "20261119": {
@@ -477,7 +479,8 @@
       }
     },
     "log": "runs/s2a-pseudo-labels-v1/notebook-smoke.log",
-    "log_sha256": "07d9cd0a23bc83c6008b000279ba9b7450ebeba2beaed97d5bf1d140b4cf2baf"
+    "log_sha256": "a74be24b9fc598e4f05edf94891376c4911bb53c299a9b847790f71e32c36a9d",
+    "rows_identical_to_previous_smoke": true
   },
   "not_verified": [
     "Full 2,000-update CUDA training, GPU runtime (est. ~22 min/run) and the 45-minute cap",
@@ -486,5 +489,72 @@
     "Student lambda calibration reaching the +-1% band on full Billboard train (smoke used nearest penalty)",
     "Billboard test scoring (deferred; not implemented, gated on dev PASS/PARTIAL)",
     "S2 result verifier tool (analogue of tools/verify_student.py) not written"
-  ]
+  ],
+  "regeneration": {
+    "date": "2026-12-11",
+    "reason": "Config lock attribution changed from 'human' to 'PhatLavar' (PhatLavar decision 2026-12-11); no protocol content changed. The bank identity pins plan_sha256_lf, so both banks, the Kaggle ZIP, the notebook metadata pins and this receipt were regenerated with the unchanged code.",
+    "superseded_evidence": "runs/s2a-pseudo-labels-v1/superseded-human-attribution/ (old banks, ZIP, logs, audits, local smoke) kept, not deleted",
+    "old": {
+      "plan_sha256_lf": "f2361fc97e11f56374e078eafc4750586d5fbadf1428787dd808786fa413ee42",
+      "notebook_sha256_lf": "4a52e80e2262855eed8920c072ed3315d0aebcebcf36e0b6eae003302f0d1e48",
+      "full_metadata_sha256": "fb9b240d4ccc4e6e2af08867844d47053e495290c7f9b3df41ca1bf49e37aea1",
+      "smoke_metadata_sha256": "4fc26386413d2fbb4579d47270cc93ba296fea7492d621c88b1140c38b9b3482",
+      "kaggle_input_sha256": "fee7abc8a41b40cc3d22b498ac58dcb7f7892ec49876e32bc51314be045f2045",
+      "smoke_comparison_sha256": "2afc0b6d3e400e7fa44a9f3411c6e2391aa2b1b7b48cca786a1085e088e68909",
+      "smoke_log_sha256": "07d9cd0a23bc83c6008b000279ba9b7450ebeba2beaed97d5bf1d140b4cf2baf"
+    },
+    "new": {
+      "plan_sha256_lf": "254fed5625e1d37648c6b12d92daab8ab072381dd45ba681bb88848cf6b89892",
+      "notebook_sha256_lf": "607b78e99d4fdfd64d1398830ddb26dce59e05c9bdb815fe65dded1a0c0a57db",
+      "full_metadata_sha256": "221b4a51bec05aeede4e21daa84601aa8cb4886573b535de53b29011fe68a6ad",
+      "smoke_metadata_sha256": "9c1e59999a06337cf788a427cab2bb000cb523654b82dede73ee08d7528f0e8f",
+      "kaggle_input_sha256": "4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2",
+      "smoke_comparison_sha256": "b911f5cca515ca99d88e7479298e5eefbb84c1ca90004abdc5367dbb0a635a9c",
+      "smoke_log_sha256": "a74be24b9fc598e4f05edf94891376c4911bb53c299a9b847790f71e32c36a9d"
+    },
+    "label_identity": {
+      "full": {
+        "records": 146,
+        "npz_bytes_identical": 146,
+        "npz_arrays_identical": 146,
+        "artifact_sha256_identical": true,
+        "records_meta_identical": true,
+        "sigma_identical": true,
+        "replay_identical": true,
+        "metadata_top_level_differences": [
+          "identity",
+          "runtime"
+        ],
+        "identity_differences": [
+          "plan_sha256_lf"
+        ],
+        "old_plan_sha256_lf": "f2361fc97e11f56374e078eafc4750586d5fbadf1428787dd808786fa413ee42",
+        "new_plan_sha256_lf": "254fed5625e1d37648c6b12d92daab8ab072381dd45ba681bb88848cf6b89892",
+        "old_metadata_sha256": "fb9b240d4ccc4e6e2af08867844d47053e495290c7f9b3df41ca1bf49e37aea1",
+        "new_metadata_sha256": "221b4a51bec05aeede4e21daa84601aa8cb4886573b535de53b29011fe68a6ad",
+        "label_set_sha256": "fbd0b8f4566d9ec12763b9ccc7f70a5e5c00b49f91ef39c5ea7633701225ebd9"
+      },
+      "smoke": {
+        "records": 3,
+        "npz_bytes_identical": 3,
+        "npz_arrays_identical": 3,
+        "artifact_sha256_identical": true,
+        "records_meta_identical": true,
+        "sigma_identical": true,
+        "replay_identical": true,
+        "metadata_top_level_differences": [
+          "identity",
+          "runtime"
+        ],
+        "identity_differences": [
+          "plan_sha256_lf"
+        ],
+        "old_plan_sha256_lf": "f2361fc97e11f56374e078eafc4750586d5fbadf1428787dd808786fa413ee42",
+        "new_plan_sha256_lf": "254fed5625e1d37648c6b12d92daab8ab072381dd45ba681bb88848cf6b89892",
+        "old_metadata_sha256": "4fc26386413d2fbb4579d47270cc93ba296fea7492d621c88b1140c38b9b3482",
+        "new_metadata_sha256": "9c1e59999a06337cf788a427cab2bb000cb523654b82dede73ee08d7528f0e8f",
+        "label_set_sha256": "9d27c651d62564a148fcdfe12a2cf62d4fc89209390f87d19178caa082f07d86"
+      }
+    }
+  }
 }

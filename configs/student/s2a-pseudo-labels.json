@@ -3,7 +3,7 @@
   "kind": "Adaptation, not a reproduction: Phan et al. stage-1 hard pseudo-labels adapted to single-stage joint training with HMM-structured (F + Viterbi) targets. Segment-structured pseudo-labeling / self-training, not two-teacher KD.",
   "locked": {
     "date": "2026-12-11",
-    "by": "human",
+    "by": "PhatLavar",
     "protocol_note": ".claude/handoff/01-protocol-designer.md LOCKED block",
     "decisions": "S2a on Billboard train_hidden only; three seeds; arm e dropped; alpha 0.3 and 8 pseudo windows per update; c matched to d by predicted change count without labels; margins 0.5/0.3, 2-of-3 seeds and the a+HMM condition as written; Billboard test scored exactly once only after PASS or PARTIAL; S2b not authorized."
   },
