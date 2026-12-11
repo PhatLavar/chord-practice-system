@@ -98,9 +98,11 @@ Human decisions after implementation (2026-12-11): accept the local Billboard ca
 
 ## 3. Verified results (2026-12-11)
 
-Source: [result receipt](../../reports/baselines/step0-f-hmm-control/result-verification.json); numbers from [summary.json](../../reports/baselines/step0-f-hmm-control/analysis/summary.json). An independent rescore (raw `full.lab` references, own Viterbi, mir_eval) matched summary.json within 5e-13 points for all six arms, including Root/MajMin/Triads and boundary F1 at 0.1/0.5 s.
+Source: [result receipt](../../reports/baselines/step0-f-hmm-control/result-verification.json); numbers from [summary.json](../../reports/baselines/step0-f-hmm-control/analysis/summary.json). An independent rescore (raw `full.lab` references, own Viterbi, mir_eval) matched summary.json within 5e-13 points for all six arms (re-verification after the lock re-attribution: within 1e-13), including Root/MajMin/Triads and boundary F1 at 0.1/0.5 s.
 
-**Integrity.** HEAD `e623835`; config sha256 `7d04fbd4…` equals `plan_sha256` in run.json; LF code hashes of 7 files equal run.json. Cohort 110 dev + 367 train_labeled representatives; no train_hidden or test songs. Upstream B13/B21 result and checkpoint ZIPs equal their prior verification hashes. CPU run 490.1 s (limit 4 CPU-hours), exit 0, no training, no oracle inputs at inference.
+**Integrity.** Current run (after the lock re-attribution): HEAD and run.json revision `9b62336`; config sha256 `eb478649…` equals `plan_sha256` in run.json (first run: HEAD `e623835`, config `7d04fbd4…`); LF code hashes of 7 files equal run.json. Cohort 110 dev + 367 train_labeled representatives; no train_hidden or test songs. Upstream B13/B21 result and checkpoint ZIPs equal their prior verification hashes. CPU run 1471.7 s (first run 490.1 s; limit 4 CPU-hours), exit 0, no training, no oracle inputs at inference.
+
+**Lock re-attribution (2026-12-11).** At PhatLavar's request, `locked.by` in the config changed from "human" to "PhatLavar" (commit `bcf1504`); no protocol content changed. The analysis was re-run and independently re-verified. summary.json and recordings.csv are byte-identical to the first run; run.json differs only in revision (`e623835` → `9b62336`), plan_sha256 (`7d04fbd4…` → `eb478649…`) and wall-clock timings. All scores and gate verdicts below are unchanged. The first run's outputs and receipt are archived under `runs/step0-f-hmm-control/superseded-v1-by-human/` (not in Git).
 
 **Replay.** Frame agreement 1.0; |ΔTetrads| = 2.8e-14 points. PASS.
 
@@ -152,11 +154,11 @@ H2 (report only): ΔT = −0.20; REFUTED for both E13 and B21B.
 
 ### NOT verified
 
-- Byte-level identity of local cache NPZ arrays with the B13 Kaggle cache (accepted by content equivalence under a human flag; the independent rescore reused the same local cache; train `x` arrays are certified only by recipe/source hashes).
+- Byte-level identity of local cache NPZ arrays with the B13 Kaggle cache (accepted by content equivalence under PhatLavar's flag; the independent rescore reused the same local cache; train `x` arrays are certified only by recipe/source hashes).
 - GPU forward replay; only CPU torch 2.15.0 replay was done.
 - Bootstrap intervals and per-quality recall were not independently recomputed.
 - E13 and B21B selected-state pins beyond result-ZIP SHA-256 equality (checked by the analysis tool, not re-checked by the verifier).
-- That config, code and protocol are committed locked versions: they were untracked at verification; identity is hash-only.
+- That the attribution-changed config is committed: it was uncommitted at re-verification (committed afterwards in `bcf1504`); identity is hash-only. At the first verification, config, code and protocol were untracked.
 - Generalization: one seed, exposed dev, no test set.
 
 ## 4. Proposed next direction (awaiting human authorization)

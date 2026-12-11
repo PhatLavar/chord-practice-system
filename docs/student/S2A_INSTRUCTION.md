@@ -2,7 +2,7 @@
 
 **Current status (11 December 2026): implemented, locally checked, pending Kaggle.** The full S2a matrix has not been run. No S2a result exists yet. Next step: PhatLavar runs the released notebook on Kaggle (checkpoint H3).
 
-[Vietnamese](S2A_INSTRUCTION-VIE.md). Run identity `s2a-segment-structured-pseudo-labels-v1`. Config [s2a-pseudo-labels.json](../../configs/student/s2a-pseudo-labels.json). Notebook [s02a_pseudo_labels.ipynb](../../notebooks/student/s02a_pseudo_labels.ipynb). Setup receipt [setup-verification.json](../../reports/student/s2a-pseudo-labels/setup-verification.json). Implementation commit `e6a16d3` (base revision in the receipt: `e1a18c8`).
+[Vietnamese](S2A_INSTRUCTION-VIE.md). Run identity `s2a-segment-structured-pseudo-labels-v1`. Config [s2a-pseudo-labels.json](../../configs/student/s2a-pseudo-labels.json). Notebook [s02a_pseudo_labels.ipynb](../../notebooks/student/s02a_pseudo_labels.ipynb). Setup receipt [setup-verification.json](../../reports/student/s2a-pseudo-labels/setup-verification.json). Implementation commit `e6a16d3`; lock attribution changed to PhatLavar and bank pins regenerated in `70622bd` (base revision in the current receipt: `9b62336`).
 
 Kind: **adaptation, not a reproduction.** Phan et al. (arXiv 2602.19778) stage-1 hard pseudo-labels are adapted to single-stage joint training with HMM-structured (F + Viterbi) targets. Report terminology: **segment-structured pseudo-labeling / self-training**, not two-teacher KD. The teacher is frozen B13 F plus HMM decoding (one teacher plus structured decoding).
 
@@ -107,21 +107,23 @@ New: `src/acr/data/pseudo.py` (feature-only hidden reader), `src/acr/training/ps
 | Check | Result |
 |---|---|
 | Hidden-label guard | Feature-only reader opens only `billboard-2.0-chordino.tar.xz`. Audit-hook unit test proves `full.tar.xz` is never opened; both real generations audited with `full_tar_xz_opened: false` |
-| Pseudo bank (full) | 146 records, 9.00 h, 348,902 frames; CPU 465.5 s; metadata sha256 `fb9b240d4ccc4e6e2af08867844d47053e495290c7f9b3df41ca1bf49e37aea1` (smoke `4fc26386413d2fbb4579d47270cc93ba296fea7492d621c88b1140c38b9b3482`) |
+| Pseudo bank (full) | 146 records, 9.00 h, 348,902 frames; CPU 784.2 s (regeneration of 2026-12-11; first generation 465.5 s); metadata sha256 `221b4a51bec05aeede4e21daa84601aa8cb4886573b535de53b29011fe68a6ad` (smoke `9c1e59999a06337cf788a427cab2bb000cb523654b82dede73ee08d7528f0e8f`) |
 | F replay validity | 110 Billboard dev recordings, Tetrads 49.80085 vs Step 0 A0 49.80085, difference 0.0 points: passed |
 | σ calibration | matched: σ = 4.149 frames; c 14,568 changes vs d target 14,424 |
 | Pooled pseudo-labels | changes b/c/d 28,209 / 14,568 / 14,424; agreement b–c 0.897, b–d 0.929, c–d 0.941 |
-| Tests (implementer) | 102 ran, 0 failures, 0 errors; 23 new S2a tests; Black unchanged on 7 files |
+| Tests (implementer) | First implementation: 102 ran, 0 failures, 0 errors; 23 new S2a tests; Black unchanged on 7 files. Regeneration: `tests.test_pseudo_labels` 23/23 OK; the 102-test command gave 1 error, the `tests.test_repository_layout` doc-link check, caused by the concurrent Step 0 re-run (its analysis outputs were deleted in the working tree at that moment) |
 | Tests (main session re-run) | 41 S2a/Step 0 tests and 24 existing S1 student tests pass |
-| Notebook smoke (CPU) | 30 stages complete (3 seeds × 4 arms profile + train, plus 6 HMM); verdict `SMOKE_ONLY`. Smoke scores have no quality meaning |
-| Kaggle input ZIP | `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip`, 27,135,663 bytes, sha256 `fee7abc8a41b40cc3d22b498ac58dcb7f7892ec49876e32bc51314be045f2045` (confirmed independently by the main session) |
+| Notebook smoke (CPU) | 30 stages complete (3 seeds × 4 arms profile + train, plus 6 HMM); verdict `SMOKE_ONLY`. Smoke scores have no quality meaning. Re-run from the regenerated ZIP: 375 s, rows identical to the previous smoke |
+| Kaggle input ZIP | `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip`, 27,135,666 bytes, sha256 `4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2` (regenerated 2026-12-11; the first ZIP, 27,135,663 bytes, `fee7abc8…2045`, was confirmed independently by the main session and is superseded) |
 
-The receipt's `"committed": false` reflects the state when it was written; the files were committed afterwards in `e6a16d3`.
+The receipt's `"committed": false` reflects the state when it was written; the files were committed afterwards in `e6a16d3` and, after regeneration, in `70622bd`.
+
+**Lock re-attribution (2026-12-11).** At PhatLavar's request, `locked.by` in the config changed from "human" to "PhatLavar"; no protocol content changed. Because the bank identity pins the config hash, the banks, Kaggle ZIP, notebook metadata pins and receipt were regenerated with unchanged code (receipt `regeneration` block). Old → new: plan LF `f2361fc9…ee42` → `254fed56…9892`; notebook LF `4a52e80e…1e48` → `607b78e9…57db`; full bank metadata `fb9b240d…aea1` → `221b4a51…a6ad`; smoke bank metadata `4fc26386…3482` → `9c1e5999…0e8f`; Kaggle ZIP `fee7abc8…2045` → `4f99a20e…81a2`. All 146 full and 3 smoke `.npz` pseudo-label files are byte-identical; σ, records and the F replay (49.80085, difference 0.0) are unchanged; `full.tar.xz` was not opened. Old evidence is kept under `runs/s2a-pseudo-labels-v1/superseded-human-attribution/` (not in Git).
 
 ## 4. Kaggle steps for PhatLavar (checkpoint H3)
 
-1. Confirm `main` on GitHub contains `e6a16d3` (already pushed). The notebook fetches the code from GitHub, and the bank identity needs identical LF hashes.
-2. Upload `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip` (sha256 `fee7abc8…2045`, 27 MB) as a Kaggle Dataset and attach it as Input. ZIP and Kaggle-expanded forms are both accepted and checked against the metadata pins.
+1. Confirm `main` on GitHub contains `70622bd` (already pushed; HEAD `bcf1504`). The notebook fetches the code from GitHub, and the bank identity needs identical LF hashes.
+2. Upload `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip` (sha256 `4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2`, 27,135,666 bytes; do not use the superseded `fee7abc8…2045` ZIP) as a Kaggle Dataset and attach it as Input. ZIP and Kaggle-expanded forms are both accepted and checked against the metadata pins.
 3. Open `notebooks/student/s02a_pseudo_labels.ipynb` on Kaggle with **GPU and Internet** enabled. Run the cells in order: setup, NNLS route preparation, smoke, then the full matrix (12 training runs, 2,000 updates each, 45-minute cap per stage, no automatic extension; then a+HMM and d+HMM).
 4. Download `s2a-pseudo-labels-results.zip` and `s2a-pseudo-labels-results-checkpoints.zip` into local `runs/imports/`.
 5. Report back. Results are interpreted only after a verification pass against the locked gate.

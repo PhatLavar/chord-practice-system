@@ -2,7 +2,7 @@
 
 **Trạng thái 11/12/2026: đã implement, đã kiểm tra local, chờ chạy Kaggle.** Chưa chạy full S2a, chưa có kết quả S2a nào. Bước tiếp theo: PhatLavar chạy notebook trên Kaggle (checkpoint H3).
 
-[English](S2A_INSTRUCTION.md). Run `s2a-segment-structured-pseudo-labels-v1`. Config [s2a-pseudo-labels.json](../../configs/student/s2a-pseudo-labels.json). Notebook [s02a_pseudo_labels.ipynb](../../notebooks/student/s02a_pseudo_labels.ipynb). Receipt [setup-verification.json](../../reports/student/s2a-pseudo-labels/setup-verification.json). Commit implement `e6a16d3` (base revision trong receipt: `e1a18c8`).
+[English](S2A_INSTRUCTION.md). Run `s2a-segment-structured-pseudo-labels-v1`. Config [s2a-pseudo-labels.json](../../configs/student/s2a-pseudo-labels.json). Notebook [s02a_pseudo_labels.ipynb](../../notebooks/student/s02a_pseudo_labels.ipynb). Receipt [setup-verification.json](../../reports/student/s2a-pseudo-labels/setup-verification.json). Commit implement `e6a16d3`; đổi người khóa thành PhatLavar và sinh lại pin của bank trong `70622bd` (base revision trong receipt hiện tại: `9b62336`).
 
 Loại: **adaptation, không phải reproduction.** Pseudo-label hard ở stage 1 của Phan et al. (arXiv 2602.19778) được chuyển sang train joint một stage với target có cấu trúc HMM (F + Viterbi). Thuật ngữ trong báo cáo: **segment-structured pseudo-labeling / self-training**, không gọi là two-teacher KD. Teacher là B13 F frozen cộng HMM decoding (một teacher cộng decode có cấu trúc).
 
@@ -107,21 +107,23 @@ Mới: `src/acr/data/pseudo.py` (đọc feature hidden, không đọc nhãn), `s
 | Kiểm tra | Kết quả |
 |---|---|
 | Chặn nhãn hidden | Reader chỉ mở `billboard-2.0-chordino.tar.xz`. Unit test dùng audit hook chứng minh `full.tar.xz` không bao giờ được mở; cả hai lần sinh thật được audit với `full_tar_xz_opened: false` |
-| Bank pseudo (full) | 146 record, 9.00 giờ, 348.902 frame; CPU 465.5 s; metadata sha256 `fb9b240d4ccc4e6e2af08867844d47053e495290c7f9b3df41ca1bf49e37aea1` (smoke `4fc26386413d2fbb4579d47270cc93ba296fea7492d621c88b1140c38b9b3482`) |
+| Bank pseudo (full) | 146 record, 9.00 giờ, 348.902 frame; CPU 784.2 s (lần sinh lại ngày 11/12/2026; lần sinh đầu 465.5 s); metadata sha256 `221b4a51bec05aeede4e21daa84601aa8cb4886573b535de53b29011fe68a6ad` (smoke `9c1e59999a06337cf788a427cab2bb000cb523654b82dede73ee08d7528f0e8f`) |
 | Validity F replay | 110 bài Billboard dev, Tetrads 49.80085 so với Step 0 A0 49.80085, lệch 0.0 điểm: đạt |
 | Calibrate σ | khớp: σ = 4.149 frame; c 14.568 lần đổi so với target d 14.424 |
 | Pseudo-label gộp | số lần đổi b/c/d 28.209 / 14.568 / 14.424; độ trùng b–c 0.897, b–d 0.929, c–d 0.941 |
-| Test (implementer) | 102 chạy, 0 failure, 0 error; 23 test S2a mới; Black không đổi 7 file |
+| Test (implementer) | Lần implement đầu: 102 chạy, 0 failure, 0 error; 23 test S2a mới; Black không đổi 7 file. Lần sinh lại: `tests.test_pseudo_labels` 23/23 OK; lệnh 102 test có 1 error, là kiểm tra link tài liệu `tests.test_repository_layout`, do lần chạy lại Step 0 song song (output analysis của nó đang bị xóa trong working tree lúc đó) |
 | Test (main session chạy lại) | 41 test S2a/Step 0 và 24 test student S1 hiện có đều pass |
-| Smoke notebook (CPU) | 30 stage hoàn tất (3 seed × 4 arm profile + train, cộng 6 HMM); verdict `SMOKE_ONLY`. Điểm smoke không mang ý nghĩa chất lượng |
-| ZIP input Kaggle | `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip`, 27.135.663 byte, sha256 `fee7abc8a41b40cc3d22b498ac58dcb7f7892ec49876e32bc51314be045f2045` (main session xác nhận độc lập) |
+| Smoke notebook (CPU) | 30 stage hoàn tất (3 seed × 4 arm profile + train, cộng 6 HMM); verdict `SMOKE_ONLY`. Điểm smoke không mang ý nghĩa chất lượng. Chạy lại từ ZIP sinh lại: 375 s, các dòng giống hệt smoke trước |
+| ZIP input Kaggle | `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip`, 27.135.666 byte, sha256 `4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2` (sinh lại 11/12/2026; ZIP đầu tiên, 27.135.663 byte, `fee7abc8…2045`, đã được main session xác nhận độc lập và nay bị thay thế) |
 
-`"committed": false` trong receipt phản ánh trạng thái lúc viết; các file đã được commit sau đó trong `e6a16d3`.
+`"committed": false` trong receipt phản ánh trạng thái lúc viết; các file đã được commit sau đó trong `e6a16d3` và, sau khi sinh lại, trong `70622bd`.
+
+**Đổi người khóa (11/12/2026).** Theo yêu cầu của PhatLavar, `locked.by` trong config đổi từ "human" thành "PhatLavar"; nội dung protocol không đổi. Vì identity của bank pin hash của config, bank, ZIP Kaggle, pin metadata trong notebook và receipt được sinh lại bằng code không đổi (khối `regeneration` trong receipt). Cũ → mới: plan LF `f2361fc9…ee42` → `254fed56…9892`; notebook LF `4a52e80e…1e48` → `607b78e9…57db`; metadata bank full `fb9b240d…aea1` → `221b4a51…a6ad`; metadata bank smoke `4fc26386…3482` → `9c1e5999…0e8f`; ZIP Kaggle `fee7abc8…2045` → `4f99a20e…81a2`. Cả 146 file `.npz` full và 3 file smoke giống hệt từng byte; σ, record và F replay (49.80085, lệch 0.0) không đổi; `full.tar.xz` không bị mở. Bằng chứng cũ giữ ở `runs/s2a-pseudo-labels-v1/superseded-human-attribution/` (không đưa vào Git).
 
 ## 4. Các bước Kaggle cho PhatLavar (checkpoint H3)
 
-1. Kiểm tra `main` trên GitHub có `e6a16d3` (đã push). Notebook lấy code từ GitHub, và identity của bank cần hash LF giống hệt.
-2. Upload `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip` (sha256 `fee7abc8…2045`, 27 MB) làm Kaggle Dataset và gắn làm Input. Dạng ZIP và dạng Kaggle tự giải nén đều được nhận và kiểm theo pin metadata.
+1. Kiểm tra `main` trên GitHub có `70622bd` (đã push; HEAD `bcf1504`). Notebook lấy code từ GitHub, và identity của bank cần hash LF giống hệt.
+2. Upload `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip` (sha256 `4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2`, 27.135.666 byte; không dùng ZIP cũ `fee7abc8…2045` đã bị thay thế) làm Kaggle Dataset và gắn làm Input. Dạng ZIP và dạng Kaggle tự giải nén đều được nhận và kiểm theo pin metadata.
 3. Mở `notebooks/student/s02a_pseudo_labels.ipynb` trên Kaggle, bật **GPU và Internet**. Chạy cell theo thứ tự: setup, chuẩn bị route NNLS, smoke, rồi ma trận full (12 run train, mỗi run 2.000 update, cap 45 phút/stage, không tự kéo dài; sau đó a+HMM và d+HMM).
 4. Tải `s2a-pseudo-labels-results.zip` và `s2a-pseudo-labels-results-checkpoints.zip` về `runs/imports/` local.
 5. Báo lại. Kết quả chỉ được diễn giải sau lượt verify theo gate đã khóa.

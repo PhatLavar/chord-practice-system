@@ -98,9 +98,11 @@ Quyết định của người dùng sau implementation (11/12/2026): chấp nh�
 
 ## 3. Kết quả đã verify (11/12/2026)
 
-Nguồn: [result receipt](../../reports/baselines/step0-f-hmm-control/result-verification.json); số liệu từ [summary.json](../../reports/baselines/step0-f-hmm-control/analysis/summary.json). Chấm lại độc lập (reference `full.lab` gốc, Viterbi riêng, mir_eval) khớp summary.json trong 5e-13 điểm cho cả sáu arm, gồm Root/MajMin/Triads và boundary F1 ở 0.1/0.5 s.
+Nguồn: [result receipt](../../reports/baselines/step0-f-hmm-control/result-verification.json); số liệu từ [summary.json](../../reports/baselines/step0-f-hmm-control/analysis/summary.json). Chấm lại độc lập (reference `full.lab` gốc, Viterbi riêng, mir_eval) khớp summary.json trong 5e-13 điểm cho cả sáu arm (lần verify lại sau khi đổi người khóa: trong 1e-13), gồm Root/MajMin/Triads và boundary F1 ở 0.1/0.5 s.
 
-**Toàn vẹn.** HEAD `e623835`; sha256 config `7d04fbd4…` bằng `plan_sha256` trong run.json; hash LF của 7 file code bằng run.json. Cohort 110 dev + 367 representative train_labeled; không dùng train_hidden hay test. ZIP kết quả và checkpoint B13/B21 bằng hash đã verify trước. Chạy CPU 490.1 s (giới hạn 4 giờ CPU), exit 0, không train, không dùng input oracle khi suy luận.
+**Toàn vẹn.** Lần chạy hiện tại (sau khi đổi người khóa): HEAD và revision trong run.json `9b62336`; sha256 config `eb478649…` bằng `plan_sha256` trong run.json (lần chạy đầu: HEAD `e623835`, config `7d04fbd4…`); hash LF của 7 file code bằng run.json. Cohort 110 dev + 367 representative train_labeled; không dùng train_hidden hay test. ZIP kết quả và checkpoint B13/B21 bằng hash đã verify trước. Chạy CPU 1471.7 s (lần đầu 490.1 s; giới hạn 4 giờ CPU), exit 0, không train, không dùng input oracle khi suy luận.
+
+**Đổi người khóa (11/12/2026).** Theo yêu cầu của PhatLavar, `locked.by` trong config đổi từ "human" thành "PhatLavar" (commit `bcf1504`); nội dung protocol không đổi. Phân tích được chạy lại và verify lại độc lập. summary.json và recordings.csv giống hệt từng byte lần chạy đầu; run.json chỉ khác revision (`e623835` → `9b62336`), plan_sha256 (`7d04fbd4…` → `eb478649…`) và thời gian chạy. Mọi điểm số và verdict của gate dưới đây không đổi. Output và receipt của lần chạy đầu được lưu ở `runs/step0-f-hmm-control/superseded-v1-by-human/` (không đưa vào Git).
 
 **Replay.** Khớp frame 1.0; |ΔTetrads| = 2.8e-14 điểm. PASS.
 
@@ -152,11 +154,11 @@ H2 (chỉ báo cáo): ΔT = −0.20; REFUTED với cả E13 và B21B.
 
 ### Chưa verify
 
-- Identity ở mức byte của mảng NPZ trong cache local so với cache B13 trên Kaggle (chấp nhận theo tương đương nội dung qua cờ người dùng duyệt; lần chấm lại độc lập dùng cùng cache local; mảng `x` train chỉ được xác nhận qua hash recipe/source).
+- Identity ở mức byte của mảng NPZ trong cache local so với cache B13 trên Kaggle (chấp nhận theo tương đương nội dung qua cờ PhatLavar duyệt; lần chấm lại độc lập dùng cùng cache local; mảng `x` train chỉ được xác nhận qua hash recipe/source).
 - Replay forward trên GPU; chỉ replay CPU torch 2.15.0.
 - Khoảng bootstrap và recall theo quality chưa tính lại độc lập.
 - Pin state đã chọn của E13 và B21B ngoài việc SHA-256 của ZIP kết quả bằng nhau (tool phân tích có kiểm, verifier chưa kiểm lại).
-- Config, code và protocol là bản khóa đã commit: lúc verify chúng chưa được track; identity chỉ dựa trên hash.
+- Config đã đổi người khóa là bản đã commit: lúc verify lại nó chưa được commit (commit sau đó trong `bcf1504`); identity chỉ dựa trên hash. Lúc verify lần đầu, config, code và protocol chưa được track.
 - Generalization: một seed, dev đã lộ, không có test set.
 
 ## 4. Hướng tiếp theo được đề xuất (chờ người dùng cho phép)
