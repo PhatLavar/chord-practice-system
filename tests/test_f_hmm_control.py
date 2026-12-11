@@ -11,8 +11,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from analyze_f_hmm_control import SongScorer, analyze, bootstrap, merged
-from acr.evaluation import hmm
+from analyze_f_hmm_control import SongScorer, analyze, bootstrap, gate, merged
+from acr.decoding import hmm
+from acr.evaluation.metrics import frame_agreement, frame_timeline
 
 PLAN = json.loads((ROOT / "configs/baselines/step0-f-hmm-control.json").read_text("utf-8"))
 MARGINS = PLAN["gate"]
@@ -111,14 +112,14 @@ class Calibration(unittest.TestCase):
 
 class Timeline(unittest.TestCase):
     def test_x_tail_and_agreement(self):
-        intervals, labels = hmm.frame_timeline([0.0, 1.0, 2.0], 2.5, ["N", "C:maj", "C:maj"], 3.0)
+        intervals, labels = frame_timeline([0.0, 1.0, 2.0], 2.5, ["N", "C:maj", "C:maj"], 3.0)
         np.testing.assert_allclose(intervals, [[0, 1], [1, 2], [2, 2.5], [2.5, 3]])
         self.assertEqual(labels[-1], "X")
         self.assertEqual(
-            hmm.frame_agreement([1, 2, 3], [1, 0, 3], [0.0, 1.0, 2.0], 2.5), (1.5, 2.5)
+            frame_agreement([1, 2, 3], [1, 0, 3], [0.0, 1.0, 2.0], 2.5), (1.5, 2.5)
         )
         with self.assertRaises(ValueError):
-            hmm.frame_timeline([0.0, 1.0], 3.5, ["N", "N"], 3.0)
+            frame_timeline([0.0, 1.0], 3.5, ["N", "N"], 3.0)
 
 
 class Gate(unittest.TestCase):
@@ -127,23 +128,23 @@ class Gate(unittest.TestCase):
     def test_refuted(self):
         h1 = dict(tetrads=49.5, boundary_f1=40.0, over=80.0, under=84.0)
         e = dict(tetrads=25.0, boundary_f1=41.0, over=82.0, under=60.0)
-        result = hmm.gate(h1, self.a0, e, MARGINS)
+        result = gate(h1, self.a0, e, MARGINS)
         self.assertEqual(result["verdict"], "REFUTED")
         self.assertAlmostEqual(result["delta_seg"], 80.0 - 60.0)
 
     def test_coherence_advantage_blocks_refutation(self):
         h1 = dict(tetrads=50.0, boundary_f1=45.0, over=80.0, under=84.0)
         e = dict(tetrads=25.0, boundary_f1=5.0, over=82.5, under=82.0)
-        result = hmm.gate(h1, self.a0, e, MARGINS)
+        result = gate(h1, self.a0, e, MARGINS)
         self.assertTrue(result["coherence_advantage"])
         self.assertEqual(result["verdict"], "NOT_REFUTED")
 
     def test_boundary_f1_loss_and_invalid(self):
         h1 = dict(tetrads=50.0, boundary_f1=38.9, over=80.0, under=84.0)
         e = dict(tetrads=25.0, boundary_f1=40.0, over=70.0, under=60.0)
-        self.assertEqual(hmm.gate(h1, self.a0, e, MARGINS)["verdict"], "NOT_REFUTED")
+        self.assertEqual(gate(h1, self.a0, e, MARGINS)["verdict"], "NOT_REFUTED")
         h1["tetrads"] = 49.49
-        self.assertEqual(hmm.gate(h1, self.a0, e, MARGINS)["verdict"], "INVALID")
+        self.assertEqual(gate(h1, self.a0, e, MARGINS)["verdict"], "INVALID")
 
     def test_locked_values(self):
         self.assertEqual(

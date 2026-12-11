@@ -2,7 +2,6 @@
 
 import argparse
 from dataclasses import dataclass
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -17,14 +16,12 @@ import torch
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
-from acr.data.guitarset.cqt import digest, load_cache
+from acr.common.hashing import sha256_file as digest, state_sha256
+from acr.common.io import write_json
+from acr.data.guitarset.cqt import load_cache
 from acr.data.windows import Windows
 from acr.evaluation.btc import evaluate
 from acr.models.btc import BTCFrame, project_to_btc, verify_vendor
-
-
-def write_json(path, value):
-    path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def load_settings(path):
@@ -125,11 +122,7 @@ def initialize(cfg, device):
 
 
 def state_hash(model):
-    result = hashlib.sha256()
-    for name, value in model.state_dict().items():
-        result.update(name.encode("utf-8"))
-        result.update(value.detach().cpu().contiguous().numpy().tobytes())
-    return result.hexdigest()
+    return state_sha256(model.state_dict())
 
 
 def optimizer_step(model, optimizer, x, y, microbatch):

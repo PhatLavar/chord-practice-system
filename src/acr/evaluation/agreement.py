@@ -2,7 +2,6 @@
 
 import argparse
 from collections import defaultdict
-import csv
 from functools import lru_cache
 import hashlib
 import json
@@ -13,10 +12,10 @@ import zipfile
 import mir_eval
 import numpy as np
 
+from acr.common.hashing import sha256_file as sha
+from acr.common.io import write_json, write_rows
 from acr.data.guitarset.labels import map_symbol
-from acr.evaluation.guitarset import timeline
-from acr.evaluation.intervals import validate
-from acr.evaluation.ted import merge_timeline
+from acr.evaluation.metrics import continuous, read_lab, timeline
 from acr.vocabulary import QUALITIES
 
 HEADS = ("gate", "root", "triad", "extension", "complete")
@@ -43,22 +42,6 @@ CELLS = (
 )
 
 
-def sha(path):
-    with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
-def write_json(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-
-
-def write_rows(path, rows):
-    with Path(path).open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-
-
 @lru_cache(maxsize=None)
 def decomposition(symbol):
     mapped = map_symbol(symbol)
@@ -73,15 +56,6 @@ def components(symbols, prediction=False):
             "Teacher emitted a label outside its fixed N/X/14-quality output vocabulary"
         )
     return array, np.asarray(qualities)
-
-
-def continuous(intervals, symbols, duration):
-    intervals = validate(intervals, symbols)
-    if abs(intervals[0, 0]) > 1e-8 or abs(intervals[-1, 1] - duration) > 1e-8:
-        raise ValueError("Timeline does not cover the complete recording")
-    intervals, symbols = merge_timeline(intervals, symbols)
-    intervals[0, 0], intervals[-1, 1] = 0.0, duration
-    return intervals, symbols
 
 
 def policy_masks(f, e):
@@ -245,11 +219,6 @@ def quality_support(references, roles, fraction):
                 )
             )
     return rarity, rows
-
-
-def read_lab(raw):
-    rows = [line.split(maxsplit=2) for line in raw.decode().splitlines() if line.strip()]
-    return np.asarray([[float(a), float(b)] for a, b, _ in rows]), [row[2] for row in rows]
 
 
 def analyze(plan_path, output, decision_path=None):

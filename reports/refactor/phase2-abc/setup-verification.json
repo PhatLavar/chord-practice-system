@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-11",
+  "status": "locally checked; not committed",
+  "task": "Refactor Phase 2 steps 2a/2b/2c (maintenance approved by PhatLavar; no experiment protocol)",
+  "base_revision": "3208916e98998bdbd337da6922aafdb273985fc5",
+  "committed": false,
+  "golden_checks": {
+    "step0": {
+      "command": ".venv/Scripts/python tools/analyze_f_hmm_control.py --output runs/refactor-golden/step0 --accept-content-equivalent-cache",
+      "accept_content_equivalent_cache": "PhatLavar standing decision for this cache",
+      "reference": "reports/baselines/step0-f-hmm-control/analysis",
+      "files": {
+        "summary.json": {
+          "identical": true,
+          "sha256": "39a994b66de748384264324b1c2c5d1914b7c64c99051e53e8ec0da16592c5bd",
+          "reference_sha256": "39a994b66de748384264324b1c2c5d1914b7c64c99051e53e8ec0da16592c5bd"
+        },
+        "recordings.csv": {
+          "identical": true,
+          "sha256": "46daf335fd1263c4b56c8debaca14d76cc5433009c2d20b5748a9b1302b6bfe2",
+          "reference_sha256": "46daf335fd1263c4b56c8debaca14d76cc5433009c2d20b5748a9b1302b6bfe2"
+        }
+      },
+      "passed": true
+    },
+    "s2a_bank_full": {
+      "command": "acr.experiments.pseudo_targets.generate(configs/student/s2a-pseudo-labels.json, runs/refactor-golden/bank-full, runs/refactor-golden/teachers) under a sys.addaudithook file-open audit",
+      "reference": "runs/s2a-pseudo-labels-v1/bank/full",
+      "comparison": {
+        "reference_npz": 146,
+        "regenerated_npz": 146,
+        "same_names": true,
+        "byte_mismatches": [],
+        "artifact_sha256_equal": true,
+        "sigma_equal": true,
+        "sigma": 4.14892578125,
+        "replay_equal": true,
+        "pooled_equal": true,
+        "records_equal": true,
+        "smoothing_calibration_equal": true,
+        "identity_diff_keys": [
+          "source_sha256_lf"
+        ],
+        "status": "complete"
+      },
+      "open_audit": {
+        "archives_opened": [
+          "billboard-2.0-chordino.tar.xz",
+          "python313.zip",
+          "s1-frozen-fe-teachers-v1.zip"
+        ],
+        "full_tar_xz_opened": false,
+        "files_opened": 3825
+      },
+      "passed": true,
+      "note": "metadata.json differs only in identity.source_sha256_lf (IDENTITY_FILES now pin decoding/ and teachers/frame.py). The existing Kaggle bank validates only at tag exp/s2a-pseudo-labels-v1, where the S2a notebook is pinned; main cannot validate it."
+    },
+    "unit_tests": {
+      "command": ".venv/Scripts/python -m unittest discover -s tests",
+      "ran": 343,
+      "failures": 0,
+      "errors": 0,
+      "new_tests": {
+        "tests/test_common.py": 10,
+        "tests/test_metrics.py": 9,
+        "tests/test_teacher_frame.py": 5
+      }
+    }
+  },
+  "code_sha256_lf": {
+    "src/acr/common/__init__.py": "6390810d40996b256e8d83d7903ce2f9b43c22477acd08710b4ae8094271ceb7",
+    "src/acr/common/archives.py": "90e139d08e27d3f98d17ee12c35f2167f4c4dead43ac3907892ed40ddaabb747",
+    "src/acr/common/hashing.py": "a1f00056222adfbdf1339e7ac24579e8058bae71d490c4499ea1b64c8d21fdbd",
+    "src/acr/common/io.py": "6835feb78481fbcc8db9934f5c444404ff92523709f8cf7d45bebf96965caa6e",
+    "src/acr/data/jaah.py": "900914175746cd1cc5adf115cb45e18feb9960b74aa67c149d181efc0e18dc75",
+    "src/acr/data/multicorpus.py": "d87dae4a862df30d9e1c35d2a6e8550c81254ba636fc6cc5c98f7fd4bc7606fb",
+    "src/acr/data/pseudo.py": "6dda290140fc3cfcd32015cc8632e5ebab5e848a6aeb239f671dac71b8ec500c",
+    "src/acr/data/student.py": "b45c08e1989072946a74eeff2aeef12d0feb1014b06738bdd2968188327bbb50",
+    "src/acr/decoding/__init__.py": "a1ca9061fd3548cf06180c02770662723a580c0a9d4ee8aeb7eaa47d7d29ae57",
+    "src/acr/decoding/hmm.py": "b4eaf472a2752bff2b7a2f3f516db30c2fb47758af99c00c41cc54bc3ea4156c",
+    "src/acr/decoding/smoothing.py": "28d66002adf38704751539beff2f93f82053a38f2c656276b2e22c226648225a",
+    "src/acr/evaluation/agreement.py": "8a9bedde6e0e170af1d70dd7d94ebd27fdfd337bdfb090bd87d4f693d5688a11",
+    "src/acr/evaluation/btc.py": "99a5b49c49752df6f961723c1d3ab12195f86b59481c937219cfc34fb0bdd9a8",
+    "src/acr/evaluation/confidence.py": "30be61371f4966baf016bd6a14accb9bdb0ec6a88a8cacdb27fea240fe5c1e53",
+    "src/acr/evaluation/guitarset.py": "72ad12f3e07479c38ea4bd2fa10983322fcc7a713cfd3dffbbf8c31f49b7d133",
+    "src/acr/evaluation/hmm.py": "afe451c6ccf8878a987bda709fbd62f6a6e72bf45de574a2a2249790af6796d9",
+    "src/acr/evaluation/intervals.py": "21f6fcb85c098cd06e454b61fe6eb66a1b132b8ca957479328be4cc03ef708a0",
+    "src/acr/evaluation/metrics.py": "7fb6f044f85edd678d91c4c32fc24ecbba6046e7cb32f8186dc5d854d833b02b",
+    "src/acr/evaluation/student.py": "f420ce6d65ba715d161d83a359b79b751dcaf17c35799be3c2c67d16f6a40792",
+    "src/acr/evaluation/ted.py": "0ceb6c0221121d6b72d72ca95255803d2da1e9d396733085a25b865c79255722",
+    "src/acr/experiments/pseudo_targets.py": "f2169d51c757b02f74359939a72613ac4242e823ab04baa8454eeec1e85bbcb0",
+    "src/acr/experiments/s2a.py": "1dadef90b8ded8c3f68b1549a6994d4adfd521232ae2519186123cf44150a6b6",
+    "src/acr/experiments/student.py": "8b54b29c210e8caebd103c464056f2f980a0107bdb9758a4f8cd120b64bce23d",
+    "src/acr/experiments/student_targets.py": "72c6fe71c6e9ae44ac56adbe6d3cc0b40c6018332f8bc96a37539369549d9b38",
+    "src/acr/teachers/__init__.py": "fd33299c81215f6d2d7ba7a80cf7cfc1438aa23edc602324c78652cf11a1a04d",
+    "src/acr/teachers/frame.py": "2b4933e626506e1bb9cb6644afb1b3d38598218e06588536c4afec038f585167",
+    "src/acr/training/btc.py": "3c7c874b9de6db939c65bd492ae4f79034d2101eacb61c3ea7f156ea1ad931fa",
+    "tests/test_billboard_teacher_audit.py": "dbc1810a4f675c356b9c62e97bc24646fe7470d0010870750fff25b1ef705f56",
+    "tests/test_common.py": "0c7d7b31c33c14862e9ebef15a0dea1e100f0291b3df100135bfb833145db8f0",
+    "tests/test_f_hmm_control.py": "77953c2673c12d629b951832cd5b85ddd9f54d4b49f30d74152cf0ad7f74140d",
+    "tests/test_metrics.py": "6c07c4144221e2296d15dfd0b4d4ee30da9e49735c6b9b9cfde76f4f2f4600c4",
+    "tests/test_pseudo_labels.py": "91670fcd79b0951f5cad9eef876693e5c3f2e03975e81d8673dda7ad9f50ecb3",
+    "tests/test_teacher_frame.py": "610c5381acbd7e87add8a555dc724602a6d3070f86f7488e55ecf2eb9383fc6a",
+    "tools/analyze_billboard_teachers.py": "9eeaf122d86d8f2c89273c99af8856bf65197517f138442f2f71211d600a268a",
+    "tools/analyze_eos_errors.py": "e16d39f6a73663ca9f1209ef108de72a6a8622d86db0089670743cc4d99b1a7a",
+    "tools/analyze_f_hmm_control.py": "4e849dea0f66361721f216b6eedacd3a727668a37e0ced431b1c9ed2cde846b8",
+    "tools/verify_frontends.py": "3d1258b001db403de7f68ada40d67f1b13f4425af7e404f670a4ce2a5c935563",
+    "tools/verify_mixture.py": "e0ed2f98bbfe0826a28ec1af014b10f54dcb92067b29e288f255711de7cc3b52"
+  },
+  "not_verified": [
+    "S2a notebook smoke rows on refactored main (S2a notebook is pinned to its tag)",
+    "S2a smoke bank regeneration",
+    "Legacy notebook smoke in a worktree at the legacy tag",
+    "Any Kaggle/GPU run"
+  ]
+}

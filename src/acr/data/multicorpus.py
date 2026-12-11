@@ -1,19 +1,15 @@
 """Validated GuitarSet/SWD inputs without duplicating caches or fitting on validation."""
 
 from pathlib import Path
-import json
 
 import numpy as np
 
+from acr.common.io import read_json as read
 from acr.data.guitarset.cqt import load_cache as guitar_frames, normalization, selected_records
 from acr.data.guitarset.ted_cache import load_cache as guitar_events
 from acr.data.swd_cache import load_cache as swd_cache, reference_prefix, selected_roles
 
 CORPORA = ("guitarset", "swd")
-
-
-def read(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def recording_roles(corpus):

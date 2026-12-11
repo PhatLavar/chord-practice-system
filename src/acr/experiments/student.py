@@ -14,9 +14,9 @@ import mir_eval
 import numpy as np
 import torch
 
+from acr.common.hashing import sha256_file as digest
+from acr.common.io import read_json as read
 from acr.data import chroma
-from acr.data.guitarset.cqt import digest
-from acr.data.multicorpus import read
 from acr.data.student import StudentWindows, load_inputs, project_components
 from acr.evaluation.btc import evaluate as monitor_frames
 from acr.evaluation.student import evaluate

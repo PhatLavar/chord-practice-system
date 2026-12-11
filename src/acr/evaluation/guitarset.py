@@ -21,31 +21,7 @@ from collections import defaultdict
 from torch.utils.data import DataLoader
 from acr.data.events import Events, collate_events
 from acr.data.guitarset.cqt import event_list
-from acr.evaluation.intervals import score
-
-
-def timeline(events, duration, labels, fill):
-    intervals = []
-    result = []
-    previous = 0.0
-    for e, label in zip(events, labels):
-        start, end = float(e["time"]), float(e["time"] + e["duration"])
-        # GuitarSet decimal endpoints can exceed WAV duration by <1 original sample.
-        if start < previous - 1e-8 or end > duration + 1 / 44100:
-            raise ValueError("Invalid reference coverage")
-        end = min(end, duration)
-        if end <= start:
-            raise ValueError("Empty reference interval after clipping")
-        if start > previous + 1e-8:
-            intervals.append([previous, start])
-            result.append(fill)
-        intervals.append([start, end])
-        result.append(label)
-        previous = end
-    if previous < duration:
-        intervals.append([previous, duration])
-        result.append(fill)
-    return intervals, result
+from acr.evaluation.metrics import score, timeline
 
 
 @torch.no_grad()

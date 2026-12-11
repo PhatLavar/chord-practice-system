@@ -6,12 +6,12 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from acr.common.hashing import sha256_file as digest
+from acr.common.io import read_json as read
 from acr.data import chroma, nnls
-from acr.data.guitarset.cqt import digest
-from acr.data.multicorpus import read
 from acr.data.swd_cache import reference_prefix
 from acr.data.windows import Windows
-from acr.evaluation.intervals import validate
+from acr.evaluation.metrics import validate
 from acr.vocabulary import COMPONENTS, QUALITIES, TRIADS
 
 

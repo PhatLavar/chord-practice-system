@@ -8,15 +8,9 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from analyze_billboard_teachers import (
-    agreement_totals,
-    boundary_rates,
-    cell_row,
-    quality_rows,
-    reference_timeline,
-)
-from analyze_eos_errors import match_boundaries
+from analyze_billboard_teachers import agreement_totals, cell_row, quality_rows
 from acr.evaluation.agreement import decisions, scoring_slices
+from acr.evaluation.metrics import boundary_rates, match_boundaries, reference_timeline
 
 
 class BillboardTeacherAudit(unittest.TestCase):

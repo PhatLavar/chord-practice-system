@@ -6,9 +6,8 @@ to score the F replay validity check.
 """
 
 import argparse
-import hashlib
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import shutil
 import sys
 import time
@@ -18,32 +17,31 @@ import numpy as np
 import scipy
 import torch
 
-from acr.data.guitarset.cqt import digest
-from acr.data.multicorpus import read
-from acr.data.pseudo import FEATURES, hidden_features, hidden_roster, hidden_song, smooth_argmax
+from acr.common.archives import extract
+from acr.common.hashing import lf_sha256, sha256_file as digest, state_sha256
+from acr.common.io import read_json as read, write_json
+from acr.data.pseudo import FEATURES, hidden_features, hidden_roster, hidden_song
 from acr.data.student import load_inputs
-from acr.evaluation import hmm
+from acr.decoding import hmm
+from acr.decoding.smoothing import smooth_argmax
 from acr.evaluation.btc import evaluate as frame_evaluate
-from acr.experiments.student_targets import frozen_model, restore
-from acr.models.btc import predict_frames
-from acr.training.btc import state_hash, write_json
+from acr.teachers import frame
 from acr.training.pseudo import PSEUDO_ARMS, load_plan
-from acr.training.student import load_plan as load_s1_plan
 
 INPUT_NAME = "s2a-pseudo-bank-v1"
+# Banks built before the 2026-12-11 refactor pinned src/acr/evaluation/hmm.py and no decoding
+# or teacher modules; those banks stay valid only at tag exp/s2a-pseudo-labels-v1.
 IDENTITY_FILES = (
     "src/acr/data/pseudo.py",
     "src/acr/data/nnls.py",
     "src/acr/data/billboard/admission.py",
-    "src/acr/evaluation/hmm.py",
+    "src/acr/decoding/hmm.py",
+    "src/acr/decoding/smoothing.py",
     "src/acr/experiments/pseudo_targets.py",
     "src/acr/models/btc.py",
+    "src/acr/teachers/frame.py",
 )
 SMOKE_SONGS, SMOKE_FRAMES = 3, 216
-
-
-def lf_digest(path):
-    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def bank_identity(plan_path, smoke):
@@ -54,7 +52,7 @@ def bank_identity(plan_path, smoke):
         raise ValueError("Unexpected train_hidden representative count")
     return dict(
         protocol="s2a-pseudo-bank-v1",
-        plan_sha256_lf=lf_digest(plan_path),
+        plan_sha256_lf=lf_sha256(plan_path),
         smoke=smoke,
         roster=roster[:SMOKE_SONGS] if smoke else roster,
         frames_limit=SMOKE_FRAMES if smoke else None,
@@ -65,8 +63,8 @@ def bank_identity(plan_path, smoke):
             k: plan["smoothing"][k]
             for k in ("sigma_grid_frames", "bisection_steps", "count_tolerance")
         },
-        split_sha256_lf=lf_digest(plan["pseudo"]["split"]),
-        source_sha256_lf={f: lf_digest(f) for f in IDENTITY_FILES},
+        split_sha256_lf=lf_sha256(plan["pseudo"]["split"]),
+        source_sha256_lf={f: lf_sha256(f) for f in IDENTITY_FILES},
     )
 
 
@@ -139,13 +137,11 @@ def generate(plan_path, output, teachers, smoke=False, features=FEATURES):
     identity = bank_identity(plan_path, smoke)
     if digest(Path(features)) != plan["pseudo"]["features_sha256"]:
         raise ValueError("Chordino feature archive differs from the P0 pin")
-    s1_plan_path = Path(plan["s1_plan"])
-    s1_plan = load_s1_plan(s1_plan_path)
     bundle = Path(plan["teacher"]["bundle"])
     if digest(bundle) != plan["teacher"]["bundle_sha256"]:
         raise ValueError("Frozen F bundle differs from its pin")
-    info = restore(s1_plan_path, teachers, bundle, bundle)
-    model = frozen_model(teachers, "F", s1_plan, "cpu")
+    info = frame.restore(plan["s1_plan"], teachers, bundle)
+    model = frame.load(teachers)
     pin = plan["teacher"]
     normalization = info["F"]["normalization"]
     if (
@@ -159,8 +155,7 @@ def generate(plan_path, output, teachers, smoke=False, features=FEATURES):
     meta = dict(status="generating", identity=identity, artifact_sha256={})
 
     def seal():
-        write_json(output / "metadata.json.part", meta)
-        (output / "metadata.json.part").replace(output / "metadata.json")
+        write_json(output / "metadata.json", meta)
 
     seal()
     try:
@@ -172,21 +167,14 @@ def generate(plan_path, output, teachers, smoke=False, features=FEATURES):
         for rid, times, x in hidden_features(identity["roster"], features):
             song = hidden_song(times, x, plan["pseudo"]["frame_stride"], identity["frames_limit"])
             normalized = (song["x"] - normalization["mean"]) / normalization["std"]
-            z = predict_frames(model, normalized.astype(np.float32))
-            if z.shape != (170, len(song["times"])) or not torch.isfinite(z).all():
-                raise ValueError("F did not return finite logits for every hidden frame")
+            z = frame.predict_logits(model, normalized.astype(np.float32))
             songs[rid], logits[rid] = song, z.double().T.numpy()
             print("Hidden F inference", len(songs), "/", len(identity["roster"]), rid, flush=True)
         rids = sorted(songs)
         lam = plan["viterbi"]["lambda"]
         labels = dict(
-            b=[logits[r].argmax(1).astype(np.int64) for r in rids],
-            d=[
-                hmm.viterbi_penalty(
-                    torch.log_softmax(torch.from_numpy(logits[r]), dim=1).numpy(), [lam]
-                )[0]
-                for r in rids
-            ],
+            b=[frame.decode(logits[r], "argmax") for r in rids],
+            d=[frame.decode(logits[r], "viterbi", lam) for r in rids],
         )
         target = sum(hmm.count_changes(p) for p in labels["d"])
         calibration = match_sigma([logits[r] for r in rids], target, plan["smoothing"])
@@ -199,7 +187,7 @@ def generate(plan_path, output, teachers, smoke=False, features=FEATURES):
             sigma = calibration["nearest_penalty"]
         else:
             raise ValueError("Sigma did not match d's change count within tolerance; STOP")
-        labels["c"] = [smooth_argmax(logits[r], sigma) for r in rids]
+        labels["c"] = [frame.decode(logits[r], "smooth", sigma) for r in rids]
         weights = [songs[r]["weights"] for r in rids]
         meta["pooled"] = pooled_statistics(labels, weights)
         meta["records"] = {}
@@ -223,7 +211,7 @@ def generate(plan_path, output, teachers, smoke=False, features=FEATURES):
                 seconds=float(weights[i].sum()),
                 changes={arm: hmm.count_changes(labels[arm][i]) for arm in PSEUDO_ARMS},
             )
-        if state_hash(model) != before:
+        if state_sha256(model.state_dict()) != before:
             raise ValueError("Pseudo-label inference changed the frozen F")
         meta.update(
             status="complete",
@@ -325,13 +313,7 @@ def install_bank(root, destination, plan_path, expected_metadata_sha256):
         shutil.rmtree(temporary)
     if zips:
         with zipfile.ZipFile(zips[0]) as archive:
-            for name in archive.namelist():
-                path = PurePosixPath(name)
-                if path.is_absolute() or ".." in path.parts or path.parts[0] != INPUT_NAME:
-                    raise ValueError("Unsafe pseudo-bank member: " + name)
-                target = temporary.joinpath(*path.parts[1:])
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(archive.read(name))
+            extract(archive, temporary, INPUT_NAME)
     else:
         shutil.copytree(folders[0], temporary)
     for mode, pin in expected_metadata_sha256.items():

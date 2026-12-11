@@ -30,36 +30,26 @@ from acr.evaluation.agreement import (
     write_json,
     write_rows,
 )
-from acr.evaluation.guitarset import timeline
-from acr.evaluation.intervals import METRICS, score
+from acr.common.archives import safe_members
+from acr.evaluation.metrics import (
+    METRICS,
+    boundary_rates,
+    match_boundaries,
+    ratio,
+    reference_timeline,
+    score,
+)
 from acr.vocabulary import EXTENSIONS, QUALITIES, TRIADS
-from analyze_eos_errors import bucket, match_boundaries
-from verify_frontends import safe_members
+from analyze_eos_errors import bucket
 
 PLAN = Path("configs/baselines/billboard-teacher-audit.json")
 OUTPUT = Path("reports/baselines/billboard-mixture/teacher-audit")
 DECISIONS = Path("runs/b13-teacher-audit/decisions.csv")
 
 
-def ratio(a, b):
-    return a / b if b else None
-
-
 def add(target, values):
     for key, value in values.items():
         target[key] += value
-
-
-def reference_timeline(reference):
-    return continuous(
-        *timeline(
-            reference["events"],
-            reference["duration"],
-            [event["value"] for event in reference["events"]],
-            "X",
-        ),
-        reference["duration"],
-    )
 
 
 def scopes(qualities, rarity):
@@ -151,17 +141,6 @@ def quality_rows(arm, family, sliced, support):
         )
     return rows
 
-
-def boundary_rates(counts):
-    precision = ratio(counts["matched"], counts["predicted"])
-    recall = ratio(counts["matched"], counts["reference"])
-    return dict(
-        **dict(counts),
-        precision=precision,
-        recall=recall,
-        f1=ratio(2 * counts["matched"], counts["reference"] + counts["predicted"]),
-        mean_absolute_error_seconds=ratio(counts["absolute_error_seconds"], counts["matched"]),
-    )
 
 
 def audit(plan_path, output, decision_path):

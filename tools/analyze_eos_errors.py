@@ -10,8 +10,7 @@ import mir_eval
 import numpy as np
 
 from acr.data.guitarset.labels import map_symbol
-from acr.evaluation.guitarset import timeline
-from acr.evaluation.ted import merge_timeline
+from acr.evaluation.metrics import match_boundaries, merge_timeline, timeline
 from acr.vocabulary import COMPONENTS, QUALITIES
 from verify_frontends import checksum, safe_members
 
@@ -31,30 +30,6 @@ def bucket(reference, prediction):
     if rt != pt:
         return "root_right_triad_wrong"
     return "root_triad_right_extension_wrong" if re != pe else "complete_components_right"
-
-
-def match_boundaries(reference, prediction, tolerance):
-    """Chronological one-to-one maximum-cardinality matching within tolerance."""
-    i = j = matched = 0
-    errors = []
-    while i < len(reference) and j < len(prediction):
-        if prediction[j] < reference[i] - tolerance:
-            j += 1
-        elif reference[i] < prediction[j] - tolerance:
-            i += 1
-        else:
-            errors.append(abs(prediction[j] - reference[i]))
-            matched += 1
-            i += 1
-            j += 1
-    return dict(
-        reference=len(reference),
-        predicted=len(prediction),
-        matched=matched,
-        missed=len(reference) - matched,
-        extra=len(prediction) - matched,
-        absolute_error_seconds=sum(errors),
-    )
 
 
 def verify_helpers():

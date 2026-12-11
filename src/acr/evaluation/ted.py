@@ -8,25 +8,9 @@ import torch
 
 from acr.data.event_tokens import decode_events
 from acr.data.guitarset.labels import map_symbol
-from acr.evaluation.guitarset import timeline
-from acr.evaluation.intervals import score
+from acr.evaluation.metrics import merge_timeline, score, timeline
 from acr.models.ted import greedy_tokens
 from acr.vocabulary import chord_label
-
-
-def merge_timeline(intervals, labels):
-    merged, symbols = [], []
-    for (start, end), label in zip(intervals, labels):
-        if merged and abs(merged[-1][1] - start) > 1e-8:
-            raise ValueError("Predicted crop timeline has a gap/overlap")
-        if merged:
-            start = merged[-1][1]
-        if symbols and label == symbols[-1]:
-            merged[-1][1] = end
-        else:
-            merged.append([start, end])
-            symbols.append(label)
-    return np.asarray(merged), symbols
 
 
 @torch.no_grad()

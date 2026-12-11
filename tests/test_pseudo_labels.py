@@ -16,14 +16,16 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from acr.common.hashing import sha256_file
+from acr.common.io import write_json
 from acr.data import pseudo
 from acr.data.student import StudentWindows
-from acr.evaluation import hmm
+from acr.decoding import hmm
+from acr.decoding.smoothing import smooth_argmax
 from acr.experiments import pseudo_targets, s2a
 from acr.models.btc import project_to_btc
 from acr.training import pseudo as objective
 from acr.training import student as s1
-from acr.training.btc import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "configs/student/s2a-pseudo-labels.json"
@@ -82,7 +84,12 @@ class HiddenFeatureTests(unittest.TestCase):
                 list(pseudo.hidden_features(["0004", "0009"], features))
 
     def test_feature_modules_do_not_reference_label_loaders(self):
-        for path in ("src/acr/data/pseudo.py", "src/acr/experiments/pseudo_targets.py"):
+        for path in (
+            "src/acr/data/pseudo.py",
+            "src/acr/experiments/pseudo_targets.py",
+            "src/acr/teachers/frame.py",
+            "src/acr/decoding/smoothing.py",
+        ):
             text = (ROOT / path).read_text(encoding="utf-8")
             self.assertNotIn("read_events", text)
             self.assertNotIn("chroma.records", text)
@@ -113,11 +120,11 @@ class PseudoTargetTests(unittest.TestCase):
         logits = np.zeros((9, 170))
         logits[:, 5] = 3.0
         logits[4, 7] = 4.0
-        np.testing.assert_array_equal(pseudo.smooth_argmax(logits, 0), logits.argmax(1))
-        self.assertEqual(hmm.count_changes(pseudo.smooth_argmax(logits, 0)), 2)
-        np.testing.assert_array_equal(pseudo.smooth_argmax(logits, 2.0), np.full(9, 5))
+        np.testing.assert_array_equal(smooth_argmax(logits, 0), logits.argmax(1))
+        self.assertEqual(hmm.count_changes(smooth_argmax(logits, 0)), 2)
+        np.testing.assert_array_equal(smooth_argmax(logits, 2.0), np.full(9, 5))
         with self.assertRaises(ValueError):
-            pseudo.smooth_argmax(logits, -1)
+            smooth_argmax(logits, -1)
 
     def test_sigma_match_uses_only_predicted_changes(self):
         rng = np.random.default_rng(0)
@@ -131,7 +138,7 @@ class PseudoTargetTests(unittest.TestCase):
         spec = dict(sigma_grid_frames=[0, 1, 2, 4, 8], bisection_steps=12, count_tolerance=0.01)
         result = pseudo_targets.match_sigma(logits, target, spec)
         self.assertEqual(result["status"], "matched")
-        got = sum(hmm.count_changes(pseudo.smooth_argmax(z, result["penalty"])) for z in logits)
+        got = sum(hmm.count_changes(smooth_argmax(z, result["penalty"])) for z in logits)
         self.assertLessEqual(abs(got - target), 0.01 * target)
 
     def test_x_ignored_n_kept(self):
@@ -392,7 +399,7 @@ class BankTransportTests(unittest.TestCase):
         for rid in identity["roster"]:
             name = f"billboard/{rid}.npz"
             np.savez_compressed(folder / name, b=np.zeros(3, dtype=np.int64))
-            meta["artifact_sha256"][name] = pseudo_targets.digest(folder / name)
+            meta["artifact_sha256"][name] = sha256_file(folder / name)
             meta["records"][rid] = {}
         write_json(folder / "metadata.json", meta)
 
@@ -402,7 +409,7 @@ class BankTransportTests(unittest.TestCase):
             self.make_bank(folder / "full", False)
             self.make_bank(folder / "smoke", True)
             pins = {
-                m: pseudo_targets.digest(folder / m / "metadata.json") for m in ("full", "smoke")
+                m: sha256_file(folder / m / "metadata.json") for m in ("full", "smoke")
             }
             output = folder / "out" / (pseudo_targets.INPUT_NAME + ".zip")
             pseudo_targets.package(PLAN, folder / "full", folder / "smoke", output)

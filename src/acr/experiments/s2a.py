@@ -14,16 +14,16 @@ import mir_eval
 import numpy as np
 import torch
 
+from acr.common.hashing import lf_sha256, sha256_file as digest
+from acr.common.io import read_json as read, write_json
 from acr.data import chroma
-from acr.data.guitarset.cqt import digest
-from acr.data.multicorpus import read
 from acr.data.pseudo import HumanWindows, PseudoSampler, PseudoWindows
 from acr.data.student import load_inputs
-from acr.evaluation import hmm
+from acr.decoding import hmm
 from acr.evaluation.btc import evaluate as monitor_frames
 from acr.evaluation.student import evaluate
 from acr.experiments.baselines import mixture
-from acr.experiments.pseudo_targets import install_bank, lf_digest, load_bank, validate_bank
+from acr.experiments.pseudo_targets import install_bank, load_bank, validate_bank
 from acr.models.btc import predict_frames
 from acr.training import btc
 from acr.training.pseudo import ARMS, PLAN, PSEUDO_ARMS, load_plan, optimizer_step
@@ -62,7 +62,7 @@ def prepare(path, bank, arm, seed, device, smoke):
     settings = settings_for(plan, smoke)
     identity = dict(
         plan=plan,
-        plan_sha256_lf=lf_digest(path),
+        plan_sha256_lf=lf_sha256(path),
         arm=arm,
         seed=seed,
         smoke=smoke,
@@ -72,7 +72,7 @@ def prepare(path, bank, arm, seed, device, smoke):
         cache_metadata_sha256=data["cache_metadata_sha256"],
         device=btc.device_info(device),
         source_sha256_lf={
-            p.as_posix(): lf_digest(p) for p in sorted(Path("src/acr").rglob("*.py"))
+            p.as_posix(): lf_sha256(p) for p in sorted(Path("src/acr").rglob("*.py"))
         },
         torch=torch.__version__,
         numpy=np.__version__,
@@ -114,8 +114,8 @@ def run(path, bank, arm, seed, output, device="cpu", smoke=False, stage="train",
         return complete
     output.mkdir(parents=True)
     record = dict(status="running", kind=stage, identity=identity)
-    btc.write_json(output / "run.json", record)
-    btc.write_json(
+    write_json(output / "run.json", record)
+    write_json(
         output / "inputs.json",
         dict(
             normalization=data["normalization"],
@@ -243,7 +243,7 @@ def run(path, bank, arm, seed, output, device="cpu", smoke=False, stage="train",
                     state_sha256=btc.state_hash(model),
                 )
                 history.append(row)
-                btc.write_json(output / "history.json", history)
+                write_json(output / "history.json", history)
                 print(json.dumps(dict(arm=arm, seed=seed, **row)), flush=True)
                 sums = dict.fromkeys(sums, 0.0)
             terminal_hash = btc.state_hash(model)
@@ -256,7 +256,7 @@ def run(path, bank, arm, seed, output, device="cpu", smoke=False, stage="train",
             selected = recognize(model, data, output / "selected", device)
             if selected["billboard"]["metrics"]["tetrads"]["score"] != best:
                 raise ValueError("Selected checkpoint did not reproduce its selection metric")
-            btc.write_json(
+            write_json(
                 output / "metrics.json",
                 dict(
                     selected=selected,
@@ -279,7 +279,7 @@ def run(path, bank, arm, seed, output, device="cpu", smoke=False, stage="train",
         return mixture.complete(output, identity, stage)
     except Exception as error:
         record.update(status="failed", error=str(error))
-        btc.write_json(output / "run.json", record)
+        write_json(output / "run.json", record)
         raise
 
 
@@ -325,7 +325,7 @@ def decode_stage(path, bank, arm, seed, train, output, device="cpu", smoke=False
         return mixture.complete(output, expected, "hmm")
     output.mkdir(parents=True)
     record = dict(status="running", kind="hmm", identity=expected)
-    btc.write_json(output / "run.json", record)
+    write_json(output / "run.json", record)
     started = time.monotonic()
     try:
         model, _ = btc.initialize(cfg, device)
@@ -346,7 +346,7 @@ def decode_stage(path, bank, arm, seed, train, output, device="cpu", smoke=False
             result["selected"] = recognize(
                 model, data, output / "selected", device, ("billboard",), viterbi_decoder(penalty)
             )
-        btc.write_json(output / "metrics.json", result)
+        write_json(output / "metrics.json", result)
         if btc.state_hash(model) != state:
             raise ValueError("Decoding changed the student")
         record.update(elapsed_seconds=time.monotonic() - started)
@@ -354,7 +354,7 @@ def decode_stage(path, bank, arm, seed, train, output, device="cpu", smoke=False
         return mixture.complete(output, expected, "hmm")
     except Exception as error:
         record.update(status="failed", error=str(error))
-        btc.write_json(output / "run.json", record)
+        write_json(output / "run.json", record)
         raise
 
 
@@ -515,7 +515,7 @@ def compare(root, path, bank, device, smoke=False):
         }
     decision = gate(rows, plan)
     result = dict(
-        plan_sha256_lf=lf_digest(path),
+        plan_sha256_lf=lf_sha256(path),
         smoke=smoke,
         rows={str(s): r for s, r in rows.items()},
         gate=decision,
@@ -524,7 +524,7 @@ def compare(root, path, bank, device, smoke=False):
         metrics_sha256=records,
         scope="Exposed Billboard development, three seeds. Billboard test is not scored here.",
     )
-    btc.write_json(root / "comparison.json", result)
+    write_json(root / "comparison.json", result)
     return result
 
 

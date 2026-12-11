@@ -8,7 +8,6 @@ from pathlib import Path
 import tarfile
 
 import numpy as np
-from scipy.ndimage import gaussian_filter1d
 import torch
 
 from acr.data import nnls
@@ -67,20 +66,6 @@ def hidden_song(times, x, stride=2, frames=None):
     if np.any(weights <= 0):
         raise ValueError("Invalid hidden frame durations")
     return dict(times=times, x=x, coverage_end=coverage, weights=weights.astype(np.float32))
-
-
-def smooth_argmax(logits, sigma, mode="nearest", truncate=4.0):
-    """Argmax of Gaussian-smoothed softmax posteriors; logits are T x K. Sigma in frames."""
-    logits = np.asarray(logits, dtype=np.float64)
-    if logits.ndim != 2 or not np.isfinite(logits).all() or not sigma >= 0:
-        raise ValueError("Expected finite T x K logits and a nonnegative sigma")
-    probabilities = np.exp(logits - logits.max(1, keepdims=True))
-    probabilities /= probabilities.sum(1, keepdims=True)
-    if sigma > 0:
-        probabilities = gaussian_filter1d(
-            probabilities, sigma, axis=0, mode=mode, truncate=truncate
-        )
-    return probabilities.argmax(1).astype(np.int64)
 
 
 def training_targets(btc_ids):

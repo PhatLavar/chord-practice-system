@@ -5,7 +5,6 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -16,15 +15,12 @@ from urllib.request import urlopen
 import zipfile
 
 import numpy as np
+from acr.common.hashing import sha256_file as digest
 from acr.data.billboard.corpus import table
 from acr.vocabulary import encode, QUALITIES, CLASSES
 
 REVISION = "6fec3f6dd1d60c21cf9af855ea173be38e6d7243"
 BASE = f"https://raw.githubusercontent.com/MTG/JAAH/{REVISION}/"
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def normalize_title(title):

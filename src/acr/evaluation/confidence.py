@@ -2,12 +2,12 @@
 
 import argparse
 import csv
-import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 import torch
+from acr.common.hashing import sha256_file as sha
 from acr.data.events import load_events, partitions
 from acr.evaluation.frame import probabilities, decode_components
 from acr.vocabulary import QUALITIES, TRIADS, EXTENSIONS
@@ -16,11 +16,6 @@ from acr.models.components import targets
 HEADS = ("gate", "root", "triad", "extension")
 VALUES = [("chord", "N"), tuple(map(str, range(12))), TRIADS, EXTENSIONS]
 THRESHOLDS = (0.0, 0.5, 0.7, 0.8, 0.9, 0.95, 0.99)
-
-
-def sha(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def read_rows(path):

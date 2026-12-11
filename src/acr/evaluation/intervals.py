@@ -1,58 +1,10 @@
-"""Duration-weighted chord metrics using mir_eval on explicit full timelines."""
+"""Command-line scorer for two LAB files; the scoring itself lives in `acr.evaluation.metrics`."""
 
 import argparse
 import json
 from pathlib import Path
 
-import mir_eval
-import numpy as np
-
-METRICS = ("root", "majmin", "triads", "tetrads")
-
-
-def validate(intervals, labels):
-    intervals = np.asarray(intervals, dtype=float)
-    if intervals.shape != (len(labels), 2) or not len(labels):
-        raise ValueError("Expected nonempty intervals and labels")
-    if (
-        not np.isfinite(intervals).all()
-        or (intervals[:, 1] <= intervals[:, 0]).any()
-        or intervals[0, 0] < 0
-    ):
-        raise ValueError("Invalid interval bounds")
-    if not np.allclose(intervals[1:, 0], intervals[:-1, 1], atol=1e-8, rtol=0):
-        raise ValueError(
-            "Timeline gaps/overlaps: explicitly annotate missing reference regions as X"
-        )
-    return intervals
-
-
-def score(reference, ref_labels, estimated, est_labels):
-    reference = validate(reference, ref_labels)
-    estimated = validate(estimated, est_labels)
-    if not np.allclose(reference[[0, -1], [0, 1]], estimated[[0, -1], [0, 1]], atol=1e-8, rtol=0):
-        raise ValueError("Reference/estimate time domains differ")
-    intervals, ref, est = mir_eval.util.merge_labeled_intervals(
-        reference, ref_labels, estimated, est_labels
-    )
-    duration = np.diff(intervals, axis=1).ravel()
-    results = {}
-    for name in METRICS:
-        values = getattr(mir_eval.chord, name)(ref, est)
-        eligible = values >= 0
-        seconds = float(duration[eligible].sum())
-        correct = float((values[eligible] * duration[eligible]).sum())
-        results[name] = dict(
-            score=correct / seconds if seconds else None,
-            correct_seconds=correct,
-            eligible_seconds=seconds,
-            excluded_seconds=float(duration[~eligible].sum()),
-        )
-    return dict(
-        mir_eval_version=mir_eval.__version__,
-        duration_seconds=float(duration.sum()),
-        metrics=results,
-    )
+from acr.evaluation.metrics import METRICS, score, validate  # noqa: F401  (legacy importers)
 
 
 def read_lab(path):

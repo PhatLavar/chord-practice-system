@@ -7,39 +7,40 @@ decoding (H1, H2, D1, D2), one evaluator for all arms, locked gate, paired boots
 
 import argparse
 from collections import Counter
-import hashlib
 import io
 import json
 from pathlib import Path
 import subprocess
 import sys
 import time
-import zipfile
 
 import mir_eval
 import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze_billboard_teachers import boundary_rates, quality_rows, reference_timeline
-from analyze_eos_errors import match_boundaries
-from verify_frontends import safe_members
-from verify_mixture import state_digest
+from analyze_billboard_teachers import quality_rows
 
-from acr.evaluation import hmm
-from acr.evaluation.agreement import (
+from acr.common.archives import ManifestArchive as Archive
+from acr.common.hashing import lf_sha256, sha256_bytes, sha256_file as sha
+from acr.common.io import write_json, write_rows
+from acr.decoding import hmm
+from acr.evaluation.agreement import decisions, quality_support, scoring_slices
+from acr.evaluation.metrics import (
+    METRICS,
+    boundary_rates,
     continuous,
-    decisions,
-    quality_support,
+    frame_agreement,
+    frame_timeline,
+    match_boundaries,
     read_lab,
-    scoring_slices,
-    sha,
-    write_json,
-    write_rows,
+    reference_timeline,
+    score,
+    seg,
+    segmentation_seconds,
 )
-from acr.evaluation.intervals import METRICS, score
-from acr.models.btc import BTCFrame, btc_symbols, predict_frames, verify_vendor
-from acr.vocabulary import QUALITIES
+from acr.models.btc import btc_symbols
+from acr.teachers import frame
 
 PLAN = Path("configs/baselines/step0-f-hmm-control.json")
 OUTPUT = Path("reports/baselines/step0-f-hmm-control/analysis")
@@ -50,41 +51,6 @@ JSON_ARTIFACTS = ("references.json", "index.json", "audio.json")
 
 class CacheMismatch(RuntimeError):
     pass
-
-
-def lf_sha(content):
-    return hashlib.sha256(content.replace(b"\r\n", b"\n")).hexdigest()
-
-
-class Archive:
-    """Read manifest-pinned members of one exported result ZIP."""
-
-    def __init__(self, path, root, expected_sha):
-        if sha(path) != expected_sha:
-            raise ValueError("Archive differs from its verification record: " + str(path))
-        self.zip = zipfile.ZipFile(path)
-        if safe_members(self.zip) != root:
-            raise ValueError("Unexpected archive root: " + str(path))
-        self.root = root
-        self.manifest = json.loads(self.zip.read(root + "export_manifest.json"))
-        self.consumed = {}
-
-    def raw(self, name):
-        content = self.zip.read(self.root + name)
-        if hashlib.sha256(content).hexdigest() != self.manifest[name]:
-            raise ValueError("Consumed export member changed: " + name)
-        self.consumed[name] = self.manifest[name]
-        return content
-
-    def json(self, name):
-        return json.loads(self.raw(name))
-
-    def names(self, prefix, suffix):
-        return {
-            n.removeprefix(prefix).removesuffix(suffix)
-            for n in self.manifest
-            if n.startswith(prefix) and n.endswith(suffix)
-        }
 
 
 def load_sources(plan):
@@ -163,15 +129,11 @@ def load_f(plan, normalization):
     if bundle.json(prefix + "inputs.json")["normalization"] != normalization:
         raise ValueError("F bundle normalization differs from the B13 export")
     payload = bundle.zip.read(bundle.root + prefix + "best.pt")
-    if hashlib.sha256(payload).hexdigest() != s["f_checkpoint_sha256"]:
+    if sha256_bytes(payload) != s["f_checkpoint_sha256"]:
         raise ValueError("Frozen F checkpoint bytes changed")
-    verify_vendor()
-    saved = torch.load(io.BytesIO(payload), map_location="cpu", weights_only=True)
-    model = BTCFrame(run["identity"]["frontend"]["model_config"])
-    model.load_state_dict(saved["state_dict"], strict=True)
-    model.eval().requires_grad_(False)
-    if state_digest(model.state_dict()) != pin["state_sha256"] or saved["update"] != pin["update"]:
-        raise ValueError("Frozen F state differs from B13 verification")
+    model = frame.from_checkpoint(
+        payload, run["identity"]["frontend"]["model_config"], pin["state_sha256"], pin["update"]
+    )
     return model, dict(
         bundle_sha256=s["f_bundle_sha256"],
         checkpoint_sha256=s["f_checkpoint_sha256"],
@@ -195,7 +157,7 @@ def check_cache(plan, sources, accept_content):
         k: v for k, v in exported["identity"]["tools"].items() if k != "transform_sha256"
     }
     json_lf = {
-        name: lf_sha((cache / name).read_bytes()) == exported["artifact_sha256"][name]
+        name: lf_sha256(cache / name) == exported["artifact_sha256"][name]
         for name in JSON_ARTIFACTS
     }
     npz = sorted(n for n in exported["artifact_sha256"] if n.endswith(".npz"))
@@ -255,9 +217,7 @@ def features(plan, rid, normalization, duration):
 
 
 def log_posteriors(model, x):
-    logits = predict_frames(model, x)
-    if logits.shape != (170, len(x)) or not torch.isfinite(logits).all():
-        raise ValueError("F did not return a finite logit for every frame")
+    logits = frame.predict_logits(model, x)
     return torch.log_softmax(logits.double(), dim=0).T.numpy()
 
 
@@ -266,7 +226,7 @@ def symbols(path):
 
 
 def merged(song, path):
-    intervals, labels = hmm.frame_timeline(
+    intervals, labels = frame_timeline(
         song["times"], song["coverage"], symbols(path), song["duration"]
     )
     return continuous(intervals, labels, song["duration"])
@@ -304,10 +264,8 @@ class SongScorer:
             counts = match_boundaries(ri[1:, 0], pi[1:, 0], tolerance)
             for key in ("reference", "predicted", "matched", "absolute_error_seconds"):
                 row[f"boundary_{tolerance}_{key}"] = counts[key]
-        for name in ("over", "under"):
-            row[name + "_weighted"] = (
-                float(getattr(mir_eval.chord, name + "seg")(ri, pi)) * duration
-            )
+        for name, value in segmentation_seconds(ri, pi, duration).items():
+            row[name + "_weighted"] = value
         decision = decisions(pi, pl, pi, pl, duration)
         sliced = scoring_slices(decision, reference)
         return row, {k: sliced[k] for k in ("seconds", "truth", "quality", "F")}
@@ -338,7 +296,7 @@ def pool(rows, slices, scorer, tolerances):
         result[f"boundary_{tolerance}"] = boundary_rates(counts)
     result["over"] = 100 * total["over_weighted"] / seconds
     result["under"] = 100 * total["under_weighted"] / seconds
-    result["seg"] = hmm.seg(result["over"], result["under"])
+    result["seg"] = seg(result["over"], result["under"])
     if slices:
         combined = {k: np.concatenate([s[k] for s in slices]) for k in slices[0]}
         result["quality_recall"] = {
@@ -346,6 +304,30 @@ def pool(rows, slices, scorer, tolerances):
             for row in quality_rows("", "F", combined, scorer.support)
         }
     return result
+
+
+def gate(h1, a0, comparator, margins):
+    """Locked Step 0 decision for H1 against one E comparator; inputs in percentage points."""
+    delta_t = h1["tetrads"] - a0["tetrads"]
+    delta_b = h1["boundary_f1"] - comparator["boundary_f1"]
+    delta_s = seg(h1["over"], h1["under"]) - seg(comparator["over"], comparator["under"])
+    coherence = (
+        comparator["over"] - h1["over"] > margins["coherence_over"]
+        and comparator["under"] >= h1["under"] - margins["coherence_under"]
+    )
+    if delta_t < margins["tetrads"]:
+        verdict = "INVALID"
+    elif delta_b >= margins["boundary_f1"] and delta_s >= margins["seg"] and not coherence:
+        verdict = "REFUTED"
+    else:
+        verdict = "NOT_REFUTED"
+    return dict(
+        delta_tetrads=delta_t,
+        delta_boundary_f1=delta_b,
+        delta_seg=delta_s,
+        coherence_advantage=coherence,
+        verdict=verdict,
+    )
 
 
 def gate_view(pooled, tolerance):
@@ -434,7 +416,7 @@ def analyze(plan, train, dev, comparators, scorer, recorded, log=print):
     argmax = {rid: dev[rid]["log_probs"].argmax(1) for rid in rids}
     same = total = 0.0
     for rid in rids:
-        a, b = hmm.frame_agreement(
+        a, b = frame_agreement(
             argmax[rid], recorded["ids"][rid], dev[rid]["times"], dev[rid]["coverage"]
         )
         same, total = same + a, total + b
@@ -517,11 +499,11 @@ def analyze(plan, train, dev, comparators, scorer, recorded, log=print):
     gates = {}
     for name in comparators:
         gates[name] = dict(
-            H1=hmm.gate(views["H1"], views["A0"], views[name], margins),
-            H2_report=hmm.gate(views["H2"], views["A0"], views[name], margins),
+            H1=gate(views["H1"], views["A0"], views[name], margins),
+            H2_report=gate(views["H2"], views["A0"], views[name], margins),
         )
         if "D2-" + name in views:
-            d2_gate = hmm.gate(views["D2-" + name], views["A0"], views[name], margins)
+            d2_gate = gate(views["D2-" + name], views["A0"], views[name], margins)
             d2_gate["d2_matches"] = (
                 d2_gate["delta_boundary_f1"] >= margins["boundary_f1"]
                 and d2_gate["delta_seg"] >= margins["seg"]
@@ -634,12 +616,12 @@ def main(plan_path, output, accept_content=False, smoke=None):
     )
     sources_lf = [
         Path(__file__),
-        Path("src/acr/evaluation/hmm.py"),
+        Path("src/acr/decoding/hmm.py"),
         Path("src/acr/evaluation/agreement.py"),
-        Path("src/acr/evaluation/intervals.py"),
+        Path("src/acr/evaluation/metrics.py"),
         Path("src/acr/models/btc.py"),
+        Path("src/acr/teachers/frame.py"),
         Path("tools/analyze_billboard_teachers.py"),
-        Path("tools/analyze_eos_errors.py"),
     ]
     write_json(
         output / "run.json",
@@ -652,7 +634,7 @@ def main(plan_path, output, accept_content=False, smoke=None):
             f=f_identity,
             consumed_b13=sources["b13"].consumed,
             consumed_b21=sources["b21"].consumed,
-            source_sha256_lf={p.as_posix(): lf_sha(p.read_bytes()) for p in sources_lf},
+            source_sha256_lf={p.as_posix(): lf_sha256(p) for p in sources_lf},
             artifact_sha256={p.name: sha(p) for p in output.iterdir() if p.is_file()},
             seconds=dict(
                 dev_inference=inference_dev,

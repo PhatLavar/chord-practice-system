@@ -14,6 +14,7 @@ import mir_eval
 import numpy as np
 import torch
 
+from acr.common.hashing import state_sha256 as state_digest
 from acr.data.event_tokens import decode_events
 from acr.data.guitarset.cqt import digest
 from acr.data.guitarset.labels import map_symbol
@@ -32,14 +33,6 @@ def close(actual, expected, tolerance=1e-8):
         assert actual is None
     else:
         assert actual is not None and abs(actual - expected) <= tolerance, (actual, expected)
-
-
-def state_digest(state):
-    h = hashlib.sha256()
-    for name, tensor in state.items():
-        h.update(name.encode())
-        h.update(tensor.cpu().contiguous().numpy().tobytes())
-    return h.hexdigest()
 
 
 def rescore(z, prefix, family, refs, expected):

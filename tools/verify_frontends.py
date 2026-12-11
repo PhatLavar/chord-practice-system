@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import io
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import subprocess
 import tarfile
 import zipfile
@@ -12,28 +12,13 @@ import zipfile
 import numpy as np
 import torch
 
+from acr.common.archives import safe_members
+from acr.common.hashing import sha256_file as checksum
 from acr.data.multicorpus import CORPORA, read, recording_roles, selected_ids
 from acr.experiments.baselines.frontends import Frontend
 from acr.experiments.baselines.mixture import effective, learning_rate
 from acr.training.btc import write_json
 from verify_mixture import close, rescore, state_digest
-
-
-def checksum(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
-def safe_members(archive):
-    names = archive.namelist()
-    assert len(names) == len(set(names))
-    assert all(
-        not PurePosixPath(n).is_absolute() and ".." not in PurePosixPath(n).parts and "\\" not in n
-        for n in names
-    )
-    roots = {name.split("/")[0] for name in names}
-    assert len(roots) == 1 and archive.testzip() is None
-    return next(iter(roots)) + "/"
 
 
 def verify(results, checkpoints, output, seed=None):

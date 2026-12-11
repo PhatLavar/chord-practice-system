@@ -8,8 +8,7 @@ import numpy as np
 import torch
 
 from acr.data.guitarset.labels import map_symbol
-from acr.evaluation.guitarset import timeline
-from acr.evaluation.intervals import score
+from acr.evaluation.metrics import score, timeline
 from acr.models.btc import btc_symbols, btc_to_project, predict_frames
 from acr.vocabulary import QUALITIES, chord_label
 
@@ -40,6 +39,7 @@ def evaluate(model, songs, references, output=None, *, save_logits=True, decode=
         coverage = song.get("coverage_end", duration)
         if not times[-1] < coverage <= duration:
             raise ValueError("Invalid feature coverage endpoint")
+        # Kept inline (not metrics.frame_timeline): np.r_ keeps float32 frame times in float32.
         estimated = np.stack([times, np.r_[times[1:], coverage]], axis=1)
         if coverage < duration:
             estimated = np.vstack((estimated, [coverage, duration]))

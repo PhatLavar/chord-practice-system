@@ -11,14 +11,15 @@ import zipfile
 import numpy as np
 import torch
 
+from acr.common.hashing import lf_sha256, sha256_file as digest
+from acr.common.io import read_json as read, write_json
 from acr.data.student import align_predictions, load_inputs, project_components
 from acr.data.event_tokens import decode_events
-from acr.data.guitarset.cqt import digest
-from acr.data.multicorpus import read
-from acr.evaluation.ted import merge_timeline
-from acr.models.btc import BTCFrame, btc_to_project, predict_frames, verify_vendor
+from acr.evaluation.metrics import merge_timeline
+from acr.models.btc import btc_to_project, predict_frames
 from acr.models.ted import greedy_tokens, load_author
-from acr.training.btc import device_info, state_hash, write_json
+from acr.teachers import frame
+from acr.training.btc import device_info, state_hash
 from acr.training.student import load_plan
 
 INPUT_NAME = "s1-frozen-fe-teachers-v1.zip"
@@ -242,18 +243,16 @@ def package_inputs(plan_path, output):
 
 
 def frozen_model(folder, teacher, plan, device):
+    if teacher == "F":
+        return frame.load(folder, device)
     info = read(Path(folder) / "info.json")[teacher]
     path = Path(folder) / (teacher + ".pt")
     if digest(path) != info["checkpoint_sha256"]:
         raise ValueError("Frozen checkpoint bytes changed")
     saved = torch.load(path, map_location="cpu", weights_only=True)
-    if teacher == "F":
-        verify_vendor()
-        model = BTCFrame(info["model_config"])
-    else:
-        model = load_author(plan["upstream"], vocabulary_size=289).ChordTransformer(
-            **info["model_config"]
-        )
+    model = load_author(plan["upstream"], vocabulary_size=289).ChordTransformer(
+        **info["model_config"]
+    )
     model.load_state_dict(saved["state_dict"], strict=True)
     if state_hash(model) != info["state_sha256"] or saved["update"] != info["update"]:
         raise ValueError("Restored model state differs")
@@ -310,10 +309,7 @@ def target_identity(plan_path, info, data, smoke, device="cpu"):
         normalization=info["F"]["normalization"],
         cache_metadata_sha256=data["cache_metadata_sha256"],
         roster={c: sorted(songs) for c, songs in data["train"].items()},
-        source_sha256_lf={
-            f: hashlib.sha256(Path(f).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-            for f in files
-        },
+        source_sha256_lf={f: lf_sha256(f) for f in files},
     )
 
 
