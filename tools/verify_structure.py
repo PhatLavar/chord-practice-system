@@ -145,6 +145,27 @@ def check_static():
     )
 
 
+def legacy_notebooks(paths):
+    """Notebook -> REVISION for notebooks whose pinned commit is not the working tree's HEAD."""
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.strip()
+    result = {}
+    for path in paths:
+        revisions, _, _ = notebook_references(path)
+        if len(revisions) != 1:
+            raise ValueError(f"Notebook must define exactly one REVISION: {path}")
+        resolved = subprocess.run(
+            ["git", "rev-parse", revisions[0] + "^{commit}"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        if resolved.returncode != 0 or resolved.stdout.strip() != head:
+            result[path] = revisions[0]
+    return result
+
+
 def run_smoke(output):
     import hashlib
     import os
@@ -154,16 +175,40 @@ def run_smoke(output):
 
     if output.exists():
         raise FileExistsError("Use a fresh smoke output directory")
+    targets = [ROOT / "notebooks/p0/00_data_audit.ipynb"] + [
+        next((ROOT / "notebooks/p2/guitarset").glob(prefix + "*.ipynb"))
+        for prefix in ("02h", "02i", "02j", "02k")
+    ]
+    legacy = legacy_notebooks(targets)
+    results = [
+        dict(
+            notebook=path.relative_to(ROOT).as_posix(),
+            skipped=True,
+            revision=revision,
+            reason=(
+                "Pinned to " + revision + ", not the working tree: its modules exist only at "
+                "that tag. Not executed against main. Reproduce in a git worktree at the tag "
+                "(docs/architecture/PROJECT_STRUCTURE.md, 'Reproducing a retired experiment')."
+            ),
+        )
+        for path, revision in legacy.items()
+    ]
+    for item in results:
+        print("SKIP legacy notebook:", item["notebook"], "pinned to", item["revision"], flush=True)
+    if all(path in legacy for path in targets):
+        return dict(
+            checks=results,
+            scope="Every smoke notebook is pinned to a legacy tag; nothing was executed.",
+        )
     for name in ("annotation.zip", "audio_mono-mic.zip"):
         if not (ROOT / "data/raw/guitarset" / name).is_file():
             raise FileNotFoundError("Smoke checks require previously downloaded GuitarSet archives")
     output.mkdir(parents=True)
     original_cwd = Path.cwd()
-    results = []
     try:
         os.chdir(ROOT)
         # Execute the actual P0 code without IPython rendering, into a fresh output.
-        path = ROOT / "notebooks/p0/00_data_audit.ipynb"
+        path = targets[0]
         cell = next(c for c in json.loads(path.read_text())["cells"] if c["cell_type"] == "code")
 
         class P0Local(ast.NodeTransformer):
@@ -194,17 +239,18 @@ def run_smoke(output):
                     )
                 return node
 
-        tree = ast.fix_missing_locations(P0Local().visit(ast.parse("".join(cell["source"]))))
-        os.chdir(path.parent)
-        exec(compile(tree, str(path), "exec"), {})
-        os.chdir(ROOT)
-        results.append(
-            dict(
-                notebook=path.relative_to(ROOT).as_posix(),
-                cells="audit, without IPython rendering",
-                passed=True,
+        if path not in legacy:
+            tree = ast.fix_missing_locations(P0Local().visit(ast.parse("".join(cell["source"]))))
+            os.chdir(path.parent)
+            exec(compile(tree, str(path), "exec"), {})
+            os.chdir(ROOT)
+            results.append(
+                dict(
+                    notebook=path.relative_to(ROOT).as_posix(),
+                    cells="audit, without IPython rendering",
+                    passed=True,
+                )
             )
-        )
 
         class LocalOutputs(ast.NodeTransformer):
             def __init__(self, folder):
@@ -217,8 +263,9 @@ def run_smoke(output):
                     )
                 return node
 
-        for prefix in ("02h", "02i", "02j", "02k"):
-            path = next((ROOT / "notebooks/p2/guitarset").glob(prefix + "*.ipynb"))
+        for path in targets[1:]:
+            if path in legacy:
+                continue
             doc = json.loads(path.read_text(encoding="utf-8"))
             scope = dict(
                 Path=Path,

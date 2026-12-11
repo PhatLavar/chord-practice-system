@@ -1,0 +1,199 @@
+{
+  "protocol": "t01-frozen-teacher-baseline-v1",
+  "id": "t01-frozen-teacher-baseline",
+  "kind": "Adaptation, not a reproduction. Zero-training CPU evaluation of frozen B13 +Billboard F with train-calibrated decoders; no downloads.",
+  "locked": {
+    "date": "2026-12-11",
+    "by": "PhatLavar",
+    "protocol_note": ".claude/handoff/01-protocol-designer.md LOCKED block",
+    "decisions": {
+      "D1": "Smoothing control S1 uses Gaussian smoothing (same filter family as S2a arm c), sigma chosen on train by the change-count rule.",
+      "D2": "H3 (train-estimated transition matrix) is EXCLUDED; deferred to the graduation thesis.",
+      "D3": "Gate margins approved as written: G1 Tetrads(H1 - A0) >= -0.5; G2 boundary F1@0.2 s (H1 - A0) >= +3.0 with 95% bootstrap lower bound > 0 and Seg(H1 - A0) >= -1.0; G3 vs S1 with +-1.0 boundary F1 and -0.5 Tetrads.",
+      "D4": "GuitarSet player 04 test role stays unscored and protected for the thesis (no download).",
+      "D5": "T1 scoring the Billboard test split does not consume S2a's single student test scoring.",
+      "D6": "Test points may be added to the lambda trade-off curve as report-only.",
+      "D7": "Timeline-song selection rule approved as written.",
+      "D8": "T1 may run before S2a results return."
+    }
+  },
+  "question": "On the never-scored Billboard test split, does train-calibrated Viterbi decoding of the frozen B13 +Billboard F improve segmentation over F argmax without losing chord recognition, and is the gain more than change-count-matched temporal smoothing gives?",
+  "anti_claims": [
+    "Step 0's dev gain is a teacher property when it is dev-exposure luck.",
+    "HMM structure helps when count-matched smoothing does the same."
+  ],
+  "sources": {
+    "b13_results": "runs/imports/b5-billboard-fe-seed20261119-results.zip",
+    "b13_verification": "reports/baselines/billboard-mixture/result-verification.json",
+    "b13_root": "b5-billboard-fe-seed20261119/",
+    "f_bundle": "runs/exports/s1-frozen-fe-teachers-v1.zip",
+    "f_bundle_sha256": "829b8fae54750bf6614d2933cea5bd04bf553486e18fa364f2bc9c96d9fe295d",
+    "f_checkpoint_sha256": "8e0b61a34df388956069e6d8e302864583ce2141bcb8437d19ad10a1050a0b10",
+    "f_weight_pin": "billboard/btc",
+    "caches": {
+      "billboard": "data/processed/whole-record-nnls1/full/billboard",
+      "guitarset": "data/processed/whole-record-nnls1/full/guitarset",
+      "swd": "data/processed/whole-record-nnls1/full/swd"
+    },
+    "cache_check": "Per corpus as Step 0: identity keys and LF-normalized JSON artifacts must equal the B13 export metadata, the local metadata must seal the local files, and dev times/frame labels must equal the recorded F export. NPZ byte mismatches are accepted only with --accept-content-equivalent-cache (PhatLavar standing decision, same semantics as Step 0), recorded in run.json.",
+    "billboard_labels": "data/raw/full.tar.xz",
+    "billboard_labels_sha256": "718f870cbe37134c3f3a52add7c46058ad313f1a568518438887fcd2dcf27d01",
+    "billboard_features": "data/raw/billboard-2.0-chordino.tar.xz",
+    "billboard_features_sha256": "ad115a9a6bdc88e6dad73512e434461d78c6531638a59e6fded7ee7268b59ca6",
+    "billboard_split": "splits/billboard-v1.csv",
+    "billboard_split_sha256_lf": "b5015fb99982eb7fef3705faa5328c6dd49347fdcc31704fae13b71d8f36e0f0",
+    "swd_split": "splits/swd-composition-v1.csv",
+    "swd_split_sha256_lf": "f5ec3fd326d708fcd90581a11260c6d9c8378588f6417f76b76dc479bca90558",
+    "guitarset_split": "splits/guitarset-player-v1.csv",
+    "guitarset_split_sha256_lf": "05766ef46700310d94e77539b947ef5c024ab4a90d20853d69afe6a8cb7dcd36",
+    "step0_summary": "reports/baselines/step0-f-hmm-control/analysis/summary.json",
+    "step0_summary_sha256_lf": "3f3f99cd71add5b7ebaef1042e1a2d1ab7653ed6e7554928583f1afb328c5f79"
+  },
+  "data": {
+    "frame_stride": 2,
+    "frame_hop_seconds": 0.09287981859410431,
+    "billboard": {
+      "calibration": "train (367 train_labeled representatives)",
+      "reported": ["validation (110, exposed)", "test (111 representatives, one shot)"],
+      "train_recordings": 367,
+      "validation_recordings": 110,
+      "test_recordings": 111,
+      "test_cache": "data/processed/t01-billboard-test-nnls1",
+      "test_cache_recipe": "acr.data.billboard.holdout.build: the hash-pinned acr.data.chroma.records Billboard recipe (frames with time < annotation end) restricted to the 111 test representatives; only their full.lab members are extracted and every extraction is logged. Built only after the validity check V has passed and the test ledger has been written."
+    },
+    "guitarset": {
+      "calibration": "train (players 00-03, 240)",
+      "reported": ["validation (player 05, 60; F's checkpoint-selection set, selection-exposed, report only)"],
+      "train_recordings": 240,
+      "validation_recordings": 60,
+      "not_scored": "player 04 test role (D4): no local cache or audio, protected for the thesis"
+    },
+    "swd": {
+      "calibration": "fold-0 train (38)",
+      "reported": ["fold-0 validation (10; F's selection set, selection-exposed, report only)"],
+      "train_recordings": 38,
+      "validation_recordings": 10,
+      "not_scored": "the SWD manifest has no test role"
+    },
+    "train_labels_used_for": "lambda_count and sigma change-count targets only (cached frame labels y[::2])",
+    "dev_labels_used_for": "scoring and the validity check only",
+    "test_labels_used_for": "trimming at test-cache build (annotation end) and scoring only, both after V passed and all parameters were frozen"
+  },
+  "hmm": {
+    "states": 170,
+    "emission": "log_softmax of F logits (posterior-as-emission, no class-prior division)",
+    "start": "uniform",
+    "transition": "uniform off-diagonal; path score = sum log p - lambda * #changes",
+    "ties": "prefer stay, then lowest state index"
+  },
+  "smoothing": {
+    "domain": "softmax of the stored F log-posteriors on the stride-2 frame grid",
+    "filter": "scipy.ndimage.gaussian_filter1d along time, mode nearest, truncate 4.0 (S2a arm c filter); sigma in frames; sigma 0 is the unsmoothed argmax",
+    "decision": "argmax of the smoothed posteriors"
+  },
+  "arms": {
+    "A0": "F argmax; baseline and replay check",
+    "S1": "Gaussian-smoothed F posteriors, then argmax; sigma train-calibrated per corpus; explain-away control",
+    "H1": "F + Viterbi, lambda_count train-calibrated per corpus (Billboard recomputation must match Step 0 3.034423828125); primary, gated",
+    "E13": "recorded Step 0 Billboard dev numbers only; never run on test",
+    "B21B": "recorded Step 0 Billboard dev numbers only; never run on test",
+    "D1": "lambda curve: H1 decoder at every lambda grid value; Billboard train changes, dev and test scores; test points report-only (D6)"
+  },
+  "excluded": {
+    "H3": "Train-estimated transition matrix: excluded (D2), deferred to the thesis.",
+    "guitarset_player_04": "Not scored (D4)."
+  },
+  "selection": {
+    "lambda_grid": [0, 0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32],
+    "sigma_grid_frames": [0, 0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32],
+    "bisection_steps": 12,
+    "count_tolerance": 0.01,
+    "lambda_rule": "Per corpus: smallest lambda whose pooled train F + HMM frame-grid label changes are within +-1% of pooled train reference frame-grid label changes (cached y[::2]). Grid first, then bisect the bracket on changes <= target * 1.01 exactly 12 times (acr.decoding.hmm.calibrate). No dev or test choice.",
+    "sigma_rule": "Per corpus: the same rule and grid/bisection with the S1 decoder in place of Viterbi: smallest sigma whose pooled train S1 changes are within +-1% of pooled train reference changes.",
+    "unmatched": "Any unmatched calibration (any corpus, lambda or sigma) is a STOP before the test is opened; no grid extension."
+  },
+  "metrics": {
+    "evaluator": "Step 0 / B13 audit code: acr.evaluation.metrics.continuous/score/match_boundaries/segmentation_seconds and acr.evaluation.quality.quality_rows; one evaluator for all arms and corpora",
+    "primary": "duration-weighted raw-reference Tetrads (mir_eval.chord.tetrads), pooled per corpus split (correct seconds / eligible seconds); X tails kept; no song dropped",
+    "chord_metrics": ["root", "majmin", "triads", "sevenths", "tetrads"],
+    "boundary_tolerances_seconds": [0.1, 0.2, 0.5],
+    "gate_boundary_tolerance_seconds": 0.2,
+    "boundaries": "internal boundaries of merged timelines (endpoints excluded, identical holds merged), one-to-one maximum-cardinality matching (match_boundaries; mir_eval.util.match_events counts are recorded per song as a cross-check), hits pooled",
+    "segmentation": "mir_eval.chord overseg/underseg duration-weighted; Seg = min(over, under)",
+    "changes": "predicted and reference internal boundaries per song",
+    "rare_fraction": 0.01,
+    "quality_rarity": "per-quality complete recall (Step 0 quality_rows); rare = < 1% of Billboard train supported-chord seconds"
+  },
+  "bootstrap": {
+    "kind": "paired cluster bootstrap; the pooled ratio is recomputed in every resample",
+    "resamples": 10000,
+    "seed": 20261119,
+    "interval": [2.5, 97.5],
+    "units": {
+      "billboard": "representative recording",
+      "guitarset": "player x progression (the comp/solo pair: recording id without its _comp/_solo suffix)",
+      "swd": "composition (fold-0 manifest column)"
+    },
+    "intervals": "per arm, and paired H1 - A0 and H1 - S1",
+    "gating": "only the lower bound of the Billboard test H1 - A0 boundary F1@0.2 interval (G2)"
+  },
+  "validity": {
+    "where": "Billboard dev and train, before any test label is opened",
+    "a0_min_frame_agreement": 0.999,
+    "a0_tetrads_step0": 49.80084593914364,
+    "h1_tetrads_step0": 50.142140345169175,
+    "max_abs_tetrads_points": 0.05,
+    "lambda_step0": 3.034423828125,
+    "lambda_max_abs_difference": 0.000244140625,
+    "lambda_tolerance_note": "One bisection step: (4 - 3) / 2^12, the final step inside Step 0's grid bracket [3, 4].",
+    "rule": "A0 frame agreement with the recorded B13 F dev export >= 99.9% of covered duration, |Tet(A0, dev) - 49.80...| <= 0.05, |Tet(H1, dev) - 50.14...| <= 0.05 and |lambda_count - 3.0344...| <= 0.000244140625. Otherwise INVALID: stop, the test stays unread."
+  },
+  "gate": {
+    "where": "Billboard test (111), percentage points; Delta = H1 - comparator",
+    "g1_tetrads_min": -0.5,
+    "g2_boundary_f1_min": 3.0,
+    "g2_boundary_f1_ci_lower_gt": 0.0,
+    "g2_seg_min": -1.0,
+    "g3_boundary_f1": 1.0,
+    "g3_tetrads_min": -0.5,
+    "rules": {
+      "G1": "Tet(H1) - Tet(A0) >= -0.5",
+      "G2": "BF1@0.2(H1) - BF1@0.2(A0) >= +3.0 and its paired 95% bootstrap lower bound > 0 and Seg(H1) - Seg(A0) >= -1.0",
+      "G3": "dB = BF1@0.2(H1) - BF1@0.2(S1), dT = Tet(H1) - Tet(S1)"
+    },
+    "outcomes": {
+      "INVALID": "V failed; nothing interpreted; the test stays unread",
+      "FAIL-REC": "G1 fails",
+      "FAIL-SEG": "G1 passes and G2 fails",
+      "KEEP-HMM": "G1 and G2 pass; dB >= +1.0 and dT >= -0.5",
+      "KEEP-SMOOTH": "G1 and G2 pass; |dB| < 1.0 and dT >= -0.5",
+      "SMOOTH-BETTER": "G1 and G2 pass; S1 beats H1 by >= 1.0 BF1 (dB <= -1.0) or by >= 0.5 Tetrads (dT <= -0.5)"
+    },
+    "outcome_order": "Rows are evaluated in the order listed; the first matching row is the verdict. Every matching row is recorded (the rows overlap only at dT == -0.5 exactly)."
+  },
+  "test_guard": {
+    "ledger": "reports/teachers/t01-frozen-teacher-baseline/test-ledger.json",
+    "rule": "The test is opened at most once per run identity. A full run refuses to start if the ledger, the test cache or the output folder exists. The ledger is created exclusively (after V passed, all parameters frozen and hashed) before the first test label is read. Test results never feed a parameter; the frozen-parameter hash is re-checked after scoring. A bug found after the test was opened needs a new run identity; both results are kept."
+  },
+  "report": {
+    "main_table": "arms x {root, majmin, triads, sevenths, tetrads, BF1 0.1/0.2/0.5, over/under/Seg, predicted and reference changes per song} for Billboard dev and test, then GuitarSet and SWD dev (labelled selection-exposed dev); E13/B21B rows are the recorded Step 0 dev numbers",
+    "lambda_curve": "lambda grid on Billboard: train changes, dev and test Tetrads, BF1@0.2, over/under, changes; lambda_count marked; test points report-only (D6)",
+    "timelines": "(a) the lexicographically first Billboard test id; (b) the test song at the median of per-song Tet(H1) - Tet(A0) (sorted by delta then id; the lower middle for an even count; ties to the lower id)"
+  },
+  "budget": {
+    "device": "cpu",
+    "max_cpu_hours": 4,
+    "estimate_hours": 1.5,
+    "training": "none",
+    "cap_rule": "The elapsed time is checked before the test is opened; above the cap the run stops with the test unread."
+  },
+  "allowed_claims": "On the held-out Billboard test (111 songs, one shot), train-calibrated F + HMM [outcome row] with CI [..].",
+  "disallowed_claims": [
+    "Significance beyond the CI.",
+    "GuitarSet/SWD generalization: those numbers come from selection-exposed dev.",
+    "Any ranking against published systems.",
+    "An optimal lambda taken from the test curve.",
+    "E on test."
+  ],
+  "scope": "Billboard test is the only gated result; Billboard dev is exposed; GuitarSet/SWD dev are selection-exposed and report-only. T1 does not consume S2a's student test shot (D5) and changes nothing in S2a."
+}

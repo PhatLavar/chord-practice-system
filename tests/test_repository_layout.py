@@ -29,6 +29,15 @@ class RepositoryLayout(unittest.TestCase):
         self.assertGreater(len(report["notebook_cli_modules"]), 10)
         self.assertGreater(report["local_documentation_links"], 30)
 
+    def test_notebook_smoke_skips_legacy_pinned_notebooks(self):
+        spec = importlib.util.spec_from_file_location(
+            "verify_structure", ROOT / "tools/verify_structure.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        path = ROOT / "notebooks/p0/00_data_audit.ipynb"
+        self.assertEqual(module.legacy_notebooks([path]), {path: "legacy/pre-refactor-2026-12-11"})
+
     def test_tools_and_experiment_packages(self):
         tools = sorted(p.name for p in (ROOT / "tools").glob("*.py"))
         self.assertEqual(tools, ["verify_structure.py"])

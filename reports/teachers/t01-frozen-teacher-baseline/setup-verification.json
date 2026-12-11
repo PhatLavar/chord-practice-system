@@ -1,0 +1,248 @@
+{
+  "protocol": "t01-frozen-teacher-baseline-v1",
+  "status": "implemented, locally checked (CPU); full T1 analysis NOT run; Billboard test NOT opened",
+  "stage": "02-implementer setup verification",
+  "git": {
+    "base": "f19f4fb870cacf51b49e0b6ff29f3d289149e784",
+    "committed": false,
+    "status": [
+      " M src/acr/evaluation/metrics.py",
+      " M src/acr/verification/gates.py",
+      " M tests/test_repository_layout.py",
+      " M tools/verify_structure.py",
+      "?? configs/teachers/",
+      "?? src/acr/data/billboard/holdout.py",
+      "?? src/acr/experiments/t01/",
+      "?? tests/test_t01_frozen_teacher.py"
+    ]
+  },
+  "files_sha256_lf": {
+    "configs/teachers/t01-frozen-teacher-baseline.json": "10a5c1ceab80cc607a02399a5e4005dd4384376c89b900e6e1ed3efdc35351fd",
+    "src/acr/experiments/t01/__init__.py": "fed60af0851b87078b6dc04de9b8218c3c5f2e91225d766f87843be19b675f7f",
+    "src/acr/experiments/t01/run.py": "1bcc6f6b405f9c294828d702c327b9e023bc9bb81f7a7e2c2b5933cf8c961850",
+    "src/acr/experiments/t01/rules.py": "b0e194611c3e24b9d7d09bb598b8767f3d29986d046eaef727508fd32be66914",
+    "src/acr/experiments/t01/scoring.py": "62ed111dabd947b47d8753176a88598764f92f2dad8361317ee8f804e0248f63",
+    "src/acr/experiments/t01/guard.py": "6045fc2f09944b73ccec6fb5a3c97121ca69069747f56958bd3574bb291ce5e8",
+    "src/acr/experiments/t01/equivalence.py": "b5ec3ed6c7a4be4204722cc3b1061a48f55090fe2dd75992276632e9853dad00",
+    "src/acr/data/billboard/holdout.py": "bc9bf6f8ef4d75ec0733681e9b8a4e11b7b23ee97b2b4fc079706be636153e35",
+    "src/acr/evaluation/metrics.py": "d1a8a764027209597a5d5b78d928f2eb3524aca2f4376692a92a108d6ec6317f",
+    "src/acr/verification/gates.py": "6e9fc51f826d3ce480d80b079f68d36d457e5f821115f0db7808eee7f14eb6ad",
+    "tools/verify_structure.py": "a5b8fd102e49d986e45c2f8365f84907007c083ac13a3be6fc20e6ec547d100d",
+    "tests/test_t01_frozen_teacher.py": "917d9fe18e3d8c07a7db7e0ba91e66a085307838f620644265266052a66e2f23",
+    "tests/test_repository_layout.py": "55a556d4b5d6778a80d88c10dd0c4e723deed5fd122f0d30101f1d8bb2eb0e2a"
+  },
+  "frozen_data_recipe_files_unchanged": {
+    "files": [
+      "src/acr/data/chroma.py",
+      "src/acr/data/nnls.py",
+      "src/acr/data/swd.py",
+      "src/acr/data/swd_cache.py",
+      "src/acr/data/event_tokens.py",
+      "src/acr/data/billboard/admission.py",
+      "src/acr/data/guitarset/cqt.py",
+      "src/acr/data/guitarset/labels.py",
+      "src/acr/data/guitarset/event_crops.py",
+      "src/acr/data/guitarset/ted_cache.py",
+      "src/acr/models/ted.py"
+    ],
+    "unchanged": true
+  },
+  "tests": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests",
+    "ran": 199,
+    "failures": 0,
+    "errors": 0,
+    "t01_command": ".venv/Scripts/python.exe -m unittest tests.test_t01_frozen_teacher",
+    "t01_ran": 27
+  },
+  "static_structure": {
+    "command": ".venv/Scripts/python.exe tools/verify_structure.py",
+    "passed": true
+  },
+  "notebook_smoke": {
+    "command": ".venv/Scripts/python.exe tools/verify_structure.py --smoke --output <fresh scratch>",
+    "result": "all 5 smoke notebooks pinned to legacy/pre-refactor-2026-12-11: explicitly skipped with a message, nothing executed",
+    "passed": true
+  },
+  "cache_recipe_equivalence": {
+    "command": ".venv/Scripts/python.exe -m acr.experiments.t01.equivalence --output <fresh scratch>",
+    "scope": "Billboard train 367 + dev 110 only (no test id); holdout.build vs data/processed/whole-record-nnls1/full/billboard",
+    "recordings": 477,
+    "roles": {
+      "train": 367,
+      "validation": 110
+    },
+    "arrays_equal": 477,
+    "references_equal": 477,
+    "npz_bytes_equal": 477,
+    "label_members_read": 477,
+    "passed": true
+  },
+  "smoke": {
+    "command": ".venv/Scripts/python.exe -m acr.experiments.t01.run --smoke 24 4 --accept-content-equivalent-cache --output <fresh scratch>",
+    "status": "smoke",
+    "test_opened": false,
+    "cache_accepted_by": {
+      "billboard": "content_equivalence_human_flag",
+      "guitarset": "content_equivalence_human_flag",
+      "swd": "content_equivalence_human_flag"
+    },
+    "calibration": {
+      "billboard": {
+        "lambda_count": "matched",
+        "sigma": "matched"
+      },
+      "guitarset": {
+        "lambda_count": "matched",
+        "sigma": "matched"
+      },
+      "swd": {
+        "lambda_count": "matched",
+        "sigma": "matched"
+      }
+    },
+    "note": "Subsets (24 train, 4 dev per corpus); V is expected to fail on subsets and the run stops before the test."
+  },
+  "validity_only": {
+    "command": ".venv/Scripts/python.exe -m acr.experiments.t01.run --validity-only --accept-content-equivalent-cache --output <fresh scratch>",
+    "scope": "Full train/dev of all three corpora; never opens the test (no ledger, no test cache)",
+    "status": "validity_only_passed",
+    "test_opened": false,
+    "seconds": 1266.0672587000008,
+    "validity": {
+      "frame_agreement": 1.0,
+      "a0_tetrads": 49.80084593914364,
+      "h1_tetrads": 50.142140345169175,
+      "lambda_count": 3.034423828125,
+      "checks": {
+        "a0_frame_agreement": true,
+        "a0_tetrads": true,
+        "h1_tetrads": true,
+        "lambda_count": true
+      },
+      "passed": true
+    },
+    "parameters": {
+      "billboard": {
+        "lambda": 3.034423828125,
+        "sigma": 4.30517578125
+      },
+      "guitarset": {
+        "lambda": 9.2490234375,
+        "sigma": 10.1982421875
+      },
+      "swd": {
+        "lambda": 1.235107421875,
+        "sigma": 2.8779296875
+      }
+    },
+    "calibration_status": {
+      "billboard": {
+        "lambda_count": "matched",
+        "sigma": "matched"
+      },
+      "guitarset": {
+        "lambda_count": "matched",
+        "sigma": "matched"
+      },
+      "swd": {
+        "lambda_count": "matched",
+        "sigma": "matched"
+      }
+    },
+    "replay": {
+      "billboard": {
+        "frame_agreement": 1.0,
+        "a0_tetrads": 49.80084593914364,
+        "recorded_tetrads": 49.80084593914364
+      },
+      "guitarset": {
+        "frame_agreement": 1.0,
+        "a0_tetrads": 24.958214244828845,
+        "recorded_tetrads": 24.958214244828845
+      },
+      "swd": {
+        "frame_agreement": 1.0,
+        "a0_tetrads": 49.159930301963584,
+        "recorded_tetrads": 49.15993030196357
+      }
+    },
+    "dev": {
+      "billboard_dev": {
+        "A0": {
+          "tetrads": 49.80084593914364,
+          "seg": 76.0273871722424,
+          "changes_per_song": 176.0909090909091,
+          "boundary_f1_0.2": 43.60487996851633
+        },
+        "S1": {
+          "tetrads": 49.7787640001544,
+          "seg": 76.31357175618822,
+          "changes_per_song": 93.64545454545454,
+          "boundary_f1_0.2": 40.48919385706951
+        },
+        "H1": {
+          "tetrads": 50.142140345169175,
+          "seg": 78.52184031344191,
+          "changes_per_song": 93.51818181818182,
+          "boundary_f1_0.2": 52.11826801812322
+        }
+      },
+      "guitarset_dev": {
+        "A0": {
+          "tetrads": 24.958214244828845,
+          "seg": 61.539777215666696,
+          "changes_per_song": 36.083333333333336,
+          "boundary_f1_0.2": 29.003871876099964
+        },
+        "S1": {
+          "tetrads": 26.00942317315286,
+          "seg": 68.827912642069,
+          "changes_per_song": 9.6,
+          "boundary_f1_0.2": 24.121405750798722
+        },
+        "H1": {
+          "tetrads": 26.476023709250843,
+          "seg": 71.37996172438153,
+          "changes_per_song": 9.333333333333334,
+          "boundary_f1_0.2": 37.86407766990291
+        }
+      },
+      "swd_dev": {
+        "A0": {
+          "tetrads": 49.159930301963584,
+          "seg": 71.53563231689148,
+          "changes_per_song": 134.8,
+          "boundary_f1_0.2": 37.58139534883721
+        },
+        "S1": {
+          "tetrads": 49.49861028472081,
+          "seg": 76.75571690876878,
+          "changes_per_song": 83.0,
+          "boundary_f1_0.2": 34.92647058823529
+        },
+        "H1": {
+          "tetrads": 49.798602569792095,
+          "seg": 78.44908379134898,
+          "changes_per_song": 82.3,
+          "boundary_f1_0.2": 42.33846153846154
+        }
+      }
+    },
+    "note": "Dev numbers are exposed development (Billboard) and selection-exposed (GuitarSet/SWD); not a T1 result."
+  },
+  "test_path_exercise": {
+    "command": "scratch harness: run.main in smoke mode with holdout.representatives patched to return 5 Billboard DEV ids as stand-in 'test' ids, ledger/cache in scratch, guard.before_test patched to open",
+    "purpose": "Execute ledger -> roster cache -> scoring -> gate -> timelines -> lambda curve code once without any Billboard test label",
+    "status": "complete",
+    "stand_in_dev_ids": 5,
+    "label_members_read": 5,
+    "verdict_on_stand_ins_meaningless": "FAIL-SEG"
+  },
+  "not_verified": [
+    "The full T1 run (Billboard test opening, test cache build from test members, test scoring) was NOT run.",
+    "Test full.lab members exist by NAME only (missing_members); their content was never read.",
+    "Step 0 summary byte-identity was not re-run after adding the optional `names` argument to metrics.score (default unchanged; the validity-only dev numbers are the check).",
+    "No Kaggle/GPU step exists for T1."
+  ]
+}

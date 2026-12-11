@@ -128,8 +128,11 @@ def read_lab(raw):
 # Chord recognition ----------------------------------------------------------------------------
 
 
-def score(reference, ref_labels, estimated, est_labels):
-    """Duration-weighted mir_eval metrics on two complete timelines of one recording."""
+def score(reference, ref_labels, estimated, est_labels, names=METRICS):
+    """Duration-weighted mir_eval metrics on two complete timelines of one recording.
+
+    `names` are `mir_eval.chord` comparison functions; the default is the historical four.
+    """
     reference = validate(reference, ref_labels)
     estimated = validate(estimated, est_labels)
     if not np.allclose(reference[[0, -1], [0, 1]], estimated[[0, -1], [0, 1]], atol=1e-8, rtol=0):
@@ -139,7 +142,7 @@ def score(reference, ref_labels, estimated, est_labels):
     )
     duration = np.diff(intervals, axis=1).ravel()
     results = {}
-    for name in METRICS:
+    for name in names:
         values = getattr(mir_eval.chord, name)(ref, est)
         eligible = values >= 0
         seconds = float(duration[eligible].sum())

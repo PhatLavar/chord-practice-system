@@ -12,6 +12,23 @@ def bootstrap_weights(count, resamples, seed):
     return weights
 
 
+def unit_totals(values, units):
+    """Sum per-song statistic rows into resampling units (cluster bootstrap).
+
+    values: songs x statistics. units: one unit name per song. Returns (sorted unit names,
+    units x statistics matrix).
+    """
+    values = np.asarray(values, dtype=float)
+    if values.ndim != 2 or len(values) != len(units) or not len(units):
+        raise ValueError("Expected one unit name per statistic row")
+    names = sorted(set(units))
+    index = {name: i for i, name in enumerate(names)}
+    totals = np.zeros((len(names), values.shape[1]))
+    for row, unit in zip(values, units):
+        totals[index[unit]] += row
+    return names, totals
+
+
 def percentile_interval(values, interval):
     low, high = interval
     return [float(np.percentile(values, low)), float(np.percentile(values, high))]
