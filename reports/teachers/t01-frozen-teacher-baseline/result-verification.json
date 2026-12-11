@@ -1,0 +1,268 @@
+{
+  "experiment": "t01-frozen-teacher-baseline-v1",
+  "verifier": "result-verifier (independent auditor)",
+  "date": "2026-12-11",
+  "status": "verified",
+  "repository": {
+    "head": "8e7bf617fab1acc06c688e3b60c6e0fce4518701",
+    "code_revision_in_run": "4e78cb2d35123d857cd8287eaae864b8bc934619",
+    "git_status": "clean",
+    "run_dirty_flag": false,
+    "hashed_sources_match_4e78cb2_and_worktree": "17/17",
+    "code_changed_between_4e78cb2_and_HEAD_in_src_configs_tools_tests": false
+  },
+  "inputs_checked": {
+    "config": {
+      "path": "configs/teachers/t01-frozen-teacher-baseline.json",
+      "sha256": "10a5c1ceab80cc607a02399a5e4005dd4384376c89b900e6e1ed3efdc35351fd",
+      "equals_run_plan_sha256": true,
+      "committed_in": "4e78cb2 (before the run)"
+    },
+    "protocol": {
+      "path": ".claude/handoff/01-protocol-designer.md",
+      "sha256": "abfddf1254ac2ce146e833e17712ee01694307c20177c0937e366d0c3ee41039",
+      "git_tracked": false,
+      "note": "Gitignored handoff file; carries the LOCKED by PhatLavar 2026-12-11 block. Its committed state cannot be checked by git; the committed config reproduces D1-D8 and the gate numbers verbatim."
+    },
+    "f_bundle": {
+      "path": "runs/exports/s1-frozen-fe-teachers-v1.zip",
+      "sha256": "829b8fae54750bf6614d2933cea5bd04bf553486e18fa364f2bc9c96d9fe295d",
+      "zip_crc_ok": true,
+      "state_sha256_pin_checked_on_load": "99eb953d49ff989c9f9ab7739729a309423f4253b1cf8e80f89e59d22cba5570"
+    },
+    "raw": {
+      "data/raw/full.tar.xz": "718f870cbe37134c3f3a52add7c46058ad313f1a568518438887fcd2dcf27d01",
+      "data/raw/billboard-2.0-chordino.tar.xz": "ad115a9a6bdc88e6dad73512e434461d78c6531638a59e6fded7ee7268b59ca6",
+      "match_config": true
+    },
+    "splits_sha256_lf_match_config": {
+      "billboard": true,
+      "swd": true,
+      "guitarset": true
+    },
+    "step0_summary_sha256_lf_match": true,
+    "outputs": {
+      "artifact_sha256_in_run_json_match": "12/12",
+      "test_cache_artifacts_match_metadata_and_summary": "113/113",
+      "zip": "none (local CPU run; no Kaggle ZIP)"
+    }
+  },
+  "test_protection": {
+    "ledger": "reports/teachers/t01-frozen-teacher-baseline/test-ledger.json",
+    "ledger_created_utc": "2026-12-11T16:03:26.175Z",
+    "first_test_cache_file_mtime_local": "2026-12-11 23:03:27.17 +0700 (after ledger 23:03:26.178)",
+    "validity_recorded_in_ledger_passed": true,
+    "pre_ledger_test_access": "tar header names only (missing_members); no label content",
+    "frozen_parameters_sha256_recomputed_matches_ledger_and_summary": true,
+    "label_members_read": "111, exactly McGill-Billboard/<id>/full.lab for the 111 test representatives",
+    "code_path_reads_only_roster_labels": true,
+    "test_derived_parameters": "none found; lambda and sigma independently recomputed from train only",
+    "evaluation_window_note": "Frame grid trimmed at annotation end and X tail to annotation end (locked recipe, same as train/dev/Step 0); a scoring-domain convention, not a deployment input."
+  },
+  "data_contract": {
+    "billboard_representatives": {
+      "train_labeled": 367,
+      "validation": 110,
+      "test": 111,
+      "matches_config": true
+    },
+    "ledger_test_ids_equal_split_test_representatives": true,
+    "duplicate_groups_cross_partition": 0,
+    "guitarset_player_04_scored": false,
+    "guitarset_swd_labelled_selection_exposed": true,
+    "h3_run": false,
+    "e13_b21b": "recorded Step 0 dev numbers only"
+  },
+  "validity_V": {
+    "a0_frame_agreement": 1.0,
+    "a0_dev_tetrads": 49.80084593914364,
+    "h1_dev_tetrads": 50.142140345169175,
+    "lambda_count": 3.034423828125,
+    "passed": true,
+    "independently_reproduced_dev_scores": true
+  },
+  "independent_calibration_train_only": {
+    "target_reference_changes": 33645,
+    "train_recordings": 367,
+    "lambda": 3.034423828125,
+    "lambda_changes": 33981,
+    "lambda_matches_run": true,
+    "sigma": 4.30517578125,
+    "sigma_changes": 33980,
+    "sigma_matches_run": true
+  },
+  "independent_rescoring": {
+    "method": "Own scratch script: references parsed from raw full.tar.xz; F forward pass (library loader, own chunking) on all 110 dev + 111 test songs; own argmax / Gaussian-smoothing / Viterbi decoders; own timeline construction; mir_eval scoring; boundary matching by both greedy and mir_eval.util.match_events; own paired cluster bootstrap with seed 20261119, 10000 resamples.",
+    "feature_spot_check_vs_raw_chordino": "7 songs (5 test, 2 dev): times equal, x max abs diff 0.0",
+    "test_cache_references_vs_raw_labels": "111/111 identical",
+    "max_abs_difference_vs_reported_all_metrics_arms_splits": 1.4210854715202004e-13,
+    "greedy_vs_mir_eval_matching_song_mismatches": 0,
+    "billboard_test": {
+      "A0": {
+        "root": 69.78020177575226,
+        "majmin": 66.80331765576408,
+        "triads": 61.359418642248905,
+        "sevenths": 52.6309047000748,
+        "tetrads": 47.30190031184932,
+        "bf1_0.1": 27.96653372117432,
+        "bf1_0.2": 43.90200017992623,
+        "bf1_0.5": 57.7023420397637,
+        "over": 74.16717673401492,
+        "under": 84.74169369448742,
+        "seg": 74.16717673401492,
+        "changes_per_song": 192.80180180180182,
+        "n": 111
+      },
+      "S1": {
+        "root": 69.49741122209747,
+        "majmin": 66.9964480021924,
+        "triads": 61.536810517306414,
+        "sevenths": 52.85070637891143,
+        "tetrads": 47.49944654746806,
+        "bf1_0.1": 22.134073780245934,
+        "bf1_0.2": 40.601172374278285,
+        "bf1_0.5": 65.92621975406584,
+        "over": 83.5638057055402,
+        "under": 75.31803587806463,
+        "seg": 75.31803587806463,
+        "changes_per_song": 96.78378378378379,
+        "n": 111
+      },
+      "H1": {
+        "root": 70.15789218638771,
+        "majmin": 67.43364416030495,
+        "triads": 61.93837892791507,
+        "sevenths": 53.103184546824394,
+        "tetrads": 47.72636069985807,
+        "bf1_0.1": 30.856084329378557,
+        "bf1_0.2": 51.29449124509328,
+        "bf1_0.5": 69.72169540863582,
+        "over": 84.55091786346419,
+        "under": 76.97360418308948,
+        "seg": 76.97360418308948,
+        "changes_per_song": 96.63963963963964,
+        "n": 111
+      }
+    },
+    "billboard_dev": {
+      "A0": {
+        "root": 70.66573906976231,
+        "majmin": 69.85623340305051,
+        "triads": 63.25573879314788,
+        "sevenths": 55.653217262861,
+        "tetrads": 49.80084593914362,
+        "bf1_0.1": 27.92863701954611,
+        "bf1_0.2": 43.60487996851633,
+        "bf1_0.5": 58.08080808080808,
+        "over": 76.02738717224246,
+        "under": 84.65974985072009,
+        "seg": 76.02738717224246,
+        "changes_per_song": 176.0909090909091,
+        "n": 110
+      },
+      "S1": {
+        "root": 70.26284025783687,
+        "majmin": 69.89717651750811,
+        "triads": 63.29281332218193,
+        "sevenths": 55.628540353764855,
+        "tetrads": 49.77876400015444,
+        "bf1_0.1": 22.331139429585026,
+        "bf1_0.2": 40.4891938570695,
+        "bf1_0.5": 67.35751295336787,
+        "over": 84.2146265754787,
+        "under": 76.3135717561883,
+        "seg": 76.3135717561883,
+        "changes_per_song": 93.64545454545454,
+        "n": 110
+      },
+      "H1": {
+        "root": 71.03607129430421,
+        "majmin": 70.434110326585,
+        "triads": 63.779013953415685,
+        "sevenths": 56.034619051745175,
+        "tetrads": 50.142140345169096,
+        "bf1_0.1": 31.41669391377458,
+        "bf1_0.2": 52.11826801812322,
+        "bf1_0.5": 71.54000653930589,
+        "over": 85.21042216796354,
+        "under": 78.5218403134419,
+        "seg": 78.5218403134419,
+        "changes_per_song": 93.51818181818182,
+        "n": 110
+      }
+    }
+  },
+  "gate": {
+    "split": "Billboard test (111), percentage points",
+    "G1": {
+      "value": 0.42446038800874675,
+      "rule": ">= -0.5",
+      "pass": true
+    },
+    "G2_bf1": {
+      "value": 7.39249106516705,
+      "rule": ">= +3.0",
+      "pass": true
+    },
+    "G2_bf1_ci": {
+      "value": [
+        5.824200346246917,
+        8.959876483874845
+      ],
+      "rule": "lower > 0",
+      "pass": true,
+      "reproduced_exactly": true
+    },
+    "G2_seg": {
+      "value": 2.8064274490745618,
+      "rule": ">= -1.0",
+      "pass": true
+    },
+    "G3_dB": {
+      "value": 10.693318870814998,
+      "rule": "KEEP-HMM needs >= +1.0",
+      "pass": true
+    },
+    "G3_dT": {
+      "value": 0.2269141523900089,
+      "rule": "KEEP-HMM needs >= -0.5",
+      "pass": true
+    },
+    "matching_rows": [
+      "KEEP-HMM"
+    ],
+    "verdict": "KEEP-HMM",
+    "reported_verdict": "KEEP-HMM",
+    "verdict_reproduced": true
+  },
+  "implementation_vs_protocol_text": [
+    "Boundary hits use Step 0 match_boundaries (greedy); protocol text names mir_eval.util.match_events. Counts identical on every song at 0.1/0.2/0.5 s; no effect (choice accepted by main session per caller).",
+    "Pooled Seg = min(pooled over, pooled under) per the locked config. A song-wise mir_eval seg, duration-weighted, gives dSeg(H1-A0) = 1.40, still >= -1.0; G2 unaffected.",
+    "mir_eval adjust_intervals not called; both timelines are pinned to [0, annotation end], so it is a no-op."
+  ],
+  "timelines_rule": {
+    "first": "0010",
+    "median": "1182",
+    "matches_run": true
+  },
+  "claims": {
+    "supported": "On the held-out Billboard test (111 representatives, one shot), train-calibrated F + HMM: KEEP-HMM; dBF1@0.2(H1-A0) = +7.39 [95% paired cluster bootstrap 5.82, 8.96]; dTet(H1-A0) = +0.42 [0.15, 0.71]; dBF1@0.2(H1-S1) = +10.69; dTet(H1-S1) = +0.23.",
+    "not_supported": [
+      "Significance beyond the CI",
+      "GuitarSet/SWD generalization (selection-exposed dev)",
+      "Ranking against published systems",
+      "An optimal lambda from the test curve",
+      "E13 on test",
+      "Any claim beyond one frozen F / one seed"
+    ]
+  },
+  "not_verified": [
+    "GuitarSet and SWD dev numbers and their lambda/sigma were not independently recomputed (report-only rows).",
+    "Lambda-curve D1 test/dev points and per-quality recall were not independently recomputed.",
+    "F forward pass used the repository model class and loader (state pin checked); no independent BTC implementation.",
+    "Content-equivalence acceptance of the B13 Billboard/GuitarSet/SWD caches was not re-audited (human decision).",
+    "No process-level proof that test labels were not read in an earlier, unrecorded run; evidence is the ledger, file timestamps and the code path.",
+    "Protocol handoff file is untracked; its locked state relies on its content and the committed config.",
+    "No GPU replay, no independent test set beyond Billboard test."
+  ]
+}
