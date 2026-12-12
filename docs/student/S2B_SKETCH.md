@@ -1,6 +1,6 @@
 # S2b sketch: CC-licensed pseudo-label pool, domain and scale
 
-**Status: SKETCH, not locked; S2b not authorized; no download, training or lock performed (2026-12-13, requested by PhatLavar).**
+**Status: SKETCH, not locked; S2b not authorized; no download, training or lock performed (2026-12-13, requested by PhatLavar).** **D1 decided by PhatLavar on 2026-12-13: S2b is deferred to the graduation thesis; still not authorized to start; D2–D10 remain open.**
 
 [Vietnamese](S2B_SKETCH-VIE.md) (complete companion).
 
@@ -168,7 +168,7 @@ The sketch notes that negative results still bound the claim: a Q1a fail would s
 
 | ID | Decision | Sketch recommendation |
 |---|---|---|
-| D1 | Authorize S2b design at all (thesis timing) | PhatLavar's; the sketch assumes "later" |
+| D1 | Authorize S2b design at all (thesis timing) | PhatLavar's; the sketch assumes "later". **Decided by PhatLavar on 2026-12-13: S2b is deferred to the graduation thesis; still not authorized to start; D2–D10 remain open.** |
 | D2 | Confirmatory set | E-A (split `train_hidden` into H-pool and H-test, new split `billboard-v2`); keep player 04 protected |
 | D3 | Licence policy | BY, BY-SA and CC0 only; no NC, no ND |
 | D4 | Source and access | FMA full tracks via a verified per-file path; fall back to the Jamendo API only after reading its terms |
@@ -204,3 +204,13 @@ Must exist before a real lock: D1–D10 answered; download approval; the officia
 - Artist or song overlap between `train_hidden` and the other Billboard partitions; whether H-test power is enough.
 - The sketch author did not run `git status` (no Bash; the caller's snapshot, main clean at `9927a6b`, was used). At recording time the scribe ran `git status`: main clean at `9927a6b`.
 - No URL in this document was re-opened when it was recorded; the descriptions are the sketch's.
+
+## 13. Costs and prerequisites before S2b can run
+
+Recorded on 2026-12-13 at PhatLavar's request. PhatLavar's list, kept in order; numbers keep the sketch's labels. This is a list of prerequisites, not an authorization (D1: S2b is deferred to the graduation thesis and still not authorized to start).
+
+1. PhatLavar must approve downloading about 8 GB of audio (estimate, NOT verified; §3, §12; cap ≤ 10 GB per D10) and decide the licence policy (D3).
+2. NNLS feature extraction currently runs on Linux only (`src/acr/data/nnls.py`; blocker B5 in §10). This must be solved.
+3. A pilot run first (P0: CPU, about 50 tracks; §6), then the protocol must be locked.
+4. About 6 GPU-hours on Kaggle (estimate from S2a, not measured runtime; cap 8 GPU-h; §6).
+5. Afterwards, independent verification and documentation are still required.

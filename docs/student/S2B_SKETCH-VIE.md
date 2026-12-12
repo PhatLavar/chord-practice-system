@@ -1,6 +1,6 @@
 # Phác thảo S2b: pool pseudo-label giấy phép CC, miền và quy mô
 
-**Trạng thái: PHÁC THẢO (SKETCH), chưa khóa; S2b chưa được phép; chưa download, chưa train, chưa khóa gì (13/12/2026, theo yêu cầu của PhatLavar).**
+**Trạng thái: PHÁC THẢO (SKETCH), chưa khóa; S2b chưa được phép; chưa download, chưa train, chưa khóa gì (13/12/2026, theo yêu cầu của PhatLavar).** **D1 đã được PhatLavar quyết định ngày 13/12/2026: S2b để cho khóa luận tốt nghiệp; vẫn chưa được phép bắt đầu; D2–D10 vẫn mở.**
 
 [English](S2B_SKETCH.md). Bản tiếng Việt đầy đủ.
 
@@ -168,7 +168,7 @@ Phác thảo ghi rằng kết quả âm vẫn giới hạn được claim: Q1a t
 
 | ID | Quyết định | Khuyến nghị của phác thảo |
 |---|---|---|
-| D1 | Có cho phép thiết kế S2b không (thời điểm trong khóa luận) | Của PhatLavar; phác thảo giả định "để sau" |
+| D1 | Có cho phép thiết kế S2b không (thời điểm trong khóa luận) | Của PhatLavar; phác thảo giả định "để sau". **PhatLavar đã quyết định ngày 13/12/2026: S2b để cho khóa luận tốt nghiệp; vẫn chưa được phép bắt đầu; D2–D10 vẫn mở.** |
 | D2 | Tập xác nhận | E-A (chia `train_hidden` thành H-pool và H-test, split mới `billboard-v2`); giữ player 04 được bảo vệ |
 | D3 | Chính sách giấy phép | Chỉ BY, BY-SA và CC0; không NC, không ND |
 | D4 | Nguồn và cách truy cập | Track FMA full qua một đường truy cập theo file đã kiểm chứng; chỉ dùng Jamendo API làm phương án dự phòng sau khi đọc điều khoản |
@@ -204,3 +204,15 @@ Phải có trước khi khóa thật: D1–D10 được trả lời; duyệt dow
 - Trùng nghệ sĩ hoặc bài hát giữa `train_hidden` và các partition Billboard khác; H-test có đủ power không.
 - Người viết phác thảo không chạy `git status` (không có Bash; dùng snapshot của caller: main sạch ở `9927a6b`). Lúc ghi lại, scribe đã chạy `git status`: main sạch ở `9927a6b`.
 - Không URL nào trong tài liệu này được mở lại khi ghi; các mô tả là của phác thảo.
+
+## 13. Chi phí và điều kiện tiên quyết trước khi S2b có thể chạy
+
+Ghi lại ngày 13/12/2026 theo yêu cầu của PhatLavar. Danh sách của PhatLavar, giữ nguyên thứ tự; các con số giữ nhãn của phác thảo. Đây là danh sách điều kiện tiên quyết, không phải sự cho phép (D1: S2b để cho khóa luận tốt nghiệp và vẫn chưa được phép bắt đầu).
+
+Nguyên văn của PhatLavar: "bạn phải duyệt tải khoảng 8 GB audio và quyết định chính sách giấy phép; cần xử lý việc trích đặc trưng NNLS chỉ chạy trên Linux; phải chạy thử, rồi khóa protocol; cần khoảng 6 giờ GPU trên Kaggle; sau đó vẫn còn kiểm chứng và ghi tài liệu."
+
+1. PhatLavar phải duyệt tải khoảng 8 GB audio (ước lượng, CHƯA kiểm chứng; §3, §12; trần ≤ 10 GB theo D10) và quyết định chính sách giấy phép (D3).
+2. Việc trích đặc trưng NNLS hiện chỉ chạy trên Linux (`src/acr/data/nnls.py`; blocker B5 ở §10). Cần xử lý việc này.
+3. Chạy thử trước (P0: CPU, khoảng 50 bài; §6), rồi mới khóa protocol.
+4. Khoảng 6 giờ GPU trên Kaggle (ước lượng từ S2a, không phải thời gian đã đo; trần 8 GPU-h; §6).
+5. Sau đó vẫn còn kiểm chứng độc lập và ghi tài liệu.
