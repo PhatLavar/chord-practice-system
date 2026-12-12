@@ -1,6 +1,6 @@
 # S2a — Segment-structured pseudo-labels on Billboard train_hidden
 
-**Current status (11 December 2026): implemented, locally checked, pending Kaggle.** The full S2a matrix has not been run. No S2a result exists yet. Next step: PhatLavar runs the released notebook on Kaggle (checkpoint H3).
+**Current status (12 December 2026): verified, PARTIAL** on exposed Billboard dev (110), 3 seeds ([section 6](#6-returned-results)). Pseudo-labels help; the segment-structure claim is not supported. Billboard `test` not scored; the one-shot test step is authorized by the locked rule but not designed or run. Status on 11 December 2026: implemented, locally checked, pending Kaggle.
 
 [Vietnamese](S2A_INSTRUCTION-VIE.md). Run identity `s2a-segment-structured-pseudo-labels-v1`. Config [s2a-pseudo-labels.json](../../configs/student/s2a-pseudo-labels.json). Notebook [s02a_pseudo_labels.ipynb](../../notebooks/student/s02a_pseudo_labels.ipynb). Setup receipt [setup-verification.json](../../reports/student/s2a-pseudo-labels/setup-verification.json). Implementation commit `e6a16d3`; lock attribution changed to PhatLavar and bank pins regenerated in `70622bd` (base revision in the current receipt: `9b62336`).
 
@@ -138,6 +138,111 @@ The receipt's `"committed": false` reflects the state when it was written; the f
 - An S2 result verifier (analogue of `tools/verify_student.py`) is not written.
 - Literature: `novelty-check`, `ablation-planner` and `research-lit` skills were not run; no novelty certification.
 
+Update 12 December 2026: the Kaggle run returned and was verified (section 6). The full CUDA training, the `export()` ZIP and the student λ band on full Billboard train (all 6 students `matched`) are now covered by the receipts in section 6; the S2a result verifier now exists (`acr.experiments.s2a.verify`, `5887ca5`). GPU replay is still not verified. Billboard `test` scoring is still not implemented. The literature item is unchanged.
+
 ## 6. Returned results
 
-**Pending.** No Kaggle run has been received or verified. This section will be appended after the returned ZIPs are verified; the locked protocol above is not edited.
+**Status (12 December 2026): received and verified. Locked verdict: PARTIAL** on exposed Billboard dev (110 recordings), 3 seeds. This is a development result, not a test result. The locked protocol in section 1 is unchanged.
+
+Receipts (both report PARTIAL and agree on every check):
+
+- [result-verification.json](../../reports/student/s2a-pseudo-labels/result-verification.json): the S2a verifier `acr.experiments.s2a.verify` (implemented in `5887ca5`, verifier LF sha256 `29ac4720…a17c`) run on the real ZIPs; status `passed`; committed in `e2c34cb`.
+- [independent-verification.json](../../reports/student/s2a-pseudo-labels/independent-verification.json): an independent result-verifier that did not read the first receipt, the verifier code or the implementer handoff before writing; status `verified`; committed in `4e9413d`. Only this receipt regenerated all 146 b/c/d pseudo-label sequences from frozen F (348,902 frames, 0 mismatches; σ recalibrated to 4.1489) and re-ran the full student λ calibration on 367 Billboard train songs (same 6 λ values).
+
+Returned ZIPs (local `runs/imports/`, not in Git):
+
+| File | sha256 | Bytes |
+|---|---|---|
+| `s2a-pseudo-labels-results.zip` | `178d8258b8f07a0d34c7db6a8de941a53e9be3b9d28649ffdd613550b85d5a85` | 156,879,408 |
+| `s2a-pseudo-labels-results-checkpoints.zip` | `fa58b36b3b23a617244bdd77125b7f318e80126c95a414ce9940d96dc306389e` | 17,918,679 |
+
+Integrity and identity: 10,938/10,938 manifest entries match; nothing missing or extra; 12 `best.pt` checkpoints match their records. 30 stages complete and non-smoke (12 profile, 12 train, 6 HMM; Tesla T4). Revision `3208916` (tag `exp/s2a-pseudo-labels-v1`), 99 source files match the tag; config LF `254fed56…9892`; bank metadata `221b4a51…a6ad`. Per seed: same initialization and human stream across a–d, same pseudo windows across b–d; selection rule correct in all 12 runs. F replay on dev 49.80085, difference 0.0 (validity passed). CPU rescoring of 42 endpoints (12 checkpoints on Billboard 110, GuitarSet 60, SWD 10, plus a+HMM and d+HMM per seed): max absolute difference 1.4e-14 points. Test protection: no test recordings in the archive or the local caches used; test not scored. Kaggle and local feature NPZ bytes differ (same recipe); rescoring agreement shows no numerical effect.
+
+### Billboard dev, selected checkpoints (rescored, percentage points)
+
+Tetrads per seed:
+
+| Seed | a | b | c | d | a+HMM | d+HMM |
+|---|---|---|---|---|---|---|
+| 20261119 | 46.60 | 48.57 | 48.15 | 48.35 | 46.84 | 48.61 |
+| 20261120 | 46.57 | 48.75 | 48.31 | 48.55 | 46.88 | 49.01 |
+| 20261121 | 45.90 | 47.87 | 47.35 | 47.64 | 46.01 | 47.88 |
+
+Means over 3 seeds (computed from the per-seed rescored endpoints in `result-verification.json`; BF1 = boundary F1 ±0.2 s):
+
+| Arm | Root | MajMin | Triads | Tetrads | BF1 |
+|---|---|---|---|---|---|
+| a | 66.40 | 63.81 | 57.78 | 46.36 | 38.92 |
+| b | 69.20 | 67.24 | 60.89 | 48.40 | 41.54 |
+| c | 68.34 | 66.46 | 60.18 | 47.93 | 41.16 |
+| d | 68.78 | 66.87 | 60.56 | 48.18 | 41.39 |
+| a+HMM | 66.53 | 64.14 | 58.08 | 46.58 | 47.62 |
+| d+HMM | 69.01 | 67.36 | 61.00 | 48.50 | 50.36 |
+
+d+HMM is a reported control row; it is not part of any gate condition.
+
+### Gate (locked rule applied mechanically)
+
+| Contrast | Mean Δ | Margin | Seeds meeting | Result |
+|---|---|---|---|---|
+| d − a | +1.82 | 0.5 | 3/3 | holds |
+| d − (a+HMM) | +1.60 | 0.3 | 3/3 | holds |
+| d − b | −0.22 | 0.3 | 0/3 | fails |
+| d − c | +0.25 | 0.3 | 0/3 | fails |
+| b − a | +2.04 | 0.5 | 3/3 | ≥ 0.5 |
+| c − a | +1.58 | 0.5 | 3/3 | ≥ 0.5 |
+
+Guards (all pass): BF1 d − a mean +2.46 (threshold ≥ −1.0); GuitarSet Tetrads drop of d vs a −0.11; SWD drop −0.76 (threshold ≤ 1.0). Validity flag: a(20261119) 46.601 vs S1 human 46.606, difference 0.005, **not raised**.
+
+The PASS conditions do not all hold (d − b and d − c fail in every seed). max(b, c) − a ≥ +0.5 and d fails a d-versus-b/c condition, so the verdict is **PARTIAL**.
+
+### Transfer rows (GuitarSet 60, SWD 10 dev; selection-exposed, guard inputs only)
+
+| Arm | GuitarSet Tetrads per seed | Mean | SWD Tetrads per seed | Mean |
+|---|---|---|---|---|
+| a | 23.18 / 23.90 / 23.35 | 23.48 | 43.41 / 43.01 / 41.53 | 42.65 |
+| b | 23.22 / 24.02 / 23.39 | 23.54 | 43.07 / 44.17 / 43.19 | 43.48 |
+| c | 23.22 / 24.06 / 23.51 | 23.60 | 42.92 / 43.83 / 42.79 | 43.18 |
+| d | 23.17 / 24.07 / 23.50 | 23.58 | 43.05 / 44.05 / 43.14 | 43.41 |
+
+### Student HMM λ (calibrated on Billboard train, Step 0 rule; train change target 33,645)
+
+| Seed | a | d |
+|---|---|---|
+| 20261119 | 1.993408203125 | 2.9755859375 |
+| 20261120 | 2.113037109375 | 3.000732421875 |
+| 20261121 | 2.21240234375 | 2.9755859375 |
+
+### Claims
+
+- **Allowed:** pseudo-labels from frozen F improve the student on exposed Billboard dev by about 1.6–2.0 Tetrads points, stable over 3 seeds (b − a +2.04, d − a +1.82, c − a +1.58, each in 3/3 seeds). The d − a gain is not explained by inference-time HMM smoothing of a (d − (a+HMM) +1.60, 3/3).
+- **Not allowed:** that the Viterbi/segment structure of the pseudo-labels causes the gain. Hard argmax labels (b) are slightly better than Viterbi labels (d) in all 3 seeds, and d beats matched smoothing (c) by less than +0.3 in every seed. No claim beyond exposed dev. The d+HMM numbers are not a gate result.
+- Locked outcome for PARTIAL: segmentation claim rejected at this scale; pseudo-labeling kept as a generic gain; PhatLavar decides on S2b.
+
+### Billboard test
+
+Per the locked rule (section 1, Gate, "Test (once)"), PARTIAL authorizes scoring Billboard `test` (111) exactly once: a, b, c, d, all seeds. That step must be designed and locked separately; it has **not been designed or run**. Neither verifier opened or scored test.
+
+Code on `main` versus the run tag: per the [experiment registry](../EXPERIMENTS.md), the S2a notebook runs at tag `exp/s2a-pseudo-labels-v1`, where S2a was a single module, and banks and results produced there validate only at that tag. The test-scoring step has to account for this.
+
+### NOT verified (from the two receipts)
+
+`result-verification.json`:
+
+- Training not re-run; selection replayed from recorded history only.
+- Bitwise CUDA reproduction (rescoring on CPU within tolerance 0.05 points).
+- Feature NPZ byte identity between Kaggle and local caches.
+- Full student λ bisection not re-run (recorded trace replayed, selected λ recounted on CPU).
+- Non-gating paired bootstrap intervals not recomputed.
+- Terminal-checkpoint metrics not rescored (terminal weights not exported).
+- Smoke subtree of the full export only manifest-checked.
+- Billboard test not opened or scored.
+
+`independent-verification.json`:
+
+- GPU training replay or re-training of any arm; initialization replay beyond equality of the initial state hash.
+- `references.json` against `full.tar.xz` (not opened by rule; checked parsed-identical between local cache and Kaggle snapshot).
+- Kaggle-side feature arrays (local features reproduced all predictions exactly).
+- `last.pt` / terminal metrics; bootstrap intervals; per-quality recall.
+- Monotonicity of change counts between trace points for σ/λ bisection.
+- Billboard test not opened or scored.

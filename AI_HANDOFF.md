@@ -2,9 +2,28 @@
 
 **Read this first when joining or resuming the project.** This is the maintained context entry point for Codex, Claude or another assistant. It routes readers to protocols and evidence; it does not replace them.
 
-Last updated: **11 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`). Refactor: notebooks pinned to tags `3208916`; shared modules (2a–2c) `1cc124a`; retirement and experiment packages (2d–2e) plus doc update (2f) `f19f4fb`. T1 frozen-teacher baseline: implementation `4e78cb2`, run outputs `8e7bf61`, verification `6c17fda`.
+Last updated: **12 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`). Refactor: notebooks pinned to tags `3208916`; shared modules (2a–2c) `1cc124a`; retirement and experiment packages (2d–2e) plus doc update (2f) `f19f4fb`. T1 frozen-teacher baseline: implementation `4e78cb2`, run outputs `8e7bf61`, verification `6c17fda`. S2a results: verifier `5887ca5`, verification `e2c34cb`, independent verification `4e9413d`.
 
 ## 1. Current state and next authorized action
+
+**S2a VERIFIED — PARTIAL on exposed Billboard dev (2026-12-12).** [Bilingual protocol and results](docs/student/S2A_INSTRUCTION.md#6-returned-results) ([Vietnamese](docs/student/S2A_INSTRUCTION-VIE.md)), [config](configs/student/s2a-pseudo-labels.json), [verifier receipt](reports/student/s2a-pseudo-labels/result-verification.json), [independent receipt](reports/student/s2a-pseudo-labels/independent-verification.json). Run `s2a-segment-structured-pseudo-labels-v1` (adaptation), executed on Kaggle (Tesla T4) at tag `exp/s2a-pseudo-labels-v1` (`3208916`). Commits: verifier `acr.experiments.s2a.verify` `5887ca5`, verification `e2c34cb`, independent verification `4e9413d`; both receipts report PARTIAL and agree on every check. Results ZIP sha256 `178d8258…5a85`, checkpoints ZIP `fa58b36b…389e` (local `runs/imports/`).
+
+- Billboard dev (110), 3 seeds, mean Tetrads: a 46.36, b 48.40, c 47.93, d 48.18, a+HMM 46.58, d+HMM 48.50 (report-only control row, not a gate result).
+- Gate: d − a +1.82 (3/3), d − (a+HMM) +1.60 (3/3) hold; d − b −0.22 (0/3) and d − c +0.25 (0/3) fail; b − a +2.04, c − a +1.58; guards pass (BF1 +2.46, GuitarSet drop −0.11, SWD drop −0.76); S1 replication flag not raised (0.005). Verdict **PARTIAL**.
+- Allowed claim: pseudo-labels from frozen F improve the student on exposed Billboard dev by about 1.6–2.0 Tetrads, stable over 3 seeds. Not allowed: that the Viterbi/segment structure of the labels causes the gain (hard argmax labels b are slightly better than d in all seeds); anything beyond dev.
+- Locked consequence: PARTIAL authorizes scoring Billboard test exactly once (a, b, c, d, all seeds) in a separate locked step that has **not been designed or run**. PhatLavar decides on S2b.
+- Teacher remains frozen B13 F + HMM (T1, λ 3.0344).
+- Per the [registry](docs/EXPERIMENTS.md), S2a banks and results validate only at tag `exp/s2a-pseudo-labels-v1`; the notebook is pinned to that tag.
+- NOT verified: GPU training replay, bitwise CUDA reproduction, Kaggle feature bytes, `references.json` against `full.tar.xz`, terminal checkpoints, bootstrap intervals, per-quality recall; Billboard test not opened by either verifier.
+
+**Next actions: both PROPOSED, awaiting PhatLavar.**
+
+- (a) protocol-designer designs the one-shot Billboard test scoring of S2a (a, b, c, d, all seeds; confirm rule as locked). The design must handle validating the S2a bank and run identity from code on `main`, given that S2a banks and results validate only at tag `exp/s2a-pseudo-labels-v1`.
+- (b) Draft the specialized-project report outline in `docs/report/` (directory does not exist yet).
+
+No S2b download, extra training, test scoring before (a) is locked, or re-run of T1 is authorized.
+
+### Previous state (11 December 2026, T1 verified)
 
 **T1 FROZEN-TEACHER BASELINE VERIFIED — KEEP-HMM (2026-12-11).** [Bilingual protocol and results](docs/teachers/T1_FROZEN_TEACHER_BASELINE.md) ([Vietnamese](docs/teachers/T1_FROZEN_TEACHER_BASELINE-VIE.md)), [config](configs/teachers/t01-frozen-teacher-baseline.json), [setup receipt](reports/teachers/t01-frozen-teacher-baseline/setup-verification.json), [result receipt](reports/teachers/t01-frozen-teacher-baseline/result-verification.json). Run `t01-frozen-teacher-baseline-v1`, an adaptation; zero training, CPU only, no Kaggle step. Commits: implementation `4e78cb2`, run outputs `8e7bf61`, verification receipt `6c17fda`. Protocol locked by PhatLavar with D1–D8 as recommended (handoff sha256 `abfddf12…`; the committed config repeats D1–D8).
 
@@ -15,7 +34,7 @@ Last updated: **11 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 - The Step 0 doc now carries a dated correction: arXiv 2512.22621 uses a fixed self-transition probability (β = 0.15), not count matching; count matching is this project's adaptation. Step 0 results unchanged.
 - NOT verified: GuitarSet/SWD numbers and λ/σ, λ-curve points and per-quality recall, independent BTC implementation, re-audit of the content-equivalent cache decision, process-level proof of no earlier test read, GPU replay. One frozen F, one seed.
 
-**Next actions: both PROPOSED, awaiting PhatLavar.**
+**Next actions recorded at that time (both PROPOSED; (a) since done: S2a ran on Kaggle, the verifier was written and S2a verified, see above; (b) still open).**
 
 - (a) Checkpoint H3: PhatLavar runs S2a on Kaggle. Upload the bank ZIP `runs/s2a-pseudo-labels-v1/kaggle-input/s2a-pseudo-bank-v1.zip` (sha256 `4f99a20e8559098cf7713edaffc70ac0b006abfac3e6163f7d9c99ece93281a2`) and run `notebooks/student/s02a_pseudo_labels.ipynb`, pinned to tag `exp/s2a-pseudo-labels-v1` ([steps](docs/student/S2A_INSTRUCTION.md#4-kaggle-steps-for-phatlavar-checkpoint-h3)). Then S2a verification; the S2a verifier (`acr.experiments.s2a.verify`) does not exist yet and must be written first.
 - (b) Draft the specialized-project report outline in `docs/report/` (directory does not exist yet).
@@ -87,7 +106,7 @@ The broader ACR/MSA plan discusses musical section timelines. Current implemente
 ## 3. Read order and conflicting context
 
 1. This file: current state, latest user decision and working conventions. Then the [experiment registry](docs/EXPERIMENTS.md) and the [structure guide](docs/architecture/PROJECT_STRUCTURE.md).
-   Latest experiment: [S2a pseudo-labels](docs/student/S2A_INSTRUCTION.md); previous: [Step 0 F + HMM control](docs/baselines/STEP0_F_HMM_CONTROL.md).
+   Latest experiment: [S2a pseudo-labels](docs/student/S2A_INSTRUCTION.md) (verified PARTIAL); previous: [T1 frozen-teacher baseline](docs/teachers/T1_FROZEN_TEACHER_BASELINE.md), [Step 0 F + HMM control](docs/baselines/STEP0_F_HMM_CONTROL.md).
 2. [S1 instructions](docs/student/S1_INSTRUCTION.md), [Vietnamese](docs/student/S1_INSTRUCTION-VIE.md), [fixed config](configs/student/s1-hard-transfer.json).
 3. [Student draft](docs/student/STUDENT_SUPERVISION_DRAFT.md): broader proposals, not all implemented.
 4. [Teacher report](docs/baselines/teacher-review/TEACHER_F_E_REPORT.md) and [dated research log](docs/baselines/BASELINE_RESEARCH_LOG.md).
@@ -197,6 +216,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-11 | PhatLavar asked that every lock attribution name "PhatLavar". S2a: config `locked.by` changed, banks, notebook pins and Kaggle ZIP regenerated (`70622bd`; new ZIP sha256 `4f99a20e…81a2`, labels byte-identical). Step 0: config changed, analysis re-run and re-verified (`bcf1504`; results and REFUTED gate unchanged). Docs updated. State unchanged: pending Kaggle run (checkpoint H3). |
 | 2026-12-11 | Refactor (maintenance approved by PhatLavar): notebooks pinned to tags (`3208916`); shared modules 2a–2c (`1cc124a`); closed code retired and experiment packages added in 2d–2e; 57 doc links repointed, structure guide, registry and notebook README updated in 2f (2d–2f pending commit). Golden checks passed. T1 protocol locked by PhatLavar; next: implement T1. S2a Kaggle run (H3) still open. |
 | 2026-12-11 | T1 frozen-teacher baseline (`t01-frozen-teacher-baseline-v1`) implemented (`4e78cb2`), run once on CPU (`8e7bf61`) and verified (`6c17fda`): **KEEP-HMM** on Billboard test (ΔBF1@0.2 +7.39 [5.82, 8.96], ΔTet +0.42; vs count-matched smoothing ΔBF1 +10.69). Project teacher: frozen F + HMM, λ 3.0344. Step 0 doc corrected (2512.22621 uses fixed β = 0.15). Next, both proposed awaiting PhatLavar: S2a Kaggle run (H3) then S2a verifier and verification; report outline in `docs/report/`. |
+| 2026-12-12 | S2a returned from Kaggle and verified: verifier `acr.experiments.s2a.verify` (`5887ca5`), receipt (`e2c34cb`), independent receipt (`4e9413d`). **PARTIAL** on exposed Billboard dev, 3 seeds: d − a +1.82, d − (a+HMM) +1.60 hold; d − b −0.22, d − c +0.25 fail; b − a +2.04. Pseudo-labels help; segment-structure claim not supported. Teacher remains F + HMM. Next, both proposed awaiting PhatLavar: design the one-shot S2a Billboard test scoring; report outline. |
 
 ## 10. Copyable onboarding prompt
 

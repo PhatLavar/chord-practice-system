@@ -1,6 +1,6 @@
 # S2a — Pseudo-label có cấu trúc đoạn trên Billboard train_hidden
 
-**Trạng thái 11/12/2026: đã implement, đã kiểm tra local, chờ chạy Kaggle.** Chưa chạy full S2a, chưa có kết quả S2a nào. Bước tiếp theo: PhatLavar chạy notebook trên Kaggle (checkpoint H3).
+**Trạng thái 12/12/2026: đã verify, PARTIAL** trên Billboard dev đã lộ (110), 3 seed ([mục 6](#6-kết-quả-trả-về)). Pseudo-label có ích; claim cấu trúc đoạn không được ủng hộ. Billboard `test` chưa chấm; bước chấm test một lần được luật đã khóa cho phép nhưng chưa thiết kế và chưa chạy. Trạng thái ngày 11/12/2026: đã implement, đã kiểm tra local, chờ chạy Kaggle.
 
 [English](S2A_INSTRUCTION.md). Run `s2a-segment-structured-pseudo-labels-v1`. Config [s2a-pseudo-labels.json](../../configs/student/s2a-pseudo-labels.json). Notebook [s02a_pseudo_labels.ipynb](../../notebooks/student/s02a_pseudo_labels.ipynb). Receipt [setup-verification.json](../../reports/student/s2a-pseudo-labels/setup-verification.json). Commit implement `e6a16d3`; đổi người khóa thành PhatLavar và sinh lại pin của bank trong `70622bd` (base revision trong receipt hiện tại: `9b62336`).
 
@@ -138,6 +138,111 @@ Mới: `src/acr/data/pseudo.py` (đọc feature hidden, không đọc nhãn), `s
 - Chưa viết verifier kết quả S2 (tương tự `tools/verify_student.py`).
 - Tài liệu: chưa chạy skill `novelty-check`, `ablation-planner` và `research-lit`; không chứng nhận novelty.
 
+Cập nhật 12/12/2026: lượt chạy Kaggle đã trả về và được verify (mục 6). Train CUDA full, ZIP `export()` và dải λ của student trên Billboard train full (cả 6 student `matched`) nay đã được các receipt ở mục 6 bao phủ; verifier kết quả S2a nay đã có (`acr.experiments.s2a.verify`, `5887ca5`). Replay GPU vẫn chưa kiểm chứng. Chấm Billboard `test` vẫn chưa implement. Mục tài liệu không đổi.
+
 ## 6. Kết quả trả về
 
-**Đang chờ.** Chưa nhận hay verify lượt chạy Kaggle nào. Mục này sẽ được bổ sung sau khi verify các ZIP trả về; không sửa protocol đã khóa ở trên.
+**Trạng thái 12/12/2026: đã nhận và đã verify. Verdict theo gate đã khóa: PARTIAL** trên Billboard dev đã lộ (110 bài), 3 seed. Đây là kết quả development, không phải kết quả test. Protocol đã khóa ở mục 1 không đổi.
+
+Receipt (cả hai đều ra PARTIAL và khớp nhau ở mọi kiểm tra):
+
+- [result-verification.json](../../reports/student/s2a-pseudo-labels/result-verification.json): verifier S2a `acr.experiments.s2a.verify` (implement trong `5887ca5`, LF sha256 của verifier `29ac4720…a17c`) chạy trên các ZIP thật; status `passed`; commit trong `e2c34cb`.
+- [independent-verification.json](../../reports/student/s2a-pseudo-labels/independent-verification.json): result-verifier độc lập, không đọc receipt thứ nhất, code verifier hay handoff của implementer trước khi viết; status `verified`; commit trong `4e9413d`. Chỉ receipt này sinh lại toàn bộ 146 chuỗi pseudo-label b/c/d từ F frozen (348.902 frame, 0 lệch; σ calibrate lại ra 4.1489) và chạy lại toàn bộ calibrate λ của student trên 367 bài Billboard train (cùng 6 giá trị λ).
+
+ZIP trả về (local `runs/imports/`, không đưa vào Git):
+
+| File | sha256 | Byte |
+|---|---|---|
+| `s2a-pseudo-labels-results.zip` | `178d8258b8f07a0d34c7db6a8de941a53e9be3b9d28649ffdd613550b85d5a85` | 156.879.408 |
+| `s2a-pseudo-labels-results-checkpoints.zip` | `fa58b36b3b23a617244bdd77125b7f318e80126c95a414ce9940d96dc306389e` | 17.918.679 |
+
+Toàn vẹn và identity: 10.938/10.938 mục manifest khớp; không thiếu, không thừa; 12 checkpoint `best.pt` khớp record. 30 stage hoàn tất, không phải smoke (12 profile, 12 train, 6 HMM; Tesla T4). Revision `3208916` (tag `exp/s2a-pseudo-labels-v1`), 99 file nguồn khớp tag; config LF `254fed56…9892`; metadata bank `221b4a51…a6ad`. Mỗi seed: cùng khởi tạo và cùng luồng human giữa a–d, cùng cửa sổ pseudo giữa b–d; luật selection đúng ở cả 12 run. F replay trên dev 49.80085, lệch 0.0 (validity đạt). Chấm lại trên CPU 42 endpoint (12 checkpoint trên Billboard 110, GuitarSet 60, SWD 10, cộng a+HMM và d+HMM mỗi seed): lệch tuyệt đối tối đa 1.4e-14 điểm. Bảo vệ test: không có bài test trong archive hay cache local đã dùng; test không được chấm. Byte NPZ feature giữa Kaggle và local khác nhau (cùng recipe); chấm lại khớp cho thấy không ảnh hưởng số liệu.
+
+### Billboard dev, checkpoint được chọn (chấm lại, điểm phần trăm)
+
+Tetrads theo seed:
+
+| Seed | a | b | c | d | a+HMM | d+HMM |
+|---|---|---|---|---|---|---|
+| 20261119 | 46.60 | 48.57 | 48.15 | 48.35 | 46.84 | 48.61 |
+| 20261120 | 46.57 | 48.75 | 48.31 | 48.55 | 46.88 | 49.01 |
+| 20261121 | 45.90 | 47.87 | 47.35 | 47.64 | 46.01 | 47.88 |
+
+Trung bình 3 seed (tính từ endpoint chấm lại theo seed trong `result-verification.json`; BF1 = boundary F1 ±0.2 s):
+
+| Arm | Root | MajMin | Triads | Tetrads | BF1 |
+|---|---|---|---|---|---|
+| a | 66.40 | 63.81 | 57.78 | 46.36 | 38.92 |
+| b | 69.20 | 67.24 | 60.89 | 48.40 | 41.54 |
+| c | 68.34 | 66.46 | 60.18 | 47.93 | 41.16 |
+| d | 68.78 | 66.87 | 60.56 | 48.18 | 41.39 |
+| a+HMM | 66.53 | 64.14 | 58.08 | 46.58 | 47.62 |
+| d+HMM | 69.01 | 67.36 | 61.00 | 48.50 | 50.36 |
+
+d+HMM là dòng đối chứng để báo cáo; không thuộc điều kiện gate nào.
+
+### Gate (áp dụng cơ học luật đã khóa)
+
+| Contrast | Δ trung bình | Ngưỡng | Số seed đạt | Kết quả |
+|---|---|---|---|---|
+| d − a | +1.82 | 0.5 | 3/3 | đạt |
+| d − (a+HMM) | +1.60 | 0.3 | 3/3 | đạt |
+| d − b | −0.22 | 0.3 | 0/3 | không đạt |
+| d − c | +0.25 | 0.3 | 0/3 | không đạt |
+| b − a | +2.04 | 0.5 | 3/3 | ≥ 0.5 |
+| c − a | +1.58 | 0.5 | 3/3 | ≥ 0.5 |
+
+Guard (đều đạt): BF1 d − a trung bình +2.46 (ngưỡng ≥ −1.0); mức giảm Tetrads GuitarSet của d so với a −0.11; mức giảm SWD −0.76 (ngưỡng ≤ 1.0). Cờ validity: a(20261119) 46.601 so với S1 human 46.606, lệch 0.005, **không bật**.
+
+Các điều kiện PASS không đạt hết (d − b và d − c không đạt ở mọi seed). max(b, c) − a ≥ +0.5 và d không đạt một điều kiện d-so-với-b/c, nên verdict là **PARTIAL**.
+
+### Dòng transfer (GuitarSet 60, SWD 10 dev; đã lộ qua selection, chỉ là đầu vào guard)
+
+| Arm | Tetrads GuitarSet theo seed | TB | Tetrads SWD theo seed | TB |
+|---|---|---|---|---|
+| a | 23.18 / 23.90 / 23.35 | 23.48 | 43.41 / 43.01 / 41.53 | 42.65 |
+| b | 23.22 / 24.02 / 23.39 | 23.54 | 43.07 / 44.17 / 43.19 | 43.48 |
+| c | 23.22 / 24.06 / 23.51 | 23.60 | 42.92 / 43.83 / 42.79 | 43.18 |
+| d | 23.17 / 24.07 / 23.50 | 23.58 | 43.05 / 44.05 / 43.14 | 43.41 |
+
+### λ HMM của student (calibrate trên Billboard train theo luật Step 0; target số lần đổi trên train 33.645)
+
+| Seed | a | d |
+|---|---|---|
+| 20261119 | 1.993408203125 | 2.9755859375 |
+| 20261120 | 2.113037109375 | 3.000732421875 |
+| 20261121 | 2.21240234375 | 2.9755859375 |
+
+### Kết luận được phép
+
+- **Được phép:** pseudo-label từ F frozen cải thiện student trên Billboard dev đã lộ khoảng 1.6–2.0 điểm Tetrads, ổn định qua 3 seed (b − a +2.04, d − a +1.82, c − a +1.58, mỗi cái 3/3 seed). Gain d − a không giải thích được bằng làm mượt HMM lúc inference cho a (d − (a+HMM) +1.60, 3/3).
+- **Không được phép:** nói cấu trúc Viterbi/đoạn của pseudo-label gây ra gain. Nhãn argmax hard (b) tốt hơn nhẹ so với nhãn Viterbi (d) ở cả 3 seed, và d hơn bản làm mượt cùng số lần đổi (c) dưới +0.3 ở mọi seed. Không có kết luận ngoài dev đã lộ. Số của d+HMM không phải kết quả gate.
+- Kết cục đã khóa cho PARTIAL: bác bỏ claim phân đoạn ở quy mô này; giữ pseudo-labeling như một gain chung; PhatLavar quyết định về S2b.
+
+### Billboard test
+
+Theo luật đã khóa (mục 1, Gate, "Test (once)"), PARTIAL cho phép chấm Billboard `test` (111) đúng một lần: a, b, c, d, mọi seed. Bước này phải được thiết kế và khóa riêng; **chưa được thiết kế và chưa chạy**. Cả hai verifier đều không mở hay chấm test.
+
+Code trên `main` so với tag của run: theo [registry thí nghiệm](../EXPERIMENTS.md), notebook S2a chạy ở tag `exp/s2a-pseudo-labels-v1`, nơi S2a còn là một module duy nhất, và bank cùng kết quả sinh ra ở đó chỉ validate được tại tag đó. Bước chấm test phải tính đến điểm này.
+
+### Chưa kiểm chứng (theo hai receipt)
+
+`result-verification.json`:
+
+- Không train lại; selection chỉ được replay từ history đã ghi.
+- Tái lập CUDA từng bit (chấm lại trên CPU trong dung sai 0.05 điểm).
+- Byte NPZ feature giống nhau giữa cache Kaggle và local.
+- Không chạy lại toàn bộ bisection λ của student (replay trace đã ghi, đếm lại λ được chọn trên CPU).
+- Không tính lại khoảng bootstrap ghép cặp (không thuộc gate).
+- Không chấm lại metric checkpoint cuối (không export weight cuối).
+- Cây smoke trong export full chỉ được kiểm manifest.
+- Billboard test không được mở hay chấm.
+
+`independent-verification.json`:
+
+- Replay train GPU hoặc train lại bất kỳ arm nào; replay khởi tạo ngoài việc so hash trạng thái ban đầu.
+- `references.json` so với `full.tar.xz` (không mở theo luật; đã kiểm parse giống hệt giữa cache local và snapshot Kaggle).
+- Mảng feature phía Kaggle (feature local tái lập đúng mọi dự đoán).
+- `last.pt` / metric cuối; khoảng bootstrap; recall theo quality.
+- Tính đơn điệu của số lần đổi giữa các điểm trace khi bisection σ/λ.
+- Billboard test không được mở hay chấm.
