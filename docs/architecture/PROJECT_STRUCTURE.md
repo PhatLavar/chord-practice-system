@@ -111,7 +111,8 @@ notebooks/{p0,p1,p2/...,baselines,student}/
 docs/
   EXPERIMENTS.md         # Registry: id, status, config, notebook, doc, report, tag, revision
   architecture/          # This guide
-  evaluation/, p0/, p1/, p2/, baselines/, student/
+  evaluation/, p0/, p1/, p2/, baselines/, student/, teachers/
+  report/                # Specialized-project report outline (English + -VIE.md); outline only, no results of its own
 reports/                 # Versioned machine evidence, grouped by experiment
   refactor/phase2-abc/, refactor/phase2-de/   # Refactor receipts
 data/{raw,processed}/    # Local sources/caches, ignored by Git

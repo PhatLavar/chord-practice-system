@@ -2,9 +2,15 @@
 
 **Read this first when joining or resuming the project.** This is the maintained context entry point for Codex, Claude or another assistant. It routes readers to protocols and evidence; it does not replace them.
 
-Last updated: **13 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`). Refactor: notebooks pinned to tags `3208916`; shared modules (2a–2c) `1cc124a`; retirement and experiment packages (2d–2e) plus doc update (2f) `f19f4fb`. T1 frozen-teacher baseline: implementation `4e78cb2`, run outputs `8e7bf61`, verification `6c17fda`. S2a results: verifier `5887ca5`, verification `e2c34cb`, independent verification `4e9413d`. S2a one-shot test: implementation `aaaa6ea`, run outputs `6647e0d`, verification `66740e7`.
+Last updated: **13 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`). Refactor: notebooks pinned to tags `3208916`; shared modules (2a–2c) `1cc124a`; retirement and experiment packages (2d–2e) plus doc update (2f) `f19f4fb`. T1 frozen-teacher baseline: implementation `4e78cb2`, run outputs `8e7bf61`, verification `6c17fda`. S2a results: verifier `5887ca5`, verification `e2c34cb`, independent verification `4e9413d`. S2a one-shot test: implementation `aaaa6ea`, run outputs `6647e0d`, verification `66740e7`. Report outline: `docs/report/` (13 December 2026, docs only, uncommitted at writing).
 
 ## 1. Current state and next authorized action
+
+**REPORT OUTLINE CREATED (2026-12-13, docs only).** PhatLavar decided to write the specialized-project report (đồ án chuyên ngành): idea + small feasibility experiment + results + plans for the graduation thesis. Outline: [REPORT_OUTLINE.md](docs/report/REPORT_OUTLINE.md) ([Vietnamese, complete](docs/report/REPORT_OUTLINE-VIE.md)). Seven chapters plus a reproducibility appendix and a "claim → source file → commit" table. It adds no new result: every result statement is copied from the verified Step 0, T1 and S2a documents and receipts with a link; items not recorded before are labelled "proposed in this outline" (CRF/semi-CRF, deployment plan, more corpora/seeds); the student-versus-teacher Tetrads numbers are placed side by side and labelled NOT verified as a comparison. No code, config, notebook, test or report changed.
+
+**Next step: PhatLavar's, by hand.** Write the report prose (probably in Vietnamese, from the VIE outline), choose the figures (λ curve, timelines 0010/1182, optional per-seed plot) and collect the references marked TODO. S2b planning remains PhatLavar's decision and is not authorized. No S2b download, extra training, further test scoring or re-run of `acr.experiments.s2a.heldout` or T1 is authorized.
+
+### Previous state (13 December 2026, S2a one-shot test verified)
 
 **S2a ONE-SHOT BILLBOARD TEST VERIFIED — CONFIRMED (b − a) (2026-12-13).** [Bilingual results, section 7](docs/student/S2A_INSTRUCTION.md#7-billboard-test-one-shot-13-december-2026) ([Vietnamese](docs/student/S2A_INSTRUCTION-VIE.md#7-billboard-test-một-lần-13122026)), [config](configs/student/s2a-test-scoring.json), [ledger](reports/student/s2a-pseudo-labels/test/test-ledger.json), [setup receipt](reports/student/s2a-pseudo-labels/test/setup-verification.json), [result receipt](reports/student/s2a-pseudo-labels/test/result-verification.json). Run `s2a-billboard-test-once-v1`, a held-out evaluation of the locked S2a adaptation (no training, CPU only), code `acr.experiments.s2a.heldout` on `main`. Protocol LOCKED by PhatLavar on 2026-12-12 with D1–D6 as recommended (handoff sha256 `8f9eb0d1…9f27`, pinned in the config): primary contrast b − a; CONFIRMED needs mean ≥ +0.3 and ≥ 2 of 3 seeds ≥ +0.3; Sevenths report-only; T1 test cache reused with hashes checked; main session runs once after PhatLavar's go; code on `main` with pins and a dev validity check. Commits: implementation `aaaa6ea`, run outputs `6647e0d`, verification `66740e7`.
 
@@ -15,7 +21,7 @@ Last updated: **13 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 - Teacher remains frozen B13 F + HMM (T1, λ 3.0344).
 - NOT verified: GPU/CUDA replay; training and bank replay (earlier receipts); `references.json` against raw `full.lab`; the audit-hook access record (the run's own); V not re-run by the verifier; BTC architecture reused.
 
-**Next actions: PROPOSED, awaiting PhatLavar.**
+**Next actions recorded at that time (both PROPOSED; (a) since done: outline created in `docs/report/`, see above; (b) still open).**
 
 - (a) Draft the specialized-project report outline in `docs/report/` (directory does not exist yet), following the evidence chain Step 0 → T1 → S2a dev → S2a test.
 - (b) S2b planning is PhatLavar's decision; it is not authorized.
@@ -124,7 +130,8 @@ The broader ACR/MSA plan discusses musical section timelines. Current implemente
 ## 3. Read order and conflicting context
 
 1. This file: current state, latest user decision and working conventions. Then the [experiment registry](docs/EXPERIMENTS.md) and the [structure guide](docs/architecture/PROJECT_STRUCTURE.md).
-   Latest experiment: [S2a pseudo-labels](docs/student/S2A_INSTRUCTION.md) (verified PARTIAL); previous: [T1 frozen-teacher baseline](docs/teachers/T1_FROZEN_TEACHER_BASELINE.md), [Step 0 F + HMM control](docs/baselines/STEP0_F_HMM_CONTROL.md).
+   Report outline: [REPORT_OUTLINE.md](docs/report/REPORT_OUTLINE.md) ([Vietnamese](docs/report/REPORT_OUTLINE-VIE.md)).
+   Latest experiment: [S2a pseudo-labels](docs/student/S2A_INSTRUCTION.md) (verified PARTIAL on dev, CONFIRMED on the one-shot test); previous: [T1 frozen-teacher baseline](docs/teachers/T1_FROZEN_TEACHER_BASELINE.md), [Step 0 F + HMM control](docs/baselines/STEP0_F_HMM_CONTROL.md).
 2. [S1 instructions](docs/student/S1_INSTRUCTION.md), [Vietnamese](docs/student/S1_INSTRUCTION-VIE.md), [fixed config](configs/student/s1-hard-transfer.json).
 3. [Student draft](docs/student/STUDENT_SUPERVISION_DRAFT.md): broader proposals, not all implemented.
 4. [Teacher report](docs/baselines/teacher-review/TEACHER_F_E_REPORT.md) and [dated research log](docs/baselines/BASELINE_RESEARCH_LOG.md).
@@ -236,6 +243,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-11 | T1 frozen-teacher baseline (`t01-frozen-teacher-baseline-v1`) implemented (`4e78cb2`), run once on CPU (`8e7bf61`) and verified (`6c17fda`): **KEEP-HMM** on Billboard test (ΔBF1@0.2 +7.39 [5.82, 8.96], ΔTet +0.42; vs count-matched smoothing ΔBF1 +10.69). Project teacher: frozen F + HMM, λ 3.0344. Step 0 doc corrected (2512.22621 uses fixed β = 0.15). Next, both proposed awaiting PhatLavar: S2a Kaggle run (H3) then S2a verifier and verification; report outline in `docs/report/`. |
 | 2026-12-12 | S2a returned from Kaggle and verified: verifier `acr.experiments.s2a.verify` (`5887ca5`), receipt (`e2c34cb`), independent receipt (`4e9413d`). **PARTIAL** on exposed Billboard dev, 3 seeds: d − a +1.82, d − (a+HMM) +1.60 hold; d − b −0.22, d − c +0.25 fail; b − a +2.04. Pseudo-labels help; segment-structure claim not supported. Teacher remains F + HMM. Next, both proposed awaiting PhatLavar: design the one-shot S2a Billboard test scoring; report outline. |
 | 2026-12-13 | S2a one-shot Billboard test (`s2a-billboard-test-once-v1`), locked by PhatLavar 2026-12-12 (D1–D6), implemented (`aaaa6ea`), run once on CPU (`6647e0d`) and verified (`66740e7`): **CONFIRMED**, b − a +1.63 Tetrads (3/3 seeds, CIs above 0); c − a, d − a, d − (a+HMM) replicate; d − b −0.31 and d − c +0.20 fail the margin, segment-structure claim stays rejected. Teacher remains F + HMM. Next, proposed awaiting PhatLavar: report outline in `docs/report/`; S2b is PhatLavar's decision, not authorized. |
+| 2026-12-13 | PhatLavar decided to write the specialized-project report (idea + feasibility experiment + results + thesis plans). Created `docs/report/REPORT_OUTLINE.md` and complete Vietnamese `REPORT_OUTLINE-VIE.md` (7 chapters, reproducibility appendix, claim → source → commit table); no new result, unrecorded plan items labelled "proposed in this outline". `docs/report/` added to PROJECT_STRUCTURE. Next: PhatLavar writes the prose and chooses figures; S2b not authorized. |
 
 ## 10. Copyable onboarding prompt
 
