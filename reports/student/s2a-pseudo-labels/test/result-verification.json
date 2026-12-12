@@ -1,0 +1,670 @@
+{
+  "protocol": "s2a-billboard-test-once-v1",
+  "stage": "03-result-verifier (independent)",
+  "date": "2026-12-13",
+  "status": "verified",
+  "outcome": "CONFIRMED",
+  "outcome_matches_run": true,
+  "repository": {
+    "head": "6647e0d4021045c3175cd984fa5d22724bf34d96",
+    "origin_main": "6647e0d4021045c3175cd984fa5d22724bf34d96",
+    "clean": true,
+    "run_code_revision": "aaaa6eac1c052718c76d43815a46159ac6eeff0f",
+    "src_and_configs_changed_since_aaaa6ea": false
+  },
+  "inputs": {
+    "protocol_note": {
+      "path": ".claude/handoff/01-protocol-designer.md",
+      "sha256": "8f9eb0d180abafdc2e4b7487a99345eb54a0e52b691598a0cac40ce3b3e29f27",
+      "matches_config_pin": true,
+      "locked_by": "PhatLavar",
+      "locked_on": "2026-12-12",
+      "note": "gitignored handoff; identity only via the config pin"
+    },
+    "config": {
+      "path": "configs/student/s2a-test-scoring.json",
+      "sha256_lf": "3c402f8fe278db8e671fd49393494c69e508af467f3e9c5a2ff15ca52dbf4ab5",
+      "equals_ledger_and_run_json": true,
+      "committed_in": "aaaa6ea"
+    },
+    "s2a_config": {
+      "path": "configs/student/s2a-pseudo-labels.json",
+      "sha256_lf": "254fed5625e1d37648c6b12d92daab8ab072381dd45ba681bb88848cf6b89892",
+      "matches_pin": true,
+      "archived_copy_in_results_zip_matches": true
+    },
+    "results_zip": {
+      "sha256": "178d8258b8f07a0d34c7db6a8de941a53e9be3b9d28649ffdd613550b85d5a85",
+      "matches": true,
+      "crc_ok": true
+    },
+    "checkpoints_zip": {
+      "sha256": "fa58b36b3b23a617244bdd77125b7f318e80126c95a414ce9940d96dc306389e",
+      "matches": true,
+      "crc_ok": true
+    },
+    "result_verification_sha256_lf": "0ec5eb5931227ff15fd2e975892bfe2c2014691c7b7983f9ea0ff5b461d6f00c",
+    "independent_verification_sha256_lf": "367e3f703522d3ede6b18688632581b783d8e4963c6c3fefb697560ff339481f",
+    "billboard_split_sha256_lf": "b5015fb99982eb7fef3705faa5328c6dd49347fdcc31704fae13b71d8f36e0f0",
+    "t1_summary_sha256_lf": "3dea065f4705b349afde761f8722123aeb6168f1616c0ee569c37fb72a9f6455",
+    "test_cache": {
+      "path": "data/processed/t01-billboard-test-nnls1",
+      "pinned_files": 113,
+      "mismatches": 0,
+      "metadata_sha256": "c07f4b0e30197dc6d8b8734b733aff84f4b5e6c44dd366ce08724892ff6529d4",
+      "metadata_matches": true
+    },
+    "run_outputs_artifact_sha256_match_run_json": true
+  },
+  "checks": {
+    "test_protection_and_order": {
+      "passed": true,
+      "run_started_utc_approx": "2026-12-12T16:09:23Z (run.json mtime 17:04:29Z minus 3306.6 s)",
+      "aaaa6ea_commit_utc": "2026-12-12T16:08:07Z",
+      "dry_run_setup_receipt_mtime_utc": "2026-12-12T16:05:57Z",
+      "ledger_opened_at_utc": "2026-12-12T16:32:49.936Z",
+      "pre_ledger_elapsed_seconds_approx": 1406,
+      "budget_cap_seconds": 7200,
+      "validity_recorded_in_ledger": true,
+      "validity_passed": true,
+      "validity_dev_verdict": "PARTIAL",
+      "validity_rows_vs_receipt_max_abs_points": 1.4210854715202004e-14,
+      "log_order": "18 dev lines, Validity True PARTIAL, then 18 test lines, complete exit=0",
+      "access_record": {
+        "hash_before_ledger": 114,
+        "read_before_ledger": 0,
+        "after_ledger": 112,
+        "refused": []
+      },
+      "dirty": false,
+      "source_sha256_lf_70_files_match_aaaa6ea": true,
+      "no_unhashed_src_py_files": true,
+      "test_ids": {
+        "count": 111,
+        "equal_split_test_representatives": true,
+        "equal_ledger": true,
+        "equal_cache_npz": true,
+        "equal_references_json": true,
+        "train_hidden_overlap": 0
+      },
+      "second_run_refused": "preflight raises TestAlreadyOpened (called in-process, no side effects)",
+      "full_tar_xz_access": "not opened per the run's audit-hook record (refused=[]); the hook itself not independently replayed"
+    },
+    "pins": {
+      "passed": true,
+      "checkpoints": "12/12 best.pt bytes == run.json artifact_sha256; state_sha256 == receipt selected_state_sha256 == metrics.json == ledger; update == receipt selected_update",
+      "student_lambda": "6/6 equal config == receipt (status matched) == hmm/metrics.json == ledger; hmm selected_state_sha256 == checkpoint state",
+      "normalization": {
+        "mean": 0.4142470895443604,
+        "std": 0.7744170711982774,
+        "fit_partition": "train",
+        "train_ids": 278,
+        "equals_config": true
+      },
+      "frozen_parameters_sha256": {
+        "value": "92dabbf8e0c849dbb87524dd9941af43bd968dea895510853be66b2f4d8df7d5",
+        "recomputed_from_ledger_parameters": true,
+        "ledger_equals_run_json": true
+      }
+    },
+    "rescoring": {
+      "passed": true,
+      "method": "own script: own 108-frame windowing, own stay-preferring Viterbi on float64 log-softmax with recorded lambda, own BTC-id->label map, own X-filled reference/estimate timelines with adjacent-label merging, mir_eval.chord comparisons and mir_eval.util.match_events directly; only the BTCFrame architecture class reused; references from the T1 cache references.json",
+      "systems_rescored": 18,
+      "songs": 111,
+      "tolerance_points": 0.05,
+      "max_abs_difference_points_pooled": {
+        "root": 2.842170943040401e-14,
+        "majmin": 4.263256414560601e-14,
+        "triads": 2.842170943040401e-14,
+        "tetrads": 4.263256414560601e-14,
+        "sevenths": 6.394884621840902e-14,
+        "boundary_f1": 7.105427357601002e-15,
+        "boundary_f1_0.1": 3.552713678800501e-15,
+        "boundary_f1_0.2": 7.105427357601002e-15,
+        "boundary_f1_0.5": 1.4210854715202004e-14,
+        "over": 7.105427357601002e-14,
+        "under": 5.684341886080802e-14,
+        "seg": 4.263256414560601e-14,
+        "changes_per_song": 0.0
+      },
+      "max_abs_difference_points_per_song": {
+        "tetrads": 2.842170943040401e-14,
+        "sevenths": 4.263256414560601e-14
+      },
+      "bootstrap_max_abs_difference_points": 1.6209256159527285e-14
+    }
+  },
+  "scores_billboard_test": {
+    "a": {
+      "per_seed": {
+        "20261119": {
+          "root": 65.03229822881224,
+          "majmin": 62.140155060487274,
+          "triads": 57.07626391399304,
+          "tetrads": 44.592959125590745,
+          "sevenths": 49.61677578618066,
+          "boundary_f1_0.1": 26.39178844815588,
+          "boundary_f1_0.2": 40.69241475295755,
+          "boundary_f1_0.5": 53.833217350962656,
+          "over": 72.46437273703178,
+          "under": 82.61783266750906,
+          "seg": 72.46437273703178,
+          "changes_per_song": 203.0810810810811
+        },
+        "20261120": {
+          "root": 65.55829176566252,
+          "majmin": 62.97272689325014,
+          "triads": 57.840988263455536,
+          "tetrads": 45.48138233404356,
+          "sevenths": 50.605288233019955,
+          "boundary_f1_0.1": 26.43075954078273,
+          "boundary_f1_0.2": 39.80073864124367,
+          "boundary_f1_0.5": 53.3596724784563,
+          "over": 72.04040249119697,
+          "under": 83.0721065499432,
+          "seg": 72.04040249119697,
+          "changes_per_song": 207.05405405405406
+        },
+        "20261121": {
+          "root": 65.29886241357224,
+          "majmin": 62.121997981525844,
+          "triads": 57.05958648166766,
+          "tetrads": 44.777040174435044,
+          "sevenths": 49.82159529818634,
+          "boundary_f1_0.1": 26.402830107279474,
+          "boundary_f1_0.2": 40.05867295579395,
+          "boundary_f1_0.5": 53.83531306623716,
+          "over": 72.33110620921366,
+          "under": 83.00386467137004,
+          "seg": 72.33110620921366,
+          "changes_per_song": 205.61261261261262
+        }
+      },
+      "mean": {
+        "root": 65.29648413601566,
+        "majmin": 62.41162664508775,
+        "triads": 57.32561288637208,
+        "tetrads": 44.95046054468978,
+        "sevenths": 50.01455310579565,
+        "boundary_f1_0.1": 26.408459365406028,
+        "boundary_f1_0.2": 40.18394211666506,
+        "boundary_f1_0.5": 53.67606763188538,
+        "over": 72.27862714581414,
+        "under": 82.89793462960743,
+        "seg": 72.27862714581414,
+        "changes_per_song": 205.24924924924926
+      }
+    },
+    "b": {
+      "per_seed": {
+        "20261119": {
+          "root": 68.40275535510197,
+          "majmin": 65.06814531252064,
+          "triads": 59.76564800387794,
+          "tetrads": 46.543263585612316,
+          "sevenths": 51.78680040453225,
+          "boundary_f1_0.1": 28.042605203422386,
+          "boundary_f1_0.2": 42.8089168267272,
+          "boundary_f1_0.5": 55.928060066352366,
+          "over": 73.03709407196975,
+          "under": 84.21860317077142,
+          "seg": 73.03709407196975,
+          "changes_per_song": 201.94594594594594
+        },
+        "20261120": {
+          "root": 68.97198163851043,
+          "majmin": 65.83719288205639,
+          "triads": 60.472024774236985,
+          "tetrads": 47.01296352126441,
+          "sevenths": 52.30941645986955,
+          "boundary_f1_0.1": 28.367596529031506,
+          "boundary_f1_0.2": 43.14833148913866,
+          "boundary_f1_0.5": 56.45565197134704,
+          "over": 72.81357540143624,
+          "under": 84.68205498790378,
+          "seg": 72.81357540143624,
+          "changes_per_song": 201.76576576576576
+        },
+        "20261121": {
+          "root": 67.78464398940356,
+          "majmin": 64.51181158309639,
+          "triads": 59.25465071502397,
+          "tetrads": 46.17905177258372,
+          "sevenths": 51.38155670193734,
+          "boundary_f1_0.1": 28.02636952336503,
+          "boundary_f1_0.2": 42.844641502829475,
+          "boundary_f1_0.5": 56.19275421503996,
+          "over": 73.18110126534373,
+          "under": 84.33659751684125,
+          "seg": 73.18110126534373,
+          "changes_per_song": 201.22522522522522
+        }
+      },
+      "mean": {
+        "root": 68.386460327672,
+        "majmin": 65.13904992589114,
+        "triads": 59.83077449771296,
+        "tetrads": 46.578426293153484,
+        "sevenths": 51.82592452211305,
+        "boundary_f1_0.1": 28.14552375193964,
+        "boundary_f1_0.2": 42.93396327289844,
+        "boundary_f1_0.5": 56.19215541757979,
+        "over": 73.0105902462499,
+        "under": 84.41241855850548,
+        "seg": 73.0105902462499,
+        "changes_per_song": 201.64564564564566
+      }
+    },
+    "c": {
+      "per_seed": {
+        "20261119": {
+          "root": 67.46394075453159,
+          "majmin": 64.17940529073074,
+          "triads": 58.94933269238199,
+          "tetrads": 45.98203414068543,
+          "sevenths": 51.16234317900672,
+          "boundary_f1_0.1": 27.54086494963508,
+          "boundary_f1_0.2": 42.36081790216539,
+          "boundary_f1_0.5": 56.08299656191568,
+          "over": 74.05062686478244,
+          "under": 82.74927265222172,
+          "seg": 74.05062686478244,
+          "changes_per_song": 191.0990990990991
+        },
+        "20261120": {
+          "root": 68.25018322066403,
+          "majmin": 65.16969115142034,
+          "triads": 59.85891872543899,
+          "tetrads": 46.61061022291255,
+          "sevenths": 51.86173427455124,
+          "boundary_f1_0.1": 27.90963855421687,
+          "boundary_f1_0.2": 42.75903614457831,
+          "boundary_f1_0.5": 56.596385542168676,
+          "over": 73.84790078403935,
+          "under": 83.21465550079793,
+          "seg": 73.84790078403935,
+          "changes_per_song": 191.47747747747746
+        },
+        "20261121": {
+          "root": 66.88034562836219,
+          "majmin": 63.643697346620684,
+          "triads": 58.457280363753505,
+          "tetrads": 45.6086112855673,
+          "sevenths": 50.74685072371463,
+          "boundary_f1_0.1": 27.52965383684338,
+          "boundary_f1_0.2": 42.332365044783344,
+          "boundary_f1_0.5": 56.45727426773178,
+          "over": 74.19487410143618,
+          "under": 82.90820613162968,
+          "seg": 74.19487410143618,
+          "changes_per_song": 190.1081081081081
+        }
+      },
+      "mean": {
+        "root": 67.5314898678526,
+        "majmin": 64.33093126292393,
+        "triads": 59.08851059385816,
+        "tetrads": 46.06708521638842,
+        "sevenths": 51.25697605909087,
+        "boundary_f1_0.1": 27.660052446898444,
+        "boundary_f1_0.2": 42.484073030509016,
+        "boundary_f1_0.5": 56.37888545727205,
+        "over": 74.03113391675267,
+        "under": 82.95737809488311,
+        "seg": 74.03113391675267,
+        "changes_per_song": 190.89489489489492
+      }
+    },
+    "d": {
+      "per_seed": {
+        "20261119": {
+          "root": 67.90510184513457,
+          "majmin": 64.56809766069381,
+          "triads": 59.30634995871762,
+          "tetrads": 46.212675703964635,
+          "sevenths": 51.418968685736786,
+          "boundary_f1_0.1": 27.780747075241997,
+          "boundary_f1_0.2": 42.63911158619871,
+          "boundary_f1_0.5": 56.07221331432983,
+          "over": 73.62463161266236,
+          "under": 83.42173373597599,
+          "seg": 73.62463161266236,
+          "changes_per_song": 195.78378378378378
+        },
+        "20261120": {
+          "root": 68.58942819090203,
+          "majmin": 65.42840617365776,
+          "triads": 60.09655068617942,
+          "tetrads": 46.75060845744575,
+          "sevenths": 52.01750462820128,
+          "boundary_f1_0.1": 28.243821292775664,
+          "boundary_f1_0.2": 43.025190114068444,
+          "boundary_f1_0.5": 56.57675855513308,
+          "over": 73.54603437876251,
+          "under": 83.88474517160961,
+          "seg": 73.54603437876251,
+          "changes_per_song": 195.65765765765767
+        },
+        "20261121": {
+          "root": 67.30995778127689,
+          "majmin": 64.0229842647543,
+          "triads": 58.80565864213801,
+          "tetrads": 45.8422932732133,
+          "sevenths": 51.00685918724014,
+          "boundary_f1_0.1": 27.816701946870992,
+          "boundary_f1_0.2": 42.72979338719776,
+          "boundary_f1_0.5": 56.49801735189768,
+          "over": 73.781423767174,
+          "under": 83.56577712766891,
+          "seg": 73.781423767174,
+          "changes_per_song": 194.54954954954954
+        }
+      },
+      "mean": {
+        "root": 67.93482927243782,
+        "majmin": 64.67316269970196,
+        "triads": 59.40285309567835,
+        "tetrads": 46.268525811541224,
+        "sevenths": 51.48111083372606,
+        "boundary_f1_0.1": 27.947090104962882,
+        "boundary_f1_0.2": 42.798031695821635,
+        "boundary_f1_0.5": 56.382329740453535,
+        "over": 73.65069658619963,
+        "under": 83.62408534508484,
+        "seg": 73.65069658619963,
+        "changes_per_song": 195.33033033033033
+      }
+    },
+    "a_hmm": {
+      "per_seed": {
+        "20261119": {
+          "root": 65.17346029710943,
+          "majmin": 62.40980223038447,
+          "triads": 57.323937145862715,
+          "tetrads": 44.73492613423977,
+          "sevenths": 49.774736714885464,
+          "boundary_f1_0.1": 30.16422547714159,
+          "boundary_f1_0.2": 47.83843763870395,
+          "boundary_f1_0.5": 64.98890368397691,
+          "over": 84.13884461531126,
+          "under": 73.35478832609387,
+          "seg": 73.35478832609387,
+          "changes_per_song": 95.35135135135135
+        },
+        "20261120": {
+          "root": 65.78712327743706,
+          "majmin": 63.46503421103044,
+          "triads": 58.293176745590266,
+          "tetrads": 45.74281309955482,
+          "sevenths": 50.89617163547481,
+          "boundary_f1_0.1": 30.21217917352431,
+          "boundary_f1_0.2": 47.50678350607179,
+          "boundary_f1_0.5": 65.3440683243628,
+          "over": 83.86305062675805,
+          "under": 73.58431728891439,
+          "seg": 73.58431728891439,
+          "changes_per_song": 94.90990990990991
+        },
+        "20261121": {
+          "root": 65.63515110126734,
+          "majmin": 62.57107776426013,
+          "triads": 57.47207010313321,
+          "tetrads": 45.078634076939615,
+          "sevenths": 50.157166593127855,
+          "boundary_f1_0.1": 29.776301218161684,
+          "boundary_f1_0.2": 47.22923588039867,
+          "boundary_f1_0.5": 65.49723145071982,
+          "over": 84.0352982198391,
+          "under": 73.56326454432016,
+          "seg": 73.56326454432016,
+          "changes_per_song": 95.75675675675676
+        }
+      },
+      "mean": {
+        "root": 65.53191155860462,
+        "majmin": 62.81530473522502,
+        "triads": 57.69639466486206,
+        "tetrads": 45.18545777024474,
+        "sevenths": 50.2760249811627,
+        "boundary_f1_0.1": 30.05090195627586,
+        "boundary_f1_0.2": 47.52481900839147,
+        "boundary_f1_0.5": 65.27673448635318,
+        "over": 84.01239782063614,
+        "under": 73.50079005310947,
+        "seg": 73.50079005310947,
+        "changes_per_song": 95.33933933933935
+      }
+    },
+    "d_hmm": {
+      "per_seed": {
+        "20261119": {
+          "root": 67.97964116823151,
+          "majmin": 64.87768397552246,
+          "triads": 59.59070763681033,
+          "tetrads": 46.34537483364809,
+          "sevenths": 51.56661762165922,
+          "boundary_f1_0.1": 31.45006900850363,
+          "boundary_f1_0.2": 49.882017719602864,
+          "boundary_f1_0.5": 67.37901251057389,
+          "over": 85.05282553089715,
+          "under": 74.6424985878387,
+          "seg": 74.6424985878387,
+          "changes_per_song": 94.72972972972973
+        },
+        "20261120": {
+          "root": 68.93984755009748,
+          "majmin": 66.02230554961588,
+          "triads": 60.64205234267746,
+          "tetrads": 47.098851997865445,
+          "sevenths": 52.4049810819465,
+          "boundary_f1_0.1": 31.859580864797948,
+          "boundary_f1_0.2": 50.384649394287734,
+          "boundary_f1_0.5": 68.41453709434963,
+          "over": 84.6705754508214,
+          "under": 75.70378920784347,
+          "seg": 75.70378920784347,
+          "changes_per_song": 96.14414414414415
+        },
+        "20261121": {
+          "root": 67.52613251967843,
+          "majmin": 64.32828360103784,
+          "triads": 59.08607869377008,
+          "tetrads": 45.99961389910877,
+          "sevenths": 51.181903462718985,
+          "boundary_f1_0.1": 31.186170918254565,
+          "boundary_f1_0.2": 49.68389407135594,
+          "boundary_f1_0.5": 67.50961580971749,
+          "over": 84.6353498248301,
+          "under": 75.0698734325136,
+          "seg": 75.0698734325136,
+          "changes_per_song": 96.15315315315316
+        }
+      },
+      "mean": {
+        "root": 68.14854041266913,
+        "majmin": 65.07609104205872,
+        "triads": 59.772946224419286,
+        "tetrads": 46.481280243540766,
+        "sevenths": 51.717834055441564,
+        "boundary_f1_0.1": 31.498606930518715,
+        "boundary_f1_0.2": 49.98352039508219,
+        "boundary_f1_0.5": 67.76772180488034,
+        "over": 84.78625026884954,
+        "under": 75.1387204093986,
+        "seg": 75.1387204093986,
+        "changes_per_song": 95.67567567567568
+      }
+    }
+  },
+  "gate": {
+    "rule": "Delta(b-a) >= +0.3 and >= 2 of 3 seeds >= +0.3 -> CONFIRMED; 0<Delta<0.3 or <2 seeds -> NOT CONFIRMED; Delta<=0 -> REVERSED",
+    "primary_b_minus_a": {
+      "per_seed": [
+        1.9503044600215702,
+        1.5315811872208513,
+        1.4020115981486754
+      ],
+      "mean": 1.627965748463699,
+      "margin": 0.3,
+      "seeds_meeting": 3,
+      "result": "PASS"
+    },
+    "outcome": "CONFIRMED",
+    "secondary": {
+      "c_minus_a": {
+        "mean": 1.1166246716986425,
+        "per_seed": [
+          1.389075015094683,
+          1.1292278888689893,
+          0.8315711111322557
+        ],
+        "seeds_meeting": 3,
+        "label": "replicates"
+      },
+      "d_minus_a": {
+        "mean": 1.3180652668514459,
+        "per_seed": [
+          1.6197165783738896,
+          1.2692261234021913,
+          1.065253098778257
+        ],
+        "seeds_meeting": 3,
+        "label": "replicates"
+      },
+      "d_minus_a_hmm": {
+        "mean": 1.0830680412964924,
+        "per_seed": [
+          1.477749569724864,
+          1.0077953578909273,
+          0.7636591962736858
+        ],
+        "seeds_meeting": 3,
+        "label": "replicates"
+      },
+      "d_minus_b": {
+        "mean": -0.30990048161225303,
+        "per_seed": [
+          -0.3305878816476806,
+          -0.26235506381866003,
+          -0.33675849937041846
+        ],
+        "seeds_meeting": 0,
+        "label": "does not reach the margin; the segment-structure claim stays rejected"
+      },
+      "d_minus_c": {
+        "mean": 0.20144059515280333,
+        "per_seed": [
+          0.2306415632792067,
+          0.13999823453320204,
+          0.23368198764600123
+        ],
+        "seeds_meeting": 0,
+        "label": "does not reach the margin; the segment-structure claim stays rejected"
+      }
+    },
+    "bootstrap_per_seed_ci_95": {
+      "20261119": {
+        "d-a": [
+          1.0988484614133716,
+          2.177537426223734
+        ],
+        "d-b": [
+          -0.44087900663471274,
+          -0.2275683156282185
+        ],
+        "d-c": [
+          0.1408714353488348,
+          0.32765894497495335
+        ],
+        "b-a": [
+          1.3953131022938605,
+          2.5410987551386857
+        ],
+        "c-a": [
+          0.8797827993277302,
+          1.9294839332689349
+        ],
+        "d-a_hmm": [
+          0.8822490902777997,
+          2.0931099290105384
+        ]
+      },
+      "20261120": {
+        "d-a": [
+          0.5360110216554681,
+          2.0355213697498464
+        ],
+        "d-b": [
+          -0.3710778070164418,
+          -0.1625504011105279
+        ],
+        "d-c": [
+          0.06952524610627064,
+          0.2100742544693848
+        ],
+        "b-a": [
+          0.819030349549884,
+          2.3029380720437835
+        ],
+        "c-a": [
+          0.4120124405144117,
+          1.8894535751794956
+        ],
+        "d-a_hmm": [
+          0.23261237335141377,
+          1.8101558046358637
+        ]
+      },
+      "20261121": {
+        "d-a": [
+          0.47302378885119734,
+          1.6328706370845991
+        ],
+        "d-b": [
+          -0.4242856488569517,
+          -0.25241141126365957
+        ],
+        "d-c": [
+          0.16354157636137803,
+          0.3118535546017049
+        ],
+        "b-a": [
+          0.814423672484757,
+          1.9707710824976625
+        ],
+        "c-a": [
+          0.23650962646136253,
+          1.3996396166849565
+        ],
+        "d-a_hmm": [
+          0.05052530357121489,
+          1.4406284878631552
+        ]
+      }
+    },
+    "bootstrap_gating": false
+  },
+  "claims": {
+    "allowed": [
+      "Frozen-F pseudo-labels improve the student on held-out Billboard test (111 recordings, one shot, 3 seeds): b-a Tetrads +1.63 points mean, 3/3 seeds >= +0.3, per-seed bootstrap 95% CIs all above 0.",
+      "Secondary (descriptive): c-a, d-a and d-(a+HMM) replicate on test (3/3 seeds each).",
+      "d-b and d-c do not reach +0.3; the segment-structure claim stays rejected."
+    ],
+    "not_allowed": [
+      "Any segment-structure benefit (d over b/c); d-b is negative on test (mean -0.31, CIs below 0) \u2014 report factually only, no new rule applies to it.",
+      "Generalization beyond Billboard test (other corpora, other frontends, deployment).",
+      "Any claim from d+HMM, boundary F1, Seg or Sevenths beyond report-only rows.",
+      "Calling this significance beyond the locked one-shot, 3-seed reading.",
+      "Any decision on S2b (PhatLavar decides)."
+    ]
+  },
+  "not_verified": [
+    "GPU/CUDA forward replay of training or selection; students scored on CPU only.",
+    "Training/initialization replay and pseudo-label bank identity (covered by the earlier receipts, not re-checked here).",
+    "references.json vs raw full.lab inside the raw archives (raw archives not opened; references taken from the hash-pinned T1 cache).",
+    "The audit-hook access record (read_before_ledger=0, no forbidden opens) is the run's own record; not replayed. Order is corroborated by timestamps, the log and the ledger content only.",
+    "Dev validity V was not re-run here; only its recorded rows were compared to the receipt.",
+    "BTCFrame/vendored BTC architecture reused from the repo (not independently reimplemented)."
+  ]
+}
