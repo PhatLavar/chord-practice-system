@@ -1,6 +1,6 @@
 # S2a — Pseudo-label có cấu trúc đoạn trên Billboard train_hidden
 
-**Trạng thái 12/12/2026: đã verify, PARTIAL** trên Billboard dev đã lộ (110), 3 seed ([mục 6](#6-kết-quả-trả-về)). Pseudo-label có ích; claim cấu trúc đoạn không được ủng hộ. Billboard `test` chưa chấm; bước chấm test một lần được luật đã khóa cho phép nhưng chưa thiết kế và chưa chạy. Trạng thái ngày 11/12/2026: đã implement, đã kiểm tra local, chờ chạy Kaggle.
+**Trạng thái 13/12/2026: dev PARTIAL (đã verify) + test CONFIRMED (đã verify).** Billboard dev đã lộ (110), 3 seed: PARTIAL ([mục 6](#6-kết-quả-trả-về)). Billboard `test` held-out (111), một lần, 3 seed: CONFIRMED với contrast chính b − a, +1.63 Tetrads, 3/3 seed ([mục 7](#7-billboard-test-một-lần-13122026)). Pseudo-label có ích; claim cấu trúc đoạn bị bác bỏ trên cả dev và test. Trạng thái ngày 12/12/2026: đã verify, PARTIAL trên dev; test chưa chấm. Trạng thái ngày 11/12/2026: đã implement, đã kiểm tra local, chờ chạy Kaggle.
 
 [English](S2A_INSTRUCTION.md). Run `s2a-segment-structured-pseudo-labels-v1`. Config [s2a-pseudo-labels.json](../../configs/student/s2a-pseudo-labels.json). Notebook [s02a_pseudo_labels.ipynb](../../notebooks/student/s02a_pseudo_labels.ipynb). Receipt [setup-verification.json](../../reports/student/s2a-pseudo-labels/setup-verification.json). Commit implement `e6a16d3`; đổi người khóa thành PhatLavar và sinh lại pin của bank trong `70622bd` (base revision trong receipt hiện tại: `9b62336`).
 
@@ -223,6 +223,8 @@ Các điều kiện PASS không đạt hết (d − b và d − c không đạt 
 
 Theo luật đã khóa (mục 1, Gate, "Test (once)"), PARTIAL cho phép chấm Billboard `test` (111) đúng một lần: a, b, c, d, mọi seed. Bước này phải được thiết kế và khóa riêng; **chưa được thiết kế và chưa chạy**. Cả hai verifier đều không mở hay chấm test.
 
+Cập nhật trạng thái (13/12/2026): bước chấm test một lần đã được thiết kế, PhatLavar khóa, chạy và verify với run `s2a-billboard-test-once-v1`; xem [mục 7](#7-billboard-test-một-lần-13122026). Đoạn trên được giữ nguyên như đã viết ngày 12/12/2026.
+
 Code trên `main` so với tag của run: theo [registry thí nghiệm](../EXPERIMENTS.md), notebook S2a chạy ở tag `exp/s2a-pseudo-labels-v1`, nơi S2a còn là một module duy nhất, và bank cùng kết quả sinh ra ở đó chỉ validate được tại tag đó. Bước chấm test phải tính đến điểm này.
 
 ### Chưa kiểm chứng (theo hai receipt)
@@ -246,3 +248,115 @@ Code trên `main` so với tag của run: theo [registry thí nghiệm](../EXPER
 - `last.pt` / metric cuối; khoảng bootstrap; recall theo quality.
 - Tính đơn điệu của số lần đổi giữa các điểm trace khi bisection σ/λ.
 - Billboard test không được mở hay chấm.
+
+## 7. Billboard test (một lần), 13/12/2026
+
+**Trạng thái 13/12/2026: đã verify. Kết cục theo luật đã khóa: CONFIRMED** (contrast chính b − a) trên Billboard `test` held-out (111 bài), một lần, 3 seed. Mục 1–6 không đổi; verdict dev vẫn là PARTIAL.
+
+Run `s2a-billboard-test-once-v1`, đánh giá held-out của adaptation S2a đã khóa: không train, không tune, chỉ CPU. Config [s2a-test-scoring.json](../../configs/student/s2a-test-scoring.json) (LF sha256 `3c402f8f…4ab5`). Code `acr.experiments.s2a.heldout` trên `main` (không chạy ở tag của run). Commit: implement `aaaa6ea`, output của run `6647e0d`, verify `66740e7`.
+
+Bằng chứng: [test-ledger.json](../../reports/student/s2a-pseudo-labels/test/test-ledger.json), [setup-verification.json](../../reports/student/s2a-pseudo-labels/test/setup-verification.json) (dry run trước ledger, status `stopped_before_ledger`), analysis [summary.json](../../reports/student/s2a-pseudo-labels/test/analysis/summary.json), [main-table.csv](../../reports/student/s2a-pseudo-labels/test/analysis/main-table.csv), [recordings.csv](../../reports/student/s2a-pseudo-labels/test/analysis/recordings.csv), [run.json](../../reports/student/s2a-pseudo-labels/test/analysis/run.json); receipt độc lập [result-verification.json](../../reports/student/s2a-pseudo-labels/test/result-verification.json) (status `verified`, outcome `CONFIRMED`, khớp với run).
+
+### Luật đọc kết quả đã khóa
+
+Ghi chú protocol `.claude/handoff/01-protocol-designer.md`, sha256 `8f9eb0d180abafdc2e4b7487a99345eb54a0e52b691598a0cac40ce3b3e29f27` (bị gitignore; identity được pin trong config). KHÓA bởi PhatLavar ngày 2026-12-12, áp dụng luật ở mục 1 "Test (once): confirm nếu dấu của contrast đạt giữ nguyên và Δ ≥ +0.3". Δ là trung bình qua các seed của hiệu Tetrads ghép cặp theo seed.
+
+| Kết cục | Luật |
+|---|---|
+| CONFIRMED | Δ(b − a) ≥ +0.3 và ít nhất 2 trên 3 seed ≥ +0.3 |
+| NOT CONFIRMED | 0 < Δ < 0.3, hoặc dưới 2 seed đạt ngưỡng |
+| REVERSED | Δ ≤ 0 |
+| INVALID / STOP | Lệch pin, kiểm tra validity trên dev không đạt, hoặc vượt ngân sách trước ledger: test không được mở |
+
+Các contrast phụ (c − a, d − a, d − (a+HMM)) được gắn nhãn "replicates" hoặc "does not" theo cùng luật, chỉ để mô tả. d − b và d − c không thể khôi phục claim cấu trúc đoạn (gate của claim này nằm trên dev). d+HMM, BF1, Seg và Sevenths chỉ để báo cáo. Bootstrap (10.000 lần lấy mẫu, seed 20261119, theo từng seed) không thuộc gate.
+
+Quyết định khi khóa (PhatLavar, 2026-12-12), tất cả theo khuyến nghị:
+
+- D1: contrast chính b − a.
+- D2: trung bình ≥ +0.3 và ≥ 2 trên 3 seed ≥ +0.3.
+- D3: Sevenths chỉ để báo cáo.
+- D4: dùng lại cache test của T1 `data/processed/t01-billboard-test-nnls1`, kiểm hash theo pin của T1.
+- D5: main session chạy run CPU duy nhất chỉ sau khi PhatLavar cho phép.
+- D6: code trên `main` với pin và kiểm tra validity trên dev, không chạy ở tag `exp/s2a-pseudo-labels-v1`.
+
+### Thứ tự và bảo vệ test (theo receipt verify)
+
+- `aaaa6ea` được commit lúc 2026-12-12T16:08:07Z với cây sạch; run bắt đầu khoảng 16:09Z với `dirty=false`; 70 hash file nguồn khớp `aaaa6ea`.
+- Pin được kiểm trước ledger: 12/12 checkpoint (byte, state, update), 6/6 λ của student, chuẩn hóa (mean 0.4142470895443604, std 0.7744170711982774, 278 id train), cả hai ZIP, config S2a LF `254fed56…9892`, 113/113 file cache T1.
+- Validity V trên dev: 18/18 endpoint Billboard dev lệch tối đa 1.4e-14 điểm so với receipt S2a (dung sai 0.05); gate dev tính lại ra PARTIAL với cùng số seed. V được ghi trong ledger.
+- Ledger được mở lúc 16:32:49Z, sau V, khoảng 1.406 s kể từ đầu run (giới hạn 7.200 s). Bản ghi truy cập trước ledger: 114 file chỉ hash, 0 file đọc, không có lần mở bị chặn. Run kết thúc lúc 17:04Z (tổng khoảng 3.307 s; protocol ước tính dưới 30 phút).
+- 111 ID được chấm = các bài đại diện test của split = cache = references; giao với `train_hidden` bằng 0.
+- Hash tham số frozen `92dabbf8…f7d5` tính lại khớp. Run thứ hai bị từ chối (preflight raise `TestAlreadyOpened`).
+
+### Billboard test, 111 bài (điểm phần trăm)
+
+Trung bình 3 seed (BF1 = boundary F1 ±0.2 s; Sevenths chỉ để báo cáo; số lần đổi hợp âm mỗi bài):
+
+| Hệ | Root | MajMin | Triads | Tetrads | Sevenths | BF1@0.2 | Seg | Đổi/bài |
+|---|---|---|---|---|---|---|---|---|
+| a | 65.30 | 62.41 | 57.33 | 44.95 | 50.01 | 40.18 | 72.28 | 205.25 |
+| b | 68.39 | 65.14 | 59.83 | 46.58 | 51.83 | 42.93 | 73.01 | 201.65 |
+| c | 67.53 | 64.33 | 59.09 | 46.07 | 51.26 | 42.48 | 74.03 | 190.89 |
+| d | 67.93 | 64.67 | 59.40 | 46.27 | 51.48 | 42.80 | 73.65 | 195.33 |
+| a+HMM | 65.53 | 62.82 | 57.70 | 45.19 | 50.28 | 47.52 | 73.50 | 95.34 |
+| d+HMM | 68.15 | 65.08 | 59.77 | 46.48 | 51.72 | 49.98 | 75.14 | 95.68 |
+
+Tetrads theo seed:
+
+| Seed | a | b | c | d | a+HMM | d+HMM | b − a |
+|---|---|---|---|---|---|---|---|
+| 20261119 | 44.59 | 46.54 | 45.98 | 46.21 | 44.73 | 46.35 | +1.95 |
+| 20261120 | 45.48 | 47.01 | 46.61 | 46.75 | 45.74 | 47.10 | +1.53 |
+| 20261121 | 44.78 | 46.18 | 45.61 | 45.84 | 45.08 | 46.00 | +1.40 |
+
+Chấm lại độc lập (script riêng, 18 hệ × 111 bài): lệch tuyệt đối tối đa 6.4e-14 điểm ở mọi metric; khoảng bootstrap khớp đến 1.6e-14.
+
+### Contrast (Tetrads, áp dụng luật đã khóa)
+
+| Contrast | Δ trung bình | Theo seed | Số seed ≥ +0.3 | Nhãn |
+|---|---|---|---|---|
+| **b − a (chính)** | **+1.63** | +1.95 / +1.53 / +1.40 | 3/3 | **ĐẠT → CONFIRMED** |
+| c − a | +1.12 | +1.39 / +1.13 / +0.83 | 3/3 | replicates |
+| d − a | +1.32 | +1.62 / +1.27 / +1.07 | 3/3 | replicates |
+| d − (a+HMM) | +1.08 | +1.48 / +1.01 / +0.76 | 3/3 | replicates |
+| d − b | −0.31 | −0.33 / −0.26 / −0.34 | 0/3 | không đạt ngưỡng; claim cấu trúc đoạn vẫn bị bác bỏ |
+| d − c | +0.20 | +0.23 / +0.14 / +0.23 | 0/3 | không đạt ngưỡng; claim cấu trúc đoạn vẫn bị bác bỏ |
+
+Khoảng bootstrap ghép cặp 95% theo seed (không thuộc gate):
+
+| Seed | b − a | d − b |
+|---|---|---|
+| 20261119 | [1.40, 2.54] | [−0.44, −0.23] |
+| 20261120 | [0.82, 2.30] | [−0.37, −0.16] |
+| 20261121 | [0.81, 1.97] | [−0.42, −0.25] |
+
+### Dev so với test (Δ Tetrads trung bình, chỉ ghi số)
+
+| Contrast | Billboard dev (110, đã lộ) | Billboard test (111, một lần) |
+|---|---|---|
+| b − a | +2.04 | +1.63 |
+| c − a | +1.58 | +1.12 |
+| d − a | +1.82 | +1.32 |
+| d − (a+HMM) | +1.60 | +1.08 |
+| d − b | −0.22 | −0.31 |
+| d − c | +0.25 | +0.20 |
+
+### Kết luận (đúng như verifier nêu)
+
+- **Được phép:** pseudo-label từ F frozen cải thiện student trên Billboard test held-out (111 bài, một lần, 3 seed): b − a Tetrads trung bình +1.63 điểm, 3/3 seed ≥ +0.3, khoảng bootstrap 95% theo seed đều trên 0.
+- **Được phép (phụ, mô tả):** c − a, d − a và d − (a+HMM) lặp lại trên test (mỗi cái 3/3 seed).
+- **Được phép:** d − b và d − c không đạt +0.3; claim cấu trúc đoạn vẫn bị bác bỏ.
+- **Không được phép:** bất kỳ lợi ích nào của cấu trúc đoạn (d hơn b/c); d − b âm trên test (trung bình −0.31, CI dưới 0), chỉ báo cáo đúng sự thật, không có luật mới nào áp dụng cho nó.
+- **Không được phép:** khái quát ra ngoài Billboard test (corpus khác, frontend khác, triển khai).
+- **Không được phép:** bất kỳ claim nào từ d+HMM, boundary F1, Seg hay Sevenths ngoài các dòng chỉ để báo cáo.
+- **Không được phép:** gọi đây là significance vượt quá cách đọc một lần, 3 seed đã khóa.
+- **Không được phép:** bất kỳ quyết định nào về S2b (PhatLavar quyết định).
+
+### Chưa kiểm chứng (theo receipt test)
+
+- Replay forward GPU/CUDA của train hoặc selection; student chỉ được chấm trên CPU.
+- Replay train/khởi tạo và identity của bank pseudo-label (đã được các receipt trước bao phủ, không kiểm lại ở đây).
+- `references.json` so với `full.lab` thô trong archive thô (không mở archive; references lấy từ cache T1 đã pin hash).
+- Bản ghi truy cập của audit hook (read_before_ledger 0, không có lần mở bị cấm) là bản ghi của chính run, không được replay; thứ tự chỉ được đối chứng bằng timestamp, log và nội dung ledger.
+- Verifier không chạy lại validity V trên dev; chỉ so các dòng đã ghi với receipt S2a.
+- Kiến trúc BTCFrame/BTC vendored được dùng lại từ repo, không tự cài đặt lại độc lập.

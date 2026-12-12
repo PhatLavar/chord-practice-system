@@ -2,9 +2,27 @@
 
 **Read this first when joining or resuming the project.** This is the maintained context entry point for Codex, Claude or another assistant. It routes readers to protocols and evidence; it does not replace them.
 
-Last updated: **12 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`). Refactor: notebooks pinned to tags `3208916`; shared modules (2a–2c) `1cc124a`; retirement and experiment packages (2d–2e) plus doc update (2f) `f19f4fb`. T1 frozen-teacher baseline: implementation `4e78cb2`, run outputs `8e7bf61`, verification `6c17fda`. S2a results: verifier `5887ca5`, verification `e2c34cb`, independent verification `4e9413d`.
+Last updated: **13 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d` (Input repair); initial implementation: `65ba0ea`. Step 0 F + HMM control: `e1a18c8` (lock re-attributed to PhatLavar, re-run and re-verified: `bcf1504`). S2a implementation: `e6a16d3` (lock re-attributed to PhatLavar, bank pins regenerated: `70622bd`). Refactor: notebooks pinned to tags `3208916`; shared modules (2a–2c) `1cc124a`; retirement and experiment packages (2d–2e) plus doc update (2f) `f19f4fb`. T1 frozen-teacher baseline: implementation `4e78cb2`, run outputs `8e7bf61`, verification `6c17fda`. S2a results: verifier `5887ca5`, verification `e2c34cb`, independent verification `4e9413d`. S2a one-shot test: implementation `aaaa6ea`, run outputs `6647e0d`, verification `66740e7`.
 
 ## 1. Current state and next authorized action
+
+**S2a ONE-SHOT BILLBOARD TEST VERIFIED — CONFIRMED (b − a) (2026-12-13).** [Bilingual results, section 7](docs/student/S2A_INSTRUCTION.md#7-billboard-test-one-shot-13-december-2026) ([Vietnamese](docs/student/S2A_INSTRUCTION-VIE.md#7-billboard-test-một-lần-13122026)), [config](configs/student/s2a-test-scoring.json), [ledger](reports/student/s2a-pseudo-labels/test/test-ledger.json), [setup receipt](reports/student/s2a-pseudo-labels/test/setup-verification.json), [result receipt](reports/student/s2a-pseudo-labels/test/result-verification.json). Run `s2a-billboard-test-once-v1`, a held-out evaluation of the locked S2a adaptation (no training, CPU only), code `acr.experiments.s2a.heldout` on `main`. Protocol LOCKED by PhatLavar on 2026-12-12 with D1–D6 as recommended (handoff sha256 `8f9eb0d1…9f27`, pinned in the config): primary contrast b − a; CONFIRMED needs mean ≥ +0.3 and ≥ 2 of 3 seeds ≥ +0.3; Sevenths report-only; T1 test cache reused with hashes checked; main session runs once after PhatLavar's go; code on `main` with pins and a dev validity check. Commits: implementation `aaaa6ea`, run outputs `6647e0d`, verification `66740e7`.
+
+- Order: clean tree at `aaaa6ea`; dev validity V passed (18/18 endpoints within 1.4e-14, dev gate PARTIAL) before the ledger; ledger opened once; 0 test files read before it; 111 test representatives scored; a second run is refused.
+- Billboard test (111), 3 seeds, mean Tetrads: a 44.95, b 46.58, c 46.07, d 46.27, a+HMM 45.19, d+HMM 46.48 (report-only row).
+- Primary b − a +1.63 (per seed +1.95 / +1.53 / +1.40, 3/3; bootstrap 95% CIs all above 0): **CONFIRMED**. Secondary: c − a +1.12, d − a +1.32, d − (a+HMM) +1.08 replicate (3/3 each); d − b −0.31 (0/3, CIs below 0) and d − c +0.20 (0/3) do not reach the margin. Dev b − a was +2.04.
+- Allowed claim: frozen-F pseudo-labels improve the student on held-out Billboard test (111, one shot, 3 seeds). Not allowed: any segment-structure benefit (rejected on dev and test); generalization beyond Billboard test; claims from d+HMM/BF1/Seg/Sevenths; significance beyond the locked reading; any S2b decision.
+- Teacher remains frozen B13 F + HMM (T1, λ 3.0344).
+- NOT verified: GPU/CUDA replay; training and bank replay (earlier receipts); `references.json` against raw `full.lab`; the audit-hook access record (the run's own); V not re-run by the verifier; BTC architecture reused.
+
+**Next actions: PROPOSED, awaiting PhatLavar.**
+
+- (a) Draft the specialized-project report outline in `docs/report/` (directory does not exist yet), following the evidence chain Step 0 → T1 → S2a dev → S2a test.
+- (b) S2b planning is PhatLavar's decision; it is not authorized.
+
+No S2b download, extra training, further test scoring or re-run of `acr.experiments.s2a.heldout` or T1 is authorized.
+
+### Previous state (12 December 2026, S2a dev verified)
 
 **S2a VERIFIED — PARTIAL on exposed Billboard dev (2026-12-12).** [Bilingual protocol and results](docs/student/S2A_INSTRUCTION.md#6-returned-results) ([Vietnamese](docs/student/S2A_INSTRUCTION-VIE.md)), [config](configs/student/s2a-pseudo-labels.json), [verifier receipt](reports/student/s2a-pseudo-labels/result-verification.json), [independent receipt](reports/student/s2a-pseudo-labels/independent-verification.json). Run `s2a-segment-structured-pseudo-labels-v1` (adaptation), executed on Kaggle (Tesla T4) at tag `exp/s2a-pseudo-labels-v1` (`3208916`). Commits: verifier `acr.experiments.s2a.verify` `5887ca5`, verification `e2c34cb`, independent verification `4e9413d`; both receipts report PARTIAL and agree on every check. Results ZIP sha256 `178d8258…5a85`, checkpoints ZIP `fa58b36b…389e` (local `runs/imports/`).
 
@@ -16,7 +34,7 @@ Last updated: **12 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 - Per the [registry](docs/EXPERIMENTS.md), S2a banks and results validate only at tag `exp/s2a-pseudo-labels-v1`; the notebook is pinned to that tag.
 - NOT verified: GPU training replay, bitwise CUDA reproduction, Kaggle feature bytes, `references.json` against `full.tar.xz`, terminal checkpoints, bootstrap intervals, per-quality recall; Billboard test not opened by either verifier.
 
-**Next actions: both PROPOSED, awaiting PhatLavar.**
+**Next actions recorded at that time (both PROPOSED; (a) since done: designed, locked, run and verified as `s2a-billboard-test-once-v1`, see above; (b) still open).**
 
 - (a) protocol-designer designs the one-shot Billboard test scoring of S2a (a, b, c, d, all seeds; confirm rule as locked). The design must handle validating the S2a bank and run identity from code on `main`, given that S2a banks and results validate only at tag `exp/s2a-pseudo-labels-v1`.
 - (b) Draft the specialized-project report outline in `docs/report/` (directory does not exist yet).
@@ -217,6 +235,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-11 | Refactor (maintenance approved by PhatLavar): notebooks pinned to tags (`3208916`); shared modules 2a–2c (`1cc124a`); closed code retired and experiment packages added in 2d–2e; 57 doc links repointed, structure guide, registry and notebook README updated in 2f (2d–2f pending commit). Golden checks passed. T1 protocol locked by PhatLavar; next: implement T1. S2a Kaggle run (H3) still open. |
 | 2026-12-11 | T1 frozen-teacher baseline (`t01-frozen-teacher-baseline-v1`) implemented (`4e78cb2`), run once on CPU (`8e7bf61`) and verified (`6c17fda`): **KEEP-HMM** on Billboard test (ΔBF1@0.2 +7.39 [5.82, 8.96], ΔTet +0.42; vs count-matched smoothing ΔBF1 +10.69). Project teacher: frozen F + HMM, λ 3.0344. Step 0 doc corrected (2512.22621 uses fixed β = 0.15). Next, both proposed awaiting PhatLavar: S2a Kaggle run (H3) then S2a verifier and verification; report outline in `docs/report/`. |
 | 2026-12-12 | S2a returned from Kaggle and verified: verifier `acr.experiments.s2a.verify` (`5887ca5`), receipt (`e2c34cb`), independent receipt (`4e9413d`). **PARTIAL** on exposed Billboard dev, 3 seeds: d − a +1.82, d − (a+HMM) +1.60 hold; d − b −0.22, d − c +0.25 fail; b − a +2.04. Pseudo-labels help; segment-structure claim not supported. Teacher remains F + HMM. Next, both proposed awaiting PhatLavar: design the one-shot S2a Billboard test scoring; report outline. |
+| 2026-12-13 | S2a one-shot Billboard test (`s2a-billboard-test-once-v1`), locked by PhatLavar 2026-12-12 (D1–D6), implemented (`aaaa6ea`), run once on CPU (`6647e0d`) and verified (`66740e7`): **CONFIRMED**, b − a +1.63 Tetrads (3/3 seeds, CIs above 0); c − a, d − a, d − (a+HMM) replicate; d − b −0.31 and d − c +0.20 fail the margin, segment-structure claim stays rejected. Teacher remains F + HMM. Next, proposed awaiting PhatLavar: report outline in `docs/report/`; S2b is PhatLavar's decision, not authorized. |
 
 ## 10. Copyable onboarding prompt
 

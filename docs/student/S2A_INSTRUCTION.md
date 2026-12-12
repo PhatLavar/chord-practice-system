@@ -1,6 +1,6 @@
 # S2a — Segment-structured pseudo-labels on Billboard train_hidden
 
-**Current status (12 December 2026): verified, PARTIAL** on exposed Billboard dev (110), 3 seeds ([section 6](#6-returned-results)). Pseudo-labels help; the segment-structure claim is not supported. Billboard `test` not scored; the one-shot test step is authorized by the locked rule but not designed or run. Status on 11 December 2026: implemented, locally checked, pending Kaggle.
+**Current status (13 December 2026): dev PARTIAL (verified) + test CONFIRMED (verified).** Exposed Billboard dev (110), 3 seeds: PARTIAL ([section 6](#6-returned-results)). Held-out Billboard `test` (111), one shot, 3 seeds: CONFIRMED on the primary contrast b − a, +1.63 Tetrads, 3/3 seeds ([section 7](#7-billboard-test-one-shot-13-december-2026)). Pseudo-labels help; the segment-structure claim is rejected on dev and test. Status on 12 December 2026: verified, PARTIAL on dev; test not scored. Status on 11 December 2026: implemented, locally checked, pending Kaggle.
 
 [Vietnamese](S2A_INSTRUCTION-VIE.md). Run identity `s2a-segment-structured-pseudo-labels-v1`. Config [s2a-pseudo-labels.json](../../configs/student/s2a-pseudo-labels.json). Notebook [s02a_pseudo_labels.ipynb](../../notebooks/student/s02a_pseudo_labels.ipynb). Setup receipt [setup-verification.json](../../reports/student/s2a-pseudo-labels/setup-verification.json). Implementation commit `e6a16d3`; lock attribution changed to PhatLavar and bank pins regenerated in `70622bd` (base revision in the current receipt: `9b62336`).
 
@@ -223,6 +223,8 @@ The PASS conditions do not all hold (d − b and d − c fail in every seed). ma
 
 Per the locked rule (section 1, Gate, "Test (once)"), PARTIAL authorizes scoring Billboard `test` (111) exactly once: a, b, c, d, all seeds. That step must be designed and locked separately; it has **not been designed or run**. Neither verifier opened or scored test.
 
+Status update (13 December 2026): the one-shot test step was designed, locked by PhatLavar, run and verified as `s2a-billboard-test-once-v1`; see [section 7](#7-billboard-test-one-shot-13-december-2026). The text above is kept as written on 12 December 2026.
+
 Code on `main` versus the run tag: per the [experiment registry](../EXPERIMENTS.md), the S2a notebook runs at tag `exp/s2a-pseudo-labels-v1`, where S2a was a single module, and banks and results produced there validate only at that tag. The test-scoring step has to account for this.
 
 ### NOT verified (from the two receipts)
@@ -246,3 +248,115 @@ Code on `main` versus the run tag: per the [experiment registry](../EXPERIMENTS.
 - `last.pt` / terminal metrics; bootstrap intervals; per-quality recall.
 - Monotonicity of change counts between trace points for σ/λ bisection.
 - Billboard test not opened or scored.
+
+## 7. Billboard test (one shot), 13 December 2026
+
+**Status (13 December 2026): verified. Locked outcome: CONFIRMED** (primary contrast b − a) on held-out Billboard `test` (111 recordings), one shot, 3 seeds. Sections 1–6 are unchanged; the dev verdict stays PARTIAL.
+
+Run identity `s2a-billboard-test-once-v1`, a held-out evaluation of the locked S2a adaptation: nothing trained, nothing tuned, CPU only. Config [s2a-test-scoring.json](../../configs/student/s2a-test-scoring.json) (LF sha256 `3c402f8f…4ab5`). Code `acr.experiments.s2a.heldout` on `main` (not at the run tag). Commits: implementation `aaaa6ea`, run outputs `6647e0d`, verification `66740e7`.
+
+Evidence: [test-ledger.json](../../reports/student/s2a-pseudo-labels/test/test-ledger.json), [setup-verification.json](../../reports/student/s2a-pseudo-labels/test/setup-verification.json) (pre-ledger dry run, status `stopped_before_ledger`), analysis [summary.json](../../reports/student/s2a-pseudo-labels/test/analysis/summary.json), [main-table.csv](../../reports/student/s2a-pseudo-labels/test/analysis/main-table.csv), [recordings.csv](../../reports/student/s2a-pseudo-labels/test/analysis/recordings.csv), [run.json](../../reports/student/s2a-pseudo-labels/test/analysis/run.json); independent [result-verification.json](../../reports/student/s2a-pseudo-labels/test/result-verification.json) (status `verified`, outcome `CONFIRMED`, matches the run).
+
+### Locked reading rule
+
+Protocol note `.claude/handoff/01-protocol-designer.md`, sha256 `8f9eb0d180abafdc2e4b7487a99345eb54a0e52b691598a0cac40ce3b3e29f27` (gitignored; its identity is pinned in the config). LOCKED by PhatLavar on 2026-12-12, applying the section 1 rule "Test (once): confirm if the sign of the passing contrast holds and Δ ≥ +0.3". Δ is the mean over seeds of the paired per-seed Tetrads difference.
+
+| Outcome | Rule |
+|---|---|
+| CONFIRMED | Δ(b − a) ≥ +0.3 and at least 2 of 3 seeds ≥ +0.3 |
+| NOT CONFIRMED | 0 < Δ < 0.3, or fewer than 2 seeds meet the margin |
+| REVERSED | Δ ≤ 0 |
+| INVALID / STOP | A pin mismatch, a failed dev validity check, or the budget exceeded before the ledger: test not opened |
+
+Secondary contrasts (c − a, d − a, d − (a+HMM)) are labelled "replicates" or "does not" with the same rule, descriptive only. d − b and d − c cannot revive the segment-structure claim (its gate was on dev). d+HMM, BF1, Seg and Sevenths are report-only. Bootstrap (10,000 resamples, seed 20261119, per seed) is non-gating.
+
+Decisions at lock (PhatLavar, 2026-12-12), all as recommended:
+
+- D1: primary contrast b − a.
+- D2: mean ≥ +0.3 and ≥ 2 of 3 seeds ≥ +0.3.
+- D3: Sevenths report-only.
+- D4: reuse the T1 test cache `data/processed/t01-billboard-test-nnls1`, with hashes checked against the T1 pins.
+- D5: the main session runs the single CPU run only after PhatLavar says go.
+- D6: code on `main` with pins and a dev validity check, not at tag `exp/s2a-pseudo-labels-v1`.
+
+### Order and test protection (from the verification receipt)
+
+- `aaaa6ea` was committed at 2026-12-12T16:08:07Z with a clean tree; the run started about 16:09Z with `dirty=false`; 70 source hashes match `aaaa6ea`.
+- Pins checked before the ledger: 12/12 checkpoints (bytes, state, update), 6/6 student λ, normalization (mean 0.4142470895443604, std 0.7744170711982774, 278 train ids), both ZIPs, S2a config LF `254fed56…9892`, 113/113 T1 cache files.
+- Dev validity V: 18/18 Billboard dev endpoints within 1.4e-14 points of the S2a receipt (tolerance 0.05); recomputed dev gate PARTIAL with the same seed counts. V is recorded in the ledger.
+- The ledger was opened at 16:32:49Z, after V, about 1,406 s into the run (cap 7,200 s). Access record before the ledger: 114 files hashed, 0 read, no refused opens. Run finished at 17:04Z (about 3,307 s in total; the protocol estimate was under 30 min).
+- 111 scored IDs = the split's test representatives = cache = references; overlap with `train_hidden` 0.
+- Frozen-parameter hash `92dabbf8…f7d5` recomputes. A second run is refused (preflight raises `TestAlreadyOpened`).
+
+### Billboard test, 111 recordings (percentage points)
+
+Means over 3 seeds (BF1 = boundary F1 ±0.2 s; Sevenths report-only; changes per song):
+
+| System | Root | MajMin | Triads | Tetrads | Sevenths | BF1@0.2 | Seg | Changes/song |
+|---|---|---|---|---|---|---|---|---|
+| a | 65.30 | 62.41 | 57.33 | 44.95 | 50.01 | 40.18 | 72.28 | 205.25 |
+| b | 68.39 | 65.14 | 59.83 | 46.58 | 51.83 | 42.93 | 73.01 | 201.65 |
+| c | 67.53 | 64.33 | 59.09 | 46.07 | 51.26 | 42.48 | 74.03 | 190.89 |
+| d | 67.93 | 64.67 | 59.40 | 46.27 | 51.48 | 42.80 | 73.65 | 195.33 |
+| a+HMM | 65.53 | 62.82 | 57.70 | 45.19 | 50.28 | 47.52 | 73.50 | 95.34 |
+| d+HMM | 68.15 | 65.08 | 59.77 | 46.48 | 51.72 | 49.98 | 75.14 | 95.68 |
+
+Tetrads per seed:
+
+| Seed | a | b | c | d | a+HMM | d+HMM | b − a |
+|---|---|---|---|---|---|---|---|
+| 20261119 | 44.59 | 46.54 | 45.98 | 46.21 | 44.73 | 46.35 | +1.95 |
+| 20261120 | 45.48 | 47.01 | 46.61 | 46.75 | 45.74 | 47.10 | +1.53 |
+| 20261121 | 44.78 | 46.18 | 45.61 | 45.84 | 45.08 | 46.00 | +1.40 |
+
+Independent rescoring (own script, 18 systems × 111 songs): max absolute difference 6.4e-14 points on every metric; bootstrap intervals agree to 1.6e-14.
+
+### Contrasts (Tetrads, locked rule applied)
+
+| Contrast | Mean Δ | Per seed | Seeds ≥ +0.3 | Label |
+|---|---|---|---|---|
+| **b − a (primary)** | **+1.63** | +1.95 / +1.53 / +1.40 | 3/3 | **PASS → CONFIRMED** |
+| c − a | +1.12 | +1.39 / +1.13 / +0.83 | 3/3 | replicates |
+| d − a | +1.32 | +1.62 / +1.27 / +1.07 | 3/3 | replicates |
+| d − (a+HMM) | +1.08 | +1.48 / +1.01 / +0.76 | 3/3 | replicates |
+| d − b | −0.31 | −0.33 / −0.26 / −0.34 | 0/3 | does not reach the margin; segment-structure claim stays rejected |
+| d − c | +0.20 | +0.23 / +0.14 / +0.23 | 0/3 | does not reach the margin; segment-structure claim stays rejected |
+
+Paired bootstrap 95% intervals per seed (non-gating):
+
+| Seed | b − a | d − b |
+|---|---|---|
+| 20261119 | [1.40, 2.54] | [−0.44, −0.23] |
+| 20261120 | [0.82, 2.30] | [−0.37, −0.16] |
+| 20261121 | [0.81, 1.97] | [−0.42, −0.25] |
+
+### Dev versus test (mean Δ Tetrads, numbers only)
+
+| Contrast | Billboard dev (110, exposed) | Billboard test (111, one shot) |
+|---|---|---|
+| b − a | +2.04 | +1.63 |
+| c − a | +1.58 | +1.12 |
+| d − a | +1.82 | +1.32 |
+| d − (a+HMM) | +1.60 | +1.08 |
+| d − b | −0.22 | −0.31 |
+| d − c | +0.25 | +0.20 |
+
+### Claims (as stated by the verifier)
+
+- **Allowed:** frozen-F pseudo-labels improve the student on held-out Billboard test (111 recordings, one shot, 3 seeds): b − a Tetrads +1.63 points mean, 3/3 seeds ≥ +0.3, per-seed bootstrap 95% CIs all above 0.
+- **Allowed (secondary, descriptive):** c − a, d − a and d − (a+HMM) replicate on test (3/3 seeds each).
+- **Allowed:** d − b and d − c do not reach +0.3; the segment-structure claim stays rejected.
+- **Not allowed:** any segment-structure benefit (d over b/c); d − b is negative on test (mean −0.31, CIs below 0), reported factually only, no new rule applies to it.
+- **Not allowed:** generalization beyond Billboard test (other corpora, other frontends, deployment).
+- **Not allowed:** any claim from d+HMM, boundary F1, Seg or Sevenths beyond report-only rows.
+- **Not allowed:** calling this significance beyond the locked one-shot, 3-seed reading.
+- **Not allowed:** any decision on S2b (PhatLavar decides).
+
+### NOT verified (from the test receipt)
+
+- GPU/CUDA forward replay of training or selection; students scored on CPU only.
+- Training/initialization replay and pseudo-label bank identity (covered by the earlier receipts, not re-checked here).
+- `references.json` against raw `full.lab` inside the raw archives (archives not opened; references taken from the hash-pinned T1 cache).
+- The audit-hook access record (read_before_ledger 0, no forbidden opens) is the run's own record, not replayed; order is corroborated by timestamps, the log and the ledger content only.
+- Dev validity V was not re-run by the verifier; only its recorded rows were compared to the S2a receipt.
+- The BTCFrame/vendored BTC architecture was reused from the repository, not independently reimplemented.
