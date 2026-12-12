@@ -1,0 +1,93 @@
+{
+  "protocol": "s2a-billboard-test-once-v1",
+  "kind": "Held-out evaluation of a locked adaptation (S2a frozen-F pseudo-label students). Nothing is trained, tuned, recalibrated or reselected.",
+  "locked": {
+    "date": "2026-12-12",
+    "by": "PhatLavar",
+    "protocol_note": ".claude/handoff/01-protocol-designer.md LOCKED block",
+    "protocol_note_sha256": "8f9eb0d180abafdc2e4b7487a99345eb54a0e52b691598a0cac40ce3b3e29f27",
+    "decisions": "D1 primary contrast b-a; D2 mean >= +0.3 and >= 2 of 3 seeds; D3 Sevenths report-only; D4 reuse the T1 test cache with byte hashes checked; D5 the main session runs the single CPU run only after PhatLavar says go; D6 code on main with pins and the dev validity check."
+  },
+  "s2a_plan": "configs/student/s2a-pseudo-labels.json",
+  "s2a_plan_sha256_lf": "254fed5625e1d37648c6b12d92daab8ab072381dd45ba681bb88848cf6b89892",
+  "sources": {
+    "results": "runs/imports/s2a-pseudo-labels-results.zip",
+    "results_sha256": "178d8258b8f07a0d34c7db6a8de941a53e9be3b9d28649ffdd613550b85d5a85",
+    "checkpoints": "runs/imports/s2a-pseudo-labels-results-checkpoints.zip",
+    "checkpoints_sha256": "fa58b36b3b23a617244bdd77125b7f318e80126c95a414ce9940d96dc306389e",
+    "result_verification": "reports/student/s2a-pseudo-labels/result-verification.json",
+    "result_verification_sha256_lf": "0ec5eb5931227ff15fd2e975892bfe2c2014691c7b7983f9ea0ff5b461d6f00c",
+    "independent_verification": "reports/student/s2a-pseudo-labels/independent-verification.json",
+    "independent_verification_sha256_lf": "367e3f703522d3ede6b18688632581b783d8e4963c6c3fefb697560ff339481f",
+    "billboard_split": "splits/billboard-v1.csv",
+    "billboard_split_sha256_lf": "b5015fb99982eb7fef3705faa5328c6dd49347fdcc31704fae13b71d8f36e0f0",
+    "t1_summary": "reports/teachers/t01-frozen-teacher-baseline/analysis/summary.json",
+    "t1_summary_sha256_lf": "3dea065f4705b349afde761f8722123aeb6168f1616c0ee569c37fb72a9f6455",
+    "test_cache": "data/processed/t01-billboard-test-nnls1",
+    "test_cache_metadata_sha256": "c07f4b0e30197dc6d8b8734b733aff84f4b5e6c44dd366ce08724892ff6529d4",
+    "dev_cache": "data/processed/whole-record-nnls1/full/billboard"
+  },
+  "forbidden_paths": ["data/raw/full.tar.xz", "data/raw/billboard-2.0-chordino.tar.xz"],
+  "seeds": [20261119, 20261120, 20261121],
+  "arms": ["a", "b", "c", "d"],
+  "hmm_arms": ["a", "d"],
+  "systems": ["a", "b", "c", "d", "a_hmm", "d_hmm"],
+  "student_lambda": {
+    "a": {"20261119": 1.993408203125, "20261120": 2.113037109375, "20261121": 2.21240234375},
+    "d": {"20261119": 2.9755859375, "20261120": 3.000732421875, "20261121": 2.9755859375},
+    "source": "receipt result-verification.json checks.student_hmm_lambda (recorded train-calibrated lambda); used exactly, no recalibration"
+  },
+  "normalization": {"mean": 0.4142470895443604, "std": 0.7744170711982774, "fit_partition": "train", "source": "results ZIP bank/full/metadata.json; must equal the S2a config teacher normalization and the G/S train ids"},
+  "song_construction": "As acr.data.student.load_inputs builds dev songs: times[::2], x[::2] normalized by the frozen scalar, coverage = min(reference duration, last time + 2048/22050). Only the NPZ times and x arrays are read; the NPZ y labels are never used. References from the cache references.json.",
+  "data": {"test_recordings": 111, "dev_recordings": 110},
+  "decoding": "acr.evaluation.student.evaluate: argmax for a-d; acr.experiments.s2a.run.viterbi_decoder with the recorded lambda for a+HMM and d+HMM",
+  "metrics": {
+    "primary": "tetrads",
+    "boundary_tolerances_seconds": [0.1, 0.2, 0.5],
+    "gate_boundary_tolerance_seconds": 0.2,
+    "report_only": ["sevenths", "d_hmm", "boundary_f1", "over", "under", "seg", "changes_per_song"],
+    "units": "chord metrics, boundary F1 and over/under/Seg in percentage points of pooled seconds or counts; changes per song is a count"
+  },
+  "validity": {
+    "split": "Billboard dev (110), exposed development",
+    "endpoints": 18,
+    "compared_metrics": ["root", "majmin", "triads", "tetrads", "boundary_f1"],
+    "max_abs_points": 0.05,
+    "expected_dev_verdict": "PARTIAL",
+    "gate_tolerance_points": 0.05,
+    "gate_rule": "acr.experiments.s2a.verify.locked_gate on the rescored rows; identical verdict, guards, seed counts and holds as the receipt's recomputed gate; means within gate_tolerance_points",
+    "guard_inputs": "GuitarSet/SWD Tetrads for the dev guards are the receipt's rescored rows; only the 18 Billboard dev endpoints are scored here"
+  },
+  "budget": {"max_cpu_hours": 2},
+  "test_guard": {"ledger": "reports/student/s2a-pseudo-labels/test/test-ledger.json"},
+  "outputs": {
+    "analysis": "reports/student/s2a-pseudo-labels/test/analysis",
+    "setup_receipt": "reports/student/s2a-pseudo-labels/test/setup-verification.json"
+  },
+  "bootstrap": {
+    "pairs": [["d", "a"], ["d", "b"], ["d", "c"], ["b", "a"], ["c", "a"], ["d", "a_hmm"]],
+    "resamples": 10000,
+    "seed": 20261119,
+    "interval": [2.5, 97.5],
+    "unit": "recording, paired, per seed (acr.experiments.s2a.run.paired_bootstrap)",
+    "gating": false
+  },
+  "test_rule": {
+    "statistic": "Delta = mean over seeds of the paired per-seed difference of Billboard test Tetrads (points); seed count = seeds whose difference meets the margin",
+    "primary": "b_minus_a",
+    "margin": 0.3,
+    "minimum_seeds": 2,
+    "outcomes": {
+      "CONFIRMED": "Delta(b-a) >= margin and at least minimum_seeds seeds >= margin",
+      "NOT CONFIRMED": "0 < Delta < margin, or fewer than minimum_seeds seeds meet the margin",
+      "REVERSED": "Delta <= 0",
+      "INVALID / STOP": "pins, validity V or budget fail; the test is not opened"
+    },
+    "replication": ["c_minus_a", "d_minus_a", "d_minus_a_hmm"],
+    "replication_labels": {"meets": "replicates", "fails": "does not replicate"},
+    "disagreement": ["d_minus_b", "d_minus_c"],
+    "disagreement_labels": {"meets": "reaches the margin: test/dev disagreement, reported only; the segment-structure claim stays rejected", "fails": "does not reach the margin; the segment-structure claim stays rejected"},
+    "note": "Secondary labels are descriptive only and use the same margin and seed rule. In every outcome PhatLavar decides on S2b."
+  },
+  "scope": "One shot on Billboard test (111), three seeds, the 12 dev-selected students and 6 recorded-lambda HMM decodings. No training, no downloads, no rebuild of the test cache, no read of full.tar.xz or train_hidden."
+}
