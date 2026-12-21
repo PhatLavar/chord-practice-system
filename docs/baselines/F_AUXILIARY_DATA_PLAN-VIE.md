@@ -101,3 +101,7 @@ Quy ước đánh dấu: "đã kiểm chứng" nghĩa là đã kiểm tra trên 
 ### Bước tiếp theo
 
 PhatLavar quyết định có audit danh sách rút gọn hay không (ưu tiên AAM, jazznet, Guitar-TECHS). Chưa cho phép nhận, tải hoặc train với dataset nào.
+
+### Cập nhật audit — 22 December 2026
+
+PhatLavar đã duyệt audit AAM, jazznet và Guitar-TECHS. Protocol đã khóa AUX-AUDIT-v1 (LOCKED by PhatLavar ngày 21/12/2026) đã được triển khai và chạy các bước A0–A6: [AUX_AUDIT_V1-VIE.md](AUX_AUDIT_V1-VIE.md) ([English](AUX_AUDIT_V1.md)). Trạng thái: implemented, locally checked; A7/A8 đang chờ; chưa có gì được result-verifier kiểm chứng. Trạng thái cơ học: AAM pass A0–A6 và kích hoạt mask loss chỉ root+triad (tỷ lệ hidden extension 19,1%), A7/A8 đang chờ; jazznet REJECT tại A5; Guitar-TECHS REJECT tại A4. Cập nhật licence: jazznet là `cc-by-4.0` trong record Zenodo API (7192653), nên dấu "Licence CHƯA kiểm chứng" trong khảo sát ở trên nay đã được giải quyết; Guitar-TECHS cũng là `cc-by-4.0` trong record Zenodo (14963133). Các mục khảo sát ở trên giữ nguyên như đã viết ngày 21/12. Chưa nhận dataset nào và chưa cho phép train.

@@ -101,3 +101,7 @@ Markings: "verified" means checked on the named source during the survey; "per p
 ### Next step
 
 PhatLavar decides whether to audit the shortlist (AAM, jazznet, Guitar-TECHS first). No admission, download or training is authorized.
+
+### Audit update — 22 December 2026
+
+PhatLavar approved the audit of AAM, jazznet and Guitar-TECHS. The locked protocol AUX-AUDIT-v1 (LOCKED by PhatLavar on 2026-12-21) was implemented and run for checks A0–A6: [AUX_AUDIT_V1.md](AUX_AUDIT_V1.md) ([Vietnamese](AUX_AUDIT_V1-VIE.md)). Status: implemented, locally checked; A7/A8 pending; nothing verified by the result-verifier yet. Mechanical statuses: AAM A0–A6 pass with the root+triad-only mask triggered (hidden-extension rate 19.1%), A7/A8 pending; jazznet REJECT at A5; Guitar-TECHS REJECT at A4. Licence update: jazznet is `cc-by-4.0` in the Zenodo API record (7192653), so its survey mark "Licence NOT verified" above is now settled; Guitar-TECHS is also `cc-by-4.0` in its Zenodo record (14963133). The survey entries above are left as written on 21 December. No dataset is admitted and no training is authorized.
