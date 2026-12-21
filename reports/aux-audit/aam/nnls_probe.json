@@ -1,0 +1,129 @@
+{
+  "status": "pending",
+  "reason": "A7 runs on Kaggle CPU (D5); results come back from PhatLavar's run",
+  "environment": "Kaggle CPU, Linux x86_64, pinned src/acr/data/nnls.py (Sonic Annotator 1.7 + nnls-chroma 4c5f214)",
+  "recipe": "channel mean -> acr.data.nnls.extract (soxr_hq to 44.1 kHz, step 2048, block 16384); checks: finite, non-negative, frames = ceil(resampled samples / 2048) +-1, CPU s per audio hour",
+  "kaggle_input": "aux-audit-v1-nnls-probe.zip",
+  "probes": [
+    {
+      "probe": "0080",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/0080_mix.mp3",
+      "sha256": "8fd6305e73c9aac1a731c4b8136fe25d20042ed77d240842434e230b0b4bcfbf",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 5724233,
+      "duration": 129.80120181405897,
+      "finite": true
+    },
+    {
+      "probe": "0192",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/0192_mix.mp3",
+      "sha256": "e7034568fa815ce4b368bd3fa2aa2b34b8eb47c4bfada9f0d85a338cfb3076b5",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 5567795,
+      "duration": 126.25385487528345,
+      "finite": true
+    },
+    {
+      "probe": "0620",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/0620_mix.mp3",
+      "sha256": "726b4847925c2ac1794168fe81bb66a3a24a433d8070c462b504106cd321fa7a",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 7950425,
+      "duration": 180.28174603174602,
+      "finite": true
+    },
+    {
+      "probe": "1014",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/1014_mix.mp3",
+      "sha256": "a9f0e4d2a325c4e3caceec4e5b8b994f1ce8b4fc8bc84aa0c00c9e39159f1a76",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 7393723,
+      "duration": 167.6581179138322,
+      "finite": true
+    },
+    {
+      "probe": "1711",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/1711_mix.mp3",
+      "sha256": "210310ea391a29bd5100934f062bfc0c17cfc5f79fea43d2311e7037b86c6065",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 5959445,
+      "duration": 135.13480725623583,
+      "finite": true
+    },
+    {
+      "probe": "1941",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/1941_mix.mp3",
+      "sha256": "cfb0e8e32dc0ca2bb69147e2de7392c16a07711a14eadc0a0b3939360dacf6c3",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 8001747,
+      "duration": 181.44551020408164,
+      "finite": true
+    },
+    {
+      "probe": "2395",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/2395_mix.mp3",
+      "sha256": "9cb0c6954a11b3b339a002e1cc65763ae5011aa558cc85ed9a1c0e4c3e23b314",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 7453781,
+      "duration": 169.01997732426304,
+      "finite": true
+    },
+    {
+      "probe": "2462",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/2462_mix.mp3",
+      "sha256": "e7dc4f0c38829ef14d5922b0b1f45ba7ed6a20b017faccd11de85a5a5c2d05c2",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 7870032,
+      "duration": 178.45877551020408,
+      "finite": true
+    },
+    {
+      "probe": "2828",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/2828_mix.mp3",
+      "sha256": "139d97324cde8766e412c95a56db0290bd7e27cb106ee1154de11460ecda0755",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 6414029,
+      "duration": 145.44283446712018,
+      "finite": true
+    },
+    {
+      "probe": "2990",
+      "source": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3/2990_mix.mp3",
+      "sha256": "c919e9109f46f3af644f7a01a70957539d1c1907e7228875dc125fa0bea34a64",
+      "decode_ok": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "dtype": "MPEG_LAYER_III",
+      "frames": 7775685,
+      "duration": 176.31938775510204,
+      "finite": true
+    }
+  ]
+}

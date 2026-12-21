@@ -1,0 +1,47 @@
+{
+  "status": "fail",
+  "mask": null,
+  "rule": "every chord of every performance: anchored label (root + named quality) vs MIDI pitch classes sounding >= 50% of the chord extent; also reported: whether the named quality fits the MIDI at any root",
+  "gating": {
+    "labelled_seconds": 7703.037499999994,
+    "class_seconds": {
+      "exact": 2203.341145833335,
+      "superset": 10.696875000000002,
+      "missing": 3910.258333333327,
+      "disjoint": 1578.7411458333322
+    },
+    "exact_plus_superset_fraction": 0.2874240221254715,
+    "majmin_seconds": 2207.445833333332,
+    "hidden_extension_seconds": 1245.7578124999995,
+    "hidden_extension_rate": 0.5643435475011658
+  },
+  "chords_where_named_quality_fits_some_root": {
+    "fits": 1954,
+    "does_not_fit": 238
+  },
+  "class_counts_by_named_quality": {
+    "7:disjoint": 16,
+    "7:exact": 84,
+    "7:missing": 198,
+    "Maj7:disjoint": 43,
+    "Maj7:exact": 75,
+    "Maj7:missing": 182,
+    "dim:disjoint": 125,
+    "dim:exact": 94,
+    "dim:missing": 81,
+    "m7:disjoint": 36,
+    "m7:exact": 73,
+    "m7:missing": 185,
+    "m7:superset": 1,
+    "m7b5:disjoint": 19,
+    "m7b5:exact": 86,
+    "m7b5:missing": 194,
+    "maj:disjoint": 98,
+    "maj:exact": 94,
+    "maj:missing": 106,
+    "maj:superset": 2,
+    "min:disjoint": 92,
+    "min:exact": 94,
+    "min:missing": 114
+  }
+}

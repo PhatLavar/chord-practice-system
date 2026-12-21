@@ -1,0 +1,257 @@
+{
+  "protocol": "aux-audit-v1",
+  "kind": "Admission audit only (AUX-AUDIT-v1). No admission, training or doc change is authorized by this config.",
+  "locked": {
+    "date": "2026-12-21",
+    "by": "PhatLavar",
+    "protocol_note": ".claude/handoff/01-protocol-designer.md (LOCKED block, decisions D1-D7)",
+    "protocol_sha256": "6383ee3a3d12139be28834a10538f2aa8c148693575dd5bb4384c9dc7ab7c1b1",
+    "decisions": "D1 download exactly the section-2 list into ignored data/raw/aux/<ds>/; D2 S6 thresholds as written; D3 AAM BASS NOTE EXCEPTION and clip silence/decay -> X, never N; D4 tinyAAM incompatible -> audit AAM without audio, no mixes zip; D5 A7 on Kaggle CPU; D6 PhatLavar is the A8 listener; D7 later order SECD -> isolated-guitar-chords -> CASD (separate approvals)."
+  },
+  "layout": {
+    "archives": "data/raw/aux/{dataset}/archives",
+    "unpacked": "data/raw/aux/{dataset}/unpacked/{archive_stem}",
+    "unpack_records": "data/raw/aux/{dataset}/unpack-records",
+    "reports": "reports/aux-audit/{dataset}",
+    "work": "runs/aux-audit-v1",
+    "listening_audio": "runs/aux-audit-v1/listening/{dataset}",
+    "kaggle_input": "runs/exports/aux-audit-v1-nnls-probe.zip"
+  },
+  "zenodo_capture": {
+    "captured_at_utc": "2026-12-21T14:43:16Z",
+    "source": "https://zenodo.org/api/records/<id> (publisher md5 captured before any download)",
+    "api_json_sha256": {
+      "5794629": "3cad75abae61d618f9ec3afd1f575489814bcb020274607287bb633c7ace006e",
+      "6771120": "baf2a2827696dcc69e2c9e3a4b806f59a1ef1efe777696e6babac123e73aa977",
+      "7192653": "8cf383f926b26d1e64718d8651b35c0a640a7c2d73ed9a34b81fcf8b07fdf932",
+      "14963133": "f9cfd021e2b03362bfe06ef5e956e02efc4fd58ed6fad293e18bb3d6fffbfee1"
+    }
+  },
+  "order": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+  ],
+  "thresholds": {
+    "A0_licence": "cc-by-4.0",
+    "A2_max_bad_audio_fraction": 0.02,
+    "A3_min_encodable_hours": 1.0,
+    "A4_sounding_fraction": 0.5,
+    "A4_min_exact_plus_superset": 0.8,
+    "A4_hidden_extension_mask_rate": 0.05,
+    "A5_tolerance_seconds": 0.05,
+    "A5_min_boundary_hit_fraction": 0.9,
+    "A5_silence_db": -40.0,
+    "A5_capture_lag_tolerance_seconds": 0.02,
+    "A7_frame_tolerance": 1,
+    "A8_min_agree": 8,
+    "A8_segments": 10
+  },
+  "seed": 20261221,
+  "sampling": {
+    "probe": "numpy default_rng(seed).choice(len(sorted candidate ids), 10, replace=False) per dataset; the same files are the A5 audio probe set and the A7 NNLS probe set",
+    "listening": "fresh numpy default_rng(seed = 20261221).choice(len(sorted encodable labelled segments with audio), 10, replace=False) per dataset; excerpt = the segment from its start, capped at 10 s, channel mean, 24-bit PCM WAV at the native rate"
+  },
+  "signal": {
+    "onsets": "librosa 0.11 onset_strength (spectral flux on a mel spectrogram) + onset_detect default peak picking, hop 512 at the native rate, mono = channel mean",
+    "silence": "frame RMS (frame 2048, hop 512, centred) in dB re clip max; frame i covers [i*512, (i+1)*512) samples for masking",
+    "midi_grid": "A4 sounding test on a 10 ms grid: a pitch class counts when the union of its notes covers >= 50% of the label segment's grid frames"
+  },
+  "conversion_rule": "Bass/inversion kept in the raw Harte reference; collapsed only by acr.vocabulary.mapping/encode for the target. Anything not in a declared table is OOV (ignored).",
+  "datasets": {
+    "aam": {
+      "records": {
+        "5794629": {
+          "version": "v1.1.0",
+          "license": "cc-by-4.0",
+          "doi": "10.5281/zenodo.5794629",
+          "title": "AAM: Artificial Audio Multitracks Dataset"
+        },
+        "6771120": {
+          "version": "v1.1.0",
+          "license": "cc-by-4.0",
+          "doi": "10.5281/zenodo.6771120",
+          "title": "Tiny AAM: Sample from the Artificial Audio Multitracks Dataset"
+        }
+      },
+      "files": [
+        {
+          "record": "5794629",
+          "key": "0001-1000-annotations-v1.1.0.zip",
+          "size": 8451769,
+          "md5": "fab44c247f53292e7f4c37d4850aed70"
+        },
+        {
+          "record": "5794629",
+          "key": "1001-2000-annotations-v1.1.0.zip",
+          "size": 8601012,
+          "md5": "5ad193fc1bbc5987436667371771eecb"
+        },
+        {
+          "record": "5794629",
+          "key": "2001-3000-annotations-v1.1.0.zip",
+          "size": 8745087,
+          "md5": "61956732ad1751f9491a3ba4983a763e"
+        },
+        {
+          "record": "5794629",
+          "key": "0001-1000-midis.zip",
+          "size": 2108953,
+          "md5": "ced1350c5324febc79dec467f0296008"
+        },
+        {
+          "record": "5794629",
+          "key": "1001-2000-midis.zip",
+          "size": 3544696,
+          "md5": "98ce17c271aa3faf72b849ebd602198e"
+        },
+        {
+          "record": "5794629",
+          "key": "2001-3000-midis.zip",
+          "size": 3835784,
+          "md5": "a6d40ba074eac2b9e72f51d0203de2b3"
+        },
+        {
+          "record": "5794629",
+          "key": "info.zip",
+          "size": 11464390,
+          "md5": "15b395250d43a11e899908319e750b2f"
+        },
+        {
+          "record": "6771120",
+          "key": "tinyAAM.zip",
+          "size": 168412253,
+          "md5": "9121d5ae106747e67721bde0d55f9e00"
+        }
+      ],
+      "total_bytes": 215163944,
+      "label_source": "*_beatinfo.arff 'Chord name' per beat; consecutive equal beats merged; the last chord ends at the *_segments.arff 'end' mark",
+      "conversion_table": {
+        "<root>maj": "<root>:maj",
+        "<root>min": "<root>:min",
+        "N.C.": "N",
+        "BASS NOTE EXCEPTION": "X"
+      },
+      "conversion_note": "maj/min + N per arXiv 2508.05878 (S1) and D3. The 'N.C.' spelling of no-chord was seen in a symbol listing of archive 0001-1000 before this table was written; no seconds were counted before it.",
+      "a4": "all 3,000 songs; per encodable chord segment, pitch classes sounding >= 50% of it over all MIDI tracks except Drums and the melody-role instruments of info.zip instruments.txt (gating); also reported with melody included",
+      "a5": "chord-change boundaries (label changes inside a song; song start/end excluded) vs MIDI note onsets of all tracks for all 3,000 songs; audio: the same boundaries vs spectral-flux onsets of the tinyAAM mix on the 10 probe songs; each comparison gates",
+      "a6_group_key": "song ID (mix, stems and MIDI together); tinyAAM IDs checked byte-for-byte against the v1.1.0 annotations/MIDI (S2 compatibility, D4)",
+      "a2_denominator": "audio files present (tinyAAM mixes and stems); label-only songs without downloaded audio are by design (no mixes, D1) and counted separately",
+      "probe_candidates": "tinyAAM mixes (20 songs) when tinyAAM is byte-compatible; none otherwise (D4)",
+      "beat_reading_rule": "Found while reading (211 of 3,000 songs): some song parts list more beats than they last, so the time column jumps back at the next part. Rule: beat rows overrun by a later part are removed; where the overrun row and the later row at the same time (within 2 ms) disagree, that beat becomes X (ignored, never N); rows at or after the segments 'end' mark are dropped. Counts are reported in labels.json."
+    },
+    "jazznet": {
+      "records": {
+        "7192653": {
+          "version": "v1",
+          "license": "cc-by-4.0",
+          "doi": "10.5281/zenodo.7192653",
+          "title": "jazznet: A Dataset of Fundamental Piano Patterns for Music Audio Machine Learning Research"
+        }
+      },
+      "files": [
+        {
+          "record": "7192653",
+          "key": "metadata.tar.gz",
+          "size": 1981743,
+          "md5": "e14ad79fdb253ff824a97c233c9c4eef"
+        },
+        {
+          "record": "7192653",
+          "key": "midi.tar.gz",
+          "size": 2795015,
+          "md5": "e52bee19100484f55ad6bfb9d9191189"
+        },
+        {
+          "record": "7192653",
+          "key": "chords.tar.gz",
+          "size": 388949707,
+          "md5": "8039eb8440e4a2a9e18cb72e5f09436d"
+        },
+        {
+          "record": "7192653",
+          "key": "progressions-small.tar.gz",
+          "size": 1898014414,
+          "md5": "01a550cb55f3f4abb634c0481506f9c6"
+        }
+      ],
+      "total_bytes": 2291740879,
+      "label_source": "metadata/small.csv rows of type chord and progression (the subset matching progressions-small); name = <root>-<octave>-<mode>-<inversion>",
+      "conversion_table": {
+        "chord": {
+          "maj-chord": "maj",
+          "min-chord": "min",
+          "aug-chord": "aug",
+          "dim-chord": "dim",
+          "sus2-chord": "sus2",
+          "sus4-chord": "sus4",
+          "seventh-chord": "7",
+          "maj7-chord": "maj7",
+          "min7-chord": "min7",
+          "min7b5-chord": "hdim7",
+          "dim7-chord": "dim7",
+          "sixth-chord": "maj6"
+        },
+        "chord_other": "every other chord-type mode (maj2, maj3, min2, min3, perf4, perf5, tritone, maj6, min6, aug6, maj7_2, octave) is a two-note interval name, not a chord -> OOV (ignored); A4 reports their MIDI pitch-class counts",
+        "inversion": "inversion k -> bass = k-th tone of the quality's ascending chord-tone list; Harte /<degree> kept in the raw reference only",
+        "progression": "NOT DECLARED: no local documentation maps the roman-numeral pattern names (e.g. I-VI-ii-V-maj, ii#-V#-ii-V, ii-triV-I) to chord qualities. Progression labels are blocked (OOV for A3, excluded from A4 gating and A8) until PhatLavar approves a documented table; a MIDI pitch-class census is reported as a non-gating diagnostic."
+      },
+      "conversion_note": "Chord table from the mode names, S4 ('sixth' = maj6, 'seventh' = 7, min7b5 = hdim7) and the protocol; written before any seconds were counted. The mode/inversion lists and two progression MIDI files were inspected before writing it.",
+      "a4": "chord clips: metadata quality vs the pitch-class set of the clip MIDI (notes sounding >= 50% of the MIDI chord span); progressions: diagnostic census only (labels not declared)",
+      "a5": "chords: derived boundary = MIDI note-on (0 s) vs the first spectral-flux onset; labelled extent onset -> last frame >= -40 dB (rest X). progressions: derived per-chord starts at k * 2 s (60 bpm, 2 chords/measure, S3) vs onsets, and clip length vs n * 2 s; probe set = 5 chord + 5 progression clips (seeded within each type)",
+      "a6_group_key": "(type, mode, inversion) with every key/root and octave inside the group",
+      "probe_candidates": "5 chord clips + 5 progression clips with labels, seeded separately per type"
+    },
+    "guitar-techs": {
+      "records": {
+        "14963133": {
+          "version": null,
+          "license": "cc-by-4.0",
+          "doi": "10.1109/ICASSP49660.2025.10887996",
+          "title": "Guitar-TECHS: An Electric Guitar Dataset Covering Techniques, Musical Excerpts, Chords and Scales Using a Diverse Array of Hardware"
+        }
+      },
+      "files": [
+        {
+          "record": "14963133",
+          "key": "P1_chords.zip",
+          "size": 981741162,
+          "md5": "be9ef8bbdceb1912d565254e607a6d94"
+        },
+        {
+          "record": "14963133",
+          "key": "P2_chords.zip",
+          "size": 1150819056,
+          "md5": "eb6f74dd19162237189281688ad7ad2e"
+        }
+      ],
+      "total_bytes": 2132560218,
+      "label_source": "file naming <capture>_<position>_<quality> (positions Set1-Set4, Drop3) + per-string MIDI midi_<position>_<quality>.mid; one MIDI timeline per performance shared by its captures (directinput, micamp, ego, exo)",
+      "conversion_table": {
+        "maj": "maj",
+        "min": "min",
+        "aug": "aug",
+        "dim": "dim",
+        "Maj7": "maj7",
+        "m7": "min7",
+        "7": "7",
+        "m7b5": "hdim7"
+      },
+      "conversion_note": "Quality names from the file names and S5 (8 qualities). Written after listing file names and parsing one MIDI file (Set1_maj), before counting any seconds. The root is not in the file name: see label_rule.",
+      "chord_span_seconds": 4.0,
+      "window_lead_seconds": 0.5,
+      "label_rule": "MIDI notes are grouped by onset into 4 s windows [4k - 0.5, 4k + 3.5) (S5: 4 s per chord); chord k extent = first string note-on -> end of its last note; gaps between extents -> X. Root: the file name gives only the quality, so roots follow the chromatic-ascending order (S5): root_k = root_a + (k - a), anchored at the first chord a whose MIDI pitch-class set (notes sounding >= 50% of the extent) equals the named quality at exactly one root; a file with no anchor is X. Bass = lowest MIDI note when it is a non-root chord tone (kept in the raw reference only).",
+      "a4": "every chord of every performance: anchored label (root + named quality) vs MIDI pitch classes sounding >= 50% of the chord extent; also reported: whether the named quality fits the MIDI at any root",
+      "a5": "probe set = 10 seeded performances: MIDI chord starts vs spectral-flux onsets of the directinput (DI) capture; per-capture lag (micamp, ego, exo) vs DI by onset-envelope cross-correlation (hop 128, +-1 s), |lag| <= 20 ms agrees, otherwise recorded as an offset; -40 dB DI mask inside chord extents for all performances",
+      "a6_group_key": "(player, position, quality) = one performance; all 4 captures of a performance in one group",
+      "probe_candidates": "10 seeded performances; per performance one capture drawn with default_rng(seed) among its captures (A7 covers both wav and mp3 captures)",
+      "listening_capture": "micamp (microphone/amp capture)"
+    }
+  }
+}

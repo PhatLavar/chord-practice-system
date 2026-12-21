@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "group_key": "song ID (mix, stems and MIDI together); tinyAAM IDs checked byte-for-byte against the v1.1.0 annotations/MIDI (S2 compatibility, D4)",
+  "audio_files_hashed": 155,
+  "reference_matches": {},
+  "within_duplicates": [],
+  "tinyaam_main_overlap": [
+    "0001",
+    "0080",
+    "0192",
+    "0620",
+    "0758",
+    "0989",
+    "1014",
+    "1050",
+    "1545",
+    "1711",
+    "1941",
+    "2269",
+    "2395",
+    "2462",
+    "2602",
+    "2720",
+    "2828",
+    "2841",
+    "2990",
+    "3000"
+  ],
+  "tinyaam_byte_identical": true,
+  "label_sequence_duplicate_groups": 0,
+  "label_sequence_duplicate_songs": 0,
+  "timed_label_sequence_duplicate_songs": 0,
+  "other_leakage": "synthetic songs; Billboard overlap n/a by construction per paper (NOT verified)",
+  "reference_counts": {
+    "guitarset": 360,
+    "swd": 73
+  }
+}

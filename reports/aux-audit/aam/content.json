@@ -1,0 +1,46 @@
+{
+  "status": "mask",
+  "mask": "root+triad-only loss (hidden extensions)",
+  "rule": "all 3,000 songs; per encodable chord segment, pitch classes sounding >= 50% of it over all MIDI tracks except Drums and the melody-role instruments of info.zip instruments.txt (gating); also reported with melody included",
+  "grid_resolution_seconds": 0.01,
+  "songs": 3000,
+  "gating_melody_and_drums_excluded": {
+    "labelled_seconds": 451976.16079289967,
+    "class_seconds": {
+      "exact": 208454.51697589824,
+      "superset": 163682.293330001,
+      "missing": 78456.21701715041,
+      "disjoint": 1383.13346985
+    },
+    "exact_plus_superset_fraction": 0.8233549522900973,
+    "majmin_seconds": 451976.16079287056,
+    "hidden_extension_seconds": 86552.01950649996,
+    "hidden_extension_rate": 0.1914968686726037
+  },
+  "reported_melody_included": {
+    "labelled_seconds": 451976.1607929014,
+    "class_seconds": {
+      "exact": 199005.6698172994,
+      "superset": 173726.81689390144,
+      "missing": 78315.16097780057,
+      "disjoint": 928.5131039000012
+    },
+    "exact_plus_superset_fraction": 0.8246728899535687,
+    "majmin_seconds": 451976.16079287056,
+    "hidden_extension_seconds": 92246.99519580102,
+    "hidden_extension_rate": 0.2040970369631409
+  },
+  "diagnostic_any_overlap_not_gating": {
+    "labelled_seconds": 451976.1607929011,
+    "class_seconds": {
+      "exact": 144886.90654799435,
+      "superset": 276348.8461078967,
+      "missing": 30728.02992831007,
+      "disjoint": 12.378208699999975
+    },
+    "exact_plus_superset_fraction": 0.93198666035155,
+    "majmin_seconds": 451976.16079287056,
+    "hidden_extension_seconds": 0.0,
+    "hidden_extension_rate": 0.0
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "status": {
+    "A0": "pass",
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "fail",
+    "A5": "not run",
+    "A6": "not run",
+    "A7": "not run",
+    "A8": "not run"
+  },
+  "stopped_at": "A4",
+  "masks_triggered": [],
+  "mechanical_decision_so_far": "REJECT",
+  "A2": {
+    "status": "pass",
+    "audio_files": 224,
+    "bad_audio_files": 0,
+    "bad_fraction": 0.0,
+    "performances": 56,
+    "captures_per_performance": {
+      "4": 56
+    },
+    "midi_without_audio": [],
+    "junk_entries_excluded": 81,
+    "junk_examples": [
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Drop3_m7.wav",
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Drop3_m7b5.wav",
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Set1_aug.wav",
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Set1_dim.wav",
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Set1_m7.wav",
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Set1_m7b5.wav",
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Set1_Maj7.wav",
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Set2_7.wav",
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Set2_aug.wav",
+      "P1:__MACOSX/P1_chords/audio/directinput/._directinput_Set2_dim.wav"
+    ],
+    "formats": {
+      "directinput:48000Hz/1ch/PCM_24": 28,
+      "ego:48000Hz/2ch/MPEG_LAYER_III": 56,
+      "exo:48000Hz/2ch/MPEG_LAYER_III": 56,
+      "micamp:48000Hz/1ch/PCM_16": 28,
+      "directinput:48000Hz/2ch/PCM_24": 28,
+      "micamp:48000Hz/2ch/PCM_16": 28
+    },
+    "total_audio_seconds": 36563.158520833334
+  }
+}

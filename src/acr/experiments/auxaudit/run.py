@@ -1,0 +1,265 @@
+"""AUX-AUDIT-v1 local driver: A0-A6 + A9 per dataset, A8 listening sheet, A7 Kaggle input.
+
+    python -I -m acr.experiments.auxaudit.run --stage audit --dataset aam
+    python -I -m acr.experiments.auxaudit.run --stage package --output runs/exports/...zip
+
+Readers run with `python -I`, from the repository root, never inside a data directory.
+"""
+
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import zipfile
+
+import soundfile as sf
+
+from acr.common.io import read_json, write_json, write_rows
+from acr.data.auxaudit.reference import reference_hashes
+from acr.data.auxaudit.signal import inventory
+from acr.experiments.auxaudit.common import (
+    Ledger,
+    load,
+    provenance,
+    sample,
+    unpack,
+    where,
+    write_outputs,
+)
+
+INPUT_NAME = "aux-audit-v1-nnls-probe"
+EXCERPT_SECONDS = 10.0
+LISTENING_FIELDS = (
+    "item",
+    "dataset",
+    "segment",
+    "unit",
+    "start_s",
+    "end_s",
+    "excerpt_start_s",
+    "excerpt_end_s",
+    "label_raw",
+    "label_harte",
+    "excerpt_file",
+    "excerpt_sha256",
+    "answer",
+    "note",
+)
+
+
+def adapter(cfg, dataset):
+    if dataset == "aam":
+        from acr.experiments.auxaudit.aam import AAM
+
+        return AAM(cfg)
+    if dataset == "jazznet":
+        from acr.experiments.auxaudit.jazznet import Jazznet
+
+        return Jazznet(cfg)
+    if dataset == "guitar-techs":
+        from acr.experiments.auxaudit.guitar_techs import GuitarTechs
+
+        return GuitarTechs(cfg)
+    raise ValueError("Unknown dataset " + dataset)
+
+
+def references(cfg):
+    """Cached GuitarSet/SWD hash table under the ignored work directory."""
+    cache = Path(cfg["layout"]["work"]) / "reference-hashes.json"
+    if cache.exists():
+        return read_json(cache)
+    hashes, counts = reference_hashes(".")
+    value = dict(hashes=hashes, counts=counts)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    write_json(cache, value)
+    return value
+
+
+def probe_record(cfg, dataset, ds, probes):
+    rows = []
+    for pid in probes:
+        path = ds.probe_file(pid)
+        raw = path.read_bytes()
+        rows.append(
+            dict(
+                probe=pid,
+                source=path.as_posix(),
+                sha256=hashlib.sha256(raw).hexdigest(),
+                **inventory(raw),
+            )
+        )
+    return dict(
+        status="pending",
+        reason="A7 runs on Kaggle CPU (D5); results come back from PhatLavar's run",
+        environment="Kaggle CPU, Linux x86_64, pinned src/acr/data/nnls.py (Sonic Annotator 1.7 + "
+        "nnls-chroma 4c5f214)",
+        recipe="channel mean -> acr.data.nnls.extract (soxr_hq to 44.1 kHz, step 2048, block "
+        "16384); checks: finite, non-negative, frames = ceil(resampled samples / 2048) +-1, "
+        "CPU s per audio hour",
+        kaggle_input=INPUT_NAME + ".zip",
+        probes=rows,
+    )
+
+
+def listening(cfg, dataset, ds):
+    """A8 sheet: 10 seeded labelled segments; excerpts in the ignored work directory."""
+    sheet = where(cfg, "reports", dataset) / "listening.csv"
+    if sheet.exists():
+        import csv
+
+        with sheet.open(encoding="utf-8") as stream:
+            if any(row.get("answer") for row in csv.DictReader(stream)):
+                raise FileExistsError("listening.csv already has answers; refusing to overwrite")
+    count = cfg["thresholds"]["A8_segments"]
+    candidates = {c[0]: c for c in ds.listening_candidates()}
+    chosen = sample(list(candidates), count, cfg["seed"])
+    folder = where(cfg, "listening_audio", dataset)
+    folder.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for number, key in enumerate(chosen, 1):
+        _, unit, raw, harte, start, stop = candidates[key]
+        samples, rate = sf.read(io.BytesIO(ds.listening_audio(unit).read_bytes()), always_2d=True)
+        end = min(stop, start + EXCERPT_SECONDS)
+        clip = samples[int(round(start * rate)) : int(round(end * rate))].mean(axis=1)
+        name = f"{number:02d}.wav"
+        buffer = io.BytesIO()
+        sf.write(buffer, clip, rate, format="WAV", subtype="PCM_24")
+        (folder / name).write_bytes(buffer.getvalue())
+        rows.append(
+            dict(
+                item=number,
+                dataset=dataset,
+                segment=key,
+                unit=unit,
+                start_s=round(start, 6),
+                end_s=round(stop, 6),
+                excerpt_start_s=round(start, 6),
+                excerpt_end_s=round(end, 6),
+                label_raw=raw,
+                label_harte=harte,
+                excerpt_file=(folder / name).as_posix(),
+                excerpt_sha256=hashlib.sha256(buffer.getvalue()).hexdigest(),
+                answer="",
+                note="",
+            )
+        )
+    return rows, dict(
+        status="pending",
+        reason="PhatLavar listens and fills answer = agree / disagree / unsure (D6)",
+        candidates=len(candidates),
+        sampled=len(rows),
+        excerpt_cap_seconds=EXCERPT_SECONDS,
+        downmix="channel mean",
+    )
+
+
+def audit(cfg, dataset):
+    where(cfg, "reports", dataset).mkdir(parents=True, exist_ok=True)
+    ledger = Ledger()
+    ledger.run("A0", lambda: provenance(cfg, dataset))
+    ledger.run("A1", lambda: unpack(cfg, dataset))
+    extras = dict(csv={}, summary={})
+    if ledger.stopped_at:
+        return write_outputs(cfg, dataset, ledger, extras)
+    ds = adapter(cfg, dataset)
+    if hasattr(ds, "probe_sample"):
+        probes = ds.probe_sample(cfg["seed"])
+    else:
+        probes = sample(ds.probe_candidates(), 10, cfg["seed"])
+    a2 = ledger.run("A2", ds.a2)
+    if a2:
+        extras["csv"]["inventory.csv"] = a2.pop("rows")
+        extras["summary"]["A2"] = a2
+    ledger.run("A3", ds.a3)
+    ledger.run("A4", ds.a4)
+    ledger.run("A5", lambda: ds.a5(probes))
+    refs = references(cfg) if not ledger.stopped_at else None
+    a6 = ledger.run("A6", lambda: ds.a6(refs["hashes"]))
+    if a6:
+        a6["reference_counts"] = refs["counts"]
+        extras["csv"]["groups.csv"] = a6.pop("groups")
+    if ledger.pending("A7", "Kaggle CPU run by PhatLavar (D5)"):
+        if probes:
+            ledger.results["A7"] = probe_record(cfg, dataset, ds, probes)
+        else:
+            ledger.results["A7"] = dict(
+                status="pending",
+                reason="no audio probe files available for this dataset",
+                probes=[],
+            )
+    if ledger.pending("A8", "PhatLavar listening (D6)"):
+        rows, record = listening(cfg, dataset, ds)
+        ledger.results["A8"] = record
+        extras["summary"]["A8"] = record
+        if rows:
+            write_rows(where(cfg, "reports", dataset) / "listening.csv", rows)
+    return write_outputs(cfg, dataset, ledger, extras)
+
+
+def package(cfg, output):
+    """Kaggle Input: the pending A7 probe files of every dataset plus a manifest."""
+    output = Path(output)
+    if output.name != INPUT_NAME + ".zip" or output.exists():
+        raise ValueError(f"Use a fresh output path named {INPUT_NAME}.zip")
+    manifest = dict(protocol=cfg["protocol"], seed=cfg["seed"], files=[])
+    payload = []
+    for dataset in cfg["datasets"]:
+        record_path = where(cfg, "reports", dataset) / "nnls_probe.json"
+        if not record_path.exists():
+            continue
+        record = read_json(record_path)
+        if record.get("status") != "pending":
+            continue
+        for number, probe in enumerate(record["probes"], 1):
+            source = Path(probe["source"])
+            raw = source.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != probe["sha256"]:
+                raise ValueError("Probe audio changed since the audit: " + probe["source"])
+            member = f"{dataset}/{number:02d}{source.suffix.lower()}"
+            manifest["files"].append(
+                dict(
+                    dataset=dataset,
+                    probe=probe["probe"],
+                    member=member,
+                    sha256=probe["sha256"],
+                    sample_rate=probe["sample_rate"],
+                    channels=probe["channels"],
+                    audio_frames=probe["frames"],
+                )
+            )
+            payload.append((member, raw))
+    if not payload:
+        raise ValueError("No pending A7 probes to package")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_suffix(".zip.part")
+    with zipfile.ZipFile(temporary, "x", zipfile.ZIP_STORED) as archive:
+        for member, raw in payload:
+            archive.writestr(f"{INPUT_NAME}/{member}", raw)
+        archive.writestr(f"{INPUT_NAME}/manifest.json", json.dumps(manifest, indent=2) + "\n")
+    temporary.replace(output)
+    manifest_sha = hashlib.sha256((json.dumps(manifest, indent=2) + "\n").encode()).hexdigest()
+    return output, manifest_sha
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=Path("configs/auxaudit/aux-audit-v1.json"))
+    parser.add_argument("--stage", choices=("audit", "package"), required=True)
+    parser.add_argument("--dataset", choices=("aam", "jazznet", "guitar-techs"))
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    cfg = load(args.config)
+    if args.stage == "audit":
+        if args.dataset is None:
+            parser.error("--dataset is required")
+        print(json.dumps(audit(cfg, args.dataset), indent=2))
+    else:
+        if args.output is None:
+            parser.error("--output is required")
+        path, manifest_sha = package(cfg, args.output)
+        print(path, "manifest sha256", manifest_sha)
+
+
+if __name__ == "__main__":
+    main()

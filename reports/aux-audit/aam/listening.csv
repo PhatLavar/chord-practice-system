@@ -1,0 +1,11 @@
+item,dataset,segment,unit,start_s,end_s,excerpt_start_s,excerpt_end_s,label_raw,label_harte,excerpt_file,excerpt_sha256,answer,note
+1,aam,0192#003,0192,8.674699,11.566265,8.674699,11.566265,A#maj,A#:maj,runs/aux-audit-v1/listening/aam/01.wav,b91bb142e093f235c634606e5336dab9137a3a57c1ad9cd5816121e9a7056505,,
+2,aam,0758#010,0758,19.159664,20.168068,19.159664,20.168068,Fmaj,F:maj,runs/aux-audit-v1/listening/aam/02.wav,99a009c57cc60f361235683f1f5b28037ea671c0ccd3265bc92bf78afda2000d,,
+3,aam,0758#058,0758,114.95798,116.974785,114.95798,116.974785,C#maj,C#:maj,runs/aux-audit-v1/listening/aam/03.wav,82731d5a60c340e24b5a604abbb530e9993c2462d4df2f128c29721d576bda09,,
+4,aam,1941#033,1941,78.8727,80.391685,78.8727,80.391685,C#min,C#:min,runs/aux-audit-v1/listening/aam/04.wav,3f53dcbf60eb6ee65517862759a51815b6f23b858458f8e9d38278549361864d,,
+5,aam,2395#076,2395,153.07088,154.96063,153.07088,154.96063,Dmin,D:min,runs/aux-audit-v1/listening/aam/05.wav,fa77c6aacbe303dbf4a1784836c6f8102061fc31c401a062892015b60277d3a6,,
+6,aam,2602#052,2602,94.214874,95.20661,94.214874,95.20661,Emaj,E:maj,runs/aux-audit-v1/listening/aam/06.wav,4214b4f1a0ea0a83feabe3a0575aac9f324694b5644934d3ef3ff29b0569c693,,
+7,aam,2828#013,2828,28.503803,31.360947,28.503803,31.360947,D#min,D#:min,runs/aux-audit-v1/listening/aam/07.wav,4ed5e09b4ff4db2679fb1d589678e1f99c7e8323bb21920d45028cf6e4bb217a,,
+8,aam,2841#043,2841,61.5,62.25,61.5,62.25,Emin,E:min,runs/aux-audit-v1/listening/aam/08.wav,55b2adad31e75e6996f9ac429bb9088c8337b6fc670cbc8ba33ccae3bf7cbd7d,,
+9,aam,2841#087,2841,124.5,126.0,124.5,126.0,C#min,C#:min,runs/aux-audit-v1/listening/aam/09.wav,11e4b54729bda48782c6df02cead4573b75fa0a20f0a7b392692912a2c89577e,,
+10,aam,2841#096,2841,138.0,139.5,138.0,139.5,F#maj,F#:maj,runs/aux-audit-v1/listening/aam/10.wav,b53232d35e417aee6fafeec31898452d4abe659c9d7d4701271666e1b6081d5f,,

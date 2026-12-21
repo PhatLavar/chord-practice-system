@@ -1,0 +1,91 @@
+{
+  "status": "pass",
+  "failed_comparisons": [],
+  "rule": "chord-change boundaries (label changes inside a song; song start/end excluded) vs MIDI note onsets of all tracks for all 3,000 songs; audio: the same boundaries vs spectral-flux onsets of the tinyAAM mix on the 10 probe songs; each comparison gates",
+  "tolerance_seconds": 0.05,
+  "midi": {
+    "boundaries": 204389,
+    "hit_fraction": 0.9997504758083849,
+    "median_distance_s": 6.19999999855736e-05
+  },
+  "audio": {
+    "used": true,
+    "probe_songs": [
+      "0080",
+      "0192",
+      "0620",
+      "1014",
+      "1711",
+      "1941",
+      "2395",
+      "2462",
+      "2828",
+      "2990"
+    ],
+    "boundaries": 655,
+    "hit_fraction": 0.9206106870229007,
+    "per_song": [
+      {
+        "song": "0080",
+        "boundaries": 41,
+        "hits": 32,
+        "median_signed_offset_s": 0.018269448979594927
+      },
+      {
+        "song": "0192",
+        "boundaries": 43,
+        "hits": 27,
+        "median_signed_offset_s": 0.018548752834462334
+      },
+      {
+        "song": "0620",
+        "boundaries": 90,
+        "hits": 90,
+        "median_signed_offset_s": 0.014245136054420016
+      },
+      {
+        "song": "1014",
+        "boundaries": 78,
+        "hits": 78,
+        "median_signed_offset_s": 0.013887580952379963
+      },
+      {
+        "song": "1711",
+        "boundaries": 50,
+        "hits": 50,
+        "median_signed_offset_s": 0.015047037414969822
+      },
+      {
+        "song": "1941",
+        "boundaries": 68,
+        "hits": 64,
+        "median_signed_offset_s": 0.014195181405895596
+      },
+      {
+        "song": "2395",
+        "boundaries": 81,
+        "hits": 81,
+        "median_signed_offset_s": 0.01458309750567821
+      },
+      {
+        "song": "2462",
+        "boundaries": 44,
+        "hits": 44,
+        "median_signed_offset_s": 0.01432460317460027
+      },
+      {
+        "song": "2828",
+        "boundaries": 56,
+        "hits": 33,
+        "median_signed_offset_s": 0.014153083900218633
+      },
+      {
+        "song": "2990",
+        "boundaries": 104,
+        "hits": 104,
+        "median_signed_offset_s": 0.014091258503398763
+      }
+    ]
+  },
+  "clip_mask": "not applicable (song-level labels, not clip labels)"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "pass",
+  "declared_table": {
+    "maj": "maj",
+    "min": "min",
+    "aug": "aug",
+    "dim": "dim",
+    "Maj7": "maj7",
+    "m7": "min7",
+    "7": "7",
+    "m7b5": "hdim7"
+  },
+  "table_note": "Quality names from the file names and S5 (8 qualities). Written after listing file names and parsing one MIDI file (Set1_maj), before counting any seconds. The root is not in the file name: see label_rule.",
+  "label_rule": "MIDI notes are grouped by onset into 4 s windows [4k - 0.5, 4k + 3.5) (S5: 4 s per chord); chord k extent = first string note-on -> end of its last note; gaps between extents -> X. Root: the file name gives only the quality, so roots follow the chromatic-ascending order (S5): root_k = root_a + (k - a), anchored at the first chord a whose MIDI pitch-class set (notes sounding >= 50% of the extent) equals the named quality at exactly one root; a file with no anchor is X. Bass = lowest MIDI note when it is a non-root chord tone (kept in the raw reference only).",
+  "performances": 56,
+  "chords": 2192,
+  "files_without_root_anchor": [
+    "P1|Set1|aug",
+    "P1|Set2|aug",
+    "P1|Set3|aug",
+    "P1|Set4|aug",
+    "P2|Set1|aug",
+    "P2|Set2|aug",
+    "P2|Set3|aug",
+    "P2|Set4|aug"
+  ],
+  "seconds_basis": "per performance (one MIDI timeline); each performance has up to 4 captures of the same labels",
+  "raw_seconds": {
+    "7": 1104.4708333333333,
+    "Maj7": 1111.5125,
+    "aug": 366.21249999999986,
+    "dim": 1087.8322916666668,
+    "gap": 1059.0229166666686,
+    "m7": 1084.6333333333325,
+    "m7b5": 1107.1427083333333,
+    "maj": 1109.5250000000003,
+    "min": 1097.920833333334
+  },
+  "conversion_examples": {
+    "7": "C#:7/b7",
+    "Maj7": "C#:maj7/7",
+    "aug": "X",
+    "dim": "B:dim",
+    "gap": "X",
+    "m7": "C#:min7/b7",
+    "m7b5": "C#:hdim7",
+    "maj": "Bb:maj",
+    "min": "Bb:min"
+  },
+  "quality_seconds": {
+    "7": 1104.4708333333333,
+    "dim": 1087.8322916666668,
+    "hdim7": 1107.1427083333333,
+    "maj": 1109.5250000000003,
+    "maj7": 1111.5125,
+    "min": 1097.920833333334,
+    "min7": 1084.6333333333325
+  },
+  "totals": {
+    "N": 0.0,
+    "X": 1425.2354166666682,
+    "OOV": 0.0,
+    "encodable": 7703.037499999985,
+    "inverted": 698.3708333333334
+  },
+  "encodable_hours": 2.139732638888885
+}

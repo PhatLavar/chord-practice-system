@@ -1,0 +1,132 @@
+{
+  "status": "fail",
+  "rule": "chords: derived boundary = MIDI note-on (0 s) vs the first spectral-flux onset; labelled extent onset -> last frame >= -40 dB (rest X). progressions: derived per-chord starts at k * 2 s (60 bpm, 2 chords/measure, S3) vs onsets, and clip length vs n * 2 s; probe set = 5 chord + 5 progression clips (seeded within each type)",
+  "tolerance_seconds": 0.05,
+  "probe_boundaries": 24,
+  "probe_hit_fraction": 0.5833333333333334,
+  "probes": [
+    {
+      "clip": "B-1-maj-chord-2",
+      "type": "chord",
+      "boundaries": 1,
+      "hits": 0,
+      "distances": [
+        0.096
+      ],
+      "detected_onsets": 2
+    },
+    {
+      "clip": "C-6-min7-chord-3",
+      "type": "chord",
+      "boundaries": 1,
+      "hits": 0,
+      "distances": [
+        0.096
+      ],
+      "detected_onsets": 8
+    },
+    {
+      "clip": "F-1-maj7-chord-0",
+      "type": "chord",
+      "boundaries": 1,
+      "hits": 0,
+      "distances": [
+        0.096
+      ],
+      "detected_onsets": 1
+    },
+    {
+      "clip": "F-4-dim-chord-2",
+      "type": "chord",
+      "boundaries": 1,
+      "hits": 0,
+      "distances": [
+        0.096
+      ],
+      "detected_onsets": 10
+    },
+    {
+      "clip": "F-4-min7-chord-3",
+      "type": "chord",
+      "boundaries": 1,
+      "hits": 0,
+      "distances": [
+        0.096
+      ],
+      "detected_onsets": 11
+    },
+    {
+      "clip": "B-1-I-i#-ii-V-195",
+      "type": "progression",
+      "boundaries": 4,
+      "hits": 3,
+      "distances": [
+        0.096,
+        0.04800000000000004,
+        0.03200000000000003,
+        0.04800000000000004
+      ],
+      "detected_onsets": 7
+    },
+    {
+      "clip": "C-6-I-i#-ii-V-188",
+      "type": "progression",
+      "boundaries": 4,
+      "hits": 3,
+      "distances": [
+        2.016,
+        0.016000000000000014,
+        0.03200000000000003,
+        0.016000000000000014
+      ],
+      "detected_onsets": 6
+    },
+    {
+      "clip": "F-1-I-i#-ii-V-42",
+      "type": "progression",
+      "boundaries": 4,
+      "hits": 3,
+      "distances": [
+        0.096,
+        0.04800000000000004,
+        0.03200000000000003,
+        0.04800000000000004
+      ],
+      "detected_onsets": 7
+    },
+    {
+      "clip": "F-4-I-i#-ii-V-102",
+      "type": "progression",
+      "boundaries": 4,
+      "hits": 3,
+      "distances": [
+        2.016,
+        0.016000000000000014,
+        0.03200000000000003,
+        0.016000000000000014
+      ],
+      "detected_onsets": 6
+    },
+    {
+      "clip": "F-4-ii-V-I-maj-18",
+      "type": "progression",
+      "boundaries": 3,
+      "hits": 2,
+      "distances": [
+        2.016,
+        0.016000000000000014,
+        0.03200000000000003
+      ],
+      "detected_onsets": 4
+    }
+  ],
+  "chord_clip_mask": {
+    "threshold_db": -40.0,
+    "labelled_hours_after_mask": 1.4918150173611242,
+    "x_hours": 1.4843625868055481,
+    "clips_without_loud_frames": 0
+  },
+  "progression_length_minus_n_times_2s_histogram": {
+    "2.0": 5876
+  }
+}

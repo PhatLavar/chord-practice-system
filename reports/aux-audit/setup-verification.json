@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-21",
+  "status": "locally checked (A0-A6 + A9 local; A7 Kaggle CPU run and A8 listening pending on PhatLavar)",
+  "protocol": ".claude/handoff/01-protocol-designer.md (AUX-AUDIT-v1, LOCKED by PhatLavar 2026-12-21)",
+  "protocol_sha256": "6383ee3a3d12139be28834a10538f2aa8c148693575dd5bb4384c9dc7ab7c1b1",
+  "base_revision": "207ef8f8b951ca7e91520b4b74f36a8a1699584b",
+  "committed": false,
+  "config": "configs/auxaudit/aux-audit-v1.json",
+  "config_sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f",
+  "notebook": "notebooks/auxaudit/a01_aux_nnls_probe.ipynb",
+  "notebook_sha256_lf": "34bc5f083905301e05f0c1b95f47d6c234980e348b017d443b58c9e54ffe4c68",
+  "notebook_revision": "exp/aux-audit-v1 (tag not created; main session cuts it on the pinning commit)",
+  "code_sha256_lf": {
+    "src/acr/data/auxaudit/__init__.py": "88a12a483d84ea98d941daf6330bba6596d68a47dadf684f4e1ae4086d246d15",
+    "src/acr/data/auxaudit/aam.py": "bf6db86f617160c33d7b320e86e82045c936963ca8fba458d5405eddd3b84e83",
+    "src/acr/data/auxaudit/archive.py": "8ed925dbc0b9977003fa8d40732f5019883a5564726b749a968dd9fb043103de",
+    "src/acr/data/auxaudit/guitar_techs.py": "d58cb23a85daba465bd79fdd56eb5b56151bebdccac2ef5240811dd0cb348722",
+    "src/acr/data/auxaudit/jazznet.py": "4600dffc6d36272c782a3de233f0cf299b9e175d137ed79fc8e194a4e8a4e0db",
+    "src/acr/data/auxaudit/labels.py": "e79e58c9fac22368a891791dc9928b04fb597ca8b5525a5edce9ec85c14d658a",
+    "src/acr/data/auxaudit/midi.py": "a0eb5ee3663886d9debfbf2cdbf58b6b5a0c5652f3fb317da117ae83d6752233",
+    "src/acr/data/auxaudit/reference.py": "47d11d06cbdc23a3381af7efbc6a26a554fce020a1a42ca686729e3ed585ec3b",
+    "src/acr/data/auxaudit/signal.py": "05479de2c086d98e1da5db1b17954a7520f63021b0c474920152450e19a75896",
+    "src/acr/experiments/auxaudit/__init__.py": "338e976d3bd446025a32f33565b86fa6194504cac08a54951bbb749c8f38f106",
+    "src/acr/experiments/auxaudit/aam.py": "a6af6304ac6f5cbf7c2af8e3fc9471ac0220d317c628fb67b722d5dfcde39263",
+    "src/acr/experiments/auxaudit/common.py": "0e32c6bea5dd482734984ef1a4a89230958e3ce2a70499b837abb6e0183d6f80",
+    "src/acr/experiments/auxaudit/guitar_techs.py": "f46e469870f38f782639f4e89ecd6332230729c80c706f7c24fdad678ab10252",
+    "src/acr/experiments/auxaudit/jazznet.py": "b5eac0ddb793aae405a33869d2b1b122dabf28c3b829df242d3b99c408efb9f1",
+    "src/acr/experiments/auxaudit/probe.py": "f40be70d825215faa9bf0d8e394c753f1a6ccadabe431ec76780affd165b117a",
+    "src/acr/experiments/auxaudit/run.py": "96289ae71906df4d09add123d7ab0036aa67c10902809b4eb95c35da8593fee2",
+    "tests/test_aux_audit.py": "f578f0a3faf78aa3feee0c6fe72fb2d26da2536d57e16261201e4091690a561b",
+    "tests/test_notebook_setup.py": "71be83c2e51bd8158a36cd210de9c0bc045ae35826540448904d75928290a863"
+  },
+  "skills_used": "none",
+  "downloads": {
+    "approval": "D1 (PhatLavar, 2026-12-21): exactly the section-2 list into ignored data/raw/aux/<ds>/archives/",
+    "publisher_md5_captured_before_download": "Zenodo API JSON for records 5794629, 6771120, 7192653, 14963133 at 2026-12-21T14:43:16Z (copies in ignored data/raw/aux/zenodo-api/, SHA-256 pinned in the config)",
+    "files": 14,
+    "bytes": 4639465041,
+    "md5_match": "14/14 (see reports/aux-audit/<ds>/provenance.json)",
+    "resumes": "progressions-small.tar.gz, P1_chords.zip and P2_chords.zip were resumed with curl -C - after server disconnects; MD5 matched afterwards",
+    "nothing_else_downloaded": true
+  },
+  "audit_commands": [
+    ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --stage audit --dataset aam",
+    ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --stage audit --dataset jazznet",
+    ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --stage audit --dataset guitar-techs",
+    ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --stage package --output runs/exports/aux-audit-v1-nnls-probe.zip"
+  ],
+  "tests": {
+    "command": ".venv/Scripts/python -m unittest discover -s tests",
+    "ran": 258,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "skipped_note": "pending-tag checks for exp/aux-audit-v1 (tag not created yet)",
+    "new_tests": "tests/test_aux_audit.py: 33 known-answer tests (MIDI reader, sounding/grid classes, content classes, hidden extension, label accounting, AAM ARFF/overrun rule, jazznet names/inversions, Guitar-TECHS windows/anchor/lag, safe unpack refusals, clip mask, ledger stop rule, seeded sample, probe input install)",
+    "black_check": "src/acr/data/auxaudit, src/acr/experiments/auxaudit, tests/test_aux_audit.py, tests/test_notebook_setup.py unchanged"
+  },
+  "cpu_smoke": {
+    "what": "probe CLI (--smoke and full) on the real Kaggle Input ZIP: install from ZIP, manifest pin and per-file SHA-256 checks, decode + expected NNLS frame counts for all 10 probes, per-dataset JSON, results-ZIP export; notebook setup cell executed by tests/test_notebook_setup.py; tools/verify_structure.py static check",
+    "nnls_executed": false,
+    "nnls_note": "Sonic Annotator/nnls-chroma need Linux x86_64 (D5: Kaggle CPU); on Windows the smoke used a tools.json with absent binaries, so every probe took the recorded extraction-error path (status fail by construction). No A7 result is claimed.",
+    "manifest_wrong_pin_refused": true,
+    "package_refuses_overwrite": true
+  },
+  "kaggle_input": {
+    "path": "runs/exports/aux-audit-v1-nnls-probe.zip",
+    "zip_sha256": "4b5b91f3468dbc981c875b76907a6e42b7004f275e99aaca9f2216f7863ad2a2",
+    "manifest_sha256": "f687f2fd65620675176b6c7ef624f00dc6b654d5edc842fcee95b3d14b235ff7",
+    "contents": "10 AAM probe mixes (tinyAAM mp3, seed 20261221); jazznet and Guitar-TECHS stopped before A7",
+    "expected_output": "aux-audit-v1-nnls-probe-results.zip"
+  },
+  "listening": {
+    "sheet": "reports/aux-audit/aam/listening.csv (answers blank)",
+    "excerpts": "runs/aux-audit-v1/listening/aam/01.wav..10.wav (ignored)",
+    "datasets": "AAM only; jazznet and Guitar-TECHS stopped before A8"
+  },
+  "per_check_status": {
+    "aam": {
+      "A0": "pass",
+      "A1": "pass",
+      "A2": "pass",
+      "A3": "pass",
+      "A4": "mask",
+      "A5": "pass",
+      "A6": "pass",
+      "A7": "pending",
+      "A8": "pending"
+    },
+    "guitar-techs": {
+      "A0": "pass",
+      "A1": "pass",
+      "A2": "pass",
+      "A3": "pass",
+      "A4": "fail",
+      "A5": "not run",
+      "A6": "not run",
+      "A7": "not run",
+      "A8": "not run"
+    },
+    "jazznet": {
+      "A0": "pass",
+      "A1": "pass",
+      "A2": "pass",
+      "A3": "pass",
+      "A4": "pass",
+      "A5": "fail",
+      "A6": "not run",
+      "A7": "not run",
+      "A8": "not run"
+    }
+  },
+  "report_sha256_lf": {
+    "aam": {
+      "checks.json": "bf8e033c906102a608e4e27811d2e9abcd3303566434b5bb60a8cf46d5b91e70",
+      "content.json": "611a11f44cd78a56b8f43ad9be706822bb04109ed4e956d2c14c2bc4b75a6f8e",
+      "groups.csv": "2eb5eda7f07242e345fa4a2f290d1dbbaa4fd8777499444d271cafe064667460",
+      "inventory.csv": "0368718981b6398087cebbe1019eb8d1752d647ddee2014af06575b9642f040d",
+      "labels.json": "c5740228545f8700db6cb11b82b5ff418eebef84f4b036953d3741cb03a56b7b",
+      "leakage.json": "0d3e13759d5def9fa42945a81a1437e6eef2998cb5d269a3cb8417da05b9ad9c",
+      "listening.csv": "2d39d153f4ccf0c0fc8ce31da7f5c26720a8180b4fa8c0445c92455aba91278d",
+      "nnls_probe.json": "580b8d7b5b90334341f6589725d63ee61837e8c0d80dd02bb33a6444976af499",
+      "provenance.json": "4d5f7590ec83a84c9b85575ab98c73fecf4deb5a2d0f1234df741b710ce77fd5",
+      "timing.json": "fd9941d9935ec245db4323313815d544c5ec04359ed4ee75618ef000578eeeb0"
+    },
+    "guitar-techs": {
+      "checks.json": "f2753993256eaedce0e16c8fb18082767c72672b4ed7996ac1c829fdd8188160",
+      "content.json": "34b263c504dc2204d91c48db7404d40d07f3769296d6a8b16f2e94e7bd7c0231",
+      "inventory.csv": "e14bc1946fbe831996083ca848851b9cd6b1743bef0cc5856991128653b6bbb7",
+      "labels.json": "7249ac069755a88160d9de181f5f036be5766625d4deb3d5b28f0b03e5551bcb",
+      "leakage.json": "14b2b547a5e3a140d12ac0508b59375772b5c1fb61cd21d47af4c23f59f336cb",
+      "nnls_probe.json": "14b2b547a5e3a140d12ac0508b59375772b5c1fb61cd21d47af4c23f59f336cb",
+      "provenance.json": "448c12595043ff2017cc9d6d26607c3e334177568eaf3112c46d4d87beeb99cc",
+      "timing.json": "14b2b547a5e3a140d12ac0508b59375772b5c1fb61cd21d47af4c23f59f336cb"
+    },
+    "jazznet": {
+      "checks.json": "020d0d34ff2bc5fe8ca4d2a95bc8cc4141bd5e58d394be13bad2cf8b6b0cffd3",
+      "content.json": "dff70998a4fdbb5da44e675a3edc1429f739e9fac42c278ebdb0faea8b1f3a40",
+      "inventory.csv": "542b960fa4ea4671c26790c422aa58294db27b5fffac283c6339167e7eaca4bb",
+      "labels.json": "f090faa3fcb30d5f765fe55c392eb6d58da18ea846e6ea1c1b3cba741b0b2383",
+      "leakage.json": "deda6d09fc1a5e262b49126b14a9868237b434533130155b94b2a46587bf127c",
+      "nnls_probe.json": "deda6d09fc1a5e262b49126b14a9868237b434533130155b94b2a46587bf127c",
+      "provenance.json": "6cc47c16f058acbd1fa83cecd3161dfc41f9f93bea53ea931e7352f7cf90d0ce",
+      "timing.json": "8175e357d363b0badbbad655eec97d2f326d2f7bc87b82593625f555eb1a5169"
+    }
+  }
+}

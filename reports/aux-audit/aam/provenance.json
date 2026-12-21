@@ -1,0 +1,260 @@
+{
+  "A0": {
+    "status": "pass",
+    "failures": [],
+    "captured_at_utc": "2026-12-21T14:43:16Z",
+    "records": {
+      "5794629": {
+        "version": "v1.1.0",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.5794629",
+        "title": "AAM: Artificial Audio Multitracks Dataset",
+        "api_licence": "cc-by-4.0",
+        "api_json_sha256": "3cad75abae61d618f9ec3afd1f575489814bcb020274607287bb633c7ace006e",
+        "not_downloaded": [
+          "0001-1000-audio-mixes.zip",
+          "0001-1000-audio-multitracks.zip",
+          "1001-2000-audio-mixes.zip",
+          "1001-2000-audio-multitracks.zip",
+          "2001-3000-audio-mixes.zip",
+          "2001-3000-audio-multitracks.zip"
+        ]
+      },
+      "6771120": {
+        "version": "v1.1.0",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.6771120",
+        "title": "Tiny AAM: Sample from the Artificial Audio Multitracks Dataset",
+        "api_licence": "cc-by-4.0",
+        "api_json_sha256": "baf2a2827696dcc69e2c9e3a4b806f59a1ef1efe777696e6babac123e73aa977",
+        "not_downloaded": []
+      }
+    },
+    "files": [
+      {
+        "record": "5794629",
+        "key": "0001-1000-annotations-v1.1.0.zip",
+        "publisher_md5": "fab44c247f53292e7f4c37d4850aed70",
+        "present": true,
+        "size": 8451769,
+        "publisher_size": 8451769,
+        "md5": "fab44c247f53292e7f4c37d4850aed70",
+        "md5_match": true,
+        "sha256": "b1e00952078cc724a233eff22e6e0c4deb3aaee78eed7016f4579e82b3ecdded",
+        "integrity": {
+          "kind": "zip",
+          "ok": true,
+          "first_bad_member": null
+        },
+        "members": 3000,
+        "file_members": 3000
+      },
+      {
+        "record": "5794629",
+        "key": "1001-2000-annotations-v1.1.0.zip",
+        "publisher_md5": "5ad193fc1bbc5987436667371771eecb",
+        "present": true,
+        "size": 8601012,
+        "publisher_size": 8601012,
+        "md5": "5ad193fc1bbc5987436667371771eecb",
+        "md5_match": true,
+        "sha256": "17229d58401119a648bb4c8d3e75996e1ea55cdca98554fc91376dd9fba59bbf",
+        "integrity": {
+          "kind": "zip",
+          "ok": true,
+          "first_bad_member": null
+        },
+        "members": 3000,
+        "file_members": 3000
+      },
+      {
+        "record": "5794629",
+        "key": "2001-3000-annotations-v1.1.0.zip",
+        "publisher_md5": "61956732ad1751f9491a3ba4983a763e",
+        "present": true,
+        "size": 8745087,
+        "publisher_size": 8745087,
+        "md5": "61956732ad1751f9491a3ba4983a763e",
+        "md5_match": true,
+        "sha256": "470da04d6d5866a5363f7f04f24895dcd90ad5c8d80c0f9768dc92fc39d3a59e",
+        "integrity": {
+          "kind": "zip",
+          "ok": true,
+          "first_bad_member": null
+        },
+        "members": 3000,
+        "file_members": 3000
+      },
+      {
+        "record": "5794629",
+        "key": "0001-1000-midis.zip",
+        "publisher_md5": "ced1350c5324febc79dec467f0296008",
+        "present": true,
+        "size": 2108953,
+        "publisher_size": 2108953,
+        "md5": "ced1350c5324febc79dec467f0296008",
+        "md5_match": true,
+        "sha256": "1ebad2d626f43135753b7f67fe5eac3d473d2ae52e868e8d27931210ad0c8105",
+        "integrity": {
+          "kind": "zip",
+          "ok": true,
+          "first_bad_member": null
+        },
+        "members": 6275,
+        "file_members": 6275
+      },
+      {
+        "record": "5794629",
+        "key": "1001-2000-midis.zip",
+        "publisher_md5": "98ce17c271aa3faf72b849ebd602198e",
+        "present": true,
+        "size": 3544696,
+        "publisher_size": 3544696,
+        "md5": "98ce17c271aa3faf72b849ebd602198e",
+        "md5_match": true,
+        "sha256": "ae3665e4004647585c30b787c39118b9f1ca97e96bc7e4b07daa1e3e9cfcc7a6",
+        "integrity": {
+          "kind": "zip",
+          "ok": true,
+          "first_bad_member": null
+        },
+        "members": 7920,
+        "file_members": 7920
+      },
+      {
+        "record": "5794629",
+        "key": "2001-3000-midis.zip",
+        "publisher_md5": "a6d40ba074eac2b9e72f51d0203de2b3",
+        "present": true,
+        "size": 3835784,
+        "publisher_size": 3835784,
+        "md5": "a6d40ba074eac2b9e72f51d0203de2b3",
+        "md5_match": true,
+        "sha256": "b4dbffc60f55329438819f5139cbc1f26af3aadeecf99a7971de2d6e44e03658",
+        "integrity": {
+          "kind": "zip",
+          "ok": true,
+          "first_bad_member": null
+        },
+        "members": 8379,
+        "file_members": 8379
+      },
+      {
+        "record": "5794629",
+        "key": "info.zip",
+        "publisher_md5": "15b395250d43a11e899908319e750b2f",
+        "present": true,
+        "size": 11464390,
+        "publisher_size": 11464390,
+        "md5": "15b395250d43a11e899908319e750b2f",
+        "md5_match": true,
+        "sha256": "113c265ffb48c44d67fa7806a11b2aa222ff35153ddd35ba96a8142678812ba7",
+        "integrity": {
+          "kind": "zip",
+          "ok": true,
+          "first_bad_member": null
+        },
+        "members": 37,
+        "file_members": 35
+      },
+      {
+        "record": "6771120",
+        "key": "tinyAAM.zip",
+        "publisher_md5": "9121d5ae106747e67721bde0d55f9e00",
+        "present": true,
+        "size": 168412253,
+        "publisher_size": 168412253,
+        "md5": "9121d5ae106747e67721bde0d55f9e00",
+        "md5_match": true,
+        "sha256": "c78b54d3e7642549c3ee9166e26bcd775f534c1a3f4a3e0c47ce083750391591",
+        "integrity": {
+          "kind": "zip",
+          "ok": true,
+          "first_bad_member": null
+        },
+        "members": 354,
+        "file_members": 350
+      }
+    ],
+    "note": "Integrity (CRC/stream read) is recorded; the hard criteria are MD5 and licence."
+  },
+  "A1": {
+    "status": "pass",
+    "failures": [],
+    "policy": "new empty directory per archive; absolute, '..', backslash/drive names, symlinks and special members refuse the whole archive; readers run with python -I",
+    "archives": [
+      {
+        "archive": "0001-1000-annotations-v1.1.0.zip",
+        "archive_sha256": "b1e00952078cc724a233eff22e6e0c4deb3aaee78eed7016f4579e82b3ecdded",
+        "destination": "data/raw/aux/aam/unpacked/0001-1000-annotations-v1.1.0",
+        "files": 3000,
+        "members": 3000,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "1001-2000-annotations-v1.1.0.zip",
+        "archive_sha256": "17229d58401119a648bb4c8d3e75996e1ea55cdca98554fc91376dd9fba59bbf",
+        "destination": "data/raw/aux/aam/unpacked/1001-2000-annotations-v1.1.0",
+        "files": 3000,
+        "members": 3000,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "2001-3000-annotations-v1.1.0.zip",
+        "archive_sha256": "470da04d6d5866a5363f7f04f24895dcd90ad5c8d80c0f9768dc92fc39d3a59e",
+        "destination": "data/raw/aux/aam/unpacked/2001-3000-annotations-v1.1.0",
+        "files": 3000,
+        "members": 3000,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "0001-1000-midis.zip",
+        "archive_sha256": "1ebad2d626f43135753b7f67fe5eac3d473d2ae52e868e8d27931210ad0c8105",
+        "destination": "data/raw/aux/aam/unpacked/0001-1000-midis",
+        "files": 6275,
+        "members": 6275,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "1001-2000-midis.zip",
+        "archive_sha256": "ae3665e4004647585c30b787c39118b9f1ca97e96bc7e4b07daa1e3e9cfcc7a6",
+        "destination": "data/raw/aux/aam/unpacked/1001-2000-midis",
+        "files": 7920,
+        "members": 7920,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "2001-3000-midis.zip",
+        "archive_sha256": "b4dbffc60f55329438819f5139cbc1f26af3aadeecf99a7971de2d6e44e03658",
+        "destination": "data/raw/aux/aam/unpacked/2001-3000-midis",
+        "files": 8379,
+        "members": 8379,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "info.zip",
+        "archive_sha256": "113c265ffb48c44d67fa7806a11b2aa222ff35153ddd35ba96a8142678812ba7",
+        "destination": "data/raw/aux/aam/unpacked/info",
+        "files": 35,
+        "members": 37,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "tinyAAM.zip",
+        "archive_sha256": "c78b54d3e7642549c3ee9166e26bcd775f534c1a3f4a3e0c47ce083750391591",
+        "destination": "data/raw/aux/aam/unpacked/tinyAAM",
+        "files": 350,
+        "members": 354,
+        "refused": 0,
+        "reused": true
+      }
+    ]
+  }
+}

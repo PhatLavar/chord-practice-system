@@ -1,0 +1,68 @@
+{
+  "status": {
+    "A0": "pass",
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "mask",
+    "A5": "pass",
+    "A6": "pass",
+    "A7": "pending",
+    "A8": "pending"
+  },
+  "stopped_at": null,
+  "masks_triggered": [
+    "root+triad-only loss (hidden extensions)"
+  ],
+  "mechanical_decision_so_far": "pending (A7/A8 not yet returned)",
+  "A2": {
+    "status": "pass",
+    "audio_files": 155,
+    "bad_audio_files": 0,
+    "bad_fraction": 0.0,
+    "audio_used": true,
+    "tiny_compatibility": {
+      "compatible": true,
+      "tiny_song_ids": [
+        "0001",
+        "0080",
+        "0192",
+        "0620",
+        "0758",
+        "0989",
+        "1014",
+        "1050",
+        "1545",
+        "1711",
+        "1941",
+        "2269",
+        "2395",
+        "2462",
+        "2602",
+        "2720",
+        "2828",
+        "2841",
+        "2990",
+        "3000"
+      ],
+      "files_compared": 195,
+      "byte_differences": [],
+      "missing_in_main": [],
+      "rule": "every tinyAAM annotation/MIDI file byte-identical to the v1.1.0 file of the same name"
+    },
+    "denominator": "audio files present (tinyAAM mixes and stems); label-only songs without downloaded audio are by design (no mixes, D1) and counted separately",
+    "songs_with_labels": 3000,
+    "songs_label_only_without_downloaded_audio": 2980,
+    "midi_without_labels": [],
+    "labels_without_midi": [],
+    "total_audio_seconds": 24621.46931972789
+  },
+  "A8": {
+    "status": "pending",
+    "reason": "PhatLavar listens and fills answer = agree / disagree / unsure (D6)",
+    "candidates": 1368,
+    "sampled": 10,
+    "excerpt_cap_seconds": 10.0,
+    "downmix": "channel mean"
+  }
+}
