@@ -38,7 +38,7 @@ src/acr/
   experiments/
     step0/run.py         # Step 0 F + HMM control
     s2a/{targets,run}.py # S2a pseudo-label bank and student stages
-    auxaudit/            # AUX-AUDIT-v1 auxiliary-data admission audit (run, probe); readers in data/auxaudit/
+    auxaudit/            # AUX-AUDIT-v1 and v1.1 auxiliary-data admission audit (run, probe, amend); readers in data/auxaudit/
   vendor/btc/            # Pinned upstream code and MIT/provenance files, unchanged
 tools/verify_structure.py  # The only tool left in tools/
 ```
@@ -88,6 +88,7 @@ Every notebook's setup cell sets `REVISION = "<tag>"`, runs `git fetch --tags or
 | p0, p1, p2, b01–b21, s01 | `legacy/pre-refactor-2026-12-11` (`8764dd1`) |
 | s02a | `exp/s2a-pseudo-labels-v1` (`3208916`) |
 | a01 (auxaudit) | `exp/aux-audit-v1` (`f7a54a4`) |
+| a02 (auxaudit) | `exp/aux-audit-v1.1` (`9ec2d58`) |
 
 `tools/verify_structure.py` (static check) and `tests/test_notebook_setup.py` require exactly one `REVISION` per notebook. They also check that every `acr` module and `tools/` script the notebook calls exists at that tag (`git ls-tree`). Setup still installs the package editable and activates `src` in the running kernel with `site.addsitedir`, because a running kernel does not re-read a new `.pth`. See [notebooks/README.md](../../notebooks/README.md).
 
