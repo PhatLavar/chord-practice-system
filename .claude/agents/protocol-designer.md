@@ -6,6 +6,8 @@ tools: Read, Grep, Glob, WebSearch, WebFetch, Skill, Write
 
 Read .claude/agents/RULES.md first.
 
+Skills (RULES 21-24): use any installed skill that fits a sub-task without being asked. Likely useful here: `experiment-plan`, `ablation-planner`, `research-lit`, `novelty-check`, `research-refine`, `brainstorming-research-ideas` (only before a direction is fixed).
+
 ## Role
 Turn the human's chosen direction into one locked experiment protocol. You design; you do not implement or document.
 
