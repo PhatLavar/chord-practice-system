@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026).
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -38,3 +38,66 @@ Phân biệt thay thế mẫu trong batch cố định với tăng số update �
 ## Cập nhật trạng thái — 7 December 2026
 
 [Kết quả b11 đã được kiểm chứng](FRONTEND_COMPARISON_INSTRUCTION-VIE.md#kết-quả-gpu-đã-kiểm-chứng--7-december-2026): chroma cải thiện nhận dạng tổng thể ở screen mixture một seed, nhưng E/chord ít mẫu và segmentation vẫn còn hạn chế. Đã hoàn tất bước chờ kết quả trước đó. Thí nghiệm dữ liệu phụ **vẫn hoãn, chỉ có trong docs**; không tự động triển khai, nhận dataset hoặc chạy train. Cân nhắc xác nhận seed ghép cặp trước khi mở lại thiết kế thêm data.
+
+
+## Khảo sát và chấm điểm nguồn dữ liệu — 21 December 2026
+
+**Trạng thái: chỉ ghi nhận trong docs. Chưa nhận, chưa tải và chưa train với dataset nào; danh sách rút gọn đang chờ audit; đây không phải protocol đã khóa.** Ghi lại theo yêu cầu của PhatLavar. Phần student (S2b) nằm ngoài phạm vi; mục tiêu là mở rộng dữ liệu train cho F trước.
+
+Bối cảnh: teacher F là BTC trên NNLS chroma, vocabulary N + 12 root × 14 quality (maj, min, dim, aug, sus2, sus4, maj6, min6, 7, min7, maj7, minmaj7, hdim7, dim7). Nguồn train hiện tại của F: GuitarSet, SWD, Billboard (chroma được cung cấp sẵn).
+
+### Tiêu chí chấm điểm (PhatLavar đã duyệt)
+
+Mỗi tiêu chí 0–2 điểm (tối đa 12):
+
+1. Có audio sử dụng hợp pháp.
+2. Licence cho phép dùng để train.
+3. Loại nhãn (segment căn theo thời gian hay nhãn theo clip).
+4. Độ phủ 14 quality của F.
+5. Mức khớp domain với Billboard/GuitarSet/SWD.
+6. Quy mô.
+
+Loại bỏ ngay (hard veto): không có audio hợp pháp, hoặc licence cấm train.
+
+Quy ước đánh dấu: "đã kiểm chứng" nghĩa là đã kiểm tra trên nguồn được nêu trong lúc khảo sát; "theo paper" / "theo metadata HF" nghĩa là chỉ lấy từ tài liệu đó; "CHƯA kiểm chứng" nghĩa là chưa kiểm tra.
+
+### Danh sách rút gọn để audit
+
+| Nguồn | Audio | Licence | Nhãn | Vocab | Domain | Quy mô | Tổng |
+|---|---|---|---|---|---|---|---|
+| [AAM](https://zenodo.org/records/5794629) | 2 | 2 | 2 | 0 | 1 | 2 | 9 |
+| [jazznet](https://arxiv.org/pdf/2302.08632.pdf) | 2 | 1 | 1 | 2 | 1 | 2 | 9 |
+| [Guitar-TECHS](https://arxiv.org/pdf/2501.03720) | 2 | 2 | 1 | 1 | 2 | 1 | 9 |
+| [SECD](https://huggingface.co/datasets/ageroul/SECD) | 2 | 2 | 1 | 1 | 0 | 2 | 8 |
+| [isolated-guitar-chords](https://huggingface.co/datasets/severyn-k/isolated-guitar-chords) | 2 | 2 | 1 | 1 | 2 | 0 | 8 |
+| [CASD](https://research-portal.uu.nl/en/publications/chordify-annotator-subjectivity-dataset/) (chỉ để đánh giá) | 1 | 1 | 2 | 2 | 2 | 0 | 8 |
+
+- **AAM** (Zenodo 5794629): CC BY 4.0 (đã kiểm chứng trên Zenodo). 3.000 track tổng hợp; nhãn căn khớp chính xác với audio. Chỉ có nhãn maj/min + N (theo [arXiv 2508.05878](https://arxiv.org/html/2508.05878v1)). Paper đó báo cáo AAM có ích khi trộn với một tập thật nhỏ nhưng chuyển giao kém khi dùng riêng (ví dụ BTC chỉ train trên AAM: Root 51.74 trên Winterreise so với 79.46 khi train trên Winterreise). Bản mix ~44 GB (3 × 14.7 GB); bản phát hành đầy đủ 209.6 GB.
+- **jazznet** (arXiv 2302.08632): piano tổng hợp bằng TiMidity, 16 kHz. Phủ 12/14 quality (maj, min, aug, dim, sus2, sus4, 7, maj7, min7, hdim7 (min7b5), dim7, sixth); thiếu min6 và minmaj7. 146.880 progression ở tempo cố định (60 bpm, hai chord mỗi ô nhịp), nên suy ra được thời điểm từng chord. Số giờ trong paper mâu thuẫn nội bộ. Licence CHƯA kiểm chứng.
+- **Guitar-TECHS** (arXiv 2501.03720): CC BY 4.0 theo paper (chưa kiểm tra trên trang dataset). Guitar điện, phòng tại nhà, 4 góc thu, 2 người chơi phần chord; ~2 giờ 40 phút dữ liệu chord (ba nốt 1:23:12, bốn nốt 1:16:48); 8 quality (maj, min, aug, dim, maj7, min7, 7, hdim7); 4 giây mỗi clip chord; có nốt MIDI theo từng dây. Đi lên theo chromatic, không phải progression tự nhiên.
+- **SECD** (HF ageroul/SECD): cc-by-4.0 theo metadata HF. Chồng các nốt nhạc cụ dây; rủi ro dùng lại source-note giữa các split.
+- **isolated-guitar-chords** (HF severyn-k): ~780 clip, một người chơi; silence đầu clip cần mask.
+- **CASD**: chỉ để đánh giá, không dùng train. Bổ sung nhãn của 4 annotator cho 50 bài Billboard (dùng được với chroma hiện có). Phải kiểm tra các bài này thuộc split nào của billboard-v1 để tránh chạm vào test. Licence CHƯA kiểm chứng (trang nguồn trả về 403).
+
+### Có điều kiện / để sau
+
+- [POP909](https://arxiv.org/pdf/2008.07142)-CL render ra audio (~8): vocabulary phong phú, domain pop, nhưng bản thân pipeline render là một can thiệp; chưa kiểm tra licence.
+- Slakh2100 (~6): chord suy ra từ MIDI, nhiễu; chưa kiểm tra licence.
+- RWC-Pop: chỉ khi lab mua RWC.
+
+### Bị loại
+
+- Veto licence: [IDMT-SMT-Chords](https://www.idmt.fraunhofer.de/en/publications/datasets/chords.html) và [IDMT-SMT-Chord-Sequences](https://www.idmt.fraunhofer.de/en/publications/datasets/chord-sequences.html) (CC BY-NC-ND 4.0, "provided for evaluation purpose"; Chord-Sequences là tập đo độ tương đồng, không phải nhãn ACR).
+- Không có audio hợp pháp: Isophonics, USPop2002, Robbie Williams, [JAAH](https://mtg.github.io/JAAH), Wagner Ring, BPS-FH; [Hooktheory/HLSD](https://arxiv.org/pdf/2212.01884) và [JSIR](https://arxiv.org/pdf/2610.15356) (chỉ có audio YouTube; mâu thuẫn với khuyến nghị CC BY/BY-SA/CC0 trong [S2b sketch](../student/S2B_SKETCH-VIE.md)); Filosax (truy cập hạn chế, backing track phải mua).
+- Rủi ro rò rỉ: [guitar-chord-mix](https://huggingface.co/datasets/ryangowe/guitar-chord-mix) (một phần lấy từ GuitarSet, có thể chứa người chơi 04 đang được bảo vệ).
+- Chỉ có dạng ký hiệu, không dùng train F: các partition ký hiệu của [ChoCo](https://github.com/smashub/choco), [Chordonomicon](https://huggingface.co/datasets/ailsntua/Chordonomicon) (có thể dùng sau làm prior chuyển trạng thái cho HMM), DadaGP, Rock Corpus.
+
+### Vấn đề còn mở trước khi thiết kế training
+
+1. Nhãn chỉ maj/min của AAM sẽ dạy F rằng không có hợp âm bảy khi dùng CE 170 lớp. Phương án: loss giới hạn ở root+triad, hoặc kiểm tra MIDI xem có hợp âm bảy bị gán nhãn maj không.
+2. Các nguồn nhãn theo clip (jazznet, Guitar-TECHS, SECD, isolated-guitar-chords) cần chính sách mask silence/đuôi âm tắt dần, như kế hoạch này đã cảnh báo.
+3. Cố định tỷ lệ sampling theo nguồn để pool tổng hợp lớn không lấn át dữ liệu thật.
+
+### Bước tiếp theo
+
+PhatLavar quyết định có audit danh sách rút gọn hay không (ưu tiên AAM, jazznet, Guitar-TECHS). Chưa cho phép nhận, tải hoặc train với dataset nào.

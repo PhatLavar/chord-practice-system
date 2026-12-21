@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026).
 
 ## Question and proposed controls
 
@@ -38,3 +38,66 @@ Control compute and exposure: fixed-budget replacement of core examples is a sou
 ## Status update — 7 December 2026
 
 The [b11 result is now verified](FRONTEND_COMPARISON_INSTRUCTION.md#verified-gpu-result--7-december-2026): chroma improves overall recognition in this one-seed mixture screen, while E/rare-quality and segmentation limitations remain. The earlier waiting step is complete. This auxiliary-data study **remains deferred and documentation only**; no implementation, dataset admission or training follows automatically. Consider paired seed confirmation before reopening the data-addition design.
+
+
+## Source survey and scoring — 21 December 2026
+
+**Status: documentation only. No dataset is admitted, downloaded or trained; the shortlist awaits audit; this is not a locked protocol.** Recorded at PhatLavar's request. Student work (S2b) is out of scope here; the aim is to expand F's training data first.
+
+Context: teacher F is BTC on NNLS chroma with vocabulary N + 12 roots × 14 qualities (maj, min, dim, aug, sus2, sus4, maj6, min6, 7, min7, maj7, minmaj7, hdim7, dim7). Current F training sources: GuitarSet, SWD, Billboard (supplied chroma).
+
+### Scoring criteria (approved by PhatLavar)
+
+Each criterion is scored 0–2 (maximum 12):
+
+1. Legally usable audio available.
+2. Licence permits training.
+3. Label type (time-aligned segments vs clip-level).
+4. Coverage of F's 14 qualities.
+5. Domain match to Billboard/GuitarSet/SWD.
+6. Scale.
+
+Hard vetoes: no legal audio, or a licence forbidding training.
+
+Markings: "verified" means checked on the named source during the survey; "per paper" / "per HF metadata" means taken from that document only; "NOT verified" means not checked.
+
+### Shortlist for audit
+
+| Source | Audio | Licence | Labels | Vocab | Domain | Scale | Total |
+|---|---|---|---|---|---|---|---|
+| [AAM](https://zenodo.org/records/5794629) | 2 | 2 | 2 | 0 | 1 | 2 | 9 |
+| [jazznet](https://arxiv.org/pdf/2302.08632.pdf) | 2 | 1 | 1 | 2 | 1 | 2 | 9 |
+| [Guitar-TECHS](https://arxiv.org/pdf/2501.03720) | 2 | 2 | 1 | 1 | 2 | 1 | 9 |
+| [SECD](https://huggingface.co/datasets/ageroul/SECD) | 2 | 2 | 1 | 1 | 0 | 2 | 8 |
+| [isolated-guitar-chords](https://huggingface.co/datasets/severyn-k/isolated-guitar-chords) | 2 | 2 | 1 | 1 | 2 | 0 | 8 |
+| [CASD](https://research-portal.uu.nl/en/publications/chordify-annotator-subjectivity-dataset/) (evaluation only) | 1 | 1 | 2 | 2 | 2 | 0 | 8 |
+
+- **AAM** (Zenodo 5794629): CC BY 4.0 (verified on Zenodo). 3,000 synthetic tracks; labels exactly aligned to audio. Only maj/min + N labels (per [arXiv 2508.05878](https://arxiv.org/html/2508.05878v1)). That paper reports that AAM helps when mixed with a small real set but transfers poorly alone (e.g., BTC trained on AAM only: Root 51.74 on Winterreise vs 79.46 when trained on Winterreise). Mixes ~44 GB (3 × 14.7 GB); full release 209.6 GB.
+- **jazznet** (arXiv 2302.08632): TiMidity-synthesized piano, 16 kHz. Covers 12 of 14 qualities (maj, min, aug, dim, sus2, sus4, 7, maj7, min7, hdim7 (min7b5), dim7, sixth); missing min6 and minmaj7. 146,880 progressions at fixed tempo (60 bpm, two chords per measure), so per-chord timing is derivable. The hours figures in the paper are internally inconsistent. Licence NOT verified.
+- **Guitar-TECHS** (arXiv 2501.03720): CC BY 4.0 per paper (not checked on the dataset page). Electric guitar, home rooms, 4 capture perspectives, 2 players for chords; ~2 h 40 min of chord material (three-note 1:23:12, four-note 1:16:48); 8 qualities (maj, min, aug, dim, maj7, min7, 7, hdim7); 4 s per chord clip; per-string MIDI notes. Chromatic ascending, not natural progressions.
+- **SECD** (HF ageroul/SECD): cc-by-4.0 per HF metadata. String-note superpositions; risk of source-note reuse across splits.
+- **isolated-guitar-chords** (HF severyn-k): ~780 clips, one player; leading silence needs masking.
+- **CASD**: evaluation only, not training. Adds 4 annotators' labels for 50 Billboard songs (usable with the existing chroma). Must check which billboard-v1 split these songs fall in to avoid test contact. Licence NOT verified (source page returned 403).
+
+### Conditional / later
+
+- [POP909](https://arxiv.org/pdf/2008.07142)-CL rendered to audio (~8): rich vocabulary, pop domain, but the rendering pipeline is itself an intervention; licence not checked.
+- Slakh2100 (~6): chords derived from MIDI, noisy; licence not checked.
+- RWC-Pop: only if the lab purchases RWC.
+
+### Rejected
+
+- Licence veto: [IDMT-SMT-Chords](https://www.idmt.fraunhofer.de/en/publications/datasets/chords.html) and [IDMT-SMT-Chord-Sequences](https://www.idmt.fraunhofer.de/en/publications/datasets/chord-sequences.html) (CC BY-NC-ND 4.0, "provided for evaluation purpose"; Chord-Sequences is a similarity set, not ACR labels).
+- No legal audio: Isophonics, USPop2002, Robbie Williams, [JAAH](https://mtg.github.io/JAAH), Wagner Ring, BPS-FH; [Hooktheory/HLSD](https://arxiv.org/pdf/2212.01884) and [JSIR](https://arxiv.org/pdf/2610.15356) (YouTube audio only; conflicts with the CC BY/BY-SA/CC0 recommendation in the [S2b sketch](../student/S2B_SKETCH.md)); Filosax (restricted access, backing tracks must be purchased).
+- Leakage risk: [guitar-chord-mix](https://huggingface.co/datasets/ryangowe/guitar-chord-mix) (partly derived from GuitarSet, may include protected player 04).
+- Symbolic only, not for F training: [ChoCo](https://github.com/smashub/choco) symbolic partitions, [Chordonomicon](https://huggingface.co/datasets/ailsntua/Chordonomicon) (possible later HMM transition prior), DadaGP, Rock Corpus.
+
+### Open issues before any training design
+
+1. AAM's maj/min-only labels would teach F that sevenths are absent under 170-class CE. Options: a loss restricted to root+triad, or inspecting the MIDI for sevenths labelled maj.
+2. Clip-label sources (jazznet, Guitar-TECHS, SECD, isolated-guitar-chords) need a silence/decay-tail masking policy, as already warned in this plan.
+3. Fixed source-sampling ratios so that large synthetic pools do not dominate real data.
+
+### Next step
+
+PhatLavar decides whether to audit the shortlist (AAM, jazznet, Guitar-TECHS first). No admission, download or training is authorized.
