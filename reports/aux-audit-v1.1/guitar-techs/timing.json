@@ -1,0 +1,256 @@
+{
+  "status": "fail",
+  "rule": "v1 A5 rule (10 performances, seed 20261221, DI capture, chord starts vs onsets, capture lags) with C1 applied",
+  "tolerance_seconds": 0.05,
+  "probe_boundaries": 456,
+  "probe_hit_fraction": 0.8837719298245614,
+  "clip_initial_boundaries_excluded": 6,
+  "probes": [
+    {
+      "performance": "P1|Drop3|m7b5",
+      "boundaries": 47,
+      "hits": 47,
+      "clip_initial_excluded": 1,
+      "median_distance_s": 0.01483333333334258,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": -0.016,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "exo": {
+          "lag_seconds": -0.029333333333333333,
+          "within_tolerance": false,
+          "recorded_offset": -0.029333333333333333
+        }
+      }
+    },
+    {
+      "performance": "P1|Set1|m7",
+      "boundaries": 47,
+      "hits": 46,
+      "clip_initial_excluded": 1,
+      "median_distance_s": 0.016125000000002387,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0026666666666666666,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": -0.032,
+          "within_tolerance": false,
+          "recorded_offset": -0.032
+        },
+        "exo": {
+          "lag_seconds": -0.010666666666666666,
+          "within_tolerance": true,
+          "recorded_offset": null
+        }
+      }
+    },
+    {
+      "performance": "P1|Set1|maj",
+      "boundaries": 35,
+      "hits": 35,
+      "clip_initial_excluded": 1,
+      "median_distance_s": 0.017250000000000654,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0026666666666666666,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": -0.042666666666666665,
+          "within_tolerance": false,
+          "recorded_offset": -0.042666666666666665
+        },
+        "exo": {
+          "lag_seconds": -0.024,
+          "within_tolerance": false,
+          "recorded_offset": -0.024
+        }
+      }
+    },
+    {
+      "performance": "P1|Set3|min",
+      "boundaries": 35,
+      "hits": 35,
+      "clip_initial_excluded": 1,
+      "median_distance_s": 0.01762500000000955,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0026666666666666666,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": -0.034666666666666665,
+          "within_tolerance": false,
+          "recorded_offset": -0.034666666666666665
+        },
+        "exo": {
+          "lag_seconds": -0.013333333333333334,
+          "within_tolerance": true,
+          "recorded_offset": null
+        }
+      }
+    },
+    {
+      "performance": "P2|Drop3|m7b5",
+      "boundaries": 52,
+      "hits": 41,
+      "clip_initial_excluded": 0,
+      "median_distance_s": 0.030791666666665662,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": 0.06933333333333333,
+          "within_tolerance": false,
+          "recorded_offset": 0.06933333333333333
+        },
+        "exo": {
+          "lag_seconds": 0.0,
+          "within_tolerance": true,
+          "recorded_offset": null
+        }
+      }
+    },
+    {
+      "performance": "P2|Set1|m7",
+      "boundaries": 47,
+      "hits": 30,
+      "clip_initial_excluded": 0,
+      "median_distance_s": 0.03166666666666629,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": -0.032,
+          "within_tolerance": false,
+          "recorded_offset": -0.032
+        },
+        "exo": {
+          "lag_seconds": -0.018666666666666668,
+          "within_tolerance": true,
+          "recorded_offset": null
+        }
+      }
+    },
+    {
+      "performance": "P2|Set2|7",
+      "boundaries": 52,
+      "hits": 49,
+      "clip_initial_excluded": 0,
+      "median_distance_s": 0.008812500000008328,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": -0.016,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "exo": {
+          "lag_seconds": -0.034666666666666665,
+          "within_tolerance": false,
+          "recorded_offset": -0.034666666666666665
+        }
+      }
+    },
+    {
+      "performance": "P2|Set2|Maj7",
+      "boundaries": 52,
+      "hits": 31,
+      "clip_initial_excluded": 0,
+      "median_distance_s": 0.0470833333333367,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": -0.005333333333333333,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "exo": {
+          "lag_seconds": -0.050666666666666665,
+          "within_tolerance": false,
+          "recorded_offset": -0.050666666666666665
+        }
+      }
+    },
+    {
+      "performance": "P2|Set2|m7",
+      "boundaries": 51,
+      "hits": 51,
+      "clip_initial_excluded": 1,
+      "median_distance_s": 0.010875000000012847,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": 0.04,
+          "within_tolerance": false,
+          "recorded_offset": 0.04
+        },
+        "exo": {
+          "lag_seconds": 0.018666666666666668,
+          "within_tolerance": true,
+          "recorded_offset": null
+        }
+      }
+    },
+    {
+      "performance": "P2|Set3|min",
+      "boundaries": 38,
+      "hits": 38,
+      "clip_initial_excluded": 1,
+      "median_distance_s": 0.01108333333333178,
+      "capture_lag_vs_directinput": {
+        "micamp": {
+          "lag_seconds": 0.0,
+          "within_tolerance": true,
+          "recorded_offset": null
+        },
+        "ego": {
+          "lag_seconds": 0.050666666666666665,
+          "within_tolerance": false,
+          "recorded_offset": 0.050666666666666665
+        },
+        "exo": {
+          "lag_seconds": 0.032,
+          "within_tolerance": false,
+          "recorded_offset": 0.032
+        }
+      }
+    }
+  ],
+  "captures_outside_lag_tolerance": 12,
+  "directinput_mask": {
+    "threshold_db": -40.0,
+    "labelled_hours_after_mask": 1.8747585185185227,
+    "x_hours_inside_chord_extents": 0.040965925925925906
+  }
+}

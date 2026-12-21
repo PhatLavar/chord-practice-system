@@ -1,7 +1,14 @@
-"""AUX-AUDIT-v1 local driver: A0-A6 + A9 per dataset, A8 listening sheet, A7 Kaggle input.
+"""AUX-AUDIT-v1 / v1.1 local driver: A0-A6 + A9 per dataset, A8 listening, A7 Kaggle input.
 
     python -I -m acr.experiments.auxaudit.run --stage audit --dataset aam
     python -I -m acr.experiments.auxaudit.run --stage package --output runs/exports/...zip
+
+v1.1 (post-hoc amendment), with --config configs/auxaudit/aux-audit-v1.1.json:
+    --stage audit --dataset jazznet|guitar-techs   (A0-A2 carry-over, A3'-A5', A6)
+    --stage audit --dataset aam                    (C1a report only)
+    --stage package --output runs/exports/aux-audit-v1.1-nnls-probe.zip
+    --stage session                                (joint A8 play order)
+    --stage merge --results <aux-audit-v1.1-nnls-probe-results.zip>
 
 Readers run with `python -I`, from the repository root, never inside a data directory.
 """
@@ -242,14 +249,44 @@ def package(cfg, output):
     return output, manifest_sha
 
 
+def amended(parser, args, cfg):
+    """AUX-AUDIT-v1.1 stages (audit: jazznet/guitar-techs, or C1a for aam)."""
+    from acr.experiments.auxaudit import amend
+
+    if args.stage == "audit":
+        if args.dataset is None:
+            parser.error("--dataset is required")
+        if args.dataset == "aam":
+            print(json.dumps(amend.c1a(cfg), indent=2))
+        else:
+            print(json.dumps(amend.audit(cfg, args.dataset), indent=2))
+    elif args.stage == "package":
+        if args.output is None:
+            parser.error("--output is required")
+        path, manifest_sha, zip_sha = amend.package(cfg, args.output)
+        print(path, "manifest sha256", manifest_sha, "zip sha256", zip_sha)
+    elif args.stage == "session":
+        print(amend.session(cfg))
+    else:
+        if args.results is None:
+            parser.error("--results is required")
+        print(json.dumps(amend.merge(cfg, args.results), indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("configs/auxaudit/aux-audit-v1.json"))
-    parser.add_argument("--stage", choices=("audit", "package"), required=True)
+    parser.add_argument("--stage", choices=("audit", "package", "session", "merge"), required=True)
     parser.add_argument("--dataset", choices=("aam", "jazznet", "guitar-techs"))
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--results", type=Path)
     args = parser.parse_args()
     cfg = load(args.config)
+    if cfg["protocol"] == "aux-audit-v1.1":
+        amended(parser, args, cfg)
+        return
+    if args.stage in ("session", "merge"):
+        parser.error(args.stage + " needs the v1.1 config (configs/auxaudit/aux-audit-v1.1.json)")
     if args.stage == "audit":
         if args.dataset is None:
             parser.error("--dataset is required")

@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "rules": {
+    "G1": "Guitar-TECHS: quality from the file name; root candidates from MIDI (v1 chord windows and extents, pitch classes sounding >= 50%): exact template = sounding set, else template strict subset of the sounding set; no candidate -> X and the chord stays in the A4' denominator as a non-fit. A4' = seconds of chords with >= 1 candidate / all named-quality seconds >= 80% (implementer reading: 'fit' = at least one G1 candidate, so G2/G3/aug X chords with candidates count as fit; the resolved-label fraction is reported as a diagnostic); hidden-extension mask as in v1 on the final labels",
+    "G2": "tie-break: unique candidate taken; else the candidate equal to block start + index (block start = modal (root - index) over unique-candidate chords of that block, undefined on a modal tie); else X. aug stays X",
+    "G3": "blocks of 13 (triads maj/min/dim/aug) or 12 (sevenths Maj7/m7/7/m7b5) roots, +1 semitone per chord, restarting per inversion. Implementer reading of block assignment (protocol does not fix it): the j-th chord of the file (file order of the v1 4 s windows) -> block j // size, index j % size. Measure: resolved seconds with root = block start + index / resolved seconds; per performance < 80% -> all its chords X; pooled < 80% -> FAIL (gated in A4'). Observed vs expected chord counts (expected per file: 39 triads, 48 sevenths), bass-degree constancy within blocks, and the window-index and pause-delimited block assignments are reported as diagnostics"
+  },
+  "declared_table": {
+    "maj": "maj",
+    "min": "min",
+    "aug": "aug",
+    "dim": "dim",
+    "Maj7": "maj7",
+    "m7": "min7",
+    "7": "7",
+    "m7b5": "hdim7"
+  },
+  "performances": 56,
+  "chords": 2192,
+  "g2_rule_counts": {
+    "aug-stays-x": 100,
+    "no-candidate": 226,
+    "unique": 1866
+  },
+  "g3_x_performances": [],
+  "seconds_basis": "per performance (one MIDI timeline); each performance has up to 4 captures of the same labels",
+  "raw_seconds": {
+    "7": 1104.4708333333333,
+    "Maj7": 1111.5125,
+    "aug": 366.21249999999986,
+    "dim": 1087.8322916666668,
+    "gap": 1059.0229166666686,
+    "m7": 1084.6333333333325,
+    "m7b5": 1107.1427083333333,
+    "maj": 1109.5250000000003,
+    "min": 1097.920833333334
+  },
+  "conversion_examples": {
+    "7": "X",
+    "Maj7": "C#:maj7/7",
+    "aug": "X",
+    "dim": "C:dim/b5",
+    "gap": "X",
+    "m7": "C#:min7/b7",
+    "m7b5": "X",
+    "maj": "B:maj/5",
+    "min": "C:min/5"
+  },
+  "quality_seconds": {
+    "7": 957.2562499999997,
+    "dim": 1028.1562500000005,
+    "hdim7": 959.1906250000002,
+    "maj": 1064.9125000000001,
+    "maj7": 865.0302083333333,
+    "min": 1059.1645833333341,
+    "min7": 943.4364583333333
+  },
+  "totals": {
+    "N": 0.0,
+    "X": 2251.126041666669,
+    "OOV": 0.0,
+    "encodable": 6877.146874999983,
+    "inverted": 4480.804687499994
+  },
+  "encodable_hours": 1.9103185763888841
+}

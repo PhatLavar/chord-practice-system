@@ -1,0 +1,48 @@
+{
+  "A0": {
+    "status": "pass",
+    "failures": [],
+    "rule": "every archive's local SHA-256 and MD5 must equal reports/aux-audit/<ds>/provenance.json (A0.files[].sha256 / md5) and the v1 A0 status must be pass; a mismatch is a hard fail",
+    "v1_receipt": "reports/aux-audit/guitar-techs/provenance.json",
+    "v1_receipt_sha256": "7378e1cc28c21ec4a3c5271b61dee70471afeb3b33b0e40ef1cc37983dc74bbc",
+    "files": [
+      {
+        "key": "P1_chords.zip",
+        "sha256": "de4aa76ef4b86ce981496161b741dc39bd22dec5250da351e5e68a44da249326",
+        "md5": "be9ef8bbdceb1912d565254e607a6d94",
+        "equals_v1": true
+      },
+      {
+        "key": "P2_chords.zip",
+        "sha256": "9d4a46261cc840d6a66412ad0ebffcfba1fbce579bec0205127190b7bd7a4bce",
+        "md5": "eb6f74dd19162237189281688ad7ad2e",
+        "equals_v1": true
+      }
+    ]
+  },
+  "A1": {
+    "status": "pass",
+    "failures": [],
+    "policy": "new empty directory per archive; absolute, '..', backslash/drive names, symlinks and special members refuse the whole archive; readers run with python -I",
+    "archives": [
+      {
+        "archive": "P1_chords.zip",
+        "archive_sha256": "de4aa76ef4b86ce981496161b741dc39bd22dec5250da351e5e68a44da249326",
+        "destination": "data/raw/aux/guitar-techs/unpacked/P1_chords",
+        "files": 178,
+        "members": 186,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "P2_chords.zip",
+        "archive_sha256": "9d4a46261cc840d6a66412ad0ebffcfba1fbce579bec0205127190b7bd7a4bce",
+        "destination": "data/raw/aux/guitar-techs/unpacked/P2_chords",
+        "files": 183,
+        "members": 191,
+        "refused": 0,
+        "reused": true
+      }
+    ]
+  }
+}

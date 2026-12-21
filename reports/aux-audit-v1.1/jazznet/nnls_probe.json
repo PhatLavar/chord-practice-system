@@ -1,0 +1,129 @@
+{
+  "status": "pending",
+  "reason": "A7 runs on Kaggle CPU (D5); results come back from PhatLavar's run",
+  "environment": "Kaggle CPU, Linux x86_64, pinned src/acr/data/nnls.py (Sonic Annotator 1.7 + nnls-chroma 4c5f214)",
+  "recipe": "channel mean -> acr.data.nnls.extract (soxr_hq to 44.1 kHz, step 2048, block 16384); checks: finite, non-negative, frames = ceil(resampled samples / 2048) +-1, CPU s per audio hour",
+  "kaggle_input": "aux-audit-v1.1-nnls-probe.zip",
+  "probes": [
+    {
+      "probe": "B-1-maj-chord-2",
+      "source": "data/raw/aux/jazznet/unpacked/chords/chords/maj/B-1-maj-chord-2.wav",
+      "sha256": "6d3f3fd30e42f0d1aa3bfd4b24b59540be89abbcbb6971e1fa04be4c5bf1edc8",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 48019,
+      "duration": 3.0011875,
+      "finite": true
+    },
+    {
+      "probe": "C-6-min7-chord-3",
+      "source": "data/raw/aux/jazznet/unpacked/chords/chords/min7/C-6-min7-chord-3.wav",
+      "sha256": "6ccde92d0d4080e8c110176601adef37b7096ca0c5134e8c61ed21c906ad7cca",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 48019,
+      "duration": 3.0011875,
+      "finite": true
+    },
+    {
+      "probe": "F-1-maj7-chord-0",
+      "source": "data/raw/aux/jazznet/unpacked/chords/chords/maj7/F-1-maj7-chord-0.wav",
+      "sha256": "5fb57180f2aecc582ad49b82be055c84c8f0001733c6f15ef7775937bc408edf",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 48019,
+      "duration": 3.0011875,
+      "finite": true
+    },
+    {
+      "probe": "F-4-dim-chord-2",
+      "source": "data/raw/aux/jazznet/unpacked/chords/chords/dim/F-4-dim-chord-2.wav",
+      "sha256": "3ed5304289e8caf2ebda296e4372fd2c4752692e31143928c29ef65b8c664876",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 48019,
+      "duration": 3.0011875,
+      "finite": true
+    },
+    {
+      "probe": "F-4-min7-chord-3",
+      "source": "data/raw/aux/jazznet/unpacked/chords/chords/min7/F-4-min7-chord-3.wav",
+      "sha256": "969aab02d63cec1290e1bbb93e1d9be625d0a4f1ff31a8fd2b472ce62eafb86c",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 48019,
+      "duration": 3.0011875,
+      "finite": true
+    },
+    {
+      "probe": "B-1-I-i#-ii-V-195",
+      "source": "data/raw/aux/jazznet/unpacked/progressions-small/progressions-small/B-1-I-i#-ii-V-195.wav",
+      "sha256": "1ec573b7c2400a029b7968d6614f1776142caa3c78de2edd37666c1e4b564540",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 160019,
+      "duration": 10.0011875,
+      "finite": true
+    },
+    {
+      "probe": "C-6-I-i#-ii-V-188",
+      "source": "data/raw/aux/jazznet/unpacked/progressions-small/progressions-small/C-6-I-i#-ii-V-188.wav",
+      "sha256": "c43b27b0f3215a1ade221b758ee12b572eb827b67a27e7d1dd92f7adbe976636",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 160019,
+      "duration": 10.0011875,
+      "finite": true
+    },
+    {
+      "probe": "F-1-I-i#-ii-V-42",
+      "source": "data/raw/aux/jazznet/unpacked/progressions-small/progressions-small/F-1-I-i#-ii-V-42.wav",
+      "sha256": "f7514810185bef193d13c7eb153dc25fe82f1c29138dc177cd61f92d6509497a",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 160019,
+      "duration": 10.0011875,
+      "finite": true
+    },
+    {
+      "probe": "F-4-I-i#-ii-V-102",
+      "source": "data/raw/aux/jazznet/unpacked/progressions-small/progressions-small/F-4-I-i#-ii-V-102.wav",
+      "sha256": "c3316c6d0cf5821904b3a7057ccf658b61a7ec0734a35e7d4beb33d645e6289a",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 160019,
+      "duration": 10.0011875,
+      "finite": true
+    },
+    {
+      "probe": "F-4-ii-V-I-maj-18",
+      "source": "data/raw/aux/jazznet/unpacked/progressions-small/progressions-small/F-4-ii-V-I-maj-18.wav",
+      "sha256": "1b2bb5896388812788ee426dcda6939d6a0844ce3b12ad1953ad8d7bd8dc7b26",
+      "decode_ok": true,
+      "sample_rate": 16000,
+      "channels": 2,
+      "dtype": "PCM_16",
+      "frames": 128019,
+      "duration": 8.0011875,
+      "finite": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "A0": {
+    "status": "pass",
+    "failures": [],
+    "rule": "every archive's local SHA-256 and MD5 must equal reports/aux-audit/<ds>/provenance.json (A0.files[].sha256 / md5) and the v1 A0 status must be pass; a mismatch is a hard fail",
+    "v1_receipt": "reports/aux-audit/jazznet/provenance.json",
+    "v1_receipt_sha256": "a7feece1a32c273eb803b5b55b745b24bac2bd2cecfcdf30d7db9b8243b8de90",
+    "files": [
+      {
+        "key": "metadata.tar.gz",
+        "sha256": "a9ca7fac4f5b628b7c63761f79e13b52157b2a2e2ed75b3d0a9e5c6e54296997",
+        "md5": "e14ad79fdb253ff824a97c233c9c4eef",
+        "equals_v1": true
+      },
+      {
+        "key": "midi.tar.gz",
+        "sha256": "790df54d6a0dcac4af1f0828538e7341185fc59405642d0f344da15fff5e86f5",
+        "md5": "e52bee19100484f55ad6bfb9d9191189",
+        "equals_v1": true
+      },
+      {
+        "key": "chords.tar.gz",
+        "sha256": "6a46cb985ee3b60fe3029813b63a06998cc35b87298825e3e398ef9d0be6e9c8",
+        "md5": "8039eb8440e4a2a9e18cb72e5f09436d",
+        "equals_v1": true
+      },
+      {
+        "key": "progressions-small.tar.gz",
+        "sha256": "22478693be66bbffcf92ecb0d8ee1e0bc4c36d603bc7cb07d8ad01c7667a3749",
+        "md5": "01a550cb55f3f4abb634c0481506f9c6",
+        "equals_v1": true
+      }
+    ]
+  },
+  "A1": {
+    "status": "pass",
+    "failures": [],
+    "policy": "new empty directory per archive; absolute, '..', backslash/drive names, symlinks and special members refuse the whole archive; readers run with python -I",
+    "archives": [
+      {
+        "archive": "metadata.tar.gz",
+        "archive_sha256": "a9ca7fac4f5b628b7c63761f79e13b52157b2a2e2ed75b3d0a9e5c6e54296997",
+        "destination": "data/raw/aux/jazznet/unpacked/metadata",
+        "files": 6,
+        "members": 6,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "midi.tar.gz",
+        "archive_sha256": "790df54d6a0dcac4af1f0828538e7341185fc59405642d0f344da15fff5e86f5",
+        "destination": "data/raw/aux/jazznet/unpacked/midi",
+        "files": 162520,
+        "members": 162590,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "chords.tar.gz",
+        "archive_sha256": "6a46cb985ee3b60fe3029813b63a06998cc35b87298825e3e398ef9d0be6e9c8",
+        "destination": "data/raw/aux/jazznet/unpacked/chords",
+        "files": 5525,
+        "members": 5550,
+        "refused": 0,
+        "reused": true
+      },
+      {
+        "archive": "progressions-small.tar.gz",
+        "archive_sha256": "22478693be66bbffcf92ecb0d8ee1e0bc4c36d603bc7cb07d8ad01c7667a3749",
+        "destination": "data/raw/aux/jazznet/unpacked/progressions-small",
+        "files": 5876,
+        "members": 5877,
+        "refused": 0,
+        "reused": true
+      }
+    ]
+  }
+}

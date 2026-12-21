@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-22",
+  "status": "locally checked (A0-A6 local; joint A7 Kaggle CPU run and joint A8 listening pending on PhatLavar)",
+  "protocol": ".claude/handoff/01-protocol-designer-v1.1.md (AUX-AUDIT-v1.1, LOCKED by PhatLavar 2026-12-22)",
+  "protocol_sha256": "8c71538ef8221a0fbaa4a1b21d36d256a04988f26e3ded127199da03cf70cd6e",
+  "amends_protocol_sha256": "6383ee3a3d12139be28834a10538f2aa8c148693575dd5bb4384c9dc7ab7c1b1",
+  "base_revision": "05f3cc4bbc3147e305724ef50ca253d77206a8d1",
+  "committed": false,
+  "config": "configs/auxaudit/aux-audit-v1.1.json",
+  "config_sha256_lf": "cd413e819d6a4e8145741f77d43ced7c88c3b20d37fb3cbbbec41d9e1e9b658e",
+  "base_config_sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f",
+  "notebook": "notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb",
+  "notebook_sha256_lf": "c0d6c56735b0bedd26cedcb3c1ec98cc93574abb3bbd8210021461f5d75ba4db",
+  "notebook_revision": "exp/aux-audit-v1.1 (tag not created; main session cuts it on the pinning commit)",
+  "code_sha256_lf": {
+    "src/acr/data/auxaudit/blocks.py": "9b48f094b62070cf181ce44154c35e8aa6d5d7545aff03b966714eb0d1ba1d2f",
+    "src/acr/data/auxaudit/progression.py": "58bc2c0bde027013f7cb58de1871b4bf0384670cb37f945ecd01ae801ab6b311",
+    "src/acr/data/auxaudit/timing.py": "5540ed2c7763aa92cd92d1ba5baa1c0bde2d9a891fbcf91a46ad3d614488874b",
+    "src/acr/experiments/auxaudit/amend.py": "73cd71f3f3dad4ff8dbcb1f9546700cf3a96610c3e4592120aa1efecb08ca379",
+    "src/acr/experiments/auxaudit/common.py": "8e77ac21e64e2f6833f52ddea4f102fd51c7b0481bb01bf9e691b970fc8ae8e4",
+    "src/acr/experiments/auxaudit/guitar_techs_v11.py": "f0f43bb27c7f74d3d374cd212bbb0ee35d859723ad173a2eefee578b4ba4be51",
+    "src/acr/experiments/auxaudit/jazznet_v11.py": "5baee8a0ce6c1477e14c6b93d97120777207e0b13bb2fffd966ec4930da76555",
+    "src/acr/experiments/auxaudit/probe.py": "c4b16baffce59a4306c059318dc3ec8df2d3dc916e8560569ee7a31ff764af9a",
+    "src/acr/experiments/auxaudit/run.py": "cbc0d6fa784b32252085309a086b84066f3917462f49d47410280424f1f95911",
+    "tests/test_aux_audit_v11.py": "372e7c09ce42b89deac52870f50e9ed7bf9e70ca34c6616494ff9625157df652",
+    "tests/test_notebook_setup.py": "e507e29b24445baec2810a75196752bbd98ef24e7c14a7d868308c3955d752f2"
+  },
+  "downloads": "none (D7); archives re-hashed against reports/aux-audit/<ds>/provenance.json (A0 carry-over)",
+  "per_dataset": {
+    "jazznet": {
+      "status": {
+        "A0": "pass",
+        "A1": "pass",
+        "A2": "pass",
+        "A3": "pass",
+        "A4": "pass",
+        "A5": "pass",
+        "A6": "pass",
+        "A7": "pending",
+        "A8": "pending"
+      },
+      "stopped_at": null,
+      "decision": "pending (A7/A8 not yet returned)"
+    },
+    "guitar-techs": {
+      "status": {
+        "A0": "pass",
+        "A1": "pass",
+        "A2": "pass",
+        "A3": "pass",
+        "A4": "pass",
+        "A5": "fail",
+        "A6": "not run",
+        "A7": "not run",
+        "A8": "not run"
+      },
+      "stopped_at": "A5",
+      "decision": "REJECT"
+    }
+  },
+  "report_sha256_lf": {
+    "aam": {
+      "timing_initial_rule.json": "ab74e1e73eb22aae3c72e70021c391096cce020f79d8099afa517c1cb297516c"
+    },
+    "guitar-techs": {
+      "checks.json": "9a691b200f528eddf38082b421d26c5c2a898f4b6283fbacfa6ea8d5e4900ce4",
+      "content.json": "2b092febad13a4e1cacfd0c372cc3ecdf3c2242d8b0bb43e2c058da70b456c0e",
+      "labels.json": "389726a95a8eec384bfa1881045175996a8530c9a0770f830b25fade68561793",
+      "leakage.json": "deda6d09fc1a5e262b49126b14a9868237b434533130155b94b2a46587bf127c",
+      "nnls_probe.json": "deda6d09fc1a5e262b49126b14a9868237b434533130155b94b2a46587bf127c",
+      "provenance.json": "d7b0d08a2314bcf1ca213a9f3f9e9bc34f29a14abddc4c776d11db3f0d52bd52",
+      "timing.json": "30a8c6438b94164242054393d9d3b113650ce8b67f6d7068cc11fcc6c718cd7d"
+    },
+    "jazznet": {
+      "checks.json": "6890a02caa2700ebfdd325c55d67f5db73d4838062449618444c11dcf44d9c14",
+      "content.json": "02bd0e03b9e70ea48826b6b2a42fe2cb1bbab4b4627044d1d6534d1fddb7f82b",
+      "labels.json": "b3064b899e2ce500a91fbc0bddc34c54404cb4a8aab278e87b63718b58f5936a",
+      "leakage.json": "000fca7bc897a223f148f747890d24f509a81fb499eff7c75b3ed36b647671a1",
+      "listening.csv": "4a552ed66d5beb0dd9ac5f3e1e41eb04db62d58dd5d6ecad0fd736b9d59c1e4f",
+      "nnls_probe.json": "f8e3d9f7050aa9c2fad3ed9c33eba65ec0903af33b40b9f729b7ded9aa8f5b96",
+      "provenance.json": "c5fca0a570655416877a36631939ac386df08029da282b98ecc14a56a9f91acd",
+      "timing.json": "d6f95593ffe52e1fb07dcf85c0f2348ba2fda4969cd6f87ecfec31a0b06ab1f2"
+    }
+  },
+  "skills_used": "none",
+  "audit_commands": [
+    ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.1.json --stage audit --dataset guitar-techs",
+    ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.1.json --stage audit --dataset jazznet",
+    ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.1.json --stage audit --dataset aam",
+    ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.1.json --stage package --output runs/exports/aux-audit-v1.1-nnls-probe.zip",
+    ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.1.json --stage session"
+  ],
+  "rerun_identical": "jazznet and guitar-techs audits re-run on the final (Black-formatted) code: every v1.1 report file and jazznet excerpt byte-identical to the first run",
+  "tests": {
+    "command": ".venv/Scripts/python -m unittest discover -s tests",
+    "ran": 278,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "skipped_note": "pending-tag checks for exp/aux-audit-v1.1 (tag not created yet)",
+    "new_tests": "tests/test_aux_audit_v11.py: 20 known-answer tests (C1 split, span dB, J4 classes, numeral map, J1 clusters, J2 templates + D3(b), clip labels/count mismatch, G1 exact/subset, block positions, G2 tie-break, G3 share, bass constancy, merge accept/refusals/A8, probe input name + results extras, config pins/threshold drift, package path, decide)",
+    "verify_structure": "tools/verify_structure.py static check passed (42 notebooks)",
+    "black_check": "src/acr/data/auxaudit, src/acr/experiments/auxaudit, tests/test_aux_audit_v11.py, tests/test_notebook_setup.py unchanged"
+  },
+  "cpu_smoke": {
+    "what": "probe CLI --smoke and full on the real v1.1 Kaggle Input (install from ZIP, --input-name, manifest pin and per-file SHA-256, decode + expected frames for all 20 probes), wrong manifest pin refused, export with manifest.json + run.json, merge into a scratch copy of the AAM/jazznet reports (accepted with HEAD as the tag commit; wrong commit refused), package and session refuse to overwrite",
+    "nnls_executed": false,
+    "nnls_note": "Windows has no Sonic Annotator/nnls-chroma; the smoke used absent binaries, so every probe took the extraction-error path (status fail by construction, scratch copy only). No A7 result is claimed."
+  },
+  "kaggle_input": {
+    "path": "runs/exports/aux-audit-v1.1-nnls-probe.zip",
+    "zip_sha256": "877ec4e97c906efc0f743d58b119b77503e159d6a4da337137a2cf6b3b560070",
+    "manifest_sha256": "4335769289e8212c1cb1704d8576c253e03c0e4dcd82a3d01b0e12e1e6629614",
+    "contents": "AAM 10 (members and bytes identical to the v1 Input, v1 manifest f687f2fd...5ff7) + jazznet 10 (v1 seed-20261221 rule: 5 chord + 5 progression clips); Guitar-TECHS stopped at A5'",
+    "expected_output": "aux-audit-v1.1-nnls-probe-results.zip"
+  },
+  "listening": {
+    "session_sheet": "reports/aux-audit-v1.1/listening-session.csv (20 excerpts: AAM 10 + jazznet 10, order default_rng(20261222).permutation)",
+    "answer_sheets": [
+      "reports/aux-audit/aam/listening.csv",
+      "reports/aux-audit-v1.1/jazznet/listening.csv"
+    ],
+    "excerpts": "runs/aux-audit-v1.1/listening/session/01.wav..20.wav (ignored)"
+  },
+  "c1a_aam": "reports/aux-audit-v1.1/aam/timing_initial_rule.json: audio 0.920611 (655 boundaries, 0 clip-initial), MIDI 0.999750; identical to v1"
+}

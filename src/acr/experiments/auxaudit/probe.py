@@ -41,27 +41,27 @@ def cpu_seconds():
     return own.ru_utime + own.ru_stime + children.ru_utime + children.ru_stime
 
 
-def install(root, destination, manifest_sha256):
+def install(root, destination, manifest_sha256, input_name=INPUT_NAME):
     """Find the Kaggle Input (ZIP or expanded), copy it and verify every file hash."""
     root, destination = Path(root), Path(destination)
     if not destination.exists():
-        zips = sorted(p for p in root.rglob(INPUT_NAME + ".zip") if p.is_file())
+        zips = sorted(p for p in root.rglob(input_name + ".zip") if p.is_file())
         folders = sorted(
-            p.parent for p in root.rglob("manifest.json") if p.parent.name == INPUT_NAME
+            p.parent for p in root.rglob("manifest.json") if p.parent.name == input_name
         )
         if len(zips) + len(folders) != 1:
-            raise FileNotFoundError(f"Attach exactly one {INPUT_NAME}.zip; found {zips + folders}")
+            raise FileNotFoundError(f"Attach exactly one {input_name}.zip; found {zips + folders}")
         temporary = destination.with_name(destination.name + ".part")
         if temporary.exists():
             shutil.rmtree(temporary)
         if zips:
             with zipfile.ZipFile(zips[0]) as archive:
                 names = archive.namelist()
-                check_names(names, INPUT_NAME + "/")
+                check_names(names, input_name + "/")
                 for name in names:
                     if name.endswith("/"):
                         continue
-                    target = temporary / name[len(INPUT_NAME) + 1 :]
+                    target = temporary / name[len(input_name) + 1 :]
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(archive.read(name))
         else:
@@ -164,21 +164,26 @@ def run(input_dir, manifest, tools, output, tolerance=1, smoke=False):
     return summary
 
 
-def export(work, output):
-    """Results ZIP: full and smoke probe JSON plus the NNLS tools record; never overwrites."""
+def export(work, output, results_name=RESULTS_NAME, extras=()):
+    """Results ZIP: full and smoke probe JSON plus the NNLS tools record; never overwrites.
+
+    `extras`: (path, name) files added under the results root (v1.1: manifest.json, run.json).
+    """
     work, output = Path(work), Path(output)
-    if output.name != RESULTS_NAME or output.exists():
-        raise ValueError(f"Use a fresh output path named {RESULTS_NAME}")
+    if output.name != results_name or output.exists():
+        raise ValueError(f"Use a fresh output path named {results_name}")
     files = sorted(work.glob("*/out/nnls_probe-*.json"))
     if not files:
         raise FileNotFoundError("No probe outputs to export")
     temporary = output.with_name(output.name + ".part")
     with zipfile.ZipFile(temporary, "x", zipfile.ZIP_DEFLATED) as archive:
         for path in files:
-            archive.write(path, f"{RESULTS_NAME[:-4]}/{path.relative_to(work).as_posix()}")
+            archive.write(path, f"{results_name[:-4]}/{path.relative_to(work).as_posix()}")
         tools = work.parent / "external/nnls-tools/tools.json"
         if tools.exists():
-            archive.write(tools, f"{RESULTS_NAME[:-4]}/tools.json")
+            archive.write(tools, f"{results_name[:-4]}/tools.json")
+        for path, name in extras:
+            archive.write(path, f"{results_name[:-4]}/{name}")
     temporary.replace(output)
     return output
 
@@ -190,9 +195,12 @@ def main():
     parser.add_argument("--tools", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--input-name", default=INPUT_NAME)
     args = parser.parse_args()
     tools = json.loads((args.tools / "tools.json").read_text(encoding="utf-8"))
-    input_dir, manifest = install(args.input, args.output.parent / "input", args.manifest_sha256)
+    input_dir, manifest = install(
+        args.input, args.output.parent / "input", args.manifest_sha256, args.input_name
+    )
     summary = run(input_dir, manifest, tools, args.output, smoke=args.smoke)
     print(json.dumps({k: v["status"] for k, v in summary.items()}, indent=2))
 

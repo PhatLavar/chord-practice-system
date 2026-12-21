@@ -1,0 +1,81 @@
+{
+  "status": "report only (no gate; the AAM decision stays under v1)",
+  "rule": "AAM: v1 A5 recomputed with C1 (MIDI comparison with hop 512 / 44100 s, audio comparison with the mix sample rate); written to reports/aux-audit-v1.1/aam/timing_initial_rule.json; no gate, the AAM decision stays under v1",
+  "tolerance_seconds": 0.05,
+  "midi": {
+    "boundaries": 204389,
+    "clip_initial_excluded": 0,
+    "hit_fraction": 0.9997504758083849,
+    "v1_hit_fraction": 0.9997504758083849,
+    "identical_to_v1": true
+  },
+  "audio": {
+    "boundaries": 655,
+    "clip_initial_excluded": 0,
+    "hit_fraction": 0.9206106870229007,
+    "v1_hit_fraction": 0.9206106870229007,
+    "identical_to_v1": true,
+    "per_song": [
+      {
+        "song": "0080",
+        "boundaries": 41,
+        "hits": 32,
+        "initial": 0
+      },
+      {
+        "song": "0192",
+        "boundaries": 43,
+        "hits": 27,
+        "initial": 0
+      },
+      {
+        "song": "0620",
+        "boundaries": 90,
+        "hits": 90,
+        "initial": 0
+      },
+      {
+        "song": "1014",
+        "boundaries": 78,
+        "hits": 78,
+        "initial": 0
+      },
+      {
+        "song": "1711",
+        "boundaries": 50,
+        "hits": 50,
+        "initial": 0
+      },
+      {
+        "song": "1941",
+        "boundaries": 68,
+        "hits": 64,
+        "initial": 0
+      },
+      {
+        "song": "2395",
+        "boundaries": 81,
+        "hits": 81,
+        "initial": 0
+      },
+      {
+        "song": "2462",
+        "boundaries": 44,
+        "hits": 44,
+        "initial": 0
+      },
+      {
+        "song": "2828",
+        "boundaries": 56,
+        "hits": 33,
+        "initial": 0
+      },
+      {
+        "song": "2990",
+        "boundaries": 104,
+        "hits": 104,
+        "initial": 0
+      }
+    ]
+  }
+}

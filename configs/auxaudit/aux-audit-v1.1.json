@@ -1,0 +1,102 @@
+{
+  "protocol": "aux-audit-v1.1",
+  "kind": "Post-hoc amendment of AUX-AUDIT-v1 (audit only). Re-audits jazznet and Guitar-TECHS with new label/boundary rules under the unchanged v1 thresholds. No admission, training or doc change is authorized by this config.",
+  "locked": {
+    "date": "2026-12-22",
+    "by": "PhatLavar",
+    "protocol_note": ".claude/handoff/01-protocol-designer-v1.1.md (Lock section, decisions D1-D7)",
+    "protocol_sha256": "8c71538ef8221a0fbaa4a1b21d36d256a04988f26e3ded127199da03cf70cd6e",
+    "amends_protocol_note": ".claude/handoff/01-protocol-designer.md",
+    "amends_protocol_sha256": "6383ee3a3d12139be28834a10538f2aa8c148693575dd5bb4384c9dc7ab7c1b1",
+    "decisions": "D1 v1.1 locked as a post-hoc amendment, v1 REJECTs stay recorded; D2 NEW criteria: J1 cluster-count mismatch > 2% of clips -> FAIL, J4 render-silent rate > 2% -> FAIL, any J4 U -> FAIL, G3 root-pattern share < 80% per performance -> all its chords X, pooled < 80% -> FAIL; D3 option (b) agree; D4 fresh A5 probe seed 20261222; D5 joint A7 (one Kaggle Input, AAM A7 waits); D6 one A8 session of 30 excerpts shuffled with seed 20261222; D7 no unseen progression material, no new download."
+  },
+  "base_config": {
+    "path": "configs/auxaudit/aux-audit-v1.json",
+    "sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f",
+    "use": "datasets (records, files, md5, conversion tables, v1 rules) and zenodo_capture are read from the base config; thresholds below must equal the base thresholds"
+  },
+  "layout": {
+    "archives": "data/raw/aux/{dataset}/archives",
+    "unpacked": "data/raw/aux/{dataset}/unpacked/{archive_stem}",
+    "unpack_records": "data/raw/aux/{dataset}/unpack-records",
+    "reports": "reports/aux-audit-v1.1/{dataset}",
+    "v1_reports": "reports/aux-audit/{dataset}",
+    "aam_results": "reports/aux-audit/aam",
+    "work": "runs/aux-audit-v1.1",
+    "listening_audio": "runs/aux-audit-v1.1/listening/{dataset}",
+    "session_audio": "runs/aux-audit-v1.1/listening/session",
+    "session_sheet": "reports/aux-audit-v1.1/listening-session.csv",
+    "v1_kaggle_input": "runs/exports/aux-audit-v1-nnls-probe.zip",
+    "kaggle_input": "runs/exports/aux-audit-v1.1-nnls-probe.zip",
+    "kaggle_results": "aux-audit-v1.1-nnls-probe-results.zip"
+  },
+  "datasets_audited": [
+    "jazznet",
+    "guitar-techs"
+  ],
+  "order": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+  ],
+  "order_note": "A0-A2 carried over (re-hash and re-inventory must equal the v1 receipts); A3-A5 are the amended A3', A4', A5'; A6 is the v1 rule (first run); A7 joint (Kaggle); A8 joint. Stop at the first hard fail.",
+  "thresholds": {
+    "A0_licence": "cc-by-4.0",
+    "A2_max_bad_audio_fraction": 0.02,
+    "A3_min_encodable_hours": 1.0,
+    "A4_sounding_fraction": 0.5,
+    "A4_min_exact_plus_superset": 0.8,
+    "A4_hidden_extension_mask_rate": 0.05,
+    "A5_tolerance_seconds": 0.05,
+    "A5_min_boundary_hit_fraction": 0.9,
+    "A5_silence_db": -40.0,
+    "A5_capture_lag_tolerance_seconds": 0.02,
+    "A7_frame_tolerance": 1,
+    "A8_min_agree": 8,
+    "A8_segments": 10
+  },
+  "new_thresholds": {
+    "J1_max_count_mismatch_fraction": 0.02,
+    "J4_max_render_silent_fraction": 0.02,
+    "J4_max_unexplained": 0,
+    "G3_min_pattern_share": 0.8
+  },
+  "seed": 20261221,
+  "probe_seed_j3": 20261222,
+  "session_seed": 20261222,
+  "carry_over": {
+    "A0": "every archive's local SHA-256 and MD5 must equal reports/aux-audit/<ds>/provenance.json (A0.files[].sha256 / md5) and the v1 A0 status must be pass; a mismatch is a hard fail",
+    "A1": "v1 unpack records reused (archive SHA-256 must equal the record; nothing is re-unpacked)",
+    "A2": "inventory re-run; audio_files, bad_audio_files and total_audio_seconds must equal v1 checks.json A2 (seconds within 1e-6)"
+  },
+  "amendments": {
+    "C1": "all datasets: A5 excludes a clip-initial boundary = a derived boundary < 512 / sample_rate s from the file start; reported separately; the v1 90% / +-50 ms rule applies to the remaining boundaries",
+    "C1a": "AAM: v1 A5 recomputed with C1 (MIDI comparison with hop 512 / 44100 s, audio comparison with the mix sample rate); written to reports/aux-audit-v1.1/aam/timing_initial_rule.json; no gate, the AAM decision stays under v1",
+    "J1": "jazznet progressions: note-on clusters (new cluster > 0.05 s after the previous cluster start); chord k = [t_k, t_{k+1}); last chord ends at the last note-off of its cluster notes; the rest of the clip is X; cluster count != numeral count -> the whole clip is X; > 2% such clips -> FAIL (gated in A3'); max |t_k - 2k| reported (S3); energy mask: every RMS frame below -40 dB re clip max inside a labelled span is X (reported in A5')",
+    "J2": "label = the 14-quality template equal to the pitch classes sounding >= 50% of the chord span; no match -> X; ties -> D3 (b): candidate whose root is the bass (lowest note of the chord's cluster), only when the bass equals the numeral root, else X; Harte bass degree from the lowest note as in v1 (raw reference only). A4' for progressions is not gated: numeral-root agreement and relative-sequence consistency within (pattern, inversion) are reported. Chord clips keep the v1 A4 gate.",
+    "J2_numeral_map": "I=0, #i/i#=1, triV=1, ii=2, ii#=3, iii=4, IV=5, V=7, V#=8, VI/vi=9 (protocol); implementer reading rule: numerals are read case-insensitively after removing a trailing '7' (so i=0, IV7=5, VI7=9); a numeral outside the map vetoes every tie",
+    "J3": "A5' gate set = 10 progression clips sampled with numpy default_rng(20261222).choice over the sorted progression clips with metadata and audio, excluding the 10 v1 probe clips; derived boundaries = J1 cluster starts, C1 applied (interior boundaries); v1 probes re-scored with the same rule and reported only",
+    "J4": "the 3 clips C-6-I-i#-ii-V-188, F-4-I-i#-ii-V-102, F-4-ii-V-I-maj-18: RMS dB in [0,2) vs [2,4), MIDI notes in [0,2), onset envelope of the first 10 frames; class R if MIDI has notes in the first chord span and every RMS frame of that span is < -40 dB; class D if the first cluster starts < 1 hop from t=0, MIDI has notes in the first span, the loudest of the first 10 RMS frames is >= -40 dB and no detected onset lies within 50 ms of the first cluster; otherwise U. Census of all progression clips for R. Any U -> FAIL; R rate > 2% -> FAIL (gated in A5')",
+    "J4_disclosure": "the protocol names D/R/U but fixes no numeric test; the operational test above was written by the implementer after a first look at the 3 clips' MIDI notes, RMS levels and onsets (before the census and the A5' gate ran)",
+    "G1": "Guitar-TECHS: quality from the file name; root candidates from MIDI (v1 chord windows and extents, pitch classes sounding >= 50%): exact template = sounding set, else template strict subset of the sounding set; no candidate -> X and the chord stays in the A4' denominator as a non-fit. A4' = seconds of chords with >= 1 candidate / all named-quality seconds >= 80% (implementer reading: 'fit' = at least one G1 candidate, so G2/G3/aug X chords with candidates count as fit; the resolved-label fraction is reported as a diagnostic); hidden-extension mask as in v1 on the final labels",
+    "G2": "tie-break: unique candidate taken; else the candidate equal to block start + index (block start = modal (root - index) over unique-candidate chords of that block, undefined on a modal tie); else X. aug stays X",
+    "G3": "blocks of 13 (triads maj/min/dim/aug) or 12 (sevenths Maj7/m7/7/m7b5) roots, +1 semitone per chord, restarting per inversion. Implementer reading of block assignment (protocol does not fix it): the j-th chord of the file (file order of the v1 4 s windows) -> block j // size, index j % size. Measure: resolved seconds with root = block start + index / resolved seconds; per performance < 80% -> all its chords X; pooled < 80% -> FAIL (gated in A4'). Observed vs expected chord counts (expected per file: 39 triads, 48 sevenths), bass-degree constancy within blocks, and the window-index and pause-delimited block assignments are reported as diagnostics",
+    "G3_disclosure": "the block-assignment reading (file order) was chosen by the implementer after listing the per-window root candidates of 7 performances; that listing shows 12 chords per block for player P1 (triads and sevenths, with one empty 4 s window between blocks) and 13 per block for P2 (triads without pauses, sevenths with pauses), so the protocol's 13/12 sizes (assumption V1) do not match P1 triads or P2 sevenths. All three assignments are reported; only file order gates",
+    "GT_A5": "v1 A5 rule (10 performances, seed 20261221, DI capture, chord starts vs onsets, capture lags) with C1 applied"
+  },
+  "a7": {
+    "package": "runs/exports/aux-audit-v1.1-nnls-probe.zip: the AAM 10 (members, bytes and SHA-256 identical to the v1 manifest) plus 10 per dataset that passes A3'-A6, drawn by the v1 seed-20261221 probe rule; if no dataset passes, the v1 ZIP is run unchanged and no v1.1 ZIP is built",
+    "notebook": "notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb pinned to exp/aux-audit-v1.1",
+    "merge": "run.py --stage merge --results <zip>: results ZIP SHA-256 recorded; its manifest.json equals the pinned Input manifest; its run.json commit equals exp/aux-audit-v1.1; per-probe SHA-256 equals the manifest; writes nnls_probe.json (v1 A7 criterion: extraction fails on any probe -> fail) and the A7 field of checks.json; refuses to overwrite a different non-pending result; v1 jazznet/GT receipts are never written"
+  },
+  "a8": {
+    "rule": "per dataset: v1 listening rule and seed 20261221 (10 encodable labelled segments with audio, from the segment start, capped at 10 s); GT uses micamp; jazznet progression chords are labelled in v1.1 and join the candidate pool; each dataset keeps its own listening.csv (AAM: reports/aux-audit/aam/listening.csv from v1)",
+    "session": "one session: the excerpts of every dataset with a pending A8, play order = numpy default_rng(20261222).permutation; sheet reports/aux-audit-v1.1/listening-session.csv; answers are written in the per-dataset listening.csv; merge computes A8 with the v1 rule (>= 8/10 agree)"
+  }
+}

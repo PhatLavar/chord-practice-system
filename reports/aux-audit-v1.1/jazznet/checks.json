@@ -1,0 +1,49 @@
+{
+  "status": {
+    "A0": "pass",
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "pass",
+    "A5": "pass",
+    "A6": "pass",
+    "A7": "pending",
+    "A8": "pending"
+  },
+  "stopped_at": null,
+  "masks_triggered": [],
+  "mechanical_decision_so_far": "pending (A7/A8 not yet returned)",
+  "protocol": "aux-audit-v1.1",
+  "A2": {
+    "status": "pass",
+    "audio_files": 11401,
+    "bad_audio_files": 0,
+    "bad_fraction": 0.0,
+    "by_type": {
+      "progression": 5876,
+      "chord": 5525
+    },
+    "sample_rates": {
+      "16000": 11401
+    },
+    "channels": {
+      "2": 11401
+    },
+    "metadata_rows": 11401,
+    "metadata_without_audio": 0,
+    "metadata_without_audio_examples": [],
+    "name_vs_metadata_mismatches": [],
+    "total_audio_seconds": 74002.5386875,
+    "carry_over_rule": "inventory re-run; audio_files, bad_audio_files and total_audio_seconds must equal v1 checks.json A2 (seconds within 1e-6)",
+    "differs_from_v1": [],
+    "inventory_csv": "unchanged; see reports/aux-audit/jazznet/inventory.csv"
+  },
+  "A8": {
+    "status": "pending",
+    "reason": "PhatLavar listens and fills answer = agree / disagree / unsure (D6)",
+    "candidates": 18571,
+    "sampled": 10,
+    "excerpt_cap_seconds": 10.0,
+    "downmix": "channel mean"
+  }
+}

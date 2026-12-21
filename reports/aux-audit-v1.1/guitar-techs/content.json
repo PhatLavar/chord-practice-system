@@ -1,0 +1,1040 @@
+{
+  "status": "pass",
+  "mask": null,
+  "failures": [],
+  "rule": "Guitar-TECHS: quality from the file name; root candidates from MIDI (v1 chord windows and extents, pitch classes sounding >= 50%): exact template = sounding set, else template strict subset of the sounding set; no candidate -> X and the chord stays in the A4' denominator as a non-fit. A4' = seconds of chords with >= 1 candidate / all named-quality seconds >= 80% (implementer reading: 'fit' = at least one G1 candidate, so G2/G3/aug X chords with candidates count as fit; the resolved-label fraction is reported as a diagnostic); hidden-extension mask as in v1 on the final labels",
+  "named_quality_seconds": 8069.249999999985,
+  "fit_seconds": 7236.3229166666515,
+  "a4_fit_fraction": 0.8967776331959804,
+  "seconds_by_candidate_kind": {
+    "exact": 7199.218749999982,
+    "subset": 37.10416666666663,
+    "none": 832.9270833333331
+  },
+  "resolved_label_fraction_diagnostic": 0.8522659323976818,
+  "final_labels": {
+    "labelled_seconds": 6877.146874999981,
+    "class_seconds": {
+      "exact": 6844.012499999982,
+      "superset": 33.13437499999996,
+      "missing": 0.0,
+      "disjoint": 0.0
+    },
+    "exact_plus_superset_fraction": 1.0,
+    "majmin_seconds": 2124.0770833333327,
+    "hidden_extension_seconds": 7.343750000000001,
+    "hidden_extension_rate": 0.003457383942241583
+  },
+  "g3": {
+    "rule": "blocks of 13 (triads maj/min/dim/aug) or 12 (sevenths Maj7/m7/7/m7b5) roots, +1 semitone per chord, restarting per inversion. Implementer reading of block assignment (protocol does not fix it): the j-th chord of the file (file order of the v1 4 s windows) -> block j // size, index j % size. Measure: resolved seconds with root = block start + index / resolved seconds; per performance < 80% -> all its chords X; pooled < 80% -> FAIL (gated in A4'). Observed vs expected chord counts (expected per file: 39 triads, 48 sevenths), bass-degree constancy within blocks, and the window-index and pause-delimited block assignments are reported as diagnostics",
+    "pooled_share": 0.9613700933693284,
+    "matched_seconds": 6611.483333333333,
+    "resolved_seconds": 6877.146874999998,
+    "performances_all_x": 0,
+    "performances_with_share": 48,
+    "pooled_share_window_index_diagnostic": 0.9456033502265434,
+    "pooled_share_pause_delimited_diagnostic": 0.7845781794503263,
+    "bass_constancy_within_blocks": 0.857449088960343,
+    "chords_observed": 2192,
+    "chords_expected": 2400,
+    "chord_counts_by_class": {
+      "seventh:expected": 1152,
+      "seventh:observed": 1192,
+      "triad:expected": 1248,
+      "triad:observed": 1000
+    },
+    "per_performance": [
+      {
+        "performance": "P1|Drop3|7",
+        "quality": "7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 168.81041666666655,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9297165212454799,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.8260869565217391
+      },
+      {
+        "performance": "P1|Drop3|Maj7",
+        "quality": "maj7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 157.39374999999995,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9261274139962143,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P1|Drop3|m7",
+        "quality": "min7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 161.17083333333332,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9530324965745458,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.9111111111111111
+      },
+      {
+        "performance": "P1|Drop3|m7b5",
+        "quality": "hdim7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 164.0052083333334,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9517164724189399,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P1|Set1|7",
+        "quality": "7",
+        "chords": 46,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          11,
+          12,
+          11
+        ],
+        "resolved_seconds": 165.4354166666666,
+        "g3_share": 0.9550932513946779,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9532987444748078,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.7727272727272727
+      },
+      {
+        "performance": "P1|Set1|Maj7",
+        "quality": "maj7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 126.6635416666667,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9667261527833746,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.6764705882352942
+      },
+      {
+        "performance": "P1|Set1|aug",
+        "quality": "aug",
+        "chords": 12,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12
+        ],
+        "resolved_seconds": 0.0,
+        "g3_share": null,
+        "g3_all_x": false,
+        "g3_share_window_index": null,
+        "g3_share_pause_delimited": null,
+        "bass_constancy": null
+      },
+      {
+        "performance": "P1|Set1|dim",
+        "quality": "dim",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 129.1864583333333,
+        "g3_share": 0.942137898225272,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.7714285714285715
+      },
+      {
+        "performance": "P1|Set1|m7",
+        "quality": "min7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 148.31354166666665,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9484973416396852,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P1|Set1|m7b5",
+        "quality": "hdim7",
+        "chords": 47,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          11,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 146.54374999999993,
+        "g3_share": 0.9249086592456747,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9684394592058685,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.925
+      },
+      {
+        "performance": "P1|Set1|maj",
+        "quality": "maj",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 119.09583333333337,
+        "g3_share": 0.9039813875380471,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.65625
+      },
+      {
+        "performance": "P1|Set1|min",
+        "quality": "min",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 128.26874999999995,
+        "g3_share": 0.9105799996751609,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.5588235294117647
+      },
+      {
+        "performance": "P1|Set2|7",
+        "quality": "7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 173.7479166666667,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9300351323157352,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.7021276595744681
+      },
+      {
+        "performance": "P1|Set2|Maj7",
+        "quality": "maj7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 173.51041666666654,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9307318244581856,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.6739130434782609
+      },
+      {
+        "performance": "P1|Set2|aug",
+        "quality": "aug",
+        "chords": 12,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12
+        ],
+        "resolved_seconds": 0.0,
+        "g3_share": null,
+        "g3_all_x": false,
+        "g3_share_window_index": null,
+        "g3_share_pause_delimited": null,
+        "bass_constancy": null
+      },
+      {
+        "performance": "P1|Set2|dim",
+        "quality": "dim",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 123.98124999999995,
+        "g3_share": 0.9122011056779418,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.6470588235294118
+      },
+      {
+        "performance": "P1|Set2|m7",
+        "quality": "min7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 173.1677083333334,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9309255839413862,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.723404255319149
+      },
+      {
+        "performance": "P1|Set2|m7b5",
+        "quality": "hdim7",
+        "chords": 48,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 173.83229166666678,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9288826035630606,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.8297872340425532
+      },
+      {
+        "performance": "P1|Set2|maj",
+        "quality": "maj",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 130.96979166666665,
+        "g3_share": 0.9169099108413995,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.5
+      },
+      {
+        "performance": "P1|Set2|min",
+        "quality": "min",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 127.95,
+        "g3_share": 0.9433535235117884,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.6285714285714286
+      },
+      {
+        "performance": "P1|Set3|aug",
+        "quality": "aug",
+        "chords": 12,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12
+        ],
+        "resolved_seconds": 0.0,
+        "g3_share": null,
+        "g3_all_x": false,
+        "g3_share_window_index": null,
+        "g3_share_pause_delimited": null,
+        "bass_constancy": null
+      },
+      {
+        "performance": "P1|Set3|dim",
+        "quality": "dim",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 131.41666666666669,
+        "g3_share": 0.9157577679137603,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.6666666666666666
+      },
+      {
+        "performance": "P1|Set3|maj",
+        "quality": "maj",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 114.25624999999994,
+        "g3_share": 0.9362452819867622,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.6129032258064516
+      },
+      {
+        "performance": "P1|Set3|min",
+        "quality": "min",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 131.425,
+        "g3_share": 0.91724526028787,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.6388888888888888
+      },
+      {
+        "performance": "P1|Set4|aug",
+        "quality": "aug",
+        "chords": 12,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12
+        ],
+        "resolved_seconds": 0.0,
+        "g3_share": null,
+        "g3_all_x": false,
+        "g3_share_window_index": null,
+        "g3_share_pause_delimited": null,
+        "bass_constancy": null
+      },
+      {
+        "performance": "P1|Set4|dim",
+        "quality": "dim",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 113.46354166666664,
+        "g3_share": 0.9687399586871701,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.78125
+      },
+      {
+        "performance": "P1|Set4|maj",
+        "quality": "maj",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 132.8229166666667,
+        "g3_share": 0.9175594071053251,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.7222222222222222
+      },
+      {
+        "performance": "P1|Set4|min",
+        "quality": "min",
+        "chords": 36,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          12,
+          12,
+          12
+        ],
+        "resolved_seconds": 127.48854166666669,
+        "g3_share": 0.914085416173022,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.8285714285714286
+      },
+      {
+        "performance": "P2|Drop3|7",
+        "quality": "7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 133.83645833333335,
+        "g3_share": 0.8867243137224379,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.8333709517990706,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.8888888888888888
+      },
+      {
+        "performance": "P2|Drop3|Maj7",
+        "quality": "maj7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 128.4375,
+        "g3_share": 0.9407948094079481,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9136334144363343,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.9411764705882353
+      },
+      {
+        "performance": "P2|Drop3|m7",
+        "quality": "min7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 159.69687499999998,
+        "g3_share": 0.9317261217541045,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.8881800807519455,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.9302325581395349
+      },
+      {
+        "performance": "P2|Drop3|m7b5",
+        "quality": "hdim7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 165.40416666666667,
+        "g3_share": 0.932054059500718,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.8859422626394944,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.9318181818181818
+      },
+      {
+        "performance": "P2|Set1|7",
+        "quality": "7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 164.06354166666665,
+        "g3_share": 0.9367623062710713,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.8908832324874127,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.9318181818181818
+      },
+      {
+        "performance": "P2|Set1|Maj7",
+        "quality": "maj7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          26,
+          13
+        ],
+        "resolved_seconds": 133.92395833333345,
+        "g3_share": 0.9229273452752259,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.8693599446203145,
+        "g3_share_pause_delimited": 0.756111599399535,
+        "bass_constancy": 0.918918918918919
+      },
+      {
+        "performance": "P2|Set1|aug",
+        "quality": "aug",
+        "chords": 13,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          13
+        ],
+        "resolved_seconds": 0.0,
+        "g3_share": null,
+        "g3_all_x": false,
+        "g3_share_window_index": null,
+        "g3_share_pause_delimited": null,
+        "bass_constancy": null
+      },
+      {
+        "performance": "P2|Set1|dim",
+        "quality": "dim",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 126.17083333333339,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.0,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P2|Set1|m7",
+        "quality": "min7",
+        "chords": 47,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          8
+        ],
+        "resolved_seconds": 131.98125000000002,
+        "g3_share": 0.9473094347366262,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.8651086802102574,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.9444444444444444
+      },
+      {
+        "performance": "P2|Set1|m7b5",
+        "quality": "hdim7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 133.5364583333334,
+        "g3_share": 0.9736495183119466,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9452162720854947,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.9722222222222222
+      },
+      {
+        "performance": "P2|Set1|maj",
+        "quality": "maj",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 144.73020833333328,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.0,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P2|Set1|min",
+        "quality": "min",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 138.19479166666662,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.0,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P2|Set2|7",
+        "quality": "7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 151.36249999999993,
+        "g3_share": 0.9046164010240318,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.7267253007404961,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.9
+      },
+      {
+        "performance": "P2|Set2|Maj7",
+        "quality": "maj7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 145.10104166666665,
+        "g3_share": 0.9500276387861909,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.9009239251383737,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.9487179487179487
+      },
+      {
+        "performance": "P2|Set2|aug",
+        "quality": "aug",
+        "chords": 13,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          13
+        ],
+        "resolved_seconds": 0.0,
+        "g3_share": null,
+        "g3_all_x": false,
+        "g3_share_window_index": null,
+        "g3_share_pause_delimited": null,
+        "bass_constancy": null
+      },
+      {
+        "performance": "P2|Set2|dim",
+        "quality": "dim",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 143.27916666666658,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.0,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P2|Set2|m7",
+        "quality": "min7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 169.10625000000002,
+        "g3_share": 0.8982703182170972,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.7212366485567506,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.8913043478260869
+      },
+      {
+        "performance": "P2|Set2|m7b5",
+        "quality": "hdim7",
+        "chords": 52,
+        "expected_chords": 48,
+        "block_size": 12,
+        "pause_delimited_block_sizes": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "resolved_seconds": 175.86874999999995,
+        "g3_share": 0.8965966570714431,
+        "g3_all_x": false,
+        "g3_share_window_index": 0.8356906784178544,
+        "g3_share_pause_delimited": 1.0,
+        "bass_constancy": 0.8936170212765957
+      },
+      {
+        "performance": "P2|Set2|maj",
+        "quality": "maj",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 142.03958333333338,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.0,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P2|Set2|min",
+        "quality": "min",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 133.28645833333331,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.36129107889492396,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P2|Set3|aug",
+        "quality": "aug",
+        "chords": 13,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          13
+        ],
+        "resolved_seconds": 0.0,
+        "g3_share": null,
+        "g3_all_x": false,
+        "g3_share_window_index": null,
+        "g3_share_pause_delimited": null,
+        "bass_constancy": null
+      },
+      {
+        "performance": "P2|Set3|dim",
+        "quality": "dim",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 137.79062499999998,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.0,
+        "bass_constancy": 0.9736842105263158
+      },
+      {
+        "performance": "P2|Set3|maj",
+        "quality": "maj",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 138.85104166666665,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.35255857221092723,
+        "bass_constancy": 1.0
+      },
+      {
+        "performance": "P2|Set3|min",
+        "quality": "min",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 138.171875,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.3553394398582681,
+        "bass_constancy": 0.918918918918919
+      },
+      {
+        "performance": "P2|Set4|aug",
+        "quality": "aug",
+        "chords": 13,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          13
+        ],
+        "resolved_seconds": 0.0,
+        "g3_share": null,
+        "g3_all_x": false,
+        "g3_share_window_index": null,
+        "g3_share_pause_delimited": null,
+        "bass_constancy": null
+      },
+      {
+        "performance": "P2|Set4|dim",
+        "quality": "dim",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 122.86770833333337,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.0,
+        "bass_constancy": 0.9705882352941176
+      },
+      {
+        "performance": "P2|Set4|maj",
+        "quality": "maj",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 142.14687500000005,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.0,
+        "bass_constancy": 0.9743589743589743
+      },
+      {
+        "performance": "P2|Set4|min",
+        "quality": "min",
+        "chords": 39,
+        "expected_chords": 39,
+        "block_size": 13,
+        "pause_delimited_block_sizes": [
+          39
+        ],
+        "resolved_seconds": 134.37916666666666,
+        "g3_share": 1.0,
+        "g3_all_x": false,
+        "g3_share_window_index": 1.0,
+        "g3_share_pause_delimited": 0.3488418963753062,
+        "bass_constancy": 1.0
+      }
+    ]
+  }
+}

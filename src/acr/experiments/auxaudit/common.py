@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from acr.common.hashing import sha256_file
+from acr.common.hashing import lf_sha256, sha256_file
 from acr.common.io import read_json, write_json, write_rows
 from acr.data.auxaudit.archive import file_digests, integrity, members, safe_unpack
 
@@ -15,9 +15,18 @@ CHECKS = ("A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8")
 
 def load(path=CONFIG):
     cfg = read_json(path)
-    if cfg["protocol"] != "aux-audit-v1":
-        raise ValueError("Not an AUX-AUDIT-v1 config")
-    return cfg
+    if cfg["protocol"] == "aux-audit-v1":
+        return cfg
+    if cfg["protocol"] != "aux-audit-v1.1":
+        raise ValueError("Not an AUX-AUDIT-v1 or v1.1 config")
+    # v1.1 amends v1: dataset specs come from the pinned base config, thresholds must agree.
+    base_path = Path(cfg["base_config"]["path"])
+    if lf_sha256(base_path) != cfg["base_config"]["sha256_lf"]:
+        raise ValueError("Base AUX-AUDIT-v1 config differs from its pin")
+    base = read_json(base_path)
+    if base["thresholds"] != cfg["thresholds"]:
+        raise ValueError("v1.1 thresholds must equal the v1 thresholds")
+    return dict(cfg, datasets=base["datasets"], zenodo_capture=base["zenodo_capture"])
 
 
 def stem(key):
