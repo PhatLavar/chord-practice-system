@@ -7,7 +7,7 @@
     "A4": "mask",
     "A5": "pass",
     "A6": "pass",
-    "A7": "pending",
+    "A7": "pass",
     "A8": "pending"
   },
   "stopped_at": null,
@@ -64,5 +64,10 @@
     "sampled": 10,
     "excerpt_cap_seconds": 10.0,
     "downmix": "channel mean"
-  }
+  },
+  "A7": {
+    "status": "pass",
+    "results_zip_sha256": "9fab6468ad70dd97ee1426155224714072e9a8823de58d51ef5f799cd8212204"
+  },
+  "A8_agree": null
 }
