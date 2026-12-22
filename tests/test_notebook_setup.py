@@ -3,6 +3,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,12 @@ EXPECTED_REVISIONS = {
     "notebooks/auxaudit/a01_aux_nnls_probe.ipynb": AUX,
     "notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb": AUX11,
 }
+
+# tests/ has no __init__.py, so a regular `tests` package elsewhere on sys.path (as on
+# Kaggle) shadows it and dotted names fail to import. Notebooks must use discovery.
+DOTTED_UNITTEST = re.compile(r"\bunittest\b[^\]]*?\btests\.\w")
+# a01 has this defect, but PhatLavar decided to keep it unchanged as the superseded v1 record.
+DOTTED_UNITTEST_EXEMPT = {"notebooks/auxaudit/a01_aux_nnls_probe.ipynb"}
 
 
 def load_verify_structure():
@@ -178,6 +185,21 @@ class NotebookPinning(unittest.TestCase):
                 self.assertEqual(revisions, [EXPECTED_REVISIONS.get(relative, LEGACY)])
                 text = notebook.read_text(encoding="utf-8")
                 self.assertNotIn('\\"pull\\"', text)
+
+    def test_notebooks_run_unittest_by_discovery(self):
+        dotted = 'run([sys.executable, "-m", "unittest", "tests.test_x"], check=True)'
+        discover = 'run([sys.executable, "-m", "unittest", "discover", "-s", "tests"])'
+        self.assertRegex(dotted, DOTTED_UNITTEST)
+        self.assertNotRegex(discover, DOTTED_UNITTEST)
+        for notebook in self.notebooks:
+            relative = notebook.relative_to(ROOT).as_posix()
+            if relative in DOTTED_UNITTEST_EXEMPT:
+                continue
+            document = json.loads(notebook.read_text(encoding="utf-8"))
+            for index, cell in enumerate(document["cells"]):
+                if cell["cell_type"] == "code":
+                    with self.subTest(notebook=relative, cell=index):
+                        self.assertNotRegex("".join(cell["source"]), DOTTED_UNITTEST)
 
     def test_pinned_tags_exist_locally(self):
         tags = {self.verify.notebook_references(n)[0][0] for n in self.notebooks}
