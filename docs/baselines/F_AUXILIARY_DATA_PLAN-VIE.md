@@ -109,3 +109,9 @@ PhatLavar đã duyệt audit AAM, jazznet và Guitar-TECHS. Protocol đã khóa 
 ### Sửa đổi audit — 22 December 2026 (AUX-AUDIT-v1.1)
 
 PhatLavar đã khóa một sửa đổi post-hoc, AUX-AUDIT-v1.1 (LOCKED by PhatLavar ngày 22/12/2026, quyết định D1–D7), audit lại jazznet và Guitar-TECHS với luật nhãn và luật boundary mới, giữ nguyên ngưỡng v1: [AUX_AUDIT_V1_1-VIE.md](AUX_AUDIT_V1_1-VIE.md) ([English](AUX_AUDIT_V1_1.md)). Commit code `9ec2d58`, tag `exp/aux-audit-v1.1`. Trạng thái: implemented, locally checked; A7 chung (Kaggle CPU) và A8 chung (20 đoạn trích) đang chờ; chưa có gì được result-verifier kiểm chứng. Trạng thái cơ học: jazznet pass A0–A6 (A7/A8 đang chờ); Guitar-TECHS REJECT tại A5′ (403/456 = 88,4%, ngưỡng 90%); A5 tính lại của AAM giống hệt v1 và A7/A8 của AAM chờ lần chạy chung. Không gate nhưng được ghi lại cho bất kỳ protocol train nào sau này: 1.602 nhóm clip chord của jazznet giống từng byte nhưng mang nhãn khác nhau. Các REJECT v1 vẫn được ghi. Chưa nhận dataset nào và chưa cho phép train.
+
+### Kết quả A7 — 22 December 2026 (AUX-AUDIT-v1.1)
+
+Mục này cập nhật trạng thái A7 của hai mục trên. NNLS probe A7 chung đã trả về từ Kaggle và được result-verifier kiểm chứng: **PASS cho AAM (10/10) và cho jazznet (10/10)**, mọi chênh lệch số frame bằng 0 ([chi tiết và giới hạn](AUX_AUDIT_V1_1-VIE.md#8-kết-quả-a7-chung-22122026)). A8 đang chờ: 20 đoạn trích, chưa trả lời đoạn nào. Chưa nhận dataset nào và chưa cho phép train.
+
+Ràng buộc cho protocol train sau này: A7 probe transform NNLS gốc (rollon 0), còn teacher F hiện tại được train trên cache rollon 1. Protocol phải cố định một công thức cho mọi nguồn; rollon 1 chưa được thử trên AAM hay jazznet.

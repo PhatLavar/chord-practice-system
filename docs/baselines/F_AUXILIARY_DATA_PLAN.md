@@ -109,3 +109,9 @@ PhatLavar approved the audit of AAM, jazznet and Guitar-TECHS. The locked protoc
 ### Audit amendment — 22 December 2026 (AUX-AUDIT-v1.1)
 
 PhatLavar locked a post-hoc amendment, AUX-AUDIT-v1.1 (LOCKED by PhatLavar on 2026-12-22, decisions D1–D7), that re-audits jazznet and Guitar-TECHS with new label and boundary rules under the unchanged v1 thresholds: [AUX_AUDIT_V1_1.md](AUX_AUDIT_V1_1.md) ([Vietnamese](AUX_AUDIT_V1_1-VIE.md)). Code commit `9ec2d58`, tag `exp/aux-audit-v1.1`. Status: implemented, locally checked; the joint A7 (Kaggle CPU) and joint A8 (20 excerpts) are pending; nothing verified by the result-verifier yet. Mechanical statuses: jazznet passes A0–A6 (A7/A8 pending); Guitar-TECHS is REJECT at A5′ (403/456 = 88.4%, threshold 90%); AAM's recomputed A5 is identical to v1 and its A7/A8 wait for the joint run. Not gated but recorded for any later training protocol: 1,602 groups of byte-identical jazznet chord clips carry different labels. The v1 REJECTs stay recorded. No dataset is admitted and no training is authorized.
+
+### A7 results — 22 December 2026 (AUX-AUDIT-v1.1)
+
+This updates the A7 status in the two sections above. The joint A7 NNLS probe is back from Kaggle and verified by the result-verifier: **PASS for AAM (10/10) and for jazznet (10/10)**, with all frame differences 0 ([details and limits](AUX_AUDIT_V1_1.md#8-joint-a7-results-22-december-2026)). A8 is pending: 20 excerpts, none answered. Neither dataset is admitted and no training is authorized.
+
+Constraint for a later training protocol: A7 probed the base NNLS transform (rollon 0), while the current teacher F was trained on rollon-1 caches. The protocol must fix one recipe across all sources; rollon 1 was not tested on AAM or jazznet.

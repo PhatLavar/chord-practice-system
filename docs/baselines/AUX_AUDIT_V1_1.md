@@ -2,7 +2,7 @@
 
 [Vietnamese](AUX_AUDIT_V1_1-VIE.md)
 
-**Status: implemented, locally checked (22 December 2026). The joint A7 (NNLS probe, Kaggle CPU) and the joint A8 (listening) are pending on PhatLavar. Nothing here has been verified by the result-verifier yet.** Audit only: no dataset is admitted, and no training is authorized by this document.
+**Status (22 December 2026): the joint A7 (NNLS probe, Kaggle CPU) is returned and verified by the result-verifier: PASS for AAM and for jazznet ([section 8](#8-joint-a7-results-22-december-2026)). The joint A8 (listening) is pending on PhatLavar, so neither dataset is admitted. A0–A6 are implemented and locally checked, not verified by the result-verifier.** Audit only: no dataset is admitted, and no training is authorized by this document.
 
 This is a **post-hoc amendment** of [AUX-AUDIT-v1](AUX_AUDIT_V1.md). It was written after the v1 receipts were seen. The v1 REJECTs of jazznet (A5) and Guitar-TECHS (A4) stay recorded as negative results, and the v1 document, config and receipts are unchanged. All v1 thresholds are unchanged. AAM is not re-decided.
 
@@ -10,16 +10,16 @@ Mechanical per-check statuses from the receipts (not a final decision for jazzne
 
 | Dataset | A0 | A1 | A2 | A3′ | A4′ | A5′ | A6 | A7 | A8 | Decision so far |
 |---|---|---|---|---|---|---|---|---|---|---|
-| jazznet | pass | pass | pass | pass | pass | pass | pass | pending | pending | pending (A7/A8 not returned); no mask triggered |
+| jazznet | pass | pass | pass | pass | pass | pass | pass | **pass** | pending | pending (A8 not answered); no mask triggered |
 | Guitar-TECHS | pass | pass | pass | pass | pass | **fail** | not run | not run | not run | **REJECT at A5′** |
-| AAM (C1a report only) | — | — | — | — | — | 92.06%, identical to v1 | — | pending (joint run) | pending (joint session) | stays under v1 |
+| AAM (C1a report only) | — | — | — | — | — | 92.06%, identical to v1 | — | **pass** (joint run) | pending (joint session) | stays under v1 |
 
 | Item | Path |
 |---|---|
 | Config | [configs/auxaudit/aux-audit-v1.1.json](../../configs/auxaudit/aux-audit-v1.1.json) (pins the v1.1 and v1 protocol sha256 and the v1 config) |
 | New readers | [src/acr/data/auxaudit/](../../src/acr/data/auxaudit/) (`timing.py`, `progression.py`, `blocks.py`) |
 | New audit stages | [src/acr/experiments/auxaudit/](../../src/acr/experiments/auxaudit/) (`amend.py`, `jazznet_v11.py`, `guitar_techs_v11.py`; `run.py` gains the `session` and `merge` stages) |
-| Kaggle notebook (A7) | [notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb](../../notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb), pinned to tag `exp/aux-audit-v1.1` |
+| Kaggle notebook (A7) | [notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb](../../notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb), pinned to tag `exp/aux-audit-v1.1`; use the copy on `main`, not the one at the tag ([section 8](#first-kaggle-attempt-setup-failure-no-result)) |
 | Tests | [tests/test_aux_audit_v11.py](../../tests/test_aux_audit_v11.py), [tests/test_notebook_setup.py](../../tests/test_notebook_setup.py) |
 | Setup receipt | [reports/aux-audit-v1.1/setup-verification.json](../../reports/aux-audit-v1.1/setup-verification.json) |
 | Per-dataset reports | [jazznet](../../reports/aux-audit-v1.1/jazznet), [guitar-techs](../../reports/aux-audit-v1.1/guitar-techs), [aam C1a](../../reports/aux-audit-v1.1/aam/timing_initial_rule.json) |
@@ -113,7 +113,7 @@ All numbers are copied from `reports/aux-audit-v1.1/<ds>/*.json` and the setup r
 - **A4′** pass: chord clips keep the v1 gate (3,570 clips, exact 100%, hidden-extension rate 0). Progressions, not gated: 22,831 chords, 15,001 resolved (65.7%); numeral-root agreement 1.0; relative-sequence consistency 1.0 over 1,674 (pattern, inversion) groups ([content.json](../../reports/aux-audit-v1.1/jazznet/content.json)).
 - **A5′** pass: J3 fresh probe (seed 20261222, 10 progression clips from 5,871 candidates): **30/30 interior boundaries = 100%** within ±50 ms; 10 clip-initial boundaries excluded (C1). v1 probes re-scored, not gated: 14 boundaries, 100%, 10 clip-initial excluded. J4: all 3 clips are class D, 0 U; R census 0 of 5,876 (0%). Progression energy mask: 6.64 labelled hours after the mask, 1.67 X hours inside labelled spans; chord-clip mask carried over from v1 (1.49 labelled hours, 1.48 X hours) ([timing.json](../../reports/aux-audit-v1.1/jazznet/timing.json)).
 - **A6** pass (first run): 11,401 audio files hashed against 360 GuitarSet and 73 SWD references, 0 matches; 1,739 groups (median size 3) ([leakage.json](../../reports/aux-audit-v1.1/jazznet/leakage.json)). See section 5 for the within-dataset duplicates.
-- **A7** pending (joint Kaggle run; [nnls_probe.json](../../reports/aux-audit-v1.1/jazznet/nnls_probe.json) records the 10 probe inputs).
+- **A7** pass, verified by the result-verifier: see [section 8](#8-joint-a7-results-22-december-2026).
 - **A8** pending: 10 segments sampled from 18,571 candidates; the `answer` column of [listening.csv](../../reports/aux-audit-v1.1/jazznet/listening.csv) is blank.
 
 ### Guitar-TECHS
@@ -126,7 +126,7 @@ All numbers are copied from `reports/aux-audit-v1.1/<ds>/*.json` and the setup r
 
 ### AAM (C1a, report only)
 
-Recomputed A5 with C1: audio 655 boundaries, 0 clip-initial, **92.06%**; MIDI 204,389 boundaries, 0 clip-initial, 99.98%. Both identical to v1 ([timing_initial_rule.json](../../reports/aux-audit-v1.1/aam/timing_initial_rule.json)). The AAM decision stays under v1; its A7 and A8 are pending under the joint run (D5, D6).
+Recomputed A5 with C1: audio 655 boundaries, 0 clip-initial, **92.06%**; MIDI 204,389 boundaries, 0 clip-initial, 99.98%. Both identical to v1 ([timing_initial_rule.json](../../reports/aux-audit-v1.1/aam/timing_initial_rule.json)). The AAM decision stays under v1; its A7 passed in the joint run ([section 8](#8-joint-a7-results-22-december-2026)) and its A8 is pending in the joint session (D5, D6).
 
 ### A8 session size
 
@@ -150,17 +150,56 @@ A6 found **1,602 groups (3,439 clips) of byte-identical audio within jazznet, al
 
 ## 6. Next authorized action (manual, PhatLavar)
 
-1. Run **A7 on Kaggle CPU**: import [notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb](../../notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb) (pinned to `exp/aux-audit-v1.1`), attach `runs/exports/aux-audit-v1.1-nnls-probe.zip` (sha256 `877ec4e9…0070`) as the Input, CPU with Internet on, and download `aux-audit-v1.1-nnls-probe-results.zip`.
-2. Put the results ZIP into `runs/imports/`.
-3. Run the merge stage: `python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.1.json --stage merge --results runs/imports/aux-audit-v1.1-nnls-probe-results.zip`.
-4. Fill **A8** for the 20 excerpts: listen to `runs/aux-audit-v1.1/listening/session/01.wav`–`20.wav` in the order of [listening-session.csv](../../reports/aux-audit-v1.1/listening-session.csv) and write agree / disagree / unsure in the `answer` column of the per-dataset sheets ([AAM](../../reports/aux-audit/aam/listening.csv), [jazznet](../../reports/aux-audit-v1.1/jazznet/listening.csv)).
-5. Then the result-verifier (mode B) checks AAM (v1) and jazznet (v1.1) through A8 and applies the locked decision rule.
+Done on 22 December 2026: the Kaggle run of A7, the import of the results ZIP and the first merge (section 8). Remaining:
+
+1. Fill **A8** for the 20 excerpts: listen to `runs/aux-audit-v1.1/listening/session/01.wav`–`20.wav` in the order of [listening-session.csv](../../reports/aux-audit-v1.1/listening-session.csv). Write agree / disagree / unsure in the `answer` column of the per-dataset sheets ([AAM](../../reports/aux-audit/aam/listening.csv), [jazznet](../../reports/aux-audit-v1.1/jazznet/listening.csv)), and explain every disagree in the `note` column.
+2. Rerun the merge with the same ZIP: `python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.1.json --stage merge --results runs/imports/aux-audit-v1.1-nnls-probe-results.zip`.
+3. Check the `note` column by hand. The locked v1 rule fails A8 if fewer than 8/10 agree **or** any disagree is left unexplained. The merge code (`a8_status` in [amend.py](../../src/acr/experiments/auxaudit/amend.py)) checks only the count, so its A8 status and the decision it prints do not cover the second condition.
+4. Then the result-verifier (mode B) checks AAM (v1) and jazznet (v1.1) through A8 and applies the locked decision rule.
 
 Not authorized: training with any of these datasets, admission, a v1.2 of Guitar-TECHS without a new reason, or downloads (SECD, isolated-guitar-chords, CASD, progressions-medium).
 
 ## 7. NOT verified
 
-- A7 NNLS on Kaggle (NNLS was not executed anywhere); the Kaggle upload; A8 listening.
+- A8 listening. For A7, see the limits listed in [section 8](#not-verified-for-a7).
 - No result-verifier pass over v1.1 A0–A6 or the C1a report.
 - From the protocol: per-file GT root sequences, the order of inversions within a file, the cause of the 2,192 vs 2,400 gap, the TiMidity render latency, and the meaning of the jazznet progression inversion field.
 - The implementer's per-window root listing of 7 GT performances (choice 2) is not itself a receipt; the receipt records the per-performance block sizes and shares.
+
+## 8. Joint A7 results (22 December 2026)
+
+Returned file: `runs/imports/aux-audit-v1.1-nnls-probe-results.zip`, sha256 `9fab6468ad70dd97ee1426155224714072e9a8823de58d51ef5f799cd8212204`. The merged receipts are in commit `6bc0af8`. The result-verifier checked them independently (mode B) with its own script. The gate is the locked v1 A7 rule: fail if extraction fails on any probe.
+
+| A7 | AAM | jazznet |
+|---|---|---|
+| Extraction succeeded | 10/10 | 10/10 |
+| NNLS frames − expected frames (tolerance ±1) | 0 on all 10 | 0 on all 10 |
+| Finite / non-negative (reported) | 10/10 | 10/10 |
+| CPU s per audio hour | 43.277 | 94.848 |
+| Verdict | **PASS** | **PASS** |
+| Receipt | [nnls_probe.json](../../reports/aux-audit/aam/nnls_probe.json), [checks.json](../../reports/aux-audit/aam/checks.json) | [nnls_probe.json](../../reports/aux-audit-v1.1/jazznet/nnls_probe.json), [checks.json](../../reports/aux-audit-v1.1/jazznet/checks.json) |
+
+The verifier also confirmed that the results manifest is byte-identical to the one in the Kaggle Input, that the recorded commit equals the tag (`9ec2d58`), and that all 20 probe hashes match the Input members and the local source audio.
+
+**A8 is still pending** (20 excerpts, none answered), so there is no admission decision for either dataset. In both `checks.json` files, `mechanical_decision_so_far` still reads "pending (A7/A8 not yet returned)"; that fixed string is out of date for A7.
+
+### NOT verified for A7
+
+- Chroma values, the finite/non-negative flags, the emitted frame counts and extraction success are as reported by the run: the chroma was not returned and there was no Linux replay.
+- CPU timings were checked only for arithmetic.
+- That the run used the stated commit and tools is self-reported. The ZIP does not record which notebook ran.
+- Chroma quality was not assessed.
+
+### First Kaggle attempt: setup failure, no result
+
+The first Kaggle run of a02 failed in the setup cell, before NNLS ran, and produced no result. The cell ran `unittest` with dotted names (`tests.test_aux_audit`), which did not resolve because `tests/` has no `__init__.py`. The inferred cause is a foreign `tests` package on Kaggle that shadowed the folder; the failure was reproduced locally with such a package. Commit `ec32f44` fixes the cell by using test discovery and adds a check to [tests/test_notebook_setup.py](../../tests/test_notebook_setup.py).
+
+- The tag `exp/aux-audit-v1.1` was not moved. The copy of a02 at the tag keeps the old line and must not be used; use the copy on `main`. The code that a02 checks out is still the tag.
+- a01 keeps the same defect by PhatLavar's decision, as the superseded v1 record.
+- [setup-verification.json](../../reports/aux-audit-v1.1/setup-verification.json) was not regenerated. It still has the pre-fix hashes of a02 and `tests/test_notebook_setup.py`, and the pre-merge hashes of the jazznet `checks.json` and `nnls_probe.json`.
+
+### Constraint for a later training protocol: NNLS recipe
+
+- As locked, A7 probed the base transform of [nnls.py](../../src/acr/data/nnls.py) (rollon 0).
+- The current teacher F (B13 +Billboard, checkpoint sha256 `8e0b61a3…0b10`) was trained on rollon-1 caches. [chroma.py](../../src/acr/data/chroma.py) derives a separate rollon-1 transform for GuitarSet and SWD and reads Billboard's supplied chroma as released. The [B13 config](../../configs/baselines/billboard-mixture.json) names this recipe, and the input metadata in the returned B13 results ZIP records `spectral_rollon_percent: 1` for the F run. The Billboard release documents a 1% setting ([admission instruction](BILLBOARD_ADMISSION_INSTRUCTION.md)). The earlier B11/B12 runs used rollon 0.
+- A later training protocol must therefore fix one recipe across all sources. A7 did not test rollon 1 on AAM or jazznet.

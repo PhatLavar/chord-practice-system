@@ -2,7 +2,7 @@
 
 [English](AUX_AUDIT_V1_1.md)
 
-**Trạng thái: implemented, locally checked (22/12/2026). A7 chung (NNLS probe, Kaggle CPU) và A8 chung (nghe thử) đang chờ PhatLavar. Chưa có gì ở đây được result-verifier kiểm chứng.** Chỉ là audit: tài liệu này không nhận dataset nào và không cho phép train.
+**Trạng thái (22/12/2026): A7 chung (NNLS probe, Kaggle CPU) đã trả về và được result-verifier kiểm chứng: PASS cho AAM và cho jazznet ([mục 8](#8-kết-quả-a7-chung-22122026)). A8 chung (nghe thử) đang chờ PhatLavar, nên chưa dataset nào được nhận. A0–A6 đã implemented và locally checked, chưa được result-verifier kiểm chứng.** Chỉ là audit: tài liệu này không nhận dataset nào và không cho phép train.
 
 Đây là một **sửa đổi post-hoc** của [AUX-AUDIT-v1](AUX_AUDIT_V1-VIE.md), viết sau khi đã thấy receipt v1. Các REJECT của v1 với jazznet (A5) và Guitar-TECHS (A4) vẫn được giữ như kết quả âm; tài liệu, config và receipt của v1 không đổi. Mọi ngưỡng của v1 giữ nguyên. AAM không được quyết định lại.
 
@@ -10,16 +10,16 @@ Trạng thái cơ học từng bước theo receipt (chưa phải quyết địn
 
 | Dataset | A0 | A1 | A2 | A3′ | A4′ | A5′ | A6 | A7 | A8 | Quyết định đến lúc này |
 |---|---|---|---|---|---|---|---|---|---|---|
-| jazznet | pass | pass | pass | pass | pass | pass | pass | pending | pending | pending (chưa có A7/A8); không mask nào được kích hoạt |
+| jazznet | pass | pass | pass | pass | pass | pass | pass | **pass** | pending | pending (chưa trả lời A8); không mask nào được kích hoạt |
 | Guitar-TECHS | pass | pass | pass | pass | pass | **fail** | not run | not run | not run | **REJECT tại A5′** |
-| AAM (chỉ báo cáo C1a) | — | — | — | — | — | 92,06%, giống v1 | — | pending (chạy chung) | pending (phiên chung) | vẫn theo v1 |
+| AAM (chỉ báo cáo C1a) | — | — | — | — | — | 92,06%, giống v1 | — | **pass** (chạy chung) | pending (phiên chung) | vẫn theo v1 |
 
 | Mục | Đường dẫn |
 |---|---|
 | Config | [configs/auxaudit/aux-audit-v1.1.json](../../configs/auxaudit/aux-audit-v1.1.json) (pin sha256 của protocol v1.1, v1 và config v1) |
 | Bộ đọc mới | [src/acr/data/auxaudit/](../../src/acr/data/auxaudit/) (`timing.py`, `progression.py`, `blocks.py`) |
 | Stage audit mới | [src/acr/experiments/auxaudit/](../../src/acr/experiments/auxaudit/) (`amend.py`, `jazznet_v11.py`, `guitar_techs_v11.py`; `run.py` có thêm stage `session` và `merge`) |
-| Notebook Kaggle (A7) | [notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb](../../notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb), pin vào tag `exp/aux-audit-v1.1` |
+| Notebook Kaggle (A7) | [notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb](../../notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb), pin vào tag `exp/aux-audit-v1.1`; dùng bản trên `main`, không dùng bản tại tag ([mục 8](#lần-chạy-kaggle-đầu-tiên-lỗi-setup-không-có-kết-quả)) |
 | Test | [tests/test_aux_audit_v11.py](../../tests/test_aux_audit_v11.py), [tests/test_notebook_setup.py](../../tests/test_notebook_setup.py) |
 | Setup receipt | [reports/aux-audit-v1.1/setup-verification.json](../../reports/aux-audit-v1.1/setup-verification.json) |
 | Báo cáo theo dataset | [jazznet](../../reports/aux-audit-v1.1/jazznet), [guitar-techs](../../reports/aux-audit-v1.1/guitar-techs), [aam C1a](../../reports/aux-audit-v1.1/aam/timing_initial_rule.json) |
@@ -113,7 +113,7 @@ Mọi con số chép từ `reports/aux-audit-v1.1/<ds>/*.json` và setup receipt
 - **A4′** pass: clip chord giữ gate v1 (3.570 clip, exact 100%, tỷ lệ hidden extension 0). Progression, không gate: 22.831 hợp âm, 15.001 được giải (65,7%); độ khớp root theo numeral 1,0; độ nhất quán chuỗi tương đối 1,0 trên 1.674 nhóm (pattern, inversion) ([content.json](../../reports/aux-audit-v1.1/jazznet/content.json)).
 - **A5′** pass: probe mới J3 (seed 20261222, 10 clip progression từ 5.871 ứng viên): **30/30 boundary bên trong = 100%** trong ±50 ms; bỏ 10 boundary đầu clip (C1). Probe v1 chấm lại, không gate: 14 boundary, 100%, bỏ 10 boundary đầu clip. J4: cả 3 clip thuộc lớp D, 0 U; thống kê R 0/5.876 (0%). Mask năng lượng progression: còn 6,64 giờ có nhãn sau mask, 1,67 giờ X bên trong đoạn có nhãn; mask clip chord mang từ v1 (1,49 giờ có nhãn, 1,48 giờ X) ([timing.json](../../reports/aux-audit-v1.1/jazznet/timing.json)).
 - **A6** pass (chạy lần đầu): 11.401 file audio được hash và so với 360 reference GuitarSet và 73 reference SWD, 0 trùng; 1.739 nhóm (kích thước trung vị 3) ([leakage.json](../../reports/aux-audit-v1.1/jazznet/leakage.json)). Xem mục 5 về trùng lặp bên trong dataset.
-- **A7** pending (chạy chung trên Kaggle; [nnls_probe.json](../../reports/aux-audit-v1.1/jazznet/nnls_probe.json) ghi 10 input probe).
+- **A7** pass, đã được result-verifier kiểm chứng: xem [mục 8](#8-kết-quả-a7-chung-22122026).
 - **A8** pending: 10 segment lấy mẫu từ 18.571 ứng viên; cột `answer` của [listening.csv](../../reports/aux-audit-v1.1/jazznet/listening.csv) còn trống.
 
 ### Guitar-TECHS
@@ -126,7 +126,7 @@ Mọi con số chép từ `reports/aux-audit-v1.1/<ds>/*.json` và setup receipt
 
 ### AAM (C1a, chỉ báo cáo)
 
-A5 tính lại với C1: audio 655 boundary, 0 đầu clip, **92,06%**; MIDI 204.389 boundary, 0 đầu clip, 99,98%. Cả hai giống hệt v1 ([timing_initial_rule.json](../../reports/aux-audit-v1.1/aam/timing_initial_rule.json)). Quyết định AAM vẫn theo v1; A7 và A8 của AAM đang chờ trong lần chạy chung (D5, D6).
+A5 tính lại với C1: audio 655 boundary, 0 đầu clip, **92,06%**; MIDI 204.389 boundary, 0 đầu clip, 99,98%. Cả hai giống hệt v1 ([timing_initial_rule.json](../../reports/aux-audit-v1.1/aam/timing_initial_rule.json)). Quyết định AAM vẫn theo v1; A7 của AAM đã pass trong lần chạy chung ([mục 8](#8-kết-quả-a7-chung-22122026)), còn A8 đang chờ trong phiên nghe chung (D5, D6).
 
 ### Kích thước phiên A8
 
@@ -150,17 +150,56 @@ A6 tìm thấy **1.602 nhóm (3.439 clip) audio giống từng byte bên trong j
 
 ## 6. Hành động tiếp theo được phép (thủ công, PhatLavar)
 
-1. Chạy **A7 trên Kaggle CPU**: import [notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb](../../notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb) (pin vào `exp/aux-audit-v1.1`), gắn `runs/exports/aux-audit-v1.1-nnls-probe.zip` (sha256 `877ec4e9…0070`) làm Input, dùng CPU và bật Internet, rồi tải về `aux-audit-v1.1-nnls-probe-results.zip`.
-2. Đặt results ZIP vào `runs/imports/`.
-3. Chạy stage merge: `python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.1.json --stage merge --results runs/imports/aux-audit-v1.1-nnls-probe-results.zip`.
-4. Điền **A8** cho 20 đoạn trích: nghe `runs/aux-audit-v1.1/listening/session/01.wav`–`20.wav` theo thứ tự trong [listening-session.csv](../../reports/aux-audit-v1.1/listening-session.csv) và ghi agree / disagree / unsure vào cột `answer` của bảng từng dataset ([AAM](../../reports/aux-audit/aam/listening.csv), [jazznet](../../reports/aux-audit-v1.1/jazznet/listening.csv)).
-5. Sau đó result-verifier (mode B) kiểm tra AAM (v1) và jazznet (v1.1) đến A8 và áp dụng luật quyết định đã khóa.
+Đã xong ngày 22/12/2026: chạy A7 trên Kaggle, đưa results ZIP về và merge lần đầu (mục 8). Còn lại:
+
+1. Điền **A8** cho 20 đoạn trích: nghe `runs/aux-audit-v1.1/listening/session/01.wav`–`20.wav` theo thứ tự trong [listening-session.csv](../../reports/aux-audit-v1.1/listening-session.csv). Ghi agree / disagree / unsure vào cột `answer` của bảng từng dataset ([AAM](../../reports/aux-audit/aam/listening.csv), [jazznet](../../reports/aux-audit-v1.1/jazznet/listening.csv)), và giải thích mọi disagree trong cột `note`.
+2. Chạy lại merge với đúng ZIP đó: `python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.1.json --stage merge --results runs/imports/aux-audit-v1.1-nnls-probe-results.zip`.
+3. Kiểm tra cột `note` bằng tay. Theo luật v1 đã khóa, A8 fail nếu dưới 8/10 agree **hoặc** còn disagree nào không được giải thích. Code merge (`a8_status` trong [amend.py](../../src/acr/experiments/auxaudit/amend.py)) chỉ kiểm tra số lượng, nên trạng thái A8 và quyết định mà nó in ra không bao gồm điều kiện thứ hai.
+4. Sau đó result-verifier (mode B) kiểm tra AAM (v1) và jazznet (v1.1) đến A8 và áp dụng luật quyết định đã khóa.
 
 Chưa được phép: train với bất kỳ dataset nào trong số này, nhận dataset, làm v1.2 cho Guitar-TECHS khi không có lý do mới, hoặc tải dữ liệu (SECD, isolated-guitar-chords, CASD, progressions-medium).
 
 ## 7. CHƯA kiểm chứng
 
-- A7 NNLS trên Kaggle (NNLS chưa chạy ở đâu cả); việc upload lên Kaggle; nghe thử A8.
+- Nghe thử A8. Với A7, xem các giới hạn trong [mục 8](#chưa-kiểm-chứng-với-a7).
 - Chưa có lượt result-verifier nào trên A0–A6 của v1.1 hay báo cáo C1a.
 - Từ protocol: chuỗi root theo từng file của GT, thứ tự inversion trong một file, nguyên nhân chênh lệch 2.192 so với 2.400, độ trễ render của TiMidity, và ý nghĩa trường inversion của progression jazznet.
 - Danh sách root theo cửa sổ của 7 lần chơi GT mà implementer xem (lựa chọn 2) tự nó không phải receipt; receipt ghi kích thước khối và tỷ lệ theo từng lần chơi.
+
+## 8. Kết quả A7 chung (22/12/2026)
+
+File trả về: `runs/imports/aux-audit-v1.1-nnls-probe-results.zip`, sha256 `9fab6468ad70dd97ee1426155224714072e9a8823de58d51ef5f799cd8212204`. Receipt đã merge nằm trong commit `6bc0af8`. Result-verifier đã kiểm tra độc lập (mode B) bằng script riêng. Gate là luật A7 đã khóa của v1: fail nếu trích xuất lỗi ở bất kỳ probe nào.
+
+| A7 | AAM | jazznet |
+|---|---|---|
+| Trích xuất thành công | 10/10 | 10/10 |
+| Số frame NNLS − số frame kỳ vọng (dung sai ±1) | 0 ở cả 10 | 0 ở cả 10 |
+| Hữu hạn / không âm (báo cáo) | 10/10 | 10/10 |
+| Giây CPU trên mỗi giờ audio | 43,277 | 94,848 |
+| Kết luận | **PASS** | **PASS** |
+| Receipt | [nnls_probe.json](../../reports/aux-audit/aam/nnls_probe.json), [checks.json](../../reports/aux-audit/aam/checks.json) | [nnls_probe.json](../../reports/aux-audit-v1.1/jazznet/nnls_probe.json), [checks.json](../../reports/aux-audit-v1.1/jazznet/checks.json) |
+
+Verifier cũng xác nhận manifest trong kết quả giống từng byte với manifest trong Kaggle Input, commit được ghi bằng tag (`9ec2d58`), và cả 20 hash probe khớp với file trong Input và audio gốc trên máy.
+
+**A8 vẫn đang chờ** (20 đoạn trích, chưa trả lời đoạn nào), nên chưa có quyết định nhận cho dataset nào. Trong cả hai file `checks.json`, `mechanical_decision_so_far` vẫn ghi "pending (A7/A8 not yet returned)"; chuỗi cố định này đã cũ đối với A7.
+
+### CHƯA kiểm chứng với A7
+
+- Giá trị chroma, cờ hữu hạn/không âm, số frame xuất ra và việc trích xuất thành công đều theo báo cáo của lần chạy: chroma không được trả về và không chạy lại trên Linux.
+- Thời gian CPU chỉ được kiểm tra về phép tính.
+- Việc lần chạy dùng đúng commit và công cụ đã nêu là do lần chạy tự báo cáo. ZIP không ghi notebook nào đã chạy.
+- Chất lượng chroma chưa được đánh giá.
+
+### Lần chạy Kaggle đầu tiên: lỗi setup, không có kết quả
+
+Lần chạy a02 đầu tiên trên Kaggle lỗi ở cell setup, trước khi NNLS chạy, và không tạo ra kết quả nào. Cell này chạy `unittest` với tên có dấu chấm (`tests.test_aux_audit`), và tên đó không import được vì `tests/` không có `__init__.py`. Nguyên nhân suy ra là một package `tests` khác trên Kaggle che mất thư mục này; lỗi đã được tái hiện trên máy bằng một package như vậy. Commit `ec32f44` sửa cell bằng cách dùng test discovery và thêm một kiểm tra vào [tests/test_notebook_setup.py](../../tests/test_notebook_setup.py).
+
+- Tag `exp/aux-audit-v1.1` không bị dời. Bản a02 tại tag vẫn giữ dòng cũ và không được dùng; hãy dùng bản trên `main`. Code mà a02 checkout vẫn là code tại tag.
+- a01 giữ nguyên lỗi này theo quyết định của PhatLavar, vì nó là bản ghi v1 đã được thay thế.
+- [setup-verification.json](../../reports/aux-audit-v1.1/setup-verification.json) không được tạo lại. File này vẫn có hash trước khi sửa của a02 và `tests/test_notebook_setup.py`, và hash trước khi merge của `checks.json` và `nnls_probe.json` của jazznet.
+
+### Ràng buộc cho protocol train sau này: công thức NNLS
+
+- Đúng như đã khóa, A7 probe transform gốc của [nnls.py](../../src/acr/data/nnls.py) (rollon 0).
+- Teacher F hiện tại (B13 +Billboard, sha256 checkpoint `8e0b61a3…0b10`) được train trên cache rollon 1. [chroma.py](../../src/acr/data/chroma.py) tạo một transform rollon 1 riêng cho GuitarSet và SWD, và đọc chroma Billboard như bản phát hành. [Config B13](../../configs/baselines/billboard-mixture.json) nêu công thức này, và metadata đầu vào trong results ZIP của B13 ghi `spectral_rollon_percent: 1` cho lần chạy F. Bản phát hành Billboard ghi mức 1% ([hướng dẫn admission](BILLBOARD_ADMISSION_INSTRUCTION-VIE.md)). Các lần chạy B11/B12 trước đó dùng rollon 0.
+- Vì vậy protocol train sau này phải cố định một công thức cho mọi nguồn. A7 chưa thử rollon 1 trên AAM hay jazznet.

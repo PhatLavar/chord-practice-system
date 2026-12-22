@@ -5,6 +5,8 @@
 **Trạng thái: implemented, locally checked (22/12/2026). A7 (NNLS probe, Kaggle CPU) và A8 (nghe thử) của AAM đang chờ PhatLavar. Chưa có gì ở đây được result-verifier kiểm chứng.** Chỉ là audit: tài liệu này không nhận dataset nào và không cho phép train.
 
 > **Cập nhật, 22/12/2026.** Một sửa đổi post-hoc, [AUX-AUDIT-v1.1](AUX_AUDIT_V1_1-VIE.md) (LOCKED by PhatLavar ngày 22/12/2026), đã audit lại jazznet và Guitar-TECHS với luật nhãn và luật boundary mới, ngưỡng giữ nguyên: jazznet pass A0–A6 (A7/A8 đang chờ); Guitar-TECHS REJECT tại A5′. Kết quả v1 bên dưới giữ nguyên như đã ghi. Bước A7/A8 của AAM ở mục 5 được thay bằng lần chạy chung v1.1 (quyết định D5): Kaggle Input v1.1 chứa đúng 10 probe AAM đó, và A8 của AAM thuộc phiên nghe chung. Xem [AUX_AUDIT_V1_1-VIE.md §6](AUX_AUDIT_V1_1-VIE.md#6-hành-động-tiếp-theo-được-phép-thủ-công-phatlavar).
+>
+> **A7 đã trả về, 22/12/2026.** Lần chạy chung cho kết quả A7 PASS với AAM (10/10 probe), đã được result-verifier kiểm chứng; chi tiết và giới hạn ở [AUX_AUDIT_V1_1-VIE.md §8](AUX_AUDIT_V1_1-VIE.md#8-kết-quả-a7-chung-22122026). A8 vẫn đang chờ, nên AAM chưa được nhận. Các mục ghi A7 pending ở trên và bên dưới là trạng thái trước lần chạy đó.
 
 Trạng thái cơ học từng bước theo receipt (chưa phải quyết định cuối cho AAM):
 

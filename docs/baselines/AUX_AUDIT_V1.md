@@ -5,6 +5,8 @@
 **Status: implemented, locally checked (22 December 2026). A7 (NNLS probe, Kaggle CPU) and A8 (listening) for AAM are pending on PhatLavar. Nothing here has been verified by the result-verifier yet.** Audit only: no dataset is admitted, and no training is authorized by this document.
 
 > **Update, 22 December 2026.** A post-hoc amendment, [AUX-AUDIT-v1.1](AUX_AUDIT_V1_1.md) (LOCKED by PhatLavar on 2026-12-22), re-audited jazznet and Guitar-TECHS under new label and boundary rules with the unchanged thresholds: jazznet passes A0–A6 (A7/A8 pending); Guitar-TECHS is REJECT at A5′. The v1 results below stay as recorded. The AAM A7/A8 step in section 5 is replaced by the joint v1.1 run (decision D5): the v1.1 Kaggle Input carries the same 10 AAM probes, and AAM A8 is part of the joint listening session. See [AUX_AUDIT_V1_1.md §6](AUX_AUDIT_V1_1.md#6-next-authorized-action-manual-phatlavar).
+>
+> **A7 returned, 22 December 2026.** The joint run gave A7 PASS for AAM (10/10 probes), verified by the result-verifier; details and limits are in [AUX_AUDIT_V1_1.md §8](AUX_AUDIT_V1_1.md#8-joint-a7-results-22-december-2026). A8 is still pending, so AAM is not admitted. The "A7 pending" entries above and below are the state before that run.
 
 Mechanical per-check statuses from the receipts (not a final decision for AAM):
 

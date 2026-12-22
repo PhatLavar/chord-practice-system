@@ -88,7 +88,7 @@ Every notebook's setup cell sets `REVISION = "<tag>"`, runs `git fetch --tags or
 | p0, p1, p2, b01–b21, s01 | `legacy/pre-refactor-2026-12-11` (`8764dd1`) |
 | s02a | `exp/s2a-pseudo-labels-v1` (`3208916`) |
 | a01 (auxaudit) | `exp/aux-audit-v1` (`f7a54a4`); superseded: A7 moved to a02 (v1.1 D5), do not run a01 |
-| a02 (auxaudit) | `exp/aux-audit-v1.1` (`9ec2d58`) |
+| a02 (auxaudit) | `exp/aux-audit-v1.1` (`9ec2d58`); use the notebook on `main` (setup cell fixed in `ec32f44`, tag not moved) |
 
 `tools/verify_structure.py` (static check) and `tests/test_notebook_setup.py` require exactly one `REVISION` per notebook. They also check that every `acr` module and `tools/` script the notebook calls exists at that tag (`git ls-tree`). Setup still installs the package editable and activates `src` in the running kernel with `site.addsitedir`, because a running kernel does not re-read a new `.pth`. See [notebooks/README.md](../../notebooks/README.md).
 
