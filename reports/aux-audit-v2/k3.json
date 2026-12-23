@@ -1,0 +1,59 @@
+{
+  "protocol": "aux-audit-v2",
+  "K3": {
+    "P1": {
+      "segments": 947,
+      "wins": 918,
+      "win_share": 0.9693769799366421,
+      "minimum": 0.8,
+      "holds": true
+    },
+    "P2": {
+      "files": 112,
+      "flagged": 0,
+      "flagged_share": 0.0,
+      "maximum": 0.02,
+      "holds": true,
+      "flagged_files": []
+    },
+    "P4": {
+      "first_half": {
+        "segments": 947,
+        "wins": 909,
+        "win_share": 0.9598732840549102,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "second_half": {
+        "segments": 947,
+        "wins": 884,
+        "win_share": 0.9334741288278775,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "holds": true
+    },
+    "valid": true
+  },
+  "run": {
+    "protocol": "aux-audit-v2",
+    "commit": "e3196b86e06e6f86e75d206def81de7baf2ce4d7",
+    "tag": "exp/aux-audit-v2",
+    "started_at_utc": "2026-12-23T16:03:05+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    },
+    "workers": 1,
+    "wall_seconds": 176.7,
+    "recordings": 112
+  }
+}

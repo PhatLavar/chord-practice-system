@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "basis": "whole-clip length after L2-L5; the span rules S1-S5 are only applied in A5",
+  "minimum_hours": 1.0,
+  "hours_by_whole_clip_rule": {
+    "L4": 0.04578703703703703,
+    "L5": 0.07886438791257243,
+    "kept": 1.1667380196523056
+  },
+  "clips_by_whole_clip_rule": {
+    "L4": 30,
+    "L5": 6,
+    "kept": 744
+  },
+  "quality_seconds": {
+    "maj": 2107.1742403628105,
+    "min": 2093.0826303854865
+  },
+  "totals": {
+    "N": 0.0,
+    "X": 448.7451298185942,
+    "OOV": 0.0,
+    "encodable": 4200.256870748301,
+    "inverted": 0.0
+  },
+  "encodable_hours": 1.1667380196523056
+}

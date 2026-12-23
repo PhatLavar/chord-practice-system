@@ -1,0 +1,59 @@
+{
+  "protocol": "aux-audit-v2",
+  "dataset": "secd",
+  "status": {
+    "A0": "pass",
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "pass",
+    "A5": "pass"
+  },
+  "stopped_at": null,
+  "masks_triggered": [],
+  "A2": {
+    "status": "pass",
+    "audio_files": 13266,
+    "undecodable": 0,
+    "unpaired": 0,
+    "bad_fraction": 0.0,
+    "bad_examples": [],
+    "counts": {
+      "7": 2166,
+      "aug": 1380,
+      "dim": 1063,
+      "hdim7": 2162,
+      "maj": 1073,
+      "maj7": 2172,
+      "min": 1070,
+      "min7": 2180
+    },
+    "sample_rates": {
+      "22050": 13266
+    },
+    "channels": {
+      "1": 13266
+    },
+    "total_audio_hours": 7.3699181405895695
+  },
+  "run": {
+    "protocol": "aux-audit-v2",
+    "commit": "e3196b86e06e6f86e75d206def81de7baf2ce4d7",
+    "tag": "exp/aux-audit-v2",
+    "started_at_utc": "2026-12-23T16:03:05+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    },
+    "workers": 4,
+    "wall_seconds": 192.1
+  }
+}

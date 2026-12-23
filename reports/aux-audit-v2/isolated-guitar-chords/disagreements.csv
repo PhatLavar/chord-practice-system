@@ -1,0 +1,19 @@
+key,file,label,start_s,end_s,best_shift,s0,best_sk,reason
+Test/D#m/D#m_acoustic_guitar_fender_fa_series_test_5.wav,Test/D#m/D#m_acoustic_guitar_fender_fa_series_test_5.wav,D#:min,0.499229,6.146032,10,0.094450946,0.617781217,another shift scores higher
+Test/F/F_acoustic_guitar_fender_ fa_series_test_3.wav,Test/F/F_acoustic_guitar_fender_ fa_series_test_3.wav,F:maj,0.09288,5.866667,1,0.271754069,0.406058364,another shift scores higher
+Train/D#/D#_acoustic_guitar_fender_fa_series_3.wav,Train/D#/D#_acoustic_guitar_fender_fa_series_3.wav,D#:maj,0.917188,5.208163,3,0.580553198,0.625613741,another shift scores higher
+Train/D#m/D#m_acoustic_guitar_fender_fa_series_1.wav,Train/D#m/D#m_acoustic_guitar_fender_fa_series_1.wav,D#:min,0.684989,5.427664,10,0.072957093,0.718809508,another shift scores higher
+Train/D#m/D#m_acoustic_guitar_fender_fa_series_2.wav,Train/D#m/D#m_acoustic_guitar_fender_fa_series_2.wav,D#:min,0.650159,5.447619,10,0.059929843,0.753880096,another shift scores higher
+Train/D#m/D#m_acoustic_guitar_fender_fa_series_3.wav,Train/D#m/D#m_acoustic_guitar_fender_fa_series_3.wav,D#:min,0.464399,5.447619,10,0.101108435,0.631822226,another shift scores higher
+Train/D#m/D#m_acoustic_guitar_fender_fa_series_4.wav,Train/D#m/D#m_acoustic_guitar_fender_fa_series_4.wav,D#:min,0.406349,5.427664,10,0.063623617,0.755523001,another shift scores higher
+Train/D#m/D#m_acoustic_guitar_fender_fa_series_5.wav,Train/D#m/D#m_acoustic_guitar_fender_fa_series_5.wav,D#:min,0.371519,5.527438,10,0.047786674,0.801652782,another shift scores higher
+Train/D#m/D#m_acoustic_guitar_fender_fa_series_6.wav,Train/D#m/D#m_acoustic_guitar_fender_fa_series_6.wav,D#:min,0.870748,5.567347,10,0.046976407,0.798578027,another shift scores higher
+Train/D#m/D#m_acoustic_guitar_fender_fa_series_7.wav,Train/D#m/D#m_acoustic_guitar_fender_fa_series_7.wav,D#:min,0.592109,5.906576,10,0.083343853,0.625403417,another shift scores higher
+Train/D#m/D#m_acoustic_guitar_fender_fa_series_8.wav,Train/D#m/D#m_acoustic_guitar_fender_fa_series_8.wav,D#:min,0.452789,5.726984,10,0.084509139,0.640658532,another shift scores higher
+Train/D#m/D#m_acoustic_guitar_fender_fa_series_9.wav,Train/D#m/D#m_acoustic_guitar_fender_fa_series_9.wav,D#:min,0.487619,5.707029,10,0.087277266,0.630308848,another shift scores higher
+Train/F#/F#_acoustic_guitar_fender_f a_series_19.wav,Train/F#/F#_acoustic_guitar_fender_f a_series_19.wav,F#:maj,0.650159,5.327891,7,0.412896991,0.568955482,another shift scores higher
+Train/F#/F#_acoustic_guitar_fender_f a_series_21.wav,Train/F#/F#_acoustic_guitar_fender_f a_series_21.wav,F#:maj,0.510839,5.707029,7,0.430195522,0.649182685,another shift scores higher
+Train/F#/F#_acoustic_guitar_fender_f a_series_22.wav,Train/F#/F#_acoustic_guitar_fender_f a_series_22.wav,F#:maj,0.09288,5.926531,7,0.403047259,0.57420428,another shift scores higher
+Train/F#/F#_acoustic_guitar_fender_f a_series_23.wav,Train/F#/F#_acoustic_guitar_fender_f a_series_23.wav,F#:maj,0.464399,5.427664,5,0.436275207,0.470299199,another shift scores higher
+Train/F#/F#_acoustic_guitar_fender_f a_series_25.wav,Train/F#/F#_acoustic_guitar_fender_f a_series_25.wav,F#:maj,0.09288,6.146032,7,0.328894289,0.521949906,another shift scores higher
+Train/F#m/F#m_acoustic_guitar_fender_fa_series_25.wav,Train/F#m/F#m_acoustic_guitar_fender_fa_series_25.wav,F#:min,0.499229,5.96644,5,0.398932573,0.425756299,another shift scores higher

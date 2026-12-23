@@ -1,0 +1,3035 @@
+{
+  "protocol": "aux-audit-v2",
+  "gates": {
+    "P1": {
+      "segments": 735,
+      "wins": 717,
+      "win_share": 0.9755102040816327,
+      "minimum": 0.8,
+      "holds": true
+    },
+    "P2": "not applicable: one chord per clip",
+    "P3": {
+      "groups": 48,
+      "expected_groups": 48,
+      "group_sizes": {
+        "A Test": 6,
+        "A Train": 25,
+        "A# Test": 6,
+        "A# Train": 25,
+        "A#m Test": 6,
+        "A#m Train": 25,
+        "Am Test": 6,
+        "Am Train": 25,
+        "B Test": 6,
+        "B Train": 25,
+        "Bm Test": 6,
+        "Bm Train": 25,
+        "C Test": 6,
+        "C Train": 25,
+        "C# Test": 6,
+        "C# Train": 24,
+        "C#m Test": 6,
+        "C#m Train": 25,
+        "Cm Test": 6,
+        "Cm Train": 25,
+        "D Test": 6,
+        "D Train": 21,
+        "D# Test": 6,
+        "D# Train": 25,
+        "D#m Test": 6,
+        "D#m Train": 25,
+        "Dm Test": 6,
+        "Dm Train": 25,
+        "E Test": 6,
+        "E Train": 25,
+        "Em Test": 6,
+        "Em Train": 25,
+        "F Test": 6,
+        "F Train": 25,
+        "F# Test": 6,
+        "F# Train": 22,
+        "F#m Test": 6,
+        "F#m Train": 25,
+        "Fm Test": 6,
+        "Fm Train": 25,
+        "G Test": 6,
+        "G Train": 25,
+        "G# Test": 6,
+        "G# Train": 25,
+        "G#m Test": 6,
+        "G#m Train": 24,
+        "Gm Test": 6,
+        "Gm Train": 25
+      },
+      "complete": true,
+      "missing_groups": [],
+      "flagged_groups": [],
+      "holds": true
+    },
+    "P4": {
+      "first_half": {
+        "segments": 735,
+        "wins": 716,
+        "win_share": 0.9741496598639455,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "second_half": {
+        "segments": 735,
+        "wins": 710,
+        "win_share": 0.9659863945578231,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "holds": true
+    }
+  },
+  "controls": {
+    "K1": {
+      "files": 200,
+      "followed_share": 1.0,
+      "minimum": 0.9,
+      "valid": true,
+      "rows": [
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_6.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Test/A#m/A#m_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Test/A#m/A#m_acoustic_guitar_fender_fa_series_test_6.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Test/A/A_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Test/Am/Am_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Test/Bm/Bm_acoustic_guitar_fender_fa_series_3.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Test/Bm/Bm_acoustic_guitar_fender_fa_series_7.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Test/C#/C#_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Test/C#/C#_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Test/C#/C#_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Test/C#m/C#m_acoustic_guitar_fende r_fa_series_test_1.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Test/C#m/C#m_acoustic_guitar_fende r_fa_series_test_2.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Test/C/C_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Test/C/C_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Test/C/C_acoustic_guitar_fender_fa_series_test_5.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Test/C/C_acoustic_guitar_fender_fa_series_test_6.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Test/Cm/Cm_acoustic_guitar_fende r_fa_series_test_2.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Test/Cm/Cm_acoustic_guitar_fende r_fa_series_test_4.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Test/Cm/Cm_acoustic_guitar_fende r_fa_series_test_5.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Test/D#m/D#m_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Test/D#m/D#m_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Test/D/D_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Test/E/E_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Test/Em/Em_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Test/Em/Em_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Test/Em/Em_acoustic_guitar_fender_fa_series_test_6.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Test/F#m/F#m_acoustic_guitar_fender_fa_series_test_5.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Test/F/F_acoustic_guitar_fender_ fa_series_test_1.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Test/F/F_acoustic_guitar_fender_ fa_series_test_6.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Test/Fm/Fm_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Test/G#/G#_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Test/G#m/G#m_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Test/G#m/G#m_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Test/G/G_acoustic_guitar_fender_ fa_series_test_3.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Test/Gm/Gm_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_1.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_10.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_14.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_17.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_18.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_19.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_20.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_23.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_7.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/A#m/A#m_acoustic_guitar_fender_fa_series_test_11.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/A#m/A#m_acoustic_guitar_fender_fa_series_test_19.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/A#m/A#m_acoustic_guitar_fender_fa_series_test_25.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/A/A_acoustic_guitar_fender_fa_series_23.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/A/A_acoustic_guitar_fender_fa_series_24.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/A/A_acoustic_guitar_fender_fa_series_9.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_1.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_11.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_16.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_17.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_19.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_20.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_5.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_9.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_10.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_13.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_14.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_16.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_2.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_20.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_21.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_7.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_9.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_10.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_18.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_2.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_22.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_24.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_25.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_5.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_7.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_8.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_11.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_12.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_14.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_16.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_2.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_23.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_3.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_11.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_14.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_19.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_22.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_5.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_6.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_8.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_1.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_13.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_17.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_24.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_25.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_4.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_7.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_8.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_1.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_14.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_15.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_18.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_4.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_7.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/D#/D#_acoustic_guitar_fender_fa_series_1.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/D#/D#_acoustic_guitar_fender_fa_series_14.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/D#/D#_acoustic_guitar_fender_fa_series_15.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/D#/D#_acoustic_guitar_fender_fa_series_17.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_1.wav",
+          "applied": 1,
+          "best_shift_before": 10,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_10.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_14.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_15.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_19.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_20.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_21.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_4.wav",
+          "applied": -2,
+          "best_shift_before": 10,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_5.wav",
+          "applied": -1,
+          "best_shift_before": 10,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_8.wav",
+          "applied": -5,
+          "best_shift_before": 10,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_13.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_14.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_16.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_19.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_20.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_22.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_24.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_3.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/Dm/Dm_acoustic_guitar_fender_fa_series_17.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Train/Dm/Dm_acoustic_guitar_fender_fa_series_4.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/Dm/Dm_acoustic_guitar_fender_fa_series_9.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_1.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_14.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_16.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_19.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_20.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_23.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_25.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_3.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_15.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_18.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_19.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_25.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_6.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_9.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_10.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_15.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_18.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_21.wav",
+          "applied": 4,
+          "best_shift_before": 7,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_23.wav",
+          "applied": 3,
+          "best_shift_before": 5,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_25.wav",
+          "applied": 4,
+          "best_shift_before": 7,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_8.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_13.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_2.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_22.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_23.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_25.wav",
+          "applied": 4,
+          "best_shift_before": 5,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_6.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_7.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_8.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_1.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_13.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_15.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_20.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_21.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_22.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_25.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_6.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_8.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_10.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_14.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_18.wav",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_19.wav",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_3.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_4.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_7.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_9.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_f a_series_10.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_f a_series_11.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_f a_series_3.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_f a_series_7.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_fa_series_19.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_fa_series_20.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_11.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_23.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_24.wav",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_25.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_5.wav",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_6.wav",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_9.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_15.wav",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_17.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_18.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_20.wav",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_7.wav",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Train/Gm/Gm_acoustic_guitar_fender_fa_series_10.wav",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Train/Gm/Gm_acoustic_guitar_fender_fa_series_12.wav",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Train/Gm/Gm_acoustic_guitar_fender_fa_series_25.wav",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        }
+      ]
+    },
+    "K2": {
+      "p1_on_wrong_labels": {
+        "segments": 735,
+        "wins": 34,
+        "win_share": 0.04625850340136054,
+        "minimum": 0.8,
+        "holds": false
+      },
+      "valid": true
+    },
+    "K4": {
+      "clips": 200,
+      "moved_share": 0.94,
+      "minimum": 0.9,
+      "tolerance_cents": 10,
+      "valid": true,
+      "moved_share_without_wraparound_not_gated": 0.915,
+      "rows": [
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied_cents": -30,
+          "before": -3,
+          "after": -40,
+          "moved": true
+        },
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied_cents": 20,
+          "before": 1,
+          "after": 21,
+          "moved": true
+        },
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied_cents": -30,
+          "before": -2,
+          "after": -29,
+          "moved": true
+        },
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied_cents": 10,
+          "before": 4,
+          "after": 14,
+          "moved": true
+        },
+        {
+          "file": "Test/A#/A#_acoustic_guitar_fender_fa_series_test_6.wav",
+          "applied_cents": 20,
+          "before": -3,
+          "after": -4,
+          "moved": false
+        },
+        {
+          "file": "Test/A#m/A#m_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied_cents": 10,
+          "before": 3,
+          "after": 13,
+          "moved": true
+        },
+        {
+          "file": "Test/A#m/A#m_acoustic_guitar_fender_fa_series_test_6.wav",
+          "applied_cents": -10,
+          "before": 3,
+          "after": -10,
+          "moved": true
+        },
+        {
+          "file": "Test/A/A_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied_cents": -30,
+          "before": -14,
+          "after": -41,
+          "moved": true
+        },
+        {
+          "file": "Test/Am/Am_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied_cents": 30,
+          "before": -6,
+          "after": 27,
+          "moved": true
+        },
+        {
+          "file": "Test/Bm/Bm_acoustic_guitar_fender_fa_series_3.wav",
+          "applied_cents": -10,
+          "before": -7,
+          "after": -14,
+          "moved": true
+        },
+        {
+          "file": "Test/Bm/Bm_acoustic_guitar_fender_fa_series_7.wav",
+          "applied_cents": -30,
+          "before": -3,
+          "after": -31,
+          "moved": true
+        },
+        {
+          "file": "Test/C#/C#_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied_cents": 20,
+          "before": -3,
+          "after": 19,
+          "moved": true
+        },
+        {
+          "file": "Test/C#/C#_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied_cents": 20,
+          "before": 3,
+          "after": 22,
+          "moved": true
+        },
+        {
+          "file": "Test/C#/C#_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied_cents": -20,
+          "before": -5,
+          "after": -21,
+          "moved": true
+        },
+        {
+          "file": "Test/C#m/C#m_acoustic_guitar_fende r_fa_series_test_1.wav",
+          "applied_cents": -30,
+          "before": 20,
+          "after": -14,
+          "moved": true
+        },
+        {
+          "file": "Test/C#m/C#m_acoustic_guitar_fende r_fa_series_test_2.wav",
+          "applied_cents": -30,
+          "before": 17,
+          "after": -17,
+          "moved": true
+        },
+        {
+          "file": "Test/C/C_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied_cents": -30,
+          "before": -8,
+          "after": -30,
+          "moved": true
+        },
+        {
+          "file": "Test/C/C_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied_cents": 30,
+          "before": -6,
+          "after": 35,
+          "moved": false
+        },
+        {
+          "file": "Test/C/C_acoustic_guitar_fender_fa_series_test_5.wav",
+          "applied_cents": 10,
+          "before": -12,
+          "after": -5,
+          "moved": true
+        },
+        {
+          "file": "Test/C/C_acoustic_guitar_fender_fa_series_test_6.wav",
+          "applied_cents": -10,
+          "before": -12,
+          "after": -26,
+          "moved": true
+        },
+        {
+          "file": "Test/Cm/Cm_acoustic_guitar_fende r_fa_series_test_2.wav",
+          "applied_cents": 20,
+          "before": 14,
+          "after": 37,
+          "moved": true
+        },
+        {
+          "file": "Test/Cm/Cm_acoustic_guitar_fende r_fa_series_test_4.wav",
+          "applied_cents": -30,
+          "before": 4,
+          "after": -19,
+          "moved": true
+        },
+        {
+          "file": "Test/Cm/Cm_acoustic_guitar_fende r_fa_series_test_5.wav",
+          "applied_cents": 20,
+          "before": 8,
+          "after": 36,
+          "moved": true
+        },
+        {
+          "file": "Test/D#m/D#m_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied_cents": 10,
+          "before": -5,
+          "after": 14,
+          "moved": true
+        },
+        {
+          "file": "Test/D#m/D#m_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied_cents": 10,
+          "before": -1,
+          "after": 9,
+          "moved": true
+        },
+        {
+          "file": "Test/D/D_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied_cents": -30,
+          "before": 4,
+          "after": -30,
+          "moved": true
+        },
+        {
+          "file": "Test/E/E_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied_cents": -10,
+          "before": -7,
+          "after": -15,
+          "moved": true
+        },
+        {
+          "file": "Test/Em/Em_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied_cents": 20,
+          "before": -3,
+          "after": 14,
+          "moved": true
+        },
+        {
+          "file": "Test/Em/Em_acoustic_guitar_fender_fa_series_test_2.wav",
+          "applied_cents": 30,
+          "before": -6,
+          "after": 18,
+          "moved": true
+        },
+        {
+          "file": "Test/Em/Em_acoustic_guitar_fender_fa_series_test_6.wav",
+          "applied_cents": -20,
+          "before": -18,
+          "after": -34,
+          "moved": true
+        },
+        {
+          "file": "Test/F#m/F#m_acoustic_guitar_fender_fa_series_test_5.wav",
+          "applied_cents": -20,
+          "before": 0,
+          "after": -15,
+          "moved": true
+        },
+        {
+          "file": "Test/F/F_acoustic_guitar_fender_ fa_series_test_1.wav",
+          "applied_cents": -10,
+          "before": -3,
+          "after": -12,
+          "moved": true
+        },
+        {
+          "file": "Test/F/F_acoustic_guitar_fender_ fa_series_test_6.wav",
+          "applied_cents": 20,
+          "before": 1,
+          "after": 25,
+          "moved": true
+        },
+        {
+          "file": "Test/Fm/Fm_acoustic_guitar_fender_fa_series_test_1.wav",
+          "applied_cents": -10,
+          "before": 2,
+          "after": -9,
+          "moved": true
+        },
+        {
+          "file": "Test/G#/G#_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied_cents": 30,
+          "before": -12,
+          "after": 27,
+          "moved": true
+        },
+        {
+          "file": "Test/G#m/G#m_acoustic_guitar_fender_fa_series_test_3.wav",
+          "applied_cents": -10,
+          "before": 0,
+          "after": -8,
+          "moved": true
+        },
+        {
+          "file": "Test/G#m/G#m_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied_cents": -20,
+          "before": -1,
+          "after": -19,
+          "moved": true
+        },
+        {
+          "file": "Test/G/G_acoustic_guitar_fender_ fa_series_test_3.wav",
+          "applied_cents": -20,
+          "before": 2,
+          "after": -17,
+          "moved": true
+        },
+        {
+          "file": "Test/Gm/Gm_acoustic_guitar_fender_fa_series_test_4.wav",
+          "applied_cents": 20,
+          "before": -5,
+          "after": 15,
+          "moved": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_1.wav",
+          "applied_cents": -10,
+          "before": 1,
+          "after": -13,
+          "moved": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_10.wav",
+          "applied_cents": -10,
+          "before": -13,
+          "after": -21,
+          "moved": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_14.wav",
+          "applied_cents": 30,
+          "before": -12,
+          "after": 29,
+          "moved": false
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_17.wav",
+          "applied_cents": -30,
+          "before": 3,
+          "after": -34,
+          "moved": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_18.wav",
+          "applied_cents": -30,
+          "before": 5,
+          "after": -34,
+          "moved": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_19.wav",
+          "applied_cents": -30,
+          "before": -11,
+          "after": -34,
+          "moved": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_20.wav",
+          "applied_cents": -10,
+          "before": -13,
+          "after": -20,
+          "moved": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_23.wav",
+          "applied_cents": 30,
+          "before": -12,
+          "after": 18,
+          "moved": true
+        },
+        {
+          "file": "Train/A#/A#_acoustic_guitar_fender_fa_series_7.wav",
+          "applied_cents": -20,
+          "before": -4,
+          "after": -19,
+          "moved": true
+        },
+        {
+          "file": "Train/A#m/A#m_acoustic_guitar_fender_fa_series_test_11.wav",
+          "applied_cents": 30,
+          "before": -4,
+          "after": 31,
+          "moved": true
+        },
+        {
+          "file": "Train/A#m/A#m_acoustic_guitar_fender_fa_series_test_19.wav",
+          "applied_cents": 20,
+          "before": 4,
+          "after": 21,
+          "moved": true
+        },
+        {
+          "file": "Train/A#m/A#m_acoustic_guitar_fender_fa_series_test_25.wav",
+          "applied_cents": 30,
+          "before": -4,
+          "after": 28,
+          "moved": true
+        },
+        {
+          "file": "Train/A/A_acoustic_guitar_fender_fa_series_23.wav",
+          "applied_cents": -30,
+          "before": 24,
+          "after": -15,
+          "moved": true
+        },
+        {
+          "file": "Train/A/A_acoustic_guitar_fender_fa_series_24.wav",
+          "applied_cents": 20,
+          "before": 19,
+          "after": 41,
+          "moved": true
+        },
+        {
+          "file": "Train/A/A_acoustic_guitar_fender_fa_series_9.wav",
+          "applied_cents": 20,
+          "before": 14,
+          "after": 42,
+          "moved": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_1.wav",
+          "applied_cents": 20,
+          "before": 23,
+          "after": 42,
+          "moved": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_11.wav",
+          "applied_cents": -10,
+          "before": 13,
+          "after": -1,
+          "moved": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_16.wav",
+          "applied_cents": -20,
+          "before": 17,
+          "after": -10,
+          "moved": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_17.wav",
+          "applied_cents": -30,
+          "before": 17,
+          "after": -17,
+          "moved": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_19.wav",
+          "applied_cents": 30,
+          "before": 14,
+          "after": 42,
+          "moved": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_20.wav",
+          "applied_cents": 20,
+          "before": 13,
+          "after": 32,
+          "moved": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_5.wav",
+          "applied_cents": 20,
+          "before": 6,
+          "after": 35,
+          "moved": true
+        },
+        {
+          "file": "Train/Am/Am_acoustic_guitar_fender_fa_series_9.wav",
+          "applied_cents": -10,
+          "before": 15,
+          "after": 0,
+          "moved": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_10.wav",
+          "applied_cents": 10,
+          "before": 19,
+          "after": 31,
+          "moved": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_13.wav",
+          "applied_cents": -30,
+          "before": 20,
+          "after": -11,
+          "moved": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_14.wav",
+          "applied_cents": -10,
+          "before": 25,
+          "after": 5,
+          "moved": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_16.wav",
+          "applied_cents": 10,
+          "before": 13,
+          "after": 36,
+          "moved": false
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_2.wav",
+          "applied_cents": 30,
+          "before": 13,
+          "after": -46,
+          "moved": false
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_20.wav",
+          "applied_cents": -30,
+          "before": 13,
+          "after": -10,
+          "moved": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_21.wav",
+          "applied_cents": -20,
+          "before": 10,
+          "after": -7,
+          "moved": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_7.wav",
+          "applied_cents": -30,
+          "before": 17,
+          "after": -11,
+          "moved": true
+        },
+        {
+          "file": "Train/B/B_acoustic_guitar_fender_fa_series_9.wav",
+          "applied_cents": 20,
+          "before": 16,
+          "after": 48,
+          "moved": false
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_10.wav",
+          "applied_cents": -10,
+          "before": -10,
+          "after": -17,
+          "moved": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_18.wav",
+          "applied_cents": 30,
+          "before": -1,
+          "after": 23,
+          "moved": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_2.wav",
+          "applied_cents": -10,
+          "before": -4,
+          "after": -12,
+          "moved": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_22.wav",
+          "applied_cents": -30,
+          "before": -8,
+          "after": -32,
+          "moved": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_24.wav",
+          "applied_cents": 10,
+          "before": -8,
+          "after": 3,
+          "moved": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_25.wav",
+          "applied_cents": 20,
+          "before": -6,
+          "after": 13,
+          "moved": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_5.wav",
+          "applied_cents": 20,
+          "before": -5,
+          "after": 11,
+          "moved": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_7.wav",
+          "applied_cents": 30,
+          "before": -4,
+          "after": 20,
+          "moved": true
+        },
+        {
+          "file": "Train/Bm/Hm_acoustic_guitar_fender_fa_series_8.wav",
+          "applied_cents": 30,
+          "before": -4,
+          "after": 20,
+          "moved": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_11.wav",
+          "applied_cents": 10,
+          "before": -1,
+          "after": 16,
+          "moved": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_12.wav",
+          "applied_cents": 30,
+          "before": -5,
+          "after": 28,
+          "moved": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_14.wav",
+          "applied_cents": 30,
+          "before": 0,
+          "after": 24,
+          "moved": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_16.wav",
+          "applied_cents": -10,
+          "before": -1,
+          "after": -13,
+          "moved": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_2.wav",
+          "applied_cents": -20,
+          "before": 3,
+          "after": -14,
+          "moved": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_23.wav",
+          "applied_cents": 30,
+          "before": -4,
+          "after": 32,
+          "moved": true
+        },
+        {
+          "file": "Train/C#/C#_acoustic_guitar_fender_fa_series_3.wav",
+          "applied_cents": -30,
+          "before": -3,
+          "after": -27,
+          "moved": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_11.wav",
+          "applied_cents": -10,
+          "before": 0,
+          "after": -11,
+          "moved": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_14.wav",
+          "applied_cents": -30,
+          "before": 3,
+          "after": -25,
+          "moved": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_19.wav",
+          "applied_cents": 30,
+          "before": 0,
+          "after": 41,
+          "moved": false
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_22.wav",
+          "applied_cents": 20,
+          "before": -1,
+          "after": 19,
+          "moved": true
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_5.wav",
+          "applied_cents": 30,
+          "before": 1,
+          "after": 42,
+          "moved": false
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_6.wav",
+          "applied_cents": -10,
+          "before": -8,
+          "after": -7,
+          "moved": false
+        },
+        {
+          "file": "Train/C#m/C#m_acoustic_guitar_fender_fa_series_8.wav",
+          "applied_cents": 30,
+          "before": 0,
+          "after": 28,
+          "moved": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_1.wav",
+          "applied_cents": -10,
+          "before": -7,
+          "after": -15,
+          "moved": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_13.wav",
+          "applied_cents": -20,
+          "before": -5,
+          "after": -20,
+          "moved": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_17.wav",
+          "applied_cents": -10,
+          "before": -2,
+          "after": -11,
+          "moved": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_24.wav",
+          "applied_cents": -10,
+          "before": -17,
+          "after": -25,
+          "moved": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_25.wav",
+          "applied_cents": -20,
+          "before": -11,
+          "after": -26,
+          "moved": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_4.wav",
+          "applied_cents": 30,
+          "before": -5,
+          "after": 29,
+          "moved": true
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_7.wav",
+          "applied_cents": 30,
+          "before": -4,
+          "after": 40,
+          "moved": false
+        },
+        {
+          "file": "Train/C/C_acoustic_guitar_fender_fa_series_8.wav",
+          "applied_cents": -30,
+          "before": -5,
+          "after": -30,
+          "moved": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_1.wav",
+          "applied_cents": 20,
+          "before": -10,
+          "after": 5,
+          "moved": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_14.wav",
+          "applied_cents": -10,
+          "before": -6,
+          "after": -13,
+          "moved": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_15.wav",
+          "applied_cents": -10,
+          "before": -12,
+          "after": -19,
+          "moved": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_18.wav",
+          "applied_cents": -10,
+          "before": 6,
+          "after": -13,
+          "moved": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_4.wav",
+          "applied_cents": 10,
+          "before": -10,
+          "after": -4,
+          "moved": true
+        },
+        {
+          "file": "Train/Cm/Cm_acoustic_guitar_fender_fa_series_7.wav",
+          "applied_cents": 30,
+          "before": -9,
+          "after": 23,
+          "moved": true
+        },
+        {
+          "file": "Train/D#/D#_acoustic_guitar_fender_fa_series_1.wav",
+          "applied_cents": -20,
+          "before": 4,
+          "after": -24,
+          "moved": true
+        },
+        {
+          "file": "Train/D#/D#_acoustic_guitar_fender_fa_series_14.wav",
+          "applied_cents": -10,
+          "before": 5,
+          "after": -8,
+          "moved": true
+        },
+        {
+          "file": "Train/D#/D#_acoustic_guitar_fender_fa_series_15.wav",
+          "applied_cents": 10,
+          "before": 5,
+          "after": 14,
+          "moved": true
+        },
+        {
+          "file": "Train/D#/D#_acoustic_guitar_fender_fa_series_17.wav",
+          "applied_cents": -30,
+          "before": -4,
+          "after": -40,
+          "moved": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_1.wav",
+          "applied_cents": -10,
+          "before": -4,
+          "after": -13,
+          "moved": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_10.wav",
+          "applied_cents": -10,
+          "before": -5,
+          "after": -13,
+          "moved": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_14.wav",
+          "applied_cents": -20,
+          "before": 10,
+          "after": -24,
+          "moved": false
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_15.wav",
+          "applied_cents": -10,
+          "before": -8,
+          "after": -16,
+          "moved": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_19.wav",
+          "applied_cents": -10,
+          "before": 5,
+          "after": -7,
+          "moved": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_20.wav",
+          "applied_cents": 20,
+          "before": -2,
+          "after": 31,
+          "moved": false
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_21.wav",
+          "applied_cents": -10,
+          "before": 7,
+          "after": -5,
+          "moved": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_4.wav",
+          "applied_cents": -20,
+          "before": 5,
+          "after": -10,
+          "moved": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_5.wav",
+          "applied_cents": -10,
+          "before": 4,
+          "after": -13,
+          "moved": true
+        },
+        {
+          "file": "Train/D#m/D#m_acoustic_guitar_fender_fa_series_8.wav",
+          "applied_cents": -30,
+          "before": -4,
+          "after": -29,
+          "moved": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_13.wav",
+          "applied_cents": -10,
+          "before": 29,
+          "after": 18,
+          "moved": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_14.wav",
+          "applied_cents": -10,
+          "before": 28,
+          "after": 17,
+          "moved": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_16.wav",
+          "applied_cents": 20,
+          "before": 19,
+          "after": 48,
+          "moved": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_19.wav",
+          "applied_cents": 30,
+          "before": 25,
+          "after": -39,
+          "moved": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_20.wav",
+          "applied_cents": 30,
+          "before": 23,
+          "after": -44,
+          "moved": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_22.wav",
+          "applied_cents": 20,
+          "before": 27,
+          "after": -46,
+          "moved": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_24.wav",
+          "applied_cents": -10,
+          "before": 29,
+          "after": 18,
+          "moved": true
+        },
+        {
+          "file": "Train/D/D_acoustic_guitar_fender_f a_series_3.wav",
+          "applied_cents": -30,
+          "before": 31,
+          "after": -7,
+          "moved": true
+        },
+        {
+          "file": "Train/Dm/Dm_acoustic_guitar_fender_fa_series_17.wav",
+          "applied_cents": 10,
+          "before": -1,
+          "after": 12,
+          "moved": true
+        },
+        {
+          "file": "Train/Dm/Dm_acoustic_guitar_fender_fa_series_4.wav",
+          "applied_cents": -20,
+          "before": 9,
+          "after": -9,
+          "moved": true
+        },
+        {
+          "file": "Train/Dm/Dm_acoustic_guitar_fender_fa_series_9.wav",
+          "applied_cents": -20,
+          "before": -6,
+          "after": -23,
+          "moved": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_1.wav",
+          "applied_cents": -20,
+          "before": 3,
+          "after": -16,
+          "moved": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_14.wav",
+          "applied_cents": 10,
+          "before": 9,
+          "after": 14,
+          "moved": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_16.wav",
+          "applied_cents": 10,
+          "before": 3,
+          "after": 16,
+          "moved": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_19.wav",
+          "applied_cents": 20,
+          "before": 16,
+          "after": 43,
+          "moved": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_20.wav",
+          "applied_cents": 10,
+          "before": 7,
+          "after": 24,
+          "moved": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_23.wav",
+          "applied_cents": 20,
+          "before": 4,
+          "after": 34,
+          "moved": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_25.wav",
+          "applied_cents": -10,
+          "before": 12,
+          "after": 5,
+          "moved": true
+        },
+        {
+          "file": "Train/E/E_acoustic_guitar_fender_fa_series_3.wav",
+          "applied_cents": -20,
+          "before": 8,
+          "after": -9,
+          "moved": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_15.wav",
+          "applied_cents": 30,
+          "before": -3,
+          "after": 22,
+          "moved": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_18.wav",
+          "applied_cents": 30,
+          "before": -9,
+          "after": 24,
+          "moved": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_19.wav",
+          "applied_cents": 10,
+          "before": 1,
+          "after": 8,
+          "moved": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_25.wav",
+          "applied_cents": -10,
+          "before": -1,
+          "after": -17,
+          "moved": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_6.wav",
+          "applied_cents": 10,
+          "before": -6,
+          "after": 2,
+          "moved": true
+        },
+        {
+          "file": "Train/Em/Em_acoustic_guitar_fender_fa_series_9.wav",
+          "applied_cents": -10,
+          "before": -5,
+          "after": -13,
+          "moved": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_10.wav",
+          "applied_cents": -10,
+          "before": 26,
+          "after": 18,
+          "moved": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_15.wav",
+          "applied_cents": -30,
+          "before": 28,
+          "after": 2,
+          "moved": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_18.wav",
+          "applied_cents": 10,
+          "before": 30,
+          "after": 37,
+          "moved": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_21.wav",
+          "applied_cents": 20,
+          "before": 26,
+          "after": -48,
+          "moved": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_23.wav",
+          "applied_cents": 10,
+          "before": 21,
+          "after": 32,
+          "moved": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_25.wav",
+          "applied_cents": 20,
+          "before": 29,
+          "after": -47,
+          "moved": true
+        },
+        {
+          "file": "Train/F#/F#_acoustic_guitar_fender_f a_series_8.wav",
+          "applied_cents": -20,
+          "before": 24,
+          "after": 7,
+          "moved": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_13.wav",
+          "applied_cents": -20,
+          "before": 1,
+          "after": -15,
+          "moved": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_2.wav",
+          "applied_cents": -30,
+          "before": -5,
+          "after": -29,
+          "moved": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_22.wav",
+          "applied_cents": 30,
+          "before": 2,
+          "after": 40,
+          "moved": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_23.wav",
+          "applied_cents": 20,
+          "before": 1,
+          "after": 24,
+          "moved": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_25.wav",
+          "applied_cents": 20,
+          "before": 5,
+          "after": 20,
+          "moved": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_6.wav",
+          "applied_cents": -30,
+          "before": 0,
+          "after": -23,
+          "moved": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_7.wav",
+          "applied_cents": 30,
+          "before": 0,
+          "after": 36,
+          "moved": true
+        },
+        {
+          "file": "Train/F#m/F#m_acoustic_guitar_fender_fa_series_8.wav",
+          "applied_cents": -10,
+          "before": 0,
+          "after": -9,
+          "moved": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_1.wav",
+          "applied_cents": -10,
+          "before": -3,
+          "after": -12,
+          "moved": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_13.wav",
+          "applied_cents": 10,
+          "before": 3,
+          "after": 14,
+          "moved": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_15.wav",
+          "applied_cents": -20,
+          "before": 1,
+          "after": -16,
+          "moved": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_20.wav",
+          "applied_cents": 10,
+          "before": -4,
+          "after": 4,
+          "moved": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_21.wav",
+          "applied_cents": 10,
+          "before": -5,
+          "after": 4,
+          "moved": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_22.wav",
+          "applied_cents": 30,
+          "before": -5,
+          "after": 30,
+          "moved": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_25.wav",
+          "applied_cents": 20,
+          "before": -4,
+          "after": 17,
+          "moved": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_6.wav",
+          "applied_cents": -30,
+          "before": 0,
+          "after": -25,
+          "moved": true
+        },
+        {
+          "file": "Train/F/F_acoustic_guitar_fender_ fa_series_8.wav",
+          "applied_cents": -10,
+          "before": 1,
+          "after": -11,
+          "moved": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_10.wav",
+          "applied_cents": 10,
+          "before": -9,
+          "after": 1,
+          "moved": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_14.wav",
+          "applied_cents": 20,
+          "before": -6,
+          "after": 12,
+          "moved": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_18.wav",
+          "applied_cents": 10,
+          "before": -7,
+          "after": 1,
+          "moved": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_19.wav",
+          "applied_cents": -20,
+          "before": -15,
+          "after": -27,
+          "moved": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_3.wav",
+          "applied_cents": -30,
+          "before": -13,
+          "after": -37,
+          "moved": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_4.wav",
+          "applied_cents": 10,
+          "before": -13,
+          "after": -9,
+          "moved": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_7.wav",
+          "applied_cents": -30,
+          "before": -10,
+          "after": -34,
+          "moved": true
+        },
+        {
+          "file": "Train/Fm/Fm_acoustic_guitar_fender_fa_series_9.wav",
+          "applied_cents": 30,
+          "before": -10,
+          "after": 22,
+          "moved": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_f a_series_10.wav",
+          "applied_cents": -10,
+          "before": 5,
+          "after": -10,
+          "moved": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_f a_series_11.wav",
+          "applied_cents": -10,
+          "before": -2,
+          "after": -14,
+          "moved": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_f a_series_3.wav",
+          "applied_cents": -30,
+          "before": 26,
+          "after": 2,
+          "moved": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_f a_series_7.wav",
+          "applied_cents": -20,
+          "before": 6,
+          "after": -20,
+          "moved": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_fa_series_19.wav",
+          "applied_cents": -30,
+          "before": 8,
+          "after": -30,
+          "moved": true
+        },
+        {
+          "file": "Train/G#/G#_acoustic_guitar_fender_fa_series_20.wav",
+          "applied_cents": -20,
+          "before": 6,
+          "after": -22,
+          "moved": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_11.wav",
+          "applied_cents": -30,
+          "before": 10,
+          "after": -19,
+          "moved": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_23.wav",
+          "applied_cents": 10,
+          "before": 9,
+          "after": 17,
+          "moved": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_24.wav",
+          "applied_cents": -20,
+          "before": 10,
+          "after": -5,
+          "moved": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_25.wav",
+          "applied_cents": 30,
+          "before": 10,
+          "after": 47,
+          "moved": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_5.wav",
+          "applied_cents": -10,
+          "before": 9,
+          "after": -3,
+          "moved": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_6.wav",
+          "applied_cents": 10,
+          "before": 9,
+          "after": 24,
+          "moved": true
+        },
+        {
+          "file": "Train/G#m/G#m_acoustic_guitar_fender_fa_series_9.wav",
+          "applied_cents": 30,
+          "before": 9,
+          "after": 46,
+          "moved": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_15.wav",
+          "applied_cents": -30,
+          "before": -1,
+          "after": -25,
+          "moved": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_17.wav",
+          "applied_cents": -30,
+          "before": 1,
+          "after": -29,
+          "moved": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_18.wav",
+          "applied_cents": -30,
+          "before": 0,
+          "after": -28,
+          "moved": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_20.wav",
+          "applied_cents": 30,
+          "before": -3,
+          "after": 18,
+          "moved": true
+        },
+        {
+          "file": "Train/G/G_acoustic_guitar_fender_ fa_series_7.wav",
+          "applied_cents": -20,
+          "before": -1,
+          "after": -19,
+          "moved": true
+        },
+        {
+          "file": "Train/Gm/Gm_acoustic_guitar_fender_fa_series_10.wav",
+          "applied_cents": 20,
+          "before": -8,
+          "after": 11,
+          "moved": true
+        },
+        {
+          "file": "Train/Gm/Gm_acoustic_guitar_fender_fa_series_12.wav",
+          "applied_cents": -10,
+          "before": -13,
+          "after": -22,
+          "moved": true
+        },
+        {
+          "file": "Train/Gm/Gm_acoustic_guitar_fender_fa_series_25.wav",
+          "applied_cents": 30,
+          "before": 1,
+          "after": 27,
+          "moved": true
+        }
+      ]
+    }
+  },
+  "gates_hold": true,
+  "report_only": {
+    "win_share_by_type": {
+      "chord-clip": {
+        "segments": 735,
+        "win_share": 0.9755102040816327
+      }
+    },
+    "win_share_by_quality": {
+      "maj": {
+        "segments": 364,
+        "win_share": 0.9807692307692307
+      },
+      "min": {
+        "segments": 371,
+        "win_share": 0.9703504043126685
+      }
+    },
+    "win_share_by_inversion": {},
+    "win_share_by_octave": {},
+    "win_share_by_stratum": {
+      "set names one root": {
+        "segments": 735,
+        "win_share": 0.9755102040816327
+      }
+    },
+    "stratum_note": "a win in a shared-set stratum verifies the set, not the root",
+    "best_shift_histogram": {
+      "0": 717,
+      "1": 1,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 2,
+      "6": 0,
+      "7": 4,
+      "8": 0,
+      "9": 0,
+      "10": 10,
+      "11": 0,
+      "no kept frame": 0
+    },
+    "margin_quantiles": {
+      "0": -0.7538661078420724,
+      "0.05": 0.09803667908805958,
+      "0.25": 0.1712865378676035,
+      "0.5": 0.22537357211086084,
+      "0.75": 0.270218367873581,
+      "0.95": 0.3295134944271283,
+      "1": 0.4715269283410791
+    },
+    "P1_if_every_S5_clip_lost": {
+      "excluded": 9,
+      "segments": 744,
+      "wins": 717,
+      "win_share": 0.9637096774193549
+    },
+    "clips_over_33_cents": 9,
+    "weakest_chord_note_share": {
+      "first_half": {
+        "0": 0.009386783630797159,
+        "0.05": 0.04423281875310727,
+        "0.25": 0.082530142626596,
+        "0.5": 0.1109872492147799
+      },
+      "second_half": {
+        "0": 0.011942195381902037,
+        "0.05": 0.028139699940580982,
+        "0.25": 0.050499969761897155,
+        "0.5": 0.07655993684737597
+      }
+    },
+    "P1_non_vibrato_only": {
+      "segments": 0,
+      "wins": 0,
+      "win_share": null,
+      "minimum": 0.8,
+      "holds": false
+    },
+    "halves_by_card_slow_strum": {
+      "card_slow_numbers": {
+        "clips": 166,
+        "first_half_win_share": 0.9819277108433735,
+        "second_half_win_share": 0.9759036144578314
+      },
+      "all_other_numbers": {
+        "clips": 569,
+        "first_half_win_share": 0.9718804920913884,
+        "second_half_win_share": 0.9630931458699473
+      }
+    }
+  },
+  "run": {
+    "protocol": "aux-audit-v2",
+    "commit": "e3196b86e06e6f86e75d206def81de7baf2ce4d7",
+    "tag": "exp/aux-audit-v2",
+    "started_at_utc": "2026-12-23T16:07:04+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    },
+    "workers": 1,
+    "wall_seconds": 232.7,
+    "cap_minutes": 30,
+    "within_cap": true,
+    "audio_tasks": 1135,
+    "clips": 735,
+    "scored_once": 735
+  }
+}

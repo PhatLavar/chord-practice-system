@@ -1,0 +1,42 @@
+{
+  "A0": {
+    "status": "pass",
+    "failures": [],
+    "source_version": "873968c2499d528e57e9909001d4329917f3d677",
+    "receipt": "data/raw/aux/isolated-guitar-chords/download-receipt.json",
+    "receipt_sha256": "3c5eead06060458c0bc0def575d81d044aed588e11265b631d65aea2f6b2a088",
+    "files": 781,
+    "file_list_sha256": "4ed5f7934142fcdd7542ba80a6778d8e61eba0829969ff24f11254b1703b97c6",
+    "licence": {
+      "licence": "cc-by-4.0",
+      "restriction_phrases_found": [],
+      "licence_text": "## License\n\nThis dataset is released under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.\n\nYou are free to use, modify, and redistribute the dataset, including for commercial purposes, **provided appropriate credit is given**.\n\n---",
+      "ok": true
+    }
+  },
+  "A1": {
+    "status": "pass",
+    "archives": [],
+    "note": "loose files; receipt paths checked in A0"
+  },
+  "run": {
+    "protocol": "aux-audit-v2",
+    "commit": "e3196b86e06e6f86e75d206def81de7baf2ce4d7",
+    "tag": "exp/aux-audit-v2",
+    "started_at_utc": "2026-12-23T16:03:05+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    },
+    "workers": 1,
+    "wall_seconds": 122.7
+  }
+}

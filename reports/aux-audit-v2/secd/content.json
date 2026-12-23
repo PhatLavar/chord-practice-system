@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "mask": null,
+  "summary": {
+    "labelled_seconds": 26531.70530612598,
+    "class_seconds": {
+      "exact": 26531.70530612598,
+      "superset": 0.0,
+      "missing": 0.0,
+      "disjoint": 0.0
+    },
+    "exact_plus_superset_fraction": 1.0,
+    "majmin_seconds": 4285.956145124663,
+    "hidden_extension_seconds": 0.0,
+    "hidden_extension_rate": 0.0
+  },
+  "L3_disagreements": 0,
+  "L3_disagreement_fraction": 0.0,
+  "L3_examples": [],
+  "inversion_word_conflicts_not_gated": 0
+}

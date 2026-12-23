@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "basis": "kept frames after every mask; the A3 floor uses whole clips instead",
+  "minimum_hours": 0.5,
+  "remaining_hours": 2.5046771478962246,
+  "remaining_clips": 10528,
+  "hours_with_nnls_window_inside": 1.418125170068027,
+  "hours_by_rule": {
+    "S1/S2/S4 outside the span": 3.6357672461576804,
+    "S3": 0.04209906777525807,
+    "S5": 0.0562761400856639,
+    "kept": 2.5046771478962246
+  },
+  "clips_by_rule": {
+    "S3": 478,
+    "S5": 224,
+    "kept": 10528
+  },
+  "clips_over_33_cents": 224,
+  "clips_where_another_S3_reading_differs": {
+    "start_to_end": 0,
+    "longest_run": 0
+  },
+  "onset_boundary_gate": "not tested: the only boundary is clip-initial (v1.1 C1)"
+}

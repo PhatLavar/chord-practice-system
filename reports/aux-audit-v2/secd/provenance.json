@@ -1,0 +1,79 @@
+{
+  "A0": {
+    "status": "pass",
+    "failures": [],
+    "source_version": "22728050",
+    "receipt": "data/raw/aux/secd/download-receipt.json",
+    "receipt_sha256": "f8f29da486fe78b1bad7f3fd8e798fb15c0591b6cb5c6eb3f14e43a93457db51",
+    "files": 7,
+    "file_list_sha256": "3cf4c47dc68e92179e7b53209d4486b273f51bdc5f248e7091db7030689536c2",
+    "licence": {
+      "licence": "cc-by-4.0",
+      "restriction_phrases_found": [],
+      "licence_text": "## License and Acknowledgments\n\n- **License**: The SECD dataset release is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Users must provide appropriate attribution when using the dataset in research, teaching, derivative datasets, software experiments, model training, demonstrations, or other derived work.\n- **Source material**: The original isolated solo samples were drawn from the Philharmonia Orchestra Sound Samples library. These original solo samples are not redistributed as part of SECD. Users requiring the isolated source material should obtain them directly from Philharmonia and comply with its terms of use.\n- **Acknowledgment**: SECD was constructed from Philharmonia Orchestra solo string samples and released as generated multi-instrument chord mixtures with accompanying metadata.\n- **Contact**: For questions, collaboration, or dataset-related issues, use the contact information provided in the Zenodo record, the associated publication, or the linked GitHub repository.",
+      "ok": true
+    }
+  },
+  "A1": {
+    "status": "pass",
+    "archives": [
+      {
+        "archive": "triads_strict.zip",
+        "archive_sha256": "35e312cfd4c8754b66a214f4a5cc0d1319f824a30933e757d2872a5f448afe64",
+        "destination": "data/raw/aux/secd/unpacked/triads_strict",
+        "files": 4590,
+        "members": 9196,
+        "refused": 0,
+        "reused": false
+      },
+      {
+        "archive": "7th_chords_strict.zip",
+        "archive_sha256": "0b92d31785eb360d39fc7b41cd62256ab5b2d8d99cdc38b11578b56a929e4906",
+        "destination": "data/raw/aux/secd/unpacked/7th_chords_strict",
+        "files": 8684,
+        "members": 17384,
+        "refused": 0,
+        "reused": false
+      },
+      {
+        "archive": "triads_strict_metadata.zip",
+        "archive_sha256": "77a85ef4ae099747c00997412a3895e55fe93750428f15d73cd714b8fe80f485",
+        "destination": "data/raw/aux/secd/unpacked/triads_strict_metadata",
+        "files": 4,
+        "members": 4,
+        "refused": 0,
+        "reused": false
+      },
+      {
+        "archive": "7th_chords_strict_metadata.zip",
+        "archive_sha256": "91fe1ea06936b5f526178e6372dc0d4eb82714a7ef6143849ef3fdd07e7e9c7c",
+        "destination": "data/raw/aux/secd/unpacked/7th_chords_strict_metadata",
+        "files": 4,
+        "members": 4,
+        "refused": 0,
+        "reused": false
+      }
+    ],
+    "policy": "new empty folder per archive; any absolute, '..', drive, backslash, link or special member refuses the archive; __MACOSX and .DS_Store entries are checked but not written; readers run with python -I"
+  },
+  "run": {
+    "protocol": "aux-audit-v2",
+    "commit": "e3196b86e06e6f86e75d206def81de7baf2ce4d7",
+    "tag": "exp/aux-audit-v2",
+    "started_at_utc": "2026-12-23T16:03:05+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    },
+    "workers": 4,
+    "wall_seconds": 192.1
+  }
+}

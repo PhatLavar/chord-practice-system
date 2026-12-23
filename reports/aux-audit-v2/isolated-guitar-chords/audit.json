@@ -1,0 +1,57 @@
+{
+  "protocol": "aux-audit-v2",
+  "dataset": "isolated-guitar-chords",
+  "status": {
+    "A0": "pass",
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "not_applicable",
+    "A5": "pass"
+  },
+  "stopped_at": null,
+  "masks_triggered": [],
+  "A2": {
+    "status": "pass",
+    "audio_files": 780,
+    "undecodable": 0,
+    "unpaired": 0,
+    "bad_fraction": 0.0,
+    "bad_examples": [],
+    "counts": {
+      "chord_clips": 744,
+      "garage_band": 30,
+      "noise": 6
+    },
+    "sample_rates": {
+      "44100": 777,
+      "48000": 1,
+      "16000": 2
+    },
+    "channels": {
+      "1": 747,
+      "2": 33
+    },
+    "total_audio_hours": 1.2913894446019147
+  },
+  "run": {
+    "protocol": "aux-audit-v2",
+    "commit": "e3196b86e06e6f86e75d206def81de7baf2ce4d7",
+    "tag": "exp/aux-audit-v2",
+    "started_at_utc": "2026-12-23T16:03:05+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    },
+    "workers": 1,
+    "wall_seconds": 122.7
+  }
+}
