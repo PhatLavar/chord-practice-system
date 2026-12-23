@@ -10,7 +10,7 @@
 >
 > **A8 replaced and passed, 23 December 2026.** The listening step was replaced by an automated audio-pitch check, [AUX-AUDIT-v1.2.1](AUX_AUDIT_V1_2.md). AAM passes it, so AAM passes A0–A8. The listening sheets stay unanswered as a record; do not follow the A8 step in section 5.
 >
-> **Correction to AAM A4, 23 December 2026.** The A4 figures for AAM in section 3 (82.34% fit, 19.15% hidden extensions) and the mask they trigger include `<id>_Demo.mid` mixdowns, shipped with 2,003 of 3,000 songs, which contain the drums and melody that the locked rule excludes. Without them the result-verifier measured 81.60% and 0.10%, which triggers no mask. The figures below and the receipts stay as recorded. AAM's final decision is open until PhatLavar decides on correcting A4 ([details](AUX_AUDIT_V1_2.md#4-aam-an-error-in-a4)).
+> **Correction to AAM A4, 23 December 2026.** The A4 figures for AAM in section 3 (82.34% fit, 19.15% hidden extensions) and the mask they trigger include `<id>_Demo.mid` mixdowns, shipped with 2,003 of 3,000 songs, which contain the drums and melody that the locked rule excludes. Without them the result-verifier measured 81.60% and 0.10%, which triggers no mask. The figures below and the receipts stay as recorded. The correction run `aux-audit-v1.2.2` confirms this, and AAM is ADMIT without a mask, as a candidate ([details](AUX_AUDIT_V1_2.md#4-aam-an-error-in-a4)).
 
 Mechanical per-check statuses from the receipts (not a final decision for AAM):
 

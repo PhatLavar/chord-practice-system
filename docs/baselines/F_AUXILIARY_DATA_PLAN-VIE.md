@@ -121,8 +121,10 @@ Ràng buộc cho protocol train sau này: A7 probe transform NNLS gốc (rollon 
 Mục này cập nhật trạng thái A8 của các mục trên. A8 nay là phép kiểm tra cao độ audio tự động thay cho nghe thử, và kết quả là **PASS cho AAM (94,88%) và cho jazznet (99,88%)**, đã được result-verifier kiểm tra ([kết quả và giới hạn](AUX_AUDIT_V1_2-VIE.md)).
 
 - **jazznet:** ADMIT-WITH-MASK, ở mức ứng viên. Có hai mask: chỉ dùng nốt trong MIDI 21–116; và phần trước khi có tiếng hoặc nhỏ hơn −40 dB thành X. Khi chia dữ liệu phải gom theo hash của audio.
-- **AAM:** pass A0–A8, nhưng quyết định cuối (ADMIT hay ADMIT-WITH-MASK) còn mở đến khi PhatLavar quyết định có sửa A4 hay không.
+- **AAM:** ADMIT với đầy đủ nhãn maj/min, không mask, ở mức ứng viên. Lần chạy sửa lỗi `aux-audit-v1.2.2` cho độ khớp 81,60% và hidden extension 0,10%; result-verifier đã ra lại đúng kết quả.
 - **Đính chính:** tỷ lệ hidden extension 19,1% và mask chỉ dùng root+triad ghi cho AAM ngày 22/12 có tính cả các bản trộn Demo mà luật đã khóa đáng lẽ phải bỏ. Khi bỏ chúng, result-verifier đo được 0,10%, độ khớp 81,60% thay vì 82,34%, và không có mask ([chi tiết](AUX_AUDIT_V1_2-VIE.md#4-aam-một-lỗi-ở-a4)).
+
+Ở 18,40% thời gian có nhãn của AAM, các track đệm và bass không xác nhận nhãn. Có bỏ ra hoặc giảm trọng số phần đó hay không là lựa chọn còn mở cho protocol train.
 
 Chưa cho phép train. Ghi chú cho protocol train sau này nằm ở [AUX_AUDIT_V1_2-VIE.md, mục 6](AUX_AUDIT_V1_2-VIE.md#6-ghi-chú-cho-protocol-train-sau-này-chưa-quyết-định-gì-chưa-train-gì).
 
@@ -146,4 +148,4 @@ Do phiên chính khảo sát. **Chưa dataset nào dưới đây được audit 
 
 SECD strict, isolated-guitar-chords và file JSON của Lo-Fi đã được tải với sự đồng ý của PhatLavar: 789 file, 1.290.332.818 byte, mọi hash được công bố đều khớp. Receipt nằm ở `data/raw/aux/<tên>/download-receipt.json` (Git bỏ qua).
 
-**Bước tiếp theo:** PhatLavar quyết định có sửa A4 của AAM hay không. Sau đó viết protocol audit cho SECD strict và isolated-guitar-chords.
+**Bước tiếp theo:** PhatLavar xem bản nháp protocol audit cho SECD strict và isolated-guitar-chords (đang được viết).

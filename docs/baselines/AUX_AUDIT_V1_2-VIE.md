@@ -1,16 +1,16 @@
-# AUX-AUDIT-v1.2 và v1.2.1: máy tự kiểm tra cao độ audio cho AAM và jazznet (`aux-audit-v1.2.1`)
+# AUX-AUDIT-v1.2, v1.2.1 và v1.2.2: máy tự kiểm tra cao độ audio, và sửa A4 của AAM (`aux-audit-v1.2.1`, `aux-audit-v1.2.2`)
 
 [English](AUX_AUDIT_V1_2.md)
 
 **Trạng thái (23/12/2026): A8 PASS cho AAM và cho jazznet, đã được result-verifier kiểm tra.** Cả hai mới chỉ là ứng viên: chưa train gì, và tài liệu này không cho phép train.
 
-- **AAM** pass A0–A8. Quyết định cuối (ADMIT hay ADMIT-WITH-MASK) **CÒN MỞ** cho đến khi PhatLavar quyết định có sửa A4 hay không ([mục 4](#4-aam-một-lỗi-ở-a4)).
+- **AAM** là **ADMIT**: được nhận làm ứng viên với đầy đủ nhãn maj/min, không mask. Lần chạy `aux-audit-v1.2.2` đã sửa A4, và result-verifier đã ra lại đúng kết quả ([mục 4](#4-aam-một-lỗi-ở-a4)).
 - **jazznet** là **ADMIT-WITH-MASK**, tức là được nhận làm ứng viên nhưng phải bỏ qua một số phần. Có hai mask ([mục 5](#5-jazznet-hai-mask-và-một-luật-chia-nhóm)).
 - **Guitar-TECHS** vẫn REJECT ([v1.1](AUX_AUDIT_V1_1-VIE.md)) và không chạy ở đây.
 
 | Dataset | A0 | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 | Quyết định |
 |---|---|---|---|---|---|---|---|---|---|---|
-| AAM | pass | pass | pass | pass | receipt: MASK; bỏ file Demo thì không ra mask | pass | pass | pass | **pass** | CÒN MỞ (ADMIT hay ADMIT-WITH-MASK) |
+| AAM | pass | pass | pass | pass | pass (v1.2.2; receipt v1 ghi MASK) | pass | pass | pass | **pass** | ADMIT, đủ nhãn maj/min (ứng viên) |
 | jazznet | pass | pass | pass | pass | pass | pass | pass | pass | **pass** | ADMIT-WITH-MASK (ứng viên) |
 
 | Mục | Đường dẫn |
@@ -153,10 +153,46 @@ Khi giữ file Demo, verifier ra đúng y số trong receipt.
 
 **Phiên chính tự kiểm tra thêm.** Trong cả 3.000 bài, "Demo" là tên track duy nhất không có trong `instruments.txt`. Trong mẫu 60 bài có Demo, chọn ngẫu nhiên với seed cố định, cả 60 track trống và cả 111 track giai điệu đều có ít nhất 90% thời điểm bắt đầu nốt xuất hiện trong file Demo.
 
-- **Quyết định: CÒN MỞ.** Receipt ghi ADMIT-WITH-MASK. Theo cách verifier đọc luật đã khóa thì là ADMIT. PhatLavar quyết định có sửa A4 hay không.
+- **Quyết định: ADMIT** với đầy đủ nhãn maj/min, ở mức ứng viên, sau lần chạy sửa lỗi bên dưới.
 - Các receipt cũ không đổi, gồm [content.json](../../reports/aux-audit/aam/content.json) và [checks.json](../../reports/aux-audit-v1.2.1/aam/checks.json) của v1.2.1 (chép lại mask của A4).
 - Protocol v1.2 đã khóa có nhắc 82,3% khi giải thích ngưỡng 80% của P1. Bản khóa được giữ nguyên.
-- Cũng trong `content.json`, tỷ lệ nốt bị giấu 0,0 ở mục `diagnostic_any_overlap_not_gating` là số ghi cứng trong code, không phải số đo.
+- Cũng trong `content.json`, tỷ lệ nốt bị giấu 0,0 ở mục `diagnostic_any_overlap_not_gating` là số ghi cứng trong code, không phải số đo. Receipt v1.2.2 ghi null, "not measured" (không đo).
+
+### Lần chạy sửa lỗi: `aux-audit-v1.2.2`
+
+LOCKED by PhatLavar ngày 23/12/2026 ([phụ lục C, tiếng Anh](AUX_AUDIT_V1_2.md#appendix-c-locked-note-v122)). Lần chạy này cho code làm đúng luật v1 đã khóa bằng cách bỏ qua file Demo. Không đổi luật hay ngưỡng nào. Đây là sửa lỗi, không phải phép thử "mù": số của verifier đã được biết trước khi chạy, và bản khóa có ghi rõ điều đó.
+
+| Mục | Ghi nhận |
+|---|---|
+| Code | Commit `3194040` = tag `exp/aux-audit-v1.2.2`; [aam_content.py](../../src/acr/experiments/auxaudit/aam_content.py), [config](../../configs/auxaudit/aux-audit-v1.2.2.json), [test](../../tests/test_aux_audit_v122.py) |
+| Kết quả | Commit `494e6a7`; [content.json](../../reports/aux-audit-v1.2.2/aam/content.json), [checks.json](../../reports/aux-audit-v1.2.2/aam/checks.json) |
+| Test | Toàn bộ 334 test OK (phiên chính) |
+| File Demo bị bỏ qua | 2.003 file, ở 2.003 bài; không có tên track nào khác nằm ngoài danh sách |
+| Nhãn khớp với MIDI (≥ 80%) | **81,60%**, pass |
+| Nốt thêm bị giấu (mask nếu ≥ 5%) | **0,10%**, không mask |
+| Khi tính cả giai điệu (chỉ báo cáo) | khớp 82,02%, nốt bị giấu 3,86% |
+
+Result-verifier tính lại A4 trên cả 3.000 bài bằng code riêng. Số giây của mọi nhóm khớp receipt đến 0,001 giây. A0–A3 và A5–A8 được lấy từ receipt cũ.
+
+### Phần thời gian có nhãn không khớp (chỉ báo cáo)
+
+18,40% thời gian có nhãn của AAM không khớp với các track đệm hợp âm và bass. "Vang" ở đây nghĩa là vang ít nhất một nửa segment. Theo result-verifier:
+
+- **Thiếu nốt bậc 3 ở 17,32% thời gian có nhãn.** Đây là nốt phân biệt maj với min. Ở 8,67% thời gian, nốt này không hề vang; ở 8,65%, nó có vang nhưng chưa tới một nửa segment.
+- **Không segment nào (0) có nốt bậc 3 ngược lại, tức là trái với nhãn.**
+- **maj và min như nhau:** 18,49% và 18,29% không khớp.
+- **Phần không khớp dồn vào một số bài:** 403 bài có ít nhất 50% thời gian không khớp. Chúng chiếm 49% phần không khớp và 13% tổng thời gian có nhãn.
+
+Ở những chỗ này, nhãn không được các track đệm và bass xác nhận; điều đó không có nghĩa là nhãn sai.
+
+### CHƯA kiểm chứng ở v1.2.2
+
+- Ảnh hưởng đến việc train.
+- Audio của 2.980 bài không tải bản mix (chỉ có MIDI).
+- A0–A3 và A6–A8 chỉ được đọc từ receipt, không chạy lại.
+- Bộ đọc MIDI chưa được đối chiếu với thư viện bên ngoài.
+- Việc không có lần chạy nào trước đó mà không được ghi lại.
+- Không có `result-verification.json`, vì verifier được yêu cầu không sửa báo cáo.
 
 ## 5. jazznet: hai mask và một luật chia nhóm
 
@@ -174,6 +210,7 @@ Khi giữ file Demo, verifier ra đúng y số trong receipt.
 - **Clip chỉ có một hợp âm** có thể khiến F học rằng hợp âm không bao giờ đổi. Có hai hướng ứng viên, mỗi hướng so với một F đối chứng trên cùng bộ dev thật:
   - (a) trộn clip vào batch bài hát với tỷ lệ nhỏ, cố định, chỉ tính loss ở phần có tiếng;
   - (b) train trước trên clip, rồi train tiếp (fine-tune) trên bài hát.
+- **Phần nhãn AAM không được xác nhận (lựa chọn còn mở, chưa quyết định):** có nên bỏ ra, hoặc giảm trọng số, những đoạn đó hay 403 bài nêu ở [mục 4](#phần-thời-gian-có-nhãn-không-khớp-chỉ-báo-cáo).
 
 **Hướng đi PhatLavar xác nhận ngày 23/12/2026:** teacher F giữ chroma NNLS24 và kiến trúc đã thống nhất. Việc cần làm bây giờ là có đủ dataset dễ tiếp cận. Student để sau.
 
@@ -181,8 +218,7 @@ Các dataset ứng viên mới nằm trong [kế hoạch dữ liệu phụ cho F
 
 ## 7. Hành động tiếp theo
 
-1. PhatLavar quyết định có sửa A4 của AAM hay không.
-2. Sau đó viết protocol audit cho SECD strict và isolated-guitar-chords.
+PhatLavar xem bản nháp protocol audit cho SECD strict và isolated-guitar-chords (đang được viết).
 
 Chưa cho phép train.
 

@@ -10,7 +10,7 @@
 >
 > **A8 đã được thay và đã pass, 23/12/2026.** Bước nghe thử được thay bằng một phép kiểm tra cao độ audio tự động, [AUX-AUDIT-v1.2.1](AUX_AUDIT_V1_2-VIE.md). AAM pass phép kiểm tra này, nên AAM pass A0–A8. Các bảng nghe thử để trống làm hồ sơ; không làm theo bước A8 ở mục 5 nữa.
 >
-> **Đính chính A4 của AAM, 23/12/2026.** Các số A4 của AAM ở mục 3 (khớp 82,34%, hidden extension 19,15%) và mask mà chúng kích hoạt có tính cả file `<id>_Demo.mid`. 2.003 trong 3.000 bài có file này; đó là bản trộn chung chứa trống và giai điệu, những thứ mà luật đã khóa yêu cầu bỏ. Khi bỏ chúng, result-verifier đo được 81,60% và 0,10%, không kích hoạt mask. Các số bên dưới và receipt giữ nguyên như đã ghi. Quyết định cuối cho AAM còn mở đến khi PhatLavar quyết định có sửa A4 hay không ([chi tiết](AUX_AUDIT_V1_2-VIE.md#4-aam-một-lỗi-ở-a4)).
+> **Đính chính A4 của AAM, 23/12/2026.** Các số A4 của AAM ở mục 3 (khớp 82,34%, hidden extension 19,15%) và mask mà chúng kích hoạt có tính cả file `<id>_Demo.mid`. 2.003 trong 3.000 bài có file này; đó là bản trộn chung chứa trống và giai điệu, những thứ mà luật đã khóa yêu cầu bỏ. Khi bỏ chúng, result-verifier đo được 81,60% và 0,10%, không kích hoạt mask. Các số bên dưới và receipt giữ nguyên như đã ghi. Lần chạy sửa lỗi `aux-audit-v1.2.2` xác nhận điều này, và AAM là ADMIT, không mask, ở mức ứng viên ([chi tiết](AUX_AUDIT_V1_2-VIE.md#4-aam-một-lỗi-ở-a4)).
 
 Trạng thái cơ học từng bước theo receipt (chưa phải quyết định cuối cho AAM):
 

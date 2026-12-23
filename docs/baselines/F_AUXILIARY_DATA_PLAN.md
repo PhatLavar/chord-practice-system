@@ -121,8 +121,10 @@ Constraint for a later training protocol: A7 probed the base NNLS transform (rol
 This updates the A8 status in the sections above. A8 is now an automated audio-pitch check instead of listening, and it is **PASS for AAM (94.88%) and for jazznet (99.88%)**, checked by the result-verifier ([results and limits](AUX_AUDIT_V1_2.md)).
 
 - **jazznet:** ADMIT-WITH-MASK, as a candidate. Two masks apply: notes within MIDI 21–116, and X before the onset or below −40 dB. Any split must group by audio hash.
-- **AAM:** passes A0–A8, but the final decision (ADMIT or ADMIT-WITH-MASK) is open until PhatLavar decides on correcting A4.
+- **AAM:** ADMIT with full maj/min labels and no mask, as a candidate. The correction run `aux-audit-v1.2.2` gives 81.60% fit and 0.10% hidden extensions, reproduced by the result-verifier.
 - **Correction:** the 19.1% hidden-extension rate and the root+triad-only mask quoted for AAM on 22 December include Demo mixdowns that the locked rule should have left out. Without them the result-verifier measured 0.10%, with fit 81.60% instead of 82.34%, and no mask ([details](AUX_AUDIT_V1_2.md#4-aam-an-error-in-a4)).
+
+For 18.40% of AAM label time, the chord and bass tracks do not support the label. Whether to leave out or down-weight that time is an open option for the training protocol.
 
 No training is authorized. Notes for the later training protocol are in [AUX_AUDIT_V1_2.md, section 6](AUX_AUDIT_V1_2.md#6-notes-for-the-later-training-protocol-nothing-decided-nothing-trained).
 
@@ -146,4 +148,4 @@ Survey by the main session. **None of these datasets is audited or admitted.**
 
 SECD strict, isolated-guitar-chords and the Lo-Fi JSON were downloaded with PhatLavar's approval: 789 files, 1,290,332,818 bytes, all published hashes matched. Receipts are in `data/raw/aux/<name>/download-receipt.json` (ignored by Git).
 
-**Next step:** PhatLavar decides on the AAM A4 correction. Then an audit protocol is written for SECD strict and isolated-guitar-chords.
+**Next step:** PhatLavar reviews the draft audit protocol for SECD strict and isolated-guitar-chords, which is being written.

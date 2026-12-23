@@ -1,16 +1,16 @@
-# AUX-AUDIT-v1.2 and v1.2.1: automated audio-pitch check for AAM and jazznet (`aux-audit-v1.2.1`)
+# AUX-AUDIT-v1.2, v1.2.1 and v1.2.2: automated audio-pitch check and AAM A4 correction (`aux-audit-v1.2.1`, `aux-audit-v1.2.2`)
 
 [Vietnamese](AUX_AUDIT_V1_2-VIE.md)
 
 **Status (23 December 2026): A8 PASS for AAM and for jazznet, checked by the result-verifier.** Both are candidates only: nothing is trained, and this document authorizes no training.
 
-- **AAM** passes A0–A8. Its final decision, ADMIT or ADMIT-WITH-MASK, is **OPEN** until PhatLavar decides on correcting A4 ([section 4](#4-aam-an-error-in-a4)).
+- **AAM** is **ADMIT** with full maj/min labels and no mask. The run `aux-audit-v1.2.2` corrected A4, and the result-verifier reproduced it ([section 4](#4-aam-an-error-in-a4)).
 - **jazznet** is **ADMIT-WITH-MASK**, and two masks apply ([section 5](#5-jazznet-two-masks-and-one-grouping-rule)).
 - **Guitar-TECHS** stays REJECT ([v1.1](AUX_AUDIT_V1_1.md)) and was not run here.
 
 | Dataset | A0 | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 | Decision |
 |---|---|---|---|---|---|---|---|---|---|---|
-| AAM | pass | pass | pass | pass | receipt: MASK; mask not reproduced without Demo files | pass | pass | pass | **pass** | OPEN (ADMIT vs ADMIT-WITH-MASK) |
+| AAM | pass | pass | pass | pass | pass (v1.2.2; the v1 receipt said MASK) | pass | pass | pass | **pass** | ADMIT, full maj/min labels (candidate) |
 | jazznet | pass | pass | pass | pass | pass | pass | pass | pass | **pass** | ADMIT-WITH-MASK (candidate) |
 
 | Item | Path |
@@ -143,10 +143,46 @@ With the Demo files in, the verifier reproduces the receipt exactly.
 
 **The main session's own check.** "Demo" is the only track name not listed in `instruments.txt` across all 3,000 songs. In a seeded sample of 60 Demo songs, all 60 drum tracks and all 111 melody tracks had at least 90% of their note onsets in the Demo file.
 
-- **Decision: OPEN.** The receipts say ADMIT-WITH-MASK. The verifier's reading of the locked rule gives ADMIT. PhatLavar decides whether to correct A4.
+- **Decision: ADMIT** with full maj/min labels, as a candidate, after the correction run below.
 - The old receipts are unchanged, including [content.json](../../reports/aux-audit/aam/content.json) and the v1.2.1 [checks.json](../../reports/aux-audit-v1.2.1/aam/checks.json), which copies the A4 mask.
 - The locked v1.2 text quotes 82.3% as part of its reason for the 80% bar in P1. It is left as locked.
-- In the same `content.json`, the hidden-extension rate of 0.0 under `diagnostic_any_overlap_not_gating` is hard-coded in the code. It was not measured.
+- In the same `content.json`, the hidden-extension rate of 0.0 under `diagnostic_any_overlap_not_gating` is hard-coded in the code. It was not measured. The v1.2.2 receipt writes null, "not measured".
+
+### Correction run: `aux-audit-v1.2.2`
+
+LOCKED by PhatLavar on 2026-12-23 ([appendix C](#appendix-c-locked-note-v122)). The run makes the code follow the locked v1 rule by skipping the Demo files. No rule or threshold changed. It is a correction, not a blind test: the verifier's figures were known before the run, and the note says so.
+
+| Item | Record |
+|---|---|
+| Code | Commit `3194040` = tag `exp/aux-audit-v1.2.2`; [aam_content.py](../../src/acr/experiments/auxaudit/aam_content.py), [config](../../configs/auxaudit/aux-audit-v1.2.2.json), [tests](../../tests/test_aux_audit_v122.py) |
+| Results | Commit `494e6a7`; [content.json](../../reports/aux-audit-v1.2.2/aam/content.json), [checks.json](../../reports/aux-audit-v1.2.2/aam/checks.json) |
+| Tests | Full suite: 334 tests OK (main session) |
+| Demo files skipped | 2,003, in 2,003 songs; no other track name is unlisted |
+| Exact + superset (≥ 80%) | **81.60%**, pass |
+| Hidden extensions (mask at ≥ 5%) | **0.10%**, no mask |
+| With melody included (reported) | 82.02% fit, 3.86% hidden |
+
+The result-verifier recomputed A4 on all 3,000 songs with its own code. All class seconds match the receipt to 0.001 s. A0–A3 and A5–A8 are carried over from their receipts.
+
+### The label time that does not fit (report only)
+
+18.40% of AAM's label time does not fit the chord and bass tracks. "Sounds" here means for at least half of the segment. From the result-verifier:
+
+- **The third is absent in 17.32% of label time.** This is the note that separates maj from min. In 8.67% it never sounds; in 8.65% it sounds for less than half the segment.
+- **The opposite third contradicts the label in 0 segments.**
+- **maj and min are alike:** 18.49% and 18.29% unmatched.
+- **It is concentrated:** 403 songs are at least 50% unmatched. They hold 49% of the unmatched time and 13% of all label time.
+
+In these places the label is unsupported by the chord and bass tracks; it is not shown to be wrong.
+
+### NOT verified for v1.2.2
+
+- The effect on training.
+- The audio of the 2,980 songs whose mixes were not downloaded (MIDI only).
+- A0–A3 and A6–A8 were read from receipts, not rerun.
+- The MIDI parser was not cross-checked against a third-party library.
+- That no earlier, unrecorded run took place.
+- There is no `result-verification.json`, because the verifier was told not to edit reports.
 
 ## 5. jazznet: two masks and one grouping rule
 
@@ -164,6 +200,7 @@ With the Demo files in, the verifier reproduces the receipt exactly.
 - **Single-chord clips** may teach F that chords never change. Two candidate directions, each compared with a control F on the same real dev set:
   - (a) mix clips into song batches at a small fixed ratio, with loss only on sounding frames;
   - (b) pretrain on clips, then fine-tune on songs.
+- **AAM label time without support (open option, undecided):** whether to leave out or down-weight the unsupported spans or the 403 songs in [section 4](#the-label-time-that-does-not-fit-report-only).
 
 **Direction confirmed by PhatLavar on 23 December 2026:** teacher F keeps NNLS24 chroma and the agreed architecture. The work now is to gather enough accessible datasets. The student is deferred.
 
@@ -171,8 +208,7 @@ New dataset candidates are in the [F auxiliary-data plan](F_AUXILIARY_DATA_PLAN.
 
 ## 7. Next action
 
-1. PhatLavar decides on the AAM A4 correction.
-2. Then an audit protocol for SECD strict and isolated-guitar-chords.
+PhatLavar reviews the draft audit protocol for SECD strict and isolated-guitar-chords, which is being written.
 
 No training is authorized.
 
@@ -379,3 +415,26 @@ LOCKED by PhatLavar on 2026-12-23 ("Duyệt đi!"). Decisions:
 
 - E1–E6: accepted as recommended in §5.
 - Checked by the main session from MIDI only, before the lock: 4,512 of 5,876 progressions-small clips have all notes within 26–110, so the K1 pool holds at least 200.
+
+## Appendix C: locked note v1.2.2
+
+Copied word for word from the gitignored note `.claude/handoff/00-aam-a4-correction.md` (sha256 `569ee889761da1b16e9427057535e54dc4747a6cdf029ecf5e4ee0ef9a91840a`). Only the title line is dropped. Not edited after results.
+
+LOCKED by PhatLavar on 2026-12-23 ("Duyệt, sửa A4 đi"). Written by the main session. This corrects code to match the locked v1 A4 rule. It changes no rule or threshold.
+
+**Error.** v1 A4 excludes drums and melody. 2,003 of 3,000 AAM songs also ship `<id>_Demo.mid`, a mixdown that contains both. `Demo` is not in `instruments.txt`, so `aam.py` gave it role "unknown" and kept it.
+
+**Correction.** A4 skips `Demo` files in every variant: gating, melody-included and any-overlap. Any other unlisted track name stops the run. All else in A4 stays as in v1 (0.01 s grid, >= 50% of the segment, all 3,000 songs).
+
+**Decision, fixed before the corrected code runs (v1 thresholds):**
+- exact + superset < 80% of labelled seconds: A4 fails, AAM is REJECT.
+- otherwise, hidden-extension rate >= 5%: the root+triad-only mask stays, AAM is ADMIT-WITH-MASK.
+- otherwise: no mask, AAM is ADMIT with full maj/min labels (candidate, after the result-verifier).
+
+**Disclosure.** The result-verifier already measured this with its own code: 81.60% and 0.10%. The run is a correction, not a blind test.
+
+**Other checks.** A0-A3 and A5-A8 are carried from their receipts, by hash. No old receipt or config is edited.
+
+**Diagnostic.** The any-overlap diagnostic's hidden rate was hard-coded to 0.0. Write null, "not measured".
+
+**No manual step** for PhatLavar.
