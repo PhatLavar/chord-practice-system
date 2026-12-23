@@ -1,0 +1,1562 @@
+{
+  "protocol": "aux-audit-v1.2.1",
+  "gates": {
+    "P1": {
+      "segments": 15872,
+      "wins": 15853,
+      "win_share": 0.9988029233870968,
+      "minimum": 0.8,
+      "holds": true
+    },
+    "P2": {
+      "files": 4797,
+      "flagged": 0,
+      "flagged_share": 0.0,
+      "maximum": 0.02,
+      "holds": true,
+      "flagged_files": []
+    },
+    "P3": {
+      "groups": 54,
+      "complete": true,
+      "missing_groups": [],
+      "flagged_groups": [],
+      "holds": true
+    }
+  },
+  "gates_hold": true,
+  "controls_valid": {
+    "K1": true,
+    "K2": true,
+    "K3": true
+  },
+  "a8": "pass",
+  "report_only": {
+    "win_share_by_type": {
+      "chord-clip": {
+        "segments": 2424,
+        "win_share": 0.9987623762376238
+      },
+      "progression": {
+        "segments": 13448,
+        "win_share": 0.998810232004759
+      }
+    },
+    "win_share_by_quality": {
+      "7": {
+        "segments": 7660,
+        "win_share": 1.0
+      },
+      "aug": {
+        "segments": 85,
+        "win_share": 1.0
+      },
+      "dim": {
+        "segments": 244,
+        "win_share": 1.0
+      },
+      "dim7": {
+        "segments": 285,
+        "win_share": 1.0
+      },
+      "hdim7": {
+        "segments": 757,
+        "win_share": 1.0
+      },
+      "maj": {
+        "segments": 243,
+        "win_share": 1.0
+      },
+      "maj6": {
+        "segments": 85,
+        "win_share": 1.0
+      },
+      "maj7": {
+        "segments": 3985,
+        "win_share": 0.9959849435382685
+      },
+      "min": {
+        "segments": 244,
+        "win_share": 1.0
+      },
+      "min7": {
+        "segments": 2031,
+        "win_share": 1.0
+      },
+      "sus2": {
+        "segments": 108,
+        "win_share": 0.9907407407407407
+      },
+      "sus4": {
+        "segments": 145,
+        "win_share": 0.9862068965517241
+      }
+    },
+    "win_share_by_inversion": {
+      "0": {
+        "segments": 881,
+        "win_share": 1.0
+      },
+      "1": {
+        "segments": 809,
+        "win_share": 0.9987639060568603
+      },
+      "10": {
+        "segments": 121,
+        "win_share": 1.0
+      },
+      "100": {
+        "segments": 35,
+        "win_share": 1.0
+      },
+      "101": {
+        "segments": 32,
+        "win_share": 1.0
+      },
+      "102": {
+        "segments": 46,
+        "win_share": 1.0
+      },
+      "103": {
+        "segments": 50,
+        "win_share": 1.0
+      },
+      "104": {
+        "segments": 41,
+        "win_share": 1.0
+      },
+      "105": {
+        "segments": 29,
+        "win_share": 1.0
+      },
+      "106": {
+        "segments": 45,
+        "win_share": 1.0
+      },
+      "107": {
+        "segments": 36,
+        "win_share": 1.0
+      },
+      "108": {
+        "segments": 42,
+        "win_share": 1.0
+      },
+      "109": {
+        "segments": 28,
+        "win_share": 1.0
+      },
+      "11": {
+        "segments": 81,
+        "win_share": 1.0
+      },
+      "110": {
+        "segments": 21,
+        "win_share": 1.0
+      },
+      "111": {
+        "segments": 48,
+        "win_share": 1.0
+      },
+      "112": {
+        "segments": 59,
+        "win_share": 1.0
+      },
+      "113": {
+        "segments": 78,
+        "win_share": 1.0
+      },
+      "114": {
+        "segments": 47,
+        "win_share": 1.0
+      },
+      "115": {
+        "segments": 78,
+        "win_share": 0.9871794871794872
+      },
+      "116": {
+        "segments": 38,
+        "win_share": 1.0
+      },
+      "117": {
+        "segments": 52,
+        "win_share": 1.0
+      },
+      "118": {
+        "segments": 35,
+        "win_share": 1.0
+      },
+      "119": {
+        "segments": 32,
+        "win_share": 1.0
+      },
+      "12": {
+        "segments": 74,
+        "win_share": 1.0
+      },
+      "120": {
+        "segments": 32,
+        "win_share": 1.0
+      },
+      "121": {
+        "segments": 38,
+        "win_share": 1.0
+      },
+      "122": {
+        "segments": 44,
+        "win_share": 1.0
+      },
+      "123": {
+        "segments": 42,
+        "win_share": 1.0
+      },
+      "124": {
+        "segments": 51,
+        "win_share": 1.0
+      },
+      "125": {
+        "segments": 37,
+        "win_share": 1.0
+      },
+      "126": {
+        "segments": 34,
+        "win_share": 1.0
+      },
+      "127": {
+        "segments": 40,
+        "win_share": 0.975
+      },
+      "128": {
+        "segments": 57,
+        "win_share": 1.0
+      },
+      "129": {
+        "segments": 51,
+        "win_share": 1.0
+      },
+      "13": {
+        "segments": 86,
+        "win_share": 1.0
+      },
+      "130": {
+        "segments": 43,
+        "win_share": 1.0
+      },
+      "131": {
+        "segments": 51,
+        "win_share": 1.0
+      },
+      "132": {
+        "segments": 54,
+        "win_share": 1.0
+      },
+      "133": {
+        "segments": 41,
+        "win_share": 1.0
+      },
+      "134": {
+        "segments": 43,
+        "win_share": 1.0
+      },
+      "135": {
+        "segments": 46,
+        "win_share": 1.0
+      },
+      "136": {
+        "segments": 32,
+        "win_share": 1.0
+      },
+      "137": {
+        "segments": 37,
+        "win_share": 1.0
+      },
+      "138": {
+        "segments": 53,
+        "win_share": 1.0
+      },
+      "139": {
+        "segments": 39,
+        "win_share": 0.9743589743589743
+      },
+      "14": {
+        "segments": 76,
+        "win_share": 1.0
+      },
+      "140": {
+        "segments": 51,
+        "win_share": 1.0
+      },
+      "141": {
+        "segments": 36,
+        "win_share": 1.0
+      },
+      "142": {
+        "segments": 42,
+        "win_share": 1.0
+      },
+      "143": {
+        "segments": 47,
+        "win_share": 1.0
+      },
+      "144": {
+        "segments": 97,
+        "win_share": 0.9896907216494846
+      },
+      "145": {
+        "segments": 66,
+        "win_share": 0.9848484848484849
+      },
+      "146": {
+        "segments": 82,
+        "win_share": 1.0
+      },
+      "147": {
+        "segments": 53,
+        "win_share": 1.0
+      },
+      "148": {
+        "segments": 34,
+        "win_share": 1.0
+      },
+      "149": {
+        "segments": 23,
+        "win_share": 1.0
+      },
+      "15": {
+        "segments": 85,
+        "win_share": 1.0
+      },
+      "150": {
+        "segments": 42,
+        "win_share": 0.9761904761904762
+      },
+      "151": {
+        "segments": 53,
+        "win_share": 1.0
+      },
+      "152": {
+        "segments": 41,
+        "win_share": 1.0
+      },
+      "153": {
+        "segments": 35,
+        "win_share": 1.0
+      },
+      "154": {
+        "segments": 17,
+        "win_share": 1.0
+      },
+      "155": {
+        "segments": 32,
+        "win_share": 1.0
+      },
+      "156": {
+        "segments": 38,
+        "win_share": 1.0
+      },
+      "157": {
+        "segments": 40,
+        "win_share": 1.0
+      },
+      "158": {
+        "segments": 60,
+        "win_share": 1.0
+      },
+      "159": {
+        "segments": 38,
+        "win_share": 1.0
+      },
+      "16": {
+        "segments": 78,
+        "win_share": 1.0
+      },
+      "160": {
+        "segments": 48,
+        "win_share": 0.9791666666666666
+      },
+      "161": {
+        "segments": 63,
+        "win_share": 1.0
+      },
+      "162": {
+        "segments": 28,
+        "win_share": 1.0
+      },
+      "163": {
+        "segments": 74,
+        "win_share": 0.9864864864864865
+      },
+      "164": {
+        "segments": 41,
+        "win_share": 1.0
+      },
+      "165": {
+        "segments": 39,
+        "win_share": 1.0
+      },
+      "166": {
+        "segments": 40,
+        "win_share": 1.0
+      },
+      "167": {
+        "segments": 33,
+        "win_share": 1.0
+      },
+      "168": {
+        "segments": 27,
+        "win_share": 1.0
+      },
+      "169": {
+        "segments": 29,
+        "win_share": 1.0
+      },
+      "17": {
+        "segments": 93,
+        "win_share": 1.0
+      },
+      "170": {
+        "segments": 35,
+        "win_share": 1.0
+      },
+      "171": {
+        "segments": 27,
+        "win_share": 1.0
+      },
+      "172": {
+        "segments": 51,
+        "win_share": 0.9803921568627451
+      },
+      "173": {
+        "segments": 35,
+        "win_share": 1.0
+      },
+      "174": {
+        "segments": 42,
+        "win_share": 1.0
+      },
+      "175": {
+        "segments": 45,
+        "win_share": 1.0
+      },
+      "176": {
+        "segments": 44,
+        "win_share": 1.0
+      },
+      "177": {
+        "segments": 64,
+        "win_share": 1.0
+      },
+      "178": {
+        "segments": 49,
+        "win_share": 1.0
+      },
+      "179": {
+        "segments": 77,
+        "win_share": 1.0
+      },
+      "18": {
+        "segments": 66,
+        "win_share": 1.0
+      },
+      "180": {
+        "segments": 55,
+        "win_share": 1.0
+      },
+      "181": {
+        "segments": 36,
+        "win_share": 1.0
+      },
+      "182": {
+        "segments": 32,
+        "win_share": 1.0
+      },
+      "183": {
+        "segments": 33,
+        "win_share": 1.0
+      },
+      "184": {
+        "segments": 34,
+        "win_share": 1.0
+      },
+      "185": {
+        "segments": 26,
+        "win_share": 1.0
+      },
+      "186": {
+        "segments": 26,
+        "win_share": 1.0
+      },
+      "187": {
+        "segments": 47,
+        "win_share": 1.0
+      },
+      "188": {
+        "segments": 44,
+        "win_share": 1.0
+      },
+      "189": {
+        "segments": 42,
+        "win_share": 1.0
+      },
+      "19": {
+        "segments": 90,
+        "win_share": 1.0
+      },
+      "190": {
+        "segments": 33,
+        "win_share": 1.0
+      },
+      "191": {
+        "segments": 45,
+        "win_share": 1.0
+      },
+      "192": {
+        "segments": 61,
+        "win_share": 1.0
+      },
+      "193": {
+        "segments": 48,
+        "win_share": 1.0
+      },
+      "194": {
+        "segments": 47,
+        "win_share": 1.0
+      },
+      "195": {
+        "segments": 55,
+        "win_share": 1.0
+      },
+      "196": {
+        "segments": 50,
+        "win_share": 1.0
+      },
+      "197": {
+        "segments": 52,
+        "win_share": 1.0
+      },
+      "198": {
+        "segments": 41,
+        "win_share": 1.0
+      },
+      "199": {
+        "segments": 40,
+        "win_share": 1.0
+      },
+      "2": {
+        "segments": 762,
+        "win_share": 0.9973753280839895
+      },
+      "20": {
+        "segments": 54,
+        "win_share": 1.0
+      },
+      "200": {
+        "segments": 39,
+        "win_share": 1.0
+      },
+      "201": {
+        "segments": 73,
+        "win_share": 1.0
+      },
+      "202": {
+        "segments": 59,
+        "win_share": 1.0
+      },
+      "203": {
+        "segments": 50,
+        "win_share": 1.0
+      },
+      "204": {
+        "segments": 58,
+        "win_share": 1.0
+      },
+      "205": {
+        "segments": 44,
+        "win_share": 1.0
+      },
+      "206": {
+        "segments": 49,
+        "win_share": 1.0
+      },
+      "207": {
+        "segments": 50,
+        "win_share": 1.0
+      },
+      "208": {
+        "segments": 50,
+        "win_share": 1.0
+      },
+      "209": {
+        "segments": 44,
+        "win_share": 1.0
+      },
+      "21": {
+        "segments": 69,
+        "win_share": 1.0
+      },
+      "210": {
+        "segments": 60,
+        "win_share": 1.0
+      },
+      "211": {
+        "segments": 65,
+        "win_share": 1.0
+      },
+      "212": {
+        "segments": 35,
+        "win_share": 1.0
+      },
+      "213": {
+        "segments": 29,
+        "win_share": 1.0
+      },
+      "214": {
+        "segments": 49,
+        "win_share": 1.0
+      },
+      "215": {
+        "segments": 38,
+        "win_share": 1.0
+      },
+      "216": {
+        "segments": 42,
+        "win_share": 1.0
+      },
+      "217": {
+        "segments": 36,
+        "win_share": 1.0
+      },
+      "218": {
+        "segments": 36,
+        "win_share": 1.0
+      },
+      "219": {
+        "segments": 29,
+        "win_share": 1.0
+      },
+      "22": {
+        "segments": 51,
+        "win_share": 1.0
+      },
+      "220": {
+        "segments": 35,
+        "win_share": 1.0
+      },
+      "221": {
+        "segments": 26,
+        "win_share": 1.0
+      },
+      "222": {
+        "segments": 31,
+        "win_share": 1.0
+      },
+      "223": {
+        "segments": 36,
+        "win_share": 1.0
+      },
+      "224": {
+        "segments": 67,
+        "win_share": 1.0
+      },
+      "225": {
+        "segments": 38,
+        "win_share": 1.0
+      },
+      "226": {
+        "segments": 42,
+        "win_share": 1.0
+      },
+      "227": {
+        "segments": 70,
+        "win_share": 1.0
+      },
+      "228": {
+        "segments": 47,
+        "win_share": 1.0
+      },
+      "229": {
+        "segments": 33,
+        "win_share": 1.0
+      },
+      "23": {
+        "segments": 86,
+        "win_share": 0.9883720930232558
+      },
+      "230": {
+        "segments": 27,
+        "win_share": 1.0
+      },
+      "231": {
+        "segments": 33,
+        "win_share": 1.0
+      },
+      "232": {
+        "segments": 37,
+        "win_share": 1.0
+      },
+      "233": {
+        "segments": 28,
+        "win_share": 0.9642857142857143
+      },
+      "234": {
+        "segments": 45,
+        "win_share": 1.0
+      },
+      "235": {
+        "segments": 37,
+        "win_share": 1.0
+      },
+      "236": {
+        "segments": 38,
+        "win_share": 1.0
+      },
+      "237": {
+        "segments": 30,
+        "win_share": 1.0
+      },
+      "238": {
+        "segments": 41,
+        "win_share": 1.0
+      },
+      "239": {
+        "segments": 24,
+        "win_share": 1.0
+      },
+      "24": {
+        "segments": 66,
+        "win_share": 1.0
+      },
+      "240": {
+        "segments": 60,
+        "win_share": 1.0
+      },
+      "241": {
+        "segments": 61,
+        "win_share": 1.0
+      },
+      "242": {
+        "segments": 81,
+        "win_share": 1.0
+      },
+      "243": {
+        "segments": 48,
+        "win_share": 1.0
+      },
+      "244": {
+        "segments": 32,
+        "win_share": 1.0
+      },
+      "245": {
+        "segments": 52,
+        "win_share": 1.0
+      },
+      "246": {
+        "segments": 54,
+        "win_share": 1.0
+      },
+      "247": {
+        "segments": 49,
+        "win_share": 1.0
+      },
+      "248": {
+        "segments": 40,
+        "win_share": 1.0
+      },
+      "249": {
+        "segments": 32,
+        "win_share": 1.0
+      },
+      "25": {
+        "segments": 71,
+        "win_share": 1.0
+      },
+      "250": {
+        "segments": 34,
+        "win_share": 1.0
+      },
+      "251": {
+        "segments": 49,
+        "win_share": 1.0
+      },
+      "252": {
+        "segments": 36,
+        "win_share": 1.0
+      },
+      "253": {
+        "segments": 53,
+        "win_share": 1.0
+      },
+      "254": {
+        "segments": 46,
+        "win_share": 1.0
+      },
+      "255": {
+        "segments": 35,
+        "win_share": 1.0
+      },
+      "26": {
+        "segments": 68,
+        "win_share": 1.0
+      },
+      "27": {
+        "segments": 61,
+        "win_share": 1.0
+      },
+      "28": {
+        "segments": 93,
+        "win_share": 1.0
+      },
+      "29": {
+        "segments": 52,
+        "win_share": 1.0
+      },
+      "3": {
+        "segments": 393,
+        "win_share": 1.0
+      },
+      "30": {
+        "segments": 84,
+        "win_share": 1.0
+      },
+      "31": {
+        "segments": 72,
+        "win_share": 1.0
+      },
+      "32": {
+        "segments": 76,
+        "win_share": 1.0
+      },
+      "33": {
+        "segments": 81,
+        "win_share": 1.0
+      },
+      "34": {
+        "segments": 93,
+        "win_share": 1.0
+      },
+      "35": {
+        "segments": 53,
+        "win_share": 1.0
+      },
+      "36": {
+        "segments": 92,
+        "win_share": 1.0
+      },
+      "37": {
+        "segments": 66,
+        "win_share": 1.0
+      },
+      "38": {
+        "segments": 68,
+        "win_share": 1.0
+      },
+      "39": {
+        "segments": 58,
+        "win_share": 1.0
+      },
+      "4": {
+        "segments": 85,
+        "win_share": 1.0
+      },
+      "40": {
+        "segments": 56,
+        "win_share": 1.0
+      },
+      "41": {
+        "segments": 69,
+        "win_share": 1.0
+      },
+      "42": {
+        "segments": 48,
+        "win_share": 1.0
+      },
+      "43": {
+        "segments": 64,
+        "win_share": 1.0
+      },
+      "44": {
+        "segments": 70,
+        "win_share": 1.0
+      },
+      "45": {
+        "segments": 69,
+        "win_share": 1.0
+      },
+      "46": {
+        "segments": 71,
+        "win_share": 1.0
+      },
+      "47": {
+        "segments": 58,
+        "win_share": 1.0
+      },
+      "48": {
+        "segments": 94,
+        "win_share": 1.0
+      },
+      "49": {
+        "segments": 68,
+        "win_share": 1.0
+      },
+      "5": {
+        "segments": 57,
+        "win_share": 1.0
+      },
+      "50": {
+        "segments": 102,
+        "win_share": 1.0
+      },
+      "51": {
+        "segments": 103,
+        "win_share": 1.0
+      },
+      "52": {
+        "segments": 70,
+        "win_share": 1.0
+      },
+      "53": {
+        "segments": 75,
+        "win_share": 1.0
+      },
+      "54": {
+        "segments": 39,
+        "win_share": 1.0
+      },
+      "55": {
+        "segments": 73,
+        "win_share": 1.0
+      },
+      "56": {
+        "segments": 77,
+        "win_share": 1.0
+      },
+      "57": {
+        "segments": 80,
+        "win_share": 1.0
+      },
+      "58": {
+        "segments": 86,
+        "win_share": 1.0
+      },
+      "59": {
+        "segments": 47,
+        "win_share": 1.0
+      },
+      "6": {
+        "segments": 97,
+        "win_share": 1.0
+      },
+      "60": {
+        "segments": 81,
+        "win_share": 1.0
+      },
+      "61": {
+        "segments": 60,
+        "win_share": 1.0
+      },
+      "62": {
+        "segments": 54,
+        "win_share": 0.9814814814814815
+      },
+      "63": {
+        "segments": 75,
+        "win_share": 1.0
+      },
+      "64": {
+        "segments": 75,
+        "win_share": 1.0
+      },
+      "65": {
+        "segments": 33,
+        "win_share": 1.0
+      },
+      "66": {
+        "segments": 69,
+        "win_share": 1.0
+      },
+      "67": {
+        "segments": 55,
+        "win_share": 1.0
+      },
+      "68": {
+        "segments": 48,
+        "win_share": 1.0
+      },
+      "69": {
+        "segments": 54,
+        "win_share": 1.0
+      },
+      "7": {
+        "segments": 76,
+        "win_share": 1.0
+      },
+      "70": {
+        "segments": 51,
+        "win_share": 1.0
+      },
+      "71": {
+        "segments": 53,
+        "win_share": 1.0
+      },
+      "72": {
+        "segments": 45,
+        "win_share": 1.0
+      },
+      "73": {
+        "segments": 34,
+        "win_share": 1.0
+      },
+      "74": {
+        "segments": 50,
+        "win_share": 1.0
+      },
+      "75": {
+        "segments": 50,
+        "win_share": 1.0
+      },
+      "76": {
+        "segments": 62,
+        "win_share": 1.0
+      },
+      "77": {
+        "segments": 69,
+        "win_share": 1.0
+      },
+      "78": {
+        "segments": 55,
+        "win_share": 1.0
+      },
+      "79": {
+        "segments": 47,
+        "win_share": 1.0
+      },
+      "8": {
+        "segments": 77,
+        "win_share": 1.0
+      },
+      "80": {
+        "segments": 48,
+        "win_share": 1.0
+      },
+      "81": {
+        "segments": 68,
+        "win_share": 0.9852941176470589
+      },
+      "82": {
+        "segments": 45,
+        "win_share": 0.9777777777777777
+      },
+      "83": {
+        "segments": 67,
+        "win_share": 1.0
+      },
+      "84": {
+        "segments": 26,
+        "win_share": 1.0
+      },
+      "85": {
+        "segments": 33,
+        "win_share": 1.0
+      },
+      "86": {
+        "segments": 39,
+        "win_share": 1.0
+      },
+      "87": {
+        "segments": 64,
+        "win_share": 1.0
+      },
+      "88": {
+        "segments": 50,
+        "win_share": 1.0
+      },
+      "89": {
+        "segments": 31,
+        "win_share": 1.0
+      },
+      "9": {
+        "segments": 66,
+        "win_share": 1.0
+      },
+      "90": {
+        "segments": 13,
+        "win_share": 1.0
+      },
+      "91": {
+        "segments": 40,
+        "win_share": 1.0
+      },
+      "92": {
+        "segments": 55,
+        "win_share": 0.9818181818181818
+      },
+      "93": {
+        "segments": 56,
+        "win_share": 1.0
+      },
+      "94": {
+        "segments": 26,
+        "win_share": 1.0
+      },
+      "95": {
+        "segments": 39,
+        "win_share": 1.0
+      },
+      "96": {
+        "segments": 58,
+        "win_share": 1.0
+      },
+      "97": {
+        "segments": 43,
+        "win_share": 1.0
+      },
+      "98": {
+        "segments": 49,
+        "win_share": 0.9795918367346939
+      },
+      "99": {
+        "segments": 52,
+        "win_share": 1.0
+      }
+    },
+    "win_share_by_octave": {
+      "1": {
+        "segments": 2419,
+        "win_share": 1.0
+      },
+      "2": {
+        "segments": 2670,
+        "win_share": 1.0
+      },
+      "3": {
+        "segments": 2431,
+        "win_share": 1.0
+      },
+      "4": {
+        "segments": 2481,
+        "win_share": 1.0
+      },
+      "5": {
+        "segments": 2470,
+        "win_share": 0.9975708502024292
+      },
+      "6": {
+        "segments": 2278,
+        "win_share": 0.9942932396839332
+      },
+      "7": {
+        "segments": 1114,
+        "win_share": 1.0
+      },
+      "8": {
+        "segments": 9,
+        "win_share": 1.0
+      }
+    },
+    "win_share_by_stratum": {
+      "aug": {
+        "segments": 85,
+        "win_share": 1.0
+      },
+      "dim7": {
+        "segments": 285,
+        "win_share": 1.0
+      },
+      "maj6/min7": {
+        "segments": 2116,
+        "win_share": 1.0
+      },
+      "min6/hdim7": {
+        "segments": 757,
+        "win_share": 1.0
+      },
+      "set names one root": {
+        "segments": 12376,
+        "win_share": 0.9987071751777634
+      },
+      "sus2/sus4": {
+        "segments": 253,
+        "win_share": 0.9881422924901185
+      }
+    },
+    "stratum_note": "a win in a shared-set stratum verifies the set, not the root",
+    "best_shift_histogram": {
+      "0": 15853,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 9,
+      "6": 0,
+      "7": 10,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "no kept frame": 0
+    },
+    "margin_quantiles": {
+      "0": -0.01586265602651782,
+      "0.05": 0.0383496951359969,
+      "0.25": 0.11571978971418742,
+      "0.5": 0.1848578400170329,
+      "0.75": 0.24831935603176353,
+      "0.95": 0.33122746902651345,
+      "1": 0.7023383367180629
+    },
+    "P1_if_every_excluded_segment_lost": {
+      "gated": false,
+      "excluded_segments_counted_once": 1731,
+      "segments": 17603,
+      "wins": 15853,
+      "win_share": 0.9005851275350792
+    },
+    "range_exclusion": {
+      "before": {
+        "segments": 18571,
+        "chord_clips": 3570,
+        "progression_chords": 15001,
+        "files": 9446,
+        "hours": 11.310066
+      },
+      "matched_by_rule": {
+        "R1": {
+          "segments": 1730,
+          "chord_clips": 213,
+          "progression_chords": 1517,
+          "files": 1052,
+          "hours": 1.020348
+        },
+        "R2": {
+          "segments": 418,
+          "chord_clips": 0,
+          "progression_chords": 418,
+          "files": 157,
+          "hours": 0.232222
+        },
+        "R3": {
+          "segments": 0,
+          "chord_clips": 0,
+          "progression_chords": 0,
+          "files": 0,
+          "hours": 0.0
+        }
+      },
+      "added_by_rule": {
+        "R1": {
+          "segments": 1730,
+          "chord_clips": 213,
+          "progression_chords": 1517,
+          "files": 1052,
+          "hours": 1.020348
+        },
+        "R2": {
+          "segments": 36,
+          "chord_clips": 0,
+          "progression_chords": 36,
+          "files": 33,
+          "hours": 0.02
+        },
+        "R3": {
+          "segments": 0,
+          "chord_clips": 0,
+          "progression_chords": 0,
+          "files": 0,
+          "hours": 0.0
+        }
+      },
+      "excluded": {
+        "segments": 1766,
+        "chord_clips": 213,
+        "progression_chords": 1553,
+        "files": 1052,
+        "hours": 1.040348
+      },
+      "remaining": {
+        "segments": 16805,
+        "chord_clips": 3357,
+        "progression_chords": 13448,
+        "files": 8824,
+        "hours": 10.269718
+      },
+      "remaining_hours": 10.269718,
+      "scored_after_deduplication": 15872,
+      "p2_pool_before": 5401,
+      "p2_pool_after": 4797,
+      "p2_clips_lost": 604,
+      "p2_clips_lost_by_remaining_scored_chords": {
+        "0": 354,
+        "1": 250
+      },
+      "p3_groups_before": 54,
+      "p3_groups_after": 54,
+      "p3_group_sizes": {
+        "mode aug-chord inversion 0": {
+          "before": 85,
+          "after": 85
+        },
+        "mode aug-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode aug-chord inversion 2": {
+          "before": 85,
+          "after": 77
+        },
+        "mode dim-chord inversion 0": {
+          "before": 85,
+          "after": 85
+        },
+        "mode dim-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode dim-chord inversion 2": {
+          "before": 85,
+          "after": 78
+        },
+        "mode dim7-chord inversion 0": {
+          "before": 85,
+          "after": 84
+        },
+        "mode dim7-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode dim7-chord inversion 2": {
+          "before": 85,
+          "after": 78
+        },
+        "mode dim7-chord inversion 3": {
+          "before": 85,
+          "after": 75
+        },
+        "mode maj-chord inversion 0": {
+          "before": 85,
+          "after": 85
+        },
+        "mode maj-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode maj-chord inversion 2": {
+          "before": 85,
+          "after": 77
+        },
+        "mode maj7-chord inversion 0": {
+          "before": 85,
+          "after": 82
+        },
+        "mode maj7-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode maj7-chord inversion 2": {
+          "before": 85,
+          "after": 77
+        },
+        "mode maj7-chord inversion 3": {
+          "before": 85,
+          "after": 74
+        },
+        "mode min-chord inversion 0": {
+          "before": 85,
+          "after": 85
+        },
+        "mode min-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode min-chord inversion 2": {
+          "before": 85,
+          "after": 78
+        },
+        "mode min7-chord inversion 0": {
+          "before": 85,
+          "after": 83
+        },
+        "mode min7-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode min7-chord inversion 2": {
+          "before": 85,
+          "after": 78
+        },
+        "mode min7-chord inversion 3": {
+          "before": 85,
+          "after": 74
+        },
+        "mode min7b5-chord inversion 0": {
+          "before": 85,
+          "after": 83
+        },
+        "mode min7b5-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode min7b5-chord inversion 2": {
+          "before": 85,
+          "after": 78
+        },
+        "mode min7b5-chord inversion 3": {
+          "before": 85,
+          "after": 75
+        },
+        "mode seventh-chord inversion 0": {
+          "before": 85,
+          "after": 83
+        },
+        "mode seventh-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode seventh-chord inversion 2": {
+          "before": 85,
+          "after": 77
+        },
+        "mode seventh-chord inversion 3": {
+          "before": 85,
+          "after": 74
+        },
+        "mode sixth-chord inversion 0": {
+          "before": 85,
+          "after": 84
+        },
+        "mode sixth-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode sixth-chord inversion 2": {
+          "before": 85,
+          "after": 77
+        },
+        "mode sixth-chord inversion 3": {
+          "before": 85,
+          "after": 74
+        },
+        "mode sus2-chord inversion 0": {
+          "before": 85,
+          "after": 85
+        },
+        "mode sus2-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode sus2-chord inversion 2": {
+          "before": 85,
+          "after": 79
+        },
+        "mode sus4-chord inversion 0": {
+          "before": 85,
+          "after": 85
+        },
+        "mode sus4-chord inversion 1": {
+          "before": 85,
+          "after": 81
+        },
+        "mode sus4-chord inversion 2": {
+          "before": 85,
+          "after": 76
+        },
+        "root A": {
+          "before": 294,
+          "after": 264
+        },
+        "root Ab": {
+          "before": 294,
+          "after": 276
+        },
+        "root B": {
+          "before": 294,
+          "after": 260
+        },
+        "root Bb": {
+          "before": 294,
+          "after": 263
+        },
+        "root C": {
+          "before": 336,
+          "after": 300
+        },
+        "root C#": {
+          "before": 294,
+          "after": 294
+        },
+        "root D": {
+          "before": 294,
+          "after": 290
+        },
+        "root E": {
+          "before": 294,
+          "after": 287
+        },
+        "root Eb": {
+          "before": 294,
+          "after": 288
+        },
+        "root F": {
+          "before": 294,
+          "after": 282
+        },
+        "root F#": {
+          "before": 294,
+          "after": 277
+        },
+        "root G": {
+          "before": 294,
+          "after": 276
+        }
+      },
+      "k1_pool_sizes": {
+        "jazznet": 4240,
+        "jazznet-chord-clips": 2224
+      },
+      "clip_level": {
+        "chord_above_116": 267,
+        "chord_above_127": 0,
+        "chord_all_notes_within_26_110": 4852,
+        "chord_clips": 5525,
+        "progression_above_116": 874,
+        "progression_above_127": 157,
+        "progression_all_notes_within_26_110": 4512,
+        "progression_clips": 5876
+      }
+    }
+  },
+  "duplicates": {
+    "labelled_segments": 16805,
+    "scored_segments": 15872,
+    "counted_once": 933,
+    "identical_audio_with_different_sets": []
+  },
+  "provenance": {
+    "commit": "768080efb34ce3e8140ce57719db5bdda3199fa6",
+    "tag": "exp/aux-audit-v1.2.1",
+    "started_at_utc": "2026-12-23T08:29:50+00:00",
+    "wall_seconds": 809.9,
+    "cap_minutes": 60,
+    "within_cap": true,
+    "workers": 6,
+    "threads_per_worker": 1,
+    "audio_tasks": 8443,
+    "segment_counts": {
+      "jazznet": 18571,
+      "jazznet_chord_clips": 3570,
+      "jazznet_progression_chords": 15001,
+      "aam": 1368,
+      "aam_songs": 20,
+      "guitarset_recordings": 120
+    },
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    }
+  }
+}

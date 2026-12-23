@@ -1,0 +1,114 @@
+{
+  "protocol": "aux-audit-v1.2.1",
+  "gates": {
+    "P1": {
+      "segments": 1368,
+      "wins": 1298,
+      "win_share": 0.9488304093567251,
+      "minimum": 0.8,
+      "holds": true
+    },
+    "P2": {
+      "files": 20,
+      "flagged": 0,
+      "flagged_share": 0.0,
+      "maximum": 0.02,
+      "holds": true,
+      "flagged_files": []
+    }
+  },
+  "gates_hold": true,
+  "controls_valid": {
+    "K1": true,
+    "K2": true,
+    "K3": true
+  },
+  "a8": "pass",
+  "report_only": {
+    "win_share_by_type": {
+      "song": {
+        "segments": 1368,
+        "win_share": 0.9488304093567251
+      }
+    },
+    "win_share_by_quality": {
+      "maj": {
+        "segments": 706,
+        "win_share": 0.9518413597733711
+      },
+      "min": {
+        "segments": 662,
+        "win_share": 0.945619335347432
+      }
+    },
+    "win_share_by_inversion": {},
+    "win_share_by_octave": {},
+    "win_share_by_stratum": {
+      "set names one root": {
+        "segments": 1368,
+        "win_share": 0.9488304093567251
+      }
+    },
+    "stratum_note": "a win in a shared-set stratum verifies the set, not the root",
+    "best_shift_histogram": {
+      "0": 1298,
+      "1": 0,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 35,
+      "6": 0,
+      "7": 13,
+      "8": 0,
+      "9": 11,
+      "10": 8,
+      "11": 0,
+      "no kept frame": 0
+    },
+    "margin_quantiles": {
+      "0": -0.20547654681837974,
+      "0.05": -0.0008543364973247261,
+      "0.25": 0.08864475978869059,
+      "0.5": 0.14278258386754417,
+      "0.75": 0.18680678910753862,
+      "0.95": 0.2766584991455659,
+      "1": 0.4049915567700276
+    }
+  },
+  "duplicates": {
+    "labelled_segments": 1368,
+    "scored_segments": 1368,
+    "counted_once": 0,
+    "identical_audio_with_different_sets": []
+  },
+  "provenance": {
+    "commit": "768080efb34ce3e8140ce57719db5bdda3199fa6",
+    "tag": "exp/aux-audit-v1.2.1",
+    "started_at_utc": "2026-12-23T08:29:50+00:00",
+    "wall_seconds": 809.9,
+    "cap_minutes": 60,
+    "within_cap": true,
+    "workers": 6,
+    "threads_per_worker": 1,
+    "audio_tasks": 8443,
+    "segment_counts": {
+      "jazznet": 18571,
+      "jazznet_chord_clips": 3570,
+      "jazznet_progression_chords": 15001,
+      "aam": 1368,
+      "aam_songs": 20,
+      "guitarset_recordings": 120
+    },
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    }
+  }
+}

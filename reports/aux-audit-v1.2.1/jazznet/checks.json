@@ -1,0 +1,68 @@
+{
+  "protocol": "aux-audit-v1.2.1",
+  "status": {
+    "A0": "pass",
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "pass",
+    "A5": "pass",
+    "A6": "pass",
+    "A7": "pass",
+    "A8": "pass"
+  },
+  "stopped_at": null,
+  "masks_triggered": [
+    "jazznet: only labelled segments whose notes lie within MIDI 21-116 (range_excluded.csv is X)"
+  ],
+  "carried_over": {
+    "A0": {
+      "status": "pass",
+      "receipt": "reports/aux-audit-v1.1/jazznet/provenance.json",
+      "receipt_sha256_lf": "c5fca0a570655416877a36631939ac386df08029da282b98ecc14a56a9f91acd"
+    },
+    "A1": {
+      "status": "pass",
+      "receipt": "reports/aux-audit-v1.1/jazznet/provenance.json",
+      "receipt_sha256_lf": "c5fca0a570655416877a36631939ac386df08029da282b98ecc14a56a9f91acd"
+    },
+    "A2": {
+      "status": "pass",
+      "receipt": "reports/aux-audit-v1.1/jazznet/checks.json",
+      "receipt_sha256_lf": "ad2afa6dc5e85cb206cb637aa27abefb598d461feb65ff153d7d4539733176f2"
+    },
+    "A3": {
+      "status": "pass",
+      "receipt": "reports/aux-audit-v1.1/jazznet/labels.json",
+      "receipt_sha256_lf": "b3064b899e2ce500a91fbc0bddc34c54404cb4a8aab278e87b63718b58f5936a"
+    },
+    "A4": {
+      "status": "pass",
+      "receipt": "reports/aux-audit-v1.1/jazznet/content.json",
+      "receipt_sha256_lf": "02bd0e03b9e70ea48826b6b2a42fe2cb1bbab4b4627044d1d6534d1fddb7f82b"
+    },
+    "A5": {
+      "status": "pass",
+      "receipt": "reports/aux-audit-v1.1/jazznet/timing.json",
+      "receipt_sha256_lf": "d6f95593ffe52e1fb07dcf85c0f2348ba2fda4969cd6f87ecfec31a0b06ab1f2"
+    },
+    "A6": {
+      "status": "pass",
+      "receipt": "reports/aux-audit-v1.1/jazznet/leakage.json",
+      "receipt_sha256_lf": "000fca7bc897a223f148f747890d24f509a81fb499eff7c75b3ed36b647671a1"
+    },
+    "A7": {
+      "status": "pass",
+      "receipt": "reports/aux-audit-v1.1/jazznet/nnls_probe.json",
+      "receipt_sha256_lf": "b9709b70d93ab4681f4b03dd753f57dad0151c04eb95175fe1cd42a5d3411d37"
+    }
+  },
+  "A8": {
+    "status": "pass",
+    "rule": "v1.2/v1.2.1 automated audio-pitch check (replaces listening)",
+    "receipt": "reports/aux-audit-v1.2.1/jazznet/pitch_check.json"
+  },
+  "files_excluded_from_later_training": [],
+  "segments_excluded_from_later_training": "reports/aux-audit-v1.2.1/jazznet/range_excluded.csv",
+  "mechanical_decision": "ADMIT-WITH-MASK (candidate, after the result-verifier)"
+}

@@ -1,0 +1,68 @@
+{
+  "protocol": "aux-audit-v1.2.1",
+  "status": {
+    "A0": "pass",
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "mask",
+    "A5": "pass",
+    "A6": "pass",
+    "A7": "pass",
+    "A8": "pass"
+  },
+  "stopped_at": null,
+  "masks_triggered": [
+    "root+triad-only loss (hidden extensions)"
+  ],
+  "carried_over": {
+    "A0": {
+      "status": "pass",
+      "receipt": "reports/aux-audit/aam/provenance.json",
+      "receipt_sha256_lf": "4d5f7590ec83a84c9b85575ab98c73fecf4deb5a2d0f1234df741b710ce77fd5"
+    },
+    "A1": {
+      "status": "pass",
+      "receipt": "reports/aux-audit/aam/provenance.json",
+      "receipt_sha256_lf": "4d5f7590ec83a84c9b85575ab98c73fecf4deb5a2d0f1234df741b710ce77fd5"
+    },
+    "A2": {
+      "status": "pass",
+      "receipt": "reports/aux-audit/aam/checks.json",
+      "receipt_sha256_lf": "f792be9635a64e7ce770e2d9034e1d4a2305a3d31b89b8489125e6cd36c2d546"
+    },
+    "A3": {
+      "status": "pass",
+      "receipt": "reports/aux-audit/aam/labels.json",
+      "receipt_sha256_lf": "c5740228545f8700db6cb11b82b5ff418eebef84f4b036953d3741cb03a56b7b"
+    },
+    "A4": {
+      "status": "mask",
+      "receipt": "reports/aux-audit/aam/content.json",
+      "receipt_sha256_lf": "611a11f44cd78a56b8f43ad9be706822bb04109ed4e956d2c14c2bc4b75a6f8e"
+    },
+    "A5": {
+      "status": "pass",
+      "receipt": "reports/aux-audit/aam/timing.json",
+      "receipt_sha256_lf": "fd9941d9935ec245db4323313815d544c5ec04359ed4ee75618ef000578eeeb0"
+    },
+    "A6": {
+      "status": "pass",
+      "receipt": "reports/aux-audit/aam/leakage.json",
+      "receipt_sha256_lf": "0d3e13759d5def9fa42945a81a1437e6eef2998cb5d269a3cb8417da05b9ad9c"
+    },
+    "A7": {
+      "status": "pass",
+      "receipt": "reports/aux-audit/aam/nnls_probe.json",
+      "receipt_sha256_lf": "617a6203f6416bcb70b279376f7e6cabbc1560dfbb6abb28b94f89120810f575"
+    }
+  },
+  "A8": {
+    "status": "pass",
+    "rule": "v1.2/v1.2.1 automated audio-pitch check (replaces listening)",
+    "receipt": "reports/aux-audit-v1.2.1/aam/pitch_check.json"
+  },
+  "files_excluded_from_later_training": [],
+  "segments_excluded_from_later_training": null,
+  "mechanical_decision": "ADMIT-WITH-MASK (candidate, after the result-verifier)"
+}

@@ -1,0 +1,3040 @@
+{
+  "protocol": "aux-audit-v1.2.1",
+  "seed": 20261223,
+  "K1": {
+    "aam": {
+      "files": 20,
+      "followed_share": 1.0,
+      "minimum": 0.9,
+      "valid": true,
+      "rows": [
+        {
+          "file": "0001",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "0080",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "0192",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "0620",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "0758",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "0989",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "1014",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "1050",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "1545",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "1711",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "1941",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "2269",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "2395",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "2462",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "2602",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "2720",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "2828",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "2841",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "2990",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "3000",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        }
+      ]
+    },
+    "jazznet": {
+      "files": 200,
+      "followed_share": 1.0,
+      "minimum": 0.9,
+      "valid": true,
+      "rows": [
+        {
+          "file": "A-1-ii-V-I-maj-23",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "A-1-iii-VI-ii-V-60",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "A-2-I-IV7-iii-VI7-172",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "A-3-I-i#-ii-V-67",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-3-I-i#-ii-V-8",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-4-I-IV7-iii-VI7-100",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "A-4-I-IV7-iii-VI7-74",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-4-ii#-V#-ii-V-148",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "A-4-iii-VI-ii-V-43",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-5-I-VI-ii-V-maj-172",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "A-5-i-vi-ii-V-min-177",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "A-5-ii-V-i-min-12",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "A-5-iii-VI-ii-V-21",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "A-5-iii-VI-ii-V-216",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Ab-1-I-IV7-iii-VI7-244",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Ab-1-I-IV7-iii-VI7-32",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Ab-1-I-IV7-iii-VI7-55",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Ab-1-I-VI-ii-V-maj-114",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Ab-1-i-vi-ii-V-min-1",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Ab-1-ii-V-i-min-8",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Ab-2-I-VI-ii-V-maj-100",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Ab-2-ii#-V#-ii-V-96",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Ab-2-ii-V-i-min-28",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Ab-2-iii-VI-ii-V-102",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Ab-3-I-IV7-iii-VI7-151",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Ab-3-I-VI-ii-V-maj-174",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Ab-3-ii#-V#-ii-V-123",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Ab-3-ii#-V#-ii-V-74",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Ab-4-I-i#-ii-V-145",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Ab-4-ii#-V#-ii-V-39",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Ab-5-ii#-V#-ii-V-20",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Ab-5-ii-V-I-maj-7",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "B-1-I-i#-ii-V-131",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "B-1-ii#-V#-ii-V-108",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "B-1-iii-VI-ii-V-81",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "B-3-I-VI-ii-V-maj-242",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "B-3-I-i#-ii-V-166",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "B-3-I-i#-ii-V-168",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "B-3-I-i#-ii-V-193",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "B-3-I-i#-ii-V-196",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "B-3-i-vi-ii-V-min-163",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "B-3-i-vi-ii-V-min-243",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "B-4-I-IV7-iii-VI7-143",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "B-4-I-IV7-iii-VI7-160",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "B-4-I-IV7-iii-VI7-201",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "B-4-I-VI-ii-V-maj-144",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "B-4-I-i#-ii-V-76",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "B-5-I-IV7-iii-VI7-150",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "B-6-ii#-V#-ii-V-58",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Bb-1-I-VI-ii-V-maj-145",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Bb-1-ii#-V#-ii-V-118",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Bb-1-ii#-V#-ii-V-211",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Bb-2-ii-triV-I-17",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Bb-4-ii#-V#-ii-V-151",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Bb-5-I-IV7-iii-VI7-119",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Bb-5-i-vi-ii-V-min-204",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Bb-6-ii#-V#-ii-V-183",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C#-1-I-IV7-iii-VI7-127",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "C#-1-I-VI-ii-V-maj-103",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "C#-1-ii#-V#-ii-V-254",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C#-1-ii-triV-I-5",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "C#-2-i-vi-ii-V-min-210",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "C#-2-ii#-V#-ii-V-105",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C#-3-I-IV7-iii-VI7-123",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "C#-3-I-VI-ii-V-maj-197",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "C#-3-I-VI-ii-V-maj-80",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "C#-3-I-i#-ii-V-190",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C#-3-ii#-V#-ii-V-147",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "C#-4-I-IV7-iii-VI7-132",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "C#-4-I-i#-ii-V-100",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "C#-6-iii-VI-ii-V-240",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "C-1-i-vi-ii-V-min-114",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "C-1-iii-VI-ii-V-32",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "C-2-I-IV7-iii-VI7-191",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "C-2-I-VI-ii-V-maj-45",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C-2-I-i#-ii-V-232",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "C-2-ii#-V#-ii-V-0",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "C-3-ii#-V#-ii-V-173",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "C-3-ii#-V#-ii-V-40",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C-4-I-IV7-iii-VI7-76",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "C-4-ii#-V#-ii-V-112",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "C-4-ii#-V#-ii-V-215",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "C-4-iii-VI-ii-V-253",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "C-5-iii-VI-ii-V-108",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "C-5-iii-VI-ii-V-192",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "C-5-iii-VI-ii-V-217",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "C-6-I-i#-ii-V-188",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "C-6-i-vi-ii-V-min-115",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "C-6-ii#-V#-ii-V-245",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "D-1-i-vi-ii-V-min-203",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "D-1-ii-triV-I-29",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "D-2-I-IV7-iii-VI7-4",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "D-2-i-vi-ii-V-min-134",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "D-2-i-vi-ii-V-min-2",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "D-3-I-i#-ii-V-76",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "D-3-ii-V-I-maj-58",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "D-3-iii-VI-ii-V-198",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "D-4-I-IV7-iii-VI7-246",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "D-4-I-VI-ii-V-maj-125",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "D-4-I-i#-ii-V-152",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "D-4-i-vi-ii-V-min-82",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "D-4-ii#-V#-ii-V-180",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "D-4-ii#-V#-ii-V-44",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "D-4-ii-V-I-maj-34",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "D-5-I-VI-ii-V-maj-78",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "D-5-ii#-V#-ii-V-207",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "D-5-ii-V-i-min-16",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "D-7-I-VI-ii-V-maj-17",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "D-7-I-i#-ii-V-49",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "E-1-ii#-V#-ii-V-235",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "E-2-I-IV7-iii-VI7-106",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "E-2-I-i#-ii-V-19",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "E-2-i-vi-ii-V-min-25",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "E-2-iii-VI-ii-V-144",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "E-3-I-i#-ii-V-39",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "E-3-iii-VI-ii-V-144",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "E-4-ii#-V#-ii-V-176",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "E-4-ii#-V#-ii-V-86",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "E-4-ii-V-I-maj-11",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "E-4-ii-triV-I-11",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "E-5-I-i#-ii-V-187",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "E-5-i-vi-ii-V-min-24",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "E-6-ii-triV-I-50",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "E-6-iii-VI-ii-V-131",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Eb-1-I-IV7-iii-VI7-0",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Eb-1-ii-triV-I-40",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Eb-1-iii-VI-ii-V-195",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Eb-2-I-VI-ii-V-maj-153",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Eb-2-i-vi-ii-V-min-10",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Eb-2-i-vi-ii-V-min-45",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Eb-2-ii#-V#-ii-V-88",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Eb-2-ii-V-i-min-7",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Eb-3-I-VI-ii-V-maj-157",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Eb-3-I-VI-ii-V-maj-57",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Eb-3-I-i#-ii-V-179",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Eb-3-ii#-V#-ii-V-208",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Eb-3-iii-VI-ii-V-193",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Eb-4-I-i#-ii-V-59",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Eb-4-ii#-V#-ii-V-250",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Eb-4-iii-VI-ii-V-67",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Eb-5-I-IV7-iii-VI7-175",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Eb-5-I-VI-ii-V-maj-38",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Eb-5-I-i#-ii-V-129",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Eb-5-ii-V-I-maj-38",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Eb-5-iii-VI-ii-V-149",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Eb-6-i-vi-ii-V-min-48",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "F#-1-iii-VI-ii-V-210",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "F#-2-I-IV7-iii-VI7-225",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "F#-2-ii#-V#-ii-V-246",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "F#-3-I-IV7-iii-VI7-49",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "F#-3-I-i#-ii-V-70",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "F#-3-i-vi-ii-V-min-27",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "F#-4-I-IV7-iii-VI7-14",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "F#-4-I-IV7-iii-VI7-214",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "F#-4-I-IV7-iii-VI7-53",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "F#-4-ii#-V#-ii-V-115",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "F#-4-ii#-V#-ii-V-51",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "F#-4-ii#-V#-ii-V-91",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "F#-4-ii-triV-I-34",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "F#-4-iii-VI-ii-V-58",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "F#-5-I-VI-ii-V-maj-113",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "F#-6-I-IV7-iii-VI7-155",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "F#-6-I-i#-ii-V-60",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "F-1-I-i#-ii-V-42",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "F-2-I-IV7-iii-VI7-116",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "F-2-I-IV7-iii-VI7-98",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "F-2-I-VI-ii-V-maj-14",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "F-2-i-vi-ii-V-min-207",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "F-2-iii-VI-ii-V-62",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "F-3-I-IV7-iii-VI7-31",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "F-3-I-IV7-iii-VI7-94",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "F-3-i-vi-ii-V-min-10",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "F-3-iii-VI-ii-V-173",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "F-3-iii-VI-ii-V-85",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "F-4-ii#-V#-ii-V-188",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "F-4-ii#-V#-ii-V-197",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "F-5-I-i#-ii-V-145",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "F-5-I-i#-ii-V-204",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "F-5-ii-V-I-maj-33",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "F-5-ii-triV-I-4",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "F-6-ii#-V#-ii-V-183",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "G-1-I-IV7-iii-VI7-180",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "G-1-I-i#-ii-V-174",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "G-1-I-i#-ii-V-77",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "G-1-ii#-V#-ii-V-194",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "G-2-i-vi-ii-V-min-7",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "G-3-I-IV7-iii-VI7-7",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "G-3-ii-V-i-min-20",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "G-3-iii-VI-ii-V-122",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "G-4-I-VI-ii-V-maj-1",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "G-4-I-VI-ii-V-maj-238",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "G-4-I-VI-ii-V-maj-70",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "G-4-ii#-V#-ii-V-140",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "G-4-ii-V-I-maj-43",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "G-5-I-VI-ii-V-maj-6",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "G-5-I-i#-ii-V-99",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "G-5-i-vi-ii-V-min-75",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "G-5-ii#-V#-ii-V-89",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "G-6-I-VI-ii-V-maj-135",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "G-6-ii#-V#-ii-V-121",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        }
+      ]
+    },
+    "jazznet-chord-clips": {
+      "files": 200,
+      "followed_share": 0.99,
+      "minimum": 0.9,
+      "valid": "report only",
+      "rows": [
+        {
+          "file": "A-1-min7-chord-1",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "A-1-seventh-chord-2",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "A-1-sixth-chord-0",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "A-2-sixth-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-3-dim-chord-0",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-3-dim7-chord-2",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 0,
+          "followed": true
+        },
+        {
+          "file": "A-3-min7-chord-3",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-3-sixth-chord-1",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "A-3-sus2-chord-0",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-3-sus4-chord-2",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "A-4-maj7-chord-1",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "A-4-min7b5-chord-0",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "A-4-min7b5-chord-2",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "A-4-seventh-chord-1",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "A-5-dim-chord-2",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "A-5-dim7-chord-2",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "A-5-dim7-chord-3",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 0,
+          "followed": true
+        },
+        {
+          "file": "A-5-maj-chord-1",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "A-5-min-chord-1",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "A-5-min7-chord-2",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "A-5-seventh-chord-0",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-5-sus2-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "A-6-maj-chord-0",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "A-6-min-chord-2",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "A-6-min7-chord-2",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "A-6-min7b5-chord-1",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "A-6-sus2-chord-2",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Ab-1-aug-chord-1",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Ab-1-maj-chord-1",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Ab-1-sixth-chord-3",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Ab-2-aug-chord-0",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Ab-2-sus2-chord-1",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Ab-3-dim-chord-2",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Ab-3-seventh-chord-3",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Ab-3-sixth-chord-1",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Ab-4-aug-chord-0",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Ab-5-maj7-chord-3",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Ab-5-min-chord-0",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Ab-5-min7-chord-1",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Ab-5-min7b5-chord-0",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Ab-5-sixth-chord-1",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Ab-5-sixth-chord-3",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Ab-6-aug-chord-1",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Ab-6-dim-chord-2",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Ab-6-dim7-chord-0",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 0,
+          "followed": true
+        },
+        {
+          "file": "Ab-6-dim7-chord-1",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Ab-6-dim7-chord-3",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 0,
+          "followed": true
+        },
+        {
+          "file": "Ab-7-dim-chord-0",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "B-2-maj-chord-0",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "B-2-min-chord-0",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "B-2-min-chord-1",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "B-2-min-chord-2",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "B-3-seventh-chord-1",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "B-5-min7b5-chord-1",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "B-6-dim-chord-2",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "B-6-sus2-chord-0",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "B-6-sus4-chord-1",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Bb-1-maj-chord-1",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Bb-1-min-chord-0",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Bb-1-seventh-chord-2",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Bb-1-sus4-chord-1",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Bb-2-dim-chord-1",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Bb-2-dim7-chord-2",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 0,
+          "followed": true
+        },
+        {
+          "file": "Bb-2-min7b5-chord-2",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Bb-2-seventh-chord-2",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Bb-2-sixth-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Bb-2-sixth-chord-3",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Bb-2-sus2-chord-1",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Bb-3-dim-chord-2",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Bb-3-dim7-chord-3",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "Bb-3-maj7-chord-2",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Bb-3-sus4-chord-2",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Bb-5-seventh-chord-0",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "Bb-5-sus4-chord-0",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Bb-6-seventh-chord-1",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Bb-6-sus2-chord-1",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": false
+        },
+        {
+          "file": "Bb-6-sus4-chord-0",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "C#-1-dim7-chord-2",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "C#-1-min7-chord-2",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C#-2-min-chord-1",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "C#-2-min7-chord-2",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "C#-3-min-chord-0",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "C#-3-min7b5-chord-3",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "C#-4-maj7-chord-2",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "C#-4-maj7-chord-3",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "C#-4-min-chord-2",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "C#-4-seventh-chord-3",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "C#-4-sus4-chord-1",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "C#-5-min-chord-2",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C#-5-min7b5-chord-1",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C#-6-min-chord-2",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "C#-6-min7-chord-1",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "C#-6-seventh-chord-0",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "C-1-min7-chord-1",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "C-1-min7b5-chord-2",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "C-1-seventh-chord-2",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "C-2-min-chord-1",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "C-2-min7-chord-0",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C-2-sus4-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "C-3-dim-chord-1",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "C-3-min-chord-0",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "C-3-min7-chord-2",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "C-3-min7b5-chord-0",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "C-3-min7b5-chord-2",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "C-4-min7b5-chord-3",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "C-5-maj7-chord-3",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "C-5-min-chord-0",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "C-6-maj-chord-2",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "C-6-maj7-chord-3",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "C-6-min-chord-1",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "C-6-seventh-chord-0",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "C-6-sus4-chord-2",
+          "applied": 5,
+          "best_shift_before": 7,
+          "best_shift_after": 0,
+          "followed": true
+        },
+        {
+          "file": "C-7-maj-chord-0",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "C-7-min7-chord-0",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "C-7-sus4-chord-0",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "D-1-seventh-chord-3",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "D-2-sus4-chord-1",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "D-3-dim-chord-0",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "D-3-maj-chord-0",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "D-3-min7b5-chord-3",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "D-4-dim-chord-1",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "D-4-maj7-chord-0",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "D-4-min7-chord-1",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "D-4-seventh-chord-3",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "D-4-sus4-chord-1",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "D-6-maj7-chord-3",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "D-6-min-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "D-6-min7-chord-3",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "D-6-min7b5-chord-1",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "D-6-seventh-chord-1",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "D-6-sus4-chord-0",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "D-7-maj-chord-1",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "D-7-min-chord-1",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "E-1-min-chord-0",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "E-2-maj-chord-0",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "E-2-min7-chord-2",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "E-2-min7b5-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "E-2-seventh-chord-3",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "E-3-dim-chord-2",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "E-3-maj7-chord-1",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "E-3-maj7-chord-2",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "E-3-min7b5-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "E-3-min7b5-chord-3",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "E-3-seventh-chord-3",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "E-4-dim-chord-0",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "E-4-min7-chord-2",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "E-5-maj7-chord-3",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "E-6-min7-chord-0",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "E-6-seventh-chord-3",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "Eb-1-min-chord-1",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Eb-1-min7-chord-3",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "Eb-2-maj-chord-1",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Eb-2-seventh-chord-0",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "Eb-3-dim-chord-1",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Eb-3-min7-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "Eb-4-dim-chord-0",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Eb-4-maj7-chord-3",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Eb-4-min7-chord-0",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Eb-4-min7-chord-1",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "Eb-4-min7b5-chord-2",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Eb-5-min-chord-0",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "Eb-5-min-chord-2",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "Eb-6-min7-chord-0",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "Eb-6-min7b5-chord-1",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": false
+        },
+        {
+          "file": "Eb-6-min7b5-chord-3",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "Eb-7-seventh-chord-0",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "F#-1-maj-chord-0",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "F#-1-maj-chord-2",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "F#-2-dim-chord-0",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "F#-2-seventh-chord-3",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "F#-3-dim-chord-0",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "F#-3-dim-chord-1",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "F#-3-maj7-chord-0",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "F#-4-maj7-chord-1",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "F#-4-maj7-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "F#-4-min-chord-0",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "F#-5-min7b5-chord-0",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "F#-6-dim-chord-1",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "F#-6-maj-chord-1",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "F#-6-maj-chord-2",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "F#-6-maj7-chord-1",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "F#-6-maj7-chord-3",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "F#-6-min7b5-chord-3",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "F-1-maj7-chord-2",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "F-2-maj-chord-1",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "F-2-maj7-chord-0",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "F-3-dim-chord-1",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "F-4-dim-chord-1",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "F-4-maj7-chord-1",
+          "applied": -1,
+          "best_shift_before": 0,
+          "best_shift_after": 11,
+          "followed": true
+        },
+        {
+          "file": "F-6-maj7-chord-3",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "F-6-min7b5-chord-2",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "G-2-dim-chord-2",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "G-2-maj-chord-1",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "G-3-seventh-chord-0",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "G-4-min7b5-chord-2",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "G-5-maj7-chord-1",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "G-5-maj7-chord-2",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "G-5-seventh-chord-2",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "G-6-dim-chord-0",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "G-6-maj7-chord-1",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        }
+      ]
+    }
+  },
+  "K3": {
+    "P1": {
+      "segments": 947,
+      "wins": 918,
+      "win_share": 0.9693769799366421,
+      "minimum": 0.8,
+      "holds": true
+    },
+    "P2": {
+      "files": 112,
+      "flagged": 0,
+      "flagged_share": 0.0,
+      "maximum": 0.02,
+      "holds": true,
+      "flagged_files": []
+    },
+    "valid": true
+  },
+  "K2": {
+    "aam": {
+      "p1_on_wrong_labels": {
+        "segments": 1368,
+        "wins": 59,
+        "win_share": 0.04312865497076023,
+        "minimum": 0.8,
+        "holds": false
+      },
+      "valid": true
+    },
+    "jazznet": {
+      "p1_on_wrong_labels": {
+        "segments": 15872,
+        "wins": 998,
+        "win_share": 0.06287802419354839,
+        "minimum": 0.8,
+        "holds": false
+      },
+      "valid": true
+    }
+  },
+  "provenance": {
+    "commit": "768080efb34ce3e8140ce57719db5bdda3199fa6",
+    "tag": "exp/aux-audit-v1.2.1",
+    "started_at_utc": "2026-12-23T08:29:50+00:00",
+    "wall_seconds": 809.9,
+    "cap_minutes": 60,
+    "within_cap": true,
+    "workers": 6,
+    "threads_per_worker": 1,
+    "audio_tasks": 8443,
+    "segment_counts": {
+      "jazznet": 18571,
+      "jazznet_chord_clips": 3570,
+      "jazznet_progression_chords": 15001,
+      "aam": 1368,
+      "aam_songs": 20,
+      "guitarset_recordings": 120
+    },
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    }
+  }
+}
