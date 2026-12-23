@@ -218,7 +218,8 @@ class MergeTests(unittest.TestCase):
         return path
 
     def test_merge_writes_a7_and_a8(self):
-        result = amend.merge(self.cfg, self.results(), commit_of_tag=lambda: "abc")
+        path = self.results()
+        result = amend.merge(self.cfg, path, commit_of_tag=lambda: "abc")
         self.assertEqual(
             result["decisions"],
             dict(
@@ -233,7 +234,7 @@ class MergeTests(unittest.TestCase):
         record = json.loads((self.root / "jazznet/nnls_probe.json").read_text(encoding="utf-8"))
         self.assertEqual(record["status"], "pass")
         # Re-merging the same ZIP is idempotent.
-        amend.merge(self.cfg, self.results(), commit_of_tag=lambda: "abc")
+        amend.merge(self.cfg, path, commit_of_tag=lambda: "abc")
 
     def test_merge_refusals(self):
         with self.assertRaises(ValueError):

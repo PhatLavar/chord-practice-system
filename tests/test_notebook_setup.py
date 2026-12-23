@@ -14,12 +14,14 @@ LEGACY = "legacy/pre-refactor-2026-12-11"
 S2A = "exp/s2a-pseudo-labels-v1"
 AUX = "exp/aux-audit-v1"
 AUX11 = "exp/aux-audit-v1.1"
+AUX2 = "exp/aux-audit-v2"
 # Experiment tags are cut by the main session on the commit that pins their notebook.
-PENDING_TAGS = {S2A, AUX, AUX11}
+PENDING_TAGS = {S2A, AUX, AUX11, AUX2}
 EXPECTED_REVISIONS = {
     "notebooks/student/s02a_pseudo_labels.ipynb": S2A,
     "notebooks/auxaudit/a01_aux_nnls_probe.ipynb": AUX,
     "notebooks/auxaudit/a02_aux_nnls_probe_v1_1.ipynb": AUX11,
+    "notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb": AUX2,
 }
 
 # tests/ has no __init__.py, so a regular `tests` package elsewhere on sys.path (as on
@@ -177,7 +179,7 @@ class NotebookPinning(unittest.TestCase):
         cls.notebooks = sorted((ROOT / "notebooks").rglob("*.ipynb"))
 
     def test_every_notebook_defines_the_expected_revision(self):
-        self.assertEqual(len(self.notebooks), 42)
+        self.assertEqual(len(self.notebooks), 43)
         for notebook in self.notebooks:
             relative = notebook.relative_to(ROOT).as_posix()
             with self.subTest(notebook=relative):
@@ -203,7 +205,7 @@ class NotebookPinning(unittest.TestCase):
 
     def test_pinned_tags_exist_locally(self):
         tags = {self.verify.notebook_references(n)[0][0] for n in self.notebooks}
-        self.assertEqual(tags, {LEGACY, S2A, AUX, AUX11})
+        self.assertEqual(tags, {LEGACY, S2A, AUX, AUX11, AUX2})
         for tag in sorted(tags):
             with self.subTest(tag=tag):
                 if tag in PENDING_TAGS and not tag_exists(tag):

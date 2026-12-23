@@ -1,0 +1,230 @@
+{
+  "protocol": "aux-audit-v2",
+  "kind": "Admission audit of SECD strict and isolated-guitar-chords (A0-A8). No training, download or doc change is authorized by this config.",
+  "tag": "exp/aux-audit-v2",
+  "locked": {
+    "date": "2026-12-23",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer.md",
+        "sha256": "6383ee3a3d12139be28834a10538f2aa8c148693575dd5bb4384c9dc7ab7c1b1"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.1.md",
+        "sha256": "8c71538ef8221a0fbaa4a1b21d36d256a04988f26e3ded127199da03cf70cd6e"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.md",
+        "sha256": "b2ce59ee4a4a6b704a6680234fc7c6e310840cc383e79398d1549d2c375792df"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.1.md",
+        "sha256": "5b495405b5038fcd5977c0c9bb5c3727344a97ae4173fb6e40ae3447fe4a9601"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v2.md",
+        "sha256": "47801ebcc1cf9239890b7675f9bfd98191ec8867352d11b3ec98412dd1d6c8bf"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v2.1.md",
+        "sha256": "eac42310638774291be3c737ba34e16ba9e513ebbc77dbe6725b89059674bc01"
+      }
+    ],
+    "decisions": "D1-D10 accepted as recommended; no step may need PhatLavar to listen or check by hand.",
+    "amendment": "v2.1: S2 no longer masks the first half of slow strums."
+  },
+  "base_configs": {
+    "v1": {
+      "path": "configs/auxaudit/aux-audit-v1.json",
+      "sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f"
+    },
+    "v1.1": {
+      "path": "configs/auxaudit/aux-audit-v1.1.json",
+      "sha256_lf": "cd413e819d6a4e8145741f77d43ced7c88c3b20d37fb3cbbbec41d9e1e9b658e"
+    },
+    "v1.2": {
+      "path": "configs/auxaudit/aux-audit-v1.2.json",
+      "sha256_lf": "529c402a26482a8220ae70484769deed870c1d5990f91c351c011172bc2a1c6d"
+    },
+    "v1.2.1": {
+      "path": "configs/auxaudit/aux-audit-v1.2.1.json",
+      "sha256_lf": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+    }
+  },
+  "layout": {
+    "reports_root": "reports/aux-audit-v2",
+    "data_root": "data/raw/aux",
+    "download": "data/raw/aux/{dataset}/download",
+    "unpacked": "data/raw/aux/{dataset}/unpacked/{archive_stem}",
+    "unpack_records": "data/raw/aux/{dataset}/unpack-records",
+    "kaggle_input": "runs/exports/aux-audit-v2-nnls-probe.zip",
+    "kaggle_results": "aux-audit-v2-nnls-probe-results.zip"
+  },
+  "seed": 20261224,
+  "datasets": {
+    "secd": {
+      "source_version": "22728050",
+      "licence_patterns": [
+        "Creative Commons Attribution 4\\.0",
+        "CC BY 4\\.0"
+      ],
+      "archives": [
+        "triads_strict.zip",
+        "7th_chords_strict.zip",
+        "triads_strict_metadata.zip",
+        "7th_chords_strict_metadata.zip"
+      ],
+      "expected_counts": {
+        "7": 2166,
+        "aug": 1380,
+        "dim": 1063,
+        "hdim7": 2162,
+        "maj": 1073,
+        "maj7": 2172,
+        "min": 1070,
+        "min7": 2180
+      }
+    },
+    "isolated-guitar-chords": {
+      "source_version": "873968c2499d528e57e9909001d4329917f3d677",
+      "licence_patterns": [
+        "^license:\\s*cc-by-4\\.0\\s*$"
+      ],
+      "archives": [],
+      "expected_counts": {
+        "chord_clips": 744,
+        "garage_band": 30,
+        "noise": 6
+      }
+    }
+  },
+  "licence_restrictions": [
+    "non-?commercial",
+    "no ?derivatives",
+    "by-nc",
+    "by-nd",
+    "(not|no|never|prohibit\\w*)\\W+(?:\\w+\\W+){0,6}(training|machine learning)"
+  ],
+  "rules": {
+    "L4_L5": "X whole; Noise is never N",
+    "S3_min_span_seconds": 0.372,
+    "S5_max_cents": 33,
+    "silence_db": -40.0,
+    "midi_range": [
+      21,
+      116
+    ],
+    "S2": "isolated: from the first detected onset, frames at or above -40 dB re clip maximum (v2.1, no slow-strum mask)"
+  },
+  "thresholds": {
+    "note": "A2, A3 and A4 use the v1 thresholds read through base_configs",
+    "A4_max_L3_disagreement_fraction": 0.02,
+    "A5_min_hours_after_masks": 0.5
+  },
+  "measurement": {
+    "note": "v1.2.1 feature, unchanged; compared with the code by tests/test_aux_audit_v2.py",
+    "edge_seconds": 0.05,
+    "hop": 512,
+    "silence_db": -40.0,
+    "fmin_hz": 27.5,
+    "n_octaves": 8,
+    "bins_per_octave": 36,
+    "tuning": 0.0,
+    "norm": null,
+    "tie": 1e-09,
+    "midi_range": [
+      21,
+      116
+    ]
+  },
+  "gates": {
+    "P1_min_win_share": 0.8,
+    "P2_max_flagged_share": 0.02,
+    "P2_note": "K3 only; one chord per clip in both v2 datasets",
+    "P3_max_flagged_groups": 0,
+    "P4_min_win_share_each_half": 0.8
+  },
+  "controls": {
+    "K1_files": 200,
+    "K1_note_range": [
+      26,
+      110
+    ],
+    "K1_min_followed_share": 0.9,
+    "K2": "valid when the wrongly paired dataset fails P1",
+    "K3": "valid when GuitarSet train comp passes P1, P2 and P4",
+    "K4_files": 200,
+    "K4_cents": [
+      -30,
+      -20,
+      -10,
+      10,
+      20,
+      30
+    ],
+    "K4_tolerance_cents": 10,
+    "K4_min_moved_share": 0.9
+  },
+  "guitarset": {
+    "split": "splits/guitarset-player-v1.csv",
+    "split_pin": {
+      "path": "splits/guitarset-player-v1.csv",
+      "sha256_lf": "05766ef46700310d94e77539b947ef5c024ab4a90d20853d69afe6a8cb7dcd36"
+    },
+    "players": [
+      "00",
+      "01",
+      "02",
+      "03"
+    ],
+    "annotations": "data/raw/guitarset/annotation.zip",
+    "audio": "data/raw/guitarset/audio_mono-mic.zip",
+    "layer": "performed (sheet-informed) chord layer; encodable segments"
+  },
+  "a7": {
+    "clips_per_dataset": 10,
+    "frame_tolerance": 1,
+    "gate": "rollon 0: extraction fails on any probe",
+    "report_only": "rollon 1 (F recipe) on the same clips"
+  },
+  "workers": {
+    "secd": 4,
+    "isolated-guitar-chords": 1,
+    "k3": 1,
+    "note": "stages that may run at the same time add up to 6"
+  },
+  "cap_minutes": 30,
+  "implementer_readings": [
+    "S3 measures the kept seconds of a span (frames at or above -40 dB inside it); timing.json also counts the clips for which the start-to-end length or the longest unbroken run would have decided differently.",
+    "P4 halves are split at the midpoint between the first kept frame start and the last kept frame end, and each half gets the unchanged 50 ms edge trim of the v1.2.1 feature.",
+    "S1: a frame must end at or before the smallest audible_duration, counted from the clip start.",
+    "K4 differences are taken on the 100-cent circle, because the estimate is only defined modulo 100 cents (-50 to +49); the plain-difference share is reported, not gated.",
+    "K1 and K4 draw 200 clips each with default_rng(20261224) from the scored clips (duplicates counted once), K1 only from clips whose notes lie in MIDI 26-110 (v1.2.1 R5). Isolated clips have no note list and count as inside (S6). Fewer than 200 clips stops the run.",
+    "K2, K3 and P3 are the v1.2.1 functions. K3 P2 uses the v1.2 rule (at least 1 scored segment).",
+    "A3 uses whole clips after L2-L5 with a 1 h floor; A5 uses kept seconds after S1-S6 with a 0.5 h floor.",
+    "A4 for SECD is measured over all paired clips, before L3 removes any. A wrong inversion word is reported, not gated: L3 names pitches, file-name codes, root and quality only.",
+    "Hours are credited to one rule each, in the order L3, L2 (SECD), L4, L5 (isolated), S6, outside the span, S3, S5.",
+    "A clip sample rate above or below 44.1 kHz keeps its native hop of 512 samples, as in v1.2.1.",
+    "A P3 group that is empty makes A8 inconclusive whatever the other gates say (v1.2.1).",
+    "While A7 is pending the decision reads pending, also when A8 has failed. A hard failure in A0-A6 reads REJECT at once.",
+    "A7 draws the clips with the v2 seed from clips whose rule column in clips.csv is empty; whole clips are probed, not spans.",
+    "The A7 input is packaged after the tag, so its manifest hash is pasted into the notebook on main; code still comes from the tag."
+  ],
+  "report_only": {
+    "card_slow_numbers": {
+      "Train": [
+        5,
+        6,
+        14,
+        15,
+        23,
+        24
+      ],
+      "Test": [
+        4
+      ]
+    },
+    "note": "v2.1: win share of each half for these numbers against all others; feeds no gate"
+  }
+}

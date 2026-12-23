@@ -1,0 +1,112 @@
+{
+  "protocol": "aux-audit-v2",
+  "base_commit": "cb15919",
+  "status": "implemented with amendment v2.1; real audit not run; no open point left",
+  "protocol_note_sha256": "47801ebcc1cf9239890b7675f9bfd98191ec8867352d11b3ec98412dd1d6c8bf",
+  "tests": [
+    {
+      "command": "PYTHONPATH=\"src;tests\" .venv/Scripts/python -m unittest test_aux_audit_v2",
+      "ran": 38,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "full suite, 35 modules in 5 parallel parts, final tree",
+      "ran_by_part": [
+        58,
+        46,
+        153,
+        56,
+        59
+      ],
+      "ran": 372,
+      "skipped": 2,
+      "failed": 0,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "test_aux_audit_v11 test_merge_writes_a7_and_a8 failed once by chance before this run (it built one ZIP twice across a 2-second timestamp); it now builds the ZIP once"
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "exit_code": 0
+    }
+  ],
+  "smoke": {
+    "command": ".venv/Scripts/python -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v2.json --stage v2-smoke",
+    "note": "times and shapes only; run before v2.1, not repeated: smoke spans never used the slow-strum mask",
+    "vector_shape": [
+      12
+    ],
+    "before_filter_reuse": {
+      "note": "overstated: included compile time and reopening the ZIPs",
+      "extrapolated_pitch_minutes": {
+        "secd": 41.7,
+        "isolated": 13.6,
+        "k3": 24.7
+      }
+    },
+    "final": {
+      "wall_seconds": 34.6,
+      "clips": {
+        "secd": 120,
+        "isolated": 107,
+        "k3_recordings": 12
+      },
+      "extrapolated_pitch_minutes": {
+        "secd": 3.5,
+        "isolated": 4.7,
+        "k3": 2.7
+      },
+      "extrapolated_A2_A5_minutes": {
+        "secd": 1.4,
+        "isolated": 1.5
+      }
+    },
+    "cap_minutes": 30
+  },
+  "metadata_checks": {
+    "secd": {
+      "rows": 13266,
+      "audio_paired_by_name": 13266,
+      "L3": 0,
+      "L2": 2036,
+      "kept_before_spans": 11230,
+      "wrong_inversion_words": 0
+    },
+    "isolated": {
+      "chord_clips": 744,
+      "garage_band": 30,
+      "noise": 6,
+      "file_name_conflicts": 0
+    },
+    "licence_check_passes": true
+  },
+  "reference_hashing": {
+    "guitarset": 360,
+    "swd": 73,
+    "seconds": 20
+  },
+  "sha256_lf": {
+    "configs/auxaudit/aux-audit-v2.json": "5ead9ea248cffca899818cab74cadfaec1ada37b5c33cf13a56bbfd3836c5ac6",
+    "notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb": "34c9737cfcb0626a1f26befb5e4622ef08d11baa1310ee932094d6d3440669e8",
+    "src/acr/data/auxaudit/filter_memo.py": "1818a2e0634eae450f1ba3242ed8118e1728840470d2e68e82e80cb8f24947cc",
+    "src/acr/data/auxaudit/isolated.py": "ca387eb841cb9ce242cb457739da754e86446862e775cae8fc3c3c95e53df986",
+    "src/acr/data/auxaudit/secd.py": "7aa5857263de5d65b4c7a0003724ae9330356ded2f41ccb5ad0f4cda11db4e67",
+    "src/acr/data/auxaudit/spans.py": "667674725921a6e76434cc222f372ae6ff5c8d2fc5171e46e8a501af653d4ce7",
+    "src/acr/experiments/auxaudit/v2_audit.py": "aea713b6e06685a11737cc05a374fa8f844cb02992f2c7f85b3973a1f169e394",
+    "src/acr/experiments/auxaudit/v2_decide.py": "f85fb07cf8edd46d2fffc35eac52374189a58419e51a2291d47887f88989a732",
+    "src/acr/experiments/auxaudit/v2_pitch.py": "d4b21ca4feaf585dff684d2995fa2cf07e3760cb13418e4392eb986d1e2fee40",
+    "tests/test_aux_audit_v2.py": "7a72cf7ef991cff82555779a7b54887d4e152d032b28cefce10536b5b8e7f090",
+    "src/acr/data/auxaudit/archive.py": "b28be8964d680bfe7aa4b74e127759cdf70bebc5d29718ab3329a5560d618055",
+    "src/acr/experiments/auxaudit/common.py": "547cfaa2e47be1d6011164f4301ef1cc5a54c58a8ac077dbf7a71e6bb4aa541d",
+    "src/acr/experiments/auxaudit/run.py": "31cef6010492f9c00b99d12c4bce6abc829f3d70fc2c94fb1992a449045938f6",
+    "tests/test_aux_audit_v11.py": "6fac66e54a93d01cfac79e8e68dff909273b1691afbf34e2e5a326e841d7fd08",
+    "tests/test_notebook_setup.py": "ee85acdcefee245c0e72084a21b3a8262d53b7b13657fc86f8d31d8b932867bd"
+  },
+  "amendment_note_sha256": "eac42310638774291be3c737ba34e16ba9e513ebbc77dbe6725b89059674bc01"
+}

@@ -20,6 +20,17 @@ v1.2.2 (AAM A4 rerun without the Demo mixdowns), with
 --config configs/auxaudit/aux-audit-v1.2.2.json:
     --stage aam-content   (needs the exp/aux-audit-v1.2.2 tag)
 
+v2 (SECD strict and isolated-guitar-chords), with --config configs/auxaudit/aux-audit-v2.json;
+all but v2-smoke need the exp/aux-audit-v2 tag. Stages on one line may run at the same time:
+    --stage v2-smoke      (times and shapes only)
+    --stage v2-audit --dataset secd | --stage v2-audit --dataset isolated-guitar-chords
+        | --stage v2-k3
+    --stage v2-leakage    (A6 of both datasets)
+    --stage v2-pitch --dataset secd | --stage v2-pitch --dataset isolated-guitar-chords
+        | --stage v2-package
+    --stage v2-decide     (reads pending until A7 is imported)
+    --stage v2-import --results <aux-audit-v2-nnls-probe-results.zip>
+
 Readers run with `python -I`, from the repository root, never inside a data directory.
 """
 
@@ -283,6 +294,33 @@ def amended(parser, args, cfg):
         print(json.dumps(amend.merge(cfg, args.results), indent=2))
 
 
+V2_STAGES = tuple(
+    "v2-" + name
+    for name in ("smoke", "audit", "leakage", "pitch", "k3", "package", "decide", "import")
+)
+
+
+def audit_v2(parser, args, cfg):
+    from acr.experiments.auxaudit import v2_audit, v2_decide, v2_pitch
+
+    if args.stage in ("v2-audit", "v2-pitch"):
+        if args.dataset not in v2_audit.DATASETS:
+            parser.error("--dataset must be one of " + ", ".join(v2_audit.DATASETS))
+        stage = v2_audit.audit if args.stage == "v2-audit" else v2_pitch.pitch_stage
+        return stage(cfg, args.dataset)
+    if args.stage == "v2-import":
+        if args.results is None:
+            parser.error("--results is required")
+        return v2_decide.import_results(cfg, args.results)
+    return {
+        "v2-smoke": v2_pitch.smoke,
+        "v2-leakage": v2_audit.leakage,
+        "v2-k3": v2_pitch.k3_stage,
+        "v2-package": v2_decide.package,
+        "v2-decide": v2_decide.decide_stage,
+    }[args.stage](cfg)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("configs/auxaudit/aux-audit-v1.json"))
@@ -297,10 +335,14 @@ def main():
             "pitch-smoke",
             "pitch",
             "aam-content",
+            *V2_STAGES,
         ),
         required=True,
     )
-    parser.add_argument("--dataset", choices=("aam", "jazznet", "guitar-techs"))
+    parser.add_argument(
+        "--dataset",
+        choices=("aam", "jazznet", "guitar-techs", "secd", "isolated-guitar-chords"),
+    )
     parser.add_argument("--output", type=Path)
     parser.add_argument("--results", type=Path)
     args = parser.parse_args()
@@ -313,6 +355,11 @@ def main():
         parser.error(
             "aam-content goes with configs/auxaudit/aux-audit-v1.2.2.json and only with it"
         )
+    if (cfg["protocol"] == "aux-audit-v2") != args.stage.startswith("v2-"):
+        parser.error("v2 stages go with configs/auxaudit/aux-audit-v2.json and only with it")
+    if args.stage.startswith("v2-"):
+        print(json.dumps(audit_v2(parser, args, cfg), indent=2))
+        return
     if args.stage == "aam-content":
         from acr.experiments.auxaudit import aam_content
 

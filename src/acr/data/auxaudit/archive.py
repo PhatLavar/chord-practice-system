@@ -75,8 +75,11 @@ def integrity(path):
     return dict(kind="tar", ok=True, first_bad_member=None)
 
 
-def safe_unpack(path, destination):
-    """Unpack into a new empty directory; refuse the whole archive on any unsafe member."""
+def safe_unpack(path, destination, skip=lambda name: False):
+    """Unpack into a new empty directory; refuse the whole archive on any unsafe member.
+
+    Every member is checked; files for which `skip(name)` is true are then left out.
+    """
     path, destination = Path(path), Path(destination)
     listing = members(path)
     refused = [(n, unsafe_reason(n, k)) for n, k, _ in listing if unsafe_reason(n, k)]
@@ -91,7 +94,7 @@ def safe_unpack(path, destination):
     if zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as archive:
             for info in archive.infolist():
-                if info.is_dir():
+                if info.is_dir() or skip(info.filename):
                     continue
                 target = _target(root, info.filename)
                 target.write_bytes(archive.read(info))
@@ -99,7 +102,7 @@ def safe_unpack(path, destination):
     else:
         with tarfile.open(path) as archive:
             for info in archive:
-                if not info.isfile():
+                if not info.isfile() or skip(info.name):
                     continue
                 target = _target(root, info.name)
                 with archive.extractfile(info) as source, target.open("xb") as stream:
