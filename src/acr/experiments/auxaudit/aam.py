@@ -23,6 +23,40 @@ from acr.vocabulary import encode
 RESOLUTION = 0.01
 
 
+def a4_rows(segments, notes, fraction):
+    """A4 rows of one song: (gating, melody included, any-overlap diagnostic)."""
+    gating, with_melody, diagnostic = [], [], []
+    end = max([s[3] for s in segments] + [n[1] for n in notes])
+    accompaniment = coverage_grid(notes, end, RESOLUTION, lambda n: n[4] in ("drums", "melody"))
+    everything = coverage_grid(notes, end, RESOLUTION, lambda n: n[4] == "drums")
+    for raw, harte, start, stop in segments:
+        if encode(harte) <= 0:
+            continue
+        label = chord_set(harte)
+        for grid, store in ((accompaniment, gating), (everything, with_melody)):
+            sounding = grid_classes(grid, start, stop, fraction, RESOLUTION)
+            store.append(
+                (
+                    harte,
+                    stop - start,
+                    content_class(label, sounding),
+                    hidden_extension(harte, sounding),
+                )
+            )
+        anywhere = grid_classes(accompaniment, start, stop, 0, RESOLUTION)
+        diagnostic.append((harte, stop - start, content_class(label, anywhere), False))
+    return gating, with_melody, diagnostic
+
+
+def a4_status(summary, thresholds):
+    """v1 A4 rule on the gating summary: (status, mask)."""
+    if summary["exact_plus_superset_fraction"] < thresholds["A4_min_exact_plus_superset"]:
+        return "fail", None
+    if summary["hidden_extension_rate"] >= thresholds["A4_hidden_extension_mask_rate"]:
+        return "mask", "root+triad-only loss (hidden extensions)"
+    return "pass", None
+
+
 class AAM:
     def __init__(self, cfg):
         self.cfg = cfg
@@ -158,36 +192,14 @@ class AAM:
         gating, with_melody, diagnostic = [], [], []
         per_song = []
         for sid, segments in sorted(self.segments.items()):
-            notes = self.notes(sid)
-            end = max([s[3] for s in segments] + [n[1] for n in notes])
-            accompaniment = coverage_grid(
-                notes, end, RESOLUTION, lambda n: n[4] in ("drums", "melody")
-            )
-            everything = coverage_grid(notes, end, RESOLUTION, lambda n: n[4] == "drums")
-            for raw, harte, start, stop in segments:
-                if encode(harte) <= 0:
-                    continue
-                label = chord_set(harte)
-                for grid, store in ((accompaniment, gating), (everything, with_melody)):
-                    sounding = grid_classes(grid, start, stop, fraction, RESOLUTION)
-                    store.append(
-                        (
-                            harte,
-                            stop - start,
-                            content_class(label, sounding),
-                            hidden_extension(harte, sounding),
-                        )
-                    )
-                anywhere = grid_classes(accompaniment, start, stop, 0, RESOLUTION)
-                diagnostic.append((harte, stop - start, content_class(label, anywhere), False))
+            # v1 as it ran: `<id>_Demo.mid` mixdowns count as an "unknown" role here.
+            # aux-audit-v1.2.2 (aam_content.py) corrects this without changing v1.
+            rows = a4_rows(segments, self.notes(sid), fraction)
+            for store, part in zip((gating, with_melody, diagnostic), rows):
+                store.extend(part)
             per_song.append(sid)
         summary = content_summary(gating)
-        status = "pass"
-        mask = None
-        if summary["exact_plus_superset_fraction"] < self.t["A4_min_exact_plus_superset"]:
-            status = "fail"
-        elif summary["hidden_extension_rate"] >= self.t["A4_hidden_extension_mask_rate"]:
-            status, mask = "mask", "root+triad-only loss (hidden extensions)"
+        status, mask = a4_status(summary, self.t)
         return dict(
             status=status,
             mask=mask,

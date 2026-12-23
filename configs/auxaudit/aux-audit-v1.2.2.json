@@ -1,0 +1,114 @@
+{
+  "protocol": "aux-audit-v1.2.2",
+  "kind": "Correction of the AAM A4 run: Demo mixdowns are skipped, as the locked v1 rule requires. No rule or threshold changes. A0-A3 and A5-A8 are carried by hash. No training or doc change is authorized by this config.",
+  "tag": "exp/aux-audit-v1.2.2",
+  "locked": {
+    "date": "2026-12-23",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/00-aam-a4-correction.md",
+        "sha256": "569ee889761da1b16e9427057535e54dc4747a6cdf029ecf5e4ee0ef9a91840a"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer.md",
+        "sha256": "6383ee3a3d12139be28834a10538f2aa8c148693575dd5bb4384c9dc7ab7c1b1"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.1.md",
+        "sha256": "8c71538ef8221a0fbaa4a1b21d36d256a04988f26e3ded127199da03cf70cd6e"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.md",
+        "sha256": "b2ce59ee4a4a6b704a6680234fc7c6e310840cc383e79398d1549d2c375792df"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.1.md",
+        "sha256": "5b495405b5038fcd5977c0c9bb5c3727344a97ae4173fb6e40ae3447fe4a9601"
+      }
+    ]
+  },
+  "base_configs": {
+    "v1": {
+      "path": "configs/auxaudit/aux-audit-v1.json",
+      "sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f"
+    },
+    "v1.1": {
+      "path": "configs/auxaudit/aux-audit-v1.1.json",
+      "sha256_lf": "cd413e819d6a4e8145741f77d43ced7c88c3b20d37fb3cbbbec41d9e1e9b658e"
+    },
+    "v1.2": {
+      "path": "configs/auxaudit/aux-audit-v1.2.json",
+      "sha256_lf": "529c402a26482a8220ae70484769deed870c1d5990f91c351c011172bc2a1c6d"
+    },
+    "v1.2.1": {
+      "path": "configs/auxaudit/aux-audit-v1.2.1.json",
+      "sha256_lf": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+    }
+  },
+  "layout": {
+    "reports": "reports/aux-audit-v1.2.2/aam"
+  },
+  "a4": {
+    "skipped_track": "Demo",
+    "min_exact_plus_superset": 0.8,
+    "mask_rate": 0.05,
+    "sounding_fraction": 0.5,
+    "grid_seconds": 0.01,
+    "note": "v1 values, read from the v1 config at run time; compared by tests/test_aux_audit_v122.py"
+  },
+  "expected_songs": 3000,
+  "receipts": {
+    "A0": {
+      "path": "reports/aux-audit/aam/provenance.json",
+      "sha256_lf": "4d5f7590ec83a84c9b85575ab98c73fecf4deb5a2d0f1234df741b710ce77fd5"
+    },
+    "A1": {
+      "path": "reports/aux-audit/aam/provenance.json",
+      "sha256_lf": "4d5f7590ec83a84c9b85575ab98c73fecf4deb5a2d0f1234df741b710ce77fd5"
+    },
+    "A2": {
+      "path": "reports/aux-audit/aam/checks.json",
+      "sha256_lf": "f792be9635a64e7ce770e2d9034e1d4a2305a3d31b89b8489125e6cd36c2d546"
+    },
+    "A3": {
+      "path": "reports/aux-audit/aam/labels.json",
+      "sha256_lf": "c5740228545f8700db6cb11b82b5ff418eebef84f4b036953d3741cb03a56b7b"
+    },
+    "A5": {
+      "path": "reports/aux-audit/aam/timing.json",
+      "sha256_lf": "fd9941d9935ec245db4323313815d544c5ec04359ed4ee75618ef000578eeeb0"
+    },
+    "A6": {
+      "path": "reports/aux-audit/aam/leakage.json",
+      "sha256_lf": "0d3e13759d5def9fa42945a81a1437e6eef2998cb5d269a3cb8417da05b9ad9c"
+    },
+    "A7": {
+      "path": "reports/aux-audit/aam/nnls_probe.json",
+      "sha256_lf": "617a6203f6416bcb70b279376f7e6cabbc1560dfbb6abb28b94f89120810f575"
+    },
+    "A8": {
+      "path": "reports/aux-audit-v1.2.1/aam/pitch_check.json",
+      "sha256_lf": "35fe0da832b09a7bc18287ad1be0c880242b0db9c6770e4028ddfd4dcab3831f"
+    }
+  },
+  "source_checks": {
+    "path": "reports/aux-audit-v1.2.1/aam/checks.json",
+    "sha256_lf": "92f535a9282aae93cfb63aa3e8890e3c3725556b73afe166e5184908c84a595a"
+  },
+  "superseded_A4": {
+    "path": "reports/aux-audit/aam/content.json",
+    "sha256_lf": "611a11f44cd78a56b8f43ad9be706822bb04109ed4e956d2c14c2bc4b75a6f8e"
+  },
+  "disclosure": "The result-verifier measured this with its own code before this run (81.60% exact + superset, 0.10% hidden-extension rate). This is a correction, not a blind test.",
+  "compute": {
+    "workers": 6,
+    "threads_per_worker": 1
+  },
+  "implementer_readings": [
+    "Unlisted track names are checked over all songs before any song is measured.",
+    "A8's receipt is reports/aux-audit-v1.2.1/aam/pitch_check.json; the statuses of A0-A3 and A5-A8 come from the pinned v1.2.1 checks.json.",
+    "The old A4 mask is dropped from masks_triggered and only the new A4 can set it again.",
+    "v1 code keeps its original behaviour (Demo counted), so the v1 stage still reproduces v1."
+  ]
+}

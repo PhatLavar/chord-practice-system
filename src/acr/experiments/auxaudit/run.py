@@ -16,6 +16,10 @@ v1.2.1 (A8 replaced by an audio-pitch check; v1.2 stopped before its gate), with
     --stage pitch-smoke   (a few real files, time and shapes only)
     --stage pitch         (controls K1-K3 and gates P1-P3; needs the exp/aux-audit-v1.2.1 tag)
 
+v1.2.2 (AAM A4 rerun without the Demo mixdowns), with
+--config configs/auxaudit/aux-audit-v1.2.2.json:
+    --stage aam-content   (needs the exp/aux-audit-v1.2.2 tag)
+
 Readers run with `python -I`, from the repository root, never inside a data directory.
 """
 
@@ -284,7 +288,16 @@ def main():
     parser.add_argument("--config", type=Path, default=Path("configs/auxaudit/aux-audit-v1.json"))
     parser.add_argument(
         "--stage",
-        choices=("audit", "package", "session", "merge", "pitch-count", "pitch-smoke", "pitch"),
+        choices=(
+            "audit",
+            "package",
+            "session",
+            "merge",
+            "pitch-count",
+            "pitch-smoke",
+            "pitch",
+            "aam-content",
+        ),
         required=True,
     )
     parser.add_argument("--dataset", choices=("aam", "jazznet", "guitar-techs"))
@@ -296,6 +309,15 @@ def main():
         parser.error("aux-audit-v1.2 stopped before its gate (W2 failed); use aux-audit-v1.2.1")
     if (cfg["protocol"] == "aux-audit-v1.2.1") != args.stage.startswith("pitch"):
         parser.error("pitch stages go with configs/auxaudit/aux-audit-v1.2.1.json and only with it")
+    if (cfg["protocol"] == "aux-audit-v1.2.2") != (args.stage == "aam-content"):
+        parser.error(
+            "aam-content goes with configs/auxaudit/aux-audit-v1.2.2.json and only with it"
+        )
+    if args.stage == "aam-content":
+        from acr.experiments.auxaudit import aam_content
+
+        print(json.dumps(aam_content.run(cfg), indent=2))
+        return
     if args.stage.startswith("pitch"):
         from acr.experiments.auxaudit import pitch_check
 
