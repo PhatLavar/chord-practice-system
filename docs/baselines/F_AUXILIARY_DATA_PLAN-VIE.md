@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Trạng thái mới nhất: [23/12/2026](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Trạng thái mới nhất: [AUX-AUDIT-v2, 23/12/2026](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -148,4 +148,13 @@ Do phiên chính khảo sát. **Chưa dataset nào dưới đây được audit 
 
 SECD strict, isolated-guitar-chords và file JSON của Lo-Fi đã được tải với sự đồng ý của PhatLavar: 789 file, 1.290.332.818 byte, mọi hash được công bố đều khớp. Receipt nằm ở `data/raw/aux/<tên>/download-receipt.json` (Git bỏ qua).
 
-**Bước tiếp theo:** PhatLavar xem bản nháp protocol audit cho SECD strict và isolated-guitar-chords (đang được viết).
+SECD strict và isolated-guitar-chords sau đó đã được audit; xem mục kế tiếp.
+
+## Audit SECD strict và isolated-guitar-chords — 23 December 2026 (AUX-AUDIT-v2)
+
+Phần audit trên máy cá nhân đã xong và đã được result-verifier kiểm tra; A7 trên Kaggle đang chờ ([kết quả và giới hạn](AUX_AUDIT_V2-VIE.md)). Mục này cập nhật trạng thái của hai dataset trong bảng khảo sát ở trên. **Chưa dataset nào được nhận**, và cả hai chỉ dùng ở phía train, không bao giờ dùng để chấm điểm F.
+
+- **isolated-guitar-chords:** A0–A3, A5, A6 và A8 pass; A4 không áp dụng. Còn 1,030 giờ sau mọi mask. Quyết định chờ A7.
+- **SECD strict:** A8 CHƯA KẾT LUẬN ĐƯỢC, vì control K4 không hợp lệ (174/200 = 87,0%, cần 90%). Theo bản khóa, dataset này không thể được nhận kể cả khi A7 pass; nếu A7 trượt thì là REJECT.
+
+**Bước tiếp theo:** PhatLavar chạy [a03](../../notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb) trên Kaggle và gửi lại file ZIP; sau đó chạy `v2-import`. Chưa cho phép train.

@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Latest state: [23 December 2026](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Latest state: [AUX-AUDIT-v2, 23 December 2026](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -148,4 +148,13 @@ Survey by the main session. **None of these datasets is audited or admitted.**
 
 SECD strict, isolated-guitar-chords and the Lo-Fi JSON were downloaded with PhatLavar's approval: 789 files, 1,290,332,818 bytes, all published hashes matched. Receipts are in `data/raw/aux/<name>/download-receipt.json` (ignored by Git).
 
-**Next step:** PhatLavar reviews the draft audit protocol for SECD strict and isolated-guitar-chords, which is being written.
+SECD strict and isolated-guitar-chords have since been audited; see the next section.
+
+## Audit of SECD strict and isolated-guitar-chords — 23 December 2026 (AUX-AUDIT-v2)
+
+The local audit is done and checked by the result-verifier; A7 on Kaggle is pending ([results and limits](AUX_AUDIT_V2.md)). This updates the status of both datasets in the survey table above. **Neither is admitted**, and both are for the train side only, never for scoring F.
+
+- **isolated-guitar-chords:** A0–A3, A5, A6 and A8 pass; A4 is not applicable. 1.030 h after masks. Decision pending on A7.
+- **SECD strict:** A8 is INCONCLUSIVE, because control K4 is invalid (174/200 = 87.0%, needs 90%). Under the locked text it cannot be admitted even if A7 passes; an A7 failure would make it REJECT.
+
+**Next step:** PhatLavar runs [a03](../../notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb) on Kaggle and returns the ZIP; then `v2-import`. No training is authorized.

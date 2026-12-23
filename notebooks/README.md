@@ -10,6 +10,7 @@ Every notebook runs the code of a fixed git tag, not the current `main`. Its set
 | student/s02a | `exp/s2a-pseudo-labels-v1` |
 | auxaudit/a01 | `exp/aux-audit-v1` (kept unchanged as the v1 record; A7 moved to a02 under AUX-AUDIT-v1.1 D5, do not run a01) |
 | auxaudit/a02 | `exp/aux-audit-v1.1` (use the notebook on `main`: the copy at the tag fails in the setup cell, fixed in `ec32f44`) |
+| auxaudit/a03 | `exp/aux-audit-v2` (use the notebook on `main`: the final manifest hash was added in `ed7c6c1`, after the tag). Kaggle CPU, Internet on; Input `aux-audit-v2-nnls-probe.zip`; output `aux-audit-v2-nnls-probe-results.zip`. Status: waiting for PhatLavar's run |
 
 Code for closed experiments was removed from `main` on 11 December 2026 and exists only at the legacy tag. That includes the `tools/*.py` and `acr.experiments.*` commands named in the sections below. To run one outside Kaggle, use a `git worktree` at that tag, as described in the [structure guide](../docs/architecture/PROJECT_STRUCTURE.md#reproducing-a-retired-experiment). A new experiment notebook pins its own `exp/<id>-v<N>` tag. The [experiment registry](../docs/EXPERIMENTS.md) lists each experiment's notebook, tag and revision. Re-import a notebook into Kaggle after its setup cell changes; an older saved draft that still pulls `main` will run the wrong code.
 
