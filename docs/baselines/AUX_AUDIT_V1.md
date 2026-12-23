@@ -7,6 +7,10 @@
 > **Update, 22 December 2026.** A post-hoc amendment, [AUX-AUDIT-v1.1](AUX_AUDIT_V1_1.md) (LOCKED by PhatLavar on 2026-12-22), re-audited jazznet and Guitar-TECHS under new label and boundary rules with the unchanged thresholds: jazznet passes A0–A6 (A7/A8 pending); Guitar-TECHS is REJECT at A5′. The v1 results below stay as recorded. The AAM A7/A8 step in section 5 is replaced by the joint v1.1 run (decision D5): the v1.1 Kaggle Input carries the same 10 AAM probes, and AAM A8 is part of the joint listening session. See [AUX_AUDIT_V1_1.md §6](AUX_AUDIT_V1_1.md#6-next-authorized-action-manual-phatlavar).
 >
 > **A7 returned, 22 December 2026.** The joint run gave A7 PASS for AAM (10/10 probes), verified by the result-verifier; details and limits are in [AUX_AUDIT_V1_1.md §8](AUX_AUDIT_V1_1.md#8-joint-a7-results-22-december-2026). A8 is still pending, so AAM is not admitted. The "A7 pending" entries above and below are the state before that run.
+>
+> **A8 replaced and passed, 23 December 2026.** The listening step was replaced by an automated audio-pitch check, [AUX-AUDIT-v1.2.1](AUX_AUDIT_V1_2.md). AAM passes it, so AAM passes A0–A8. The listening sheets stay unanswered as a record; do not follow the A8 step in section 5.
+>
+> **Correction to AAM A4, 23 December 2026.** The A4 figures for AAM in section 3 (82.34% fit, 19.15% hidden extensions) and the mask they trigger include `<id>_Demo.mid` mixdowns, shipped with 2,003 of 3,000 songs, which contain the drums and melody that the locked rule excludes. Without them the result-verifier measured 81.60% and 0.10%, which triggers no mask. The figures below and the receipts stay as recorded. AAM's final decision is open until PhatLavar decides on correcting A4 ([details](AUX_AUDIT_V1_2.md#4-aam-an-error-in-a4)).
 
 Mechanical per-check statuses from the receipts (not a final decision for AAM):
 

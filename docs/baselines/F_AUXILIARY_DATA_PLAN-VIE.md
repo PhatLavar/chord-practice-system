@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026).
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Trạng thái mới nhất: [23/12/2026](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -115,3 +115,35 @@ PhatLavar đã khóa một sửa đổi post-hoc, AUX-AUDIT-v1.1 (LOCKED by Phat
 Mục này cập nhật trạng thái A7 của hai mục trên. NNLS probe A7 chung đã trả về từ Kaggle và được result-verifier kiểm chứng: **PASS cho AAM (10/10) và cho jazznet (10/10)**, mọi chênh lệch số frame bằng 0 ([chi tiết và giới hạn](AUX_AUDIT_V1_1-VIE.md#8-kết-quả-a7-chung-22122026)). A8 đang chờ: 20 đoạn trích, chưa trả lời đoạn nào. Chưa nhận dataset nào và chưa cho phép train.
 
 Ràng buộc cho protocol train sau này: A7 probe transform NNLS gốc (rollon 0), còn teacher F hiện tại được train trên cache rollon 1. Protocol phải cố định một công thức cho mọi nguồn; rollon 1 chưa được thử trên AAM hay jazznet.
+
+### Kết quả A8 và đính chính AAM — 23 December 2026 (AUX-AUDIT-v1.2.1)
+
+Mục này cập nhật trạng thái A8 của các mục trên. A8 nay là phép kiểm tra cao độ audio tự động thay cho nghe thử, và kết quả là **PASS cho AAM (94,88%) và cho jazznet (99,88%)**, đã được result-verifier kiểm tra ([kết quả và giới hạn](AUX_AUDIT_V1_2-VIE.md)).
+
+- **jazznet:** ADMIT-WITH-MASK, ở mức ứng viên. Có hai mask: chỉ dùng nốt trong MIDI 21–116; và phần trước khi có tiếng hoặc nhỏ hơn −40 dB thành X. Khi chia dữ liệu phải gom theo hash của audio.
+- **AAM:** pass A0–A8, nhưng quyết định cuối (ADMIT hay ADMIT-WITH-MASK) còn mở đến khi PhatLavar quyết định có sửa A4 hay không.
+- **Đính chính:** tỷ lệ hidden extension 19,1% và mask chỉ dùng root+triad ghi cho AAM ngày 22/12 có tính cả các bản trộn Demo mà luật đã khóa đáng lẽ phải bỏ. Khi bỏ chúng, result-verifier đo được 0,10%, độ khớp 81,60% thay vì 82,34%, và không có mask ([chi tiết](AUX_AUDIT_V1_2-VIE.md#4-aam-một-lỗi-ở-a4)).
+
+Chưa cho phép train. Ghi chú cho protocol train sau này nằm ở [AUX_AUDIT_V1_2-VIE.md, mục 6](AUX_AUDIT_V1_2-VIE.md#6-ghi-chú-cho-protocol-train-sau-này-chưa-quyết-định-gì-chưa-train-gì).
+
+## Hướng đi — 23 December 2026
+
+PhatLavar xác nhận: teacher F giữ chroma NNLS24 và kiến trúc đã thống nhất. Việc cần làm bây giờ là có đủ dataset dễ tiếp cận. Student để sau.
+
+## Khảo sát dataset mới — 23 December 2026
+
+Do phiên chính khảo sát. **Chưa dataset nào dưới đây được audit hay được nhận.**
+
+| Dataset | Trạng thái | Thông tin và lý do |
+|---|---|---|
+| [SECD](https://huggingface.co/datasets/ageroul/SECD), các phần strict | **Ứng viên audit tiếp theo** | 13.266 clip khoảng 2 giây; 8 loại hợp âm; có thời gian nghe được của từng nốt. Nhãn chỉ đúng khi mọi nốt còn vang |
+| [isolated-guitar-chords](https://huggingface.co/datasets/severyn-k/isolated-guitar-chords) | **Ứng viên audit tiếp theo** | 774 clip maj/min và 6 clip tiếng ồn. Dataset `rodriler/...` là bản sao y hệt |
+| IDMT-SMT-Chord-Sequences | Tạm giữ | Licence mâu thuẫn: Zenodo ghi CC BY 4.0; trang IDMT ghi CC BY-NC-ND, chỉ để đánh giá. Ngày 21/12 dataset này được xếp vào nhóm bị loại |
+| Audio Piano Triads ([Zenodo 5217057](https://zenodo.org/records/5217057)) | Để sau | CC BY 4.0, 4,21 GB; trùng nội dung với jazznet |
+| Lo-Fi Chords ([Zenodo 17819350](https://zenodo.org/records/17819350)) | Loại | File JSON không có nhãn hợp âm |
+| Ukulele | Loại | Licence cấm dùng thương mại |
+| Chords1217 | Loại | Licence cấm dùng thương mại, và phải xin quyền truy cập |
+
+SECD strict, isolated-guitar-chords và file JSON của Lo-Fi đã được tải với sự đồng ý của PhatLavar: 789 file, 1.290.332.818 byte, mọi hash được công bố đều khớp. Receipt nằm ở `data/raw/aux/<tên>/download-receipt.json` (Git bỏ qua).
+
+**Bước tiếp theo:** PhatLavar quyết định có sửa A4 của AAM hay không. Sau đó viết protocol audit cho SECD strict và isolated-guitar-chords.

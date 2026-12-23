@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026).
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Latest state: [23 December 2026](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -115,3 +115,35 @@ PhatLavar locked a post-hoc amendment, AUX-AUDIT-v1.1 (LOCKED by PhatLavar on 20
 This updates the A7 status in the two sections above. The joint A7 NNLS probe is back from Kaggle and verified by the result-verifier: **PASS for AAM (10/10) and for jazznet (10/10)**, with all frame differences 0 ([details and limits](AUX_AUDIT_V1_1.md#8-joint-a7-results-22-december-2026)). A8 is pending: 20 excerpts, none answered. Neither dataset is admitted and no training is authorized.
 
 Constraint for a later training protocol: A7 probed the base NNLS transform (rollon 0), while the current teacher F was trained on rollon-1 caches. The protocol must fix one recipe across all sources; rollon 1 was not tested on AAM or jazznet.
+
+### A8 result and AAM correction — 23 December 2026 (AUX-AUDIT-v1.2.1)
+
+This updates the A8 status in the sections above. A8 is now an automated audio-pitch check instead of listening, and it is **PASS for AAM (94.88%) and for jazznet (99.88%)**, checked by the result-verifier ([results and limits](AUX_AUDIT_V1_2.md)).
+
+- **jazznet:** ADMIT-WITH-MASK, as a candidate. Two masks apply: notes within MIDI 21–116, and X before the onset or below −40 dB. Any split must group by audio hash.
+- **AAM:** passes A0–A8, but the final decision (ADMIT or ADMIT-WITH-MASK) is open until PhatLavar decides on correcting A4.
+- **Correction:** the 19.1% hidden-extension rate and the root+triad-only mask quoted for AAM on 22 December include Demo mixdowns that the locked rule should have left out. Without them the result-verifier measured 0.10%, with fit 81.60% instead of 82.34%, and no mask ([details](AUX_AUDIT_V1_2.md#4-aam-an-error-in-a4)).
+
+No training is authorized. Notes for the later training protocol are in [AUX_AUDIT_V1_2.md, section 6](AUX_AUDIT_V1_2.md#6-notes-for-the-later-training-protocol-nothing-decided-nothing-trained).
+
+## Direction — 23 December 2026
+
+Confirmed by PhatLavar: teacher F keeps NNLS24 chroma and the agreed architecture. The work now is to gather enough accessible datasets. The student is deferred.
+
+## New dataset survey — 23 December 2026
+
+Survey by the main session. **None of these datasets is audited or admitted.**
+
+| Dataset | Status | Facts and reason |
+|---|---|---|
+| [SECD](https://huggingface.co/datasets/ageroul/SECD), strict subsets | **Next audit candidate** | 13,266 clips of about 2 s; 8 qualities; audible duration given per note. A label is valid only while all its notes sound |
+| [isolated-guitar-chords](https://huggingface.co/datasets/severyn-k/isolated-guitar-chords) | **Next audit candidate** | 774 maj/min clips and 6 noise clips. The `rodriler/...` dataset is an identical copy |
+| IDMT-SMT-Chord-Sequences | On hold | Licence conflict: Zenodo says CC BY 4.0; the IDMT page says CC BY-NC-ND, evaluation only. It was listed as rejected on 21 December |
+| Audio Piano Triads ([Zenodo 5217057](https://zenodo.org/records/5217057)) | Later | CC BY 4.0, 4.21 GB; overlaps with jazznet |
+| Lo-Fi Chords ([Zenodo 17819350](https://zenodo.org/records/17819350)) | Rejected | Its JSON has no chord labels |
+| Ukulele | Rejected | Non-commercial licence |
+| Chords1217 | Rejected | Non-commercial licence, and access is gated |
+
+SECD strict, isolated-guitar-chords and the Lo-Fi JSON were downloaded with PhatLavar's approval: 789 files, 1,290,332,818 bytes, all published hashes matched. Receipts are in `data/raw/aux/<name>/download-receipt.json` (ignored by Git).
+
+**Next step:** PhatLavar decides on the AAM A4 correction. Then an audit protocol is written for SECD strict and isolated-guitar-chords.

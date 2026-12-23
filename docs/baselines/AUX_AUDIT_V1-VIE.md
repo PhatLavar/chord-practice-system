@@ -7,6 +7,10 @@
 > **Cập nhật, 22/12/2026.** Một sửa đổi post-hoc, [AUX-AUDIT-v1.1](AUX_AUDIT_V1_1-VIE.md) (LOCKED by PhatLavar ngày 22/12/2026), đã audit lại jazznet và Guitar-TECHS với luật nhãn và luật boundary mới, ngưỡng giữ nguyên: jazznet pass A0–A6 (A7/A8 đang chờ); Guitar-TECHS REJECT tại A5′. Kết quả v1 bên dưới giữ nguyên như đã ghi. Bước A7/A8 của AAM ở mục 5 được thay bằng lần chạy chung v1.1 (quyết định D5): Kaggle Input v1.1 chứa đúng 10 probe AAM đó, và A8 của AAM thuộc phiên nghe chung. Xem [AUX_AUDIT_V1_1-VIE.md §6](AUX_AUDIT_V1_1-VIE.md#6-hành-động-tiếp-theo-được-phép-thủ-công-phatlavar).
 >
 > **A7 đã trả về, 22/12/2026.** Lần chạy chung cho kết quả A7 PASS với AAM (10/10 probe), đã được result-verifier kiểm chứng; chi tiết và giới hạn ở [AUX_AUDIT_V1_1-VIE.md §8](AUX_AUDIT_V1_1-VIE.md#8-kết-quả-a7-chung-22122026). A8 vẫn đang chờ, nên AAM chưa được nhận. Các mục ghi A7 pending ở trên và bên dưới là trạng thái trước lần chạy đó.
+>
+> **A8 đã được thay và đã pass, 23/12/2026.** Bước nghe thử được thay bằng một phép kiểm tra cao độ audio tự động, [AUX-AUDIT-v1.2.1](AUX_AUDIT_V1_2-VIE.md). AAM pass phép kiểm tra này, nên AAM pass A0–A8. Các bảng nghe thử để trống làm hồ sơ; không làm theo bước A8 ở mục 5 nữa.
+>
+> **Đính chính A4 của AAM, 23/12/2026.** Các số A4 của AAM ở mục 3 (khớp 82,34%, hidden extension 19,15%) và mask mà chúng kích hoạt có tính cả file `<id>_Demo.mid`. 2.003 trong 3.000 bài có file này; đó là bản trộn chung chứa trống và giai điệu, những thứ mà luật đã khóa yêu cầu bỏ. Khi bỏ chúng, result-verifier đo được 81,60% và 0,10%, không kích hoạt mask. Các số bên dưới và receipt giữ nguyên như đã ghi. Quyết định cuối cho AAM còn mở đến khi PhatLavar quyết định có sửa A4 hay không ([chi tiết](AUX_AUDIT_V1_2-VIE.md#4-aam-một-lỗi-ở-a4)).
 
 Trạng thái cơ học từng bước theo receipt (chưa phải quyết định cuối cho AAM):
 

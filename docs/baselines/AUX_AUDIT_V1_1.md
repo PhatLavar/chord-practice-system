@@ -4,6 +4,8 @@
 
 **Status (22 December 2026): the joint A7 (NNLS probe, Kaggle CPU) is returned and verified by the result-verifier: PASS for AAM and for jazznet ([section 8](#8-joint-a7-results-22-december-2026)). The joint A8 (listening) is pending on PhatLavar, so neither dataset is admitted. A0–A6 are implemented and locally checked, not verified by the result-verifier.** Audit only: no dataset is admitted, and no training is authorized by this document.
 
+> **Update, 23 December 2026.** A8 is no longer a listening step. [AUX-AUDIT-v1.2.1](AUX_AUDIT_V1_2.md) replaced it with an automated audio-pitch check, and AAM and jazznet both pass. Do not follow the listening steps in section 6; the 20 excerpts stay unanswered as a record. The result-verifier has now also checked A0–A6 for AAM and jazznet, not for Guitar-TECHS. jazznet is ADMIT-WITH-MASK as a candidate, with [two masks](AUX_AUDIT_V1_2.md#5-jazznet-two-masks-and-one-grouping-rule). AAM's final decision is open because of an [error in its A4](AUX_AUDIT_V1_2.md#4-aam-an-error-in-a4). The "A8 pending" entries below are the state on 22 December. On section 5: all 1,602 duplicate groups span more than one group key, so any split must group by audio hash.
+
 This is a **post-hoc amendment** of [AUX-AUDIT-v1](AUX_AUDIT_V1.md). It was written after the v1 receipts were seen. The v1 REJECTs of jazznet (A5) and Guitar-TECHS (A4) stay recorded as negative results, and the v1 document, config and receipts are unchanged. All v1 thresholds are unchanged. AAM is not re-decided.
 
 Mechanical per-check statuses from the receipts (not a final decision for jazznet):
