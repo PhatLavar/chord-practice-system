@@ -1,0 +1,72 @@
+{
+  "status": "pass",
+  "mask": null,
+  "rule": "all 3,000 songs; per encodable chord segment, pitch classes sounding >= 50% of it over all MIDI tracks except Drums and the melody-role instruments of info.zip instruments.txt (gating); also reported with melody included",
+  "correction": "Demo mixdowns are skipped in all three variants; any other unlisted track name stops the run",
+  "demo_files_skipped": 2003,
+  "songs_affected": 2003,
+  "songs_without_any_listed_track": 0,
+  "grid_resolution_seconds": 0.01,
+  "songs": 3000,
+  "gating_melody_and_drums_excluded": {
+    "labelled_seconds": 451976.16079288046,
+    "class_seconds": {
+      "exact": 368524.84705907945,
+      "superset": 298.07221459999994,
+      "missing": 80736.91971645098,
+      "disjoint": 2416.3218027500016
+    },
+    "exact_plus_superset_fraction": 0.816022948260525,
+    "majmin_seconds": 451976.16079287056,
+    "hidden_extension_seconds": 442.8411394,
+    "hidden_extension_rate": 0.0009797887097035259
+  },
+  "reported_melody_included": {
+    "labelled_seconds": 451976.16079288773,
+    "class_seconds": {
+      "exact": 339541.98083198746,
+      "superset": 31190.112253199757,
+      "missing": 80034.0133926005,
+      "disjoint": 1210.054315099999
+    },
+    "exact_plus_superset_fraction": 0.8202470069103278,
+    "majmin_seconds": 451976.16079287056,
+    "hidden_extension_seconds": 17462.82959650007,
+    "hidden_extension_rate": 0.038636616510627976
+  },
+  "diagnostic_any_overlap_not_gating": {
+    "labelled_seconds": 451976.16079287697,
+    "class_seconds": {
+      "exact": 408397.81985056715,
+      "superset": 3283.4546112000075,
+      "missing": 40277.62084990983,
+      "disjoint": 17.265481199999957
+    },
+    "exact_plus_superset_fraction": 0.9108473193355537,
+    "majmin_seconds": 451976.16079287056,
+    "hidden_extension_seconds": null,
+    "hidden_extension_rate": null,
+    "hidden_extension_note": "not measured"
+  },
+  "disclosure": "The result-verifier measured this with its own code before this run (81.60% exact + superset, 0.10% hidden-extension rate). This is a correction, not a blind test.",
+  "provenance": {
+    "protocol": "aux-audit-v1.2.2",
+    "commit": "31940405856d814a298d70da1e3d7a0cbe8a9795",
+    "tag": "exp/aux-audit-v1.2.2",
+    "started_at_utc": "2026-12-23T10:41:38+00:00",
+    "wall_seconds": 45.8,
+    "workers": 6,
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    }
+  }
+}
