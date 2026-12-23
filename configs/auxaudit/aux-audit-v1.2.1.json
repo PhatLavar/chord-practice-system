@@ -1,0 +1,532 @@
+{
+  "protocol": "aux-audit-v1.2.1",
+  "kind": "Note-range amendment of AUX-AUDIT-v1.2 (which stopped before its gate because W2 failed). A8 is an automated audio-pitch check for AAM (tinyAAM) and jazznet; A0-A7 are copied, not re-decided. No training or doc change is authorized by this config.",
+  "tag": "exp/aux-audit-v1.2.1",
+  "locked": {
+    "date": "2026-12-23",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer.md",
+        "sha256": "6383ee3a3d12139be28834a10538f2aa8c148693575dd5bb4384c9dc7ab7c1b1"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.1.md",
+        "sha256": "8c71538ef8221a0fbaa4a1b21d36d256a04988f26e3ded127199da03cf70cd6e"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.md",
+        "sha256": "b2ce59ee4a4a6b704a6680234fc7c6e310840cc383e79398d1549d2c375792df"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.1.md",
+        "sha256": "5b495405b5038fcd5977c0c9bb5c3727344a97ae4173fb6e40ae3447fe4a9601"
+      }
+    ],
+    "decisions": "v1.2 D1-D8 and v1.2.1 E1-E6 accepted as recommended; no step may need PhatLavar to listen or check by hand."
+  },
+  "base_configs": {
+    "v1": {
+      "path": "configs/auxaudit/aux-audit-v1.json",
+      "sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f"
+    },
+    "v1.1": {
+      "path": "configs/auxaudit/aux-audit-v1.1.json",
+      "sha256_lf": "cd413e819d6a4e8145741f77d43ced7c88c3b20d37fb3cbbbec41d9e1e9b658e"
+    },
+    "v1.2": {
+      "path": "configs/auxaudit/aux-audit-v1.2.json",
+      "sha256_lf": "529c402a26482a8220ae70484769deed870c1d5990f91c351c011172bc2a1c6d"
+    }
+  },
+  "layout": {
+    "reports_root": "reports/aux-audit-v1.2.1"
+  },
+  "datasets_audited": [
+    "aam",
+    "jazznet"
+  ],
+  "seed": 20261223,
+  "measurement": {
+    "note": "Fixed in src/acr/data/auxaudit/pitch.py; compared with the code by tests/test_aux_audit_v121.py.",
+    "edge_seconds": 0.05,
+    "hop": 512,
+    "silence_db": -40.0,
+    "fmin_hz": 27.5,
+    "n_octaves": 8,
+    "bins_per_octave": 36,
+    "tuning": 0.0,
+    "norm": null,
+    "tie": 1e-09,
+    "midi_range": [
+      21,
+      116
+    ]
+  },
+  "gates": {
+    "P1_min_win_share": 0.8,
+    "P2_max_flagged_share": 0.02,
+    "P2_min_scored_chords_progression": 2,
+    "P3_max_flagged_groups": 0
+  },
+  "controls": {
+    "K1_shifts": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "K1_jazznet_files": 200,
+    "K1_min_followed_share": 0.9,
+    "K2": "valid when the wrongly paired dataset fails P1",
+    "K3": "valid when GuitarSet train comp passes P1 and P2"
+  },
+  "expected_counts": {
+    "aam": 1368,
+    "aam_songs": 20,
+    "jazznet": 18571,
+    "jazznet_chord_clips": 3570,
+    "jazznet_progression_chords": 15001,
+    "guitarset_recordings": 120
+  },
+  "guitarset": {
+    "split": "splits/guitarset-player-v1.csv",
+    "split_pin": {
+      "path": "splits/guitarset-player-v1.csv",
+      "sha256_lf": "05766ef46700310d94e77539b947ef5c024ab4a90d20853d69afe6a8cb7dcd36"
+    },
+    "players": [
+      "00",
+      "01",
+      "02",
+      "03"
+    ],
+    "annotations": "data/raw/guitarset/annotation.zip",
+    "audio": "data/raw/guitarset/audio_mono-mic.zip",
+    "layer": "performed (sheet-informed) chord layer; encodable segments"
+  },
+  "sources": {
+    "jazznet_inventory": {
+      "path": "reports/aux-audit/jazznet/inventory.csv",
+      "sha256_lf": "542b960fa4ea4671c26790c422aa58294db27b5fffac283c6339167e7eaca4bb"
+    }
+  },
+  "receipts": {
+    "aam": {
+      "checks": {
+        "path": "reports/aux-audit/aam/checks.json",
+        "sha256_lf": "f792be9635a64e7ce770e2d9034e1d4a2305a3d31b89b8489125e6cd36c2d546"
+      },
+      "provenance": {
+        "path": "reports/aux-audit/aam/provenance.json",
+        "sha256_lf": "4d5f7590ec83a84c9b85575ab98c73fecf4deb5a2d0f1234df741b710ce77fd5"
+      },
+      "labels": {
+        "path": "reports/aux-audit/aam/labels.json",
+        "sha256_lf": "c5740228545f8700db6cb11b82b5ff418eebef84f4b036953d3741cb03a56b7b"
+      },
+      "content": {
+        "path": "reports/aux-audit/aam/content.json",
+        "sha256_lf": "611a11f44cd78a56b8f43ad9be706822bb04109ed4e956d2c14c2bc4b75a6f8e"
+      },
+      "timing": {
+        "path": "reports/aux-audit/aam/timing.json",
+        "sha256_lf": "fd9941d9935ec245db4323313815d544c5ec04359ed4ee75618ef000578eeeb0"
+      },
+      "leakage": {
+        "path": "reports/aux-audit/aam/leakage.json",
+        "sha256_lf": "0d3e13759d5def9fa42945a81a1437e6eef2998cb5d269a3cb8417da05b9ad9c"
+      },
+      "nnls_probe": {
+        "path": "reports/aux-audit/aam/nnls_probe.json",
+        "sha256_lf": "617a6203f6416bcb70b279376f7e6cabbc1560dfbb6abb28b94f89120810f575"
+      }
+    },
+    "jazznet": {
+      "checks": {
+        "path": "reports/aux-audit-v1.1/jazznet/checks.json",
+        "sha256_lf": "ad2afa6dc5e85cb206cb637aa27abefb598d461feb65ff153d7d4539733176f2"
+      },
+      "provenance": {
+        "path": "reports/aux-audit-v1.1/jazznet/provenance.json",
+        "sha256_lf": "c5fca0a570655416877a36631939ac386df08029da282b98ecc14a56a9f91acd"
+      },
+      "labels": {
+        "path": "reports/aux-audit-v1.1/jazznet/labels.json",
+        "sha256_lf": "b3064b899e2ce500a91fbc0bddc34c54404cb4a8aab278e87b63718b58f5936a"
+      },
+      "content": {
+        "path": "reports/aux-audit-v1.1/jazznet/content.json",
+        "sha256_lf": "02bd0e03b9e70ea48826b6b2a42fe2cb1bbab4b4627044d1d6534d1fddb7f82b"
+      },
+      "timing": {
+        "path": "reports/aux-audit-v1.1/jazznet/timing.json",
+        "sha256_lf": "d6f95593ffe52e1fb07dcf85c0f2348ba2fda4969cd6f87ecfec31a0b06ab1f2"
+      },
+      "leakage": {
+        "path": "reports/aux-audit-v1.1/jazznet/leakage.json",
+        "sha256_lf": "000fca7bc897a223f148f747890d24f509a81fb499eff7c75b3ed36b647671a1"
+      },
+      "nnls_probe": {
+        "path": "reports/aux-audit-v1.1/jazznet/nnls_probe.json",
+        "sha256_lf": "b9709b70d93ab4681f4b03dd753f57dad0151c04eb95175fe1cd42a5d3411d37"
+      }
+    }
+  },
+  "compute": {
+    "cap_minutes": 60,
+    "workers": 6,
+    "workers_note": "upper bound; never more than logical CPUs - 2",
+    "threads_per_worker": 1
+  },
+  "implementer_readings": [
+    "Crop frames: frame i covers [i, i+1) hops of 512 samples as in the v1 mask; the extra frame of the centred CQT at the crop end is not used. A span end beyond the audio is cut to the audio length.",
+    "Channel mean before the CQT; first detected onset as in v1 (0 s when none is detected). A crop with no whole hop left after trimming counts as a segment with no kept frame, i.e. a loss.",
+    "Duplicates: identical audio, span and set count once in P1, K2 and the P2 pool. In P3 they count once within each (mode, inversion) or root group, so a group is not thinned by a clip filed under another name.",
+    "K1 and K2 are judged per dataset with that dataset's own files; K3 is shared. AAM has no P3.",
+    "P2 files: AAM songs and GuitarSet recordings with at least 1 scored segment, jazznet progressions with at least 2.",
+    "K1: jazznet files drawn from the P2 pool restricted by R5 with default_rng(seed).choice, shifts with a fresh default_rng(seed) over the sorted files. Resampling is soxr HQ; the silence mask is recomputed on the shifted audio; the 50 ms trim is not rescaled.",
+    "Best shift = smallest k within 1e-9 of the largest summed S_k; a file with no kept frame never follows K1.",
+    "K2: per scored segment, uniform draws (default_rng(seed)) over scored segments of the same type until file and set both differ.",
+    "K3 uses fold 0, partition train, mode comp of the frozen player split (players 00-03).",
+    "HEAD = tag and clean src/ and configs/ (untracked files included) are checked at the start. The 60-minute cap is recorded, not enforced by an abort.",
+    "R1: a note sounds during a span when it overlaps [start, end) by more than 1 microsecond; a release exactly at the next chord's start does not count.",
+    "Per-rule counts: matched_by_rule lists every segment a rule matches (R3 = twins that match neither R1 nor R2); added_by_rule credits each segment once, in the order R1, R2, R3.",
+    "R5 reads 'files whose scored segments contain notes within 26-110' per scored segment: notes that sound only in X chords of the clip do not disqualify it, because K1 never measures those chords. Both pools (progression and chord clips) must hold at least 200 files.",
+    "The ungated 'every excluded segment lost' share counts byte-identical excluded twins once, as P1 does.",
+    "R6 lists every loaded file whose audio is byte-identical to a flagged file, whatever its set.",
+    "An emptied P3 group makes A8 inconclusive whatever the other gates and controls say.",
+    "The exclusion account is pinned in expected_range_account; the run refuses if it differs."
+  ],
+  "range": {
+    "dataset": "jazznet",
+    "R1_highest_note": 116,
+    "R2_highest_midi_number": 127,
+    "K1_note_range": [
+      26,
+      110
+    ],
+    "P3_expected_groups": 54,
+    "min_remaining_hours": 1.0,
+    "mask": "jazznet: only labelled segments whose notes lie within MIDI 21-116 (range_excluded.csv is X)"
+  },
+  "expected_range_account": {
+    "before": {
+      "segments": 18571,
+      "chord_clips": 3570,
+      "progression_chords": 15001,
+      "files": 9446,
+      "hours": 11.310066
+    },
+    "matched_by_rule": {
+      "R1": {
+        "segments": 1730,
+        "chord_clips": 213,
+        "progression_chords": 1517,
+        "files": 1052,
+        "hours": 1.020348
+      },
+      "R2": {
+        "segments": 418,
+        "chord_clips": 0,
+        "progression_chords": 418,
+        "files": 157,
+        "hours": 0.232222
+      },
+      "R3": {
+        "segments": 0,
+        "chord_clips": 0,
+        "progression_chords": 0,
+        "files": 0,
+        "hours": 0.0
+      }
+    },
+    "added_by_rule": {
+      "R1": {
+        "segments": 1730,
+        "chord_clips": 213,
+        "progression_chords": 1517,
+        "files": 1052,
+        "hours": 1.020348
+      },
+      "R2": {
+        "segments": 36,
+        "chord_clips": 0,
+        "progression_chords": 36,
+        "files": 33,
+        "hours": 0.02
+      },
+      "R3": {
+        "segments": 0,
+        "chord_clips": 0,
+        "progression_chords": 0,
+        "files": 0,
+        "hours": 0.0
+      }
+    },
+    "excluded": {
+      "segments": 1766,
+      "chord_clips": 213,
+      "progression_chords": 1553,
+      "files": 1052,
+      "hours": 1.040348
+    },
+    "remaining": {
+      "segments": 16805,
+      "chord_clips": 3357,
+      "progression_chords": 13448,
+      "files": 8824,
+      "hours": 10.269718
+    },
+    "remaining_hours": 10.269718,
+    "scored_after_deduplication": 15872,
+    "p2_pool_before": 5401,
+    "p2_pool_after": 4797,
+    "p2_clips_lost": 604,
+    "p2_clips_lost_by_remaining_scored_chords": {
+      "0": 354,
+      "1": 250
+    },
+    "p3_groups_before": 54,
+    "p3_groups_after": 54,
+    "p3_group_sizes": {
+      "mode aug-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode aug-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode aug-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode dim-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode dim-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode dim-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode dim7-chord inversion 0": {
+        "before": 85,
+        "after": 84
+      },
+      "mode dim7-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode dim7-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode dim7-chord inversion 3": {
+        "before": 85,
+        "after": 75
+      },
+      "mode maj-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode maj-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode maj-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode maj7-chord inversion 0": {
+        "before": 85,
+        "after": 82
+      },
+      "mode maj7-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode maj7-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode maj7-chord inversion 3": {
+        "before": 85,
+        "after": 74
+      },
+      "mode min-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode min-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode min-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode min7-chord inversion 0": {
+        "before": 85,
+        "after": 83
+      },
+      "mode min7-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode min7-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode min7-chord inversion 3": {
+        "before": 85,
+        "after": 74
+      },
+      "mode min7b5-chord inversion 0": {
+        "before": 85,
+        "after": 83
+      },
+      "mode min7b5-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode min7b5-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode min7b5-chord inversion 3": {
+        "before": 85,
+        "after": 75
+      },
+      "mode seventh-chord inversion 0": {
+        "before": 85,
+        "after": 83
+      },
+      "mode seventh-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode seventh-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode seventh-chord inversion 3": {
+        "before": 85,
+        "after": 74
+      },
+      "mode sixth-chord inversion 0": {
+        "before": 85,
+        "after": 84
+      },
+      "mode sixth-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode sixth-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode sixth-chord inversion 3": {
+        "before": 85,
+        "after": 74
+      },
+      "mode sus2-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode sus2-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode sus2-chord inversion 2": {
+        "before": 85,
+        "after": 79
+      },
+      "mode sus4-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode sus4-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode sus4-chord inversion 2": {
+        "before": 85,
+        "after": 76
+      },
+      "root A": {
+        "before": 294,
+        "after": 264
+      },
+      "root Ab": {
+        "before": 294,
+        "after": 276
+      },
+      "root B": {
+        "before": 294,
+        "after": 260
+      },
+      "root Bb": {
+        "before": 294,
+        "after": 263
+      },
+      "root C": {
+        "before": 336,
+        "after": 300
+      },
+      "root C#": {
+        "before": 294,
+        "after": 294
+      },
+      "root D": {
+        "before": 294,
+        "after": 290
+      },
+      "root E": {
+        "before": 294,
+        "after": 287
+      },
+      "root Eb": {
+        "before": 294,
+        "after": 288
+      },
+      "root F": {
+        "before": 294,
+        "after": 282
+      },
+      "root F#": {
+        "before": 294,
+        "after": 277
+      },
+      "root G": {
+        "before": 294,
+        "after": 276
+      }
+    },
+    "k1_pool_sizes": {
+      "jazznet": 4240,
+      "jazznet-chord-clips": 2224
+    },
+    "clip_level": {
+      "chord_above_116": 267,
+      "chord_above_127": 0,
+      "chord_all_notes_within_26_110": 4852,
+      "chord_clips": 5525,
+      "progression_above_116": 874,
+      "progression_above_127": 157,
+      "progression_all_notes_within_26_110": 4512,
+      "progression_clips": 5876
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-23",
+  "status": "implemented and locally checked; gate run BLOCKED: assumption W2 fails",
+  "protocol": ".claude/handoff/01-protocol-designer-v1.2.md (AUX-AUDIT-v1.2, LOCKED by PhatLavar 2026-12-23)",
+  "protocol_sha256": "b2ce59ee4a4a6b704a6680234fc7c6e310840cc383e79398d1549d2c375792df",
+  "base_revision": "5eda3da037f2c6e95d7d61971869e464dc2daee6",
+  "committed": false,
+  "sha256_lf": {
+    "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+    "src/acr/experiments/auxaudit/pitch_check.py": "d9851016eb9185535b05a70d76c2cd6ed8043abbb180eb2a133e4e1843d90785",
+    "src/acr/experiments/auxaudit/common.py": "c314c8441d852d2f197533b8cbe69a64ee94b462913d6839b3d49c1d82c1dedc",
+    "src/acr/experiments/auxaudit/run.py": "6e8472c9bae5d1c24304947d02020c4fa89adc1a88392c22c3c71402c3b5a9ba",
+    "tests/test_aux_audit_v12.py": "56bb66c9c8f9c53869a5c22a102a50d3786ddae38d00d97125ce525ac125c21a",
+    "configs/auxaudit/aux-audit-v1.2.json": "529c402a26482a8220ae70484769deed870c1d5990f91c351c011172bc2a1c6d"
+  },
+  "w2": {
+    "rule": "jazznet MIDI notes within A0-G#8 (21-116)",
+    "ok": false,
+    "lowest": 22,
+    "highest": 133,
+    "clips_outside": 1141,
+    "clips": 11401,
+    "scored_clips_outside": 1087,
+    "scored_clips": 9446,
+    "scored_segments_with_a_note_above": {
+      "116": 1730,
+      "119": 1126,
+      "127": 159
+    },
+    "scored_segments": 18571,
+    "note": "Read from MIDI only. jazznet audio is 16 kHz (Nyquist 8000 Hz); MIDI 119 is 7902 Hz."
+  },
+  "tests": [
+    {
+      "command": ".venv/Scripts/python -m unittest tests.test_aux_audit_v12",
+      "passed": 29,
+      "failed": 0
+    },
+    {
+      "command": ".venv/Scripts/python -m unittest tests.test_aux_audit tests.test_aux_audit_v11 tests.test_notebook_setup",
+      "passed": 55,
+      "failed": 0
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "result": "pass"
+    }
+  ],
+  "smoke_command": ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.2.json --stage pitch-smoke",
+  "smoke": {
+    "note": "time and shapes only; no score was computed",
+    "workers": 6,
+    "segment_counts": {
+      "aam": 1368,
+      "aam_songs": 20,
+      "jazznet": 18571,
+      "jazznet_chord_clips": 3570,
+      "jazznet_progression_chords": 15001,
+      "guitarset_recordings": 120
+    },
+    "jazznet_midi": {
+      "lowest": 22,
+      "highest": 133,
+      "allowed": [
+        21,
+        116
+      ],
+      "clips": 11401,
+      "clips_outside": 1141,
+      "ok": false
+    },
+    "gate_run_blocked_by_w2": true,
+    "setup_seconds": 83.7,
+    "smoke_pool_wall_seconds": 42.7,
+    "classes": {
+      "aam": {
+        "files": 20,
+        "spans": 1368,
+        "smoke_files": 2,
+        "smoke_spans": 136,
+        "vector_shapes": [
+          "(12,)"
+        ],
+        "worker_seconds": 68.43,
+        "estimated_worker_seconds": 676.8
+      },
+      "jazznet": {
+        "files": 5876,
+        "spans": 15001,
+        "smoke_files": 24,
+        "smoke_spans": 70,
+        "vector_shapes": [
+          "(12,)"
+        ],
+        "worker_seconds": 13.56,
+        "estimated_worker_seconds": 2905.2
+      },
+      "jazznet chord clip": {
+        "files": 2602,
+        "spans": 2602,
+        "smoke_files": 24,
+        "smoke_spans": 24,
+        "vector_shapes": [
+          "(12,)"
+        ],
+        "worker_seconds": 4.15,
+        "estimated_worker_seconds": 450.1
+      },
+      "guitarset": {
+        "files": 112,
+        "spans": 947,
+        "smoke_files": 24,
+        "smoke_spans": 194,
+        "vector_shapes": [
+          "(12,)"
+        ],
+        "worker_seconds": 83.81,
+        "estimated_worker_seconds": 422.3
+      },
+      "K1 aam": {
+        "files": 20,
+        "spans": 1368,
+        "smoke_files": 2,
+        "smoke_spans": 112,
+        "vector_shapes": [
+          "(12,)"
+        ],
+        "worker_seconds": 64.35,
+        "estimated_worker_seconds": 655.5
+      },
+      "K1 jazznet": {
+        "files": 200,
+        "spans": 550,
+        "smoke_files": 24,
+        "smoke_spans": 66,
+        "vector_shapes": [
+          "(12,)"
+        ],
+        "worker_seconds": 10.44,
+        "estimated_worker_seconds": 87.0
+      },
+      "K1 jazznet-chord-clips chord clip": {
+        "files": 200,
+        "spans": 200,
+        "smoke_files": 24,
+        "smoke_spans": 24,
+        "vector_shapes": [
+          "(12,)"
+        ],
+        "worker_seconds": 3.84,
+        "estimated_worker_seconds": 32.0
+      }
+    },
+    "extrapolated_minutes": 15.9,
+    "cap_minutes": 60,
+    "within_cap": true,
+    "environment": {
+      "python": "3.13.6",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "libraries": {
+        "librosa": "0.11.0",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "numba": "0.68.1",
+        "soxr": "1.1.0",
+        "soundfile": "0.13.1",
+        "mir_eval": "0.8.2"
+      }
+    }
+  },
+  "gate_command": ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.2.json --stage pitch",
+  "not_verified": [
+    "controls K1-K3 and gates P1-P3 on real data (not run, no real-data score computed)",
+    "full wall time",
+    "full test suite"
+  ]
+}

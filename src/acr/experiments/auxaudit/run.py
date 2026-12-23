@@ -10,6 +10,12 @@ v1.1 (post-hoc amendment), with --config configs/auxaudit/aux-audit-v1.1.json:
     --stage session                                (joint A8 play order)
     --stage merge --results <aux-audit-v1.1-nnls-probe-results.zip>
 
+v1.2.1 (A8 replaced by an audio-pitch check; v1.2 stopped before its gate), with
+--config configs/auxaudit/aux-audit-v1.2.1.json:
+    --stage pitch-count   (note-range exclusion counts from MIDI and file hashes only)
+    --stage pitch-smoke   (a few real files, time and shapes only)
+    --stage pitch         (controls K1-K3 and gates P1-P3; needs the exp/aux-audit-v1.2.1 tag)
+
 Readers run with `python -I`, from the repository root, never inside a data directory.
 """
 
@@ -276,12 +282,30 @@ def amended(parser, args, cfg):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("configs/auxaudit/aux-audit-v1.json"))
-    parser.add_argument("--stage", choices=("audit", "package", "session", "merge"), required=True)
+    parser.add_argument(
+        "--stage",
+        choices=("audit", "package", "session", "merge", "pitch-count", "pitch-smoke", "pitch"),
+        required=True,
+    )
     parser.add_argument("--dataset", choices=("aam", "jazznet", "guitar-techs"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--results", type=Path)
     args = parser.parse_args()
     cfg = load(args.config)
+    if cfg["protocol"] == "aux-audit-v1.2":
+        parser.error("aux-audit-v1.2 stopped before its gate (W2 failed); use aux-audit-v1.2.1")
+    if (cfg["protocol"] == "aux-audit-v1.2.1") != args.stage.startswith("pitch"):
+        parser.error("pitch stages go with configs/auxaudit/aux-audit-v1.2.1.json and only with it")
+    if args.stage.startswith("pitch"):
+        from acr.experiments.auxaudit import pitch_check
+
+        stages = {
+            "pitch-count": pitch_check.count,
+            "pitch-smoke": pitch_check.smoke,
+            "pitch": pitch_check.run,
+        }
+        print(json.dumps(stages[args.stage](cfg), indent=2))
+        return
     if cfg["protocol"] == "aux-audit-v1.1":
         amended(parser, args, cfg)
         return

@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-23",
+  "status": "implemented and locally checked; controls and gate not run",
+  "protocol": ".claude/handoff/01-protocol-designer-v1.2.1.md (AUX-AUDIT-v1.2.1, LOCKED by PhatLavar 2026-12-23)",
+  "protocol_sha256": "5b495405b5038fcd5977c0c9bb5c3727344a97ae4173fb6e40ae3447fe4a9601",
+  "base_revision": "5eda3da037f2c6e95d7d61971869e464dc2daee6",
+  "committed": false,
+  "sha256_lf": {
+    "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+    "src/acr/experiments/auxaudit/note_range.py": "bdcf0863aced8195838fa9368d92355c6b4e1fc905d9524f74e924771b85a043",
+    "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+    "src/acr/experiments/auxaudit/common.py": "6d207c1e33b62de3059e1797115f5d30862d3cbb14e9ec905d333a98fef64377",
+    "src/acr/experiments/auxaudit/run.py": "f8fef58bde474205fd8469d7ae1469026af44e65bfe3e93923f59a2a19214d38",
+    "tests/test_aux_audit_v12.py": "02b2c96478eda96f8734d75ecc8cbb604b809db105c96fb050d25ab182922c4b",
+    "tests/test_aux_audit_v121.py": "9bc40910a61f960591be3ce5811a9bed3294ef92ebf78340290e5fc3cc502359",
+    "configs/auxaudit/aux-audit-v1.2.1.json": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+  },
+  "count_command": ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.2.1.json --stage pitch-count",
+  "range_account": {
+    "before": {
+      "segments": 18571,
+      "chord_clips": 3570,
+      "progression_chords": 15001,
+      "files": 9446,
+      "hours": 11.310066
+    },
+    "matched_by_rule": {
+      "R1": {
+        "segments": 1730,
+        "chord_clips": 213,
+        "progression_chords": 1517,
+        "files": 1052,
+        "hours": 1.020348
+      },
+      "R2": {
+        "segments": 418,
+        "chord_clips": 0,
+        "progression_chords": 418,
+        "files": 157,
+        "hours": 0.232222
+      },
+      "R3": {
+        "segments": 0,
+        "chord_clips": 0,
+        "progression_chords": 0,
+        "files": 0,
+        "hours": 0.0
+      }
+    },
+    "added_by_rule": {
+      "R1": {
+        "segments": 1730,
+        "chord_clips": 213,
+        "progression_chords": 1517,
+        "files": 1052,
+        "hours": 1.020348
+      },
+      "R2": {
+        "segments": 36,
+        "chord_clips": 0,
+        "progression_chords": 36,
+        "files": 33,
+        "hours": 0.02
+      },
+      "R3": {
+        "segments": 0,
+        "chord_clips": 0,
+        "progression_chords": 0,
+        "files": 0,
+        "hours": 0.0
+      }
+    },
+    "excluded": {
+      "segments": 1766,
+      "chord_clips": 213,
+      "progression_chords": 1553,
+      "files": 1052,
+      "hours": 1.040348
+    },
+    "remaining": {
+      "segments": 16805,
+      "chord_clips": 3357,
+      "progression_chords": 13448,
+      "files": 8824,
+      "hours": 10.269718
+    },
+    "remaining_hours": 10.269718,
+    "scored_after_deduplication": 15872,
+    "p2_pool_before": 5401,
+    "p2_pool_after": 4797,
+    "p2_clips_lost": 604,
+    "p2_clips_lost_by_remaining_scored_chords": {
+      "0": 354,
+      "1": 250
+    },
+    "p3_groups_before": 54,
+    "p3_groups_after": 54,
+    "p3_group_sizes": {
+      "mode aug-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode aug-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode aug-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode dim-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode dim-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode dim-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode dim7-chord inversion 0": {
+        "before": 85,
+        "after": 84
+      },
+      "mode dim7-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode dim7-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode dim7-chord inversion 3": {
+        "before": 85,
+        "after": 75
+      },
+      "mode maj-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode maj-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode maj-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode maj7-chord inversion 0": {
+        "before": 85,
+        "after": 82
+      },
+      "mode maj7-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode maj7-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode maj7-chord inversion 3": {
+        "before": 85,
+        "after": 74
+      },
+      "mode min-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode min-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode min-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode min7-chord inversion 0": {
+        "before": 85,
+        "after": 83
+      },
+      "mode min7-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode min7-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode min7-chord inversion 3": {
+        "before": 85,
+        "after": 74
+      },
+      "mode min7b5-chord inversion 0": {
+        "before": 85,
+        "after": 83
+      },
+      "mode min7b5-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode min7b5-chord inversion 2": {
+        "before": 85,
+        "after": 78
+      },
+      "mode min7b5-chord inversion 3": {
+        "before": 85,
+        "after": 75
+      },
+      "mode seventh-chord inversion 0": {
+        "before": 85,
+        "after": 83
+      },
+      "mode seventh-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode seventh-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode seventh-chord inversion 3": {
+        "before": 85,
+        "after": 74
+      },
+      "mode sixth-chord inversion 0": {
+        "before": 85,
+        "after": 84
+      },
+      "mode sixth-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode sixth-chord inversion 2": {
+        "before": 85,
+        "after": 77
+      },
+      "mode sixth-chord inversion 3": {
+        "before": 85,
+        "after": 74
+      },
+      "mode sus2-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode sus2-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode sus2-chord inversion 2": {
+        "before": 85,
+        "after": 79
+      },
+      "mode sus4-chord inversion 0": {
+        "before": 85,
+        "after": 85
+      },
+      "mode sus4-chord inversion 1": {
+        "before": 85,
+        "after": 81
+      },
+      "mode sus4-chord inversion 2": {
+        "before": 85,
+        "after": 76
+      },
+      "root A": {
+        "before": 294,
+        "after": 264
+      },
+      "root Ab": {
+        "before": 294,
+        "after": 276
+      },
+      "root B": {
+        "before": 294,
+        "after": 260
+      },
+      "root Bb": {
+        "before": 294,
+        "after": 263
+      },
+      "root C": {
+        "before": 336,
+        "after": 300
+      },
+      "root C#": {
+        "before": 294,
+        "after": 294
+      },
+      "root D": {
+        "before": 294,
+        "after": 290
+      },
+      "root E": {
+        "before": 294,
+        "after": 287
+      },
+      "root Eb": {
+        "before": 294,
+        "after": 288
+      },
+      "root F": {
+        "before": 294,
+        "after": 282
+      },
+      "root F#": {
+        "before": 294,
+        "after": 277
+      },
+      "root G": {
+        "before": 294,
+        "after": 276
+      }
+    },
+    "k1_pool_sizes": {
+      "jazznet": 4240,
+      "jazznet-chord-clips": 2224
+    },
+    "clip_level": {
+      "chord_above_116": 267,
+      "chord_above_127": 0,
+      "chord_all_notes_within_26_110": 4852,
+      "chord_clips": 5525,
+      "progression_above_116": 874,
+      "progression_above_127": 157,
+      "progression_all_notes_within_26_110": 4512,
+      "progression_clips": 5876
+    }
+  },
+  "differences_explained": {
+    "R1": "1,730 segments, equal to the v1.2 implementer count; clip-level counts equal the main session counts (5,876/874/157/4,512 progressions; 5,525/267/0 chord files)",
+    "R1_files": "1,052 files, not 1,087: in 35 progression clips the note above 116 sounds only in unlabelled (X) chords",
+    "R3": "0 segments: every twin of an excluded clip already matches R1 or R2 itself",
+    "K1_pool": "4,240 progression clips, not 4,512: 364 of the 4,512 have fewer than 2 scored chords; 92 are added because the out-of-range notes sound only in chords that are not scored (32 with an excluded chord, 60 with an unlabelled one)"
+  },
+  "preparation_on_real_files": {
+    "counts": {
+      "jazznet": 18571,
+      "jazznet_chord_clips": 3570,
+      "jazznet_progression_chords": 15001,
+      "aam": 1368,
+      "aam_songs": 20,
+      "guitarset_recordings": 120
+    },
+    "tasks": {
+      "aam": 20,
+      "jazznet": 7891,
+      "guitarset": 112,
+      "K1 aam": 20,
+      "K1 jazznet": 200,
+      "K1 jazznet-chord-clips": 200
+    },
+    "spans": 20294,
+    "k1_plan": {
+      "aam": 20,
+      "jazznet": 200,
+      "jazznet-chord-clips": 200
+    },
+    "pools": {
+      "aam": 20,
+      "jazznet": 4797,
+      "guitarset": 112
+    },
+    "conflicts": {
+      "aam": 0,
+      "jazznet": 0,
+      "guitarset": 0
+    },
+    "seconds": 68,
+    "note": "labels, hashes, pinned account and task list; no audio decoded, no score"
+  },
+  "timing": "v1.2 smoke (15.9 min extrapolated, cap 60) stands; not repeated, as the protocol says",
+  "tests": [
+    {
+      "command": ".venv/Scripts/python -m unittest tests.test_aux_audit_v12",
+      "passed": 28,
+      "failed": 0
+    },
+    {
+      "command": ".venv/Scripts/python -m unittest tests.test_aux_audit_v121",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "command": ".venv/Scripts/python -m unittest tests.test_aux_audit_v11",
+      "passed": 20,
+      "failed": 0
+    },
+    {
+      "command": ".venv/Scripts/python -m unittest tests.test_aux_audit tests.test_notebook_setup",
+      "passed": 35,
+      "failed": 0
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "result": "pass"
+    }
+  ],
+  "gate_command": ".venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v1.2.1.json --stage pitch",
+  "not_verified": [
+    "controls K1-K3 and gates P1-P3 on real data",
+    "full wall time",
+    "full test suite"
+  ]
+}
