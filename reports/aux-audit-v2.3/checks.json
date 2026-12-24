@@ -1,0 +1,50 @@
+{
+  "protocol": "aux-audit-v2.3",
+  "dataset": "secd",
+  "validation": {
+    "moved": 120,
+    "missed": 2,
+    "unmoved": 2094,
+    "false_alarms": 24,
+    "false_alarm_share": 0.011461318051575931,
+    "cost_shares": [
+      0.029831266896616016,
+      0.04008576489232777
+    ],
+    "missed_holds": true,
+    "false_alarms_hold": false,
+    "cost_holds": true,
+    "holds": false
+  },
+  "exclusion_applied": false,
+  "clips_removed": 0,
+  "mechanical_decision": "INCONCLUSIVE: the validation failed; nothing removed, v2.2 stays as it is",
+  "v2_2_result": "unchanged and on record",
+  "receipts": {
+    "reports/aux-audit-v2.3/validation-1.json": "f8c2d19a97a261c6e91d6426678433f56536f3ddc67325a54d841dbaadb9d91f",
+    "reports/aux-audit-v2.3/validation-2.json": "ea24537c1bf8a95ea19c0afbdb83ab57658293e1b7bf124702265874a95c17e4"
+  },
+  "run": {
+    "protocol": "aux-audit-v2.3",
+    "tag": "exp/aux-audit-v2.3",
+    "tag_commit": "e0a0750424ac6993db452df3b17b59655d55eef3",
+    "head": "9ef65e134610d8971c76f166c2d1936a07b5fdfb",
+    "started_at_utc": "2026-12-24T15:24:30+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    },
+    "wall_seconds": 0.3,
+    "all_stages_seconds": 207.4,
+    "cap_minutes": 30,
+    "within_cap": true
+  }
+}
