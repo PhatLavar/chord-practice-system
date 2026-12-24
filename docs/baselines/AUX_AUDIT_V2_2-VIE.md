@@ -11,7 +11,7 @@
 > | Clip phần chọn (development) | 52,13% | 96,39% |
 > | Clip phần xác nhận (confirmation) | 66,67% | 98,54% |
 >
-> Result-verifier tìm ra điều này bằng một phép thử tự đặt thêm, chọn sau khi đã thấy các clip thua. Có hai nốt nằm ở mức ranh giới, và chưa rõ nguyên nhân. Quyết định đã khóa không đổi. **Có loại các clip này hay không vẫn còn mở và cần PhatLavar quyết định.**
+> Result-verifier tìm ra điều này bằng một phép thử tự đặt thêm, chọn sau khi đã thấy các clip thua. Có hai nốt nằm ở mức ranh giới, và chưa rõ nguyên nhân. Quyết định đã khóa không đổi. **Các clip này vẫn còn trong danh sách:** PhatLavar đã đồng ý loại chúng bằng một luật đo, nhưng luật đó không qua được bước thử, nên chưa bỏ clip nào ([mục 7](#7-bước-tiếp-nối-aux-audit-v23-chưa-kết-luận-được)).
 
 [AUX-AUDIT-v2](AUX_AUDIT_V2-VIE.md) vẫn được giữ trong hồ sơ, với kết quả CHƯA KẾT LUẬN ĐƯỢC cho SECD. v2.2 thay thế nó làm trạng thái hiện tại của SECD. isolated-guitar-chords không bị ảnh hưởng.
 
@@ -103,9 +103,34 @@ Công cụ mới bỏ 25 clip: 13 vì lệch dây và 12 vì không đo được
 - Các [giới hạn về A7 của v2](AUX_AUDIT_V2-VIE.md#chưa-kiểm-chứng) cũng áp dụng ở đây.
 - Không có `result-verification.json`, vì verifier được yêu cầu không sửa báo cáo.
 
-## 7. Bước tiếp theo
+## 7. Bước tiếp nối: AUX-AUDIT-v2.3 (CHƯA KẾT LUẬN ĐƯỢC)
 
-1. PhatLavar quyết định có loại các clip có nốt sai cao độ hay không.
-2. Sau đó là protocol train cho F và việc tải AAM.
+**Đã kiểm chứng ngày 24/12/2026. Bước thử trên âm thanh nhân tạo không đạt, nên audio SECD không được đo và không clip nào bị bỏ.**
+
+**Mục đích.** Đo cả 1.119 nốt gốc bằng một luật chốt từ trước, rồi bỏ các clip có nốt sai rõ ràng. PhatLavar đồng ý ngày 24/12/2026 và bản protocol đã LOCKED (nguyên văn ở [phụ lục B, tiếng Anh](AUX_AUDIT_V2_2.md#appendix-b-locked-protocol-v23)); PhatLavar chưa xem lại từng con số trong đó.
+
+**Luật, nói ngắn gọn.** So độ lớn của mỗi nốt ở đúng cao độ ghi trong tên với độ lớn ở các cao độ khác, trên nhiều clip. Một nốt bị coi là sai nếu cao độ mạnh nhất lệch từ 70 cent trở lên và to hơn ít nhất 3 dB. Các clip có nốt đó bị bỏ; clip của nốt có ít hơn 5 clip dùng được cũng bị bỏ. Luật không hề nhìn vào kết quả P1. Trước hết, luật phải qua bước thử trên hai bản SECD nhân tạo, nơi đã biết sẵn đáp án:
+
+| Giới hạn | Cho phép | Kết quả | |
+|---|---|---|---|
+| Bỏ sót nốt sai | tối đa 6 trên 120 | 2 | đạt |
+| Báo nhầm nốt đúng thành sai | tối đa 0,5% (10 nốt) | 24 trên 2.094 = **1,15%** | **không đạt** |
+| Clip bị mất chỉ vì các nốt đúng | tối đa 5% ở mỗi bản | 2,98% và 4,01% | đạt |
+
+Theo luật đã khóa, chỉ cần một giới hạn không đạt thì không áp dụng gì, và không được chỉnh lại các con số.
+
+**Lỗi code (result-verifier tìm ra).** Bản khóa yêu cầu chặn các cao độ cách họa âm của nốt khác trong vòng 90 cent, kể cả đúng 90. Trong hàm `open_offsets` ([source_pitch.py](../../src/acr/data/auxaudit/source_pitch.py)), sai số làm tròn khiến nhiều trường hợp đúng 90 cent không bị chặn. Nếu tính chính xác thì có 17 lần báo nhầm, 2 nốt bị bỏ sót, và mất 2,45% và 3,11% clip. 17 vẫn nhiều hơn mức 10 cho phép, nên quyết định không đổi. **Code chưa được sửa; phải sửa trước khi dùng lại.**
+
+**Nguyên nhân báo nhầm (chỉ là chẩn đoán của verifier).** Nốt cần đo thì nhỏ, còn âm của các nốt khác tràn ra ngay ngoài vùng bị chặn. 19 trên 24 trường hợp nằm cách vùng bị chặn không quá 5 cent, và 19 trên 24 đến từ nốt có độ lớn trung bình dưới −20 dB. Khi cho nốt đó to lên, cả 24 trường hợp đều thành đúng. Ở khoảng một nửa số trường hợp, các nốt đi cùng vốn cũng bị dời cao độ góp thêm vào lỗi.
+
+**Trạng thái.** SECD vẫn là ADMIT-WITH-MASK theo v2.2, ở mức ứng viên. Các nốt sai cao độ, trong ít nhất 510 trên 10.727 clip, vẫn còn trong danh sách. Đây là lỗi nhãn đã biết, cần lưu ý nếu sau này train.
+
+**CHƯA kiểm chứng:** luật này hoạt động ra sao trên audio SECD thật (không được phép đo sau khi bước thử không đạt); các bản nhân tạo ngẫu nhiên khác; việc không có lần chạy nào không được ghi lại. Không có `result-verification.json`, vì verifier được yêu cầu không sửa báo cáo.
+
+Commit: `e0a0750` (code, tag `exp/aux-audit-v2.3`), `9ef65e1` (receipt của bước thử), `1346d92` (quyết định). [Config](../../configs/auxaudit/aux-audit-v2.3.json), [receipt](../../reports/aux-audit-v2.3), [test](../../tests/test_aux_audit_v23.py) (37 pass; toàn bộ 437 test, 0 lỗi).
+
+## 8. Bước tiếp theo
+
+**Còn mở:** PhatLavar quyết định có tạm gác SECD và bắt đầu làm protocol train cho F với AAM, jazznet và isolated-guitar-chords hay không. Đây là đề xuất của phiên chính, chưa được duyệt.
 
 Chưa cho phép train hay tải gì.

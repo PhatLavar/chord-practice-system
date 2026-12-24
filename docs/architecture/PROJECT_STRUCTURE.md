@@ -38,7 +38,7 @@ src/acr/
   experiments/
     step0/run.py         # Step 0 F + HMM control
     s2a/{targets,run}.py # S2a pseudo-label bank and student stages
-    auxaudit/            # AUX-AUDIT-v1 to v2.2 auxiliary-data admission audit (run, probe, amend, pitch_check, note_range, aam_content, v2_audit, v2_pitch, v2_decide, v22_validation, v22_secd, v22_decide); readers in data/auxaudit/
+    auxaudit/            # AUX-AUDIT-v1 to v2.3 auxiliary-data admission audit (run, probe, amend, pitch_check, note_range, aam_content, v2_audit, v2_pitch, v2_decide, v22_validation, v22_secd, v22_decide, v23_worlds, v23_notes, v23_decide); readers in data/auxaudit/
   vendor/btc/            # Pinned upstream code and MIT/provenance files, unchanged
 tools/verify_structure.py  # The only tool left in tools/
 ```

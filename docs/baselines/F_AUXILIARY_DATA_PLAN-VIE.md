@@ -165,4 +165,6 @@ Bước tiếp theo nằm ở mục bên dưới.
 
 **Còn mở:** ít nhất 18 nốt gốc vang lệch 55–240 cent so với cao độ ghi trong tên, ở 510 clip được giữ (4,8%). Không gate nào bắt được điều này.
 
-**Bước tiếp theo:** PhatLavar quyết định có loại các clip đó hay không; sau đó là protocol train cho F và việc tải AAM. Chưa cho phép train hay tải gì.
+**Bước tiếp nối, AUX-AUDIT-v2.3: CHƯA KẾT LUẬN ĐƯỢC.** Luật dùng để tìm và bỏ các clip có nốt sai cao độ không qua được bước thử trên âm thanh nhân tạo (báo nhầm 1,15%, chỉ cho phép tối đa 0,5%). Audio SECD không được đo và không clip nào bị bỏ, nên các nốt này vẫn là lỗi nhãn đã biết, cần lưu ý nếu sau này train ([chi tiết](AUX_AUDIT_V2_2-VIE.md#7-bước-tiếp-nối-aux-audit-v23-chưa-kết-luận-được)).
+
+**Bước tiếp theo (còn mở):** PhatLavar quyết định có tạm gác SECD và bắt đầu làm protocol train cho F với AAM, jazznet và isolated-guitar-chords hay không. Đây là đề xuất của phiên chính, chưa được duyệt. Chưa cho phép train hay tải gì.

@@ -11,7 +11,7 @@
 > | Development clips | 52.13% | 96.39% |
 > | Confirmation clips | 66.67% | 98.54% |
 >
-> The result-verifier found this with an ad hoc check chosen after seeing the losses. Two of the notes are borderline, and the cause is unknown. The locked decision does not change. **Whether to exclude these clips is open and needs PhatLavar's decision.**
+> The result-verifier found this with an ad hoc check chosen after seeing the losses. Two of the notes are borderline, and the cause is unknown. The locked decision does not change. **These clips are still in the list:** PhatLavar approved removing them by a measured rule, but that rule failed its validation, so nothing was removed ([section 7](#7-follow-up-aux-audit-v23-inconclusive)).
 
 [AUX-AUDIT-v2](AUX_AUDIT_V2.md) stays on record as INCONCLUSIVE for SECD. v2.2 supersedes it as the current state of SECD. isolated-guitar-chords is not affected.
 
@@ -103,10 +103,35 @@ The new measurement drops 25 clips: 13 for tuning and 12 with no estimate. Of th
 - The [A7 limits of v2](AUX_AUDIT_V2.md#not-verified) also apply here.
 - There is no `result-verification.json`, because the verifier was told not to edit reports.
 
-## 7. Next step
+## 7. Follow-up: AUX-AUDIT-v2.3 (INCONCLUSIVE)
 
-1. PhatLavar decides whether to exclude the clips with mis-pitched notes.
-2. Then a training protocol for F and the AAM download.
+**Verified on 24 December 2026. The synthetic validation failed, so SECD audio was not measured and no clip was removed.**
+
+**Purpose.** Measure all 1,119 source notes with one rule fixed in advance, and remove the clips that contain a clearly wrong note. PhatLavar approved this on 2026-12-24 and the note is LOCKED ([appendix B](#appendix-b-locked-protocol-v23)); PhatLavar has not reviewed its constants one by one.
+
+**Rule in brief.** Compare each note's level at its listed pitch with its level at other pitches, over several clips. A note is mis-pitched if the strongest pitch is 70 cents or more away and at least 3 dB louder. Its clips are removed, and so are the clips of a note with fewer than 5 usable clips. The rule never looks at a P1 result. It first had to pass a test on two artificial copies of SECD, where the right answers are known:
+
+| Limit | Allowed | Result | |
+|---|---|---|---|
+| Wrong notes missed | at most 6 of 120 | 2 | pass |
+| False alarms | at most 0.5% (10 notes) | 24 of 2,094 = **1.15%** | **fail** |
+| Clips lost only because of correct notes | at most 5% in each copy | 2.98% and 4.01% | pass |
+
+Under the locked rule, one failed limit means nothing is applied and the constants are not adjusted.
+
+**Code defect (found by the result-verifier).** The locked text blocks pitches within 90 cents of another note's harmonics, including exactly 90. In `open_offsets` ([source_pitch.py](../../src/acr/data/auxaudit/source_pitch.py)), rounding leaves many cases at exactly 90 cents open. Read exactly, there are 17 false alarms, 2 missed notes and costs of 2.45% and 3.11%. 17 is still above the 10 allowed, so the decision is the same. **The code is not fixed; it must be fixed before any reuse.**
+
+**Cause of the false alarms (verifier's diagnosis only).** The listed note is quiet, and sound from the other notes spills just past the blocked zone. 19 of the 24 lie within 5 cents of a blocked zone, and 19 of the 24 come from notes with a mean level under −20 dB. With the note made loud, all 24 become correct. Partner notes that were themselves moved add to about half of the cases.
+
+**State.** SECD stays ADMIT-WITH-MASK under v2.2, as a candidate. The mis-pitched notes, in at least 510 of 10,727 clips, are still in the list. This is a known label error for any later training.
+
+**NOT verified:** how the rule behaves on real SECD audio (forbidden after the failure); other random artificial copies; that no unrecorded run took place. There is no `result-verification.json`, because the verifier was told not to edit reports.
+
+Commits: `e0a0750` (code, tag `exp/aux-audit-v2.3`), `9ef65e1` (validation receipts), `1346d92` (decision). [Config](../../configs/auxaudit/aux-audit-v2.3.json), [receipts](../../reports/aux-audit-v2.3), [tests](../../tests/test_aux_audit_v23.py) (37 pass; full suite 437 run, 0 failed).
+
+## 8. Next step
+
+**Open:** PhatLavar decides whether to put SECD on hold and start a training protocol for F with AAM, jazznet and isolated-guitar-chords. The main session proposed this; it is not approved.
 
 No training or download is authorized.
 
@@ -243,3 +268,130 @@ LOCKED by PhatLavar on 2026-12-24 ("Duyệt, khóa đi"), v2.2-D1 to v2.2-D9 all
 **Checked before the lock (main session, v2 receipts only):** the 6 components and their loudness groups; 1,679 development and 8,849 confirmation clips, each component with all 8 qualities and 12 roots; hours after the cap 2.50 / 2.33 / 2.00 / 1.45. From the v2 scores: second-half win share 87.0% for clips under 0.75 s kept, 78.5% for 0.75 to 1 s, 74.3% for 1 to 1.3 s, 72.1% above. This confirms the 70-79% figure and shows again that the run is not blind.
 
 **Condition from PhatLavar:** no step may need them to listen or check by hand.
+
+## Appendix B: locked protocol v2.3
+
+Copied word for word from the gitignored note `.claude/handoff/01-protocol-designer-v2.3.md` (sha256 `a333f192d96a4fd2a18993faa4590f792041e955cfa3d330f90ad2723e704c2a`). Only the title line is dropped and heading levels are shifted. Not edited after results.
+
+Stage 01 (protocol-designer), 2026-12-24, for PhatLavar. **Status: LOCKED, see the end.** An addendum to v2.2. Everything not named here is inherited unchanged: decision, gates, thresholds, masks, 0.50 s cap, train side only.
+
+**Scope PhatLavar approved ("Đồng ý, làm v2.3"):** (1) re-measure all source notes under one rule locked first; (2) a note that is clearly wrong, or has too few clips to measure, removes every clip containing it; (3) removal only, no clip added, no listening, no Kaggle, no download.
+
+**Question.** Which SECD source notes do not sound at their listed pitch, and what is left without them?
+**Anti-claim.** "Clips were removed because they lost P1." The rule never reads a win, a loss or a score.
+**Not blind.** The verifier had already found 18 wrong notes, and I know their range (55–240 cents) and their effect on P1. No constant below was fitted to those notes.
+
+#### 1. Measuring one source note
+
+Population: the 10,727 clips with an empty rule in `reports/aux-audit-v2.2/clips.csv`. Source notes: the distinct names in `sources` of the v2 `groups.csv` for those clips (about 1,141 according to the coordinator). The exact count is taken from the names and written into the config before the tag; a different count at run time stops the run. Each name's pitch must be among its clip's listed notes, otherwise stop.
+
+| Step | Rule |
+|---|---|
+| Clips used | Byte-identical audio once. At most **24** per note: repeatedly take the clip whose most-used partner note has been used least so far; ties go to the smallest SHA-256 of `20261226:` + clip name |
+| Span | The kept span in v2.2 `clips.csv`, length T. Spectrum as in v2.2 (Hann, at least 2^17 points) |
+| Offsets tested | −450 to +450 cents from the listed pitch, in 5-cent steps |
+| Reference | **A440**, not the clip's own tuning, which a wrong note can bias. The chord label is also judged against A440 |
+| Harmonics | 1–4, from 100 Hz to 0.45 x sample rate. With these four and ±450 cents, a note's harmonic is never mistaken for its neighbour (3 to 4 is 498 cents) |
+| Level L | Spectral power smoothed with a 30-cent Gaussian (standard deviation, cut at 3), in dB. The width merges vibrato into one peak |
+| Other chord notes | An offset is blocked for a harmonic if it lies within 90 cents or 4/T Hz, whichever is larger, of harmonics 1–8 of another listed note |
+| Usable clip | At least one harmonic whose whole ±50-cent window around the listed pitch is unblocked |
+| Per clip | At each offset: L minus the highest L within ±50 cents of the listed pitch, same clip and harmonic, averaged over the harmonics open at that offset |
+| Over clips | Median, D(x), at each offset open in at least 5 clips. A partner that is itself wrong changes from clip to clip, so the median suppresses it |
+| Audible | Highest L within ±50 cents, minus the median L over that harmonic's open offsets; mean over harmonics, median over clips |
+
+#### 2. Verdict per note, first match applies
+
+x* is the offset with the highest D.
+
+| Code | Verdict | Condition | Its clips |
+|---|---|---|---|
+| N3 | Not measurable, too few | Fewer than **5** usable clips | Removed |
+| N1 | Mis-pitched | x* is **70 cents or more** away, and D there is at least **3 dB** above the best within ±30 cents | Removed |
+| N2 | Borderline | Not N1, and either x* is more than 50 cents away, or some offset of 100 cents or more is within 3 dB of D(x*) | **Kept, reported** |
+| N4 | Not audible at the listed pitch | Not N1 or N2, and audible level under **10 dB** | **Kept, reported** |
+| – | OK | Everything else | Kept |
+
+A clip goes if **any** of its notes is N1 or N3, the two cases PhatLavar approved. N2 and N4 remove nothing: their notes, clips and hours are counted and reported, and removing them needs a new decision by PhatLavar. All applicable codes are recorded. Each note counts once, whatever its neighbours' verdicts; there is no second pass.
+
+**What this cannot detect:**
+- Octave errors. They do not change the chroma label, but they can change the bass part of the input and the inversion.
+- Errors under about 50 cents.
+- An error above 450 cents is not located. It is at most reported, if the listed pitch is then too quiet (N4). It can be missed if the wrong note's harmonics fall on the listed ones, for example a fifth above an octave.
+- A note wrong in only a minority of its clips, or only after the kept span.
+- A wrong instrument, bowing or loudness.
+
+#### 3. Validation on known answers, before any SECD audio (stage N)
+
+Two artificial copies of SECD ("worlds"), seeds 20261227 and 20261228. Each uses the real table of which source note occurs in which clip, the real listed notes and the real span lengths, but **only synthetic sound**. The clip choice and code are those of sections 1 and 2.
+
+- Each source note is drawn once and reused in all its clips: vibrato, offset within ±15 cents, level, decay and phases, with the ranges of `string_mix.py`. Fresh noise per clip, −40 dB.
+- The whole world is offset by −15 cents (first) or +15 cents (second).
+- Per world, **60 notes are moved**: 12 each by 100, 150, 200, 300 and 400 cents, half up and half down. A further 12 are moved by 60 or 80 cents; these are reported, not judged. Moved notes are drawn from notes with at least 5 clips.
+
+| Limit, both worlds together | Pass |
+|---|---|
+| Missed: moved note whose clips are not removed (any verdict other than N1 or N3) | At most **6 of 120** (5%) |
+| False alarm: unmoved note judged N1 (N2 is reported) | At most **0.5%** of unmoved notes. Strict because one note removes many clips |
+| Cost: kept clips removed only because of unmoved notes, N1 or N3 | At most **5%** in each world |
+
+**If any limit fails:** SECD audio is not measured, no exclusion is applied, v2.3 is recorded as INCONCLUSIVE, and v2.2 stays as it is. Constants are not adjusted; another attempt needs a new note.
+
+**What it cannot show:** the mixes are idealised strings. Real bow noise, uneven harmonics and room sound may give more false alarms or misses.
+
+#### 4. Safeguard and outcomes
+
+| Result | Consequence |
+|---|---|
+| Validation passes, and at most **10%** of clips (1,072 of 10,727) would go | Exclusion applied. SECD stays ADMIT-WITH-MASK with the smaller list, after the result-verifier |
+| More than 10% would go | **Nothing is applied.** The counts per code go back to PhatLavar |
+| Under 0.5 h left (inherited A5 floor) | Nothing is applied; back to PhatLavar. Not expected: even 10% of clips leaves about 1.3 h |
+| Validation fails, or the run stops | Nothing is applied; INCONCLUSIVE |
+
+The 10% is about twice the 5% PhatLavar was told. One run, recorded whatever it is.
+
+#### 5. Recount, report only
+
+- Clips and hours removed per code and per part; clips left per quality, root, quality-inversion group and component; hours with the NNLS window inside.
+- P1, P3 and P4 on the remaining confirmation clips, filtered from v2.2 `segments.csv`. v2.2 no-estimate clips stay counted as losses.
+- P1 and P4 on the remaining development clips. v2.2 did not save results per development clip, so these are scored again with the v2.2 code. They must first reproduce 1481, 1458 and 1436 of 1,677; otherwise these figures are reported as unavailable.
+- Overlap with the 18 known notes, computed after the verdicts are written. **Information only.**
+
+These scores **cannot change the decision**. Removing notes that do not match their label raises P1 by construction, so a rise is no evidence of quality. If a score falls below its gate, that is reported to PhatLavar.
+
+#### 6. Running it
+
+| Item | Value |
+|---|---|
+| Identity | `aux-audit-v2.3`, tag `exp/aux-audit-v2.3`, config `configs/auxaudit/aux-audit-v2.3.json` |
+| Outputs in `reports/aux-audit-v2.3/` | `validation-1.json`, `validation-2.json`, `notes.csv` (every note: clips, x*, margin, audible level, code), `clips.csv` (v2.2 rows plus codes), `recount.json`, `checks.json`. Refuse to overwrite |
+| Order | Tag; both worlds; **commit their receipts**; measure notes; decide and recount. The measuring stage refuses to run without committed, passing receipts |
+| At the same time | The two worlds (3 workers each). Then note measurement and development rescoring (3 each) |
+| Limits | Local, at most 6 workers in total, one BLAS thread each, 30 minutes in total. Run time not measured; smoke on synthetic sound only |
+| Tests before the tag | One moved and one correct note on simple tones, blocking, clip choice, each code, the 10% stop, "nothing added" |
+
+#### 7. NOT verified
+
+- How well the rule works, on synthetic or real sound. I ran nothing.
+- The exact number of source notes, and how many have fewer than 5 usable clips. This could remove more than the 5% PhatLavar was told.
+- The share removed and the hours left (about 1.37 h is what the coordinator reported).
+- The constants and limits are my choices, not taken from a paper; no literature was searched.
+- The cause of the wrong notes, and whether they are wrong in the original recordings or only in SECD.
+- `sources` names the second violin as its violin original. I assume that copy is only slightly detuned (about 15 cents).
+- Git status (no shell). No skill used.
+- The 18 known notes are saved in `.claude/handoff/known-notes-v2.2.json`, sha256 `f9877ebdd6a6fa38830efc1ae35c2f6f8409be33b840558595b02e308c9c0906`; used only for the overlap report.
+
+#### 8. Decisions for PhatLavar
+
+| ID | Decision | Recommendation | Reason in plain words |
+|---|---|---|---|
+| v2.3-D1 | Measure every note by sections 1 and 2 | Yes | The same test for all notes, not only the 18 already seen |
+| v2.3-D2 | Also remove **borderline** notes (N2) | **No: report only** | Outside what PhatLavar approved; they decide after seeing the count |
+| v2.3-D3 | Also remove notes that are **too quiet to hear at their pitch** (N4) | **No: report only** | Outside what PhatLavar approved; they decide after seeing the count |
+| v2.3-D4 | Test on artificial sound first, with the limits in section 3 | Yes | We know the right answers there, so we can see whether the test works |
+| v2.3-D5 | Stop and ask again if more than 10% of clips would go | Yes | You were told about 5%; twice that is a different decision |
+| v2.3-D6 | New scores are for information only | Yes | Taking out bad notes must raise the scores, so that proves nothing |
+| v2.3-D7 | If the test fails, remove nothing and do not adjust it | Yes | Adjusting until it works would prove nothing |
+
+#### Lock
+
+LOCKED by PhatLavar on 2026-12-24 ("Đồng ý, làm v2.3", given for writing, locking and running this rule). The main session narrowed the draft to that approval before the lock: N2 and N4 are reported and remove nothing. PhatLavar has not reviewed the constants one by one.

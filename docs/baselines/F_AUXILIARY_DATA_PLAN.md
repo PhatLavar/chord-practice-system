@@ -165,4 +165,6 @@ The next step is in the section below.
 
 **Open:** at least 18 source notes sound 55–240 cents from their listed pitch, in 510 kept clips (4.8%). No gate catches this.
 
-**Next step:** PhatLavar decides whether to exclude those clips; then a training protocol for F and the AAM download. No training or download is authorized.
+**Follow-up, AUX-AUDIT-v2.3: INCONCLUSIVE.** A rule to find and remove clips with mis-pitched notes failed its synthetic validation (false alarms 1.15%, at most 0.5% allowed). SECD audio was not measured and no clip was removed, so these notes remain a known label error for any later training ([details](AUX_AUDIT_V2_2.md#7-follow-up-aux-audit-v23-inconclusive)).
+
+**Next step (open):** PhatLavar decides whether to put SECD on hold and start a training protocol for F with AAM, jazznet and isolated-guitar-chords. The main session proposed this; it is not approved. No training or download is authorized.
