@@ -1,0 +1,73 @@
+{
+  "protocol": "aux-audit-v2.2",
+  "base_commit": "ab31a3d",
+  "status": "implemented; stage V, development and confirmation not run",
+  "protocol_note_sha256": "30a75f9a719574b7a3e02e8a4bbd640044682b82658e605da6d7fc59a86c6f49",
+  "tests": [
+    {
+      "command": "PYTHONPATH=\"src;tests\" .venv/Scripts/python -m unittest test_aux_audit_v22",
+      "ran": 28,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "full suite, 36 modules in 5 parallel parts",
+      "ran_by_part": [
+        47,
+        59,
+        95,
+        135,
+        64
+      ],
+      "ran": 400,
+      "skipped": 0,
+      "failed": 0,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "exit_code": 0
+    }
+  ],
+  "smoke": {
+    "note": "times and shapes only; strings used a seed other than the locked one",
+    "items": 181,
+    "extrapolated_minutes": {
+      "jazznet": 0.3,
+      "strings": 0.3,
+      "development": 4.7,
+      "confirmation": 10.8
+    },
+    "cap_minutes": 30
+  },
+  "input_checks": {
+    "secd_files_rehashed": 13266,
+    "seconds": 76,
+    "clips_after_L2_L3": {
+      "development": 1764,
+      "confirmation": 9466
+    },
+    "v2_scored": {
+      "development": 1679,
+      "confirmation": 8849
+    },
+    "k3_can_be_carried": true
+  },
+  "sha256_lf": {
+    "configs/auxaudit/aux-audit-v2.2.json": "105346eaded54d2d6f7f39ca89c02cea86953796e4caad88bdbab6ca8dfb2ef1",
+    "src/acr/data/auxaudit/note_tuning.py": "d5086649fced67aee2227a109eda6d73a8bc720b1a3a27c76c7b427363f99764",
+    "src/acr/data/auxaudit/string_mix.py": "df63b1b222cff4c43ec5bec2b65f7229ad610325f7a55656acf81539a5243444",
+    "src/acr/experiments/auxaudit/v22_decide.py": "b2bb194ceb8266cba2dabb9d5dcaa123fd2d7e43833ca3e94aa5dcac2b372d3a",
+    "src/acr/experiments/auxaudit/v22_secd.py": "280c9611bf24c2f09d5ebc084b51d5528c86cf33509affe6633b372bfdac8303",
+    "src/acr/experiments/auxaudit/v22_validation.py": "7784fa888bf56502130b2c848fa2c5b23018aa7618586631cb2fc901f7e07ffc",
+    "tests/test_aux_audit_v22.py": "c00e87dd6f4974c8e1f3db52b0d54edbc2c156da4e249346b8a64441d58a1f94",
+    "src/acr/experiments/auxaudit/common.py": "fb39dfa6493ab9419f99a8731036fbd23c68fb9269b49e60b19875d4dbef012a",
+    "src/acr/experiments/auxaudit/run.py": "322e552e05737f364d7a75314d85c651eca2f5e2974d827e3b6154f5dbadefe6"
+  }
+}

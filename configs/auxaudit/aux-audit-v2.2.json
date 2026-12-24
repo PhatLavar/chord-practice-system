@@ -1,0 +1,227 @@
+{
+  "protocol": "aux-audit-v2.2",
+  "kind": "SECD-only re-audit: note-based tuning measurement, a label-free time cap, development and confirmation split. No training, download or doc change is authorized by this config.",
+  "tag": "exp/aux-audit-v2.2",
+  "locked": {
+    "date": "2026-12-24",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer.md",
+        "sha256": "6383ee3a3d12139be28834a10538f2aa8c148693575dd5bb4384c9dc7ab7c1b1"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.1.md",
+        "sha256": "8c71538ef8221a0fbaa4a1b21d36d256a04988f26e3ded127199da03cf70cd6e"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.md",
+        "sha256": "b2ce59ee4a4a6b704a6680234fc7c6e310840cc383e79398d1549d2c375792df"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.1.md",
+        "sha256": "5b495405b5038fcd5977c0c9bb5c3727344a97ae4173fb6e40ae3447fe4a9601"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v2.md",
+        "sha256": "47801ebcc1cf9239890b7675f9bfd98191ec8867352d11b3ec98412dd1d6c8bf"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v2.1.md",
+        "sha256": "eac42310638774291be3c737ba34e16ba9e513ebbc77dbe6725b89059674bc01"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v2.2.md",
+        "sha256": "30a75f9a719574b7a3e02e8a4bbd640044682b82658e605da6d7fc59a86c6f49"
+      }
+    ],
+    "decisions": "v2.2-D1 to v2.2-D9 accepted as recommended (D5: option A); no step may need PhatLavar to listen or check by hand."
+  },
+  "base_configs": {
+    "v1": {
+      "path": "configs/auxaudit/aux-audit-v1.json",
+      "sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f"
+    },
+    "v1.1": {
+      "path": "configs/auxaudit/aux-audit-v1.1.json",
+      "sha256_lf": "cd413e819d6a4e8145741f77d43ced7c88c3b20d37fb3cbbbec41d9e1e9b658e"
+    },
+    "v1.2": {
+      "path": "configs/auxaudit/aux-audit-v1.2.json",
+      "sha256_lf": "529c402a26482a8220ae70484769deed870c1d5990f91c351c011172bc2a1c6d"
+    },
+    "v1.2.1": {
+      "path": "configs/auxaudit/aux-audit-v1.2.1.json",
+      "sha256_lf": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+    },
+    "v2": {
+      "path": "configs/auxaudit/aux-audit-v2.json",
+      "sha256_lf": "5ead9ea248cffca899818cab74cadfaec1ada37b5c33cf13a56bbfd3836c5ac6"
+    }
+  },
+  "layout": {
+    "reports_root": "reports/aux-audit-v2.2",
+    "note": "data paths come from the v2 config"
+  },
+  "inherited": "gates, K1/K4 limits and draws, the A5 floor and the seed 20261224 are read from the v2 config",
+  "estimator": {
+    "note": "fixed in src/acr/data/auxaudit/note_tuning.py; compared by tests/test_aux_audit_v22.py",
+    "min_fft": 131072,
+    "harmonics": [
+      1,
+      6
+    ],
+    "lowest_hz": 100.0,
+    "highest_fraction_of_rate": 0.45,
+    "shared_cents": 90.0,
+    "shared_over_T_hz": 4.0,
+    "coarse_cents": [
+      -80,
+      80
+    ],
+    "smooth_cents": 15.0,
+    "fine_cents": 40.0,
+    "floor_cents": 400.0,
+    "stand_out_db": 10.0,
+    "converged_cents": 1.0,
+    "max_passes": 5,
+    "min_notes": 2,
+    "max_offset_cents": 75.0
+  },
+  "validation": {
+    "seed": 20261225,
+    "clips": 200,
+    "lengths_seconds": [
+      0.372,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "jazznet_note_range": [
+      36,
+      104
+    ],
+    "jazznet_cents": [
+      -30,
+      -20,
+      -10,
+      10,
+      20,
+      30
+    ],
+    "tolerance_cents": 10,
+    "min_within_share": 0.95,
+    "max_no_estimate_share": 0.02
+  },
+  "cap": {
+    "candidates_seconds": [
+      null,
+      1.0,
+      0.75,
+      0.5
+    ],
+    "min_weaker_half": 0.9,
+    "fallback_seconds": 0.5
+  },
+  "split": {
+    "development_component": "secd-5",
+    "expected_v2_scored_clips": {
+      "development": 1679,
+      "confirmation": 8849
+    }
+  },
+  "workers": {
+    "jazznet": 3,
+    "strings": 3,
+    "secd": 6,
+    "k3": 6,
+    "note": "jazznet and strings may run together; every other stage runs alone"
+  },
+  "cap_minutes": 30,
+  "receipts": {
+    "checks": {
+      "path": "reports/aux-audit-v2/secd/checks.json",
+      "sha256_lf": "aff08a735f424c225344ebb490bfcd92f3209b6151412564f77b71432248a8a0"
+    },
+    "audit": {
+      "path": "reports/aux-audit-v2/secd/audit.json",
+      "sha256_lf": "0c4304e1b657bce1a1f1bb4932d45585d475ae1ca09a6f8d21a921ecc714da93"
+    },
+    "provenance": {
+      "path": "reports/aux-audit-v2/secd/provenance.json",
+      "sha256_lf": "6d95581d1970a3c1c85260ee22f56e9cd10e451e993bc5091bf5460cd0267fa7"
+    },
+    "inventory": {
+      "path": "reports/aux-audit-v2/secd/inventory.csv",
+      "sha256_lf": "9071a2ed48863071f74737f333f7d12faf77b1cb047452778f51218aae80b434"
+    },
+    "labels": {
+      "path": "reports/aux-audit-v2/secd/labels.json",
+      "sha256_lf": "f63b1ad93f3a3308a5f204320a4ef6726f937fd6e7b3b0e16ec60a93f715c978"
+    },
+    "content": {
+      "path": "reports/aux-audit-v2/secd/content.json",
+      "sha256_lf": "2e485a5112a72a168ee8328bbccff231fdb064de56060b3374c0b62787225c3c"
+    },
+    "clips": {
+      "path": "reports/aux-audit-v2/secd/clips.csv",
+      "sha256_lf": "231cc046271e0cb9821134b1d7c73754c61ec037121aff8a5e9fd61fff9410ed"
+    },
+    "groups": {
+      "path": "reports/aux-audit-v2/secd/groups.csv",
+      "sha256_lf": "16344a5ea3eeb4959a118b49fa359a06392fac84e5081cb56ad3702ea7e5750a"
+    },
+    "leakage": {
+      "path": "reports/aux-audit-v2/secd/leakage.json",
+      "sha256_lf": "c9c847c26c502dd7bb04efbe1fecd8731742b49d8f3dbf0d336cc1864327fdb7"
+    },
+    "nnls_probe": {
+      "path": "reports/aux-audit-v2/secd/nnls_probe.json",
+      "sha256_lf": "585d6ddc2f229314d1780818ffa7d9ec21734e4b69bd39889e1425420633f992"
+    },
+    "pitch_check": {
+      "path": "reports/aux-audit-v2/secd/pitch_check.json",
+      "sha256_lf": "86a5e57ab84c8d39efb33e962a2e5cf15a9606514646ab52a72f5a572b1205ce"
+    },
+    "k3": {
+      "path": "reports/aux-audit-v2/k3.json",
+      "sha256_lf": "a7051b07a1acc9ea422b31ad8d57f4e80a515f2ff65ed1ab6eedc8a8866a5db0"
+    },
+    "jazznet_segments": {
+      "path": "reports/aux-audit-v1.2.1/jazznet/segments.csv",
+      "sha256_lf": "e02625e7593dcc8aa8a27260474f4b960e5942b4f8b7896fd8a11078b0f909b5"
+    }
+  },
+  "k3_scoring_code": {
+    "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+    "src/acr/data/auxaudit/signal.py": "05479de2c086d98e1da5db1b17954a7520f63021b0c474920152450e19a75896",
+    "src/acr/data/auxaudit/spans.py": "667674725921a6e76434cc222f372ae6ff5c8d2fc5171e46e8a501af653d4ce7",
+    "src/acr/data/auxaudit/filter_memo.py": "1818a2e0634eae450f1ba3242ed8118e1728840470d2e68e82e80cb8f24947cc",
+    "src/acr/data/auxaudit/labels.py": "e79e58c9fac22368a891791dc9928b04fb597ca8b5525a5edce9ec85c14d658a",
+    "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+    "src/acr/experiments/auxaudit/v2_pitch.py": "d4b21ca4feaf585dff684d2995fa2cf07e3760cb13418e4392eb986d1e2fee40",
+    "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187"
+  },
+  "implementer_readings": [
+    "Population: every clip left after L2, L3 and S6 (11,230) goes through S1, the cap, S3 and the new S5 again, so clips that v2 dropped for tuning can return. 1,679 and 8,849 are the v2 scored counts of the two parts and are checked.",
+    "Denominator of P1 and of both P4 halves: clips with an estimate within 33 cents (scored) plus clips without an estimate (always a loss). Clips under S3 and clips measured beyond 33 cents are X and not counted; the version with the latter as losses is reported.",
+    "The development choice uses the same denominator for every candidate.",
+    "Cap: frames must end within c seconds of the first kept frame start (and by the shortest note, as in S1). S3 is applied after the cap, on kept seconds, and before S5. The tuning is estimated on the capped span.",
+    "P3, K1 and K2 use scored clips only. A no-estimate clip has no chroma and cannot fill a P3 group.",
+    "K4 draws from scored and no-estimate confirmation clips that were not in the v2 K4 draw. A missing estimate before or after the detuning is a miss. Seed 20261224 as in v2.",
+    "V1: a clip has no estimate when either of its two estimates is missing; it then counts against both limits. V2 likewise.",
+    "V1 pool: v1.2.1 scored jazznet chord clips, byte-identical audio once, lowest and highest note in MIDI 36-104. The cut starts at the first detected onset, as S1 does; the detuned copy is cut at the resampled times.",
+    "V2 note lists are drawn from the clips left after L2 and L3. Harmonics run up to half the sample rate with random phases. Vibrato depth is the peak deviation. Each note starts 0 to 20 dB down and falls by a further 0 to 20 dB, linearly in dB, over the clip. Noise is white, 40 dB below the RMS of the mix. The true value is the median of the notes offsets without vibrato.",
+    "Kept span of length T: one stretch from the first kept frame start to the last kept frame end.",
+    "The 15-cent Gaussian is a standard deviation, cut at 3 of them, on the square-root magnitude over a 1-cent grid. Shared partials are looked for among harmonics 1-6 in the same frequency range.",
+    "The 10 dB limit compares the largest magnitude within 40 cents of the current offset with the median magnitude within 400 cents of it. At most 5 fine passes in total.",
+    "A note one or more octaves above another listed note is left out, as section 1 states. Harmonics 1-6 alone would leave its 4th to 6th partial unshared. No SECD or eligible jazznet clip has two notes of one pitch class, so this changes no result.",
+    "S5 compares the unrounded estimate with 33 cents.",
+    "Extended K2 is valid only if P1, the first half and the second half all fall under 80%.",
+    "Option B figure (report only): 4,096-sample Hann frames every 512 samples, counted back from the span end; partials at the measured tuning.",
+    "A missing P3 group makes the result inconclusive whatever the other gates say (v2).",
+    "The cap choice and development.json must be committed and unchanged before confirmation. Later commits are allowed as long as src/ and configs/ equal the tag.",
+    "If stage V fails, decide writes INCONCLUSIVE. Both parts must have been run first, so the record is complete.",
+    "K3 is carried when the listed scoring files and the library versions equal those of the v2 run."
+  ]
+}

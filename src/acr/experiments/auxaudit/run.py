@@ -31,6 +31,15 @@ all but v2-smoke need the exp/aux-audit-v2 tag. Stages on one line may run at th
     --stage v2-decide     (reads pending until A7 is imported)
     --stage v2-import --results <aux-audit-v2-nnls-probe-results.zip>
 
+v2.2 (SECD only), with --config configs/auxaudit/aux-audit-v2.2.json; all but v22-smoke need
+src/ and configs/ to equal the exp/aux-audit-v2.2 tag:
+    --stage v22-smoke         (times and shapes only)
+    --stage v22-jazznet | --stage v22-strings   (stage V, may run at the same time)
+    --stage v22-development   (then commit reports/aux-audit-v2.2/)
+    --stage v22-confirmation
+    --stage v22-k3            (only if decide asks for it)
+    --stage v22-decide
+
 Readers run with `python -I`, from the repository root, never inside a data directory.
 """
 
@@ -300,6 +309,27 @@ V2_STAGES = tuple(
 )
 
 
+V22_STAGES = tuple(
+    "v22-" + name
+    for name in ("smoke", "jazznet", "strings", "development", "confirmation", "k3", "decide")
+)
+
+
+def audit_v22(stage, cfg):
+    from acr.experiments.auxaudit import v22_decide, v22_secd, v22_validation
+
+    name = stage.removeprefix("v22-")
+    if name in v22_validation.PARTS:
+        return v22_validation.validation_stage(cfg, name)
+    return {
+        "smoke": v22_decide.smoke,
+        "development": v22_secd.development_stage,
+        "confirmation": v22_secd.confirmation_stage,
+        "k3": v22_decide.k3_stage,
+        "decide": v22_decide.decide_stage,
+    }[name](cfg)
+
+
 def audit_v2(parser, args, cfg):
     from acr.experiments.auxaudit import v2_audit, v2_decide, v2_pitch
 
@@ -336,6 +366,7 @@ def main():
             "pitch",
             "aam-content",
             *V2_STAGES,
+            *V22_STAGES,
         ),
         required=True,
     )
@@ -357,6 +388,11 @@ def main():
         )
     if (cfg["protocol"] == "aux-audit-v2") != args.stage.startswith("v2-"):
         parser.error("v2 stages go with configs/auxaudit/aux-audit-v2.json and only with it")
+    if (cfg["protocol"] == "aux-audit-v2.2") != args.stage.startswith("v22-"):
+        parser.error("v22 stages go with configs/auxaudit/aux-audit-v2.2.json and only with it")
+    if args.stage.startswith("v22-"):
+        print(json.dumps(audit_v22(args.stage, cfg), indent=2))
+        return
     if args.stage.startswith("v2-"):
         print(json.dumps(audit_v2(parser, args, cfg), indent=2))
         return
