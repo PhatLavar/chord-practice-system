@@ -1,0 +1,65 @@
+{
+  "protocol": "aux-audit-v2.2",
+  "dataset": "secd",
+  "validation": {
+    "jazznet": true,
+    "strings": true
+  },
+  "cap_seconds": 0.5,
+  "K3_source": "carried by hash from reports/aux-audit-v2/k3.json",
+  "development_clips_included": true,
+  "mask": "v2 L1-L4 and S1-S6 with the v2.2 cap and note-based S5: only clips with an empty rule in clips.csv, only their kept frames; everything else is X, never N",
+  "allowed_use": "train side only, never for scoring F",
+  "status": {
+    "A0": "pass",
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "pass",
+    "A5": "pass",
+    "A6": "pass",
+    "A7": "pass",
+    "A8": "pass"
+  },
+  "mechanical_decision": "ADMIT-WITH-MASK (candidate, train side only, after the result-verifier)",
+  "carried_from_v2": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+  ],
+  "v2_result": "unchanged: INCONCLUSIVE under v2 stays on record",
+  "receipts": {
+    "reports/aux-audit-v2.2/cap_choice.json": "666faf7fc1a10851a6f4a81005fcc0eda4d9a62b42884541e5853f4c2577303f",
+    "reports/aux-audit-v2.2/clips.csv": "89fc72a6f71c7dc03b7af5014daecf2bb868596247d8a729a069fcd0ee482665",
+    "reports/aux-audit-v2.2/development.json": "1271e80a85e3f310491338c6b1e78db0aae733467e25dac4d4019a5c1e8bb7d2",
+    "reports/aux-audit-v2.2/disagreements.csv": "37da27a7be08a9ac84228daa3cce4ae8511df04b35f21db60f8a3a4decbe58d5",
+    "reports/aux-audit-v2.2/pitch_check.json": "92d5e433cb97f70ff7ebd05aef7dd0eeb3f4bd06d2e1cd51463691642bf79525",
+    "reports/aux-audit-v2.2/segments.csv": "84d902d28d13de64262f7ceb64df698c435f8e201a5ea9ef2a955e0554b41b91",
+    "reports/aux-audit-v2.2/timing.json": "72f456612a0f5bc9f5ff15d1382d5b9f060ccdcc3e5afbe52a770ed516fc8ac6",
+    "reports/aux-audit-v2.2/validation-jazznet.json": "ab8da028af0a8140fcb51e7dbfd9b2f1cb5d7376496f09e58533920257dc2906",
+    "reports/aux-audit-v2.2/validation-strings.json": "5883ac01fe9b3fd676ba5c666e70a86242746c5c1903d6ae6bfbc1db83aa35d5"
+  },
+  "run": {
+    "protocol": "aux-audit-v2.2",
+    "tag": "exp/aux-audit-v2.2",
+    "tag_commit": "709b9753ba7a48cffe2847838a1df8f895b1cb0a",
+    "head": "44278552a7a37ef254b7e49037c3cb6ae17a089d",
+    "started_at_utc": "2026-12-24T13:24:06+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    }
+  }
+}

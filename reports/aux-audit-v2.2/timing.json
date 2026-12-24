@@ -1,0 +1,58 @@
+{
+  "protocol": "aux-audit-v2.2",
+  "status": "pass",
+  "minimum_hours": 0.5,
+  "remaining_hours": 1.4415721844290634,
+  "remaining_hours_by_part": {
+    "confirmation": 1.2175189720330613,
+    "development": 0.22405321239607365
+  },
+  "hours_with_nnls_window_inside": 0.33454794658602094,
+  "hours_by_rule": {
+    "S3": 0.04209906777525807,
+    "S5": 0.0017608465608465608,
+    "S5 no estimate": 0.0016124968505920885,
+    "kept": 1.4415721844290634
+  },
+  "clips_by_rule": {
+    "S3": 478,
+    "S5": 13,
+    "S5 no estimate": 12,
+    "kept": 10727
+  },
+  "clips_removed_by_the_cap_alone": 0,
+  "clips_with_a_different_S5_result_than_v2": 243,
+  "v2_rule_to_v22_rule": {
+    "v2 S3 -> v2.2 S3": 478,
+    "v2 S5 -> v2.2 S5": 3,
+    "v2 S5 -> v2.2 kept": 221,
+    "v2 kept -> v2.2 S5": 10,
+    "v2 kept -> v2.2 S5 no estimate": 12,
+    "v2 kept -> v2.2 kept": 10506
+  },
+  "cap_seconds": 0.5,
+  "audio_files_rehashed": 13266,
+  "run": {
+    "protocol": "aux-audit-v2.2",
+    "tag": "exp/aux-audit-v2.2",
+    "tag_commit": "709b9753ba7a48cffe2847838a1df8f895b1cb0a",
+    "head": "44278552a7a37ef254b7e49037c3cb6ae17a089d",
+    "started_at_utc": "2026-12-24T13:08:43+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    },
+    "workers": 6,
+    "wall_seconds": 907.4,
+    "cap_minutes": 30,
+    "within_cap": true
+  }
+}
