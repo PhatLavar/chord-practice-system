@@ -40,6 +40,13 @@ src/ and configs/ to equal the exp/aux-audit-v2.2 tag:
     --stage v22-k3            (only if decide asks for it)
     --stage v22-decide
 
+v2.3 (SECD source notes), with --config configs/auxaudit/aux-audit-v2.3.json; all but v23-smoke
+need src/ and configs/ to equal the exp/aux-audit-v2.3 tag:
+    --stage v23-smoke         (synthetic sound, times and shapes only)
+    --stage v23-world1 | --stage v23-world2     (may run at the same time; then commit both receipts)
+    --stage v23-notes | --stage v23-rescore     (may run at the same time)
+    --stage v23-decide
+
 Readers run with `python -I`, from the repository root, never inside a data directory.
 """
 
@@ -330,6 +337,25 @@ def audit_v22(stage, cfg):
     }[name](cfg)
 
 
+V23_STAGES = tuple(
+    "v23-" + name for name in ("smoke", "world1", "world2", "notes", "rescore", "decide")
+)
+
+
+def audit_v23(stage, cfg):
+    from acr.experiments.auxaudit import v23_decide, v23_notes, v23_worlds
+
+    name = stage.removeprefix("v23-")
+    if name.startswith("world"):
+        return v23_worlds.world_stage(cfg, name.removeprefix("world"))
+    return {
+        "smoke": v23_decide.smoke,
+        "notes": v23_notes.notes_stage,
+        "rescore": v23_notes.rescore_stage,
+        "decide": v23_decide.decide_stage,
+    }[name](cfg)
+
+
 def audit_v2(parser, args, cfg):
     from acr.experiments.auxaudit import v2_audit, v2_decide, v2_pitch
 
@@ -367,6 +393,7 @@ def main():
             "aam-content",
             *V2_STAGES,
             *V22_STAGES,
+            *V23_STAGES,
         ),
         required=True,
     )
@@ -390,6 +417,11 @@ def main():
         parser.error("v2 stages go with configs/auxaudit/aux-audit-v2.json and only with it")
     if (cfg["protocol"] == "aux-audit-v2.2") != args.stage.startswith("v22-"):
         parser.error("v22 stages go with configs/auxaudit/aux-audit-v2.2.json and only with it")
+    if (cfg["protocol"] == "aux-audit-v2.3") != args.stage.startswith("v23-"):
+        parser.error("v23 stages go with configs/auxaudit/aux-audit-v2.3.json and only with it")
+    if args.stage.startswith("v23-"):
+        print(json.dumps(audit_v23(args.stage, cfg), indent=2))
+        return
     if args.stage.startswith("v22-"):
         print(json.dumps(audit_v22(args.stage, cfg), indent=2))
         return

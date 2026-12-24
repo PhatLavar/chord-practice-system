@@ -1,0 +1,70 @@
+{
+  "protocol": "aux-audit-v2.3",
+  "base_commit": "da85912",
+  "status": "implemented; no world, note measurement, rescoring or decision was run",
+  "protocol_note_sha256": "a333f192d96a4fd2a18993faa4590f792041e955cfa3d330f90ad2723e704c2a",
+  "tests": [
+    {
+      "command": "PYTHONPATH=\"src;tests\" .venv/Scripts/python -m unittest test_aux_audit_v23",
+      "ran": 37,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "full suite, 37 modules in 5 parallel parts",
+      "ran_by_part": [
+        97,
+        90,
+        94,
+        109,
+        47
+      ],
+      "ran": 437,
+      "failed": 0,
+      "skipped": 0,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "exit_code": 0
+    }
+  ],
+  "smoke": {
+    "note": "synthetic sound only, seed 20262227, times and shapes only",
+    "clips": 242,
+    "clips_opened_by_a_world_or_the_measuring_stage": 8953,
+    "extrapolated_minutes": {
+      "world": 3.0,
+      "notes": 0.8,
+      "rescore": 1.3,
+      "decide": 0.1
+    },
+    "extrapolated_total_minutes": 4.5,
+    "cap_minutes": 30
+  },
+  "input_checks": {
+    "clips": 10727,
+    "source_notes": 1119,
+    "names_with_an_unlisted_pitch": 0,
+    "all_kept_spans_are_one_stretch": true,
+    "nnls_hours_formula_reproduces_v22": 0.33454794658602094,
+    "v22_gates_reproduced_from_segments_csv": true
+  },
+  "sha256_lf": {
+    "configs/auxaudit/aux-audit-v2.3.json": "dc09f0d5be2de7e283a374a9cf9343543970fd2a840ef9399de90759da150ed8",
+    "src/acr/data/auxaudit/source_pitch.py": "3519cd6c78c3528175b9f1b9b5a8d4f875ab8a2a373a2af8d7f3f719cc9e9802",
+    "src/acr/data/auxaudit/string_world.py": "324550de97c5d81f599747c1fc4125e36139846f329a02ec7e7c0d5742169bf6",
+    "src/acr/experiments/auxaudit/v23_worlds.py": "263899f36b5f8211cded2cdb7765e95bfec49bed50fdfe06e2ddeb48980e1ada",
+    "src/acr/experiments/auxaudit/v23_notes.py": "0bfb7adb015c18754156411f0b7b22e29222d384ed8dfeea48f58c5560fab9f5",
+    "src/acr/experiments/auxaudit/v23_decide.py": "86dba1de76905796c1fe36d2b3dccd2bc91dd64d208398021822a01b53759516",
+    "src/acr/experiments/auxaudit/common.py": "48bfa8f324b7e9b2599e4fadbe12f3495d7b83f572cd5cadb0fa8de38f431c0d",
+    "src/acr/experiments/auxaudit/run.py": "d8b8b94ff4eef36e5d53fe9a6694b64dc57f3edf59d3b54d56da464827a435bc",
+    "tests/test_aux_audit_v23.py": "a4b16f810f23e52840aaf15dc2fe464743bf7bf9fb33afe8a50dd74fb7e009c0"
+  }
+}

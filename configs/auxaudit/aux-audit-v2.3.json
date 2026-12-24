@@ -1,0 +1,245 @@
+{
+  "protocol": "aux-audit-v2.3",
+  "kind": "Exclusion of SECD clips that contain a mis-pitched or unmeasurable source note. No training, download or doc change is authorized by this config.",
+  "tag": "exp/aux-audit-v2.3",
+  "locked": {
+    "date": "2026-12-24",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer.md",
+        "sha256": "6383ee3a3d12139be28834a10538f2aa8c148693575dd5bb4384c9dc7ab7c1b1"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.1.md",
+        "sha256": "8c71538ef8221a0fbaa4a1b21d36d256a04988f26e3ded127199da03cf70cd6e"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.md",
+        "sha256": "b2ce59ee4a4a6b704a6680234fc7c6e310840cc383e79398d1549d2c375792df"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v1.2.1.md",
+        "sha256": "5b495405b5038fcd5977c0c9bb5c3727344a97ae4173fb6e40ae3447fe4a9601"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v2.md",
+        "sha256": "47801ebcc1cf9239890b7675f9bfd98191ec8867352d11b3ec98412dd1d6c8bf"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v2.1.md",
+        "sha256": "eac42310638774291be3c737ba34e16ba9e513ebbc77dbe6725b89059674bc01"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v2.2.md",
+        "sha256": "30a75f9a719574b7a3e02e8a4bbd640044682b82658e605da6d7fc59a86c6f49"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-v2.3.md",
+        "sha256": "a333f192d96a4fd2a18993faa4590f792041e955cfa3d330f90ad2723e704c2a"
+      }
+    ],
+    "decisions": "v2.3-D1 to v2.3-D7 as recommended: only N1 and N3 remove clips; N2 and N4 are reported. No step may need PhatLavar to listen or check by hand."
+  },
+  "base_configs": {
+    "v1": {
+      "path": "configs/auxaudit/aux-audit-v1.json",
+      "sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f"
+    },
+    "v1.1": {
+      "path": "configs/auxaudit/aux-audit-v1.1.json",
+      "sha256_lf": "cd413e819d6a4e8145741f77d43ced7c88c3b20d37fb3cbbbec41d9e1e9b658e"
+    },
+    "v1.2": {
+      "path": "configs/auxaudit/aux-audit-v1.2.json",
+      "sha256_lf": "529c402a26482a8220ae70484769deed870c1d5990f91c351c011172bc2a1c6d"
+    },
+    "v1.2.1": {
+      "path": "configs/auxaudit/aux-audit-v1.2.1.json",
+      "sha256_lf": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+    },
+    "v2": {
+      "path": "configs/auxaudit/aux-audit-v2.json",
+      "sha256_lf": "5ead9ea248cffca899818cab74cadfaec1ada37b5c33cf13a56bbfd3836c5ac6"
+    },
+    "v2.2": {
+      "path": "configs/auxaudit/aux-audit-v2.2.json",
+      "sha256_lf": "105346eaded54d2d6f7f39ca89c02cea86953796e4caad88bdbab6ca8dfb2ef1"
+    }
+  },
+  "layout": {
+    "reports_root": "reports/aux-audit-v2.3",
+    "note": "data paths come from the v2 config"
+  },
+  "inherited": "gates and data layout from the v2 config; clip loading, spans, cap and scoring from the v2.2 code",
+  "population": {
+    "expected": {
+      "clips": 10727,
+      "source_notes": 1119
+    },
+    "note": "counted from names only, before the tag; another count stops the run"
+  },
+  "test": {
+    "note": "fixed in src/acr/data/auxaudit/source_pitch.py; compared by tests/test_aux_audit_v23.py",
+    "offsets_cents": [
+      -450,
+      450,
+      5
+    ],
+    "harmonics": [
+      1,
+      4
+    ],
+    "lowest_hz": 100.0,
+    "highest_fraction_of_rate": 0.45,
+    "smooth_cents": 30.0,
+    "other_harmonics": [
+      1,
+      8
+    ],
+    "shared_cents": 90.0,
+    "shared_over_T_hz": 4.0,
+    "window_cents": 50,
+    "max_clips": 24,
+    "min_clips": 5,
+    "tie_prefix": "20261226:",
+    "N1_min_cents": 70,
+    "N1_min_db": 3.0,
+    "N1_centre_cents": 30,
+    "N2_over_cents": 50,
+    "N2_far_cents": 100,
+    "N2_within_db": 3.0,
+    "N4_under_db": 10.0,
+    "removing_codes": [
+      "N1",
+      "N3"
+    ]
+  },
+  "validation": {
+    "worlds": {
+      "1": {
+        "seed": 20261227,
+        "common_cents": -15
+      },
+      "2": {
+        "seed": 20261228,
+        "common_cents": 15
+      }
+    },
+    "moved_per_distance": 12,
+    "moved_cents": [
+      100,
+      150,
+      200,
+      300,
+      400
+    ],
+    "reported_only": 12,
+    "reported_only_cents": [
+      60,
+      80
+    ],
+    "limits": {
+      "max_missed": 6,
+      "max_false_alarm_share": 0.005,
+      "max_cost_share": 0.05
+    }
+  },
+  "stops": {
+    "max_removed_share": 0.1,
+    "min_hours_left": 0.5
+  },
+  "rescore": {
+    "expected": {
+      "segments": 1677,
+      "P1": 1481,
+      "first_half": 1458,
+      "second_half": 1436
+    }
+  },
+  "workers": {
+    "world": 3,
+    "notes": 3,
+    "rescore": 3,
+    "note": "the two worlds may run together; then notes and rescore together"
+  },
+  "cap_minutes": 30,
+  "receipts": {
+    "clips": {
+      "path": "reports/aux-audit-v2.2/clips.csv",
+      "sha256_lf": "da726acc1579e928b14c12aa5761bb0f748b78afcceb8d8d346a4e391b0669c9"
+    },
+    "segments": {
+      "path": "reports/aux-audit-v2.2/segments.csv",
+      "sha256_lf": "f5793f195512d9e46fe312df64512a3488dee0f9eb5c3c2db09b77198239f29a"
+    },
+    "pitch_check": {
+      "path": "reports/aux-audit-v2.2/pitch_check.json",
+      "sha256_lf": "dc2d5ee9946dd4f36fac2719cf6b36af81b397fe295dda0349e3dfe523b8bb64"
+    },
+    "development": {
+      "path": "reports/aux-audit-v2.2/development.json",
+      "sha256_lf": "25039c0a5f195bbf412f41d6e094f67359bc8eb04fe373aacd28b990fda7485d"
+    },
+    "cap_choice": {
+      "path": "reports/aux-audit-v2.2/cap_choice.json",
+      "sha256_lf": "06163c8623136e15b4caf913a090e799066e2cc05860442758533a5bff81360b"
+    },
+    "timing": {
+      "path": "reports/aux-audit-v2.2/timing.json",
+      "sha256_lf": "702ef0f57aeb2777155c6798bb7e5fdd38b0610b1ca62f470e5ac1f88a229669"
+    },
+    "checks": {
+      "path": "reports/aux-audit-v2.2/checks.json",
+      "sha256_lf": "79d55666320ceff6af064d6f318aa1050d62fb236934773bf6e0b9dd9fec1aca"
+    }
+  },
+  "known_notes": {
+    "source": ".claude/handoff/known-notes-v2.2.json",
+    "sha256": "f9877ebdd6a6fa38830efc1ae35c2f6f8409be33b840558595b02e308c9c0906",
+    "use": "overlap report in v23-decide, read only after notes.csv and clips.csv are written",
+    "names": [
+      "cello_A3_1_mezzo-piano_non-vibrato.wav",
+      "cello_Cs3_1_mezzo-piano_non-vibrato.wav",
+      "cello_F3_1_mezzo-piano_arco-normal.wav",
+      "cello_Fs3_05_mezzo-piano_arco-normal.wav",
+      "cello_Fs3_1_mezzo-piano_arco-normal.wav",
+      "cello_Fs3_1_mezzo-piano_non-vibrato.wav",
+      "viola_B6_05_pianissimo_arco-normal.wav",
+      "viola_B6_1_pianissimo_arco-normal.wav",
+      "viola_C7_15_pianissimo_arco-normal.wav",
+      "viola_C7_1_pianissimo_arco-normal.wav",
+      "viola_Cs6_025_fortissimo_arco-normal.wav",
+      "viola_Cs7_05_pianissimo_arco-normal.wav",
+      "viola_Cs7_1_pianissimo_arco-normal.wav",
+      "viola_G6_15_pianissimo_arco-normal.wav",
+      "violin_Cs4_very-long_piano_arco-normal.wav",
+      "violin_E5_15_mezzo-piano_arco-normal.wav",
+      "violin_Fs5_05_mezzo-piano_arco-normal.wav",
+      "violin_Gs5_025_mezzo-piano_arco-normal.wav"
+    ]
+  },
+  "implementer_readings": [
+    "Source notes: 1,119 distinct names in the 10,727 clips (the note says about 1,141). violin2 copies count as their violin original, as in v2 groups.csv.",
+    "Clip choice: the use counts are kept inside the choice of one note and are counted per partner source-note name. Byte-identical audio is kept once, under its first name. The 24 are chosen without looking at whether a clip is usable, so a note can be N3 although other clips of it are usable.",
+    "Harmonics are selected by their frequency at the listed pitch (100 Hz to 0.45 x rate). An offset whose smoothing range would pass half the sample rate is closed; this never touches the +-50-cent window.",
+    "Blocking uses harmonics 1-8 of the other listed notes without a frequency limit; T is the span length after rounding to samples.",
+    "Level: power read by linear interpolation on a 1-cent grid, smoothed there, taken every 5 cents. dB is taken after smoothing.",
+    "The highest L within +-50 cents is taken over the whole window, also where a harmonic's window is partly blocked. Such a harmonic still counts at its open offsets, as the text says; at least one harmonic of every usable clip has a clean window.",
+    "Only usable clips enter D and the audible level. x* is searched over offsets open in at least 5 usable clips. A note that is not N3 always has D over the whole +-50-cent window. A tie goes to the offset nearest the listed pitch.",
+    "Limits are inclusive where the note says 'or more', 'at least' or 'within'. 'code' is the first match (N3, N1, N2, N4); 'conditions' lists every condition that holds on its own.",
+    "Audible level: mean over every harmonic in range that has an open offset.",
+    "Worlds: each clip sounds from 0 to its span length. Every source note keeps its offset, vibrato, level, decay and phases in all clips; the decay is the fall over the clip, as in string_mix.py. Noise is 40 dB below the RMS of the clip's mix.",
+    "Moved notes: 72 different notes per world from those with at least 5 clips (byte-identical audio once), directions alternating. The 12 reported notes are 6 at 60 and 6 at 80 cents, half up and half down. The common offset and the +-15 cents apply to moved notes as well.",
+    "The 12 reported notes count neither as moved nor as unmoved in the limits. False-alarm denominator: the other 1,047 notes per world.",
+    "Cost: clips with an N1 or N3 note but without a flagged moved (or reported) note, over all 10,727 clips.",
+    "The limits need both worlds, so a world receipt holds counts only; every later stage judges the two together and needs both committed and unchanged.",
+    "Extra files beside the listed outputs: notes-run.json (run record of notes.csv), rescore.json and development-segments.csv (rescored development clips).",
+    "If a world fails, decide writes only checks.json. If a stop triggers, clips.csv lists the codes, marks no clip as removed, and recount.json says what the rule would do.",
+    "Hours with the NNLS window inside: kept seconds minus 16,384/44,100 s, at least 0. Every kept span is one stretch, and the formula reproduces the v2.2 total.",
+    "P3 uses the vectors in segments.csv (5 decimals). The unfiltered table must first reproduce the recorded v2.2 gates; otherwise these scores are reported as unavailable.",
+    "An error during rescoring is recorded and makes the development scores unavailable; it does not block the decision.",
+    "The 30 minutes cover all stages, overlaps counted once. As in v2.2, exceeding them is recorded, not judged.",
+    "If the measuring stage stops with an error, nothing is written, decide refuses to run, and nothing is applied."
+  ]
+}

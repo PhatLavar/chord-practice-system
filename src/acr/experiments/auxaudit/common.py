@@ -10,7 +10,14 @@ from acr.data.auxaudit.archive import file_digests, integrity, members, safe_unp
 
 CONFIG = Path("configs/auxaudit/aux-audit-v1.json")
 API_DIR = Path("data/raw/aux/zenodo-api")
-LATER = ("aux-audit-v1.2", "aux-audit-v1.2.1", "aux-audit-v1.2.2", "aux-audit-v2", "aux-audit-v2.2")
+LATER = (
+    "aux-audit-v1.2",
+    "aux-audit-v1.2.1",
+    "aux-audit-v1.2.2",
+    "aux-audit-v2",
+    "aux-audit-v2.2",
+    "aux-audit-v2.3",
+)
 CHECKS = ("A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8")
 
 
@@ -20,8 +27,8 @@ def load(path=CONFIG):
         return cfg
     if cfg["protocol"] in LATER:
         # v1.2 and v1.2.1 replace A8, v1.2.2 corrects the AAM A4 run and
-        # v2 and v2.2 audit SECD and isolated-guitar-chords: labels and dataset rules come from the
-        # pinned earlier configs.
+        # v2, v2.2 and v2.3 audit SECD and isolated-guitar-chords: labels and dataset rules come
+        # from the pinned earlier configs.
         for pin in cfg["base_configs"].values():
             if lf_sha256(pin["path"]) != pin["sha256_lf"]:
                 raise ValueError("Base config differs from its pin: " + pin["path"])
