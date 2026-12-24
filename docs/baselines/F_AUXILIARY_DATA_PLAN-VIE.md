@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Trạng thái mới nhất: [AUX-AUDIT-v2, 23/12/2026](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Trạng thái mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -155,6 +155,14 @@ SECD strict và isolated-guitar-chords sau đó đã được audit; xem mục k
 **Cập nhật ngày 24/12/2026:** audit đã xong và đã được result-verifier kiểm tra, gồm cả A7 trên Kaggle (10/10 clip cho mỗi dataset; [kết quả và giới hạn](AUX_AUDIT_V2-VIE.md)). Mục này cập nhật trạng thái của hai dataset trong bảng khảo sát ở trên. Cả hai chỉ dùng ở phía train, không bao giờ dùng để chấm điểm F.
 
 - **isolated-guitar-chords: ADMIT-WITH-MASK**, chỉ là ứng viên. 735 clip, 1,030 giờ sau mọi mask. A4 không áp dụng.
-- **SECD strict: CHƯA KẾT LUẬN ĐƯỢC, không nhận**, vì control K4 không hợp lệ (174/200 = 87,0%, cần 90%).
+- **SECD strict: CHƯA KẾT LUẬN ĐƯỢC ở v2**, vì control K4 không hợp lệ (174/200 = 87,0%, cần 90%). Đã được v2.2 thay thế, xem mục kế tiếp.
 
-**Bước tiếp theo:** PhatLavar quyết định (a) có tải thêm bản mix của AAM hay không và (b) có làm một protocol train riêng cho F hay không. Chưa cho phép train hay tải gì.
+Bước tiếp theo nằm ở mục bên dưới.
+
+## Audit lại SECD strict — 24 December 2026 (AUX-AUDIT-v2.2)
+
+**SECD strict: ADMIT-WITH-MASK**, chỉ là ứng viên, chỉ ở phía train, đã được result-verifier kiểm tra ([kết quả và giới hạn](AUX_AUDIT_V2_2-VIE.md)). Với công cụ đo độ lệch dây mới và giới hạn 0,50 giây, P1 đạt 97,73% và K4 đạt 200/200. Giữ được 10.727 clip và 1,442 giờ, trong đó 0,335 giờ có cửa sổ NNLS nằm trọn trong khoảng có nhãn. Lần chạy này không phải phép thử "mù".
+
+**Còn mở:** ít nhất 18 nốt gốc vang lệch 55–240 cent so với cao độ ghi trong tên, ở 510 clip được giữ (4,8%). Không gate nào bắt được điều này.
+
+**Bước tiếp theo:** PhatLavar quyết định có loại các clip đó hay không; sau đó là protocol train cho F và việc tải AAM. Chưa cho phép train hay tải gì.

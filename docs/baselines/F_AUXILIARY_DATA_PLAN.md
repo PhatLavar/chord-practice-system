@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Latest state: [AUX-AUDIT-v2, 23 December 2026](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -155,6 +155,14 @@ SECD strict and isolated-guitar-chords have since been audited; see the next sec
 **Updated on 24 December 2026:** the audit is complete and checked by the result-verifier, including A7 on Kaggle (10/10 clips for each dataset; [results and limits](AUX_AUDIT_V2.md)). This updates the status of both datasets in the survey table above. Both are for the train side only, never for scoring F.
 
 - **isolated-guitar-chords: ADMIT-WITH-MASK**, candidate only. 735 clips, 1.030 h after masks. A4 is not applicable.
-- **SECD strict: INCONCLUSIVE, not admitted**, because control K4 is invalid (174/200 = 87.0%, needs 90%).
+- **SECD strict: INCONCLUSIVE under v2**, because control K4 is invalid (174/200 = 87.0%, needs 90%). Superseded by v2.2, next section.
 
-**Next step:** PhatLavar decides on (a) downloading more AAM mixes and (b) a separate training protocol for F. No training or download is authorized yet.
+The next step is in the section below.
+
+## Re-audit of SECD strict — 24 December 2026 (AUX-AUDIT-v2.2)
+
+**SECD strict: ADMIT-WITH-MASK**, candidate only, train side only, checked by the result-verifier ([results and limits](AUX_AUDIT_V2_2.md)). With a new tuning measurement and a 0.50 s time cap, P1 is 97.73% and K4 is 200/200. 10,727 clips and 1.442 h are kept, of which 0.335 h have the NNLS window fully inside the span. The run was not blind.
+
+**Open:** at least 18 source notes sound 55–240 cents from their listed pitch, in 510 kept clips (4.8%). No gate catches this.
+
+**Next step:** PhatLavar decides whether to exclude those clips; then a training protocol for F and the AAM download. No training or download is authorized.

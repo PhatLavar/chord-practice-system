@@ -2,6 +2,8 @@
 
 [English](AUX_AUDIT_V2.md)
 
+> **SECD, 24/12/2026:** lần audit lại [AUX-AUDIT-v2.2](AUX_AUDIT_V2_2-VIE.md) thay thế tài liệu này làm trạng thái hiện tại của SECD: ADMIT-WITH-MASK, ứng viên, còn một câu hỏi mở về các nốt gốc sai cao độ. Kết quả CHƯA KẾT LUẬN ĐƯỢC bên dưới vẫn được giữ trong hồ sơ. isolated-guitar-chords không đổi.
+
 **Trạng thái (24/12/2026): đã xong. A7 pass cho cả hai dataset, và result-verifier đã kiểm tra A0–A8.** isolated-guitar-chords được nhận làm ứng viên; SECD strict không được nhận. Chưa train gì, và tài liệu này không cho phép train.
 
 | Dataset | A0–A3 | A4 | A5 | A6 | A7 | A8 | Quyết định |

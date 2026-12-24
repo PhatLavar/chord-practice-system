@@ -2,6 +2,8 @@
 
 [Vietnamese](AUX_AUDIT_V2-VIE.md)
 
+> **SECD, 24 December 2026:** the re-audit [AUX-AUDIT-v2.2](AUX_AUDIT_V2_2.md) supersedes this document as the current state of SECD: ADMIT-WITH-MASK, candidate, with an open question about mis-pitched source notes. The INCONCLUSIVE result below stays on record. isolated-guitar-chords is unchanged.
+
 **Status (24 December 2026): complete. A7 passed for both datasets, and the result-verifier checked A0–A8.** isolated-guitar-chords is admitted as a candidate; SECD strict is not admitted. Nothing is trained, and this document authorizes no training.
 
 | Dataset | A0–A3 | A4 | A5 | A6 | A7 | A8 | Decision |
