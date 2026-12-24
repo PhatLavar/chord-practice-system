@@ -1,0 +1,161 @@
+{
+  "protocol": "aux-audit-v2.2",
+  "component": "secd-5",
+  "candidates": [
+    {
+      "cap_seconds": null,
+      "clips_by_rule": {
+        "kept": 1659,
+        "S3": 80,
+        "S5 no estimate": 16,
+        "S5": 9
+      },
+      "P1": {
+        "segments": 1675,
+        "wins": 1468,
+        "win_share": 0.8764179104477612,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "P4": {
+        "first_half": {
+          "segments": 1675,
+          "wins": 1469,
+          "win_share": 0.8770149253731343,
+          "minimum": 0.8,
+          "holds": true
+        },
+        "second_half": {
+          "segments": 1675,
+          "wins": 1300,
+          "win_share": 0.7761194029850746,
+          "minimum": 0.8,
+          "holds": false
+        },
+        "holds": false
+      }
+    },
+    {
+      "cap_seconds": 1.0,
+      "clips_by_rule": {
+        "kept": 1659,
+        "S3": 80,
+        "S5 no estimate": 16,
+        "S5": 9
+      },
+      "P1": {
+        "segments": 1675,
+        "wins": 1470,
+        "win_share": 0.8776119402985074,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "P4": {
+        "first_half": {
+          "segments": 1675,
+          "wins": 1466,
+          "win_share": 0.875223880597015,
+          "minimum": 0.8,
+          "holds": true
+        },
+        "second_half": {
+          "segments": 1675,
+          "wins": 1327,
+          "win_share": 0.7922388059701493,
+          "minimum": 0.8,
+          "holds": false
+        },
+        "holds": false
+      }
+    },
+    {
+      "cap_seconds": 0.75,
+      "clips_by_rule": {
+        "kept": 1660,
+        "S3": 80,
+        "S5 no estimate": 15,
+        "S5": 9
+      },
+      "P1": {
+        "segments": 1675,
+        "wins": 1477,
+        "win_share": 0.8817910447761194,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "P4": {
+        "first_half": {
+          "segments": 1675,
+          "wins": 1466,
+          "win_share": 0.875223880597015,
+          "minimum": 0.8,
+          "holds": true
+        },
+        "second_half": {
+          "segments": 1675,
+          "wins": 1392,
+          "win_share": 0.831044776119403,
+          "minimum": 0.8,
+          "holds": true
+        },
+        "holds": true
+      }
+    },
+    {
+      "cap_seconds": 0.5,
+      "clips_by_rule": {
+        "kept": 1666,
+        "S3": 80,
+        "S5 no estimate": 11,
+        "S5": 7
+      },
+      "P1": {
+        "segments": 1677,
+        "wins": 1481,
+        "win_share": 0.8831246273106739,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "P4": {
+        "first_half": {
+          "segments": 1677,
+          "wins": 1458,
+          "win_share": 0.8694096601073346,
+          "minimum": 0.8,
+          "holds": true
+        },
+        "second_half": {
+          "segments": 1677,
+          "wins": 1436,
+          "win_share": 0.8562909958258795,
+          "minimum": 0.8,
+          "holds": true
+        },
+        "holds": true
+      }
+    }
+  ],
+  "run": {
+    "protocol": "aux-audit-v2.2",
+    "tag": "exp/aux-audit-v2.2",
+    "tag_commit": "709b9753ba7a48cffe2847838a1df8f895b1cb0a",
+    "head": "709b9753ba7a48cffe2847838a1df8f895b1cb0a",
+    "started_at_utc": "2026-12-24T13:04:47+00:00",
+    "threads_per_worker": 1,
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    },
+    "workers": 6,
+    "wall_seconds": 198.5,
+    "cap_minutes": 30,
+    "within_cap": true
+  }
+}
