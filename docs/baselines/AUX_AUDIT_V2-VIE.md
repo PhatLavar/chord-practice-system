@@ -2,12 +2,12 @@
 
 [English](AUX_AUDIT_V2.md)
 
-**Trạng thái (23/12/2026): phần audit trên máy cá nhân đã xong và đã được result-verifier kiểm tra. A7 (thử NNLS trên Kaggle) đang chờ PhatLavar chạy.** Chưa dataset nào được nhận, chưa train gì, và tài liệu này không cho phép train.
+**Trạng thái (24/12/2026): đã xong. A7 pass cho cả hai dataset, và result-verifier đã kiểm tra A0–A8.** isolated-guitar-chords được nhận làm ứng viên; SECD strict không được nhận. Chưa train gì, và tài liệu này không cho phép train.
 
 | Dataset | A0–A3 | A4 | A5 | A6 | A7 | A8 | Quyết định |
 |---|---|---|---|---|---|---|---|
-| isolated-guitar-chords | pass | **không áp dụng** (không phải pass) | pass, 1,030 giờ | pass | đang chờ | **pass** | chờ A7 |
-| SECD strict | pass | pass | pass, 2,505 giờ | pass | đang chờ | **CHƯA KẾT LUẬN ĐƯỢC** (control K4 không hợp lệ) | không thể nhận |
+| isolated-guitar-chords | pass | **không áp dụng** (không phải pass) | pass, 1,030 giờ | pass | pass | **pass** | **ADMIT-WITH-MASK** (ứng viên, chỉ ở phía train) |
+| SECD strict | pass | pass | pass, 2,505 giờ | pass | pass | **CHƯA KẾT LUẬN ĐƯỢC** (control K4 không hợp lệ) | **CHƯA KẾT LUẬN ĐƯỢC**, không nhận |
 
 | Mục | Đường dẫn |
 |---|---|
@@ -16,7 +16,7 @@
 | Test | [test_aux_audit_v2.py](../../tests/test_aux_audit_v2.py) |
 | Notebook (A7) | [a03_aux_nnls_probe_v2.ipynb](../../notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb) |
 | Receipt | [SECD](../../reports/aux-audit-v2/secd), [isolated-guitar-chords](../../reports/aux-audit-v2/isolated-guitar-chords), [k3.json](../../reports/aux-audit-v2/k3.json), [cài đặt](../../reports/aux-audit-v2/setup-verification.json) |
-| Commit | `e3196b8` (code, tag `exp/aux-audit-v2`), `2716ccd` (kết quả), `ed7c6c1` (hash manifest cho a03) |
+| Commit | `e3196b8` (code, tag `exp/aux-audit-v2`), `2716ccd` (kết quả), `ed7c6c1` (hash manifest cho a03), `e64f826` (nhập kết quả A7 và quyết định cuối) |
 
 ## 1. Câu hỏi và hai dataset
 
@@ -62,6 +62,7 @@ Cái giá đã biết: clip gảy chậm vẫn giữ những khoảnh khắc đ�
 | A4, so nhãn với nốt | ≥ 80% | 13.266/13.266 khớp hoàn toàn | **không áp dụng**: không có dữ liệu nốt |
 | A5, số giờ sau mọi mask | ≥ 0,5 giờ | 2,505 giờ, 10.528 clip | 1,030 giờ, 735 clip |
 | A6, trùng với GuitarSet hoặc SWD | 0 | 0 | 0 |
+| A7, thử NNLS (rollon 0) | không lỗi | 10/10 | 10/10 |
 | P1, nhãn thắng mọi bản dịch | ≥ 80% | 10.002/10.528 = 95,00% | 717/735 = 97,55% |
 | P3, số nhóm bị nghi sai | 0 | 0/36 | 0/48 |
 | P4, nửa đầu | ≥ 80% | 10.042 = 95,38% | 716 = 97,41% |
@@ -85,10 +86,20 @@ SECD chỉ vượt ngưỡng nửa sau của P4 có 43 clip (cần 8.423).
 
 Kết quả này phù hợp với việc không bỏ nửa đầu. Nó không chứng minh các clip đó thật sự gảy chậm.
 
+### A7 trên Kaggle
+
+PhatLavar đã chạy a03 và gửi lại file ZIP (sha256 `e94035fcf6816cf67d76d10fbbfc9c5b173a5303e8d3993054247c749dc092ef`). Receipt: [SECD](../../reports/aux-audit-v2/secd/nnls_probe.json), [isolated-guitar-chords](../../reports/aux-audit-v2/isolated-guitar-chords/nnls_probe.json).
+
+- Gate dùng rollon 0: mỗi dataset trích xuất được 10/10 clip. Các clip đó cũng chạy được với rollon 1 (công thức của F), phần này chỉ để báo cáo.
+- Cả 40 dòng kết quả đều không có giá trị lỗi hay số âm, có 24 cột, và số frame lệch 0. Verifier đã tự đếm lại số frame cần có.
+- **Điều 10 clip không cho biết:** với 0 lỗi trong 10 clip, tỷ lệ lỗi thật của mỗi dataset vẫn có thể lên tới khoảng 26%, ở độ tin cậy 95%.
+
+**Cho protocol làm cache sau này.** File cấu hình rollon 1 có hash `f93d582b…` trên Kaggle và `a5c362ec…` trong cache của F ở máy cá nhân. Nội dung giống nhau, chỉ khác ký tự xuống dòng (LF và CRLF). Khi pin hash phải chấp nhận cả hai.
+
 ## 4. Quyết định
 
-- **isolated-guitar-chords: chờ A7.** Theo bảng đã khóa, nếu A7 pass thì là ADMIT-WITH-MASK (ứng viên, chỉ ở phía train); nếu A7 trượt thì là REJECT (loại).
-- **SECD: A8 CHƯA KẾT LUẬN ĐƯỢC, vì control K4 không hợp lệ.** Theo bản khóa, dataset này không thể được nhận, kể cả khi A7 pass. Nếu A7 trượt thì là REJECT.
+- **isolated-guitar-chords: ADMIT-WITH-MASK.** Chỉ là ứng viên, chỉ ở phía train: 735 clip, 1,030 giờ, với mask là các luật ở mục 2. A4 vẫn là không áp dụng. Quyết định này không cho phép train.
+- **SECD: CHƯA KẾT LUẬN ĐƯỢC, không nhận.** A0–A7 pass và các gate đều đạt, nhưng control K4 không hợp lệ (87,0%, cần 90%).
 
 Result-verifier không tìm thấy lỗi code. Audio đã lệch đúng khoảng đặt ra ở 200/200 clip SECD, nhưng công cụ đo độ lệch dây đã khóa đo sai 26 clip. S5 dùng cùng công cụ này, nên việc S5 bỏ đúng những clip SECD nào (ở đây là 224) cũng không chắc chắn.
 
@@ -100,7 +111,8 @@ Result-verifier không tìm thấy lỗi code. Audio đã lệch đúng khoảng
 
 ### CHƯA kiểm chứng
 
-- A7.
+- Giá trị chroma của A7: không được gửi về, và chưa chạy lại trên Linux. Các dấu báo trích xuất thành công, không lỗi, không âm là do chính lần chạy tự ghi.
+- Việc trích xuất NNLS ở các clip ngoài phần thử.
 - Số giờ mà cửa sổ NNLS nằm trọn trong khoảng có nhãn (theo receipt: SECD 1,418 giờ, isolated-guitar-chords 0,935 giờ).
 - Dữ liệu âm thanh sau khi giải mã của SWD.
 - Người chơi 04 của GuitarSet, ngoài hash của file.
@@ -108,10 +120,11 @@ Result-verifier không tìm thấy lỗi code. Audio đã lệch đúng khoảng
 - Verifier chỉ kiểm tra mẫu: 600 + 200 clip cho khoảng có nhãn và độ lệch dây, 400 + 200 clip cho việc chấm lại. Chỉ nửa sau của SECD được chấm lại toàn bộ.
 - Không có `result-verification.json`, vì verifier được yêu cầu không sửa báo cáo.
 
-## 6. Bước tiếp theo (PhatLavar)
+## 6. Bước tiếp theo
 
-1. Đưa [a03](../../notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb) **lấy từ `main`** lên Kaggle: CPU, bật Internet. Bản ở tag chưa có hash manifest cuối cùng.
-2. Gắn `runs/exports/aux-audit-v2-nnls-probe.zip` làm Input (sha256 `f642ccf5aa1dd3aa1aa05fb4eb1d2f85ab3dd5abafacae1cbc1ca6774f1e3b58`).
-3. Chạy và gửi lại `aux-audit-v2-nnls-probe-results.zip`.
+PhatLavar quyết định:
 
-Sau đó bước import chạy trên máy cá nhân: `.venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v2.json --stage v2-import --results <zip>`
+- (a) có tải thêm bản mix của AAM hay không;
+- (b) có làm một protocol train riêng cho F hay không.
+
+Chưa cho phép train hay tải gì.

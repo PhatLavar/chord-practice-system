@@ -2,12 +2,12 @@
 
 [Vietnamese](AUX_AUDIT_V2-VIE.md)
 
-**Status (23 December 2026): the local audit is done and checked by the result-verifier. A7 (NNLS probe on Kaggle) is waiting for PhatLavar's run.** Neither dataset is admitted, nothing is trained, and this document authorizes no training.
+**Status (24 December 2026): complete. A7 passed for both datasets, and the result-verifier checked A0–A8.** isolated-guitar-chords is admitted as a candidate; SECD strict is not admitted. Nothing is trained, and this document authorizes no training.
 
 | Dataset | A0–A3 | A4 | A5 | A6 | A7 | A8 | Decision |
 |---|---|---|---|---|---|---|---|
-| isolated-guitar-chords | pass | **not applicable** (not a pass) | pass, 1.030 h | pass | pending | **pass** | pending on A7 |
-| SECD strict | pass | pass | pass, 2.505 h | pass | pending | **INCONCLUSIVE** (control K4 invalid) | cannot be admitted |
+| isolated-guitar-chords | pass | **not applicable** (not a pass) | pass, 1.030 h | pass | pass | **pass** | **ADMIT-WITH-MASK** (candidate, train side only) |
+| SECD strict | pass | pass | pass, 2.505 h | pass | pass | **INCONCLUSIVE** (control K4 invalid) | **INCONCLUSIVE**, not admitted |
 
 | Item | Path |
 |---|---|
@@ -16,7 +16,7 @@
 | Tests | [test_aux_audit_v2.py](../../tests/test_aux_audit_v2.py) |
 | Notebook (A7) | [a03_aux_nnls_probe_v2.ipynb](../../notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb) |
 | Receipts | [SECD](../../reports/aux-audit-v2/secd), [isolated-guitar-chords](../../reports/aux-audit-v2/isolated-guitar-chords), [k3.json](../../reports/aux-audit-v2/k3.json), [setup](../../reports/aux-audit-v2/setup-verification.json) |
-| Commits | `e3196b8` (code, tag `exp/aux-audit-v2`), `2716ccd` (results), `ed7c6c1` (a03 manifest hash) |
+| Commits | `e3196b8` (code, tag `exp/aux-audit-v2`), `2716ccd` (results), `ed7c6c1` (a03 manifest hash), `e64f826` (A7 import and final decisions) |
 
 ## 1. Question and datasets
 
@@ -62,6 +62,7 @@ Known cost: slowly strummed clips keep their first moments, when not every note 
 | A4, label against notes | ≥ 80% | 13,266/13,266 exact | **not applicable**: no note data |
 | A5, hours after all masks | ≥ 0.5 h | 2.505 h, 10,528 clips | 1.030 h, 735 clips |
 | A6, matches with GuitarSet or SWD | 0 | 0 | 0 |
+| A7, NNLS probe (rollon 0) | no failure | 10/10 | 10/10 |
 | P1, label beats every shift | ≥ 80% | 10,002/10,528 = 95.00% | 717/735 = 97.55% |
 | P3, groups flagged | 0 | 0/36 | 0/48 |
 | P4, first half | ≥ 80% | 10,042 = 95.38% | 716 = 97.41% |
@@ -85,10 +86,20 @@ SECD passes the second half of P4 by only 43 clips (8,423 needed).
 
 This is consistent with dropping the mask. It does not prove that those clips are slow strums.
 
+### A7 on Kaggle
+
+PhatLavar ran a03 and returned the ZIP (sha256 `e94035fcf6816cf67d76d10fbbfc9c5b173a5303e8d3993054247c749dc092ef`). Receipts: [SECD](../../reports/aux-audit-v2/secd/nnls_probe.json), [isolated-guitar-chords](../../reports/aux-audit-v2/isolated-guitar-chords/nnls_probe.json).
+
+- The gate uses rollon 0: 10 of 10 clips extracted for each dataset. The same clips also passed with rollon 1 (F's recipe), which is report only.
+- All 40 rows are finite and non-negative, with 24 columns and a frame difference of 0. The verifier recounted the expected frames.
+- **What 10 clips cannot show:** with 0 failures in 10, a true failure rate of up to about 26% per dataset is still possible at 95% confidence.
+
+**For any later cache protocol.** The rollon 1 transform file has hash `f93d582b…` on Kaggle and `a5c362ec…` in F's local caches. The text is the same; only the line endings differ (LF and CRLF). A pin must allow for both.
+
 ## 4. Decisions
 
-- **isolated-guitar-chords: pending on A7.** Under the locked table, an A7 pass makes it ADMIT-WITH-MASK (candidate, train side only); an A7 failure makes it REJECT.
-- **SECD: A8 is INCONCLUSIVE, because control K4 is invalid.** Under the locked text it cannot be admitted, even if A7 passes. An A7 failure would make it REJECT.
+- **isolated-guitar-chords: ADMIT-WITH-MASK.** Candidate only, train side only: 735 clips, 1.030 h, with the rules of section 2 as the mask. A4 stays not applicable. This does not authorize training.
+- **SECD: INCONCLUSIVE, not admitted.** A0–A7 pass and the gates hold, but control K4 is invalid (87.0%, needs 90%).
 
 The result-verifier found no code error. The audio moved by the applied amount in 200 of 200 SECD clips, but the locked tuning estimator misjudged 26 of them. S5 uses the same estimator, so which SECD clips S5 removes (224 here) is also uncertain.
 
@@ -100,7 +111,8 @@ The result-verifier found no code error. The audio moved by the applied amount i
 
 ### NOT verified
 
-- A7.
+- A7 chroma values: they were not returned, and there was no Linux replay. The finite, non-negative and extraction flags are self-reported by the run.
+- NNLS extraction on the clips outside the probe.
 - The hours with the NNLS window fully inside the span (receipts: 1.418 h for SECD, 0.935 h for isolated-guitar-chords).
 - Decoded samples of SWD.
 - GuitarSet player 04 beyond file hashes.
@@ -108,13 +120,14 @@ The result-verifier found no code error. The audio moved by the applied amount i
 - The verifier sampled the span, tuning and pitch rescoring: 600 + 200 clips for spans and tuning, 400 + 200 for the rescore. Only the SECD second half was rescored completely.
 - There is no `result-verification.json`, because the verifier was told not to edit reports.
 
-## 6. Next step (PhatLavar)
+## 6. Next step
 
-1. Import [a03](../../notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb) **from `main`** into Kaggle: CPU, Internet on. The copy at the tag does not have the final manifest hash.
-2. Attach `runs/exports/aux-audit-v2-nnls-probe.zip` as the Input (sha256 `f642ccf5aa1dd3aa1aa05fb4eb1d2f85ab3dd5abafacae1cbc1ca6774f1e3b58`).
-3. Run it and return `aux-audit-v2-nnls-probe-results.zip`.
+PhatLavar decides on:
 
-Then the import runs locally: `.venv/Scripts/python -I -m acr.experiments.auxaudit.run --config configs/auxaudit/aux-audit-v2.json --stage v2-import --results <zip>`
+- (a) downloading more AAM mixes;
+- (b) a separate training protocol for F.
+
+No training or download is authorized yet.
 
 ## Appendix A: locked protocol v2
 

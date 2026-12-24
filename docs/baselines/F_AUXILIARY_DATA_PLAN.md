@@ -152,9 +152,9 @@ SECD strict and isolated-guitar-chords have since been audited; see the next sec
 
 ## Audit of SECD strict and isolated-guitar-chords — 23 December 2026 (AUX-AUDIT-v2)
 
-The local audit is done and checked by the result-verifier; A7 on Kaggle is pending ([results and limits](AUX_AUDIT_V2.md)). This updates the status of both datasets in the survey table above. **Neither is admitted**, and both are for the train side only, never for scoring F.
+**Updated on 24 December 2026:** the audit is complete and checked by the result-verifier, including A7 on Kaggle (10/10 clips for each dataset; [results and limits](AUX_AUDIT_V2.md)). This updates the status of both datasets in the survey table above. Both are for the train side only, never for scoring F.
 
-- **isolated-guitar-chords:** A0–A3, A5, A6 and A8 pass; A4 is not applicable. 1.030 h after masks. Decision pending on A7.
-- **SECD strict:** A8 is INCONCLUSIVE, because control K4 is invalid (174/200 = 87.0%, needs 90%). Under the locked text it cannot be admitted even if A7 passes; an A7 failure would make it REJECT.
+- **isolated-guitar-chords: ADMIT-WITH-MASK**, candidate only. 735 clips, 1.030 h after masks. A4 is not applicable.
+- **SECD strict: INCONCLUSIVE, not admitted**, because control K4 is invalid (174/200 = 87.0%, needs 90%).
 
-**Next step:** PhatLavar runs [a03](../../notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb) on Kaggle and returns the ZIP; then `v2-import`. No training is authorized.
+**Next step:** PhatLavar decides on (a) downloading more AAM mixes and (b) a separate training protocol for F. No training or download is authorized yet.

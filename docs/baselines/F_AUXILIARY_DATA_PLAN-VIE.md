@@ -152,9 +152,9 @@ SECD strict và isolated-guitar-chords sau đó đã được audit; xem mục k
 
 ## Audit SECD strict và isolated-guitar-chords — 23 December 2026 (AUX-AUDIT-v2)
 
-Phần audit trên máy cá nhân đã xong và đã được result-verifier kiểm tra; A7 trên Kaggle đang chờ ([kết quả và giới hạn](AUX_AUDIT_V2-VIE.md)). Mục này cập nhật trạng thái của hai dataset trong bảng khảo sát ở trên. **Chưa dataset nào được nhận**, và cả hai chỉ dùng ở phía train, không bao giờ dùng để chấm điểm F.
+**Cập nhật ngày 24/12/2026:** audit đã xong và đã được result-verifier kiểm tra, gồm cả A7 trên Kaggle (10/10 clip cho mỗi dataset; [kết quả và giới hạn](AUX_AUDIT_V2-VIE.md)). Mục này cập nhật trạng thái của hai dataset trong bảng khảo sát ở trên. Cả hai chỉ dùng ở phía train, không bao giờ dùng để chấm điểm F.
 
-- **isolated-guitar-chords:** A0–A3, A5, A6 và A8 pass; A4 không áp dụng. Còn 1,030 giờ sau mọi mask. Quyết định chờ A7.
-- **SECD strict:** A8 CHƯA KẾT LUẬN ĐƯỢC, vì control K4 không hợp lệ (174/200 = 87,0%, cần 90%). Theo bản khóa, dataset này không thể được nhận kể cả khi A7 pass; nếu A7 trượt thì là REJECT.
+- **isolated-guitar-chords: ADMIT-WITH-MASK**, chỉ là ứng viên. 735 clip, 1,030 giờ sau mọi mask. A4 không áp dụng.
+- **SECD strict: CHƯA KẾT LUẬN ĐƯỢC, không nhận**, vì control K4 không hợp lệ (174/200 = 87,0%, cần 90%).
 
-**Bước tiếp theo:** PhatLavar chạy [a03](../../notebooks/auxaudit/a03_aux_nnls_probe_v2.ipynb) trên Kaggle và gửi lại file ZIP; sau đó chạy `v2-import`. Chưa cho phép train.
+**Bước tiếp theo:** PhatLavar quyết định (a) có tải thêm bản mix của AAM hay không và (b) có làm một protocol train riêng cho F hay không. Chưa cho phép train hay tải gì.
