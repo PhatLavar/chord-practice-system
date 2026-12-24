@@ -1,0 +1,454 @@
+"""F-AUX-v1 training runs: one arm and one seed per process.
+
+    python -m acr.experiments.f_aux.run --cache <cache> --arm C0 --seed 20261119 \
+        --root runs/f-aux-v1/full --device cuda
+
+Arms C0, C1, M and P share initial weights and song windows within a seed. A finished run is kept;
+a stopped run restarts from zero and only with --restart-cause. Selection scores are saved, never
+printed. Scoring and the verdict live in `score.py` and need all 12 runs.
+"""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+import mir_eval
+import numpy as np
+import torch
+
+from acr.common.hashing import lf_sha256, sha256_file
+from acr.common.io import read_json, write_json
+from acr.data import chroma
+from acr.data.clip_cache import load, section_sha256, validate
+from acr.data.windows import Windows
+from acr.evaluation.btc import evaluate
+from acr.experiments.f_aux import toy
+from acr.experiments.f_aux.check import load_songs
+from acr.experiments.f_aux.protocol import ARMS, PLAN, SOURCES, load_plan
+from acr.models.btc import verify_vendor
+from acr.training import btc, loop
+from acr.training.two_stream import optimizer_step
+
+
+def model_config(plan, seed):
+    cfg = read_json(plan["model_config"]["path"])
+    cfg["seed"] = seed
+    cfg["model"]["feature_size"] = plan["model_config"]["feature_size"]
+    return cfg
+
+
+def settings_for(plan, smoke):
+    """Smoke: a few updates of every arm; the same code path otherwise."""
+    training, extra = plan["training"], plan["extra"]
+    return dict(
+        updates=4 if smoke else training["updates"],
+        check_every=2 if smoke else training["check_every"],
+        pretraining_updates=1 if smoke else plan["pretraining"]["updates"],
+        global_batch=training["global_batch"],
+        microbatch=training["microbatch"],
+        extra_windows=extra["windows_per_update"],
+    )
+
+
+def extra_sampler(plan, arm, seed, songs, clips):
+    """C1 replays songs; M and P share one auxiliary stream. Both are apart from the song stream."""
+    extra = plan["extra"]
+    if arm == "C1":
+        return loop.SourceSampler(
+            {c: len(p) for c, p in songs.items()},
+            list(chroma.CORPORA),
+            seed + extra["replay_rng_seed_offset"],
+            plan["training"]["source_proportions"],
+        )
+    if arm in ("M", "P"):
+        return loop.SourceSampler(
+            {s: len(clips[s]) for s in SOURCES},
+            list(SOURCES),
+            seed + extra["auxiliary_rng_seed_offset"],
+            extra["auxiliary_proportions"],
+        )
+    return None
+
+
+def song_sampler(plan, seed, songs):
+    return loop.SourceSampler(
+        {c: len(p) for c, p in songs.items()},
+        list(chroma.CORPORA),
+        seed,
+        plan["training"]["source_proportions"],
+    )
+
+
+def planned_streams(plan, arm, seed, songs, clips, settings):
+    """Hashes of every window draw, known before the first update."""
+
+    def stream(sampler, draws, size):
+        result = hashlib.sha256()
+        for _ in range(draws):
+            result.update(json.dumps(sampler.draw(size)).encode())
+        return result.hexdigest()
+
+    extra = extra_sampler(plan, arm, seed, songs, clips)
+    draws = settings["updates"]
+    if arm == "P":
+        draws = settings["pretraining_updates"] * settings["global_batch"]
+        draws //= settings["extra_windows"]
+    return dict(
+        songs=stream(
+            song_sampler(plan, seed, songs), settings["updates"], settings["global_batch"]
+        ),
+        extra=stream(extra, draws, settings["extra_windows"]) if extra else None,
+    )
+
+
+class Stream:
+    """Draws windows, hashes the draws and counts what was seen."""
+
+    def __init__(self, sampler, pools):
+        self.sampler, self.pools = sampler, pools
+        self.hash = hashlib.sha256()
+        self.seen = {c: set() for c in sampler.allowed}
+        self.windows = dict.fromkeys(sampler.allowed, 0)
+        self.labelled = dict.fromkeys(sampler.allowed, 0)
+
+    def batch(self, size, draws=1):
+        items = []
+        for _ in range(draws):
+            picks = self.sampler.draw(size)
+            self.hash.update(json.dumps(picks).encode())
+            items += picks
+        parts = [self.pools[c][i] for c, i in items]
+        for (c, i), (_, y) in zip(items, parts):
+            self.seen[c].add(i)
+            self.windows[c] += 1
+            self.labelled[c] += int((y >= 0).sum())
+        return tuple(torch.stack(values) for values in zip(*parts))
+
+    def exposure(self):
+        return {
+            c: dict(
+                windows=self.windows[c],
+                unique_windows=len(self.seen[c]),
+                available_windows=len(self.pools[c]),
+                labelled_frames=self.labelled[c],
+            )
+            for c in self.windows
+        }
+
+
+def prepare(plan_path, cache, smoke):
+    """Songs and auxiliary windows; the smoke uses synthetic data only."""
+    plan = load_plan(plan_path)
+    verify_vendor()
+    if smoke:
+        data, clips = toy.songs(), toy.clips()
+        return plan, data, clips, dict(toy=True)
+    meta = validate(cache, plan["inputs"]["cache_metadata_sha256"])
+    if meta["auxiliary_sha256"] != section_sha256(plan["auxiliary"]) or meta["limited_to"]:
+        raise ValueError("Auxiliary cache was built from another recipe")
+    data, _ = load_songs(plan)
+    clips = {s: load(cache, s, plan["normalization"]) for s in SOURCES}
+    return (
+        plan,
+        data,
+        clips,
+        dict(
+            auxiliary_metadata_sha256=sha256_file(Path(cache) / "metadata.json"),
+            song_metadata_sha256=data["cache_metadata_sha256"],
+        ),
+    )
+
+
+def identity(plan_path, plan, arm, seed, device, smoke, hashes):
+    return dict(
+        protocol=plan["protocol"],
+        plan_sha256_lf=lf_sha256(plan_path),
+        arm=arm,
+        seed=seed,
+        smoke=smoke,
+        config=model_config(plan, seed),
+        effective=settings_for(plan, smoke),
+        inputs=hashes,
+        device=btc.device_info(device),
+        source_sha256_lf={
+            p.as_posix(): lf_sha256(p) for p in sorted(Path("src/acr").rglob("*.py"))
+        },
+        torch=torch.__version__,
+        numpy=np.__version__,
+        mir_eval=mir_eval.__version__,
+        python=sys.version,
+        revision=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+    )
+
+
+def spent_seconds(root):
+    """Recorded seconds of every run under `root`, finished or stopped."""
+    return sum(
+        read_json(p).get("elapsed_seconds", 0.0) for p in sorted(Path(root).glob("*/*/run.json"))
+    )
+
+
+def set_aside(output, cause):
+    """Keep a stopped run and its recorded cause; the arm then starts from zero."""
+    if not cause or not cause.strip():
+        raise ValueError(
+            f"{output} is an unfinished run. Record why it stopped with --restart-cause "
+            "to restart it from zero"
+        )
+    number = 1
+    while (target := output.with_name(f"{output.name}.stopped-{number}")).exists():
+        number += 1
+    output.rename(target)
+    write_json(target / "stop-cause.json", dict(cause=cause.strip()))
+    return target
+
+
+def check_pairing(root, seed, arm, initial, streams):
+    """Same weights and song draws in every finished arm of the seed; M and P share clips."""
+    for other in ARMS:
+        path = Path(root) / str(seed) / other / "run.json"
+        if other == arm or not path.is_file():
+            continue
+        record = read_json(path)
+        if record["status"] != "complete":
+            continue
+        if record["initial_state_sha256"] != initial:
+            raise ValueError(f"Initial weights differ from arm {other} of seed {seed}")
+        if record["streams"]["songs"] != streams["songs"]:
+            raise ValueError(f"Song draws differ from arm {other} of seed {seed}")
+        if {arm, other} == {"M", "P"} and record["streams"]["extra"] != streams["extra"]:
+            raise ValueError("M and P do not share the auxiliary draws")
+
+
+def selection_score(model, data, sources):
+    values = [
+        evaluate(model, data["validation"][c], data["references"][c])["metrics"]["tetrads"]["score"]
+        for c in sources
+    ]
+    if any(v is None or not np.isfinite(v) for v in values):
+        raise ValueError("No finite selection score")
+    return sum(values) / len(values)
+
+
+def recognize(model, data, output, device):
+    """Timelines (LAB) and per-song seconds of all development songs."""
+    with loop.observation(model, device):
+        for corpus in chroma.CORPORA:
+            folder = output / corpus
+            folder.mkdir(parents=True)
+            evaluate(
+                model,
+                data["validation"][corpus],
+                data["references"][corpus],
+                folder,
+                save_logits=False,
+            )
+
+
+def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_cause=None):
+    plan, data, clips, hashes = prepare(plan_path, cache, smoke)
+    if arm not in ARMS or seed not in plan["seeds"]:
+        raise ValueError("Unknown F-AUX-v1 arm or seed")
+    root = Path(root)
+    output = root / str(seed) / arm
+    expected = identity(plan_path, plan, arm, seed, device, smoke, hashes)
+    if output.exists():
+        if (output / "run.json").is_file() and read_json(output / "run.json")[
+            "status"
+        ] == "complete":
+            record = loop.complete(output, expected, "train")
+            print(f"kept finished run {arm} seed {seed}", flush=True)
+            return record
+        set_aside(output, restart_cause)
+    settings, training, caps = settings_for(plan, smoke), plan["training"], plan["caps"]
+    before = spent_seconds(root)
+    if before >= caps["total_seconds"]:
+        raise TimeoutError("Total GPU cap reached; finished runs are kept")
+    songs = {c: Windows(data["train"][c], 108, 0) for c in chroma.CORPORA}
+    streams = planned_streams(plan, arm, seed, songs, clips, settings)
+    output.mkdir(parents=True)
+    record = dict(status="running", kind="train", identity=expected, streams=streams)
+    write_json(output / "run.json", record)
+    write_json(output / "references.json", data["references"])
+    started, history = time.monotonic(), []
+    pretraining = settings["pretraining_updates"] if arm == "P" else 0
+    total = pretraining + settings["updates"]
+
+    def guard(done):
+        elapsed = time.monotonic() - started
+        record["elapsed_seconds"] = elapsed
+        if elapsed > caps["run_seconds"]:
+            raise TimeoutError("45-minute run cap reached; preserve and report")
+        if before + elapsed > caps["total_seconds"]:
+            raise TimeoutError("5 GPU-hour total cap reached; preserve and report")
+        return elapsed, elapsed / done * (total - done)
+
+    def report(phase, step, loss, done):
+        elapsed, remaining = guard(done)
+        write_json(output / "run.json", record)
+        print(
+            f"{arm} seed {seed} {phase} {step}: training loss {loss:.4f}, "
+            f"{elapsed / 60:.1f} min used, about {remaining / 60:.1f} min left in this run",
+            flush=True,
+        )
+
+    try:
+        cfg = model_config(plan, seed)
+        model, optimizer = btc.initialize(cfg, device)
+        record["initial_state_sha256"] = btc.state_hash(model)
+        record["parameter_count"] = sum(p.numel() for p in model.parameters())
+        check_pairing(root, seed, arm, record["initial_state_sha256"], streams)
+        song_stream = Stream(song_sampler(plan, seed, songs), songs)
+        sampler = extra_sampler(plan, arm, seed, songs, clips)
+        extra_stream = Stream(sampler, songs if arm == "C1" else clips) if sampler else None
+        if device == "cuda":
+            torch.cuda.reset_peak_memory_stats()
+
+        if pretraining:
+            model.train()
+            for group in optimizer.param_groups:
+                group["lr"] = plan["pretraining"]["learning_rate"]
+            size, losses = settings["extra_windows"], []
+            for step in range(1, pretraining + 1):
+                x, y = extra_stream.batch(size, settings["global_batch"] // size)
+                losses.append(
+                    btc.optimizer_step(model, optimizer, x, y, settings["microbatch"])["loss"]
+                )
+                guard(step)
+                if step % settings["check_every"] == 0:
+                    history.append(
+                        dict(phase="pretraining", update=step, loss=float(np.mean(losses)))
+                    )
+                    report("pretraining", step, history[-1]["loss"], step)
+                    losses = []
+            record["pretrained_state_sha256"] = btc.state_hash(model)
+            state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+            # C0's recipe from its seeding on: fresh Adam and RNG, only the weights are kept.
+            model, optimizer = btc.initialize(cfg, device)
+            model.load_state_dict(state, strict=True)
+
+        best, best_update, losses, extra_losses = None, 0, [], []
+        weights = plan["extra"]["song_weight"], plan["extra"]["extra_weight"]
+        model.train()
+        for step in range(1, settings["updates"] + 1):
+            rate = loop.learning_rate(training["learning_rate"], step, settings["updates"])
+            for group in optimizer.param_groups:
+                group["lr"] = rate
+            x, y = song_stream.batch(settings["global_batch"])
+            if arm in ("C1", "M"):
+                extra = extra_stream.batch(settings["extra_windows"])
+                parts = optimizer_step(
+                    model,
+                    optimizer,
+                    [(weights[0], x, y), (weights[1], *extra)],
+                    settings["microbatch"],
+                )
+                losses.append(parts[0]["loss"])
+                extra_losses.append(parts[1]["loss"])
+            else:
+                losses.append(
+                    btc.optimizer_step(model, optimizer, x, y, settings["microbatch"])["loss"]
+                )
+            guard(pretraining + step)
+            if step % settings["check_every"]:
+                continue
+            with loop.observation(model, device):
+                value = selection_score(model, data, training["selection_sources"])
+            improved = best is None or value > best
+            if improved:
+                best, best_update = value, step
+                torch.save(
+                    dict(state_dict=model.state_dict(), update=step, selection=value),
+                    output / "best.pt",
+                )
+            history.append(
+                dict(
+                    phase="training",
+                    update=step,
+                    learning_rate=rate,
+                    loss=float(np.mean(losses)),
+                    extra_loss=float(np.mean(extra_losses)) if extra_losses else None,
+                    selection=value,
+                    selected=improved,
+                    songs_sha256=song_stream.hash.hexdigest(),
+                    state_sha256=btc.state_hash(model),
+                )
+            )
+            write_json(output / "history.json", history)
+            report("training", step, history[-1]["loss"], pretraining + step)
+            losses, extra_losses = [], []
+        drawn = dict(
+            songs=song_stream.hash.hexdigest(),
+            extra=extra_stream.hash.hexdigest() if extra_stream else None,
+        )
+        if drawn != streams:
+            raise ValueError("Window draws differ from the planned streams")
+        torch.save(
+            dict(state_dict=model.state_dict(), update=settings["updates"]), output / "last.pt"
+        )
+        terminal = btc.state_hash(model)
+        recognize(model, data, output / "last", device)
+        saved = torch.load(output / "best.pt", map_location=device, weights_only=True)
+        model.load_state_dict(saved["state_dict"], strict=True)
+        with loop.observation(model, device):
+            if selection_score(model, data, training["selection_sources"]) != best:
+                raise ValueError("Selected checkpoint did not reproduce its selection score")
+        recognize(model, data, output / "selected", device)
+        write_json(
+            output / "summary.json",
+            dict(
+                selected_update=best_update,
+                selection=best,
+                selected_state_sha256=btc.state_hash(model),
+                last_state_sha256=terminal,
+                exposure=dict(
+                    songs=song_stream.exposure(),
+                    extra=extra_stream.exposure() if extra_stream else None,
+                ),
+            ),
+        )
+        guard(total)
+        record["peak_cuda_bytes"] = torch.cuda.max_memory_allocated() if device == "cuda" else None
+        btc.finish(output, record)
+        return loop.complete(output, expected, "train")
+    except BaseException as error:
+        record.update(
+            status="failed",
+            error=f"{type(error).__name__}: {error}",
+            elapsed_seconds=time.monotonic() - started,
+        )
+        write_json(output / "run.json", record)
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, default=PLAN)
+    parser.add_argument("--cache", type=Path)
+    parser.add_argument("--arm", choices=ARMS, required=True)
+    parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--restart-cause")
+    args = parser.parse_args()
+    if args.cache is None and not args.smoke:
+        parser.error("--cache is required outside the smoke")
+    run(
+        args.plan,
+        args.cache,
+        args.arm,
+        args.seed,
+        args.root,
+        args.device,
+        args.smoke,
+        args.restart_cause,
+    )
+
+
+if __name__ == "__main__":
+    main()

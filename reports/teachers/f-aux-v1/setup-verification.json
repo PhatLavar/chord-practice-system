@@ -1,0 +1,129 @@
+{
+  "protocol": "f-aux-v1",
+  "stage": 1,
+  "base_commit": "3a7d9fa",
+  "status": "implemented; no training run and no development score was computed",
+  "protocol_note_sha256": "7ac4570144982d82e92b54401e5000caaff4521a8b7cf5444423d90485c6bec7",
+  "tests": [
+    {
+      "command": "full suite, 39 modules in 5 parallel parts",
+      "ran_by_part": [
+        156,
+        77,
+        97,
+        66,
+        77
+      ],
+      "ran": 473,
+      "failed": 0,
+      "skipped": 2,
+      "skip_reason": "tag exp/f-aux-v1 does not exist yet",
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "exit_code": 0
+    }
+  ],
+  "smoke": {
+    "note": "synthetic data only, CPU; the smoke and export cells of the notebook were executed",
+    "runs": 12,
+    "seconds": 219,
+    "scorer": "SMOKE_ONLY",
+    "partial_export": "12 missing runs reported, no verdict"
+  },
+  "cache": {
+    "command": ".venv/Scripts/python -m acr.experiments.f_aux.cache --stage build",
+    "elapsed_seconds": 883.7883617000189,
+    "metadata_sha256": "65805af754fa99076ed1ab1697b33394ddb692734b1f67b2028cf886f413863f",
+    "audit_hours_reproduced": {
+      "progression": 6.644355555555,
+      "chord": 1.491815017361
+    },
+    "batch_equals_chroma_extract": "18 of 18 probes in the first build, bit for bit; the v1.0.1 build has identical chroma"
+  },
+  "parity_local": {
+    "status": "pass",
+    "maximum": 0.0,
+    "note": "same machine; the Kaggle comparison is still open"
+  },
+  "real_input_preparation": {
+    "note": "loading and draw plan only, no model update and no score",
+    "song_windows": {
+      "guitarset": 740,
+      "swd": 655,
+      "billboard": 7837
+    },
+    "same_song_draws_in_all_arms": true,
+    "m_and_p_share_draws": true,
+    "song_draws_equal_b13_f_seed_20261119": true,
+    "initial_weights_equal_b13_f_locally": false,
+    "initial_weights_note": "local Windows hash 8e0e16e5, B13 on Kaggle f90c4425; cause not established"
+  },
+  "observations": {
+    "jazznet_labelled_frames_with_all_zero_chroma": 0.0703,
+    "by_octave": {
+      "1": 0.02,
+      "2": 0.016,
+      "3": 0.024,
+      "4": 0.094,
+      "5": 0.166,
+      "6": 0.31,
+      "7": 0.848
+    },
+    "guitar_labelled_frames_with_all_zero_chroma": 5e-05,
+    "song_chord_frames_with_all_zero_chroma": {
+      "guitarset": 0.0024,
+      "swd": 0.0128,
+      "billboard": 0.002
+    },
+    "billboard_train_N_frames_with_all_zero_chroma": 0.3225,
+    "note": "first build, before v1.0.1; these frames are now unlabelled"
+  },
+  "input_zip": {
+    "path": "runs/exports/f-aux-v1-inputs.zip",
+    "bytes": 29443742,
+    "sha256": "d11e923831a521170503411d81d7f3d331877642d69157b797b7023ba31a7d11"
+  },
+  "sha256_lf": {
+    "configs/teachers/f-aux-v1.json": "24c99abfdc8f8ab2361dd84976d21420e2ff60680b1abc38c3ed6af38a0fb8d3",
+    "notebooks/teachers/t02_f_aux.ipynb": "1f03f649b102e25a9f652bddd88c82715b645ec209b75d02717bcee34e284c11",
+    "src/acr/data/clip_cache.py": "4c419088d1bd325ff30740316e50761aa54b51135a43cb074d9ef4c399a170a2",
+    "src/acr/training/two_stream.py": "3b4a477eba9923aa5c4f6af7ca801ceeb7b13d465ac8dbcb606b511e15242a3a",
+    "tests/test_f_aux.py": "63e23ab047665c14869ca25f62d822252cc14c3db6bc82c6bc2ef6efa7c26ce0",
+    "tests/test_matrix_f_aux.py": "181b656eba2031eb8ef1cd5e6ead98e0723864435d7aeb7f37cac387f40e8478",
+    "tests/test_notebook_setup.py": "f01be5c8030eaa7b8032f41bb230da7d393a2c66a01106d06ccadfe74e8e6159",
+    "src/acr/experiments/f_aux/__init__.py": "d08ec5504f54175f92cd63c3d5eb81dc66ea85cd3f23c13006821e807838ec43",
+    "src/acr/experiments/f_aux/cache.py": "d6800e0f3a2f1555eb808ced2e8fe337526709b5bed082a1fa357dd3ca182ede",
+    "src/acr/experiments/f_aux/check.py": "2a0c5f844b41795195310a95b09d742d17e0bfda4add46db7d14dacc0c9e9d81",
+    "src/acr/experiments/f_aux/export.py": "4066dc01ce849f7a7e756227fd32c1152af156564800e5b58c6cb6b8ebd53dfb",
+    "src/acr/experiments/f_aux/protocol.py": "7871ba96874c30f929059b6fae73621ddb377cb8ec7ecbabd297b2852650df46",
+    "src/acr/experiments/f_aux/run.py": "d46776406529704659a7c7059cf55640b8bed1e249430d58cf2825e6c5363712",
+    "src/acr/experiments/f_aux/score.py": "9cbcd9be35e047e27ae525c3507d259f93d2cf87962270384e2597b196687ec5",
+    "src/acr/experiments/f_aux/toy.py": "8733998df1bf815e00991a938e7ccb22473c1dfcf23c185134b28b66e3d6163a"
+  },
+  "amendment_note_sha256": "e3009ffc8f6fe58a8c48b5f64136e02119b26dea73db14598ad4a004df66e6c8",
+  "comparison_with_first_build": {
+    "first_metadata_sha256": "f9bb9b60cd6827e13e1cfa98903e82e3ebbf0591440451eacbd6980ef1370953",
+    "chroma_offsets_windows_and_clip_order_identical": true,
+    "labels_changed": {
+      "jazznet": 17889,
+      "guitar": 2
+    },
+    "changed_only_at_labelled_all_zero_frames": true,
+    "minimum_labelled_frames_per_window": {
+      "jazznet": 2,
+      "guitar": 40
+    },
+    "clips_left_without_label": {
+      "jazznet": 4,
+      "guitar": 0
+    }
+  }
+}

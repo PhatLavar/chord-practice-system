@@ -1,0 +1,246 @@
+{
+  "protocol": "f-aux-v1",
+  "stage": 1,
+  "kind": "Teacher F (BTC, NNLS24) trained with audited one-chord clips and short progressions. Development claim only; stage 2 (AAM) is not authorized.",
+  "tag": "exp/f-aux-v1",
+  "locked": {
+    "date": "2026-12-24",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer-faux-v1.md",
+        "sha256": "7ac4570144982d82e92b54401e5000caaff4521a8b7cf5444423d90485c6bec7"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-faux-v1.0.1.md",
+        "sha256": "e3009ffc8f6fe58a8c48b5f64136e02119b26dea73db14598ad4a004df66e6c8"
+      }
+    ],
+    "decisions": "F-AUX-D1 to F-AUX-D6 and F-AUX-D9 as recommended, stage 1 only",
+    "amendment": "v1.0.1, locked by PhatLavar on 2026-12-25: no label where the auxiliary input is empty"
+  },
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "model_config": {
+    "path": "configs/baselines/btc-b11-guitarset-batch16.json",
+    "feature_size": 24
+  },
+  "seeds": [
+    20261119,
+    20261120,
+    20261121
+  ],
+  "arms": {
+    "C0": "songs only: F's recipe",
+    "C1": "songs + 4 replayed song windows per update (compute control)",
+    "M": "songs + 3 jazznet + 1 guitar window per update (primary treatment)",
+    "P": "500 updates on M's 8,000 auxiliary windows, then C0's recipe (secondary)"
+  },
+  "order": [
+    "C0",
+    "C1",
+    "M",
+    "P"
+  ],
+  "training": {
+    "updates": 2000,
+    "check_every": 100,
+    "global_batch": 16,
+    "microbatch": 16,
+    "learning_rate": 0.0001,
+    "source_proportions": {
+      "guitarset": 1,
+      "swd": 1,
+      "billboard": 2
+    },
+    "selection_sources": [
+      "guitarset",
+      "swd"
+    ],
+    "selection": "earliest strict maximum of the mean of GuitarSet and SWD dev Tetrads",
+    "augmentation": null,
+    "early_stopping": false,
+    "hmm": false
+  },
+  "extra": {
+    "windows_per_update": 4,
+    "song_weight": 0.8,
+    "extra_weight": 0.2,
+    "auxiliary_proportions": {
+      "jazznet": 3,
+      "guitar": 1
+    },
+    "replay_rng_seed_offset": 1000,
+    "auxiliary_rng_seed_offset": 2000
+  },
+  "pretraining": {
+    "updates": 500,
+    "learning_rate": 0.0001,
+    "global_batch": 16
+  },
+  "normalization": {
+    "mean": 0.4142470895443604,
+    "std": 0.7744170711982774,
+    "fit_partition": "train",
+    "refit_check_tolerance": 1e-06
+  },
+  "protected": {
+    "guitarset_players": [
+      "04"
+    ],
+    "billboard_partitions": [
+      "test",
+      "train_hidden"
+    ],
+    "rule": "never opened, scored or packaged"
+  },
+  "auxiliary": {
+    "cache_root": "data/processed/f-aux-v1",
+    "packing_seed": 20261224,
+    "window_frames": 108,
+    "frame_stride": 2,
+    "silence_db": -40.0,
+    "midi_cap": 104,
+    "jazznet": {
+      "audit_config": {
+        "path": "configs/auxaudit/aux-audit-v1.2.1.json",
+        "sha256_lf": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+      },
+      "segments": {
+        "path": "reports/aux-audit-v1.2.1/jazznet/segments.csv",
+        "sha256_lf": "e02625e7593dcc8aa8a27260474f4b960e5942b4f8b7896fd8a11078b0f909b5"
+      },
+      "range_excluded": {
+        "path": "reports/aux-audit-v1.2.1/jazznet/range_excluded.csv",
+        "sha256_lf": "dd57cf45a72c5429f035ce735bfe6d2e0e7fd0cb6683594b0f37506a2235ef7f"
+      },
+      "conflicts": {
+        "path": "reports/aux-audit-v1.1/jazznet/leakage.json",
+        "sha256_lf": "000fca7bc897a223f148f747890d24f509a81fb499eff7c75b3ed36b647671a1"
+      },
+      "timing": {
+        "path": "reports/aux-audit-v1.1/jazznet/timing.json",
+        "sha256_lf": "d6f95593ffe52e1fb07dcf85c0f2348ba2fda4969cd6f87ecfec31a0b06ab1f2"
+      },
+      "conflict_groups": 1602,
+      "conflict_clips": 3439,
+      "expected_hours_before_cap": [
+        7.1,
+        8.14
+      ]
+    },
+    "guitar": {
+      "clips": {
+        "path": "reports/aux-audit-v2/isolated-guitar-chords/clips.csv",
+        "sha256_lf": "c96947fd5bfc8fa351244ffec6c2cd52427f5d9b7d11ce7e1946113fd04f829b"
+      },
+      "usable_clips": 735,
+      "rights": "internal research only; no redistribution; recheck before releasing any model"
+    },
+    "empty_input": {
+      "rule": "after packing, a stride-2 frame whose 24 raw chroma values are all exactly 0 gets the label -100, never N",
+      "masked_frames": {
+        "jazznet": 17889,
+        "guitar": 2
+      }
+    }
+  },
+  "tools": {
+    "root": "runs/external/nnls-billboard",
+    "base_root": "runs/external/nnls-tools",
+    "host_sha256": "fd4d8c2bb62ff8c05d9fa5b7c89ebf43076c8ade452f123b966074966f7a1fd6",
+    "host_binary_sha256": "45a87177f3907ddc5e04309033f0abef5fe78e421c5b3c2410fbf492b0f3fc25",
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "transform_sha256_lf": "f93d582ba52b2b64392652a790f9798596779cf0d4f79a3e5afa541d850d3702",
+    "spectral_rollon_percent": 1
+  },
+  "frozen_sources": {
+    "src/acr/data/chroma.py": "3f2f4e5f04b6421769ff42e52857ad426669c2f541ae66b918eeb9988a45e2e2",
+    "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+    "configs/baselines/billboard-mixture.json": "c62d5fe7533698ffa1fbc2160892c5d4045e415b9a0e91cf93aa2ad9db1a92f1",
+    "configs/baselines/btc-b11-guitarset-batch16.json": "6ae4d209c12fbd2737da5a901066f398d1555d2cd8145974cb1306a7813e6bfd"
+  },
+  "input_check": {
+    "percentiles": [
+      1,
+      99
+    ],
+    "rule": "stop if a value is non-finite or a source's median frame peak is outside the song training percentiles"
+  },
+  "parity": {
+    "probes": {
+      "jazznet": 10,
+      "guitar": 10
+    },
+    "maximum_absolute_difference": 0.0001,
+    "archives": [
+      {
+        "path": "runs/exports/aux-audit-v1.1-nnls-probe.zip",
+        "sha256": "877ec4e97c906efc0f743d58b119b77503e159d6a4da337137a2cf6b3b560070",
+        "folder": "jazznet",
+        "source": "jazznet"
+      },
+      {
+        "path": "runs/exports/aux-audit-v2-nnls-probe.zip",
+        "sha256": "f642ccf5aa1dd3aa1aa05fb4eb1d2f85ab3dd5abafacae1cbc1ca6774f1e3b58",
+        "folder": "isolated-guitar-chords",
+        "source": "guitar"
+      }
+    ]
+  },
+  "caps": {
+    "run_seconds": 2700,
+    "total_seconds": 18000
+  },
+  "decision": {
+    "primary": "Billboard dev Tetrads",
+    "effect": 1.0,
+    "harm": 1.0,
+    "transfer_guard": 1.0,
+    "triad_recall_guard": 3.0,
+    "seventh_guard": 1.0,
+    "no_chord_guard": 3.0,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261119,
+      "interval": [
+        2.5,
+        97.5
+      ]
+    },
+    "billboard_dev_songs": 110,
+    "prefer_p_over_m": 1.0,
+    "replication": {
+      "seed": 20261119,
+      "tetrads": 49.80084593914364,
+      "flag_points": 0.5
+    }
+  },
+  "inputs": {
+    "name": "f-aux-v1-inputs",
+    "manifest_sha256": "492c7e5ea7ce8a53a0bd96c5587c78ef292f8eca0d94c2863c3767a1dcb5e2e3",
+    "cache_metadata_sha256": "65805af754fa99076ed1ab1697b33394ddb692734b1f67b2028cf886f413863f"
+  },
+  "results": {
+    "name": "f-aux-v1-results.zip"
+  },
+  "implementer_readings": [
+    "Same audio, different labels: all 1,602 pinned groups (3,439 clips) are dropped. Only 733 groups (1,701 clips) carry labels of the 170-class vocabulary; the other clips are interval or cluster sounds that have no usable label anyway. Labels are compared as 170-class ids, so A:aug and C#:aug are different.",
+    "Onset mask: one-chord clips use the first detected onset, as in audit check A5. Progression chords start at their MIDI onset and get the -40 dB mask only, because the audit's 6.64 h was measured that way.",
+    "MIDI 104 cap: judged per chord on the notes that sound during that chord, as range_excluded.csv does. Other chords of the same clip keep their labels.",
+    "A chroma frame takes the audit mask of the 512-sample hop that contains its start time, and the chord whose half-open span contains it.",
+    "Guitar: all 735 clips with an empty rule are used, from the Train and the Test folder, because the set is training-only here and is never scored. The kept hops equal the audit receipt.",
+    "Clips without any labelled frame under the v1 masks are left out before packing. The v1.0.1 mask comes after packing, so a clip it leaves without a label stays in its window. One packing for all seeds.",
+    "Window draws are uniform with replacement inside each source, as in F's song sampler. The jazznet pool holds progression windows and joined windows together.",
+    "C1's 4 replayed windows are 1 GuitarSet, 1 SWD and 2 Billboard, the same proportions as 4/4/8, from the song windows with seed offset 1000. M and P use seed offset 2000.",
+    "P: after pretraining, F's initialization is run again (fresh Adam and random state) and only the pretrained weights are copied in, so fine-tuning is C0's recipe. Learning-rate halving counts the 2,000 fine-tuning updates.",
+    "In P's pretraining the loss is the plain average over the labelled frames of the 16 clip windows. The 0.8/0.2 weights apply to C1 and M only.",
+    "Recall is time-weighted exact Tetrads recall per reference quality. This definition gives the note's 2.84% for dominant 7. Tetrads over 7/maj7/min7 time pools the three.",
+    "Frame peak = the largest of the 24 normalized values of a frame. The stop rule is applied to labelled frames and also to all clip frames; either one can stop.",
+    "Song caches are rebuilt on Kaggle from the pinned downloads, as the note budgets. The rebuilt cache must give F's stored mean and standard deviation within 1e-6 (this tolerance is mine).",
+    "Partial matrix: the scorer writes INVALID with the missing runs and computes no score, which satisfies both section 7 and section 9.",
+    "The 45-minute and 5-hour caps count the recorded time of every run, stopped runs included, without data loading and smoke.",
+    "Pairing also requires the same config, source, library versions and GPU type in all 12 runs. A new session with another GPU type is refused.",
+    "The results ZIP includes selected and last checkpoints, so that finished runs can be restored in a new session.",
+    "One input ZIP is packaged. The 20 probes come from the two existing audit ZIPs after a hash check, so PhatLavar attaches one file instead of three."
+  ]
+}
