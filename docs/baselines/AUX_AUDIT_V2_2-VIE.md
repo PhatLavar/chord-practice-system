@@ -134,3 +134,5 @@ Commit: `e0a0750` (code, tag `exp/aux-audit-v2.3`), `9ef65e1` (receipt của bư
 **Còn mở:** PhatLavar quyết định có tạm gác SECD và bắt đầu làm protocol train cho F với AAM, jazznet và isolated-guitar-chords hay không. Đây là đề xuất của phiên chính, chưa được duyệt.
 
 Chưa cho phép train hay tải gì.
+
+**Cập nhật 25/12/2026:** PhatLavar đã quyết định ngày 24/12/2026. SECD tạm gác, và giai đoạn 1 của [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) đã khóa, chỉ dùng jazznet và isolated-guitar-chords.

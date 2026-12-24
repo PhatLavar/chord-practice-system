@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Trạng thái mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) đã khóa, chờ chạy Kaggle (25/12/2026).** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -167,4 +167,10 @@ Bước tiếp theo nằm ở mục bên dưới.
 
 **Bước tiếp nối, AUX-AUDIT-v2.3: CHƯA KẾT LUẬN ĐƯỢC.** Luật dùng để tìm và bỏ các clip có nốt sai cao độ không qua được bước thử trên âm thanh nhân tạo (báo nhầm 1,15%, chỉ cho phép tối đa 0,5%). Audio SECD không được đo và không clip nào bị bỏ, nên các nốt này vẫn là lỗi nhãn đã biết, cần lưu ý nếu sau này train ([chi tiết](AUX_AUDIT_V2_2-VIE.md#7-bước-tiếp-nối-aux-audit-v23-chưa-kết-luận-được)).
 
-**Bước tiếp theo (còn mở):** PhatLavar quyết định có tạm gác SECD và bắt đầu làm protocol train cho F với AAM, jazznet và isolated-guitar-chords hay không. Đây là đề xuất của phiên chính, chưa được duyệt. Chưa cho phép train hay tải gì.
+**PhatLavar đã quyết định ngày 24/12/2026:** tạm gác SECD và bắt đầu làm protocol train cho F; xem mục kế tiếp.
+
+## Protocol train F-AUX-v1 — 25 December 2026
+
+**Đã khóa, đã viết code và kiểm tra trên máy; chưa train, chưa có kết quả.** Giai đoạn 1 của [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) train F với jazznet và isolated-guitar-chords. Protocol này thay các nhánh dự kiến ở đầu tài liệu. AAM chưa được tải; giai đoạn 2 cần duyệt riêng. Bộ guitar chỉ dùng cho nghiên cứu nội bộ, vì câu hỏi về quyền sử dụng chưa được trả lời.
+
+**Việc tiếp theo:** PhatLavar chạy [t02](../../notebooks/teachers/t02_f_aux.ipynb) trên Kaggle ([các bước](../teachers/F_AUX_V1-VIE.md#8-việc-phatlavar-cần-làm)).

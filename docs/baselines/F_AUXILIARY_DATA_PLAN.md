@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) is locked and pending Kaggle (25 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -167,4 +167,10 @@ The next step is in the section below.
 
 **Follow-up, AUX-AUDIT-v2.3: INCONCLUSIVE.** A rule to find and remove clips with mis-pitched notes failed its synthetic validation (false alarms 1.15%, at most 0.5% allowed). SECD audio was not measured and no clip was removed, so these notes remain a known label error for any later training ([details](AUX_AUDIT_V2_2.md#7-follow-up-aux-audit-v23-inconclusive)).
 
-**Next step (open):** PhatLavar decides whether to put SECD on hold and start a training protocol for F with AAM, jazznet and isolated-guitar-chords. The main session proposed this; it is not approved. No training or download is authorized.
+**Decided by PhatLavar on 2026-12-24:** SECD is on hold, and a training protocol for F was started; see the next section.
+
+## Training protocol F-AUX-v1 — 25 December 2026
+
+**Locked, implemented and locally checked; not trained, no result yet.** [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 trains F with jazznet and isolated-guitar-chords. It replaces the proposed arms at the top of this plan. AAM is not downloaded; stage 2 needs its own go. The guitar set is for internal research only, because its rights questions are unanswered.
+
+**Next action:** PhatLavar runs [t02](../../notebooks/teachers/t02_f_aux.ipynb) on Kaggle ([steps](../teachers/F_AUX_V1.md#8-steps-for-phatlavar)).

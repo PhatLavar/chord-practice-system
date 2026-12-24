@@ -135,6 +135,8 @@ Commits: `e0a0750` (code, tag `exp/aux-audit-v2.3`), `9ef65e1` (validation recei
 
 No training or download is authorized.
 
+**Update, 25 December 2026:** decided on 2026-12-24. SECD is on hold, and [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is locked, with jazznet and isolated-guitar-chords only.
+
 ## Appendix A: locked protocol v2.2
 
 Copied word for word from the gitignored note `.claude/handoff/01-protocol-designer-v2.2.md` (sha256 `30a75f9a719574b7a3e02e8a4bbd640044682b82658e605da6d7fc59a86c6f49`). Only the title line is dropped and heading levels are shifted. Not edited after results.
