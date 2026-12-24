@@ -9,11 +9,11 @@
     "A4": "not_applicable",
     "A5": "pass",
     "A6": "pass",
-    "A7": "pending",
+    "A7": "pass",
     "A8": "pass"
   },
   "stopped_at": null,
-  "mechanical_decision": "pending (not admitted)",
+  "mechanical_decision": "ADMIT-WITH-MASK (candidate, train side only, after the result-verifier)",
   "mask": "protocol section 2 as amended by v2.1 (L1-L5, S1-S6): only clips with an empty rule in clips.csv, only their kept frames; everything else is X, never N",
   "allowed_use": "train side only, never for scoring F",
   "receipts": {
@@ -22,6 +22,7 @@
     "reports/aux-audit-v2/isolated-guitar-chords/content.json": "f57cf3bcf5862b85cb1278ed01d849fd7df46478955d56dd51ebadf58c39ba82",
     "reports/aux-audit-v2/isolated-guitar-chords/timing.json": "e141f5c23610c033b4428b459a136a00a3cd4d8582c15f5cfa385c43140254db",
     "reports/aux-audit-v2/isolated-guitar-chords/leakage.json": "71ff35e80ff419c6e5e6ad816d0ca3e37a91b00315011d6dd3704df04e8ed7f8",
+    "reports/aux-audit-v2/isolated-guitar-chords/nnls_probe.json": "b1a1cb2fa74ad5b8c73dd5947ccc127ca9b9e0142d4ed1f06a3af5910209a03e",
     "reports/aux-audit-v2/isolated-guitar-chords/pitch_check.json": "7ca085c6427f1eb62758704fb7698217b827b77a83023298396b2799f292671b",
     "reports/aux-audit-v2/k3.json": "9f2f3c7a56af086db7ccc38484af1c3477bae50d67b86bffa44d959a9f96b8a9"
   }

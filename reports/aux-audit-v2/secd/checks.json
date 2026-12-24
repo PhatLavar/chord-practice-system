@@ -9,11 +9,11 @@
     "A4": "pass",
     "A5": "pass",
     "A6": "pass",
-    "A7": "pending",
+    "A7": "pass",
     "A8": "inconclusive"
   },
   "stopped_at": null,
-  "mechanical_decision": "pending (not admitted)",
+  "mechanical_decision": "INCONCLUSIVE (not admitted, not passed to a listener)",
   "mask": "protocol section 2 as amended by v2.1 (L1-L5, S1-S6): only clips with an empty rule in clips.csv, only their kept frames; everything else is X, never N",
   "allowed_use": "train side only, never for scoring F",
   "receipts": {
@@ -22,6 +22,7 @@
     "reports/aux-audit-v2/secd/content.json": "0276132e60872ea60be540710c2c7a120eda4876a90cd8d5fae9fa265fdf057a",
     "reports/aux-audit-v2/secd/timing.json": "ef712210e22ebda160dc4ad50e7d9a99e448876eb5639bd04347bfa213d04dd6",
     "reports/aux-audit-v2/secd/leakage.json": "ff245ebbf57fdfc75396c3874559166d443ae46d9eec6861e8d32e51b8589253",
+    "reports/aux-audit-v2/secd/nnls_probe.json": "06e87fd4d0cff8f14ec4df57533699a5b28676bcbc13a5f6942fe32d86a31794",
     "reports/aux-audit-v2/secd/pitch_check.json": "a83a771a82495ea6cf4ca6b15b51070d7e6e8d8eb23aebce92024f96790fd7e4",
     "reports/aux-audit-v2/k3.json": "9f2f3c7a56af086db7ccc38484af1c3477bae50d67b86bffa44d959a9f96b8a9"
   }
