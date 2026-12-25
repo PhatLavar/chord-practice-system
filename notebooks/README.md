@@ -10,6 +10,7 @@ Every notebook runs the code of a fixed git tag, not the current `main`. Its set
 | student/s02a | `exp/s2a-pseudo-labels-v1` |
 | teachers/t02 | `exp/f-aux-v1`. Kaggle GPU T4, Internet on; Input `f-aux-v1-inputs.zip` as a **PRIVATE** dataset; output `f-aux-v1-results.zip`. Status: run and verified on 25 December 2026, do not run again ([results](../docs/teachers/F_AUX_V1.md#10-results-25-december-2026)) |
 | teachers/t03 | `exp/f-aux-v2`. Kaggle GPU T4, Internet on; Input: the existing **PRIVATE** dataset with `f-aux-v1-inputs.zip`; output `f-aux-v2-results.zip`. Status: run and verified on 25 December 2026, do not run again ([results](../docs/teachers/F_AUX_V2.md#11-results-25-december-2026)) |
+| teachers/t04 | `exp/f-len-v1`. Kaggle GPU T4, Internet on; no Input; output `f-len-v1-results.zip`. Status: not run yet ([steps](../docs/teachers/F_LEN_V1.md#9-steps-for-phatlavar)) |
 | auxaudit/a01 | `exp/aux-audit-v1` (kept unchanged as the v1 record; A7 moved to a02 under AUX-AUDIT-v1.1 D5, do not run a01) |
 | auxaudit/a02 | `exp/aux-audit-v1.1` (use the notebook on `main`: the copy at the tag fails in the setup cell, fixed in `ec32f44`) |
 | auxaudit/a03 | `exp/aux-audit-v2` (use the notebook on `main`: the final manifest hash was added in `ed7c6c1`, after the tag). Kaggle CPU, Internet on; Input `aux-audit-v2-nnls-probe.zip`; output `aux-audit-v2-nnls-probe-results.zip`. Status: run and imported on 24 December 2026 (`e64f826`), A7 PASS for both datasets |
@@ -34,7 +35,7 @@ Notebooks are grouped by phase and source. Import the desired file into Kaggle a
 | p2/jaah/ | Auxiliary-source F/E experiments |
 | p2/guitarset/ | Audio CQT, player split, augmentation and repeats |
 | baselines/ | Stage B literature-baseline screening |
-| teachers/ | Teacher F training with auxiliary data (F-AUX-v1, F-AUX-v2) |
+| teachers/ | Teacher F training with auxiliary data (F-AUX-v1, F-AUX-v2) and training length (F-LEN-v1) |
 
 The latest historical repeat notebook is [02k](p2/guitarset/02k_guitarset_transposition_repeats.ipynb); its results are already verified. Current Stage B uses [b01 BTC](baselines/b01_btc_guitarset.ipynb): CPU smoke, GPU profile, one-seed GuitarSet screening and export. Read [B1 instructions](../docs/baselines/B1_BTC_INSTRUCTION.md) before running it; GPU/full-screening results do not exist yet. See [the structure guide](../docs/architecture/PROJECT_STRUCTURE.md) and [Stage B plan](../docs/baselines/BASELINE_AND_CORPUS_PLAN.md).
 

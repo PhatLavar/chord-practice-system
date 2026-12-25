@@ -243,9 +243,9 @@ Billboard dev Tetrads, points:
 
 ### Next step
 
-**Open:** PhatLavar decides whether to draft a protocol for a longer training schedule on songs only, which is what the locked table names for SCHEDULE. The main session proposed this; it is not approved.
+**Decided on 26 December 2026:** the longer schedule on songs only, which is what the locked table names for SCHEDULE, is studied in [F-LEN-v1](F_LEN_V1.md), LOCKED by PhatLavar and pending Kaggle.
 
-By the locked rules, this study gets no extra seeds, other pretraining lengths, other clip ratios or changed margins. No training or download is authorized, AAM included.
+By the locked rules, this study (F-AUX-v2) gets no extra seeds, other pretraining lengths, other clip ratios or changed margins. The AAM download stays unauthorized.
 
 ## Appendix A: locked protocol v2
 

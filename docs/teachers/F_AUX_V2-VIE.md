@@ -240,6 +240,6 @@ Tính bằng phần trăm, trung bình 6 seed, ở checkpoint được chọn (t
 
 ### Bước tiếp theo
 
-**Còn mở:** PhatLavar quyết định có soạn protocol train lâu hơn chỉ bằng bài hát hay không. Đây là bước mà bảng đã khóa nêu cho kết luận SCHEDULE. Phiên chính đề xuất, chưa được duyệt.
+**Đã quyết định ngày 26/12/2026:** việc train lâu hơn chỉ bằng bài hát, đúng bước mà bảng đã khóa nêu cho kết luận SCHEDULE, được làm trong [F-LEN-v1](F_LEN_V1-VIE.md), đã LOCKED by PhatLavar và đang chờ chạy Kaggle.
 
-Theo luật đã khóa, thí nghiệm này không được thêm seed, đổi số lượt học đoạn ngắn, đổi tỷ lệ hay đổi mức điểm. Chưa cho phép train hay tải gì, kể cả AAM.
+Theo luật đã khóa, thí nghiệm F-AUX-v2 không được thêm seed, đổi số lượt học đoạn ngắn, đổi tỷ lệ hay đổi mức điểm. Việc tải AAM vẫn chưa được phép.
