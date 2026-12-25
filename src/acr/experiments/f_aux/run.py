@@ -4,9 +4,10 @@
         --root runs/f-aux-v1/full --device cuda
 
 The config names the protocol, its seeds and its arms: C0, C1, M and P in F-AUX-v1; P, S and C0 in
-F-AUX-v2. Arms share initial weights and song windows within a seed. A finished run is kept; a
-stopped run restarts from zero and only with --restart-cause. Selection scores are saved, never
-printed. The verdict needs every run: `score.py` for v1, `confirm.py` for v2.
+F-AUX-v2; C0, L4 and L8 in F-LEN-v1, whose arms differ only in length and need no --cache. Arms
+share initial weights and song windows within a seed. A finished run is kept; a stopped run restarts
+from zero and only with --restart-cause, in F-LEN-v1 together with its whole seed. Selection scores
+are saved, never printed. The verdict needs every run: `score.py`, `confirm.py` or `length.py`.
 """
 
 import argparse
@@ -29,7 +30,7 @@ from acr.data.windows import Windows
 from acr.evaluation.btc import evaluate
 from acr.experiments.f_aux import toy
 from acr.experiments.f_aux.check import load_songs
-from acr.experiments.f_aux.protocol import ARMS, ARMS_V2, PLAN, SOURCES, load_plan
+from acr.experiments.f_aux.protocol import ARMS, PLAN, SOURCES, SPECS, load_plan
 from acr.models.btc import verify_vendor
 from acr.training import btc, loop
 from acr.training.two_stream import optimizer_step
@@ -45,9 +46,21 @@ def model_config(plan, seed):
     return cfg
 
 
-def settings_for(plan, smoke):
+def settings_for(plan, smoke, arm=None):
     """Smoke: a few updates of every arm; the same code path otherwise."""
-    training, extra = plan["training"], plan["extra"]
+    training = plan["training"]
+    if plan.get("pairing") == "prefix":
+        length = plan["arms"][arm]
+        if smoke:  # 4, 8 and 16 small updates, 4 checks each
+            ratio = length["updates"] // plan["arms"]["C0"]["updates"]
+            return dict(updates=4 * ratio, check_every=ratio, global_batch=4, microbatch=4)
+        return dict(
+            updates=length["updates"],
+            check_every=length["check_every"],
+            global_batch=training["global_batch"],
+            microbatch=training["microbatch"],
+        )
+    extra = plan["extra"]
     return dict(
         updates=4 if smoke else training["updates"],
         check_every=2 if smoke else training["check_every"],
@@ -60,7 +73,7 @@ def settings_for(plan, smoke):
 
 def extra_sampler(plan, arm, seed, songs, clips):
     """C1 and S replay songs; M and P use one auxiliary stream. Both are apart from the songs."""
-    extra = plan["extra"]
+    extra = plan.get("extra")
     if arm in REPLAY:
         return loop.SourceSampler(
             {c: len(p) for c, p in songs.items()},
@@ -109,6 +122,25 @@ def planned_streams(plan, arm, seed, songs, clips, settings):
     )
 
 
+def planned_prefixes(plan, arm, seed, songs, smoke):
+    """{other arm: (update, draw hash)} at the last update that both arms train."""
+    updates = {a: settings_for(plan, smoke, a)["updates"] for a in plan["order"]}
+    size = settings_for(plan, smoke, arm)["global_batch"]
+    shared = {a: min(updates[arm], n) for a, n in updates.items() if a != arm}
+    sampler, digest, hashes = song_sampler(plan, seed, songs), hashlib.sha256(), {}
+    for update in range(1, max(shared.values()) + 1):
+        digest.update(json.dumps(sampler.draw(size)).encode())
+        if update in shared.values():
+            hashes[update] = digest.hexdigest()
+    return {a: (update, hashes[update]) for a, update in shared.items()}
+
+
+def saved_draws(folder):
+    """{update: hash of all song draws so far}, as a run saved it at each of its checks."""
+    rows = read_json(Path(folder) / "history.json")
+    return {row["update"]: row["songs_sha256"] for row in rows if row["phase"] == "training"}
+
+
 class Stream:
     """Draws windows, hashes the draws and counts what was seen."""
 
@@ -151,6 +183,9 @@ def prepare(plan_path, cache, smoke):
     if smoke:
         data, clips = toy.songs(), toy.clips()
         return plan, data, clips, dict(toy=True)
+    if "auxiliary" not in plan:
+        data, _ = load_songs(plan)
+        return plan, data, None, dict(song_metadata_sha256=data["cache_metadata_sha256"])
     meta = validate(cache, plan["inputs"]["cache_metadata_sha256"])
     if meta["auxiliary_sha256"] != section_sha256(plan["auxiliary"]) or meta["limited_to"]:
         raise ValueError("Auxiliary cache was built from another recipe")
@@ -175,7 +210,7 @@ def identity(plan_path, plan, arm, seed, device, smoke, hashes):
         seed=seed,
         smoke=smoke,
         config=model_config(plan, seed),
-        effective=settings_for(plan, smoke),
+        effective=settings_for(plan, smoke, arm),
         inputs=hashes,
         device=btc.device_info(device),
         source_sha256_lf={
@@ -211,8 +246,27 @@ def set_aside(output, cause):
     return target
 
 
-def check_pairing(root, seed, arm, initial, streams, arms=ARMS):
-    """Same weights and song draws in every finished arm of the seed; M and P share clips."""
+def finished(folder):
+    path = Path(folder) / "run.json"
+    return path.is_file() and read_json(path)["status"] == "complete"
+
+
+def restart_seed(folder, arms, arm, cause):
+    """An unfinished seed starts again whole, from its first arm, so its arms share one session."""
+    done = [finished(folder / a) for a in arms]
+    if not folder.exists() or all(done):
+        return
+    if arm == arms[0]:
+        set_aside(folder, cause)
+    elif not all(done[: arms.index(arm)]) or (folder / arm).exists():
+        raise ValueError(f"{folder} is unfinished. Start the whole seed again from arm {arms[0]}")
+
+
+def check_pairing(root, seed, arm, initial, streams, arms=ARMS, prefixes=None):
+    """Same weights and song draws in every finished arm of the seed; M and P share clips.
+
+    With `prefixes`, the arms differ in length and only the draws they share are compared.
+    """
     for other in arms:
         path = Path(root) / str(seed) / other / "run.json"
         if other == arm or not path.is_file():
@@ -222,7 +276,11 @@ def check_pairing(root, seed, arm, initial, streams, arms=ARMS):
             continue
         if record["initial_state_sha256"] != initial:
             raise ValueError(f"Initial weights differ from arm {other} of seed {seed}")
-        if record["streams"]["songs"] != streams["songs"]:
+        drawn, planned = record["streams"]["songs"], streams["songs"]
+        if prefixes:
+            update, planned = prefixes[other]
+            drawn = saved_draws(path.parent)[update]
+        if drawn != planned:
             raise ValueError(f"Song draws differ from arm {other} of seed {seed}")
         if {arm, other} == {"M", "P"} and record["streams"]["extra"] != streams["extra"]:
             raise ValueError("M and P do not share the auxiliary draws")
@@ -260,6 +318,8 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
     root = Path(root)
     output = root / str(seed) / arm
     expected = identity(plan_path, plan, arm, seed, device, smoke, hashes)
+    if plan.get("restart") == "seed":
+        restart_seed(output.parent, plan["order"], arm, restart_cause)
     if output.exists():
         if (output / "run.json").is_file() and read_json(output / "run.json")[
             "status"
@@ -268,12 +328,14 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
             print(f"kept finished run {arm} seed {seed}", flush=True)
             return record
         set_aside(output, restart_cause)
-    settings, training, caps = settings_for(plan, smoke), plan["training"], plan["caps"]
+    settings, training, caps = expected["effective"], plan["training"], plan["caps"]
     before = spent_seconds(root)
     if before >= caps["total_seconds"]:
         raise TimeoutError("Total GPU cap reached; finished runs are kept")
     songs = {c: Windows(data["train"][c], 108, 0) for c in chroma.CORPORA}
     streams = planned_streams(plan, arm, seed, songs, clips, settings)
+    prefix = plan.get("pairing") == "prefix"
+    prefixes = planned_prefixes(plan, arm, seed, songs, smoke) if prefix else None
     output.mkdir(parents=True)
     record = dict(status="running", kind="train", identity=expected, streams=streams)
     write_json(output / "run.json", record)
@@ -305,7 +367,8 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
         model, optimizer = btc.initialize(cfg, device)
         record["initial_state_sha256"] = btc.state_hash(model)
         record["parameter_count"] = sum(p.numel() for p in model.parameters())
-        check_pairing(root, seed, arm, record["initial_state_sha256"], streams, plan["order"])
+        initial = record["initial_state_sha256"]
+        check_pairing(root, seed, arm, initial, streams, plan["order"], prefixes)
         song_stream = Stream(song_sampler(plan, seed, songs), songs)
         sampler = extra_sampler(plan, arm, seed, songs, clips)
         extra_stream = Stream(sampler, songs if arm in REPLAY else clips) if sampler else None
@@ -433,14 +496,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, default=PLAN)
     parser.add_argument("--cache", type=Path)
-    parser.add_argument("--arm", choices=sorted({*ARMS, *ARMS_V2}), required=True)
+    parser.add_argument(
+        "--arm", choices=sorted({a for *_, arms in SPECS.values() for a in arms}), required=True
+    )
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--restart-cause")
     args = parser.parse_args()
-    if args.cache is None and not args.smoke:
+    if args.cache is None and not args.smoke and "auxiliary" in load_plan(args.plan):
         parser.error("--cache is required outside the smoke")
     run(
         args.plan,

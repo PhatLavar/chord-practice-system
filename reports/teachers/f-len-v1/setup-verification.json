@@ -1,0 +1,107 @@
+{
+  "protocol": "f-len-v1",
+  "base_commit": "fecac39",
+  "status": "implemented; no training run and no development score was computed",
+  "protocol_note_sha256": "8817ff729db1b3f2972686a2aab3541d3a42fefa77b50522c391f55ab2ba5e83",
+  "tests": [
+    {
+      "command": "full suite, 43 modules in 4 parallel parts, one torch thread each, at most 6 processes",
+      "seconds": 467,
+      "ran_by_part": [
+        5,
+        104,
+        128,
+        290
+      ],
+      "ran": 527,
+      "failed": 0,
+      "skipped": 2,
+      "skip_reason": "tag exp/f-len-v1 does not exist yet",
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "command": "python -m unittest test_matrix_f_len",
+      "where": "alone, 2 processes",
+      "ran": 5,
+      "failed": 0,
+      "seconds": 84
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_f_len*.py",
+      "where": "clean local clone of fecac39 plus this change; no runs/, data/ or handoff notes",
+      "ran": 26,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "smoke": {
+    "note": "synthetic data only, CPU; the input, smoke and export cells of the notebook were executed with Kaggle paths replaced; the real f-aux-v2-results.zip and f-aux-v1-inputs.zip were attached and ignored",
+    "runs": 18,
+    "seconds": 300,
+    "scorer": "SMOKE_ONLY",
+    "partial_export": "18 missing runs reported, no verdict",
+    "run_cell": "executed with a stand-in for the training process: stops at a failed run, restarts the whole seed with its cause, prints the remaining time"
+  },
+  "regression": {
+    "v2_draws": {
+      "seed": 20270110,
+      "code": "f-len-v1 config and code",
+      "C0": "hash at updates 800 and 2,000 equal to the returned F-AUX-v2 run",
+      "L4_L8": "hash at update 2,000 equal to the same value"
+    },
+    "earlier_decisions": "score.decide and confirm.decide give the committed F-AUX-v1 and F-AUX-v2 decisions from the committed verdict numbers and intervals; no run was rescored",
+    "parallel_equals_serial": "synthetic matrix, 1 and 2 processes",
+    "shared_prefix": "CPU, synthetic: weights are equal bit for bit while the learning rate is equal"
+  },
+  "song_check_local": {
+    "status": "pass",
+    "normalization_refit_drift": {
+      "mean": 1.394165539245317e-09,
+      "std_minus_one": 4.907994366476487e-08
+    },
+    "same_song_cache_as": {
+      "protocol": "f-aux-v2",
+      "corpora": {
+        "guitarset": false,
+        "swd": false,
+        "billboard": false
+      },
+      "note": "report only, not a gate"
+    },
+    "note": "local Windows cache; all 30 returned F-AUX runs have one and the same Kaggle cache hash"
+  },
+  "sha256_lf": {
+    "configs/teachers/f-len-v1.json": "073933268abdef306e9a024172682b77cf29baa894a54a9bb6272352dfd60d60",
+    "notebooks/teachers/t04_f_len.ipynb": "d88d877c4cbc5f6f96aff6cba8ca75395810772c3c7df0e983b799088f22fc04",
+    "tests/test_f_len.py": "7ec2bd37e905ad2c0e03cd0f47c188afe2b0d4ec58774d1eaf2b01b01d39bbaa",
+    "tests/test_matrix_f_len.py": "662bb67ad4a96850a87af3ff3e5698de41d2646f03227d007674a6f7d96048a3",
+    "tests/test_notebook_setup.py": "b441b381dd2bcbe6fb66830df62919f4d2c6fc1d4da0695d8689a285fd2b1701",
+    "src/acr/experiments/f_aux/__init__.py": "d08ec5504f54175f92cd63c3d5eb81dc66ea85cd3f23c13006821e807838ec43",
+    "src/acr/experiments/f_aux/cache.py": "d6800e0f3a2f1555eb808ced2e8fe337526709b5bed082a1fa357dd3ca182ede",
+    "src/acr/experiments/f_aux/check.py": "85b5f8b9ee8d12181f842ca43ac739af86482d6dffed0f9f0bc3ac2a22ca0680",
+    "src/acr/experiments/f_aux/confirm.py": "6d61c8c51e28a43ec96e5c3b0a5153cfaf6a44ca137278eb41786802ecb23e2f",
+    "src/acr/experiments/f_aux/export.py": "b5dd62b8268efad4630aa3129d65924293992ef45538e56bd27c4164f6d59119",
+    "src/acr/experiments/f_aux/length.py": "84c7c592b04e5f327afab9c8e7352415e8307b502bb4c52892d0ab7582809b74",
+    "src/acr/experiments/f_aux/protocol.py": "6d960a5f6a4215d28fbf1e9c8e358d9dc137f6998fa3d0df6fdd2004a6415bf6",
+    "src/acr/experiments/f_aux/run.py": "9e5382426790a524677f75c17187e53cd9984abcfeffb22d0813348e52f04565",
+    "src/acr/experiments/f_aux/score.py": "4312c998e246b2b1b5f2cc4cfcb5c9b57523bf14632b9e4b8919c50d01753951",
+    "src/acr/experiments/f_aux/toy.py": "8733998df1bf815e00991a938e7ccb22473c1dfcf23c185134b28b66e3d6163a"
+  },
+  "not_verified": [
+    "GPU runs, their time and memory",
+    "L4 and L8 run times and scores",
+    "whether Kaggle rebuilds the same song cache again",
+    "whether GPU runs of one seed stay close through their shared prefix",
+    "the scorer on real runs of this study",
+    "Kaggle session limits and GPU quota"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "protocol": "f-len-v1",
+  "stage": "length of the base recipe",
+  "kind": "Teacher F (BTC, NNLS24): how long must it train on the existing songs? Development claim only, on 110 exposed songs.",
+  "tag": "exp/f-len-v1",
+  "locked": {
+    "date": "2026-12-26",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer-flen-v1.md",
+        "sha256": "8817ff729db1b3f2972686a2aab3541d3a42fefa77b50522c391f55ab2ba5e83"
+      }
+    ],
+    "decisions": "FLEN-D1 to FLEN-D8 as recommended; nothing protected is opened",
+    "inherits": "f-aux-v2 (docs/teachers/F_AUX_V2.md)"
+  },
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "model_config": {
+    "path": "configs/baselines/btc-b11-guitarset-batch16.json",
+    "feature_size": 24
+  },
+  "seeds": [
+    20280110,
+    20280120,
+    20280130,
+    20280140,
+    20280150,
+    20280160
+  ],
+  "arms": {
+    "C0": {
+      "updates": 2000,
+      "check_every": 100
+    },
+    "L4": {
+      "updates": 4000,
+      "check_every": 200
+    },
+    "L8": {
+      "updates": 8000,
+      "check_every": 400
+    }
+  },
+  "arm_roles": {
+    "C0": "F's current recipe",
+    "L4": "twice as long; the only primary contrast is L4 - C0",
+    "L8": "four times as long; counts only after L4 passes, or as a late gain"
+  },
+  "order": [
+    "C0",
+    "L4",
+    "L8"
+  ],
+  "pairing": "prefix",
+  "restart": "seed",
+  "training": {
+    "global_batch": 16,
+    "microbatch": 16,
+    "learning_rate": 0.0001,
+    "source_proportions": {
+      "guitarset": 1,
+      "swd": 1,
+      "billboard": 2
+    },
+    "selection_sources": [
+      "guitarset",
+      "swd"
+    ],
+    "selection": "earliest strict maximum of the mean of GuitarSet and SWD dev Tetrads",
+    "augmentation": null,
+    "early_stopping": false,
+    "hmm": false,
+    "learning_rate_schedule": "1e-4 for the first half of the arm's updates, 5e-5 to three quarters, then 2.5e-5"
+  },
+  "normalization": {
+    "mean": 0.4142470895443604,
+    "std": 0.7744170711982774,
+    "fit_partition": "train",
+    "refit_check_tolerance": 1e-06
+  },
+  "protected": {
+    "guitarset_players": [
+      "04"
+    ],
+    "billboard_partitions": [
+      "test",
+      "train_hidden"
+    ],
+    "rule": "never opened, scored or packaged"
+  },
+  "tools": {
+    "root": "runs/external/nnls-billboard",
+    "base_root": "runs/external/nnls-tools",
+    "host_sha256": "fd4d8c2bb62ff8c05d9fa5b7c89ebf43076c8ade452f123b966074966f7a1fd6",
+    "host_binary_sha256": "45a87177f3907ddc5e04309033f0abef5fe78e421c5b3c2410fbf492b0f3fc25",
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "transform_sha256_lf": "f93d582ba52b2b64392652a790f9798596779cf0d4f79a3e5afa541d850d3702",
+    "spectral_rollon_percent": 1
+  },
+  "frozen_sources": {
+    "src/acr/data/chroma.py": "3f2f4e5f04b6421769ff42e52857ad426669c2f541ae66b918eeb9988a45e2e2",
+    "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+    "configs/baselines/billboard-mixture.json": "c62d5fe7533698ffa1fbc2160892c5d4045e415b9a0e91cf93aa2ad9db1a92f1",
+    "configs/baselines/btc-b11-guitarset-batch16.json": "6ae4d209c12fbd2737da5a901066f398d1555d2cd8145974cb1306a7813e6bfd"
+  },
+  "earlier_song_cache": {
+    "protocol": "f-aux-v2",
+    "source": "identity.inputs in run.json of all 18 returned runs",
+    "metadata_sha256": {
+      "guitarset": "3f2147a7a94e02267a9766260cb57a2907a2b6b30c7482f5797d9055e55037ba",
+      "swd": "78eda34edc37a12831e21b233b66b44b0f9b7fceb4f24cad1c99e44d88e56393",
+      "billboard": "f8c47895af112db46dd28beb9ce8828af23fe65e073f8d4488e164d3a25f7917"
+    }
+  },
+  "caps": {
+    "run_seconds": 2700,
+    "total_seconds": 18000
+  },
+  "expected_seconds": {
+    "C0": 500,
+    "L4": 640,
+    "L8": 920
+  },
+  "decision": {
+    "primary": "Billboard dev Tetrads",
+    "effect": 1.0,
+    "harm": 1.0,
+    "last_effect": 0.5,
+    "longer_effect": 0.5,
+    "transfer_guard": 1.0,
+    "triad_recall_guard": 3.0,
+    "seventh_guard": 1.0,
+    "no_chord_guard": 3.0,
+    "last_no_chord_guard": 3.0,
+    "false_no_chord_guard": 1.0,
+    "overfitting_drop": 1.0,
+    "noise_check_update": 800,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261119,
+      "interval": [
+        2.5,
+        97.5
+      ]
+    },
+    "billboard_dev_songs": 110,
+    "representative_seed": 20280110
+  },
+  "results": {
+    "name": "f-len-v1-results.zip"
+  },
+  "implementer_readings": [
+    "Shared draws: the hash in history.json at the shorter arm's last update must be equal for every pair of arms, so 2,000 for C0-L4 and C0-L8, and 4,000 for L4-L8. The runner checks this before the first update, the scorer again.",
+    "Settings differ between arms by design. The scorer compares each run with its own arm's updates and checks, and requires exactly the planned 20 checks.",
+    "v2's pairing rule is kept for everything else: same config, source, library versions, song cache and GPU type in all 18 runs, also across sessions. A new session with another GPU type is refused.",
+    "Restart: any seed without three finished arms is set aside whole, with its cause, and starts again from C0. This also applies when the cell is run again in the same session. Its seconds still count toward the 5 GPU-hours.",
+    "Guards: 'limits from v2' against C0 only, for L4 and for L8. N recall and false N keep v2's definitions; false N is measured at the selected checkpoint.",
+    "A difference exactly at a guard limit passes. L4 - C0 = -1.0 is HARM, and L8 - L4 = +0.5 counts as still improving, as written.",
+    "HARM comes before everything else, so a harmful L4 ends the decision even if L8 looks good. L8 is judged only when step 1 passes (step 2) or fails without harm (LATE GAIN).",
+    "LATE GAIN applies E1, E2, E3 and the guards to L8 - C0 with the same limits as for L4.",
+    "NO USEFUL GAIN: 'the interval' is the 95% song interval of L4 - C0. If its upper end is at or above +1.0, the verdict says not to call F converged. The seed t-interval is reported too.",
+    "Overfitting flag: 'training loss is still falling' means that the training loss at the last check is lower than at the selected check, mean of 6 seeds.",
+    "Scores at update 800: every arm has a check there, but the saved files hold only the selection score (GuitarSet/SWD dev mean), the training loss and the weight hash. Billboard Tetrads at 800 are not available. Losses are not compared, because each arm averages over a different number of updates.",
+    "Most influential song: the one whose removal changes L4 - C0 the most, as in v2, with the song whose removal lowers it the most next to it.",
+    "The song bootstrap keeps v1's random seed 20261119. It is not a training seed.",
+    "Input checks: the refit must reproduce F's stored mean and standard deviation within v1's 1e-6. The NNLS tool pins that v2's probe step checked are still checked. The song-cache comparison with F-AUX-v2 is a report, not a gate.",
+    "The smoke uses 4, 8 and 16 updates of 4 windows with 4 checks per arm, on synthetic songs.",
+    "expected_seconds only serves the notebook's remaining-time estimate."
+  ]
+}

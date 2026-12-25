@@ -26,6 +26,7 @@ STUDY_SOURCES = {
         "configs/teachers/f-aux-v2.json",
         "notebooks/teachers/t03_f_aux_confirm.ipynb",
     ),
+    "f-len-v1": ("configs/teachers/f-len-v1.json", "notebooks/teachers/t04_f_len.ipynb"),
 }
 FORBIDDEN = (".wav", ".mp3", ".flac")
 
@@ -87,18 +88,23 @@ def restore(input_root, work, plan_path=PLAN):
     else:
         source = folders[0]
     files = read_json(source / "export_manifest.json")["files"]
-    restored = []
+    restored, seeds = [], {str(seed) for seed in plan["seeds"]}
     for folder in sorted((source / "full").glob("*/*")):
         target = work / "full" / folder.parent.name / folder.name
         record = read_json(folder / "run.json") if (folder / "run.json").is_file() else {}
         finished = folder.name in plan["order"] and record.get("status") == "complete"
-        for path in folder.rglob("*"):
+        finished = finished and folder.parent.name in seeds
+        for path in (folder, *folder.rglob("*")):
             member = path.relative_to(source).as_posix()
             if path.is_file() and sha256_file(path) != files.get(member):
                 raise ValueError("Restored file differs from its manifest: " + member)
         if target.exists():
             continue
         # Stopped runs come along too: their seconds count and their cause must be recorded.
+        if folder.is_file():  # the recorded cause of a whole seed set aside
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(folder, target)
+            continue
         shutil.copytree(folder, target)
         if finished:
             restored.append(f"{folder.parent.name}/{folder.name}")

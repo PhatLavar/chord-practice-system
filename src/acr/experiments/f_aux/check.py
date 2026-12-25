@@ -1,6 +1,8 @@
 """F-AUX-v1 section 5: input check on training inputs only. No model and no score.
 
 python -m acr.experiments.f_aux.check --cache data/processed/f-aux-v1 --output <json>
+
+F-LEN-v1 has no clips and no --cache: only the song inputs and the NNLS tools are checked.
 """
 
 import argparse
@@ -14,7 +16,13 @@ from acr.data import chroma
 from acr.data.clip_cache import load, section_sha256, validate
 from acr.data.guitarset.cqt import normalization as refit
 from acr.data.student import load_inputs
-from acr.experiments.f_aux.protocol import PLAN, SOURCES, load_plan, refuse_protected
+from acr.experiments.f_aux.protocol import (
+    PLAN,
+    SOURCES,
+    check_tools,
+    load_plan,
+    refuse_protected,
+)
 
 
 def frozen_normalization(plan):
@@ -58,6 +66,35 @@ def gate(source, median, low, high, finite):
     elif not low <= median <= high:
         reasons.append("median frame peak outside the song training percentiles")
     return dict(source=source, median_frame_peak=median, passed=not reasons, reasons=reasons)
+
+
+def song_check(plan):
+    """Pinned tools, F's normalization refit, finite chroma, and the last study's song cache."""
+    check_tools(plan, read_json(Path(plan["tools"]["root"]) / "tools.json"))
+    data, drift = load_songs(plan)  # stops if the refit misses F's stored scalar
+    peaks = {}
+    for corpus in chroma.CORPORA:
+        x = np.concatenate([s["x"] for s in data["train"][corpus].values()])
+        if not np.isfinite(x).all():
+            raise ValueError("Nonfinite song training chroma: " + corpus)
+        peaks[corpus] = levels(x)
+    earlier, found = plan["earlier_song_cache"], data["cache_metadata_sha256"]
+    return dict(
+        status="pass",
+        normalization_refit_drift=drift,
+        normalization_refit_tolerance=plan["normalization"]["refit_check_tolerance"],
+        songs={
+            part: {c: len(data[part][c]) for c in chroma.CORPORA}
+            for part in ("train", "validation")
+        },
+        song_training_frame_peaks=peaks,
+        song_cache_metadata_sha256=found,
+        same_song_cache_as=dict(
+            protocol=earlier["protocol"],
+            corpora={c: found[c] == earlier["metadata_sha256"][c] for c in chroma.CORPORA},
+            note="report only, not a gate",
+        ),
+    )
 
 
 def check(plan, cache, data):
@@ -109,17 +146,26 @@ def check(plan, cache, data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, default=PLAN)
-    parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--cache", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     plan = load_plan(args.plan)
+    scope = "training inputs only; no model, no score"
+    if "auxiliary" not in plan:
+        result = dict(protocol=plan["protocol"], scope=scope, **song_check(plan))
+        write_json(args.output, result)
+        print("song check pass; normalization drift", result["normalization_refit_drift"])
+        print("same song cache as", result["same_song_cache_as"])
+        return
+    if args.cache is None:
+        parser.error("--cache is required for a study with clips")
     meta = validate(args.cache, plan["inputs"]["cache_metadata_sha256"])
     if meta["auxiliary_sha256"] != section_sha256(plan["auxiliary"]):
         raise ValueError("Auxiliary cache was built from another recipe")
     data, drift = load_songs(plan)
     result = dict(
         protocol=plan["protocol"],
-        scope="training inputs only; no model, no score",
+        scope=scope,
         normalization_refit_drift=drift,
         cache_metadata_sha256=sha256_file(args.cache / "metadata.json"),
         **check(plan, args.cache, data),

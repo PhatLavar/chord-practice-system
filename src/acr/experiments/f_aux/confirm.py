@@ -18,6 +18,7 @@ from acr.evaluation.metrics import read_lab, reference_timeline
 from acr.evaluation.student import quality_of
 from acr.experiments.f_aux.protocol import PLAN_V2, load_plan
 from acr.experiments.f_aux.score import (
+    SCORERS,
     WORKERS,
     flat,
     percent,
@@ -105,20 +106,17 @@ def numbers(result):
 # Decision ------------------------------------------------------------------------------------
 
 
-def decide(rows, interval, rule):
-    """Verdict of section 6. rows[seed][arm] = `numbers`; interval = song interval of P - S."""
-    seeds = sorted(rows)
+def paired_contrast(rows):
+    """contrast(a, b, key): paired differences a - b over seeds. rows[seed][arm] = numbers."""
 
     def contrast(a, b, key="tetrads"):
-        return seed_summary([rows[s][a][key] - rows[s][b][key] for s in seeds])
+        return seed_summary([rows[s][a][key] - rows[s][b][key] for s in sorted(rows)])
 
-    contrasts = {f"{a}-{b}": contrast(a, b) for a, b in CONTRASTS}
-    first, effect = contrasts["P-S"], rule["effect"]
-    checks = dict(
-        E1=first["mean"] >= effect and all(v > 0 for v in first["per_seed"]),
-        E2=contrasts["P-C0"]["mean"] >= effect,
-        E3=interval[0] > 0,
-    )
+    return contrast
+
+
+def guard_table(contrast, arm, controls, rule):
+    """G1 to G4 of `arm` against C0, and the no-chord guards G5a to G5c against each control."""
     # name: (metric, control, sign of a loss, limit)
     transfer, triad, seventh = (
         rule[k] for k in ("transfer_guard", "triad_recall_guard", "seventh_guard")
@@ -128,19 +126,33 @@ def decide(rows, interval, rule):
         G2=[("swd", "C0", -1, transfer)],
         G3=[("maj", "C0", -1, triad), ("min", "C0", -1, triad)],
         G4=[("dominant", "C0", -1, seventh), ("sevenths_time", "C0", -1, seventh)],
-        G5a=[("N", c, -1, rule["no_chord_guard"]) for c in CONTROLS],
-        G5b=[("N_last", c, -1, rule["last_no_chord_guard"]) for c in CONTROLS],
-        G5c=[("false_N", c, 1, rule["false_no_chord_guard"]) for c in CONTROLS],
+        G5a=[("N", c, -1, rule["no_chord_guard"]) for c in controls],
+        G5b=[("N_last", c, -1, rule["last_no_chord_guard"]) for c in controls],
+        G5c=[("false_N", c, 1, rule["false_no_chord_guard"]) for c in controls],
     )
     guards = {}
     for name, parts in limits.items():
-        changes = {f"{key} P-{c}": contrast("P", c, key) for key, c, _, _ in parts}
+        changes = {f"{key} {arm}-{c}": contrast(arm, c, key) for key, c, _, _ in parts}
         guards[name] = dict(
             holds=all(
-                sign * changes[f"{key} P-{c}"]["mean"] <= limit for key, c, sign, limit in parts
+                sign * changes[f"{key} {arm}-{c}"]["mean"] <= limit for key, c, sign, limit in parts
             ),
             change=changes,
         )
+    return guards
+
+
+def decide(rows, interval, rule):
+    """Verdict of section 6. rows[seed][arm] = `numbers`; interval = song interval of P - S."""
+    contrast = paired_contrast(rows)
+    contrasts = {f"{a}-{b}": contrast(a, b) for a, b in CONTRASTS}
+    first, effect = contrasts["P-S"], rule["effect"]
+    checks = dict(
+        E1=first["mean"] >= effect and all(v > 0 for v in first["per_seed"]),
+        E2=contrasts["P-C0"]["mean"] >= effect,
+        E3=interval[0] > 0,
+    )
+    guards = guard_table(contrast, "P", CONTROLS, rule)
     safe = all(g["holds"] for g in guards.values())
     if first["mean"] <= -rule["harm"] or not safe:
         verdict = "HARM"
@@ -162,9 +174,13 @@ def decide(rows, interval, rule):
 # Report only ---------------------------------------------------------------------------------
 
 
-def influence(songs, effect):
-    """Contrasts without one song. songs[arm] = one {song: [correct, eligible]} per seed."""
-    names = sorted(songs["P"][0])
+def influence(songs, effect, primary=("P", "S"), pairs=CONTRASTS):
+    """Contrasts without one song. songs[arm] = one {song: [correct, eligible]} per seed.
+
+    The song is chosen by its weight in the `primary` contrast.
+    """
+    first, second = primary
+    names = sorted(songs[first][0])
     if any(sorted(s) != names for runs in songs.values() for s in runs):
         raise ValueError("Every run needs the same songs")
     values = {arm: np.array([[s[n] for n in names] for s in runs]) for arm, runs in songs.items()}
@@ -173,7 +189,8 @@ def influence(songs, effect):
         rest = seconds.sum(axis=1, keepdims=True) - seconds  # seeds x songs x 2
         without[arm] = 100 * rest[..., 0] / rest[..., 1]
     full = {arm: 100 * v[..., 0].sum(axis=1) / v[..., 1].sum(axis=1) for arm, v in values.items()}
-    gain, mean = (without["P"] - without["S"]).mean(axis=0), (full["P"] - full["S"]).mean()
+    gain = (without[first] - without[second]).mean(axis=0)
+    mean = (full[first] - full[second]).mean()
 
     def entry(index):
         return dict(
@@ -181,7 +198,7 @@ def influence(songs, effect):
             thin=bool(mean >= effect > gain[index]),
             contrasts={
                 f"{a}-{b}": seed_summary(without[a][:, index] - without[b][:, index])
-                for a, b in CONTRASTS
+                for a, b in pairs
             },
         )
 
@@ -191,27 +208,57 @@ def influence(songs, effect):
     )
 
 
-def songs_losing_no_chord(songs):
-    """Songs whose correct N seconds, averaged over seeds, are lower in P than in a control."""
-    names = [n for n in sorted(songs["P"][0]) if songs["P"][0][n][1] > 0]
+def songs_losing_no_chord(songs, arm="P", controls=CONTROLS):
+    """Songs whose correct N seconds, averaged over seeds, are lower in `arm` than in a control."""
+    names = [n for n in sorted(songs[arm][0]) if songs[arm][0][n][1] > 0]
     mean = {
-        arm: {n: float(np.mean([s[n][0] for s in runs])) for n in names}
-        for arm, runs in songs.items()
+        name: {n: float(np.mean([s[n][0] for s in runs])) for n in names}
+        for name, runs in songs.items()
     }
     result = {}
-    for control in CONTROLS:
-        change = {n: mean["P"][n] - mean[control][n] for n in names}
+    for control in controls:
+        change = {n: mean[arm][n] - mean[control][n] for n in names}
         lost = {n: v for n, v in sorted(change.items(), key=lambda item: item[1]) if v < 0}
-        result["P-" + control] = dict(
+        result[f"{arm}-{control}"] = dict(
             songs_with_N=len(names), songs_losing_N=len(lost), seconds_lost=lost
         )
     return result
 
 
+def verdict_rows(results, plan, smoke, read=numbers):
+    """rows[seed][arm] = the verdict's numbers; a ValueError makes the matrix INVALID."""
+    count = {len(r["scores"]["selected"]["billboard"]["songs"]) for r in results.values()}
+    if not smoke and count != {plan["decision"]["billboard_dev_songs"]}:
+        raise ValueError(f"{sorted(count)} Billboard development songs")
+    return {s: {a: read(results[s, a]) for a in plan["order"]} for s in plan["seeds"]}
+
+
+def billboard_songs(results, plan, part):
+    """{arm: one {song: [correct, eligible]} per seed} on Billboard dev, selected checkpoint."""
+    return {
+        a: [results[s, a][part]["selected"]["billboard"]["songs"] for s in plan["seeds"]]
+        for a in plan["order"]
+    }
+
+
+def full_report(results, folders):
+    """Every run's stage 1 report fields and no-chord metrics."""
+    runs = {}
+    for (seed, arm), result in results.items():
+        no_chord = {
+            kind: {c: {k: v for k, v in r.items() if k != "songs"} for c, r in part.items()}
+            for kind, part in result["no_chord"].items()
+        }
+        runs[f"{seed}/{arm}"] = dict(
+            run_report(folders[seed, arm], result["scores"]), no_chord=no_chord
+        )
+    return runs
+
+
 def evaluate_matrix(root, plan_path=PLAN_V2, smoke=False, workers=WORKERS):
     plan = load_plan(plan_path)
     if plan["protocol"] != "f-aux-v2":
-        raise ValueError(f"{plan['protocol']} is scored by acr.experiments.f_aux.score")
+        raise ValueError(f"{plan['protocol']} is scored by {SCORERS[plan['protocol']]}")
     header = dict(protocol=plan["protocol"], plan_sha256_lf=lf_sha256(plan_path), smoke=smoke)
     header["mir_eval"] = mir_eval.__version__
 
@@ -228,35 +275,16 @@ def evaluate_matrix(root, plan_path=PLAN_V2, smoke=False, workers=WORKERS):
     if problems:
         return invalid(problems)
     results = score_folders(folders, confirm_scores, workers)
-    rule, seeds, arms = plan["decision"], plan["seeds"], plan["order"]
-    count = {len(r["scores"]["selected"]["billboard"]["songs"]) for r in results.values()}
-    if not smoke and count != {rule["billboard_dev_songs"]}:
-        return invalid([f"{sorted(count)} Billboard development songs"])
     try:
-        rows = {s: {a: numbers(results[s, a]) for a in arms} for s in seeds}
+        rows = verdict_rows(results, plan, smoke)
     except ValueError as error:
         return invalid([str(error)])
-
-    def per_song(part):
-        return {
-            a: [results[s, a][part]["selected"]["billboard"]["songs"] for s in seeds] for a in arms
-        }
-
-    tetrads = per_song("scores")
+    rule, tetrads = plan["decision"], billboard_songs(results, plan, "scores")
     interval = song_bootstrap(tetrads["P"], tetrads["S"], rule["bootstrap"])
     decision = decide(rows, interval, rule)
     confirmed = decision["verdict"] == "CONFIRMED ON DEV"
     chosen = rule["representative_seed"]
     summary = read_json(folders[chosen, "P"] / "summary.json")
-    runs = {}
-    for (seed, arm), result in results.items():
-        no_chord = {
-            kind: {c: {k: v for k, v in r.items() if k != "songs"} for c, r in part.items()}
-            for kind, part in result["no_chord"].items()
-        }
-        runs[f"{seed}/{arm}"] = dict(
-            run_report(folders[seed, arm], result["scores"]), no_chord=no_chord
-        )
     return dict(
         header,
         verdict="SMOKE_ONLY" if smoke else decision["verdict"],
@@ -270,8 +298,8 @@ def evaluate_matrix(root, plan_path=PLAN_V2, smoke=False, workers=WORKERS):
         verdict_numbers={str(s): r for s, r in rows.items()},
         report_only=dict(
             influence=influence(tetrads, rule["effect"]),
-            songs_losing_N=songs_losing_no_chord(per_song("no_chord")),
-            runs=runs,
+            songs_losing_N=songs_losing_no_chord(billboard_songs(results, plan, "no_chord")),
+            runs=full_report(results, folders),
         ),
         scope="These 110 exposed development songs only; needs an independent rescoring first.",
     )

@@ -1,6 +1,7 @@
 """F-AUX-v1 section 7: metrics from the saved timelines and the mechanical verdict.
 
-F-AUX-v2 reuses the validity checks and metrics below; its decision lives in `confirm.py`.
+F-AUX-v2 and F-LEN-v1 reuse the validity checks and metrics below; their decisions live in
+`confirm.py` and `length.py`.
 
     python -m acr.experiments.f_aux.score --root runs/f-aux-v1/full --output <fresh json>
 
@@ -32,6 +33,11 @@ SEVENTHS = ("7", "maj7", "min7")
 # Student t, 97.5%, by number of seeds (two and five degrees of freedom).
 T_975 = {3: 4.302652729911275, 6: 2.5705818356363146}
 WORKERS = 6
+SCORERS = {
+    "f-aux-v1": "acr.experiments.f_aux.score",
+    "f-aux-v2": "acr.experiments.f_aux.confirm",
+    "f-len-v1": "acr.experiments.f_aux.length",
+}
 SHARED = ("protocol", "plan_sha256_lf", "smoke", "effective", "inputs", "source_sha256_lf")
 SHARED += ("torch", "numpy", "mir_eval", "python", "revision", "device")
 
@@ -108,19 +114,23 @@ def missing_runs(root, plan):
     return missing
 
 
-def pairing_problems(records):
-    """records[(seed, arm)] = run.json. Pins, environment, weights and draws."""
+def pairing_problems(records, prefix=False):
+    """records[(seed, arm)] = run.json. Pins, environment, weights and draws.
+
+    With `prefix`, arms differ in length; `length.py` compares their settings and shared draws.
+    """
+    shared = [k for k in SHARED if not (prefix and k == "effective")]
     problems, first = [], next(iter(records.values()))["identity"]
     for (seed, arm), record in records.items():
         identity = record["identity"]
         if (identity["seed"], identity["arm"]) != (seed, arm):
             problems.append(f"{seed}/{arm}: identity belongs to another run")
-        problems += [f"{seed}/{arm}: {k} differs" for k in SHARED if identity[k] != first[k]]
+        problems += [f"{seed}/{arm}: {k} differs" for k in shared if identity[k] != first[k]]
     for seed in sorted({seed for seed, _ in records}):
         runs = {arm: record for (s, arm), record in records.items() if s == seed}
         if len({r["initial_state_sha256"] for r in runs.values()}) != 1:
             problems.append(f"{seed}: initial weights differ")
-        if len({r["streams"]["songs"] for r in runs.values()}) != 1:
+        if not prefix and len({r["streams"]["songs"] for r in runs.values()}) != 1:
             problems.append(f"{seed}: song draws differ")
         if {"M", "P"} <= set(runs):
             if runs["M"]["streams"]["extra"] != runs["P"]["streams"]["extra"]:
@@ -136,7 +146,7 @@ def validity_problems(root, plan, plan_path, smoke):
     keys = [(seed, arm) for seed in plan["seeds"] for arm in plan["order"]]
     folders = {key: root / str(key[0]) / key[1] for key in keys}
     records = {key: read_json(folders[key] / "run.json") for key in keys}
-    problems = pairing_problems(records)
+    problems = pairing_problems(records, plan.get("pairing") == "prefix")
     first = records[keys[0]]["identity"]
     if first["plan_sha256_lf"] != lf_sha256(plan_path) or first["smoke"] != smoke:
         problems.append("runs belong to another config or mode")
@@ -266,7 +276,7 @@ def run_report(folder, value):
 def evaluate_matrix(root, plan_path=PLAN, smoke=False, workers=1):
     plan = load_plan(plan_path)
     if plan["protocol"] != "f-aux-v1":
-        raise ValueError(f"{plan['protocol']} is scored by acr.experiments.f_aux.confirm")
+        raise ValueError(f"{plan['protocol']} is scored by {SCORERS[plan['protocol']]}")
     header = dict(protocol=plan["protocol"], plan_sha256_lf=lf_sha256(plan_path), smoke=smoke)
     header["mir_eval"] = mir_eval.__version__
 

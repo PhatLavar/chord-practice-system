@@ -1,4 +1,4 @@
-"""Locked F-AUX-v1 and F-AUX-v2 numbers, pins and protected-data rules shared by every stage."""
+"""Locked numbers of F-AUX-v1, F-AUX-v2 and F-LEN-v1, pins and protected-data rules."""
 
 import csv
 from pathlib import Path
@@ -95,9 +95,53 @@ LOCKED_SECTIONS_V2 = dict(
         representative_seed=20270110,
     ),
 )
+
+# F-LEN-v1 changes only the length of C0's recipe: no clips, no pretraining. Its arms share a prefix
+# of the same draws, and an unfinished seed starts again as a whole.
+PLAN_LEN = Path("configs/teachers/f-len-v1.json")
+ARMS_LEN = ("C0", "L4", "L8")
+LOCKED_LEN = dict(
+    protocol="f-len-v1",
+    stage="length of the base recipe",
+    seeds=[20280110, 20280120, 20280130, 20280140, 20280150, 20280160],
+    order=list(ARMS_LEN),
+    pairing="prefix",
+    restart="seed",
+    caps=LOCKED["caps"],
+    extra=None,
+    pretraining=None,
+    auxiliary=None,
+)
+LOCKED_SECTIONS_LEN = dict(
+    arms=dict(
+        C0=dict(updates=2000, check_every=100),
+        L4=dict(updates=4000, check_every=200),
+        L8=dict(updates=8000, check_every=400),
+    ),
+    training=dict(LOCKED_SECTIONS["training"], updates=None, check_every=None),
+    normalization=dict(LOCKED_SECTIONS["normalization"], refit_check_tolerance=1e-6),
+    decision=dict(
+        effect=1.0,
+        harm=1.0,
+        last_effect=0.5,
+        longer_effect=0.5,
+        transfer_guard=1.0,
+        triad_recall_guard=3.0,
+        seventh_guard=1.0,
+        no_chord_guard=3.0,
+        last_no_chord_guard=3.0,
+        false_no_chord_guard=1.0,
+        overfitting_drop=1.0,
+        noise_check_update=800,
+        bootstrap=dict(resamples=10000, seed=20261119, interval=[2.5, 97.5]),
+        billboard_dev_songs=110,
+        representative_seed=20280110,
+    ),
+)
 SPECS = {
     "f-aux-v1": (LOCKED, LOCKED_SECTIONS, ARMS),
     "f-aux-v2": (LOCKED_V2, LOCKED_SECTIONS_V2, ARMS_V2),
+    "f-len-v1": (LOCKED_LEN, LOCKED_SECTIONS_LEN, ARMS_LEN),
 }
 
 
