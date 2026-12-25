@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is locked and pending Kaggle (25 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -181,8 +181,14 @@ The next step is in the section below.
 
 ## Confirmation protocol F-AUX-v2 — 25 December 2026
 
-**Locked, implemented and locally checked; not trained, no result.** [F-AUX-v2](../teachers/F_AUX_V2.md) compares P with S, the same schedule with songs instead of clips, and with C0, on 6 new seeds. It uses the same auxiliary data; nothing protected is opened and nothing new is downloaded. The AAM download stays unauthorized.
+**Run on Kaggle and verified.** [F-AUX-v2](../teachers/F_AUX_V2.md) compares P with S, the same schedule with songs instead of clips, and with C0, on 6 new seeds. It uses the same auxiliary data; nothing protected is opened and nothing new is downloaded. The AAM download stays unauthorized.
 
 N labels in the training data, counted from the caches: 0.98 h of 19.3 h in Billboard (5.1%, all 367 songs); none in GuitarSet, SWD, jazznet or guitar.
 
-**Next action:** PhatLavar runs [t03](../../notebooks/teachers/t03_f_aux_confirm.ipynb) on Kaggle ([steps](../teachers/F_AUX_V2.md#8-steps-for-phatlavar)).
+**Results (Billboard dev Tetrads, 6 seeds):** P 51.46, S 50.74, C0 49.74. **Verdict: SCHEDULE.**
+
+- P is not confirmed: +0.721 against S, with +1.0 required. It is not a candidate; the frozen F + HMM teacher stays.
+- The label SCHEDULE rests on S − C0 = +1.0011, a margin of 0.0011. NOT CONFIRMED would also keep the current F.
+- [Results and limits](../teachers/F_AUX_V2.md#11-results-25-december-2026).
+
+**Next step (open):** PhatLavar decides whether to draft a protocol for a longer training schedule on songs only. The main session proposed this; it is not approved. No training or download is authorized, AAM included.

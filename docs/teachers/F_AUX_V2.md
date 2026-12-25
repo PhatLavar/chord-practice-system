@@ -2,13 +2,14 @@
 
 [Tiếng Việt](F_AUX_V2-VIE.md)
 
-**Status (25 December 2026): locked, implemented, locally checked, pending Kaggle. No training has run and there is no result.** Protocol LOCKED by PhatLavar on 2026-12-25, copied in full in the [appendix](#appendix-a-locked-protocol-v2). It follows up arm P of [F-AUX-v1](F_AUX_V1.md#10-results-25-december-2026), and was written after seeing those results, so it is not blind.
+**Status (25 December 2026): run on Kaggle and independently verified. Verdict: SCHEDULE. P (clips first) is not confirmed and is not a candidate; the frozen F + HMM teacher stays.** See [results](#11-results-25-december-2026). Protocol LOCKED by PhatLavar on 2026-12-25, copied in full in the [appendix](#appendix-a-locked-protocol-v2). It follows up arm P of [F-AUX-v1](F_AUX_V1.md#10-results-25-december-2026), and was written after seeing those results, so it is not blind.
 
 | Item | Path |
 |---|---|
 | Config | [f-aux-v2.json](../../configs/teachers/f-aux-v2.json) |
 | Notebook | [t03_f_aux_confirm.ipynb](../../notebooks/teachers/t03_f_aux_confirm.ipynb), pinned to tag `exp/f-aux-v2` (`5202669`) |
 | Code | [f_aux package](../../src/acr/experiments/f_aux/__init__.py), scorer [confirm.py](../../src/acr/experiments/f_aux/confirm.py) |
+| Verdict | [verdict.json](../../reports/teachers/f-aux-v2/verdict.json); from Kaggle: [parity.json](../../reports/teachers/f-aux-v2/returned/parity.json), [input-check.json](../../reports/teachers/f-aux-v2/returned/input-check.json) |
 | Receipt | [setup-verification.json](../../reports/teachers/f-aux-v2/setup-verification.json) |
 | Tests | [test_f_aux_v2.py](../../tests/test_f_aux_v2.py), [test_matrix_f_aux_v2.py](../../tests/test_matrix_f_aux_v2.py) |
 
@@ -100,6 +101,8 @@ A pass makes P a candidate only. The frozen F + HMM teacher stays until all of t
 
 ## 8. Steps for PhatLavar
 
+**Done on 25 December 2026; do not run t03 again.** Kept as a record.
+
 1. Import [t03_f_aux_confirm.ipynb](../../notebooks/teachers/t03_f_aux_confirm.ipynb) into Kaggle and keep the notebook private.
 2. Attach the existing **PRIVATE** dataset with `f-aux-v1-inputs.zip` from the previous study. The file is unchanged, so nothing new has to be uploaded. The old results ZIP is not needed.
 3. Turn Internet on and select one GPU T4.
@@ -130,7 +133,7 @@ The implementer reports no deviations. Where the note left room, the config's `i
 - A pass is called "thin" if P − S falls below +1.0 without the most influential song (report only).
 - All 18 runs must share the same config, source, library versions and GPU type.
 
-## 10. Checks so far
+## 10. Checks before the run
 
 - **Implementer, before the commit:** full suite 496 run, 0 failed, 2 skipped (the tag did not exist yet); `verify_structure` exit 0.
 - **Regression:** at seed 20261119 the v2 code reproduces v1's planned draws for C0 and P, and the updated v1 scorer reproduces the committed v1 verdict in every field. S fed with P's windows gives P bit for bit (CPU, synthetic).
@@ -142,6 +145,8 @@ The implementer reports no deviations. Where the note left room, the config's `i
 
 ### NOT verified
 
+This list dates from before the run. The current one is in [section 11](#not-verified-after-the-run).
+
 - The GPU runs, their time and memory; S's run time and score.
 - Kaggle parity and the song-cache rebuild in this session.
 - Whether the old Kaggle dataset is still in the account, Kaggle session limits and remaining GPU quota.
@@ -149,6 +154,98 @@ The implementer reports no deviations. Where the note left room, the config's `i
 - The cause of M's N loss in stage 1.
 - Stage 1's open items: GPU training replay, initial weights on CPU, Kaggle song caches.
 - Artist overlap between `train_hidden` and the training songs, and the state of its local features.
+
+## 11. Results (25 December 2026)
+
+**Verdict: SCHEDULE. P is not confirmed and is not a candidate. The frozen F + HMM teacher stays.** The result-verifier confirmed the verdict.
+
+All 18 runs finished on Kaggle with no stopped run: longest 547 s, total 9,421 s. Parity there passed (largest difference 1.0e-5, at most 1e-4 allowed), and so did the input check. Results ZIP: `runs/imports/f-aux-v2-results.zip`, 597,798,620 bytes, sha256 `708b3b40dedb92a89c084ab8040d9369418eba38fb68064f148bfa29051f0329`. Verdict commit: `f4999ed`.
+
+### Scores
+
+Percent, mean of 6 seeds, selected checkpoints unless stated:
+
+| Measure | P | S | C0 |
+|---|---|---|---|
+| **Billboard dev Tetrads** | **51.46** | 50.74 | 49.74 |
+| GuitarSet Tetrads | 25.76 | 25.26 | 24.51 |
+| SWD Tetrads | 56.27 | 52.57 | 50.61 |
+| Billboard `maj` recall | 77.30 | 77.61 | 77.35 |
+| Billboard `min` recall | 53.57 | 53.95 | 50.79 |
+| Billboard dominant-7 recall | **19.68** | 8.81 | 5.23 |
+| Tetrads over 7/maj7/min7 time | 9.94 | 4.66 | 2.66 |
+| Billboard N recall | 50.73 | 52.41 | 50.72 |
+| Billboard N recall, last checkpoint | 50.70 | 52.74 | 50.65 |
+| False N (chord time called N) | 0.72 | 0.89 | 0.78 |
+
+### Contrasts per seed
+
+Billboard dev Tetrads, points:
+
+| Seed | P − S | P − C0 | S − C0 |
+|---|---|---|---|
+| 20270110 | +0.669 | +1.452 | +0.783 |
+| 20270120 | +0.715 | +1.886 | +1.171 |
+| 20270130 | +0.982 | +1.980 | +0.997 |
+| 20270140 | +1.052 | +1.469 | +0.417 |
+| 20270150 | +0.342 | +1.986 | +1.644 |
+| 20270160 | +0.564 | +1.558 | +0.994 |
+| **Mean** | **+0.721** | **+1.722** | **+1.0011** |
+
+### Gates
+
+| Rule | Value | Result |
+|---|---|---|
+| E1, P − S at least +1.0, all seeds above 0 | +0.721, all above 0 | **fail** |
+| E2, P − C0 at least +1.0 | +1.722 | pass |
+| E3, 95% song interval of P − S above 0 | [0.131, 1.400] | pass |
+| SCHEDULE condition, S − C0 at least +1.0 | +1.0011 | holds |
+| G1 GuitarSet / G2 SWD, against C0 (at least −1.0) | +1.25 / +5.66 | pass |
+| G3 `maj` / `min`, against C0 (at least −3.0) | −0.05 / +2.78 | pass |
+| G4 dominant 7 / sevenths time, against C0 (at least −1.0) | +14.44 / +7.28 | pass |
+| G5a N recall, against S / C0 (at least −3.0) | −1.69 / +0.01 | pass |
+| G5b N recall at the last checkpoint, against S / C0 (at least −3.0) | −2.04 / +0.05 | pass |
+| G5c false N, against S / C0 (at most +1.0) | −0.17 / −0.06 | pass |
+
+### How firm each part is
+
+- **"Not confirmed" is firm.** E1 is 0.721 against the required 1.0. It still fails after dropping any one seed or any one song.
+- **The label SCHEDULE is not.** S − C0 clears its limit by 0.0011 points. Without seed 20270120, without seed 20270150, or without any one of 40 songs, the label would be NOT CONFIRMED.
+
+| Label | Next step in the locked table | Teacher |
+|---|---|---|
+| SCHEDULE (the mechanical verdict) | the clips are not shown to be the cause; propose a longer schedule on songs | current F kept |
+| NOT CONFIRMED | report the size of the gain; no retry with more seeds | current F kept |
+
+### What was observed
+
+- P is above S in all 6 seeds.
+- P's gain is mainly on dominant 7: recall 19.68, against 8.81 for S and 5.23 for C0.
+- min7, maj7 and the other rare chord types stay near 0 in every arm: at most 1.41 for min7, 0.39 for maj7 and 1.37 for hdim7 in any run, and 0 for the rest.
+
+### Limits
+
+- These 110 songs are exposed. The result says nothing about new songs.
+- S differs from C0 in two things at once: 500 extra updates, and the restart of the optimizer and learning rate. No arm separates them.
+- The result does not show the best schedule length or which clip source matters.
+
+### Protected data
+
+- **F-AUX2-D5:** its condition, a pass, was not met. `train_hidden` stays sealed, and there is nothing to ask PhatLavar about it now.
+- **Disclosure (reported by the main session):** the verifier's script loaded the whole split table, with its artist column, for all partitions. It loaded no labels or features of protected songs.
+
+### NOT verified after the run
+
+- A replay of the GPU training.
+- The initial weights.
+- The song caches built on Kaggle.
+- There is no `result-verification.json`; the verifier's record is its handoff note. Its checks: archive, pins and pairing; checkpoint selection; rescoring from the raw annotations, equal to `verdict.json`; and a CPU replay of the 18 selected checkpoints (0 frames differ).
+
+### Next step
+
+**Open:** PhatLavar decides whether to draft a protocol for a longer training schedule on songs only, which is what the locked table names for SCHEDULE. The main session proposed this; it is not approved.
+
+By the locked rules, this study gets no extra seeds, other pretraining lengths, other clip ratios or changed margins. No training or download is authorized, AAM included.
 
 ## Appendix A: locked protocol v2
 

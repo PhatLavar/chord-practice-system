@@ -9,7 +9,7 @@ Every notebook runs the code of a fixed git tag, not the current `main`. Its set
 | p0/, p1/, p2/, baselines/ (b01–b21), student/s01 | `legacy/pre-refactor-2026-12-11` |
 | student/s02a | `exp/s2a-pseudo-labels-v1` |
 | teachers/t02 | `exp/f-aux-v1`. Kaggle GPU T4, Internet on; Input `f-aux-v1-inputs.zip` as a **PRIVATE** dataset; output `f-aux-v1-results.zip`. Status: run and verified on 25 December 2026, do not run again ([results](../docs/teachers/F_AUX_V1.md#10-results-25-december-2026)) |
-| teachers/t03 | `exp/f-aux-v2`. Kaggle GPU T4, Internet on; Input: the existing **PRIVATE** dataset with `f-aux-v1-inputs.zip`; output `f-aux-v2-results.zip`. Status: not run yet ([steps](../docs/teachers/F_AUX_V2.md#8-steps-for-phatlavar)) |
+| teachers/t03 | `exp/f-aux-v2`. Kaggle GPU T4, Internet on; Input: the existing **PRIVATE** dataset with `f-aux-v1-inputs.zip`; output `f-aux-v2-results.zip`. Status: run and verified on 25 December 2026, do not run again ([results](../docs/teachers/F_AUX_V2.md#11-results-25-december-2026)) |
 | auxaudit/a01 | `exp/aux-audit-v1` (kept unchanged as the v1 record; A7 moved to a02 under AUX-AUDIT-v1.1 D5, do not run a01) |
 | auxaudit/a02 | `exp/aux-audit-v1.1` (use the notebook on `main`: the copy at the tag fails in the setup cell, fixed in `ec32f44`) |
 | auxaudit/a03 | `exp/aux-audit-v2` (use the notebook on `main`: the final manifest hash was added in `ed7c6c1`, after the tag). Kaggle CPU, Internet on; Input `aux-audit-v2-nnls-probe.zip`; output `aux-audit-v2-nnls-probe-results.zip`. Status: run and imported on 24 December 2026 (`e64f826`), A7 PASS for both datasets |

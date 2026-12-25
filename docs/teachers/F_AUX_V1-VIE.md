@@ -209,4 +209,4 @@ M bị xếp vào HARM chỉ vì G5: khả năng nhận ra chỗ không có hợ
 - **M là HARM:** bỏ cách trộn clip. Giai đoạn 2 chỉ được chạy nhánh A (AAM), và chỉ khi PhatLavar đồng ý và duyệt việc tải.
 - **P đạt còn M không đạt:** P là gợi ý đáng thử tiếp, cần một protocol xác nhận riêng.
 
-**Đã quyết định ngày 25/12/2026:** protocol xác nhận cho P là [F-AUX-v2](F_AUX_V2-VIE.md), đã LOCKED by PhatLavar và đang chờ chạy Kaggle. Việc tải AAM vẫn chưa được phép.
+**Đã làm tiếp ngày 25/12/2026:** protocol xác nhận cho P là [F-AUX-v2](F_AUX_V2-VIE.md#11-kết-quả-25122026), LOCKED by PhatLavar, đã chạy và đã kiểm chứng. P không được xác nhận (kết luận SCHEDULE) và không phải ứng viên. Việc tải AAM vẫn chưa được phép.

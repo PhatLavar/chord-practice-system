@@ -2,12 +2,13 @@
 
 [English](F_AUX_V2.md)
 
-**Trạng thái (25/12/2026): đã khóa, đã viết code, đã kiểm tra trên máy, chờ chạy Kaggle. Chưa train gì và chưa có kết quả.** Protocol LOCKED by PhatLavar ngày 25/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_AUX_V2.md#appendix-a-locked-protocol-v2). Đây là bước kiểm tra lại nhánh P của [F-AUX-v1](F_AUX_V1-VIE.md#10-kết-quả-25122026), được thiết kế sau khi đã biết kết quả lần trước.
+**Trạng thái (25/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: SCHEDULE. Cách học đoạn ngắn trước (P) không được xác nhận và không phải ứng viên; teacher F + HMM hiện tại giữ nguyên.** Xem [kết quả](#11-kết-quả-25122026). Protocol LOCKED by PhatLavar ngày 25/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_AUX_V2.md#appendix-a-locked-protocol-v2). Đây là bước kiểm tra lại nhánh P của [F-AUX-v1](F_AUX_V1-VIE.md#10-kết-quả-25122026), được thiết kế sau khi đã biết kết quả lần trước.
 
 | Mục | Đường dẫn |
 |---|---|
 | Config | [f-aux-v2.json](../../configs/teachers/f-aux-v2.json) |
 | Notebook | [t03_f_aux_confirm.ipynb](../../notebooks/teachers/t03_f_aux_confirm.ipynb), ghim ở tag `exp/f-aux-v2` (`5202669`) |
+| Kết luận | [verdict.json](../../reports/teachers/f-aux-v2/verdict.json); từ Kaggle: [parity.json](../../reports/teachers/f-aux-v2/returned/parity.json), [input-check.json](../../reports/teachers/f-aux-v2/returned/input-check.json) |
 | Receipt | [setup-verification.json](../../reports/teachers/f-aux-v2/setup-verification.json) |
 
 ## 1. Câu hỏi
@@ -98,6 +99,8 @@ Nếu đạt, P mới chỉ là ứng viên. Teacher F + HMM hiện tại giữ 
 
 ## 8. Việc PhatLavar cần làm
 
+**Đã làm xong ngày 25/12/2026; không chạy lại t03.** Phần dưới giữ lại để tra cứu.
+
 1. Import [t03_f_aux_confirm.ipynb](../../notebooks/teachers/t03_f_aux_confirm.ipynb) vào Kaggle và để notebook ở chế độ riêng tư.
 2. Gắn Dataset **PRIVATE** đã có từ lần trước, chứa `f-aux-v1-inputs.zip`. File không đổi nên không phải tải lên gì mới. Không cần file kết quả cũ.
 3. Bật Internet và chọn một GPU T4.
@@ -127,7 +130,7 @@ Người viết code báo là không làm khác bản khóa. Những chỗ bản
 - Kết quả đạt sẽ bị ghi là "mỏng" nếu bỏ đi bài ảnh hưởng nhiều nhất thì P không còn hơn S 1,0 điểm. Điều này chỉ để báo cáo, không đổi kết luận.
 - Cả 18 lần chạy phải dùng cùng config, code, phiên bản thư viện và loại GPU.
 
-## 10. Đã kiểm tra những gì
+## 10. Đã kiểm tra những gì trước khi chạy
 
 - **Người viết code, trước khi commit:** toàn bộ 496 test, 0 lỗi, 2 bỏ qua vì lúc đó chưa có tag; kiểm tra cấu trúc repo đạt.
 - **So với lần trước:** code mới chọn đúng các đoạn cũ cho C0 và P (thử với seed 20261119), và chấm lại lần trước ra đúng kết luận cũ ở mọi mục. Khi đưa cho S các đoạn của P, kết quả giống hệt P (CPU, dữ liệu giả).
@@ -139,6 +142,8 @@ Người viết code báo là không làm khác bản khóa. Những chỗ bản
 
 ### CHƯA kiểm chứng
 
+Danh sách này có từ trước khi chạy. Danh sách hiện tại nằm ở [mục 11](#chưa-kiểm-chứng-sau-khi-chạy).
+
 - Các lần chạy GPU, thời gian và bộ nhớ; thời gian chạy và điểm của S.
 - Đầu vào tính trên Kaggle và việc dựng lại dữ liệu bài hát trong phiên này.
 - Dataset cũ còn trong tài khoản Kaggle không, giới hạn mỗi phiên và số giờ GPU còn lại.
@@ -146,3 +151,95 @@ Người viết code báo là không làm khác bản khóa. Những chỗ bản
 - Vì sao nhánh M lần trước kém đi ở việc nhận ra N.
 - Các mục còn mở của lần trước: train lại trên GPU, trọng số khởi đầu trên CPU, dữ liệu bài hát dựng trên Kaggle.
 - Nghệ sĩ có bị trùng giữa `train_hidden` và các bài train không, và dữ liệu của `train_hidden` trên máy còn nguyên không.
+
+## 11. Kết quả (25/12/2026)
+
+**Kết luận: SCHEDULE. P không được xác nhận và không phải ứng viên. Teacher F + HMM hiện tại giữ nguyên.** Result-verifier đã xác nhận kết luận này.
+
+Cả 18 lần chạy đều xong trên Kaggle, không lần nào bị dừng: lần lâu nhất 547 giây, tổng 9.421 giây. Đầu vào tính trên Kaggle khớp với trên máy (lệch nhiều nhất 1,0e-5, cho phép 1e-4), và bước kiểm tra đầu vào cũng đạt. File kết quả: `runs/imports/f-aux-v2-results.zip`, 597.798.620 byte, sha256 `708b3b40dedb92a89c084ab8040d9369418eba38fb68064f148bfa29051f0329`. Commit chứa kết luận: `f4999ed`.
+
+### Điểm số
+
+Tính bằng phần trăm, trung bình 6 seed, ở checkpoint được chọn (trừ khi ghi khác):
+
+| Thước đo | P | S | C0 |
+|---|---|---|---|
+| **Đúng trọn hợp âm, Billboard dev** | **51,46** | 50,74 | 49,74 |
+| Đúng trọn hợp âm, GuitarSet | 25,76 | 25,26 | 24,51 |
+| Đúng trọn hợp âm, SWD | 56,27 | 52,57 | 50,61 |
+| Nhận ra `maj` (Billboard) | 77,30 | 77,61 | 77,35 |
+| Nhận ra `min` (Billboard) | 53,57 | 53,95 | 50,79 |
+| Nhận ra hợp âm 7 (Billboard) | **19,68** | 8,81 | 5,23 |
+| Đúng trên các đoạn 7/maj7/min7 | 9,94 | 4,66 | 2,66 |
+| Nhận ra chỗ không có hợp âm, N | 50,73 | 52,41 | 50,72 |
+| Nhận ra N, ở checkpoint cuối cùng | 50,70 | 52,74 | 50,65 |
+| Có hợp âm mà F nói "không có" (càng thấp càng tốt) | 0,72 | 0,89 | 0,78 |
+
+### Chênh lệch ở từng seed
+
+Điểm đúng trọn hợp âm trên Billboard dev:
+
+| Seed | P hơn S | P hơn C0 | S hơn C0 |
+|---|---|---|---|
+| 20270110 | +0,669 | +1,452 | +0,783 |
+| 20270120 | +0,715 | +1,886 | +1,171 |
+| 20270130 | +0,982 | +1,980 | +0,997 |
+| 20270140 | +1,052 | +1,469 | +0,417 |
+| 20270150 | +0,342 | +1,986 | +1,644 |
+| 20270160 | +0,564 | +1,558 | +0,994 |
+| **Trung bình** | **+0,721** | **+1,722** | **+1,0011** |
+
+### Từng điều kiện
+
+| Điều kiện | Kết quả | |
+|---|---|---|
+| E1, P hơn S ít nhất 1,0, cả 6 seed đều hơn | +0,721, cả 6 seed đều hơn | **không đạt** |
+| E2, P hơn C0 ít nhất 1,0 | +1,722 | đạt |
+| E3, khoảng 95% của P trừ S nằm trên 0 | [0,131; 1,400] | đạt |
+| Điều kiện của SCHEDULE: S hơn C0 ít nhất 1,0 | +1,0011 | đúng |
+| G1 GuitarSet / G2 SWD, so với C0 (không kém quá 1,0) | +1,25 / +5,66 | đạt |
+| G3 `maj` / `min`, so với C0 (không kém quá 3,0) | −0,05 / +2,78 | đạt |
+| G4 hợp âm 7 / các đoạn 7, maj7, min7, so với C0 (không kém quá 1,0) | +14,44 / +7,28 | đạt |
+| G5a nhận ra N, so với S / C0 (không kém quá 3,0) | −1,69 / +0,01 | đạt |
+| G5b như trên, ở checkpoint cuối, so với S / C0 | −2,04 / +0,05 | đạt |
+| G5c nói "không có hợp âm" nhầm, so với S / C0 (không nhiều hơn quá 1,0) | −0,17 / −0,06 | đạt |
+
+### Phần nào chắc, phần nào không
+
+- **"Không được xác nhận" là chắc.** P chỉ hơn S 0,721 điểm, trong khi cần 1,0. Bỏ đi bất kỳ một seed hay một bài hát nào thì E1 vẫn không đạt.
+- **Tên gọi SCHEDULE thì không chắc.** S hơn C0 chỉ vượt mức cần 0,0011 điểm. Nếu bỏ seed 20270120, hoặc bỏ seed 20270150, hoặc bỏ một bài bất kỳ trong số 40 bài, kết luận sẽ thành NOT CONFIRMED.
+
+| Kết luận | Bước sau theo bảng đã khóa | Teacher |
+|---|---|---|
+| SCHEDULE (kết luận tính theo luật) | chưa chứng minh được là nhờ đoạn ngắn; đề xuất train lâu hơn bằng bài hát | giữ F hiện tại |
+| NOT CONFIRMED | ghi lại mức hơn; không chạy lại với nhiều seed hơn | giữ F hiện tại |
+
+### Quan sát được gì
+
+- P hơn S ở cả 6 seed.
+- Phần hơn của P chủ yếu nằm ở hợp âm 7: nhận ra 19,68, so với 8,81 của S và 5,23 của C0.
+- min7, maj7 và các loại hiếm khác vẫn gần 0 ở mọi nhánh: cao nhất trong mọi lần chạy là 1,41 với min7, 0,39 với maj7 và 1,37 với hdim7; các loại còn lại bằng 0.
+
+### Giới hạn
+
+- 110 bài này đã được dùng nhiều lần. Kết quả không nói gì về bài hát mới.
+- S khác C0 ở hai điểm cùng lúc: học thêm 500 lượt, và được khởi động lại giữa chừng. Không nhánh nào tách riêng hai điểm này.
+- Kết quả không cho biết nên train bao lâu là tốt nhất, hay bộ đoạn ngắn nào có tác dụng.
+
+### Dữ liệu đang giữ kín
+
+- **F-AUX2-D5:** điều kiện để hỏi là kết quả phải đạt, và lần này không đạt. Các bài `train_hidden` vẫn được giữ kín, hiện không có gì cần hỏi PhatLavar về chúng.
+- **Thông tin cần nêu rõ (theo báo cáo của phiên chính):** script của verifier có đọc toàn bộ bảng chia dữ liệu, gồm cả cột tên nghệ sĩ của mọi phần. Script không đọc nhãn hay dữ liệu âm thanh của các bài đang giữ kín.
+
+### CHƯA kiểm chứng sau khi chạy
+
+- Train lại trên GPU để xem có ra cùng kết quả không.
+- Trọng số khởi đầu.
+- Dữ liệu bài hát được dựng trên Kaggle.
+- Không có `result-verification.json`; kết quả kiểm tra nằm trong ghi chú bàn giao của verifier. Verifier đã kiểm tra file ZIP, việc ghép cặp và chọn checkpoint; chấm lại từ nhãn gốc và ra đúng số trong `verdict.json`; chạy lại 18 checkpoint đã chọn trên CPU (không lệch chỗ nào).
+
+### Bước tiếp theo
+
+**Còn mở:** PhatLavar quyết định có soạn protocol train lâu hơn chỉ bằng bài hát hay không. Đây là bước mà bảng đã khóa nêu cho kết luận SCHEDULE. Phiên chính đề xuất, chưa được duyệt.
+
+Theo luật đã khóa, thí nghiệm này không được thêm seed, đổi số lượt học đoạn ngắn, đổi tỷ lệ hay đổi mức điểm. Chưa cho phép train hay tải gì, kể cả AAM.

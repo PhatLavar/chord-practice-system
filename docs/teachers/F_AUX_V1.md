@@ -215,7 +215,7 @@ M falls to HARM on guard G5 alone: N recall drops from 52.58 to 27.73. It fails 
 - **M is HARM:** the mixed clips are dropped. Stage 2 may run arm A (AAM) only, and only with PhatLavar's go and download approval.
 - **P passes and M does not:** P is an exploratory lead and needs its own confirmation protocol.
 
-**Decided on 25 December 2026:** the confirmation protocol for P, [F-AUX-v2](F_AUX_V2.md), is LOCKED by PhatLavar and pending Kaggle. The AAM download stays unauthorized.
+**Followed up on 25 December 2026:** the confirmation protocol for P, [F-AUX-v2](F_AUX_V2.md#11-results-25-december-2026), was LOCKED by PhatLavar, run and verified. P is not confirmed (verdict SCHEDULE) and is not a candidate. The AAM download stays unauthorized.
 
 ## Appendix A: locked protocol v1
 
