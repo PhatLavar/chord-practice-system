@@ -1,5 +1,7 @@
 """F-AUX-v1 section 7: metrics from the saved timelines and the mechanical verdict.
 
+F-AUX-v2 reuses the validity checks and metrics below; its decision lives in `confirm.py`.
+
     python -m acr.experiments.f_aux.score --root runs/f-aux-v1/full --output <fresh json>
 
 Run once, after all 12 runs. A partial matrix is INVALID and no score is computed for it.
@@ -7,6 +9,8 @@ Run once, after all 12 runs. A partial matrix is INVALID and no score is compute
 
 import argparse
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 import mir_eval
@@ -17,6 +21,7 @@ from acr.common.io import read_json, write_json
 from acr.data.chroma import CORPORA
 from acr.evaluation.metrics import METRICS, add_quality_tetrads, read_lab, reference_timeline, score
 from acr.evaluation.student import quality_of
+from acr.experiments.f_aux.cache import single_threaded
 from acr.experiments.f_aux.protocol import ARMS, PLAN, load_plan
 from acr.training import loop
 from acr.verification.gates import bootstrap_weights, percentile_interval
@@ -24,7 +29,9 @@ from acr.vocabulary import QUALITIES
 
 NAMES = (*METRICS, "sevenths")
 SEVENTHS = ("7", "maj7", "min7")
-T_975_TWO_DF = 4.302652729911275  # Student t, 97.5%, two degrees of freedom (three seeds)
+# Student t, 97.5%, by number of seeds (two and five degrees of freedom).
+T_975 = {3: 4.302652729911275, 6: 2.5705818356363146}
+WORKERS = 6
 SHARED = ("protocol", "plan_sha256_lf", "smoke", "effective", "inputs", "source_sha256_lf")
 SHARED += ("torch", "numpy", "mir_eval", "python", "revision", "device")
 
@@ -79,13 +86,22 @@ def run_scores(folder):
     }
 
 
+def score_folders(folders, worker=run_scores, workers=WORKERS):
+    """{key: worker(folder)}; the processes only share the work, never a number."""
+    if workers <= 1:
+        return {key: worker(folder) for key, folder in folders.items()}
+    size = min(workers, len(folders))
+    with single_threaded(), ProcessPoolExecutor(size, mp_context=get_context("spawn")) as pool:
+        return dict(zip(folders, pool.map(worker, folders.values())))
+
+
 # Validity ------------------------------------------------------------------------------------
 
 
 def missing_runs(root, plan):
     missing = []
     for seed in plan["seeds"]:
-        for arm in ARMS:
+        for arm in plan["order"]:
             path = Path(root) / str(seed) / arm / "run.json"
             if not path.is_file() or read_json(path)["status"] != "complete":
                 missing.append(f"{seed}/{arm}")
@@ -101,14 +117,35 @@ def pairing_problems(records):
             problems.append(f"{seed}/{arm}: identity belongs to another run")
         problems += [f"{seed}/{arm}: {k} differs" for k in SHARED if identity[k] != first[k]]
     for seed in sorted({seed for seed, _ in records}):
-        runs = {arm: records[seed, arm] for arm in ARMS}
+        runs = {arm: record for (s, arm), record in records.items() if s == seed}
         if len({r["initial_state_sha256"] for r in runs.values()}) != 1:
             problems.append(f"{seed}: initial weights differ")
         if len({r["streams"]["songs"] for r in runs.values()}) != 1:
             problems.append(f"{seed}: song draws differ")
-        if runs["M"]["streams"]["extra"] != runs["P"]["streams"]["extra"]:
-            problems.append(f"{seed}: M and P auxiliary draws differ")
+        if {"M", "P"} <= set(runs):
+            if runs["M"]["streams"]["extra"] != runs["P"]["streams"]["extra"]:
+                problems.append(f"{seed}: M and P auxiliary draws differ")
     return problems
+
+
+def validity_problems(root, plan, plan_path, smoke):
+    """Reasons that make the matrix INVALID, and the run folders by (seed, arm)."""
+    root = Path(root)
+    if missing := missing_runs(root, plan):
+        return ["missing or unfinished run: " + m for m in missing], {}
+    keys = [(seed, arm) for seed in plan["seeds"] for arm in plan["order"]]
+    folders = {key: root / str(key[0]) / key[1] for key in keys}
+    records = {key: read_json(folders[key] / "run.json") for key in keys}
+    problems = pairing_problems(records)
+    first = records[keys[0]]["identity"]
+    if first["plan_sha256_lf"] != lf_sha256(plan_path) or first["smoke"] != smoke:
+        problems.append("runs belong to another config or mode")
+    for key in keys:
+        try:
+            loop.complete(folders[key], records[key]["identity"], "train")
+        except (ValueError, OSError) as error:
+            problems.append(f"{key[0]}/{key[1]}: {error}")
+    return problems, folders
 
 
 # Decision ------------------------------------------------------------------------------------
@@ -117,7 +154,8 @@ def pairing_problems(records):
 def seed_summary(values):
     values = np.asarray(values, dtype=float)
     mean, sd = float(values.mean()), float(values.std(ddof=1))
-    half = T_975_TWO_DF * sd / np.sqrt(len(values)) if len(values) == 3 else None
+    factor = T_975.get(len(values))
+    half = factor * sd / np.sqrt(len(values)) if factor else None
     return dict(
         per_seed=values.tolist(),
         mean=mean,
@@ -212,32 +250,34 @@ def candidate(main, secondary, p_minus_m, margin):
     return "none (P is an exploratory lead)" if secondary == "PASS" else "none"
 
 
-def evaluate_matrix(root, plan_path=PLAN, smoke=False):
-    plan, root = load_plan(plan_path), Path(root)
+def run_report(folder, value):
+    """Stage 1's report fields of one run: selected update, exposure and pooled metrics."""
+    summary = read_json(folder / "summary.json")
+    return dict(
+        selected_update=summary["selected_update"],
+        exposure=summary["exposure"],
+        **{
+            kind: {c: {k: v for k, v in r.items() if k != "songs"} for c, r in part.items()}
+            for kind, part in value.items()
+        },
+    )
+
+
+def evaluate_matrix(root, plan_path=PLAN, smoke=False, workers=1):
+    plan = load_plan(plan_path)
+    if plan["protocol"] != "f-aux-v1":
+        raise ValueError(f"{plan['protocol']} is scored by acr.experiments.f_aux.confirm")
     header = dict(protocol=plan["protocol"], plan_sha256_lf=lf_sha256(plan_path), smoke=smoke)
     header["mir_eval"] = mir_eval.__version__
 
     def invalid(reasons):
         return dict(header, verdict="INVALID", reasons=reasons)
 
-    if missing := missing_runs(root, plan):
-        return invalid(["missing or unfinished run: " + m for m in missing])
-    keys = [(seed, arm) for seed in plan["seeds"] for arm in ARMS]
-    folders = {key: root / str(key[0]) / key[1] for key in keys}
-    records = {key: read_json(folders[key] / "run.json") for key in keys}
-    problems = pairing_problems(records)
-    first = records[keys[0]]["identity"]
-    if first["plan_sha256_lf"] != header["plan_sha256_lf"] or first["smoke"] != smoke:
-        problems.append("runs belong to another config or mode")
-    for key in keys:
-        try:
-            loop.complete(folders[key], records[key]["identity"], "train")
-        except (ValueError, OSError) as error:
-            problems.append(f"{key[0]}/{key[1]}: {error}")
+    problems, folders = validity_problems(root, plan, plan_path, smoke)
     if problems:
         return invalid(problems)
-    scores = {key: run_scores(folders[key]) for key in keys}
-    songs = len(scores[keys[0]]["selected"]["billboard"]["songs"])
+    scores = score_folders(folders, workers=workers)
+    songs = len(next(iter(scores.values()))["selected"]["billboard"]["songs"])
     if not smoke and songs != plan["decision"]["billboard_dev_songs"]:
         return invalid([f"{songs} Billboard development songs"])
     try:
@@ -257,17 +297,10 @@ def evaluate_matrix(root, plan_path=PLAN, smoke=False):
     secondary = decide("P", rows, interval("P", "C1"), rule)
     p_minus_m = seed_summary([rows[s]["P"]["tetrads"] - rows[s]["M"]["tetrads"] for s in rows])
     flag, replication = rule["replication"], rows[rule["replication"]["seed"]]["C0"]["tetrads"]
-    report = {}
-    for (seed, arm), value in scores.items():
-        summary = read_json(folders[seed, arm] / "summary.json")
-        report[f"{seed}/{arm}"] = dict(
-            selected_update=summary["selected_update"],
-            exposure=summary["exposure"],
-            **{
-                kind: {c: {k: v for k, v in r.items() if k != "songs"} for c, r in part.items()}
-                for kind, part in value.items()
-            },
-        )
+    report = {
+        f"{seed}/{arm}": run_report(folders[seed, arm], value)
+        for (seed, arm), value in scores.items()
+    }
     return dict(
         header,
         verdict="SMOKE_ONLY" if smoke else main["verdict"],
@@ -295,10 +328,11 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--workers", type=int, default=WORKERS)
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError("Preserve the existing verdict; choose a fresh output")
-    result = evaluate_matrix(args.root, args.plan, args.smoke)
+    result = evaluate_matrix(args.root, args.plan, args.smoke, args.workers)
     write_json(args.output, result)
     print("scorer:", result["verdict"], "; ".join(result.get("reasons", [])[:5]))
 

@@ -1,4 +1,4 @@
-"""One results ZIP of F-AUX-v1 and restore of its finished runs in a new session.
+"""One results ZIP of an F-AUX study and restore of its finished runs in a new session.
 
     python -m acr.experiments.f_aux.export --work runs/f-aux-v1 --output <...>/f-aux-v1-results.zip
 
@@ -14,11 +14,19 @@ import zipfile
 from acr.common.archives import check_names
 from acr.common.hashing import sha256_file
 from acr.common.io import read_json
-from acr.experiments.f_aux.protocol import ARMS, PLAN, load_plan
+from acr.experiments.f_aux.protocol import PLAN, load_plan
 from acr.experiments.f_aux.score import missing_runs
 
-SOURCES = ("src/acr/**/*.py", "configs/teachers/f-aux-v1.json", "splits/*.csv", "pyproject.toml")
-SOURCES += ("notebooks/teachers/t02_f_aux.ipynb", "requirements-*.txt")
+SOURCES = ("src/acr/**/*.py", "splits/*.csv", "pyproject.toml", "requirements-*.txt")
+STUDY_SOURCES = {
+    "f-aux-v1": ("configs/teachers/f-aux-v1.json", "notebooks/teachers/t02_f_aux.ipynb"),
+    # v2's config repeats v1's auxiliary section and is checked against it.
+    "f-aux-v2": (
+        "configs/teachers/f-aux-v1.json",
+        "configs/teachers/f-aux-v2.json",
+        "notebooks/teachers/t03_f_aux_confirm.ipynb",
+    ),
+}
 FORBIDDEN = (".wav", ".mp3", ".flac")
 
 
@@ -45,7 +53,7 @@ def export(work, output, plan_path=PLAN):
                 # Toy checkpoints only double the download.
                 if path.is_file() and not (part == "smoke" and path.suffix == ".pt"):
                     add(path, path.relative_to(work).as_posix())
-        for pattern in SOURCES:
+        for pattern in (*SOURCES, *STUDY_SOURCES[plan["protocol"]]):
             for path in sorted(Path().glob(pattern)):
                 add(path, "inputs/" + path.as_posix())
         record = dict(protocol=plan["protocol"], missing_runs=missing, files=manifest)
@@ -55,7 +63,10 @@ def export(work, output, plan_path=PLAN):
 
 
 def restore(input_root, work, plan_path=PLAN):
-    """Copy finished runs of an attached earlier results ZIP (or its expanded folder)."""
+    """Copy finished runs of an attached earlier results ZIP (or its expanded folder).
+
+    Only this study's own results count: another study's ZIP has another name and is ignored.
+    """
     plan, work = load_plan(plan_path), Path(work)
     root = Path(plan["results"]["name"]).stem
     zips = sorted(Path(input_root).rglob(plan["results"]["name"]))
@@ -80,7 +91,7 @@ def restore(input_root, work, plan_path=PLAN):
     for folder in sorted((source / "full").glob("*/*")):
         target = work / "full" / folder.parent.name / folder.name
         record = read_json(folder / "run.json") if (folder / "run.json").is_file() else {}
-        finished = folder.name in ARMS and record.get("status") == "complete"
+        finished = folder.name in plan["order"] and record.get("status") == "complete"
         for path in folder.rglob("*"):
             member = path.relative_to(source).as_posix()
             if path.is_file() and sha256_file(path) != files.get(member):

@@ -1,0 +1,94 @@
+{
+  "protocol": "f-aux-v2",
+  "base_commit": "52fe17c",
+  "status": "implemented; no training run and no F-AUX-v2 development score was computed",
+  "protocol_note_sha256": "348afb6df48b3892e9b8753759a59d8caf7d02cbd7a880bcc262f6e6a92bae32",
+  "tests": [
+    {
+      "command": "full suite, 41 modules in 5 parallel parts",
+      "ran_by_part": [
+        149,
+        97,
+        148,
+        50,
+        52
+      ],
+      "ran": 496,
+      "failed": 0,
+      "skipped": 2,
+      "skip_reason": "tag exp/f-aux-v2 does not exist yet",
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_f_aux*.py",
+      "where": "clean local clone of 52fe17c plus this change; no runs/, data/ or handoff notes",
+      "failed": 0,
+      "skipped": 1,
+      "skip_reason": "the packaged input ZIP is a local file"
+    }
+  ],
+  "smoke": {
+    "note": "synthetic data only, CPU; the input, smoke and export cells of the notebook were executed with Kaggle paths replaced and the real t02 results ZIP attached",
+    "runs": 18,
+    "seconds": 399,
+    "scorer": "SMOKE_ONLY",
+    "t02_results_restored": 0,
+    "partial_export": "18 missing runs reported, no verdict"
+  },
+  "regression": {
+    "v1_planned_draws": {
+      "seed": 20261119,
+      "code": "v2 config and code",
+      "C0": "equal to the returned stage 1 run",
+      "P": "equal to the returned stage 1 run",
+      "S": "equal to stage 1's C1 replay draws"
+    },
+    "v1_scorer": {
+      "input": "runs/f-aux-v1-returned/f-aux-v1-results/full",
+      "workers": 6,
+      "seconds": 458,
+      "verdict": "HARM",
+      "equal_to": "reports/teachers/f-aux-v1/verdict.json, every field"
+    },
+    "parallel_equals_serial": "v2 synthetic matrix, 1 and 2 processes; and v1 above, whose committed verdict was computed serially",
+    "p_and_s": "arm S fed with P's windows gives P's weights, history and summary, bit for bit (CPU, synthetic)"
+  },
+  "input_zip": {
+    "path": "runs/exports/f-aux-v1-inputs.zip",
+    "sha256": "d11e923831a521170503411d81d7f3d331877642d69157b797b7023ba31a7d11",
+    "note": "unchanged; its cache recipe matches the new config"
+  },
+  "sha256_lf": {
+    "configs/teachers/f-aux-v2.json": "da0cf216e75cb136f6c580615f0839cacc1a5b6c2afd9233be6aa20aad4ecaaf",
+    "configs/teachers/f-aux-v1.json": "24c99abfdc8f8ab2361dd84976d21420e2ff60680b1abc38c3ed6af38a0fb8d3",
+    "notebooks/teachers/t03_f_aux_confirm.ipynb": "57160b529f11c4a1b0f8b6942c6d927f15d62ccec1c977a23c6d0bdaab915bd9",
+    "tests/test_f_aux_v2.py": "422b84583d30075ff601b5944efb382bb43e9549d9df80cb007d74692d0c4ef7",
+    "tests/test_matrix_f_aux_v2.py": "2ca3191f558e1adc446b90e5cbb394ddcbee5f932bf1c6ff0644ee4f8b20ab5e",
+    "tests/test_notebook_setup.py": "43f96f58241a278ea54916e21a6e717f7accf84f40d229fc4bf98a031a105c3f",
+    "src/acr/experiments/f_aux/__init__.py": "d08ec5504f54175f92cd63c3d5eb81dc66ea85cd3f23c13006821e807838ec43",
+    "src/acr/experiments/f_aux/cache.py": "d6800e0f3a2f1555eb808ced2e8fe337526709b5bed082a1fa357dd3ca182ede",
+    "src/acr/experiments/f_aux/check.py": "2a0c5f844b41795195310a95b09d742d17e0bfda4add46db7d14dacc0c9e9d81",
+    "src/acr/experiments/f_aux/confirm.py": "00f257e1c43706689f232fdacc51aa27e4b7203a70d092e172bf559b39ccb895",
+    "src/acr/experiments/f_aux/export.py": "3458f452c1e070efb0902d71a5496041c18f5e066ce9493ddb6e16c632ed8f2d",
+    "src/acr/experiments/f_aux/protocol.py": "a887b3bfb8963b2119e7d631ec74a8b94e9446cafca4d94304430224d5e601e4",
+    "src/acr/experiments/f_aux/run.py": "d754bd6c50d0c1d46d5ecc6b83dac9160120d3fc22335df50e08b7c6920ed6bf",
+    "src/acr/experiments/f_aux/score.py": "7798ff8dbb9d32f534d7903aa239d839f64d55bd5b528532de62887232d834b8",
+    "src/acr/experiments/f_aux/toy.py": "8733998df1bf815e00991a938e7ccb22473c1dfcf23c185134b28b66e3d6163a"
+  },
+  "not_verified": [
+    "GPU runs, their time and memory",
+    "S's run time and score",
+    "song-cache rebuild and parity in this session on Kaggle",
+    "whether the old Kaggle input dataset is still in the account"
+  ]
+}

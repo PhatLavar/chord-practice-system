@@ -1,11 +1,12 @@
-"""F-AUX-v1 training runs: one arm and one seed per process.
+"""F-AUX training runs: one arm and one seed per process.
 
     python -m acr.experiments.f_aux.run --cache <cache> --arm C0 --seed 20261119 \
         --root runs/f-aux-v1/full --device cuda
 
-Arms C0, C1, M and P share initial weights and song windows within a seed. A finished run is kept;
-a stopped run restarts from zero and only with --restart-cause. Selection scores are saved, never
-printed. Scoring and the verdict live in `score.py` and need all 12 runs.
+The config names the protocol, its seeds and its arms: C0, C1, M and P in F-AUX-v1; P, S and C0 in
+F-AUX-v2. Arms share initial weights and song windows within a seed. A finished run is kept; a
+stopped run restarts from zero and only with --restart-cause. Selection scores are saved, never
+printed. The verdict needs every run: `score.py` for v1, `confirm.py` for v2.
 """
 
 import argparse
@@ -28,10 +29,13 @@ from acr.data.windows import Windows
 from acr.evaluation.btc import evaluate
 from acr.experiments.f_aux import toy
 from acr.experiments.f_aux.check import load_songs
-from acr.experiments.f_aux.protocol import ARMS, PLAN, SOURCES, load_plan
+from acr.experiments.f_aux.protocol import ARMS, ARMS_V2, PLAN, SOURCES, load_plan
 from acr.models.btc import verify_vendor
 from acr.training import btc, loop
 from acr.training.two_stream import optimizer_step
+
+REPLAY = ("C1", "S")  # extra windows are songs; M and P take auxiliary clips
+PRETRAINED = ("P", "S")
 
 
 def model_config(plan, seed):
@@ -55,9 +59,9 @@ def settings_for(plan, smoke):
 
 
 def extra_sampler(plan, arm, seed, songs, clips):
-    """C1 replays songs; M and P share one auxiliary stream. Both are apart from the song stream."""
+    """C1 and S replay songs; M and P use one auxiliary stream. Both are apart from the songs."""
     extra = plan["extra"]
-    if arm == "C1":
+    if arm in REPLAY:
         return loop.SourceSampler(
             {c: len(p) for c, p in songs.items()},
             list(chroma.CORPORA),
@@ -94,7 +98,7 @@ def planned_streams(plan, arm, seed, songs, clips, settings):
 
     extra = extra_sampler(plan, arm, seed, songs, clips)
     draws = settings["updates"]
-    if arm == "P":
+    if arm in PRETRAINED:
         draws = settings["pretraining_updates"] * settings["global_batch"]
         draws //= settings["extra_windows"]
     return dict(
@@ -207,9 +211,9 @@ def set_aside(output, cause):
     return target
 
 
-def check_pairing(root, seed, arm, initial, streams):
+def check_pairing(root, seed, arm, initial, streams, arms=ARMS):
     """Same weights and song draws in every finished arm of the seed; M and P share clips."""
-    for other in ARMS:
+    for other in arms:
         path = Path(root) / str(seed) / other / "run.json"
         if other == arm or not path.is_file():
             continue
@@ -251,8 +255,8 @@ def recognize(model, data, output, device):
 
 def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_cause=None):
     plan, data, clips, hashes = prepare(plan_path, cache, smoke)
-    if arm not in ARMS or seed not in plan["seeds"]:
-        raise ValueError("Unknown F-AUX-v1 arm or seed")
+    if arm not in plan["order"] or seed not in plan["seeds"]:
+        raise ValueError(f"Unknown arm or seed for {plan['protocol']}")
     root = Path(root)
     output = root / str(seed) / arm
     expected = identity(plan_path, plan, arm, seed, device, smoke, hashes)
@@ -275,7 +279,7 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
     write_json(output / "run.json", record)
     write_json(output / "references.json", data["references"])
     started, history = time.monotonic(), []
-    pretraining = settings["pretraining_updates"] if arm == "P" else 0
+    pretraining = settings["pretraining_updates"] if arm in PRETRAINED else 0
     total = pretraining + settings["updates"]
 
     def guard(done):
@@ -301,10 +305,10 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
         model, optimizer = btc.initialize(cfg, device)
         record["initial_state_sha256"] = btc.state_hash(model)
         record["parameter_count"] = sum(p.numel() for p in model.parameters())
-        check_pairing(root, seed, arm, record["initial_state_sha256"], streams)
+        check_pairing(root, seed, arm, record["initial_state_sha256"], streams, plan["order"])
         song_stream = Stream(song_sampler(plan, seed, songs), songs)
         sampler = extra_sampler(plan, arm, seed, songs, clips)
-        extra_stream = Stream(sampler, songs if arm == "C1" else clips) if sampler else None
+        extra_stream = Stream(sampler, songs if arm in REPLAY else clips) if sampler else None
         if device == "cuda":
             torch.cuda.reset_peak_memory_stats()
 
@@ -332,7 +336,6 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
             model.load_state_dict(state, strict=True)
 
         best, best_update, losses, extra_losses = None, 0, [], []
-        weights = plan["extra"]["song_weight"], plan["extra"]["extra_weight"]
         model.train()
         for step in range(1, settings["updates"] + 1):
             rate = loop.learning_rate(training["learning_rate"], step, settings["updates"])
@@ -341,6 +344,7 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
             x, y = song_stream.batch(settings["global_batch"])
             if arm in ("C1", "M"):
                 extra = extra_stream.batch(settings["extra_windows"])
+                weights = plan["extra"]["song_weight"], plan["extra"]["extra_weight"]
                 parts = optimizer_step(
                     model,
                     optimizer,
@@ -429,7 +433,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, default=PLAN)
     parser.add_argument("--cache", type=Path)
-    parser.add_argument("--arm", choices=ARMS, required=True)
+    parser.add_argument("--arm", choices=sorted({*ARMS, *ARMS_V2}), required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")

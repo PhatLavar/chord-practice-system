@@ -1,4 +1,4 @@
-"""Locked F-AUX-v1 numbers, pins and protected-data rules shared by every stage."""
+"""Locked F-AUX-v1 and F-AUX-v2 numbers, pins and protected-data rules shared by every stage."""
 
 import csv
 from pathlib import Path
@@ -62,14 +62,56 @@ LOCKED_SECTIONS = dict(
     ),
 )
 
+# F-AUX-v2 confirms arm P against a matched control. Its `auxiliary` section must equal v1's.
+PLAN_V2 = Path("configs/teachers/f-aux-v2.json")
+ARMS_V2 = ("P", "S", "C0")
+LOCKED_V2 = dict(
+    LOCKED,
+    protocol="f-aux-v2",
+    stage="confirmation of arm P",
+    seeds=[20270110, 20270120, 20270130, 20270140, 20270150, 20270160],
+    order=list(ARMS_V2),
+)
+LOCKED_SECTIONS_V2 = dict(
+    training=LOCKED_SECTIONS["training"],
+    extra=dict(
+        windows_per_update=4,
+        auxiliary_proportions=dict(jazznet=3, guitar=1),
+        replay_rng_seed_offset=1000,
+        auxiliary_rng_seed_offset=2000,
+    ),
+    normalization=LOCKED_SECTIONS["normalization"],
+    decision=dict(
+        effect=1.0,
+        harm=1.0,
+        transfer_guard=1.0,
+        triad_recall_guard=3.0,
+        seventh_guard=1.0,
+        no_chord_guard=3.0,
+        last_no_chord_guard=3.0,
+        false_no_chord_guard=1.0,
+        bootstrap=dict(resamples=10000, seed=20261119, interval=[2.5, 97.5]),
+        billboard_dev_songs=110,
+        representative_seed=20270110,
+    ),
+)
+SPECS = {
+    "f-aux-v1": (LOCKED, LOCKED_SECTIONS, ARMS),
+    "f-aux-v2": (LOCKED_V2, LOCKED_SECTIONS_V2, ARMS_V2),
+}
+
 
 def load_plan(path=PLAN):
     plan = read_json(path)
-    wrong = [k for k, v in LOCKED.items() if plan.get(k) != v]
-    for section, values in LOCKED_SECTIONS.items():
+    locked, sections, arms = SPECS.get(plan.get("protocol"), SPECS["f-aux-v1"])
+    wrong = [k for k, v in locked.items() if plan.get(k) != v]
+    for section, values in sections.items():
         wrong += [f"{section}.{k}" for k, v in values.items() if plan[section].get(k) != v]
-    if wrong or sorted(plan["arms"]) != sorted(ARMS):
-        raise ValueError("Config differs from the locked F-AUX-v1 protocol: " + ", ".join(wrong))
+    if locked is LOCKED_V2 and plan["auxiliary"] != read_json(PLAN)["auxiliary"]:
+        wrong.append("auxiliary")
+    if wrong or sorted(plan["arms"]) != sorted(arms):
+        name = locked["protocol"].upper().replace("V", "v")
+        raise ValueError(f"Config differs from the locked {name} protocol: " + ", ".join(wrong))
     for name, pin in plan["frozen_sources"].items():
         if lf_sha256(name) != pin:
             raise ValueError("Frozen source changed: " + name)
