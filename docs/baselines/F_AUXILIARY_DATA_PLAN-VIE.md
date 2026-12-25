@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý (25/12/2026).** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã khóa, chờ chạy Kaggle (25/12/2026).** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -179,4 +179,10 @@ Bước tiếp theo nằm ở mục bên dưới.
 - **P (học clip trước, bài hát sau, nhánh phụ): PASS**, hơn C1 1,168 điểm, mức cần đạt là 1,0. Đây là gợi ý đáng thử tiếp, chưa phải ứng viên; P cũng được cập nhật nhiều hơn C1 500 lần.
 - Teacher F + HMM hiện tại giữ nguyên. [Kết quả và giới hạn](../teachers/F_AUX_V1-VIE.md#10-kết-quả-25122026).
 
-**Bước tiếp theo (còn mở):** PhatLavar quyết định có soạn protocol xác nhận cho P hay không. Đây là đề xuất của phiên chính, chưa được duyệt. Chưa cho phép train hay tải gì.
+## Protocol xác nhận F-AUX-v2 — 25 December 2026
+
+**Đã khóa, đã viết code và kiểm tra trên máy; chưa train, chưa có kết quả.** [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) so P với S (cùng lịch học nhưng thay đoạn ngắn bằng bài hát) và với C0, trên 6 seed mới. Dữ liệu bổ sung giữ nguyên; không mở dữ liệu đang giữ kín và không tải dataset mới. Việc tải AAM vẫn chưa được phép.
+
+Nhãn "không có hợp âm" (N) trong dữ liệu train, đếm từ dữ liệu đã xử lý: 0,98 giờ trên 19,3 giờ của Billboard (5,1%, có ở cả 367 bài); GuitarSet, SWD, jazznet và guitar không có.
+
+**Việc tiếp theo:** PhatLavar chạy [t03](../../notebooks/teachers/t03_f_aux_confirm.ipynb) trên Kaggle ([các bước](../teachers/F_AUX_V2-VIE.md#8-việc-phatlavar-cần-làm)).
