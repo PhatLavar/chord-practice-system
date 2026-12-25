@@ -1,0 +1,185 @@
+{
+  "protocol": "f-aux-v1",
+  "scope": "training inputs only; no model, no score",
+  "normalization_refit_drift": {
+    "mean": 2.7538347685163905e-09,
+    "std_minus_one": 4.940038467182717e-08
+  },
+  "cache_metadata_sha256": "65805af754fa99076ed1ab1697b33394ddb692734b1f67b2028cf886f413863f",
+  "song_training_frame_peaks": {
+    "frames": 1001898,
+    "p1": -0.5349147319793701,
+    "p25": 2.3879806995391846,
+    "median": 2.9681591987609863,
+    "p75": 3.583331346511841,
+    "p99": 4.96078100681305
+  },
+  "by_corpus": {
+    "guitarset": {
+      "frames": 78856,
+      "p1": 1.2383585393428802,
+      "p25": 2.985701322555542,
+      "median": 3.6019519567489624,
+      "p75": 4.184041500091553,
+      "p99": 5.1600347518920895
+    },
+    "swd": {
+      "frames": 70431,
+      "p1": -0.5349147319793701,
+      "p25": 2.4957199096679688,
+      "median": 3.1051523685455322,
+      "p75": 3.6903603076934814,
+      "p99": 4.943132495880126
+    },
+    "billboard": {
+      "frames": 852611,
+      "p1": -0.5349147319793701,
+      "p25": 2.3473825454711914,
+      "median": 2.9078428745269775,
+      "p75": 3.502095937728882,
+      "p99": 4.905111455917359
+    }
+  },
+  "allowed_median": [
+    -0.5349147319793701,
+    4.96078100681305
+  ],
+  "sources": {
+    "jazznet": {
+      "clips_with_audit_labels": 9446,
+      "dropped_same_audio_different_labels": 1701,
+      "dropped_copies": 0,
+      "clips_without_labelled_frames": 1582,
+      "clips_used": 6163,
+      "clips_by_kind": {
+        "progression": 4692,
+        "chord": 1471
+      },
+      "windows": 5183,
+      "windows_progression": 4692,
+      "windows_joined": 491,
+      "clips_per_joined_window": {
+        "3": 490,
+        "1": 1
+      },
+      "clip_frames": 543981,
+      "labelled_frames_before_empty_input_mask": 254438,
+      "empty_input_frames_masked": 17889,
+      "clips_left_without_label": 4,
+      "labelled_frames": 236549,
+      "labelled_hours": 6.102952280171328,
+      "labelled_share_of_clip_frames": 0.4348479082909146,
+      "labelled_share_of_window_frames": 0.42258701881507205,
+      "seconds_by_quality": {
+        "maj": 245.10984126984127,
+        "min": 247.524716553288,
+        "dim": 246.96743764172336,
+        "aug": 6.315827664399093,
+        "sus2": 16.068208616780044,
+        "sus4": 10.681179138321996,
+        "maj6": 13.374693877551021,
+        "7": 11145.8568707483,
+        "min7": 2742.0908843537413,
+        "maj7": 5980.345759637188,
+        "hdim7": 1003.6593197278912,
+        "dim7": 312.6334693877551
+      },
+      "audit_seconds_basis": {
+        "after onset and -40 dB, progression": 6.644355555555703,
+        "after range_excluded": 7.648305503472335,
+        "after MIDI cap": 7.071285850694596,
+        "after same-audio rules": 6.480728315972403,
+        "after onset and -40 dB, chord": 1.4918150173611235
+      },
+      "frame_peaks_labelled": {
+        "frames": 236549,
+        "p1": -0.24279788196086882,
+        "p25": 2.1066854000091553,
+        "median": 2.740633010864258,
+        "p75": 3.3697900772094727,
+        "p99": 4.193972663879394
+      },
+      "frame_peaks_all_clip_frames": {
+        "frames": 543981,
+        "p1": -0.5349147319793701,
+        "p25": -0.5349147319793701,
+        "median": 2.0714588165283203,
+        "p75": 3.012075901031494,
+        "p99": 4.091995239257804
+      },
+      "gate": {
+        "source": "jazznet",
+        "median_frame_peak": 2.740633010864258,
+        "passed": true,
+        "reasons": []
+      },
+      "gate_on_all_clip_frames": {
+        "source": "jazznet",
+        "median_frame_peak": 2.0714588165283203,
+        "passed": true,
+        "reasons": []
+      }
+    },
+    "guitar": {
+      "clips_with_audit_labels": 735,
+      "dropped_same_audio_different_labels": 0,
+      "dropped_copies": 0,
+      "clips_without_labelled_frames": 0,
+      "clips_used": 735,
+      "clips_by_kind": {
+        "chord": 735
+      },
+      "windows": 734,
+      "windows_progression": 0,
+      "windows_joined": 734,
+      "clips_per_joined_window": {
+        "1": 733,
+        "2": 1
+      },
+      "clip_frames": 45064,
+      "labelled_frames_before_empty_input_mask": 40028,
+      "empty_input_frames_masked": 2,
+      "clips_left_without_label": 0,
+      "labelled_frames": 40026,
+      "labelled_hours": 1.032668783068783,
+      "labelled_share_of_clip_frames": 0.8882034439907687,
+      "labelled_share_of_window_frames": 0.504919769906146,
+      "seconds_by_quality": {
+        "maj": 1850.7232653061226,
+        "min": 1866.8843537414966
+      },
+      "audit_seconds_basis": {
+        "kept": 1.030045553036029
+      },
+      "frame_peaks_labelled": {
+        "frames": 40026,
+        "p1": 1.3300817012786865,
+        "p25": 3.1505123376846313,
+        "median": 3.636739492416382,
+        "p75": 4.07352602481842,
+        "p99": 5.145516514778137
+      },
+      "frame_peaks_all_clip_frames": {
+        "frames": 45064,
+        "p1": -0.5349147319793701,
+        "p25": 2.885509729385376,
+        "median": 3.535308361053467,
+        "p75": 4.014885306358337,
+        "p99": 5.121350383758549
+      },
+      "gate": {
+        "source": "guitar",
+        "median_frame_peak": 3.636739492416382,
+        "passed": true,
+        "reasons": []
+      },
+      "gate_on_all_clip_frames": {
+        "source": "guitar",
+        "median_frame_peak": 3.535308361053467,
+        "passed": true,
+        "reasons": []
+      }
+    }
+  },
+  "status": "pass"
+}

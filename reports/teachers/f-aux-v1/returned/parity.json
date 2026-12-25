@@ -1,0 +1,107 @@
+{
+  "status": "pass",
+  "maximum_allowed": 0.0001,
+  "maximum": 1.0013580322265625e-05,
+  "probes": [
+    {
+      "probe": "probes/guitar/01.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/guitar/02.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/guitar/03.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/guitar/04.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/guitar/05.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/guitar/06.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/guitar/07.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/guitar/08.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/guitar/09.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/guitar/10.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/01.wav",
+      "difference": 1.0013580322265625e-05,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/02.wav",
+      "difference": 9.834766387939453e-07,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/03.wav",
+      "difference": 1.0013580322265625e-05,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/04.wav",
+      "difference": 1.0013580322265625e-05,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/05.wav",
+      "difference": 1.0013580322265625e-05,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/06.wav",
+      "difference": 1.0013580322265625e-05,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/07.wav",
+      "difference": 1.0013580322265625e-05,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/08.wav",
+      "difference": 1.0013580322265625e-05,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/09.wav",
+      "difference": 1.0013580322265625e-05,
+      "passed": true
+    },
+    {
+      "probe": "probes/jazznet/10.wav",
+      "difference": 1.0013580322265625e-05,
+      "passed": true
+    }
+  ]
+}
