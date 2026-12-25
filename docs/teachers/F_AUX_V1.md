@@ -2,13 +2,14 @@
 
 [Tiếng Việt](F_AUX_V1-VIE.md)
 
-**Status (25 December 2026): implemented, locally checked, pending Kaggle. Nothing is trained and there is no result yet.** Protocol LOCKED by PhatLavar on 2026-12-24 (v1, stage 1 only) and 2026-12-25 (amendment v1.0.1). Both notes are copied in full in the [appendices](#appendix-a-locked-protocol-v1).
+**Status (25 December 2026): run on Kaggle and independently verified. M (mixing, primary): HARM. P (clips first, secondary): PASS, an exploratory lead only. Candidate: none; the frozen F + HMM teacher is unchanged.** See [results](#10-results-25-december-2026). Protocol LOCKED by PhatLavar on 2026-12-24 (v1, stage 1 only) and 2026-12-25 (amendment v1.0.1). Both notes are copied in full in the [appendices](#appendix-a-locked-protocol-v1).
 
 | Item | Path |
 |---|---|
 | Config | [f-aux-v1.json](../../configs/teachers/f-aux-v1.json) |
 | Notebook | [t02_f_aux.ipynb](../../notebooks/teachers/t02_f_aux.ipynb), pinned to tag `exp/f-aux-v1` (`c1bc9d6`) |
 | Code | [f_aux package](../../src/acr/experiments/f_aux/__init__.py), [clip_cache.py](../../src/acr/data/clip_cache.py), [two_stream.py](../../src/acr/training/two_stream.py) |
+| Verdict | [verdict.json](../../reports/teachers/f-aux-v1/verdict.json); from Kaggle: [parity.json](../../reports/teachers/f-aux-v1/returned/parity.json), [input-check.json](../../reports/teachers/f-aux-v1/returned/input-check.json) |
 | Receipts | [setup-verification.json](../../reports/teachers/f-aux-v1/setup-verification.json), [input-check.json](../../reports/teachers/f-aux-v1/input-check.json) |
 | Tests | [test_f_aux.py](../../tests/test_f_aux.py), [test_matrix_f_aux.py](../../tests/test_matrix_f_aux.py) |
 
@@ -109,6 +110,8 @@ P gets the same table as a secondary result and cannot rescue a failed M. If bot
 
 ## 8. Steps for PhatLavar
 
+**Done on 25 December 2026; do not run t02 again.** Kept as a record.
+
 1. Upload `runs/exports/f-aux-v1-inputs.zip` as a new Kaggle Dataset and keep it **PRIVATE**; it contains guitar audio and features. 29,443,742 bytes, sha256 `d11e923831a521170503411d81d7f3d331877642d69157b797b7023ba31a7d11`.
 2. Import [t02_f_aux.ipynb](../../notebooks/teachers/t02_f_aux.ipynb), keep the notebook private, attach the dataset, turn Internet on and select GPU T4.
 3. Run every cell from top to bottom. The notebook prints progress, never a score.
@@ -124,7 +127,7 @@ After the return, the results are scored once locally, and an independent verifi
 .venv/Scripts/python.exe -m acr.experiments.f_aux.score --root <extracted>/full --output <fresh json>
 ```
 
-## 9. Checks so far
+## 9. Checks before the run
 
 - **Before the tag:** 473 tests, 0 failed, 2 skipped (the tag did not exist yet); `verify_structure` exit 0.
 - **After the tag:** the main session ran the F-AUX and notebook-setup tests in a clean clone: 43 tests, 0 failed, 1 skipped (reported by the main session; no receipt).
@@ -133,6 +136,8 @@ After the return, the results are scored once locally, and an independent verifi
 
 ### NOT verified
 
+This list dates from before the run. The current one is in [section 10](#not-verified-after-the-run).
+
 - Kaggle parity, the song-cache rebuild there, GPU time and memory, and every real run.
 - Why the local initial weights differ from B13's Kaggle hash. Song draws are equal.
 - Whether the empty frames would have harmed N recall, and whether v1.0.1 changes any result. Frames with very little but nonzero chroma stay labelled.
@@ -140,6 +145,77 @@ After the return, the results are scored once locally, and an independent verifi
 - Whether tuning estimated from a 3 s clip is as stable as from a song.
 - Licence and rights answers for the guitar set.
 - The other open items in [section 14 of the locked note](#14-not-verified).
+
+## 10. Results (25 December 2026)
+
+**Primary, M (mixing): HARM. Secondary, P (clips first, then songs): PASS. Candidate: none; P is an exploratory lead.** The result-verifier confirmed both verdicts.
+
+All 12 runs finished on Kaggle with no stopped run: longest 654 s, total 7,169 s. Parity there passed (largest difference 1.0e-5, at most 1e-4 allowed), and so did the input check. Results ZIP: `runs/imports/f-aux-v1-results.zip`, 398,587,622 bytes, sha256 `c743d62ece977660ed3e912ed934ed24486c192542b98fa5b4f868fdbb205199`. Verdict commit: `af2c6be`.
+
+### Scores
+
+Percent, mean of 3 seeds, selected checkpoints:
+
+| Measure | C0 | C1 | M | P |
+|---|---|---|---|---|
+| **Billboard dev Tetrads** | 49.74 | 50.24 | 49.37 | **51.40** |
+| per seed (20261119 / 20 / 21) | 49.81 / 49.48 / 49.93 | 50.12 / 50.25 / 50.34 | 48.84 / 49.71 / 49.57 | 51.40 / 51.48 / 51.33 |
+| GuitarSet Tetrads | 24.75 | 24.95 | 25.17 | 26.24 |
+| SWD Tetrads | 49.40 | 50.93 | 53.13 | 55.19 |
+| Billboard `maj` recall | 77.72 | 77.96 | 77.31 | 77.27 |
+| Billboard `min` recall | 49.73 | 51.73 | 52.94 | 54.47 |
+| Billboard dominant-7 recall | 3.90 | 5.84 | 11.73 | 17.21 |
+| Tetrads over 7/maj7/min7 time | 1.97 | 2.94 | 5.79 | 8.65 |
+| **Billboard N recall** | 52.58 | 50.81 | **27.73** | 51.79 |
+
+**Replication:** C0 at seed 20261119 scores 49.812, against 49.801 for the earlier F run. The flag (0.5) is not raised.
+
+### Gates
+
+| Rule | M | P |
+|---|---|---|
+| E1, against C1 (at least +1.0, all seeds above 0) | −0.863 **fail** | +1.168 pass |
+| E2, against C0 (at least +1.0) | −0.369 **fail** | +1.663 pass |
+| E3, 95% song interval above 0 | [−1.459, −0.230] **fail** | [0.585, 1.792] pass |
+| G1 GuitarSet / G2 SWD (at least −1.0) | +0.42 / +3.73 pass | +1.49 / +5.79 pass |
+| G3 `maj` / `min` (at least −3.0) | −0.41 / +3.21 pass | −0.45 / +4.74 pass |
+| G4 dominant 7 / sevenths time (at least −1.0) | +7.83 / +3.82 pass | +13.31 / +6.69 pass |
+| G5 N recall (at least −3.0) | **−24.84 fail** | −0.79 pass |
+| **Verdict** | **HARM** | **PASS** (secondary) |
+
+### Why M fails
+
+M falls to HARM on guard G5 alone: N recall drops from 52.58 to 27.73. It fails in every seed, and 106 of 110 songs lose N time. Without G5 the verdict would be NO USEFUL GAIN, because E1, E2 and E3 also fail.
+
+**Possible explanation, not established:** none of the auxiliary sources labels N, so in M every update also trains on clips that always name a chord. P ends with 2,000 updates on songs only, which do contain N. No test of this was run.
+
+### How thin P's pass is
+
+- E1 passes by 0.168 points above the +1.0 limit. Per seed: +1.288, +1.228 and +0.989.
+- Without song 0533, the mean is 0.9997, just below the limit.
+- 71 songs go up, 37 go down and 2 are equal (P against C1, averaged over seeds).
+
+### Limits
+
+- P was the secondary arm, so its pass is a lead, not a candidate F.
+- All dev sets were already seen in earlier work. This is a development result, not test performance.
+- P makes 2,500 weight updates against 2,000 for C1. The gain is not shown to come from the data alone.
+- The effects of jazznet and guitar are not separated, and other ratios were not tried.
+- min7 and maj7 recall stay about 0 in every arm: at most 0.69 and 0.06 in any run.
+
+### NOT verified after the run
+
+- A replay of the GPU training.
+- The initial weights: an attempt to recreate them on CPU did not match.
+- The song caches built on Kaggle.
+- There is no `result-verification.json`, because the verifier was told not to edit reports. Its checks: archive, pins and pairing; checkpoint selection; rescoring from the raw annotations, equal to `verdict.json`; and a CPU replay of the 12 selected checkpoints (2 of 3,529,776 frames differ).
+
+### What the locked table says next
+
+- **M is HARM:** the mixed clips are dropped. Stage 2 may run arm A (AAM) only, and only with PhatLavar's go and download approval.
+- **P passes and M does not:** P is an exploratory lead and needs its own confirmation protocol.
+
+**Open:** PhatLavar decides whether to draft a confirmation protocol for P. The main session proposed this; it is not approved. No training or download is authorized.
 
 ## Appendix A: locked protocol v1
 

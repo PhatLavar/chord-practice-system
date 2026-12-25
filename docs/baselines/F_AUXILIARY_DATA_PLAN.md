@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) is locked and pending Kaggle (25 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only (25 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -171,6 +171,12 @@ The next step is in the section below.
 
 ## Training protocol F-AUX-v1 — 25 December 2026
 
-**Locked, implemented and locally checked; not trained, no result yet.** [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 trains F with jazznet and isolated-guitar-chords. It replaces the proposed arms at the top of this plan. AAM is not downloaded; stage 2 needs its own go. The guitar set is for internal research only, because its rights questions are unanswered.
+**Run on Kaggle and verified.** [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 trains F with jazznet and isolated-guitar-chords. It replaces the proposed arms at the top of this plan. AAM is not downloaded; stage 2 needs its own go. The guitar set is for internal research only, because its rights questions are unanswered.
 
-**Next action:** PhatLavar runs [t02](../../notebooks/teachers/t02_f_aux.ipynb) on Kaggle ([steps](../teachers/F_AUX_V1.md#8-steps-for-phatlavar)).
+**Results (Billboard dev Tetrads, 3 seeds):** C0 49.74, C1 50.24, M 49.37, P 51.40.
+
+- **M (clips mixed into song batches, primary): HARM.** N recall falls from 52.58 to 27.73. The mixed clips are dropped.
+- **P (clips first, then songs, secondary): PASS**, +1.168 against C1 with a limit of +1.0. An exploratory lead, not a candidate; it also had 500 more weight updates than C1.
+- The frozen F + HMM teacher is unchanged. [Results and limits](../teachers/F_AUX_V1.md#10-results-25-december-2026).
+
+**Next step (open):** PhatLavar decides whether to draft a confirmation protocol for P. The main session proposed this; it is not approved. No training or download is authorized.
