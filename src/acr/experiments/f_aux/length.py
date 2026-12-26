@@ -193,37 +193,72 @@ def early_noise(history, plan, update):
     )
 
 
+def scored_matrix(root, plan, plan_path, smoke, workers):
+    """(reasons for INVALID, folders, results, rows) of a study whose arms differ only in length."""
+    problems, folders = validity_problems(root, plan, plan_path, smoke)
+    problems = problems or length_problems(folders, plan, smoke)
+    if problems:
+        return problems, folders, None, None
+    results = score_folders(folders, confirm_scores, workers)
+    try:
+        return [], folders, results, verdict_rows(results, plan, smoke, length_numbers)
+    except ValueError as error:
+        return [str(error)], folders, None, None
+
+
+def song_intervals(results, plan, pairs):
+    tetrads = billboard_songs(results, plan, "scores")
+    spec = plan["decision"]["bootstrap"]
+    return {f"{a}-{b}": song_bootstrap(tetrads[a], tetrads[b], spec) for a, b in pairs}
+
+
+def shared_report(plan, folders, results, rows, intervals, pairs, noise):
+    """Report-only fields of every length study. The shortest arm comes first in `plan["order"]`."""
+    contrast, history = paired_contrast(rows), curves(folders)
+    chosen = {
+        key: read_json(folder / "summary.json")["selected_update"]
+        for key, folder in folders.items()
+    }
+    base, *longer = plan["order"]
+    no_chord, losing = billboard_songs(results, plan, "no_chord"), {}
+    for arm in longer:
+        losing.update(songs_losing_no_chord(no_chord, arm, (base,)))
+    tetrads = billboard_songs(results, plan, "scores")
+    return dict(
+        contrasts={
+            f"{a}-{b}": dict(
+                selected=contrast(a, b),
+                last=contrast(a, b, "last_tetrads"),
+                song_interval_95=intervals[f"{a}-{b}"],
+            )
+            for a, b in pairs
+        },
+        overfitting=overfitting(rows, history, chosen, plan),
+        selected_updates={f"{s}/{a}": update for (s, a), update in chosen.items()},
+        early_noise=noise(history),
+        influence=influence(tetrads, plan["decision"]["effect"], pairs[0], pairs),
+        songs_losing_N=losing,
+        curves={f"{s}/{a}": history_rows for (s, a), history_rows in history.items()},
+        runs=full_report(results, folders),
+    )
+
+
 def evaluate_matrix(root, plan_path=PLAN_LEN, smoke=False, workers=WORKERS):
     plan = load_plan(plan_path)
     if plan["protocol"] != "f-len-v1":
         raise ValueError(f"{plan['protocol']} is scored by {SCORERS[plan['protocol']]}")
     header = dict(protocol=plan["protocol"], plan_sha256_lf=lf_sha256(plan_path), smoke=smoke)
     header["mir_eval"] = mir_eval.__version__
-
-    def invalid(reasons):
-        return dict(header, verdict="INVALID", reasons=reasons)
-
-    problems, folders = validity_problems(root, plan, plan_path, smoke)
-    problems = problems or length_problems(folders, plan, smoke)
+    problems, folders, results, rows = scored_matrix(root, plan, plan_path, smoke, workers)
     if problems:
-        return invalid(problems)
-    results = score_folders(folders, confirm_scores, workers)
-    try:
-        rows = verdict_rows(results, plan, smoke, length_numbers)
-    except ValueError as error:
-        return invalid([str(error)])
+        return dict(header, verdict="INVALID", reasons=problems)
 
-    rule, tetrads = plan["decision"], billboard_songs(results, plan, "scores")
-    intervals = {
-        f"{a}-{b}": song_bootstrap(tetrads[a], tetrads[b], rule["bootstrap"]) for a, b in CONTRASTS
-    }
+    rule, intervals = plan["decision"], song_intervals(results, plan, CONTRASTS)
     decision = decide(rows, intervals, rule)
-    summaries = {key: read_json(folder / "summary.json") for key, folder in folders.items()}
-    chosen = {key: value["selected_update"] for key, value in summaries.items()}
     base, seed = decision["base_recipe"], rule["representative_seed"]
-    contrast, history = paired_contrast(rows), curves(folders)
-    no_chord = billboard_songs(results, plan, "no_chord")
-    shortest = settings_for(plan, smoke, "C0")["updates"]
+    selected = read_json(folders[seed, base] / "summary.json")["selected_state_sha256"]
+    # The smoke has no such check: use the first one that every arm shares.
+    early = settings_for(plan, smoke, "C0")["updates"] if smoke else rule["noise_check_update"]
     return dict(
         header,
         verdict="SMOKE_ONLY" if smoke else decision["verdict"],
@@ -231,39 +266,26 @@ def evaluate_matrix(root, plan_path=PLAN_LEN, smoke=False, workers=WORKERS):
         representative_of_base_recipe=dict(
             arm=base,
             seed=seed,
-            selected_state_sha256=summaries[seed, base]["selected_state_sha256"],
+            selected_state_sha256=selected,
             note="seed fixed before training; the frozen F + HMM teacher does not change",
         ),
         verdict_numbers={str(s): r for s, r in rows.items()},
-        report_only=dict(
-            contrasts={
-                f"{a}-{b}": dict(
-                    selected=contrast(a, b),
-                    last=contrast(a, b, "last_tetrads"),
-                    song_interval_95=intervals[f"{a}-{b}"],
-                )
-                for a, b in CONTRASTS
-            },
-            overfitting=overfitting(rows, history, chosen, plan),
-            selected_updates={f"{s}/{a}": update for (s, a), update in chosen.items()},
-            early_noise=early_noise(
-                history, plan, shortest if smoke else rule["noise_check_update"]
-            ),
-            influence=influence(tetrads, rule["effect"], CONTRASTS[0], CONTRASTS),
-            songs_losing_N={
-                **songs_losing_no_chord(no_chord, "L4", ("C0",)),
-                **songs_losing_no_chord(no_chord, "L8", ("C0",)),
-            },
-            curves={f"{s}/{a}": history_rows for (s, a), history_rows in history.items()},
-            runs=full_report(results, folders),
+        report_only=shared_report(
+            plan,
+            folders,
+            results,
+            rows,
+            intervals,
+            CONTRASTS,
+            lambda history: early_noise(history, plan, early),
         ),
         scope="These 110 exposed development songs only; needs an independent rescoring first.",
     )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plan", type=Path, default=PLAN_LEN)
+def main(description=__doc__, plan=PLAN_LEN, evaluate=evaluate_matrix):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--plan", type=Path, default=plan)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")
@@ -271,7 +293,7 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError("Preserve the existing verdict; choose a fresh output")
-    result = evaluate_matrix(args.root, args.plan, args.smoke, args.workers)
+    result = evaluate(args.root, args.plan, args.smoke, args.workers)
     write_json(args.output, result)
     print("scorer:", result["verdict"], "; ".join(result.get("reasons", [])[:5]))
 

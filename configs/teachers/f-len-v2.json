@@ -1,0 +1,192 @@
+{
+  "protocol": "f-len-v2",
+  "stage": "16,000 against 8,000 updates",
+  "kind": "Teacher F (BTC, NNLS24): does it gain from 16,000 instead of 8,000 updates? Development claim only, on 110 exposed songs. Early stopping is recorded, never applied.",
+  "tag": "exp/f-len-v2",
+  "locked": {
+    "date": "2026-12-26",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer-flen-v2.md",
+        "sha256": "9600459eb91082de4aba94787c9aed4bfe5fa9f0f0d4517936a90bb738cca974"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-flen-v1.md",
+        "sha256": "8817ff729db1b3f2972686a2aab3541d3a42fefa77b50522c391f55ab2ba5e83"
+      }
+    ],
+    "decisions": "FLEN2-D1 to FLEN2-D10 as recommended; nothing protected is opened",
+    "inherits": "f-len-v1 (docs/teachers/F_LEN_V1.md)"
+  },
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "model_config": {
+    "path": "configs/baselines/btc-b11-guitarset-batch16.json",
+    "feature_size": 24
+  },
+  "seeds": [
+    20290110,
+    20290120,
+    20290130,
+    20290140,
+    20290150,
+    20290160
+  ],
+  "arms": {
+    "L8": {
+      "updates": 8000,
+      "check_every": 400
+    },
+    "L16": {
+      "updates": 16000,
+      "check_every": 800
+    }
+  },
+  "arm_roles": {
+    "L8": "F-LEN-v1's base length, trained again as the paired control",
+    "L16": "twice as long; the only primary contrast is L16 - L8"
+  },
+  "order": [
+    "L8",
+    "L16"
+  ],
+  "pairing": "prefix",
+  "restart": "seed",
+  "training": {
+    "global_batch": 16,
+    "microbatch": 16,
+    "learning_rate": 0.0001,
+    "source_proportions": {
+      "guitarset": 1,
+      "swd": 1,
+      "billboard": 2
+    },
+    "selection_sources": [
+      "guitarset",
+      "swd"
+    ],
+    "selection": "earliest strict maximum of the mean of GuitarSet and SWD dev Tetrads",
+    "augmentation": null,
+    "early_stopping": false,
+    "hmm": false,
+    "learning_rate_schedule": "1e-4 for the first half of the arm's updates, 5e-5 to three quarters, then 2.5e-5"
+  },
+  "normalization": {
+    "mean": 0.4142470895443604,
+    "std": 0.7744170711982774,
+    "fit_partition": "train",
+    "refit_check_tolerance": 1e-06
+  },
+  "protected": {
+    "guitarset_players": [
+      "04"
+    ],
+    "billboard_partitions": [
+      "test",
+      "train_hidden"
+    ],
+    "rule": "never opened, scored or packaged"
+  },
+  "tools": {
+    "root": "runs/external/nnls-billboard",
+    "base_root": "runs/external/nnls-tools",
+    "host_sha256": "fd4d8c2bb62ff8c05d9fa5b7c89ebf43076c8ade452f123b966074966f7a1fd6",
+    "host_binary_sha256": "45a87177f3907ddc5e04309033f0abef5fe78e421c5b3c2410fbf492b0f3fc25",
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "transform_sha256_lf": "f93d582ba52b2b64392652a790f9798596779cf0d4f79a3e5afa541d850d3702",
+    "spectral_rollon_percent": 1
+  },
+  "frozen_sources": {
+    "src/acr/data/chroma.py": "3f2f4e5f04b6421769ff42e52857ad426669c2f541ae66b918eeb9988a45e2e2",
+    "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+    "configs/baselines/billboard-mixture.json": "c62d5fe7533698ffa1fbc2160892c5d4045e415b9a0e91cf93aa2ad9db1a92f1",
+    "configs/baselines/btc-b11-guitarset-batch16.json": "6ae4d209c12fbd2737da5a901066f398d1555d2cd8145974cb1306a7813e6bfd"
+  },
+  "earlier_song_cache": {
+    "protocol": "f-len-v1",
+    "source": "identity.inputs in run.json of all 18 returned runs",
+    "metadata_sha256": {
+      "guitarset": "3f2147a7a94e02267a9766260cb57a2907a2b6b30c7482f5797d9055e55037ba",
+      "swd": "78eda34edc37a12831e21b233b66b44b0f9b7fceb4f24cad1c99e44d88e56393",
+      "billboard": "f8c47895af112db46dd28beb9ce8828af23fe65e073f8d4488e164d3a25f7917"
+    }
+  },
+  "caps": {
+    "run_seconds": 2700,
+    "total_seconds": 21600
+  },
+  "expected_seconds": {
+    "L8": 960,
+    "L16": 1570
+  },
+  "decision": {
+    "primary": "Billboard dev Tetrads",
+    "effect": 0.5,
+    "worse": 0.5,
+    "last_effect": 0.25,
+    "transfer_guard": 1.0,
+    "triad_recall_guard": 3.0,
+    "seventh_guard": 1.0,
+    "no_chord_guard": 3.0,
+    "last_no_chord_guard": 3.0,
+    "false_no_chord_guard": 1.0,
+    "guard_false_alarm_percent": {
+      "dominant": 31,
+      "N": 18,
+      "sevenths_time": 15,
+      "N_last": 4
+    },
+    "overfitting_drop": 1.0,
+    "noise_check_updates": [
+      800,
+      4000
+    ],
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261119,
+      "interval": [
+        2.5,
+        97.5
+      ]
+    },
+    "billboard_dev_songs": 110,
+    "representative_seed": 20290110,
+    "if_not_adopted": {
+      "protocol": "f-len-v1",
+      "arm": "L8",
+      "seed": 20280110,
+      "selected_state_sha256": "fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094"
+    }
+  },
+  "results": {
+    "name": "f-len-v2-results.zip"
+  },
+  "early_stopping": {
+    "use": "recorded in every run, never applied; report only",
+    "patience_checks": 4,
+    "counter_starts": "after the first learning-rate cut",
+    "returns": "best checkpoint so far, from any phase",
+    "mean_loss_limit": 0.25,
+    "seed_loss_limit": 1.0,
+    "minimum_saving": 0.1
+  },
+  "implementer_readings": [
+    "Limits: +0.5, +0.25 and every guard limit pass when met exactly; L16 - L8 = -0.5 is LONGER IS WORSE. 'Mean loss above 0.25', 'one seed above 1.0' and 'less than 10%' are strict, so exact values do not trip them.",
+    "LONGER IS WORSE looks at the selected-checkpoint mean and comes before everything except INVALID. The other verdicts follow the note's order.",
+    "NOT ADOPTED: GUARD names each metric beyond its limit with its false-alarm rate. 'Do not call L16 harmful' is added when all of them are dominant 7, sevenths time, N selected or N last. The rates of the other guards are given as about 0%.",
+    "NO USEFUL GAIN: 'the song interval still reaches +0.5' means that the upper end of the 95% interval is at or above +0.5. Failed guards are listed there too, but do not change the verdict.",
+    "INVALID gives no verdict and no scores; F-LEN-v1's L8 stays. Verdicts that keep L8 name F-LEN-v1's L8 at seed 20280110 as the representative, not a new L8 run.",
+    "Stop rule: a check counts when its learning rate is below the first check's, so checks after update 4,000 (L8) or 8,000 (L16). Every new strict maximum resets the counter. A check before the cut can hold the best score but never counts.",
+    "If the rule never fires, or fires at the last check, the stop is the full length and 0% is saved.",
+    "Stop record: summary.json holds fired, stop_update, returned_update and the weights' hash. When the rule fires, stopped.pt is a copy of best.pt at that moment; stopped/ holds timelines only if the weights differ from the selected ones.",
+    "Replay: the scorer applies the same rule to history.json. Another stop, returned update or weight hash, or missing or unexpected timelines, voids only the early-stopping report. A saved file that no longer matches its own run's file list still makes the matrix INVALID, as in F-LEN-v1.",
+    "The stopped comparison is within one run: stopped against full-run selected. Its guards are the per-checkpoint metrics (GuitarSet, SWD, maj, min, dominant 7, sevenths time, N, false N). N last does not apply. The hidden cost, last - stopped, never decides.",
+    "'Less than 10% of updates saved on average' is the arm's saved updates over all six seeds, divided by the arm's planned updates.",
+    "Shared draws: the hash in history.json at update 8,000 must be equal in both arms. The runner checks this before the first update, the scorer again.",
+    "Restart: any seed without both finished arms is set aside whole, with its cause, and starts again from L8. Its seconds still count toward the 6 GPU-hours.",
+    "Scores at updates 800 and 4,000: the saved files hold only the selection score (GuitarSet/SWD dev mean), the training loss and the weight hash, as in F-LEN-v1.",
+    "Overfitting flag, most influential song, song bootstrap (seed 20261119), input checks and the song-cache report are F-LEN-v1's. The song cache is now compared with F-LEN-v1's.",
+    "The smoke uses 4 and 8 updates of 4 windows with 4 checks per arm on synthetic songs, and patience 1.",
+    "expected_seconds only serves the notebook's remaining-time estimate."
+  ]
+}

@@ -2,7 +2,7 @@
 
 python -m acr.experiments.f_aux.check --cache data/processed/f-aux-v1 --output <json>
 
-F-LEN-v1 has no clips and no --cache: only the song inputs and the NNLS tools are checked.
+The F-LEN studies have no clips and no --cache: only the song inputs and the NNLS tools are checked.
 """
 
 import argparse

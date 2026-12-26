@@ -1,0 +1,113 @@
+{
+  "protocol": "f-len-v2",
+  "base_commit": "e7bbb3f",
+  "status": "implemented; no training run and no development score of this study was computed",
+  "protocol_note_sha256": "9600459eb91082de4aba94787c9aed4bfe5fa9f0f0d4517936a90bb738cca974",
+  "tests": [
+    {
+      "command": "full suite, 45 modules in 4 parallel parts, one torch thread each",
+      "seconds": 547,
+      "ran_by_part": [
+        5,
+        91,
+        138,
+        327
+      ],
+      "ran": 561,
+      "failed": 0,
+      "skipped": 2,
+      "skip_reason": "tag exp/f-len-v2 does not exist yet",
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "command": "python -m unittest test_matrix_f_len_v2",
+      "where": "alone, 2 processes",
+      "ran": 8,
+      "failed": 0,
+      "seconds": 60
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_f_len*.py",
+      "where": "clean local clone of e7bbb3f plus this change; no runs/, data/ or protocol notes",
+      "ran": 52,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "smoke": {
+    "note": "synthetic data only, CPU; the input, smoke and export cells of the notebook were executed with Kaggle paths replaced; the real f-len-v1-results.zip and f-aux-v2-results.zip were attached and ignored",
+    "runs": 12,
+    "seconds": 215,
+    "scorer": "SMOKE_ONLY",
+    "stop_rule": "patience 1: fired in 11 of 12 runs; 2 of them returned another checkpoint than the full run, and its timelines were saved and scored",
+    "partial_export": "12 missing runs reported, no verdict",
+    "run_cell": "executed with a stand-in for the training process: stops at a failed run, restarts the whole seed with its cause, prints the remaining time"
+  },
+  "stop_rule": {
+    "v1_curves": "all 18 stops and returned updates of the note's table reproduced from reports/teachers/f-len-v1/verdict.json",
+    "record_on_and_off": "CPU, synthetic, L8 of two seeds: history.json (weight hash, draws and selection score at every check) and the rest of summary.json are equal with and without the record"
+  },
+  "regression": {
+    "v1_rescoring": "all 18 returned F-LEN-v1 runs scored again with this code; the output is byte-identical to reports/teachers/f-len-v1/verdict.json (sha256 012681d6e05be8d91e2c7364e4ef7f30bacd7d3882b084113238539d8387f12b)",
+    "v1_draws": {
+      "seed": 20280110,
+      "code": "f-len-v2 config and code",
+      "L8": "hash at update 8,000 equal to the returned F-LEN-v1 L8 run, and at 4,000 to its L4 run",
+      "L16": "hash at update 8,000 equal to the same L8 value"
+    },
+    "parallel_equals_serial": "synthetic matrix, 1 and 2 processes"
+  },
+  "song_check_local": {
+    "status": "pass",
+    "normalization_refit_drift": {
+      "mean": 1.394165539245317e-09,
+      "std_minus_one": 4.907994366476487e-08
+    },
+    "same_song_cache_as": {
+      "protocol": "f-len-v1",
+      "corpora": {
+        "guitarset": false,
+        "swd": false,
+        "billboard": false
+      },
+      "note": "report only, not a gate"
+    },
+    "note": "local Windows cache; it also differed from Kaggle's in F-LEN-v1's local check"
+  },
+  "sha256_lf": {
+    "configs/teachers/f-len-v2.json": "f99f6ab370098c66b134908e3949cc8b8a59ac6071e7eaad60443d35c8c2f3a2",
+    "notebooks/teachers/t05_f_len_16k.ipynb": "8dbf3c9493162c98d096af1974d0c0db6177eded7d6356a0346cf5a9851dce0d",
+    "tests/test_f_len_v2.py": "891fb57f2f723c4aeb76a924fda6a51453c71d34e39d6b0c5c31287bc2e5b87a",
+    "tests/test_matrix_f_len_v2.py": "2f06a13e85b974139995ae727577799dbac3f196b8108d782f0026f2beaee911",
+    "tests/test_notebook_setup.py": "a02ed26be598c1e13cd6d32d59bb8a1655103ec826b7f3c44a82b55ad6f49b43",
+    "src/acr/experiments/f_aux/__init__.py": "d08ec5504f54175f92cd63c3d5eb81dc66ea85cd3f23c13006821e807838ec43",
+    "src/acr/experiments/f_aux/cache.py": "d6800e0f3a2f1555eb808ced2e8fe337526709b5bed082a1fa357dd3ca182ede",
+    "src/acr/experiments/f_aux/check.py": "ab6bfdcd4b0521196d347c4d42bf8f3dcbc6c13b3e9787ba94d93c853678cd4d",
+    "src/acr/experiments/f_aux/confirm.py": "7aaca8fe05b21d05a96bea881dee05dcf786b38008f16586726bf2aca6079170",
+    "src/acr/experiments/f_aux/export.py": "ececbe3c78916b1f60eade1bbae6e60c8d9334b1c7ad57d69dab4b7506460e2c",
+    "src/acr/experiments/f_aux/length.py": "a23c87b3b56a0c55dda8e313cfc49a5445f2d63a8599b876c77b7fef7a12f863",
+    "src/acr/experiments/f_aux/length_v2.py": "2153dea84a777b4ae8b4ed88abeb2f44ff6287086d3b9e8bb216a439c23fc17a",
+    "src/acr/experiments/f_aux/protocol.py": "b288ac8089b020ff662e829dd1ccfb65058767411cf727bc8150aea7820fea43",
+    "src/acr/experiments/f_aux/run.py": "9de04118f1b15aa8557bf8b55ae73998de71fdb52368e4512b749ff81639c22f",
+    "src/acr/experiments/f_aux/score.py": "1fc403ed5d44b448304f0de77605d6cf55807cb4cc1c1a3b027c6ecdf160a809",
+    "src/acr/experiments/f_aux/toy.py": "8733998df1bf815e00991a938e7ccb22473c1dfcf23c185134b28b66e3d6163a"
+  },
+  "not_verified": [
+    "GPU runs, their time and memory",
+    "L16 run time and scores",
+    "equal weights with the stop record on and off on a GPU",
+    "whether Kaggle rebuilds the same song cache again",
+    "the scorer on real runs of this study, including real stopped timelines",
+    "size of the results ZIP with the extra stopped checkpoints",
+    "Kaggle session limits and GPU quota"
+  ]
+}

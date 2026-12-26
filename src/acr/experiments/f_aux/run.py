@@ -4,16 +4,19 @@
         --root runs/f-aux-v1/full --device cuda
 
 The config names the protocol, its seeds and its arms: C0, C1, M and P in F-AUX-v1; P, S and C0 in
-F-AUX-v2; C0, L4 and L8 in F-LEN-v1, whose arms differ only in length and need no --cache. Arms
-share initial weights and song windows within a seed. A finished run is kept; a stopped run restarts
-from zero and only with --restart-cause, in F-LEN-v1 together with its whole seed. Selection scores
-are saved, never printed. The verdict needs every run: `score.py`, `confirm.py` or `length.py`.
+F-AUX-v2; C0, L4 and L8 in F-LEN-v1; L8 and L16 in F-LEN-v2. The arms of the F-LEN studies differ
+only in length and need no --cache. Arms share initial weights and song windows within a seed. A
+finished run is kept; a stopped run restarts from zero and only with --restart-cause, in the F-LEN
+studies together with its whole seed. Selection scores are saved, never printed. F-LEN-v2 also
+records where an early-stopping rule would have stopped; training itself always runs to the end.
+The verdict needs every run; `score.SCORERS` names each study's scorer.
 """
 
 import argparse
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -51,14 +54,19 @@ def settings_for(plan, smoke, arm=None):
     training = plan["training"]
     if plan.get("pairing") == "prefix":
         length = plan["arms"][arm]
-        if smoke:  # 4, 8 and 16 small updates, 4 checks each
-            ratio = length["updates"] // plan["arms"]["C0"]["updates"]
-            return dict(updates=4 * ratio, check_every=ratio, global_batch=4, microbatch=4)
+        patience = {}
+        if "early_stopping" in plan:
+            patience = dict(stop_patience=1 if smoke else plan["early_stopping"]["patience_checks"])
+        if smoke:  # the shortest arm: 4 small updates; 4 checks in every arm
+            ratio = length["updates"] // min(a["updates"] for a in plan["arms"].values())
+            settings = dict(updates=4 * ratio, check_every=ratio, global_batch=4, microbatch=4)
+            return dict(settings, **patience)
         return dict(
             updates=length["updates"],
             check_every=length["check_every"],
             global_batch=training["global_batch"],
             microbatch=training["microbatch"],
+            **patience,
         )
     extra = plan["extra"]
     return dict(
@@ -296,6 +304,36 @@ def selection_score(model, data, sources):
     return sum(values) / len(values)
 
 
+def early_stop(history, patience):
+    """Where the rule stops and what it returns: dict(fired, stop_update, returned_update).
+
+    It stops at the `patience`-th check in a row without a new strict maximum of the selection
+    score, counted after the first learning-rate cut, and returns the best checkpoint so far, from
+    any phase. Without a stop the run has its full length.
+    """
+    best, returned, failed = None, None, 0
+    for row in history:
+        if best is None or row["selection"] > best:
+            best, returned, failed = row["selection"], row["update"], 0
+        elif row["learning_rate"] < history[0]["learning_rate"]:
+            failed += 1
+            if failed == patience:
+                return dict(fired=True, stop_update=row["update"], returned_update=returned)
+    return dict(fired=False, stop_update=history[-1]["update"], returned_update=returned)
+
+
+def stop_record(stop, selected_state, model, data, output, device):
+    """The stop and its checkpoint's weights; timelines only if they are not the selected ones."""
+    state = selected_state
+    if stop["fired"]:
+        saved = torch.load(output / "stopped.pt", map_location=device, weights_only=True)
+        model.load_state_dict(saved["state_dict"], strict=True)
+        state = btc.state_hash(model)
+        if state != selected_state:
+            recognize(model, data, output / "stopped", device)
+    return dict(stop, returned_state_sha256=state)
+
+
 def recognize(model, data, output, device):
     """Timelines (LAB) and per-song seconds of all development songs."""
     with loop.observation(model, device):
@@ -348,9 +386,11 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
         elapsed = time.monotonic() - started
         record["elapsed_seconds"] = elapsed
         if elapsed > caps["run_seconds"]:
-            raise TimeoutError("45-minute run cap reached; preserve and report")
+            minutes = caps["run_seconds"] / 60
+            raise TimeoutError(f"{minutes:g}-minute run cap reached; preserve and report")
         if before + elapsed > caps["total_seconds"]:
-            raise TimeoutError("5 GPU-hour total cap reached; preserve and report")
+            hours = caps["total_seconds"] / 3600
+            raise TimeoutError(f"{hours:g} GPU-hour total cap reached; preserve and report")
         return elapsed, elapsed / done * (total - done)
 
     def report(phase, step, loss, done):
@@ -399,6 +439,7 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
             model.load_state_dict(state, strict=True)
 
         best, best_update, losses, extra_losses = None, 0, [], []
+        patience, stop = settings.get("stop_patience"), None
         model.train()
         for step in range(1, settings["updates"] + 1):
             rate = loop.learning_rate(training["learning_rate"], step, settings["updates"])
@@ -446,6 +487,10 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
                 )
             )
             write_json(output / "history.json", history)
+            if patience and not (stop and stop["fired"]):
+                stop = early_stop(history, patience)
+                if stop["fired"]:  # recorded only: training goes on
+                    shutil.copyfile(output / "best.pt", output / "stopped.pt")
             report("training", step, history[-1]["loss"], pretraining + step)
             losses, extra_losses = [], []
         drawn = dict(
@@ -465,19 +510,20 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
             if selection_score(model, data, training["selection_sources"]) != best:
                 raise ValueError("Selected checkpoint did not reproduce its selection score")
         recognize(model, data, output / "selected", device)
-        write_json(
-            output / "summary.json",
-            dict(
-                selected_update=best_update,
-                selection=best,
-                selected_state_sha256=btc.state_hash(model),
-                last_state_sha256=terminal,
-                exposure=dict(
-                    songs=song_stream.exposure(),
-                    extra=extra_stream.exposure() if extra_stream else None,
-                ),
+        summary = dict(
+            selected_update=best_update,
+            selection=best,
+            selected_state_sha256=btc.state_hash(model),
+            last_state_sha256=terminal,
+            exposure=dict(
+                songs=song_stream.exposure(),
+                extra=extra_stream.exposure() if extra_stream else None,
             ),
         )
+        if stop:
+            selected = summary["selected_state_sha256"]
+            summary["early_stopping"] = stop_record(stop, selected, model, data, output, device)
+        write_json(output / "summary.json", summary)
         guard(total)
         record["peak_cuda_bytes"] = torch.cuda.max_memory_allocated() if device == "cuda" else None
         btc.finish(output, record)

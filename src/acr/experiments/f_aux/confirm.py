@@ -33,6 +33,16 @@ from acr.vocabulary import QUALITIES
 
 CONTROLS = ("S", "C0")
 CONTRASTS = (("P", "S"), ("P", "C0"), ("S", "C0"))
+# Guard: (metric, sign of a loss, limit)
+GUARDS = dict(
+    G1=[("guitarset", -1, "transfer_guard")],
+    G2=[("swd", -1, "transfer_guard")],
+    G3=[("maj", -1, "triad_recall_guard"), ("min", -1, "triad_recall_guard")],
+    G4=[("dominant", -1, "seventh_guard"), ("sevenths_time", -1, "seventh_guard")],
+    G5a=[("N", -1, "no_chord_guard")],
+    G5b=[("N_last", -1, "last_no_chord_guard")],
+    G5c=[("false_N", 1, "false_no_chord_guard")],
+)
 SECONDS = ("reference_N", "correct_N", "reference_chord", "false_N", "predicted_N", "total")
 
 
@@ -79,14 +89,14 @@ def no_chord_scores(folder, references):
     )
 
 
-def confirm_scores(folder):
+def confirm_scores(folder, kinds=("selected", "last")):
     """Stage 1's metrics and the N metrics of one run."""
     references = read_json(folder / "references.json")
     return dict(
-        scores=run_scores(folder),
+        scores=run_scores(folder, kinds),
         no_chord={
             kind: {c: no_chord_scores(folder / kind / c, references[c]) for c in CORPORA}
-            for kind in ("selected", "last")
+            for kind in kinds
         },
     )
 
@@ -115,30 +125,17 @@ def paired_contrast(rows):
     return contrast
 
 
-def guard_table(contrast, arm, controls, rule):
-    """G1 to G4 of `arm` against C0, and the no-chord guards G5a to G5c against each control."""
-    # name: (metric, control, sign of a loss, limit)
-    transfer, triad, seventh = (
-        rule[k] for k in ("transfer_guard", "triad_recall_guard", "seventh_guard")
-    )
-    limits = dict(
-        G1=[("guitarset", "C0", -1, transfer)],
-        G2=[("swd", "C0", -1, transfer)],
-        G3=[("maj", "C0", -1, triad), ("min", "C0", -1, triad)],
-        G4=[("dominant", "C0", -1, seventh), ("sevenths_time", "C0", -1, seventh)],
-        G5a=[("N", c, -1, rule["no_chord_guard"]) for c in controls],
-        G5b=[("N_last", c, -1, rule["last_no_chord_guard"]) for c in controls],
-        G5c=[("false_N", c, 1, rule["false_no_chord_guard"]) for c in controls],
-    )
+def guard_table(contrast, arm, controls, rule, base="C0", names=tuple(GUARDS)):
+    """G1 to G4 of `arm` against `base`, and the no-chord guards G5a to G5c against each control."""
     guards = {}
-    for name, parts in limits.items():
-        changes = {f"{key} {arm}-{c}": contrast(arm, c, key) for key, c, _, _ in parts}
-        guards[name] = dict(
-            holds=all(
-                sign * changes[f"{key} {arm}-{c}"]["mean"] <= limit for key, c, sign, limit in parts
-            ),
-            change=changes,
-        )
+    for name in names:
+        changes, holds = {}, True
+        for key, sign, limit in GUARDS[name]:
+            for control in controls if name.startswith("G5") else (base,):
+                change = contrast(arm, control, key)
+                changes[f"{key} {arm}-{control}"] = change
+                holds = holds and sign * change["mean"] <= rule[limit]
+        guards[name] = dict(holds=holds, change=changes)
     return guards
 
 

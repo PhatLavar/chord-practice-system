@@ -27,6 +27,7 @@ STUDY_SOURCES = {
         "notebooks/teachers/t03_f_aux_confirm.ipynb",
     ),
     "f-len-v1": ("configs/teachers/f-len-v1.json", "notebooks/teachers/t04_f_len.ipynb"),
+    "f-len-v2": ("configs/teachers/f-len-v2.json", "notebooks/teachers/t05_f_len_16k.ipynb"),
 }
 FORBIDDEN = (".wav", ".mp3", ".flac")
 

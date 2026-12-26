@@ -1,4 +1,4 @@
-"""Locked numbers of F-AUX-v1, F-AUX-v2 and F-LEN-v1, pins and protected-data rules."""
+"""Locked numbers of F-AUX-v1, F-AUX-v2, F-LEN-v1 and F-LEN-v2, pins and protected-data rules."""
 
 import csv
 from pathlib import Path
@@ -138,10 +138,64 @@ LOCKED_SECTIONS_LEN = dict(
         representative_seed=20280110,
     ),
 )
+
+# F-LEN-v2 doubles F-LEN-v1's base length once more, against a fresh control. Every run trains to
+# its full length; the early-stopping rule is only recorded.
+PLAN_LEN_V2 = Path("configs/teachers/f-len-v2.json")
+ARMS_LEN_V2 = ("L8", "L16")
+LOCKED_LEN_V2 = dict(
+    LOCKED_LEN,
+    protocol="f-len-v2",
+    stage="16,000 against 8,000 updates",
+    seeds=[20290110, 20290120, 20290130, 20290140, 20290150, 20290160],
+    order=list(ARMS_LEN_V2),
+    caps=dict(run_seconds=2700, total_seconds=21600),
+)
+LOCKED_SECTIONS_LEN_V2 = dict(
+    LOCKED_SECTIONS_LEN,
+    arms=dict(
+        L8=dict(updates=8000, check_every=400),
+        L16=dict(updates=16000, check_every=800),
+    ),
+    decision=dict(
+        effect=0.5,
+        worse=0.5,
+        last_effect=0.25,
+        transfer_guard=1.0,
+        triad_recall_guard=3.0,
+        seventh_guard=1.0,
+        no_chord_guard=3.0,
+        last_no_chord_guard=3.0,
+        false_no_chord_guard=1.0,
+        overfitting_drop=1.0,
+        noise_check_updates=[800, 4000],
+        guard_false_alarm_percent=dict(dominant=31, N=18, sevenths_time=15, N_last=4),
+        bootstrap=dict(resamples=10000, seed=20261119, interval=[2.5, 97.5]),
+        billboard_dev_songs=110,
+        representative_seed=20290110,
+        if_not_adopted=dict(
+            protocol="f-len-v1",
+            arm="L8",
+            seed=20280110,
+            selected_state_sha256=(
+                "fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094"
+            ),
+        ),
+    ),
+    early_stopping=dict(
+        patience_checks=4,
+        counter_starts="after the first learning-rate cut",
+        returns="best checkpoint so far, from any phase",
+        mean_loss_limit=0.25,
+        seed_loss_limit=1.0,
+        minimum_saving=0.1,
+    ),
+)
 SPECS = {
     "f-aux-v1": (LOCKED, LOCKED_SECTIONS, ARMS),
     "f-aux-v2": (LOCKED_V2, LOCKED_SECTIONS_V2, ARMS_V2),
     "f-len-v1": (LOCKED_LEN, LOCKED_SECTIONS_LEN, ARMS_LEN),
+    "f-len-v2": (LOCKED_LEN_V2, LOCKED_SECTIONS_LEN_V2, ARMS_LEN_V2),
 }
 
 

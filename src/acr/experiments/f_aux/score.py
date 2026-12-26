@@ -1,7 +1,7 @@
 """F-AUX-v1 section 7: metrics from the saved timelines and the mechanical verdict.
 
-F-AUX-v2 and F-LEN-v1 reuse the validity checks and metrics below; their decisions live in
-`confirm.py` and `length.py`.
+The later studies reuse the validity checks and metrics below; their decisions live in
+`confirm.py`, `length.py` and `length_v2.py`.
 
     python -m acr.experiments.f_aux.score --root runs/f-aux-v1/full --output <fresh json>
 
@@ -37,6 +37,7 @@ SCORERS = {
     "f-aux-v1": "acr.experiments.f_aux.score",
     "f-aux-v2": "acr.experiments.f_aux.confirm",
     "f-len-v1": "acr.experiments.f_aux.length",
+    "f-len-v2": "acr.experiments.f_aux.length_v2",
 }
 SHARED = ("protocol", "plan_sha256_lf", "smoke", "effective", "inputs", "source_sha256_lf")
 SHARED += ("torch", "numpy", "mir_eval", "python", "revision", "device")
@@ -84,11 +85,11 @@ def corpus_scores(folder, references):
     )
 
 
-def run_scores(folder):
+def run_scores(folder, kinds=("selected", "last")):
     references = read_json(folder / "references.json")
     return {
         kind: {c: corpus_scores(folder / kind / c, references[c]) for c in CORPORA}
-        for kind in ("selected", "last")
+        for kind in kinds
     }
 
 
