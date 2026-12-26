@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is locked and pending Kaggle (26 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -193,8 +193,14 @@ N labels in the training data, counted from the caches: 0.98 h of 19.3 h in Bill
 
 ## Training length F-LEN-v1 — 26 December 2026
 
-**Locked, implemented and locally checked; not trained, no result.** [F-LEN-v1](../teachers/F_LEN_V1.md) trains F on the existing songs for 2,000, 4,000 and 8,000 updates, on 6 new seeds. Its verdict names the base recipe for later AAM comparisons, so that undertraining is not mistaken for a data effect. It uses no auxiliary data and opens nothing protected.
+**Run on Kaggle and verified.** [F-LEN-v1](../teachers/F_LEN_V1.md) trains F on the existing songs for 2,000, 4,000 and 8,000 updates, on 6 new seeds. Its verdict names the base recipe for later AAM comparisons, so that undertraining is not mistaken for a data effect. It uses no auxiliary data and opens nothing protected.
 
 An AAM comparison still needs its own protocol, with a fresh control at the chosen length. The AAM download stays unauthorized.
 
-**Next action:** PhatLavar runs [t04](../../notebooks/teachers/t04_f_len.ipynb) on Kaggle with nothing attached ([steps](../teachers/F_LEN_V1.md#9-steps-for-phatlavar)).
+**Results (Billboard dev Tetrads, 6 seeds):** C0 (2,000 updates) 49.62, L4 (4,000) 51.87, L8 (8,000) 53.48. **Verdict: LONGER HELPS, STILL IMPROVING.**
+
+- The base recipe for later data comparisons is **L8**, stated as "not shown to have converged".
+- The F-AUX-v1 and F-AUX-v2 comparisons were made with the 2,000-update recipe. Their results are not shown to hold for L8; their verdicts stay as recorded.
+- The frozen F + HMM teacher does not change. [Results and limits](../teachers/F_LEN_V1.md#12-results-26-december-2026).
+
+**Next step (open):** PhatLavar decides whether to draft a new protocol that tests a run beyond 8,000 updates before any AAM comparison. The main session proposed this; it is not approved. No training or download is authorized, AAM included.

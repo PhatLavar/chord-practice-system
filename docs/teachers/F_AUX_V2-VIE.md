@@ -240,6 +240,6 @@ Tính bằng phần trăm, trung bình 6 seed, ở checkpoint được chọn (t
 
 ### Bước tiếp theo
 
-**Đã quyết định ngày 26/12/2026:** việc train lâu hơn chỉ bằng bài hát, đúng bước mà bảng đã khóa nêu cho kết luận SCHEDULE, được làm trong [F-LEN-v1](F_LEN_V1-VIE.md), đã LOCKED by PhatLavar và đang chờ chạy Kaggle.
+**Đã làm tiếp ngày 26/12/2026:** việc train lâu hơn chỉ bằng bài hát, đúng bước mà bảng đã khóa nêu cho kết luận SCHEDULE, được làm trong [F-LEN-v1](F_LEN_V1-VIE.md#12-kết-quả-26122026), LOCKED by PhatLavar, đã chạy và đã kiểm chứng. Cách train làm gốc từ đó là L8 (8.000 lượt). Chưa có gì cho thấy kết quả F-AUX-v2 cũng đúng với cách train này; kết luận của F-AUX-v2 vẫn giữ như đã ghi.
 
 Theo luật đã khóa, thí nghiệm F-AUX-v2 không được thêm seed, đổi số lượt học đoạn ngắn, đổi tỷ lệ hay đổi mức điểm. Việc tải AAM vẫn chưa được phép.

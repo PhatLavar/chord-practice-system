@@ -2,12 +2,13 @@
 
 [English](F_LEN_V1.md)
 
-**Trạng thái (26/12/2026): đã khóa, đã viết code, đã kiểm tra trên máy, chờ chạy Kaggle. Chưa train gì và chưa có kết quả.** Protocol LOCKED by PhatLavar ngày 26/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_LEN_V1.md#appendix-a-locked-protocol-v1). Thí nghiệm được thiết kế sau khi đã biết kết quả F-AUX.
+**Trạng thái (26/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: LONGER HELPS, STILL IMPROVING, tức học lâu hơn có ích và vẫn còn tăng. Cách train làm gốc khi thử dữ liệu mới sau này là L8 (8.000 lượt), kèm ghi chú "chưa chứng minh được là đã học hết mức". Teacher F + HMM hiện tại không thay đổi.** Xem [kết quả](#12-kết-quả-26122026). Protocol LOCKED by PhatLavar ngày 26/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_LEN_V1.md#appendix-a-locked-protocol-v1). Thí nghiệm được thiết kế sau khi đã biết kết quả F-AUX.
 
 | Mục | Đường dẫn |
 |---|---|
 | Config | [f-len-v1.json](../../configs/teachers/f-len-v1.json) |
 | Notebook | [t04_f_len.ipynb](../../notebooks/teachers/t04_f_len.ipynb), ghim ở tag `exp/f-len-v1` (`ce12cf3`) |
+| Kết luận | [verdict.json](../../reports/teachers/f-len-v1/verdict.json); từ Kaggle: [song-check.json](../../reports/teachers/f-len-v1/returned/song-check.json) |
 | Receipt | [setup-verification.json](../../reports/teachers/f-len-v1/setup-verification.json) |
 
 ## 1. Câu hỏi
@@ -126,6 +127,8 @@ Model được dùng sẽ là seed 20280110 của độ dài được chọn. Đ
 
 ## 9. Việc PhatLavar cần làm
 
+**Đã làm xong ngày 26/12/2026; không chạy lại t04.** Phần dưới giữ lại để tra cứu.
+
 1. Import [t04_f_len.ipynb](../../notebooks/teachers/t04_f_len.ipynb) vào Kaggle.
 2. Bật Internet và chọn một GPU T4. **Không gắn gì** và không tải lên gì. Nếu có gắn Dataset hay kết quả F-AUX cũ thì notebook sẽ bỏ qua.
 3. Chạy mọi cell từ trên xuống. Notebook chỉ in tiến độ, không in điểm.
@@ -158,7 +161,7 @@ Người viết code báo là không làm khác bản khóa. Những chỗ bản
 - **Điểm ở lượt 800:** bản khóa muốn xem điểm của ba nhánh ở lượt này, lúc chúng còn gần như giống nhau. Tại đó chỉ có điểm GuitarSet và SWD được lưu, không có điểm Billboard.
 - Lần này không có đoạn ngắn, nên bước so khớp 20 đoạn được thay bằng việc tính lại mức chuẩn hóa của F trên các bài train và so với số đã lưu. Dữ liệu bài hát có giống hệt lần F-AUX-v2 không thì chỉ báo cáo, không dùng để chặn.
 
-## 11. Đã kiểm tra những gì
+## 11. Đã kiểm tra những gì trước khi chạy
 
 - **Người viết code, trước khi commit:** toàn bộ 527 test, 0 lỗi, 2 bỏ qua vì lúc đó chưa có tag; kiểm tra cấu trúc repo đạt.
 - **So với lần trước:** với seed 20270110, C0 trong code mới chọn đúng các bài mà F-AUX-v2 đã ghi lại; L4 và L8 cũng trùng đến lượt 2.000.
@@ -172,9 +175,151 @@ Người viết code báo là không làm khác bản khóa. Những chỗ bản
 
 ### CHƯA kiểm chứng
 
+Danh sách này có từ trước khi chạy. Danh sách hiện tại nằm ở [mục 12](#chưa-kiểm-chứng-sau-khi-chạy).
+
 - Các lần chạy GPU, thời gian và bộ nhớ; thời gian chạy, độ dao động và điểm của L4 và L8.
 - Kaggle có dựng lại đúng dữ liệu bài hát như trước không.
 - Trên GPU, các nhánh cùng seed có còn gần giống nhau trong phần học chung không.
 - Bước chấm điểm trên các lần chạy thật của thí nghiệm này.
 - Giới hạn mỗi phiên Kaggle, số giờ GPU còn lại, và kết quả dở dang có còn giữ được khi phiên bị dừng không.
 - Việc tìm các lần train dài trước đây có đủ không: một số dòng dài trong `BASELINE_AND_CORPUS_PLAN.md` bị cắt khi tìm.
+
+## 12. Kết quả (26/12/2026)
+
+**Kết luận: LONGER HELPS, STILL IMPROVING (học lâu hơn có ích và vẫn còn tăng). Cách train làm gốc khi thử dữ liệu mới sau này là L8 (8.000 lượt), kèm ghi chú "chưa chứng minh được là đã học hết mức". Teacher F + HMM hiện tại không thay đổi.** Result-verifier đã xác nhận kết luận này.
+
+Cả 18 lần chạy đều xong trên Kaggle, không lần nào bị dừng: lần lâu nhất 965 giây, tổng 12.642 giây. Bước kiểm tra dữ liệu bài hát đạt, và dữ liệu đã xử lý trùng mã với lần F-AUX-v2 ở cả ba bộ bài hát. File kết quả: `runs/imports/f-len-v1-results.zip`, 597.951.949 byte, sha256 `fbe1b25649fcc84d6e7a4b593cb5481880f43ff1f34b7ffdd0d80cf842818c3b`. Commit chứa kết luận: `d4a6882`.
+
+### Điểm số
+
+Tính bằng phần trăm, trung bình 6 seed, ở checkpoint được chọn (trừ khi ghi khác):
+
+| Thước đo | C0 (2.000 lượt) | L4 (4.000 lượt) | L8 (8.000 lượt) |
+|---|---|---|---|
+| **Đúng trọn hợp âm, Billboard dev** | 49,62 | 51,87 | 53,48 |
+| Đúng trọn hợp âm, Billboard dev, checkpoint cuối | 49,85 | 52,04 | 53,83 |
+| Đúng trọn hợp âm, GuitarSet | 24,96 | 25,79 | 26,52 |
+| Đúng trọn hợp âm, SWD | 49,95 | 54,80 | 58,41 |
+| Nhận ra `maj` (Billboard) | 77,30 | 77,67 | 77,05 |
+| Nhận ra `min` (Billboard) | 50,62 | 55,92 | 57,56 |
+| Nhận ra hợp âm 7 (Billboard) | 4,78 | 15,26 | 26,75 |
+| Đúng trên các đoạn 7/maj7/min7 | 2,42 | 8,58 | 17,01 |
+| Nhận ra chỗ không có hợp âm, N | 50,08 | 52,66 | 53,59 |
+| Nhận ra N, checkpoint cuối | 50,72 | 55,24 | 57,94 |
+| Có hợp âm mà F nói "không có" (càng thấp càng tốt) | 0,83 | 0,83 | 0,93 |
+
+### Chênh lệch ở từng seed
+
+Điểm đúng trọn hợp âm trên Billboard dev:
+
+| Seed | L4 hơn C0 | L8 hơn L4 | L8 hơn C0 |
+|---|---|---|---|
+| 20280110 | +2,148 | +2,668 | +4,815 |
+| 20280120 | +1,661 | +1,189 | +2,850 |
+| 20280130 | +2,022 | +1,663 | +3,685 |
+| 20280140 | +2,920 | +0,732 | +3,652 |
+| 20280150 | +2,203 | +1,469 | +3,672 |
+| 20280160 | +2,591 | +1,945 | +4,535 |
+| **Trung bình** | **+2,257** | **+1,611** | **+3,868** |
+
+### Từng điều kiện
+
+| Điều kiện | Kết quả | |
+|---|---|---|
+| E1, L4 hơn C0 ít nhất 1,0, cả 6 seed đều hơn | +2,257, cả 6 seed đều hơn | đạt |
+| E2, khoảng 95% của L4 trừ C0 nằm trên 0 | [1,660; 2,908] | đạt |
+| E3, ở checkpoint cuối, L4 hơn C0 ít nhất 0,5 | +2,187 | đạt |
+| **Bước 1** | mọi kiểm tra và mọi điều kiện an toàn của L4 | **đạt** |
+| **Bước 2**, L8 hơn L4 ít nhất 0,5 | +1,611 | **đạt mức**, mọi điều kiện an toàn của L8 đều đạt |
+
+| Điều kiện an toàn, so với C0 | Giới hạn | L4 | L8 | |
+|---|---|---|---|---|
+| điểm trên GuitarSet | −1,0 | +0,83 | +1,56 | đạt |
+| điểm trên SWD | −1,0 | +4,85 | +8,46 | đạt |
+| nhận ra `maj` | −3,0 | +0,37 | −0,25 | đạt |
+| nhận ra `min` | −3,0 | +5,30 | +6,93 | đạt |
+| nhận ra hợp âm 7 | −1,0 | +10,48 | +21,98 | đạt |
+| điểm trên các đoạn 7/maj7/min7 | −1,0 | +6,16 | +14,59 | đạt |
+| nhận ra N, checkpoint được chọn | −3,0 | +2,58 | +3,51 | đạt |
+| nhận ra N, checkpoint cuối | −3,0 | +4,52 | +7,23 | đạt |
+| nói "không có hợp âm" nhầm (giới hạn trên) | +1,0 | +0,003 | +0,098 | đạt |
+
+### Kết luận chắc đến đâu
+
+- Bỏ đi bất kỳ một seed nào thì kết luận vẫn giữ nguyên.
+- Theo số đếm của verifier, phải bỏ 23 bài có lợi nhất thì mức L4 hơn C0 mới xuống dưới 1,0, và 15 bài thì mức L8 hơn L4 mới xuống dưới 0,5. Bỏ riêng bài ảnh hưởng nhiều nhất (0533) thì hai mức này vẫn là +2,125 và +1,450.
+- Không nhánh nào bị cảnh báo học vẹt.
+- Ở lượt 800, ba nhánh cùng seed chỉ lệch nhau nhiều nhất 0,04 điểm trên GuitarSet và SWD, dù trọng số không giống hệt nhau.
+
+### F nhận ra từng loại hợp âm đến đâu
+
+Billboard dev, phần trăm, trung bình 6 seed. Cột "Số giây" là tổng thời gian loại hợp âm đó thật sự xuất hiện trong 110 bài:
+
+| Loại hợp âm | Số giây | C0 | L4 | L8 |
+|---|---|---|---|---|
+| `maj` | 11.929,9 | 77,30 | 77,67 | 77,05 |
+| `min` | 3.191,2 | 50,62 | 55,92 | 57,56 |
+| `7` | 2.084,6 | 4,78 | 15,26 | 26,75 |
+| `min7` | 1.724,1 | 0,17 | 2,62 | 9,34 |
+| `maj7` | 425,2 | 0,00 | 0,04 | 0,38 |
+| `hdim7` | 13,5 | 0,23 | 1,37 | 8,43 |
+
+- `min7` tăng lên 9,34. `maj7` vẫn chỉ 0,38. Tám loại còn lại (dim, aug, sus2, sus4, maj6, min6, minmaj7, dim7) bằng 0 ở mọi lần chạy.
+- `hdim7` đạt 8,43%, nhưng loại này chỉ xuất hiện 13,5 giây trong toàn bộ 110 bài, nên không rút ra được điều gì.
+
+### Điểm yếu: khả năng nhận ra N dao động giữa các seed
+
+Chênh lệch so với C0, tính bằng điểm:
+
+| Seed | L4, được chọn | L4, cuối | L8, được chọn | L8, cuối |
+|---|---|---|---|---|
+| 20280110 | −5,74 | −0,34 | +6,38 | +3,69 |
+| 20280120 | +2,70 | +6,32 | +7,75 | +10,95 |
+| 20280130 | +2,89 | +7,69 | +0,40 | +4,45 |
+| 20280140 | +7,12 | +5,98 | +2,07 | +4,97 |
+| 20280150 | +5,42 | +0,38 | −4,39 | +8,61 |
+| 20280160 | +3,11 | +7,09 | +8,83 | +10,68 |
+| **Trung bình** | **+2,58** | **+4,52** | **+3,51** | **+7,23** |
+
+Có hai seed kém C0 quá 3 điểm ở checkpoint được chọn: L4 với seed 20280110 và L8 với seed 20280150. Ở checkpoint cuối thì cả hai đều không kém quá mức đó. Điều kiện an toàn tính theo trung bình nên vẫn đạt.
+
+### L8 học lên như thế nào
+
+Điểm trung bình trên GuitarSet và SWD dev, 6 seed:
+
+| Lượt | 2.000 | 3.200 | 4.000 | 4.400 | 4.800 | 5.200 | 6.000 | 6.800 | 7.600 | 8.000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Tốc độ học | 1e-4 | 1e-4 | 1e-4 | 5e-5 | 5e-5 | 5e-5 | 5e-5 | 2,5e-5 | 2,5e-5 | 2,5e-5 |
+| Điểm | 38,0 | 39,9 | 40,2 | 41,2 | **42,1** | 41,6 | 41,6 | 41,8 | 42,0 | 41,8 |
+
+Điểm tăng đến lượt 4.800, tức không lâu sau lần giảm tốc độ học đầu tiên, rồi gần như đứng yên trong phần còn lại, khi tốc độ học đã giảm. Điều này không chứng minh F đã học hết mức, cũng không chứng minh học thêm sẽ có ích.
+
+### Giới hạn
+
+- 110 bài này đã được dùng nhiều lần. Kết quả không nói gì về bài hát mới.
+- Không tách được phần nhờ số lượt và phần nhờ các mốc tốc độ học giãn ra.
+- Không nói gì về độ dài trên 8.000 lượt hay ở khoảng giữa các mức đã thử.
+- **Các thí nghiệm trước:** [F-AUX-v1](F_AUX_V1-VIE.md) và [F-AUX-v2](F_AUX_V2-VIE.md) so sánh dựa trên cách train 2.000 lượt (P và S có thêm 500 lượt học trước). Chưa có gì cho thấy kết quả của chúng cũng đúng với cách train L8. Kết luận của hai thí nghiệm đó vẫn giữ như đã ghi.
+
+### Còn cần gì trước khi một F mới thay teacher hiện tại
+
+Theo mục 6 của bản khóa, tất cả đều chưa làm:
+
+1. Kiểm tra trên các bài chưa từng dùng, hoặc PhatLavar quyết định rõ là bỏ qua bước này.
+2. Chỉnh lại HMM cho model mới rồi so với F + HMM.
+3. PhatLavar quyết định.
+
+Model đại diện là L8 với seed 20280110, checkpoint được chọn ở lượt cuối (8.000), mã sha256 của trọng số `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`.
+
+### CHƯA kiểm chứng sau khi chạy
+
+- Train lại trên GPU để xem có ra cùng kết quả không.
+- Trọng số khởi đầu.
+- Dữ liệu bài hát được dựng trên Kaggle: mã trùng với lần F-AUX-v2, nhưng verifier không tự dựng lại.
+- Không có `result-verification.json`; kết quả kiểm tra nằm trong ghi chú bàn giao của verifier. Verifier đã kiểm tra file ZIP, việc ghép cặp, thứ tự bài hát, 20 lần kiểm tra, tốc độ học và việc chọn checkpoint; chấm lại từ nhãn gốc và ra đúng số trong `verdict.json`; chạy lại 18 checkpoint đã chọn trên CPU (lệch 3 trên 5.294.664 thời điểm).
+
+### Bước tiếp theo
+
+**Còn mở:** PhatLavar quyết định có soạn một protocol mới để thử học quá 8.000 lượt, trước khi so sánh với AAM, hay không. Phiên chính đề xuất, chưa được duyệt.
+
+Theo luật đã khóa, thí nghiệm này không được thêm seed, thêm độ dài, đổi tốc độ học hay đổi mức điểm. Chưa cho phép train hay tải gì, kể cả AAM, và không mở dữ liệu đang giữ kín.

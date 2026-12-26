@@ -243,7 +243,7 @@ Billboard dev Tetrads, points:
 
 ### Next step
 
-**Decided on 26 December 2026:** the longer schedule on songs only, which is what the locked table names for SCHEDULE, is studied in [F-LEN-v1](F_LEN_V1.md), LOCKED by PhatLavar and pending Kaggle.
+**Followed up on 26 December 2026:** the longer schedule on songs only, which is what the locked table names for SCHEDULE, was studied in [F-LEN-v1](F_LEN_V1.md#12-results-26-december-2026), LOCKED by PhatLavar, run and verified. Its base recipe is L8 (8,000 updates). The results of F-AUX-v2 are not shown to hold for that recipe; its verdict stays as recorded.
 
 By the locked rules, this study (F-AUX-v2) gets no extra seeds, other pretraining lengths, other clip ratios or changed margins. The AAM download stays unauthorized.
 
