@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026). Its follow-up [F-LEN-v2](../teachers/F_LEN_V2.md), 16,000 against 8,000 updates, is locked and pending Kaggle.** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -203,4 +203,15 @@ An AAM comparison still needs its own protocol, with a fresh control at the chos
 - The F-AUX-v1 and F-AUX-v2 comparisons were made with the 2,000-update recipe. Their results are not shown to hold for L8; their verdicts stay as recorded.
 - The frozen F + HMM teacher does not change. [Results and limits](../teachers/F_LEN_V1.md#12-results-26-december-2026).
 
-**Next step (open):** PhatLavar decides whether to draft a new protocol that tests a run beyond 8,000 updates before any AAM comparison. The main session proposed this; it is not approved. No training or download is authorized, AAM included.
+**Decided on 26 December 2026:** the run beyond 8,000 updates is F-LEN-v2, below.
+
+## Training length F-LEN-v2 — 26 December 2026
+
+**Locked, implemented and locally checked; not trained, no result.** [F-LEN-v2](../teachers/F_LEN_V2.md) compares 16,000 with 8,000 updates on the existing songs, on 6 new seeds. It also records, without applying it, where an early-stopping rule would have stopped. L8 stays the base recipe until a verdict says otherwise. The study uses no auxiliary data and opens nothing protected.
+
+**Order of work:**
+
+1. F-LEN-v2. **Next action:** PhatLavar runs [t05](../../notebooks/teachers/t05_f_len_16k.ipynb) with nothing attached ([steps](../teachers/F_LEN_V2.md#10-steps-for-phatlavar)).
+2. The AAM protocol, at the base length that F-LEN-v2 names, with a fresh control. It is not written or approved, and the AAM download is not authorized.
+
+Whatever F-LEN-v2 shows, there is no 32,000-update study before AAM.

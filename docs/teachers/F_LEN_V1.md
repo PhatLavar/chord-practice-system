@@ -320,9 +320,9 @@ The representative model is L8 at seed 20280110, selected at its final update (8
 
 ### Next step
 
-**Open:** PhatLavar decides whether to draft a new protocol that tests a run beyond 8,000 updates before any AAM comparison. The main session proposed this; it is not approved.
+**Decided on 26 December 2026:** the run beyond 8,000 updates has its own protocol, [F-LEN-v2](F_LEN_V2.md), LOCKED by PhatLavar, implemented and pending Kaggle. It compares 16,000 with 8,000 updates on six new seeds, before any AAM comparison. This study's verdict is not reopened.
 
-By the locked rules, this study gets no extra seeds, lengths, learning-rate schedules or margins. No training or download is authorized, AAM included, and nothing protected is opened.
+By the locked rules, this study gets no extra seeds, lengths, learning-rate schedules or margins. Apart from the F-LEN-v2 run, no training or download is authorized, AAM included, and nothing protected is opened.
 
 ## Appendix A: locked protocol v1
 

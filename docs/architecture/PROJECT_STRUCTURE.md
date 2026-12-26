@@ -40,7 +40,7 @@ src/acr/
     step0/run.py         # Step 0 F + HMM control
     s2a/{targets,run}.py # S2a pseudo-label bank and student stages
     auxaudit/            # AUX-AUDIT-v1 to v2.3 auxiliary-data admission audit (run, probe, amend, pitch_check, note_range, aam_content, v2_audit, v2_pitch, v2_decide, v22_validation, v22_secd, v22_decide, v23_worlds, v23_notes, v23_decide); readers in data/auxaudit/
-    f_aux/               # F-AUX-v1 and v2: teacher F with auxiliary clips; F-LEN-v1: training length (protocol, cache, check, run, score, confirm = v2 scorer, length = F-LEN scorer, export, toy)
+    f_aux/               # F-AUX-v1 and v2: teacher F with auxiliary clips; F-LEN-v1 and v2: training length (protocol, cache, check, run, score, confirm = F-AUX-v2 scorer, length = F-LEN-v1 scorer, length_v2 = F-LEN-v2 scorer, export, toy)
   vendor/btc/            # Pinned upstream code and MIT/provenance files, unchanged
 tools/verify_structure.py  # The only tool left in tools/
 ```
@@ -92,6 +92,7 @@ Every notebook's setup cell sets `REVISION = "<tag>"`, runs `git fetch --tags or
 | t02 (teachers) | `exp/f-aux-v1` (`c1bc9d6`) |
 | t03 (teachers) | `exp/f-aux-v2` (`5202669`) |
 | t04 (teachers) | `exp/f-len-v1` (`ce12cf3`) |
+| t05 (teachers) | `exp/f-len-v2` (`94ce7f7`) |
 | a01 (auxaudit) | `exp/aux-audit-v1` (`f7a54a4`); superseded: A7 moved to a02 (v1.1 D5), do not run a01 |
 | a02 (auxaudit) | `exp/aux-audit-v1.1` (`9ec2d58`); use the notebook on `main` (setup cell fixed in `ec32f44`, tag not moved) |
 | a03 (auxaudit) | `exp/aux-audit-v2` (`e3196b8`); use the notebook on `main` (manifest hash added in `ed7c6c1`, tag not moved) |
