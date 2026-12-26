@@ -1,0 +1,62 @@
+{
+  "protocol": "f-len-v1",
+  "scope": "training inputs only; no model, no score",
+  "status": "pass",
+  "normalization_refit_drift": {
+    "mean": 2.7538347685163905e-09,
+    "std_minus_one": 4.940038467182717e-08
+  },
+  "normalization_refit_tolerance": 1e-06,
+  "songs": {
+    "train": {
+      "guitarset": 240,
+      "swd": 38,
+      "billboard": 367
+    },
+    "validation": {
+      "guitarset": 60,
+      "swd": 10,
+      "billboard": 110
+    }
+  },
+  "song_training_frame_peaks": {
+    "guitarset": {
+      "frames": 78856,
+      "p1": 1.2383585393428802,
+      "p25": 2.985701322555542,
+      "median": 3.6019519567489624,
+      "p75": 4.184041500091553,
+      "p99": 5.1600347518920895
+    },
+    "swd": {
+      "frames": 70431,
+      "p1": -0.5349147319793701,
+      "p25": 2.4957199096679688,
+      "median": 3.1051523685455322,
+      "p75": 3.6903603076934814,
+      "p99": 4.943132495880126
+    },
+    "billboard": {
+      "frames": 852611,
+      "p1": -0.5349147319793701,
+      "p25": 2.3473825454711914,
+      "median": 2.9078428745269775,
+      "p75": 3.502095937728882,
+      "p99": 4.905111455917359
+    }
+  },
+  "song_cache_metadata_sha256": {
+    "guitarset": "3f2147a7a94e02267a9766260cb57a2907a2b6b30c7482f5797d9055e55037ba",
+    "swd": "78eda34edc37a12831e21b233b66b44b0f9b7fceb4f24cad1c99e44d88e56393",
+    "billboard": "f8c47895af112db46dd28beb9ce8828af23fe65e073f8d4488e164d3a25f7917"
+  },
+  "same_song_cache_as": {
+    "protocol": "f-aux-v2",
+    "corpora": {
+      "guitarset": true,
+      "swd": true,
+      "billboard": true
+    },
+    "note": "report only, not a gate"
+  }
+}
