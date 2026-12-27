@@ -2,18 +2,18 @@
 
 [English](F_AAM_V1.md)
 
-**Trạng thái (27/12/2026): đã khóa, đã viết code, đã kiểm tra trên máy. Chưa tải AAM, chưa train gì và chưa có kết quả.** Protocol LOCKED by PhatLavar ngày 27/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_AAM_V1.md#appendix-a-locked-protocol-v1).
+**Trạng thái (28/12/2026): đã tải AAM, bước chuẩn bị dữ liệu đạt cả 8 bước, notebook đã sẵn sàng để chạy. Chưa train gì nên chưa có kết quả nào về teacher F.** Protocol LOCKED by PhatLavar ngày 27/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_AAM_V1.md#appendix-a-locked-protocol-v1).
 
-**Đang chờ PhatLavar: việc tải AAM (FAAM-D2) chưa được duyệt.** Bản khóa cho phép viết code, thử code trên 20 bài AAM đã có sẵn trong máy và lưu code lên repo, không cho phép tải. Code cũng từ chối train cho đến khi dữ liệu AAM được chuẩn bị xong và bảy mã kiểm tra của nó được ghi vào config.
+**Việc tiếp theo: PhatLavar chạy t06 trên Kaggle** ([bước d](#13-các-bước-chạy)). PhatLavar đã duyệt việc tải AAM (FAAM-D2) ngày 27/12/2026. Bước chuẩn bị dữ liệu tìm thấy gì thì xem ở [mục 18](#18-kết-quả).
 
 **Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. HMM là bước làm mượt, giúp chuỗi hợp âm bớt nhảy lung tung. Cách train làm gốc vẫn là L8 (8.000 lượt trên bài hát). GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
 
 | Mục | Đường dẫn |
 |---|---|
 | Config | [f-aam-v1.json](../../configs/teachers/f-aam-v1.json) |
-| Notebook | [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb), ghim ở tag `exp/f-aam-v1`. **Tag này chưa có, nên notebook chưa chạy được** |
-| Tag (tên ghim một phiên bản code) | `exp/f-aam-v1-data` (`2b6d11f`) cho bước chuẩn bị dữ liệu; `exp/f-aam-v1` chỉ được tạo sau khi đã ghi các mã kiểm tra |
-| Receipt | [setup-verification.json](../../reports/teachers/f-aam-v1/setup-verification.json) |
+| Notebook | [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb), ghim ở tag `exp/f-aam-v1` (`582acfc`) |
+| Tag (tên ghim một phiên bản code) | `exp/f-aam-v1-data` (`2b6d11f`) cho bước chuẩn bị dữ liệu; `exp/f-aam-v1` (`582acfc`), đã ghi đủ bảy mã kiểm tra, để train |
+| Receipt | [setup-verification.json](../../reports/teachers/f-aam-v1/setup-verification.json); bước chuẩn bị dữ liệu: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) và bảng từng bài [data-songs.csv](../../reports/teachers/f-aam-v1/data-songs.csv) |
 
 ## 1. Câu hỏi
 
@@ -45,7 +45,7 @@ Một bài báo (arXiv 2508.05878) đã train một model khác với 192 bài A
 
 Mọi bước chạy trên máy của PhatLavar, trước khi train. Không ai phải nghe gì cả.
 
-**File cần tải, chỉ khi FAAM-D2 được duyệt:** `0001-1000-audio-mixes.zip`, Zenodo 5794629, 14.710.551.938 byte, giấy phép CC BY 4.0. Chương trình đọc từng bài trong ZIP, không chạy bất cứ thứ gì trong đó và không tải thêm file nào.
+**File đã tải** (FAAM-D2, được duyệt ngày 27/12/2026): `0001-1000-audio-mixes.zip`, Zenodo 5794629, 14.710.551.938 byte, giấy phép CC BY 4.0. Chương trình đọc từng bài trong ZIP, không chạy bất cứ thứ gì trong đó và không tải thêm file nào.
 
 | Bước | Kiểm tra gì | Bài không đạt | Dừng thí nghiệm khi |
 |---|---|---|---|
@@ -77,7 +77,7 @@ Nếu phải dừng thì kết luận là "AAM không dùng được theo cách 
 
 - **"Không xác nhận được" không có nghĩa là "sai".** Phần lớn là do thiếu nốt giúp phân biệt trưởng và thứ. Bỏ qua là cách an toàn.
 - **AAM không giúp F học N.** Chỉ khoảng 0,7% thời gian có nhãn là N, trong khi ở các bài Billboard dùng để train là khoảng 5%.
-- Đoạn nào không còn nhãn nào thì bị bỏ. Còn lại khoảng 13.540 đoạn. 16 bài không còn nhãn nào.
+- Đoạn nào không còn nhãn nào thì bị bỏ. Còn lại 13.542 trong 16.057 đoạn. Lần đếm trước khi tải ra tổng 15.809 đoạn, vì khi đó mỗi bài chỉ được tính đến nhãn cuối. File nhạc thật dài thêm khoảng 2,7 giây sau nhãn cuối, nên có 248 bài dư ra một đoạn, và các đoạn dư này đều không có nhãn. 16 bài không còn nhãn nào.
 
 ## 5. Giai đoạn 2: ba nhánh
 
@@ -172,8 +172,8 @@ Báo cáo có thể kèm hai ghi chú, không làm đổi kết luận:
 
 | Mục | Chi phí (ước tính, trừ khi ghi khác) |
 |---|---|
-| Tải file | 14,71 GB, một lần; khoảng 40 phút với mạng 50 Mbit/giây |
-| Chuẩn bị dữ liệu trên máy | 1,3 đến 1,6 giờ tính toán, cộng thêm một ít cho việc kiểm tra mã và đóng gói. Giới hạn cứng 5 giờ |
+| Tải file | 14,71 GB, một lần; **đã xong** ngày 28/12/2026 |
+| Chuẩn bị dữ liệu trên máy | **đã xong**: 3.982 giây, tức 1,1 giờ tính toán (đo thật). Dự đoán trước đó là 1,3 đến 1,6 giờ, chưa kể việc kiểm tra mã và đóng gói. Giới hạn cứng 5 giờ |
 | GPU trên Kaggle | 18 lần chạy, khoảng 6,9 giờ, cộng khoảng 1 giờ chuẩn bị |
 | Giới hạn GPU (cố định) | 45 phút mỗi lần chạy, tổng 9 giờ, tính cả các lần chạy bị dừng |
 
@@ -183,7 +183,7 @@ Một phiên Kaggle khoảng 8 giờ là đủ, nếu Kaggle cho phép phiên d�
 
 **Người viết code** ([receipt](../../reports/teachers/f-aam-v1/setup-verification.json)):
 
-- Toàn bộ 613 test, 0 lỗi, 2 bỏ qua vì chưa có tag `exp/f-aam-v1`; kiểm tra cấu trúc repo đạt.
+- Toàn bộ 613 test, 0 lỗi, 2 bỏ qua vì lúc đó chưa có tag `exp/f-aam-v1`; kiểm tra cấu trúc repo đạt.
 - **Chạy thử bước chuẩn bị dữ liệu** trên 20 bài AAM đã có sẵn trong máy: cả 8 bước đạt, mất 382 giây. Đây chưa phải là chạy trên file thật.
 - Dừng giữa chừng rồi chạy tiếp vẫn cho ra đúng file như khi chạy một mạch.
 - **Chạy thử notebook** trên dữ liệu giả, bằng CPU, đủ 18 lần chạy và bước chấm điểm. Khi chưa có mã kiểm tra dữ liệu thì notebook từ chối chạy.
@@ -196,28 +196,30 @@ Một phiên Kaggle khoảng 8 giờ là đủ, nếu Kaggle cho phép phiên d�
 - **Luật cho N:** kiểm tra từng nốt trên cả 66 bài có nhãn N. Trong 34.325 thời điểm có nhãn N, code giữ 9.088 (0,234 giờ), phép kiểm tra giữ 9.079; lệch 57 thời điểm, khoảng 5 giây. Dữ liệu của lần chạy thử không có N nên lần đó chưa thử đến luật này.
 - **Phần mềm chấm điểm:** thử trên kết quả thật của F-LEN-v2, cho L8 đóng vai C0 và C1, L16 đóng vai A. Nó ra lại đúng các mức chênh lệch đã ghi (0,868 ở checkpoint cuối, 0,239 ở checkpoint được chọn) và kết luận NO USEFUL GAIN. **Đây chỉ là thử phần mềm, không phải kết quả về AAM.**
 
+**Sau bước chuẩn bị dữ liệu** (`582acfc`): hai test được sửa để không còn dựa vào việc các mã kiểm tra trong config đang trống, vì nay các mã đã được ghi. Chỉ sửa test; code trong `src/` giống hệt bản `2b6d11f`.
+
 ## 13. Các bước chạy
 
 | Bước | Ai làm | Việc | Trạng thái |
 |---|---|---|---|
-| a | PhatLavar | quyết định có cho tải AAM không (FAAM-D2) | **còn mở** |
-| b | phiên chính | tải file ZIP và chạy bước chuẩn bị dữ liệu | chờ bước a |
-| c | phiên chính | ghi các mã kiểm tra, commit, tạo tag `exp/f-aam-v1` | chờ bước b đạt cả 8 bước |
-| d | PhatLavar | chạy t06 trên Kaggle | chờ bước c |
+| a | PhatLavar | quyết định có cho tải AAM không (FAAM-D2) | xong: đã duyệt ngày 27/12/2026 |
+| b | phiên chính | tải file ZIP và chạy bước chuẩn bị dữ liệu | xong ngày 28/12/2026: cả 8 bước đạt ([mục 18](#18-kết-quả)) |
+| c | phiên chính | ghi các mã kiểm tra, commit, tạo tag `exp/f-aam-v1` | xong: `582acfc` |
+| d | PhatLavar | chạy t06 trên Kaggle | **việc tiếp theo** |
 | e | PhatLavar | gửi lại file kết quả | chờ bước d |
 
 PhatLavar không phải nghe hay kiểm tra bằng tay ở bước nào.
 
-**Lệnh của bước b và c** (phiên chính chạy):
+**Lệnh của bước b và c** (phiên chính đã chạy xong, giữ lại để tra cứu):
 
 ```powershell
 .venv/Scripts/python.exe -I -m acr.experiments.f_aam.run --archive data/raw/aux/aam/archives/0001-1000-audio-mixes.zip
 .venv/Scripts/python.exe -I -m acr.experiments.f_aam.inputs pin
 ```
 
-**Bước d, trên Kaggle:**
+**Bước d, trên Kaggle.** Mất khoảng 8 giờ: khoảng 1 giờ chuẩn bị và 7 giờ train. Notebook lấy code từ GitHub ở tag `exp/f-aam-v1`.
 
-1. Tải `runs/exports/f-aam-v1-inputs.zip` lên thành một Dataset mới, để chế độ **PRIVATE**.
+1. Tải `runs/exports/f-aam-v1-inputs.zip` (117.047.808 byte) lên thành một Dataset mới, để chế độ **PRIVATE**.
 2. Import [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb) thành một notebook private. Bật Internet, chọn một GPU T4 và gắn Dataset vừa tạo.
 3. Chạy mọi cell từ trên xuống, một mạch. Notebook chỉ in tiến độ, không in điểm.
 
@@ -243,7 +245,7 @@ Khi đủ 18 lần chạy, kết quả được chấm một lần trên máy b�
 | Mã | Quyết định | Trạng thái |
 |---|---|---|
 | **FAAM-D1** | Khóa thiết kế này | đã khóa |
-| **FAAM-D2** | Tải `0001-1000-audio-mixes.zip`, 14,71 GB | **chưa duyệt; cần PhatLavar đồng ý riêng** |
+| **FAAM-D2** | Tải `0001-1000-audio-mixes.zip`, 14,71 GB | **PhatLavar đã duyệt ngày 27/12/2026** ("Đồng ý, tải đi"): tải đúng file này và chạy bước chuẩn bị dữ liệu |
 | **FAAM-D3** | Kiểm tra cả 1.000 bài trước, trên máy, với luật dừng định sẵn | đã khóa |
 | **FAAM-D4** | Ba nhánh, 6 seed mới | đã khóa |
 | **FAAM-D5** | Kết luận theo checkpoint cuối, cho mọi nhánh | đã khóa |
@@ -278,13 +280,51 @@ Phiên chính tìm trên GitHub và đọc bài báo sau khi đã khóa. Bản k
 
 ## 17. CHƯA kiểm chứng
 
-- File AAM thật: dung lượng, mã md5, tên file, định dạng, và mọi điều mà tám bước sẽ tìm thấy trong đó.
-- Thời gian và bộ nhớ khi xử lý 1.000 bài.
-- 2.980 trong 3.000 bài AAM chưa từng được mở trong dự án này.
+- Phần phiên chính đếm lại và nguyên nhân lần chạy đầu bị chậm: không có receipt ([mục 18](#18-kết-quả)).
+- Chưa có verifier độc lập nào chạy lại bước chuẩn bị dữ liệu.
+- 1.986 trong 3.000 bài AAM chưa từng được mở trong dự án này. Các bài đó đều nằm ngoài file ZIP này.
 - Trên Kaggle: việc tính lại đặc trưng của AAM, dữ liệu bài hát, thời gian chạy, bộ nhớ, giới hạn mỗi phiên và số giờ GPU còn lại.
 - Bước chấm điểm trên các lần chạy thật của thí nghiệm này.
 - Mọi mức dao động, khả năng báo động nhầm và khả năng đạt đều tính từ các thí nghiệm không có AAM.
 
 ## 18. Kết quả
+
+### Chuẩn bị dữ liệu (28/12/2026): đạt cả 8 bước
+
+Receipt: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) và [data-songs.csv](../../reports/teachers/f-aam-v1/data-songs.csv), commit `582acfc`. Đây chỉ là kiểm tra dữ liệu, không phải kết quả về teacher F.
+
+| Bước | Tìm thấy gì | Mức yêu cầu |
+|---|---|---|
+| 1. File | đúng dung lượng và mã md5 | phải khớp hoàn toàn |
+| 2. Đủ bài | đủ 1.000 bài, không thiếu, không thừa, không trùng | đúng 1.000 bài |
+| 3. Đúng bài đã kiểm tra trước đây | 6 trên 6 bài đạt: cùng độ dài, độ giống nhau của âm thanh ít nhất 0,9998 (1 là giống hệt) | lệch không quá 0,1 giây; độ giống ít nhất 0,90 |
+| 4. File hỏng | không bài nào bị loại; không bài nào có hơn 0,1% âm thanh chạm mức to nhất | loại không quá 20 bài |
+| 5. Kiểm tra cao độ | nhãn khớp âm thanh nhất ở 66.274 trên 69.647 đoạn hợp âm, tức 95,16%; không bài nào bị nghi sai | ít nhất 80%; không quá 2% số bài bị nghi sai |
+| 6. Thử chính phép kiểm tra | dịch cao độ 100 bài thì phát hiện đúng cả 100; nhãn cố ý gắn sai chỉ khớp 4,4% nên bị đánh trượt, đúng như mong đợi; nhạc thật của GuitarSet đạt 96,9% | cả ba phép thử phải cho kết quả như mong đợi |
+| 7. Còn đủ nhiều | 34,14 giờ: trưởng 18,38, thứ 15,53, không có hợp âm 0,23; 984 bài còn nhãn, 16 bài không còn | ít nhất 30 giờ |
+| 8. Độ lớn | 3,72 ở chỗ có hợp âm, 3,70 tính cả bài | từ −0,53 đến 4,96 |
+
+- **Bước 5:** bản khóa từng dự đoán 98,2% khi chỉ dựa vào MIDI.
+- **Bước 7:** 13.542 trong 16.057 đoạn có nhãn; [mục 4](#4-nhãn-nào-được-dùng) giải thích vì sao tổng số lớn hơn lần đếm trước. Có 8 thời điểm mang nhãn hợp âm bị bỏ qua vì âm thanh ở đó trống.
+
+**Việc tải** xong lúc 01:10 ngày 28/12/2026. Đây là một lần tải, bị ngắt năm lần rồi tải tiếp. Nó không phải là "tải lại một lần" nói ở bước 1.
+
+**Lần chạy đầu, 01:11: phải dừng vì dự đoán quá lâu.** Bước 1 và 2 đạt. Sau khi chạy thử 12 bài, chương trình dự đoán cần 6,0 giờ, vượt giới hạn 5 giờ đã khóa. Theo luật, trường hợp này là dừng và báo lại, không phải kết luận gì về AAM.
+
+- **Nguyên nhân, theo phiên chính:** máy đang bận. Một trò chơi chiếm khoảng 3 nhân CPU, nên bài 0001 mất 49 giây, trong khi lần chạy thử trước đó chỉ mất 10,7 giây. Cách dự đoán còn tính cả thời gian khởi động vào thời gian xử lý bài.
+- **Đã xử lý thế nào:** PhatLavar đồng ý cho xóa kết quả tạm của 12 bài đó. Sau khi tắt trò chơi, phiên chính chạy lại đúng lệnh cũ. Code, giới hạn và luật không đổi.
+- **Thời gian đã dùng** vẫn được cộng vào: 947 giây. Receipt của lần đầu ghi 964,5 giây, vì đồng hồ chỉ được lưu sau mỗi bài xong và khoảng 17 giây cuối nằm sau lần lưu đó.
+
+**Lần chạy thứ hai, 01:47 đến 02:38: xong.** Dự đoán là 1,1 giờ. Tổng thời gian tính toán là 3.982 giây, gồm cả 947 giây của lần đầu.
+
+**Phiên chính đếm lại** (không có receipt):
+
+- **Bước 5**, tính lại từ bảng đã lưu: 66.272 đoạn khớp, không bài nào bị nghi sai. Thiếu 2 đoạn là vì số trong bảng đã làm tròn, nên hai đoạn đó thành hòa.
+- **Nhãn:** 1.323.321 trong 1.323.344 thời điểm có nhãn trùng với nhãn theo từng phách của chính AAM. 23 thời điểm còn lại (khoảng 2 giây) nằm ở chỗ AAM ghi chồng hai hợp âm lên nhau khi chuyển đoạn.
+- **Thời gian:** đặc trưng âm thanh đã lưu khớp với nhãn nhất khi không dịch thời gian.
+
+**File để train:** `runs/exports/f-aam-v1-inputs.zip`, 117.047.808 byte, sha256 `9731d53045f67d044451215029e93049850a958fc90bfe046ffc31e230c7286c`, phải để **PRIVATE**. Trong đó có 984 bài, 13.542 đoạn và 1.323.344 thời điểm có nhãn. Bảy mã kiểm tra của file đã được ghi vào config.
+
+### Train
 
 Chưa chạy.

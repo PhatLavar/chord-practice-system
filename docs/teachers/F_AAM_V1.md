@@ -2,19 +2,19 @@
 
 [Tiếng Việt](F_AAM_V1-VIE.md)
 
-**Status (27 December 2026): locked, implemented, locally checked. AAM is not downloaded, no training has run and there is no result.** Protocol LOCKED by PhatLavar on 2026-12-27, copied in full in the [appendix](#appendix-a-locked-protocol-v1).
+**Status (28 December 2026): AAM is downloaded, the data stage passed all 8 steps and the notebook is ready to run. No training has run, so there is no result about teacher F.** Protocol LOCKED by PhatLavar on 2026-12-27, copied in full in the [appendix](#appendix-a-locked-protocol-v1).
 
-**Waiting for PhatLavar: the download (FAAM-D2) is not approved.** The lock authorizes the code, its tests on the 20 mixes already on disk, commit, tag and push. Training refuses to start until the data stage is done and the seven input pins in the config are filled.
+**Next: PhatLavar runs t06 on Kaggle** ([step d](#13-run-steps)). PhatLavar approved the download (FAAM-D2) on 27 December 2026. What the data stage found is in [section 18](#18-results).
 
 **What stays the same:** the teacher in use is the frozen F + HMM. The base recipe is L8 (8,000 updates on songs). GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
 
 | Item | Path |
 |---|---|
 | Config | [f-aam-v1.json](../../configs/teachers/f-aam-v1.json) |
-| Notebook | [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb), pinned to tag `exp/f-aam-v1`, **which does not exist yet**: the notebook cannot run |
+| Notebook | [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb), pinned to tag `exp/f-aam-v1` (`582acfc`) |
 | Code | [f_aam package](../../src/acr/experiments/f_aam/__init__.py): data stage [run.py](../../src/acr/experiments/f_aam/run.py), scorer [score.py](../../src/acr/experiments/f_aam/score.py). Training uses the [f_aux package](../../src/acr/experiments/f_aux/__init__.py) |
-| Tags | `exp/f-aam-v1-data` (`2b6d11f`) for the data stage; `exp/f-aam-v1` is cut only after the pins are filled |
-| Receipt | [setup-verification.json](../../reports/teachers/f-aam-v1/setup-verification.json) |
+| Tags | `exp/f-aam-v1-data` (`2b6d11f`) for the data stage; `exp/f-aam-v1` (`582acfc`), with the seven input pins filled, for training |
+| Receipts | [setup-verification.json](../../reports/teachers/f-aam-v1/setup-verification.json); data stage: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) and, per song, [data-songs.csv](../../reports/teachers/f-aam-v1/data-songs.csv) |
 | Tests | [test_f_aam.py](../../tests/test_f_aam.py), [test_f_aam_data.py](../../tests/test_f_aam_data.py), [test_matrix_f_aam.py](../../tests/test_matrix_f_aam.py) |
 
 ## 1. Question
@@ -47,7 +47,7 @@ One paper (arXiv 2508.05878, Table 3) trained a different model on NNLS chroma w
 
 All steps run on PhatLavar's computer, before any training. Nobody listens to anything.
 
-**The file, only if FAAM-D2 is approved:** `0001-1000-audio-mixes.zip`, Zenodo 5794629 v1.1.0, 14,710,551,938 bytes, md5 `55feacbd10405191098f1906174c374b`, CC BY 4.0. Songs are read from the ZIP one by one, nothing in it is executed, and no other file is downloaded.
+**The file** (FAAM-D2, approved on 27 December 2026): `0001-1000-audio-mixes.zip`, Zenodo 5794629 v1.1.0, 14,710,551,938 bytes, md5 `55feacbd10405191098f1906174c374b`, CC BY 4.0. Songs are read from the ZIP one by one, nothing in it is executed, and no other file is downloaded.
 
 | Step | Rule | A song that fails | The study stops if |
 |---|---|---|---|
@@ -80,7 +80,7 @@ A stop ends the study with "AAM not usable as tested". The limits are not loosen
 
 - **"Not supported" does not mean "wrong".** In most of this time the third, the note that separates major from minor, is missing or too short. The pitch check cannot settle these cases, so the time is ignored.
 - **AAM is not a fix for N.** Only about 0.7% of its labelled time is N, against about 5% in the Billboard training songs.
-- Windows of 108 frames without any labelled frame are dropped. The locked note counts 13,540 of 15,804 left; the code counts 13,542 of 15,809, because it labels a frame by its start time, as for F's songs. 16 songs have no labelled frame left.
+- Windows of 108 frames without any labelled frame are dropped. The locked note counts 13,540 of 15,804 left; the code counts 13,542 of 15,809, because it labels a frame by its start time, as for F's songs. Both totals stop at each song's last label. The real mixes run on for about 2.7 s after it, so the data stage counts 13,542 of 16,057: in 248 songs that tail starts one more window, always without a label. 16 songs have no labelled frame left.
 
 ## 5. Stage 2: the three arms
 
@@ -178,8 +178,8 @@ Two notes are printed when true and never change the verdict:
 
 | Item | Cost (estimates unless marked) |
 |---|---|
-| Download | 14.71 GB once; about 40 minutes at 50 Mbit/s |
-| Data stage | 1.3 to 1.6 h of computing with 6 workers, forecast from the rehearsals; hashing, labels and packaging come on top. Hard limit 5 h |
+| Download | 14.71 GB once; **done** on 28 December 2026 |
+| Data stage | **done**: 3,982 s = 1.1 h of computing (measured). The forecast from the rehearsals was 1.3 to 1.6 h plus hashing, labels and packaging. Hard limit 5 h |
 | GPU | 18 runs, 24,900 s = 6.9 h, plus about 1 h of preparation |
 | GPU limits (fixed) | 45 minutes per run, 9 h in total, stopped runs included |
 
@@ -189,7 +189,7 @@ One Kaggle session of about 8 h should do, if the session limit allows it (not v
 
 **Implementer** ([receipt](../../reports/teachers/f-aam-v1/setup-verification.json)):
 
-- Full suite, 48 modules: 613 run, 0 failed, 2 skipped because tag `exp/f-aam-v1` does not exist yet; `verify_structure` exit 0.
+- Full suite, 48 modules: 613 run, 0 failed, 2 skipped because tag `exp/f-aam-v1` did not exist then; `verify_structure` exit 0.
 - **Rehearsal** on the 20 AAM mixes already on disk: all 8 steps pass in 382 s, with the same win for all 1,368 segments as in the v1.2.1 audit. It is not a run on the real archive.
 - An interrupted and resumed rehearsal gives the same ZIP as an uninterrupted one.
 - **Smoke:** the notebook's cells ran on synthetic data on CPU, 18 runs plus the scorer. Empty pins are refused.
@@ -202,33 +202,35 @@ One Kaggle session of about 8 h should do, if the session limit allows it (not v
 - **N rule:** checked note by note on all 66 of the 1,000 songs that have an N label. Of 34,325 annotated N frames, the code keeps 9,088 (0.234 h) and the check 9,079; 57 frames differ, about 5 s. The rehearsal's own training labels contain no N, so the rehearsal did not exercise this rule.
 - **Scorer on real returned runs:** F-LEN-v2's L8 stood in for C0 and C1, L16 for A. The scorer reproduces the committed differences (+0.868 last, +0.239 selected) and the L8 levels in section 8, and prints NO USEFUL GAIN. **This is a software check, not a result about AAM.**
 
+**After the data stage** (`582acfc`): two tests, in [test_f_aam_data.py](../../tests/test_f_aam_data.py) and [test_matrix_f_aam.py](../../tests/test_matrix_f_aam.py), now set their own empty pins, because the config's pins are filled. Only tests changed; `src/` is the same as at `2b6d11f`.
+
 ## 13. Run steps
 
 | Step | Who | What | State |
 |---|---|---|---|
-| a | PhatLavar | decide on the download, FAAM-D2 | **open** |
-| b | coordinator (main session) | download the ZIP and run the data stage | waits for a |
-| c | coordinator | fill the pins, commit, cut tag `exp/f-aam-v1`, push | waits for b, all 8 steps passed |
-| d | PhatLavar | run t06 on Kaggle | waits for c |
+| a | PhatLavar | decide on the download, FAAM-D2 | done: approved on 27 December 2026 |
+| b | coordinator (main session) | download the ZIP and run the data stage | done on 28 December 2026: all 8 steps pass ([section 18](#18-results)) |
+| c | coordinator | fill the pins, commit, cut tag `exp/f-aam-v1`, push | done: `582acfc` |
+| d | PhatLavar | run t06 on Kaggle | **next** |
 | e | PhatLavar | return the results ZIP | waits for d |
 
 PhatLavar never has to listen or check by hand.
 
-**Step b.** The ZIP goes to the gitignored `data/raw/aux/aam/archives/`. The data stage downloads nothing itself, continues where it was if interrupted, and runs only if `src/` and `configs/` equal tag `exp/f-aam-v1-data`:
+**Step b (done; kept as a record).** The ZIP goes to the gitignored `data/raw/aux/aam/archives/`. The data stage downloads nothing itself, continues where it was if interrupted, and runs only if `src/` and `configs/` equal tag `exp/f-aam-v1-data`:
 
 ```powershell
 .venv/Scripts/python.exe -I -m acr.experiments.f_aam.run --archive data/raw/aux/aam/archives/0001-1000-audio-mixes.zip
 ```
 
-**Step c.**
+**Step c (done; kept as a record).**
 
 ```powershell
 .venv/Scripts/python.exe -I -m acr.experiments.f_aam.inputs pin
 ```
 
-**Step d.**
+**Step d.** About 8 hours: about 1 hour of preparation and 7 hours of training. The notebook takes its code from GitHub at tag `exp/f-aam-v1`.
 
-1. Upload `runs/exports/f-aam-v1-inputs.zip` as a new **PRIVATE** Kaggle dataset.
+1. Upload `runs/exports/f-aam-v1-inputs.zip` (117,047,808 bytes) as a new **PRIVATE** Kaggle dataset.
 2. Import [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb) as a private notebook. Turn Internet on, select one GPU T4 and attach that dataset.
 3. Run every cell from top to bottom, in one go. The notebook prints progress, never a score.
 
@@ -254,7 +256,7 @@ After the return, the results are scored once, only when all 18 runs exist, and 
 | ID | Decision | State |
 |---|---|---|
 | **FAAM-D1** | Lock this design | locked |
-| **FAAM-D2** | Download `0001-1000-audio-mixes.zip` | **not approved; needs PhatLavar's separate yes** |
+| **FAAM-D2** | Download `0001-1000-audio-mixes.zip` | **approved by PhatLavar on 27 December 2026** ("Đồng ý, tải đi"): this one file, and running the data stage |
 | **FAAM-D3** | Check all 1,000 songs first, locally, with fixed stop rules | locked |
 | **FAAM-D4** | Three arms, 6 new seeds | locked |
 | **FAAM-D5** | The last checkpoint decides, for all arms | locked |
@@ -293,14 +295,52 @@ The coordinator searched GitHub and read the paper after the lock, under agent r
 
 ## 17. NOT verified
 
-- The real archive: its size and md5, names, format, and everything the eight steps find in it.
-- Computing time and memory on 1,000 songs, and the data stage on the real archive.
-- 2,980 of AAM's 3,000 mixes have never been opened in this project.
+- The coordinator's recount of the data stage and the cause of the slow first try have no receipt ([section 18](#18-results)).
+- The data stage has not been repeated by an independent verifier.
+- 1,986 of AAM's 3,000 mixes have never been opened in this project. All of them are outside this ZIP.
 - On Kaggle: parity on AAM excerpts, the song cache, GPU run time and memory, session limits and quota.
 - The scorer on real runs of this study.
 - All spreads, luck rates and power values come from studies without AAM.
 
 ## 18. Results
+
+### Data stage (28 December 2026): all 8 steps pass
+
+Receipts: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) and [data-songs.csv](../../reports/teachers/f-aam-v1/data-songs.csv), commit `582acfc`. This is a check of the data. It is not a result about teacher F.
+
+| Step | Found | Limit |
+|---|---|---|
+| 1. File | size and md5 match | exact match |
+| 2. Inventory | 1,000 mixes; none missing, extra or double | exactly 1,000 |
+| 3. Same songs as audited | 6 of 6 songs: same length, similarity at least 0.9998 | 0.1 s; at least 0.90 |
+| 4. Bad files | 0 songs excluded; 0 songs with more than 0.1% of samples at full scale | at most 20 excluded |
+| 5. Pitch check | 66,274 of 69,647 segments win: 95.16%. 0 of 1,000 songs flagged | at least 80%; at most 2% flagged |
+| 6. Controls | K1: 100 of 100 songs follow the shift. K2: wrong labels win 4.4% and fail, as they must. K3: GuitarSet train 96.9%, 0 flagged | all three valid |
+| 7. Enough left | 34.14 h: major 18.38, minor 15.53, N 0.23. 984 songs with labels, 16 without | at least 30 h |
+| 8. Level | median frame peak 3.72 on chord frames, 3.70 on all frames | −0.53 to 4.96 |
+
+- **Step 5:** the locked note's forecast from MIDI alone was 98.2%.
+- **Step 7:** 13,542 of 16,057 windows have a label; [section 4](#4-labels) explains why the total is larger than the earlier count. 8 chord frames are ignored because their chroma is empty.
+
+**The download** was complete on 28 December 2026 at 01:10. It was one download that resumed after five interruptions, not the "repeated download" of step 1.
+
+**First try, 01:11: stopped by the time forecast.** Steps 1 and 2 passed. The 12-song smoke then predicted 6.0 h, over the locked 5 h: TOO SLOW, which means stop and report. It is not a verdict.
+
+- **Cause, as reported by the coordinator:** the computer was busy. A game used about 3 CPU cores, and song 0001 took 49 s against 10.7 s in the rehearsal. The forecast also counts each worker's start-up as song time.
+- **What was done:** with PhatLavar's approval, the 12 smoke songs' temporary results were deleted and the same command was run again after the game was closed. Code, limits and rules did not change.
+- **Time already spent** stayed in the counter: 947 s. The first receipt shows 964.5 s, because the counter is saved after each finished song and the last 17 s came after that.
+
+**Second try, 01:47 to 02:38: complete.** The smoke predicted 1.1 h. Computing took 3,982 s in total, with the 947 s of the first try included.
+
+**Recount by the coordinator** (no receipt):
+
+- **Step 5** from the stored table: 66,272 wins, 0 songs flagged. The 2 missing wins become ties because the table rounds the pitch values.
+- **Labels:** 1,323,321 of 1,323,344 labelled frames equal AAM's own beat annotation. The other 23 (about 2 s) lie where that annotation overlaps two chords at a section change.
+- **Timing:** the stored features fit the labels best at time offset 0.
+
+**Training input:** `runs/exports/f-aam-v1-inputs.zip`, 117,047,808 bytes, sha256 `9731d53045f67d044451215029e93049850a958fc90bfe046ffc31e230c7286c`, **PRIVATE**. It holds 984 songs, 13,542 windows and 1,323,344 labelled frames. Its seven pins are in the config.
+
+### Training
 
 Not run yet.
 

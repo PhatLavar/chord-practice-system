@@ -135,7 +135,7 @@ Nếu là USABLE thì luật này cũng chỉ được dùng cho một lần tra
 
 ## 8. Sau khi có kết luận
 
-**Dù kết luận thế nào cũng không thử 32.000 lượt trước AAM.** Bước tiếp theo là soạn protocol cho AAM với độ dài làm gốc ở trên. Protocol đó nay đã được khóa, là [F-AAM-v1](F_AAM_V1-VIE.md) (27/12/2026); việc tải AAM chưa được duyệt. Nếu chọn L16 thì mỗi lần chạy với AAM sẽ lâu hơn khoảng 1,6 lần.
+**Dù kết luận thế nào cũng không thử 32.000 lượt trước AAM.** Bước tiếp theo là soạn protocol cho AAM với độ dài làm gốc ở trên. Protocol đó nay đã được khóa, là [F-AAM-v1](F_AAM_V1-VIE.md) (27/12/2026); PhatLavar đã duyệt việc tải AAM cho thí nghiệm đó trong cùng ngày. Nếu chọn L16 thì mỗi lần chạy với AAM sẽ lâu hơn khoảng 1,6 lần.
 
 **Teacher F + HMM hiện tại không thay đổi.** Muốn thay thì vẫn cần đủ [ba điều kiện của F-LEN-v1](F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại). Model đại diện được định trước từ bây giờ để sau này không ai chọn bản may mắn nhất: L16 với seed 20290110 nếu L16 được chọn, nếu không thì vẫn là L8 của F-LEN-v1 với seed 20280110.
 
@@ -369,6 +369,6 @@ Từ lượt 8.000 trở đi, điểm chỉ nằm trong khoảng 42,0 đến 42,
 
 Theo điều đã khóa (FLEN2-D5), không thử 32.000 lượt trước AAM. Thí nghiệm này cũng không được thêm seed, thêm độ dài, đổi tốc độ học, mức điểm hay luật dừng sớm.
 
-**Đã làm tiếp ngày 27/12/2026:** protocol cho AAM, với 8.000 lượt và một nhánh đối chứng train lại, là [F-AAM-v1](F_AAM_V1-VIE.md), LOCKED by PhatLavar và đã viết code. Protocol này định trước là kết luận theo checkpoint cuối, cho mọi nhánh. Việc tải AAM (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14.710.551.938 byte) chưa được duyệt.
+**Đã làm tiếp ngày 27/12/2026:** protocol cho AAM, với 8.000 lượt và một nhánh đối chứng train lại, là [F-AAM-v1](F_AAM_V1-VIE.md), LOCKED by PhatLavar và đã viết code. Protocol này định trước là kết luận theo checkpoint cuối, cho mọi nhánh. PhatLavar đã duyệt việc tải AAM (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14.710.551.938 byte) cho thí nghiệm đó ngày 27/12/2026.
 
 Model đại diện vẫn là L8 của F-LEN-v1 với seed 20280110, mã sha256 của trọng số `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. [Các điều kiện để thay teacher hiện tại](F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại) đều chưa làm. Không mở dữ liệu nào đang giữ kín.

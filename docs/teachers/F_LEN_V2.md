@@ -139,7 +139,7 @@ USABLE would allow the rule only in a long **single** training, such as a final 
 
 ## 8. After the verdict
 
-**Whatever the verdict, there is no 32,000-update study before AAM.** The next step is the AAM protocol at the base length named above. That protocol is now locked as [F-AAM-v1](F_AAM_V1.md) (27 December 2026); the AAM download is not approved. If L16 is adopted, each AAM run takes about 1.6 times as long.
+**Whatever the verdict, there is no 32,000-update study before AAM.** The next step is the AAM protocol at the base length named above. That protocol is now locked as [F-AAM-v1](F_AAM_V1.md) (27 December 2026); PhatLavar approved the AAM download for it the same day. If L16 is adopted, each AAM run takes about 1.6 times as long.
 
 **The frozen F + HMM teacher does not change.** F-LEN-v1's [three conditions](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) for replacing it still apply. The representative model is fixed now: L16 at seed 20290110 if L16 is adopted, otherwise v1's L8 at seed 20280110.
 
@@ -373,7 +373,7 @@ From update 8,000 on, the score stays between 42.0 and 42.4 while the training l
 
 By the locked exit (FLEN2-D5), there is no 32,000-update study before AAM, and this study gets no extra seeds, lengths, schedules, margins or patience values.
 
-**Followed up on 27 December 2026:** the AAM protocol, at 8,000 updates with a fresh control, is [F-AAM-v1](F_AAM_V1.md), LOCKED by PhatLavar and implemented. It fixes in advance that the last checkpoint decides, for all arms. The AAM download (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14,710,551,938 bytes) is not approved.
+**Followed up on 27 December 2026:** the AAM protocol, at 8,000 updates with a fresh control, is [F-AAM-v1](F_AAM_V1.md), LOCKED by PhatLavar and implemented. It fixes in advance that the last checkpoint decides, for all arms. PhatLavar approved the AAM download (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14,710,551,938 bytes) for it on 27 December 2026.
 
 The representative model stays F-LEN-v1's L8 at seed 20280110, state sha256 `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. [The conditions for replacing the frozen teacher](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) are all still open. Nothing protected was opened.
 

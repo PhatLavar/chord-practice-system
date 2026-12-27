@@ -94,7 +94,7 @@ Every notebook's setup cell sets `REVISION = "<tag>"`, runs `git fetch --tags or
 | t03 (teachers) | `exp/f-aux-v2` (`5202669`) |
 | t04 (teachers) | `exp/f-len-v1` (`ce12cf3`) |
 | t05 (teachers) | `exp/f-len-v2` (`94ce7f7`) |
-| t06 (teachers) | `exp/f-aam-v1`, **not cut yet**: it follows the data stage, which runs locally at `exp/f-aam-v1-data` (`2b6d11f`). The notebook cannot run before that |
+| t06 (teachers) | `exp/f-aam-v1` (`582acfc`); its data stage ran locally at `exp/f-aam-v1-data` (`2b6d11f`) |
 | a01 (auxaudit) | `exp/aux-audit-v1` (`f7a54a4`); superseded: A7 moved to a02 (v1.1 D5), do not run a01 |
 | a02 (auxaudit) | `exp/aux-audit-v1.1` (`9ec2d58`); use the notebook on `main` (setup cell fixed in `ec32f44`, tag not moved) |
 | a03 (auxaudit) | `exp/aux-audit-v2` (`e3196b8`); use the notebook on `main` (manifest hash added in `ed7c6c1`, tag not moved) |
