@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026). Its follow-up [F-LEN-v2](../teachers/F_LEN_V2.md), 16,000 against 8,000 updates, is locked and pending Kaggle.** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026). Its follow-up [F-LEN-v2](../teachers/F_LEN_V2.md), 16,000 against 8,000 updates, is run and verified: NO USEFUL GAIN, base recipe stays L8 (27 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -207,11 +207,16 @@ An AAM comparison still needs its own protocol, with a fresh control at the chos
 
 ## Training length F-LEN-v2 — 26 December 2026
 
-**Locked, implemented and locally checked; not trained, no result.** [F-LEN-v2](../teachers/F_LEN_V2.md) compares 16,000 with 8,000 updates on the existing songs, on 6 new seeds. It also records, without applying it, where an early-stopping rule would have stopped. L8 stays the base recipe until a verdict says otherwise. The study uses no auxiliary data and opens nothing protected.
+**Run on Kaggle and verified on 27 December 2026.** [F-LEN-v2](../teachers/F_LEN_V2.md) compares 16,000 with 8,000 updates on the existing songs, on 6 new seeds. It also records, without applying it, where an early-stopping rule would have stopped. The study uses no auxiliary data and opens nothing protected.
+
+**Results (Billboard dev Tetrads, 6 seeds):** L8 (8,000 updates) 53.84, L16 (16,000) 54.08. **Verdict: NO USEFUL GAIN.**
+
+- The base recipe for later data comparisons stays **L8**. F must not be called converged.
+- At the last checkpoint L16 is 0.87 points above L8, in all 6 seeds. This is an observation only; the locked rules forbid a rescue by the last checkpoint.
+- Early stopping (report only): SAFE, SAVES LITTLE; the rule is not cleared for use.
+- The frozen F + HMM teacher does not change. [Results and limits](../teachers/F_LEN_V2.md#14-results-27-december-2026).
 
 **Order of work:**
 
-1. F-LEN-v2. **Next action:** PhatLavar runs [t05](../../notebooks/teachers/t05_f_len_16k.ipynb) with nothing attached ([steps](../teachers/F_LEN_V2.md#10-steps-for-phatlavar)).
-2. The AAM protocol, at the base length that F-LEN-v2 names, with a fresh control. It is not written or approved, and the AAM download is not authorized.
-
-Whatever F-LEN-v2 shows, there is no 32,000-update study before AAM.
+1. F-LEN-v2: done. There is no 32,000-update study before AAM.
+2. **Next:** the AAM protocol, at 8,000 updates with a fresh control. It is not written and not approved, and the AAM download (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14,710,551,938 bytes) is not authorized. One open point, proposed by the main session and not decided: fix in advance whether the selected or the last checkpoint counts.

@@ -320,6 +320,6 @@ Model đại diện là L8 với seed 20280110, checkpoint được chọn ở l
 
 ### Bước tiếp theo
 
-**Đã quyết định ngày 26/12/2026:** việc học quá 8.000 lượt có protocol riêng là [F-LEN-v2](F_LEN_V2-VIE.md), LOCKED by PhatLavar, đã viết code và đang chờ chạy Kaggle. Thí nghiệm đó so 16.000 lượt với 8.000 lượt trên 6 seed mới, trước khi so sánh với AAM. Kết luận của thí nghiệm này không bị xét lại.
+**Đã quyết định ngày 26/12/2026:** việc học quá 8.000 lượt có protocol riêng là [F-LEN-v2](F_LEN_V2-VIE.md), LOCKED by PhatLavar, đã chạy và đã kiểm chứng ngày 27/12/2026. Thí nghiệm đó so 16.000 lượt với 8.000 lượt trên 6 seed mới: [NO USEFUL GAIN (không đủ lợi)](F_LEN_V2-VIE.md#14-kết-quả-27122026), nên L8 vẫn là cách train làm gốc. Kết luận của thí nghiệm này không bị xét lại.
 
-Theo luật đã khóa, thí nghiệm này không được thêm seed, thêm độ dài, đổi tốc độ học hay đổi mức điểm. Ngoài lần chạy F-LEN-v2, chưa cho phép train hay tải gì, kể cả AAM, và không mở dữ liệu đang giữ kín.
+Theo luật đã khóa, thí nghiệm này không được thêm seed, thêm độ dài, đổi tốc độ học hay đổi mức điểm. Chưa cho phép train hay tải gì, kể cả AAM, và không mở dữ liệu đang giữ kín.

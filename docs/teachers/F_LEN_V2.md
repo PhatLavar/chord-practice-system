@@ -2,15 +2,16 @@
 
 [Tiếng Việt](F_LEN_V2-VIE.md)
 
-**Status (26 December 2026): locked, implemented, locally checked, pending Kaggle. No training has run and there is no result.** Protocol LOCKED by PhatLavar on 2026-12-26, copied in full in the [appendix](#appendix-a-locked-protocol-v2). The design is not blind: it was written after seeing all [F-LEN-v1 results](F_LEN_V1.md#12-results-26-december-2026), on the same 110 songs.
+**Status (27 December 2026): run on Kaggle and independently verified. Verdict: NO USEFUL GAIN. The base recipe stays L8 (8,000 updates), and F must not be called converged.** See [results](#14-results-27-december-2026). Protocol LOCKED by PhatLavar on 2026-12-26, copied in full in the [appendix](#appendix-a-locked-protocol-v2). The design is not blind: it was written after seeing all [F-LEN-v1 results](F_LEN_V1.md#12-results-26-december-2026), on the same 110 songs.
 
-**What stays the same:** the teacher in use is the frozen F + HMM. The base recipe for later data comparisons is F-LEN-v1's L8 (8,000 updates), unless this study's verdict says otherwise.
+**What stays the same:** the teacher in use is the frozen F + HMM. The base recipe for later data comparisons is still F-LEN-v1's L8 (8,000 updates).
 
 | Item | Path |
 |---|---|
 | Config | [f-len-v2.json](../../configs/teachers/f-len-v2.json) |
 | Notebook | [t05_f_len_16k.ipynb](../../notebooks/teachers/t05_f_len_16k.ipynb), pinned to tag `exp/f-len-v2` (`94ce7f7`) |
 | Code | [f_aux package](../../src/acr/experiments/f_aux/__init__.py), scorer [length_v2.py](../../src/acr/experiments/f_aux/length_v2.py) |
+| Verdict | [verdict.json](../../reports/teachers/f-len-v2/verdict.json); from Kaggle: [song-check.json](../../reports/teachers/f-len-v2/returned/song-check.json) |
 | Receipt | [setup-verification.json](../../reports/teachers/f-len-v2/setup-verification.json) |
 | Tests | [test_f_len_v2.py](../../tests/test_f_len_v2.py), [test_matrix_f_len_v2.py](../../tests/test_matrix_f_len_v2.py) |
 
@@ -151,6 +152,8 @@ USABLE would allow the rule only in a long **single** training, such as a final 
 
 ## 10. Steps for PhatLavar
 
+**Done on 27 December 2026; do not run t05 again.** Kept as a record.
+
 1. Create a new **private** Kaggle notebook by importing [t05_f_len_16k.ipynb](../../notebooks/teachers/t05_f_len_16k.ipynb).
 2. Turn Internet on and select one GPU T4. **Attach nothing** and upload nothing. Results of older studies are ignored if attached.
 3. Run every cell from top to bottom. The notebook prints progress and remaining time, never a score.
@@ -202,12 +205,12 @@ The implementer reports no deviations. Where the note left room, the config's `i
 - Shared draws are checked by hash at update 8,000, before the first update and again by the scorer.
 - At updates 800 and 4,000 only the GuitarSet/SWD selection score, the training loss and the weight hash are saved; Billboard Tetrads are not available there.
 
-## 13. Checks so far
+## 13. Checks before the run
 
 - **Implementer, before the commit** ([receipt](../../reports/teachers/f-len-v2/setup-verification.json)):
   - Full suite 561 run, 0 failed, 2 skipped because the tag did not exist yet; `verify_structure` exit 0.
   - The rule reproduces all 18 stops of the locked note. On CPU, the weight hashes at every check are equal with the stop record on and off.
-  - The new code reproduces v1's draw hash for L8 at seed 20280110. Rescoring the 18 returned F-LEN-v1 runs gives v1's `verdict.json` again, byte for byte. Only the implementer reports this repeat.
+  - The new code reproduces v1's draw hash for L8 at seed 20280110. Rescoring the 18 returned F-LEN-v1 runs gives v1's `verdict.json` again, byte for byte. The main session has since repeated this rescoring with the same result (no receipt).
   - Smoke: the notebook's input, smoke and export cells ran on synthetic data on CPU, 12 runs plus the scorer. The run cell was executed with a stand-in for training.
   - Local song check: pass. The local Windows song cache does not have the same hash as F-LEN-v1's Kaggle cache; this is a report, not a gate.
 - **Main session, on `94ce7f7`** (reported by the main session; no receipt):
@@ -218,6 +221,8 @@ The implementer reports no deviations. Where the note left room, the config's `i
 
 ### NOT verified
 
+This list dates from before the run. The current one is in [section 14](#not-verified-after-the-run).
+
 - The GPU runs, their time and memory; L16's run time and scores.
 - Equal weights with the stop record on and off on a GPU.
 - Whether Kaggle rebuilds the same song cache again.
@@ -225,9 +230,154 @@ The implementer reports no deviations. Where the note left room, the config's `i
 - The size of the results ZIP with the extra stopped checkpoints.
 - Kaggle session limits and remaining GPU quota.
 
-## 14. Results
+## 14. Results (27 December 2026)
 
-Not run yet.
+**Verdict: NO USEFUL GAIN. The base recipe stays L8 (8,000 updates). F must not be called converged, because the song interval still reaches +0.5. The frozen F + HMM teacher does not change.** The result-verifier confirmed the verdict.
+
+All 12 runs finished on Kaggle with no stopped run: 16,149 s in total, about 4.5 GPU-hours against an estimate of 4.2. An L8 run took 991 to 1,102 s, an L16 run 1,649 to 1,721 s. The song check passed, and the song cache has the same hash as F-LEN-v1's for all three song sets. Results ZIP: `runs/imports/f-len-v2-results.zip`, 510,133,288 bytes, sha256 `c19094dc8dfcbf9a7b1beefa26da3d1a1b01c57363b1eae7140df92ed2871808`. Verdict commit: `928cf7e`.
+
+### Scores
+
+Percent, mean of 6 seeds, selected checkpoints unless stated:
+
+| Measure | L8 (8,000) | L16 (16,000) |
+|---|---|---|
+| **Billboard dev Tetrads** | 53.84 | 54.08 |
+| Billboard dev Tetrads, last checkpoint | 53.81 | 54.67 |
+| GuitarSet Tetrads | 26.63 | 27.79 |
+| SWD Tetrads | 58.06 | 58.86 |
+| Billboard `maj` recall | 77.25 | 75.94 |
+| Billboard `min` recall | 58.02 | 55.11 |
+| Billboard dominant-7 recall | 26.03 | 32.10 |
+| Tetrads over 7/maj7/min7 time | 17.51 | 23.97 |
+| Billboard N recall | 55.48 | 57.56 |
+| Billboard N recall, last checkpoint | 57.71 | 60.61 |
+| False N (chord time called N) | 0.99 | 1.22 |
+
+### Contrasts per seed
+
+Billboard dev Tetrads:
+
+| Seed | L8, selected | L16, selected | L16 − L8, selected | L16 − L8, last | L16 selected at update |
+|---|---|---|---|---|---|
+| 20290110 | 53.65 | 54.94 | +1.295 | +0.770 | 14,400 |
+| 20290120 | 54.27 | 54.49 | +0.217 | +1.165 | 7,200 |
+| 20290130 | 54.60 | 54.25 | −0.344 | +0.780 | 12,800 |
+| 20290140 | 52.40 | 52.31 | −0.088 | +1.306 | 5,600 |
+| 20290150 | 54.22 | 54.57 | +0.347 | +0.603 | 10,400 |
+| 20290160 | 53.90 | 53.90 | +0.008 | +0.585 | 8,000 |
+| **Mean** | **53.84** | **54.08** | **+0.239** | **+0.868** | |
+
+### Gates
+
+| Rule | Value | Result |
+|---|---|---|
+| E1, L16 − L8 at least +0.5 | +0.239 | **fail** |
+| E2, 95% song interval above 0 | [−0.335, 0.859] | **fail** |
+| E3, L16 − L8 at the last checkpoint at least +0.25 | +0.868 | pass |
+
+All nine guards pass, but `min` recall only by 0.09 points:
+
+| Guard, L16 against L8 (points) | Limit | Mean | Distance from the limit | Worst seed | Result |
+|---|---|---|---|---|---|
+| GuitarSet Tetrads | −1.0 | +1.16 | 2.16 | +0.17 | pass |
+| SWD Tetrads | −1.0 | +0.80 | 1.80 | −0.24 | pass |
+| `maj` recall | −3.0 | −1.31 | 1.69 | −2.37 | pass |
+| `min` recall | −3.0 | −2.91 | **0.09** | −10.49 | pass |
+| dominant-7 recall | −1.0 | +6.07 | 7.07 | −2.86 | pass |
+| Tetrads over 7/maj7/min7 time | −1.0 | +6.46 | 7.46 | −0.66 | pass |
+| N recall, selected | −3.0 | +2.08 | 5.08 | −4.00 | pass |
+| N recall, last checkpoint | −3.0 | +2.89 | 5.89 | −2.69 | pass |
+| false N (upper limit) | +1.0 | +0.23 | 0.77 | +0.68 | pass |
+
+The worst `min` value, −10.49, is seed 20290130.
+
+### How firm the verdict is
+
+- The verdict does not change without any one seed. Without seed 20290110 the gain is only +0.03.
+- E2 also fails without any one song. Without the most influential song, 1168, the gain is +0.07.
+- The overfitting flag is not raised in either arm.
+- The two arms of a seed differ by at most 0.02 points in the selection score at update 800 and 0.09 at 4,000, although their weights are not identical.
+
+### Late gain: an observation, not a result
+
+- At the last checkpoint L16 beats L8 in all 6 seeds: +0.87 on average, seed interval [0.55, 1.18]. The locked rules forbid a rescue by the last checkpoint, so this does not change the verdict.
+- The selection score (GuitarSet/SWD) chose L16 checkpoints as early as update 5,600, 7,200 and 8,000. On Billboard dev, L16's last checkpoint is 0.60 points above its selected one.
+- For L8 the same gap is not consistent: about 0 here (selected minus last +0.03), but −0.35 in F-LEN-v1.
+- `min` recall is lower in L16 at the last checkpoint too: 51.60 against 55.66. The locked guards cover `min` only at the selected checkpoint.
+
+This study does not show why the gap exists.
+
+### Recall per chord type
+
+Billboard dev, percent, mean of 6 seeds:
+
+| Chord type | Reference seconds | L8, selected | L16, selected | L8, last | L16, last |
+|---|---|---|---|---|---|
+| `maj` | 11,929.9 | 77.25 | 75.94 | 76.92 | 75.79 |
+| `min` | 3,191.2 | 58.02 | 55.11 | 55.66 | 51.60 |
+| `7` | 2,084.6 | 26.03 | 32.10 | 27.75 | 34.23 |
+| `min7` | 1,724.1 | 11.45 | 19.53 | 13.75 | 29.26 |
+| `maj7` | 425.2 | 0.29 | 2.10 | 0.36 | 4.57 |
+| `hdim7` | 13.5 | 7.05 | 8.98 | 8.07 | 8.85 |
+
+- The other eight types (dim, aug, sus2, sus4, maj6, min6, minmaj7, dim7) are 0 at the selected checkpoint in every run.
+- Half-diminished 7 (`hdim7`) has only 13.5 s of reference, so it supports no claim.
+
+### L16's selection curve
+
+GuitarSet/SWD dev Tetrads mean, mean of 6 seeds, in points:
+
+| Update | 4,000 | 5,600 | 7,200 | 8,000 | 8,800 | 9,600 | 11,200 | 12,800 | 14,400 | 16,000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Learning rate | 1e-4 | 1e-4 | 1e-4 | 1e-4 | 5e-5 | 5e-5 | 5e-5 | 2.5e-5 | 2.5e-5 | 2.5e-5 |
+| Score | 40.8 | 41.5 | 42.0 | 42.1 | 42.0 | 42.4 | 42.3 | 42.2 | 42.2 | 42.2 |
+| Training loss | 1.61 | 1.46 | 1.34 | 1.30 | 1.20 | 1.17 | 1.11 | 1.05 | 1.01 | 0.98 |
+
+From update 8,000 on, the score stays between 42.0 and 42.4 while the training loss keeps falling. Billboard dev is not scored during training.
+
+### Early stopping (report only)
+
+**Outcome: SAFE, SAVES LITTLE. The rule is not cleared for use.** This has no effect on the length verdict.
+
+| Quantity, mean of 6 seeds | L8 | L16 | Limit |
+|---|---|---|---|
+| Updates saved | **7.5%** | 21.7% | at least 10% |
+| Loss, full-run selected − stopped (points) | +0.09 | −0.12 | at most 0.25 |
+| Loss, worst seed | +0.54 | 0.00 | at most 1.0 |
+| Hidden cost, last − stopped (points) | +0.06 | +0.48 | reported only |
+
+- In 10 of 12 runs the rule returns the same checkpoint as the full run. The exceptions are L8 at seed 20290110 and L16 at seed 20290130.
+- **The label is fragile.** L8's mean dominant-7 change is −0.88 against a limit of −1.0, and it comes from seed 20290110 alone. Dropping any one of the other five seeds gives COSTS POINTS. USABLE never results.
+
+### Limits
+
+- These 110 songs are exposed and were reused once more. The result says nothing about new songs.
+- It does not separate the updates from the stretched learning-rate schedule.
+- It shows neither convergence at 8,000 nor at 16,000, and says nothing about the best length in between.
+- A true gain of about 0.5 to 0.7 would probably have been missed ([section 5](#5-how-the-length-is-decided)).
+
+### NOT verified after the run
+
+- A replay of the GPU training.
+- The initial weights.
+- The song caches built on Kaggle: their hash equals F-LEN-v1's, but the verifier did not rebuild them.
+- The Kaggle session log.
+- Equal weights with the stop record on and off on a GPU; this was checked on CPU only.
+- There is no `result-verification.json`; the verifier's record is its handoff note. Its checks:
+  - Archive, pins, pairing, draws, exposure, the 20 checks, the learning rate and checkpoint selection.
+  - Rescoring from the raw annotations. Only Billboard Root differs from `verdict.json`, by up to 0.058, and Root is in no rule.
+  - The stop records, and a CPU replay of the 12 selected and 2 stopped checkpoints: 0 of 4,118,072 frames differ.
+
+### Next step
+
+By the locked exit (FLEN2-D5), there is no 32,000-update study before AAM, and this study gets no extra seeds, lengths, schedules, margins or patience values.
+
+**Next is the AAM protocol, at 8,000 updates with a fresh control. It is not written and not approved.** The AAM download (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14,710,551,938 bytes) is not authorized.
+
+One open point for that protocol, proposed by the main session and not decided: fix in advance which checkpoint counts, the selected or the last one, because the selection score may miss late Billboard gains.
+
+The representative model stays F-LEN-v1's L8 at seed 20280110, state sha256 `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. [The conditions for replacing the frozen teacher](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) are all still open. Nothing protected was opened.
 
 ## Appendix A: locked protocol v2
 

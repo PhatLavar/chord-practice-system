@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã khóa và chờ chạy Kaggle.** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026).** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -207,11 +207,16 @@ Muốn thử AAM vẫn cần một protocol riêng, và phải train lại nhán
 
 ## Độ dài train F-LEN-v2 — 26 December 2026
 
-**Đã khóa, đã viết code và kiểm tra trên máy; chưa train, chưa có kết quả.** [F-LEN-v2](../teachers/F_LEN_V2-VIE.md) so 16.000 lượt với 8.000 lượt trên các bài hát hiện có, với 6 seed mới. Thí nghiệm cũng ghi lại chỗ mà một luật dừng sớm sẽ dừng, nhưng không áp dụng luật đó. L8 vẫn là cách train làm gốc cho đến khi có kết luận khác. Thí nghiệm không dùng dữ liệu bổ sung và không mở dữ liệu đang giữ kín.
+**Đã chạy trên Kaggle và đã kiểm chứng ngày 27/12/2026.** [F-LEN-v2](../teachers/F_LEN_V2-VIE.md) so 16.000 lượt với 8.000 lượt trên các bài hát hiện có, với 6 seed mới. Thí nghiệm cũng ghi lại chỗ mà một luật dừng sớm sẽ dừng, nhưng không áp dụng luật đó. Thí nghiệm không dùng dữ liệu bổ sung và không mở dữ liệu đang giữ kín.
+
+**Kết quả (phần trăm thời gian đoán đúng trọn hợp âm trên Billboard dev, 6 seed):** L8 (8.000 lượt) 53,84, L16 (16.000 lượt) 54,08. **Kết luận: NO USEFUL GAIN (không đủ lợi).**
+
+- Cách train làm gốc khi thử dữ liệu mới vẫn là **L8**. Không được nói là F đã học hết mức.
+- Ở checkpoint cuối, L16 hơn L8 trung bình 0,87 điểm, ở cả 6 seed. Đây chỉ là quan sát; luật đã khóa không cho dùng checkpoint cuối để cứu kết quả.
+- Dừng sớm (chỉ để báo cáo): an toàn nhưng tiết kiệm ít; luật này chưa được phép dùng.
+- Teacher F + HMM hiện tại không thay đổi. [Kết quả và giới hạn](../teachers/F_LEN_V2-VIE.md#14-kết-quả-27122026).
 
 **Thứ tự công việc:**
 
-1. F-LEN-v2. **Việc tiếp theo:** PhatLavar chạy [t05](../../notebooks/teachers/t05_f_len_16k.ipynb), không gắn gì ([các bước](../teachers/F_LEN_V2-VIE.md#10-việc-phatlavar-cần-làm)).
-2. Protocol cho AAM, với độ dài làm gốc mà F-LEN-v2 chỉ ra và một nhánh đối chứng train lại. Protocol này chưa được viết và chưa được duyệt; việc tải AAM chưa được phép.
-
-Dù F-LEN-v2 cho kết quả thế nào cũng không thử 32.000 lượt trước AAM.
+1. F-LEN-v2: đã xong. Không thử 32.000 lượt trước AAM.
+2. **Tiếp theo:** protocol cho AAM, với 8.000 lượt và một nhánh đối chứng train lại. Protocol này chưa được viết và chưa được duyệt; việc tải AAM (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14.710.551.938 byte) chưa được phép. Một điểm còn mở, do phiên chính đề xuất và chưa được quyết định: định trước là tính điểm theo checkpoint được chọn hay checkpoint cuối.

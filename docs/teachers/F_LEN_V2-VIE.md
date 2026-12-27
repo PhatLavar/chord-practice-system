@@ -2,14 +2,15 @@
 
 [English](F_LEN_V2.md)
 
-**Trạng thái (26/12/2026): đã khóa, đã viết code, đã kiểm tra trên máy, chờ chạy Kaggle. Chưa train gì và chưa có kết quả.** Protocol LOCKED by PhatLavar ngày 26/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_LEN_V2.md#appendix-a-locked-protocol-v2). Thí nghiệm được thiết kế sau khi đã biết toàn bộ [kết quả F-LEN-v1](F_LEN_V1-VIE.md#12-kết-quả-26122026), trên cùng 110 bài hát.
+**Trạng thái (27/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: NO USEFUL GAIN, tức học 16.000 lượt không đủ lợi so với 8.000 lượt. Cách train làm gốc vẫn là L8 (8.000 lượt), và không được nói là F đã học hết mức.** Xem [kết quả](#14-kết-quả-27122026). Protocol LOCKED by PhatLavar ngày 26/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_LEN_V2.md#appendix-a-locked-protocol-v2). Thí nghiệm được thiết kế sau khi đã biết toàn bộ [kết quả F-LEN-v1](F_LEN_V1-VIE.md#12-kết-quả-26122026), trên cùng 110 bài hát.
 
-**Những gì giữ nguyên:** teacher đang dùng vẫn là F + HMM hiện tại. Cách train làm gốc khi thử dữ liệu mới vẫn là L8 (8.000 lượt) của F-LEN-v1, trừ khi kết luận của thí nghiệm này nói khác.
+**Những gì giữ nguyên:** teacher đang dùng vẫn là F + HMM hiện tại. Cách train làm gốc khi thử dữ liệu mới vẫn là L8 (8.000 lượt) của F-LEN-v1.
 
 | Mục | Đường dẫn |
 |---|---|
 | Config | [f-len-v2.json](../../configs/teachers/f-len-v2.json) |
 | Notebook | [t05_f_len_16k.ipynb](../../notebooks/teachers/t05_f_len_16k.ipynb), ghim ở tag `exp/f-len-v2` (`94ce7f7`) |
+| Kết luận | [verdict.json](../../reports/teachers/f-len-v2/verdict.json); từ Kaggle: [song-check.json](../../reports/teachers/f-len-v2/returned/song-check.json) |
 | Receipt | [setup-verification.json](../../reports/teachers/f-len-v2/setup-verification.json) |
 
 ## 1. Câu hỏi
@@ -147,6 +148,8 @@ Nếu là USABLE thì luật này cũng chỉ được dùng cho một lần tra
 
 ## 10. Việc PhatLavar cần làm
 
+**Đã làm xong ngày 27/12/2026; không chạy lại t05.** Phần dưới giữ lại để tra cứu.
+
 1. Tạo một notebook Kaggle mới ở chế độ **private** bằng cách import [t05_f_len_16k.ipynb](../../notebooks/teachers/t05_f_len_16k.ipynb).
 2. Bật Internet và chọn một GPU T4. **Không gắn gì** và không tải lên gì. Nếu có gắn kết quả của thí nghiệm cũ thì notebook sẽ bỏ qua.
 3. Chạy mọi cell từ trên xuống. Notebook chỉ in tiến độ và thời gian còn lại, không in điểm.
@@ -197,12 +200,12 @@ Người viết code báo là không làm khác bản khóa. Những chỗ bản
 - Việc hai nhánh học cùng bài hát trong 8.000 lượt đầu được kiểm tra bằng mã, trước khi train và một lần nữa khi chấm điểm.
 - Ở lượt 800 và 4.000, hai nhánh có cách train giống hệt nhau nên phải gần bằng điểm. Tại đó chỉ có điểm GuitarSet và SWD được lưu, không có điểm Billboard.
 
-## 13. Đã kiểm tra những gì
+## 13. Đã kiểm tra những gì trước khi chạy
 
 - **Người viết code, trước khi commit** ([receipt](../../reports/teachers/f-len-v2/setup-verification.json)):
   - Toàn bộ 561 test, 0 lỗi, 2 bỏ qua vì lúc đó chưa có tag; kiểm tra cấu trúc repo đạt.
   - Luật dừng sớm cho đúng 18 chỗ dừng ghi trong bản khóa. Trên CPU, bật hay tắt việc ghi lại dừng sớm thì model học ra giống hệt nhau.
-  - Với seed 20280110, code mới chọn đúng các bài mà L8 của F-LEN-v1 đã học. Chấm lại 18 lần chạy của F-LEN-v1 thì ra đúng y hệt `verdict.json` cũ; việc chấm lại này mới chỉ có người viết code báo cáo.
+  - Với seed 20280110, code mới chọn đúng các bài mà L8 của F-LEN-v1 đã học. Chấm lại 18 lần chạy của F-LEN-v1 thì ra đúng y hệt `verdict.json` cũ; sau đó phiên chính cũng đã chấm lại và ra kết quả y hệt (không có receipt).
   - Chạy thử: các cell nhận đầu vào, chạy thử và xuất kết quả của notebook đã chạy trên dữ liệu giả, bằng CPU, đủ 12 lần chạy và bước chấm điểm. Cell chạy chính được thử với một chương trình đóng thế cho việc train.
   - Kiểm tra dữ liệu bài hát trên máy: đạt. Dữ liệu đã xử lý trên máy Windows không trùng mã với bản trên Kaggle của F-LEN-v1; đây chỉ là thông tin báo cáo.
 - **Phiên chính, trên commit `94ce7f7`** (theo báo cáo của phiên chính, không có receipt):
@@ -213,6 +216,8 @@ Người viết code báo là không làm khác bản khóa. Những chỗ bản
 
 ### CHƯA kiểm chứng
 
+Danh sách này có từ trước khi chạy. Danh sách hiện tại nằm ở [mục 14](#chưa-kiểm-chứng-sau-khi-chạy).
+
 - Các lần chạy GPU, thời gian và bộ nhớ; thời gian chạy và điểm của L16.
 - Trên GPU, bật hay tắt việc ghi lại dừng sớm có cho model giống nhau không.
 - Kaggle có dựng lại đúng dữ liệu bài hát như trước không.
@@ -220,6 +225,152 @@ Người viết code báo là không làm khác bản khóa. Những chỗ bản
 - Dung lượng file kết quả khi có thêm các checkpoint dừng sớm.
 - Giới hạn mỗi phiên Kaggle và số giờ GPU còn lại.
 
-## 14. Kết quả
+## 14. Kết quả (27/12/2026)
 
-Chưa chạy.
+**Kết luận: NO USEFUL GAIN (không đủ lợi). Cách train làm gốc vẫn là L8 (8.000 lượt). Không được nói là F đã học hết mức, vì khoảng tin cậy vẫn chạm mức 0,5 điểm. Teacher F + HMM hiện tại không thay đổi.** Result-verifier đã xác nhận kết luận này.
+
+Cả 12 lần chạy đều xong trên Kaggle, không lần nào bị dừng: tổng 16.149 giây, khoảng 4,5 giờ GPU, trong khi ước tính là 4,2. Mỗi lần chạy L8 mất 991 đến 1.102 giây, L16 mất 1.649 đến 1.721 giây. Bước kiểm tra dữ liệu bài hát đạt, và dữ liệu đã xử lý trùng mã với lần F-LEN-v1 ở cả ba bộ bài hát. File kết quả: `runs/imports/f-len-v2-results.zip`, 510.133.288 byte, sha256 `c19094dc8dfcbf9a7b1beefa26da3d1a1b01c57363b1eae7140df92ed2871808`. Commit chứa kết luận: `928cf7e`.
+
+### Điểm số
+
+Tính bằng phần trăm, trung bình 6 seed, ở checkpoint được chọn (trừ khi ghi khác):
+
+| Thước đo | L8 (8.000 lượt) | L16 (16.000 lượt) |
+|---|---|---|
+| **Đúng trọn hợp âm, Billboard dev** | 53,84 | 54,08 |
+| Đúng trọn hợp âm, Billboard dev, checkpoint cuối | 53,81 | 54,67 |
+| Đúng trọn hợp âm, GuitarSet | 26,63 | 27,79 |
+| Đúng trọn hợp âm, SWD | 58,06 | 58,86 |
+| Nhận ra `maj` (Billboard) | 77,25 | 75,94 |
+| Nhận ra `min` (Billboard) | 58,02 | 55,11 |
+| Nhận ra hợp âm 7 (Billboard) | 26,03 | 32,10 |
+| Đúng trên các đoạn 7/maj7/min7 | 17,51 | 23,97 |
+| Nhận ra chỗ không có hợp âm, N | 55,48 | 57,56 |
+| Nhận ra N, checkpoint cuối | 57,71 | 60,61 |
+| Có hợp âm mà F nói "không có" (càng thấp càng tốt) | 0,99 | 1,22 |
+
+### Chênh lệch ở từng seed
+
+Điểm đúng trọn hợp âm trên Billboard dev:
+
+| Seed | L8, được chọn | L16, được chọn | L16 hơn L8, được chọn | L16 hơn L8, cuối | L16 được chọn ở lượt |
+|---|---|---|---|---|---|
+| 20290110 | 53,65 | 54,94 | +1,295 | +0,770 | 14.400 |
+| 20290120 | 54,27 | 54,49 | +0,217 | +1,165 | 7.200 |
+| 20290130 | 54,60 | 54,25 | −0,344 | +0,780 | 12.800 |
+| 20290140 | 52,40 | 52,31 | −0,088 | +1,306 | 5.600 |
+| 20290150 | 54,22 | 54,57 | +0,347 | +0,603 | 10.400 |
+| 20290160 | 53,90 | 53,90 | +0,008 | +0,585 | 8.000 |
+| **Trung bình** | **53,84** | **54,08** | **+0,239** | **+0,868** | |
+
+### Từng điều kiện
+
+| Điều kiện | Kết quả | |
+|---|---|---|
+| E1, L16 hơn L8 ít nhất 0,5 | +0,239 | **không đạt** |
+| E2, khoảng tin cậy 95% nằm hẳn trên 0 | [−0,335; 0,859] | **không đạt** |
+| E3, ở checkpoint cuối, L16 hơn L8 ít nhất 0,25 | +0,868 | đạt |
+
+Cả chín điều kiện an toàn đều đạt, nhưng riêng khả năng nhận ra `min` chỉ còn cách giới hạn 0,09 điểm:
+
+| Điều kiện an toàn, L16 so với L8 | Giới hạn | Trung bình | Còn cách giới hạn | Seed tệ nhất | |
+|---|---|---|---|---|---|
+| điểm trên GuitarSet | −1,0 | +1,16 | 2,16 | +0,17 | đạt |
+| điểm trên SWD | −1,0 | +0,80 | 1,80 | −0,24 | đạt |
+| nhận ra `maj` | −3,0 | −1,31 | 1,69 | −2,37 | đạt |
+| nhận ra `min` | −3,0 | −2,91 | **0,09** | −10,49 | đạt |
+| nhận ra hợp âm 7 | −1,0 | +6,07 | 7,07 | −2,86 | đạt |
+| điểm trên các đoạn 7/maj7/min7 | −1,0 | +6,46 | 7,46 | −0,66 | đạt |
+| nhận ra N, checkpoint được chọn | −3,0 | +2,08 | 5,08 | −4,00 | đạt |
+| nhận ra N, checkpoint cuối | −3,0 | +2,89 | 5,89 | −2,69 | đạt |
+| nói "không có hợp âm" nhầm (giới hạn trên) | +1,0 | +0,23 | 0,77 | +0,68 | đạt |
+
+Mức tệ nhất của `min`, −10,49, là ở seed 20290130.
+
+### Kết luận chắc đến đâu
+
+- Bỏ đi bất kỳ một seed nào thì kết luận vẫn giữ nguyên. Bỏ seed 20290110 thì L16 chỉ còn hơn 0,03 điểm.
+- Bỏ đi bất kỳ một bài nào thì E2 vẫn không đạt. Bỏ bài ảnh hưởng nhiều nhất (1168) thì L16 chỉ còn hơn 0,07 điểm.
+- Không nhánh nào bị cảnh báo học vẹt, tức thuộc lòng bài đã học thay vì giỏi lên.
+- Hai nhánh cùng seed chỉ lệch nhau nhiều nhất 0,02 điểm ở lượt 800 và 0,09 điểm ở lượt 4.000 (điểm trên GuitarSet và SWD), dù trọng số không giống hệt nhau.
+
+### Tiến bộ về cuối: chỉ là quan sát
+
+- Ở checkpoint cuối, L16 hơn L8 ở cả 6 seed, trung bình 0,87 điểm (khoảng tính theo seed là 0,55 đến 1,18). Luật đã khóa không cho dùng checkpoint cuối để cứu kết quả, nên kết luận không đổi.
+- Điểm dùng để chọn checkpoint (trên GuitarSet và SWD) đã chọn bản của L16 từ khá sớm: có seed ở lượt 5.600, 7.200 và 8.000. Trên Billboard dev, checkpoint cuối của L16 hơn checkpoint được chọn 0,60 điểm.
+- Với L8 thì khoảng cách này không ổn định: lần này gần như bằng 0 (checkpoint được chọn hơn checkpoint cuối 0,03 điểm), còn ở F-LEN-v1 thì checkpoint cuối hơn 0,35 điểm.
+- Ở checkpoint cuối, L16 cũng nhận ra `min` kém hơn L8: 51,60 so với 55,66. Luật đã khóa chỉ xét `min` ở checkpoint được chọn.
+
+Thí nghiệm này không cho biết vì sao có khoảng cách đó.
+
+### F nhận ra từng loại hợp âm đến đâu
+
+Billboard dev, phần trăm, trung bình 6 seed. Cột "Số giây" là tổng thời gian loại hợp âm đó thật sự xuất hiện trong 110 bài:
+
+| Loại hợp âm | Số giây | L8, được chọn | L16, được chọn | L8, cuối | L16, cuối |
+|---|---|---|---|---|---|
+| `maj` | 11.929,9 | 77,25 | 75,94 | 76,92 | 75,79 |
+| `min` | 3.191,2 | 58,02 | 55,11 | 55,66 | 51,60 |
+| `7` | 2.084,6 | 26,03 | 32,10 | 27,75 | 34,23 |
+| `min7` | 1.724,1 | 11,45 | 19,53 | 13,75 | 29,26 |
+| `maj7` | 425,2 | 0,29 | 2,10 | 0,36 | 4,57 |
+| `hdim7` | 13,5 | 7,05 | 8,98 | 8,07 | 8,85 |
+
+- Tám loại còn lại (dim, aug, sus2, sus4, maj6, min6, minmaj7, dim7) bằng 0 ở checkpoint được chọn trong mọi lần chạy.
+- `hdim7` chỉ xuất hiện 13,5 giây trong toàn bộ 110 bài, nên không rút ra được điều gì.
+
+### L16 học lên như thế nào
+
+Điểm trung bình trên GuitarSet và SWD dev, 6 seed. Loss là mức sai khi học, càng thấp càng tốt:
+
+| Lượt | 4.000 | 5.600 | 7.200 | 8.000 | 8.800 | 9.600 | 11.200 | 12.800 | 14.400 | 16.000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Tốc độ học | 1e-4 | 1e-4 | 1e-4 | 1e-4 | 5e-5 | 5e-5 | 5e-5 | 2,5e-5 | 2,5e-5 | 2,5e-5 |
+| Điểm | 40,8 | 41,5 | 42,0 | 42,1 | 42,0 | 42,4 | 42,3 | 42,2 | 42,2 | 42,2 |
+| Loss | 1,61 | 1,46 | 1,34 | 1,30 | 1,20 | 1,17 | 1,11 | 1,05 | 1,01 | 0,98 |
+
+Từ lượt 8.000 trở đi, điểm chỉ nằm trong khoảng 42,0 đến 42,4, trong khi loss vẫn giảm. Trong lúc train, notebook không chấm điểm trên Billboard dev.
+
+### Dừng sớm (chỉ để báo cáo)
+
+**Kết quả: SAFE, SAVES LITTLE (an toàn nhưng tiết kiệm ít). Luật dừng sớm chưa được phép dùng.** Phần này không ảnh hưởng đến kết luận về độ dài.
+
+| Mục, trung bình 6 seed | L8 | L16 | Giới hạn |
+|---|---|---|---|
+| Số lượt tiết kiệm được | **7,5%** | 21,7% | ít nhất 10% |
+| Điểm mất đi khi dừng sớm | +0,09 | −0,12 | nhiều nhất 0,25 |
+| Điểm mất đi ở seed tệ nhất | +0,54 | 0,00 | nhiều nhất 1,0 |
+| Phần mất ngầm: checkpoint cuối hơn checkpoint dừng sớm | +0,06 | +0,48 | chỉ báo cáo |
+
+- Số âm nghĩa là dừng sớm lại được điểm cao hơn.
+- Trong 10 trên 12 lần chạy, dừng sớm trả về đúng checkpoint mà train hết cũng chọn. Hai lần khác là L8 với seed 20290110 và L16 với seed 20290130.
+- **Kết quả này dễ đổi.** Ở L8, khả năng nhận ra hợp âm 7 giảm trung bình 0,88 điểm, sát giới hạn 1,0, và toàn bộ mức giảm đến từ một seed (20290110). Bỏ bất kỳ seed nào trong năm seed còn lại thì kết quả thành COSTS POINTS (làm mất điểm). Không trường hợp nào ra USABLE (dùng được).
+
+### Giới hạn
+
+- 110 bài này đã được dùng nhiều lần, và lần này lại dùng thêm một lần nữa. Kết quả không nói gì về bài hát mới.
+- Không tách được phần do số lượt và phần do các mốc tốc độ học giãn ra.
+- Không chứng minh F đã học hết mức ở 8.000 hay 16.000 lượt, và không cho biết độ dài nào tốt nhất ở khoảng giữa.
+- Nếu L16 thật sự chỉ hơn khoảng 0,5 đến 0,7 điểm thì nhiều khả năng thí nghiệm này đã bỏ sót ([mục 5](#5-cách-ra-kết-luận-về-độ-dài)).
+
+### CHƯA kiểm chứng sau khi chạy
+
+- Train lại trên GPU để xem có ra cùng kết quả không.
+- Trọng số khởi đầu.
+- Dữ liệu bài hát được dựng trên Kaggle: mã trùng với lần F-LEN-v1, nhưng verifier không tự dựng lại.
+- Nhật ký của phiên Kaggle.
+- Trên GPU, bật hay tắt việc ghi lại dừng sớm có cho model giống nhau không; việc này mới kiểm tra trên CPU.
+- Không có `result-verification.json`; kết quả kiểm tra nằm trong ghi chú bàn giao của verifier. Verifier đã làm những việc sau:
+  - Kiểm tra file ZIP, việc ghép cặp, thứ tự bài hát, 20 lần kiểm tra, tốc độ học và việc chọn checkpoint.
+  - Chấm lại từ nhãn gốc. Chỉ điểm nhận ra nốt gốc (Root) trên Billboard lệch so với `verdict.json`, nhiều nhất 0,058, và điểm này không nằm trong điều kiện nào.
+  - Kiểm tra các chỗ dừng sớm, rồi chạy lại 12 checkpoint được chọn và 2 checkpoint dừng sớm trên CPU: không lệch thời điểm nào trong 4.118.072.
+
+### Bước tiếp theo
+
+Theo điều đã khóa (FLEN2-D5), không thử 32.000 lượt trước AAM. Thí nghiệm này cũng không được thêm seed, thêm độ dài, đổi tốc độ học, mức điểm hay luật dừng sớm.
+
+**Tiếp theo là protocol cho AAM, với 8.000 lượt và một nhánh đối chứng train lại. Protocol này chưa được viết và chưa được duyệt.** Việc tải AAM (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14.710.551.938 byte) chưa được phép.
+
+Có một điểm còn mở cho protocol đó, do phiên chính đề xuất và chưa được quyết định: cần định trước là tính điểm theo checkpoint được chọn hay checkpoint cuối, vì điểm dùng để chọn có thể bỏ sót phần tiến bộ về cuối trên Billboard.
+
+Model đại diện vẫn là L8 của F-LEN-v1 với seed 20280110, mã sha256 của trọng số `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. [Các điều kiện để thay teacher hiện tại](F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại) đều chưa làm. Không mở dữ liệu nào đang giữ kín.
