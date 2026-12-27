@@ -1,0 +1,100 @@
+{
+  "protocol": "f-aam-v1",
+  "stage": "data",
+  "rehearsal": false,
+  "status": "TOO SLOW",
+  "aam_sha256": "ad5dc794cde6b2d97e11cd97920bd7997ffebfeaaaffab7e985a7e131d1ab0d5",
+  "revision": "f1d8d66bd272a666135cf77771207eccbcdccf1f",
+  "code_tag": "exp/f-aam-v1-data",
+  "isolated_python": true,
+  "workers": 6,
+  "timings": {
+    "file": 143.2,
+    "inventory": 0.1,
+    "labels": 488.0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "File",
+      "status": "pass",
+      "found": {
+        "name": "0001-1000-audio-mixes.zip",
+        "bytes": 14710551938,
+        "md5": "55feacbd10405191098f1906174c374b",
+        "sha256": "9fb1f63ad99825cfeacd30ffb88d4184c18f83ec367d301dcdfe448afb1b0ab4"
+      }
+    },
+    {
+      "step": 2,
+      "name": "Inventory",
+      "status": "pass",
+      "mixes": 1000,
+      "missing": [],
+      "extra": [],
+      "double": [],
+      "ignored_members": [],
+      "layout": [],
+      "problems": []
+    }
+  ],
+  "archive": {
+    "name": "0001-1000-audio-mixes.zip",
+    "bytes": 14710551938,
+    "md5": "55feacbd10405191098f1906174c374b",
+    "sha256": "9fb1f63ad99825cfeacd30ffb88d4184c18f83ec367d301dcdfe448afb1b0ab4"
+  },
+  "compute_seconds": 964.5,
+  "identity": {
+    "archive_sha256": "9fb1f63ad99825cfeacd30ffb88d4184c18f83ec367d301dcdfe448afb1b0ab4",
+    "aam_sha256": "ad5dc794cde6b2d97e11cd97920bd7997ffebfeaaaffab7e985a7e131d1ab0d5",
+    "labels_sha256": "d46e6e93f2d1fb90b62c55825c397ae9f15e30f17b89f7c7a9f7f3b52a7cb6ba",
+    "source_sha256_lf": {
+      "src/acr/experiments/f_aam/run.py": "c4d2d3f716466429a968654bb9948f6834128ad7969a60574d889c25566cdc1c",
+      "src/acr/experiments/f_aam/labels.py": "6a4c0cfe586b5cabe5391711296cc2f6e8e5bab0caaa01ea5ceedf5c087e5a36",
+      "src/acr/experiments/f_aam/mixes.py": "9ca1f377dc2fefc79c284c5de84aa5d45d2fd58c589c0a1e19584a6e58386684",
+      "src/acr/experiments/f_aux/cache.py": "2a88ddc33bcbfd0a6b377fb071d4712710a67faee442516f2a5c5b648279b0e8",
+      "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+      "src/acr/data/chroma.py": "3f2f4e5f04b6421769ff42e52857ad426669c2f541ae66b918eeb9988a45e2e2",
+      "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+      "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505"
+    },
+    "nnls": "e2ceebe140b283b5e18187c4565f0c74e67a7375bfd6e4fcf2a147850ad02e48",
+    "python": "3.13.6",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    }
+  },
+  "smoke": {
+    "songs": [
+      "0001",
+      "0084",
+      "0167",
+      "0250",
+      "0333",
+      "0416",
+      "0499",
+      "0582",
+      "0665",
+      "0748",
+      "0831",
+      "0914"
+    ],
+    "predicted_seconds": {
+      "preparation": 631,
+      "features": 8675,
+      "pitch": 10882,
+      "K1": 1088,
+      "K3": 176
+    },
+    "predicted_hours": 5.959168105269472,
+    "limit_hours": 5.0
+  },
+  "reason": "6.0 h predicted, 5 h allowed"
+}
