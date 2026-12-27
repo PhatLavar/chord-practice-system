@@ -296,6 +296,8 @@ def main(description=__doc__, plan=PLAN_LEN, evaluate=evaluate_matrix):
     result = evaluate(args.root, args.plan, args.smoke, args.workers)
     write_json(args.output, result)
     print("scorer:", result["verdict"], "; ".join(result.get("reasons", [])[:5]))
+    for note in result.get("notes", []):
+        print("note:", note)
 
 
 if __name__ == "__main__":

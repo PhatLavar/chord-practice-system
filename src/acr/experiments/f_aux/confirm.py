@@ -230,10 +230,10 @@ def verdict_rows(results, plan, smoke, read=numbers):
     return {s: {a: read(results[s, a]) for a in plan["order"]} for s in plan["seeds"]}
 
 
-def billboard_songs(results, plan, part):
-    """{arm: one {song: [correct, eligible]} per seed} on Billboard dev, selected checkpoint."""
+def billboard_songs(results, plan, part, kind="selected"):
+    """{arm: one {song: [correct, eligible]} per seed} on Billboard dev at one checkpoint."""
     return {
-        a: [results[s, a][part]["selected"]["billboard"]["songs"] for s in plan["seeds"]]
+        a: [results[s, a][part][kind]["billboard"]["songs"] for s in plan["seeds"]]
         for a in plan["order"]
     }
 

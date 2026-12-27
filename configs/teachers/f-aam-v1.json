@@ -1,0 +1,294 @@
+{
+  "protocol": "f-aam-v1",
+  "stage": "AAM windows at 8,000 updates",
+  "kind": "Teacher F (BTC, NNLS24): do 4 AAM windows per update beat 4 replayed song windows and no extra windows? Development claim only, on 110 exposed songs.",
+  "tag": "exp/f-aam-v1",
+  "locked": {
+    "date": "2026-12-27",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer-faam-v1.md",
+        "sha256": "3cbc7ffd1d5b9facd1db08331505b020276fd53427bdce85f7b6b90c2f6af4d6"
+      },
+      {
+        "path": ".claude/handoff/01-protocol-designer-flen-v2.md",
+        "sha256": "9600459eb91082de4aba94787c9aed4bfe5fa9f0f0d4517936a90bb738cca974"
+      }
+    ],
+    "decisions": "FAAM-D1 and FAAM-D3 to FAAM-D9 as recommended; nothing protected is opened",
+    "not_approved": "FAAM-D2: the download of 0001-1000-audio-mixes.zip needs its own yes",
+    "inherits": "f-len-v1 and f-len-v2 (base recipe L8), f-aux-v1 (arms C1 and M, loss shares)"
+  },
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "model_config": {
+    "path": "configs/baselines/btc-b11-guitarset-batch16.json",
+    "feature_size": 24
+  },
+  "seeds": [
+    20300110,
+    20300120,
+    20300130,
+    20300140,
+    20300150,
+    20300160
+  ],
+  "arms": {
+    "C0": "songs only: F-LEN's base recipe L8, trained again",
+    "C1": "4 extra replayed song windows per update: 1 GuitarSet, 1 SWD, 2 Billboard",
+    "A": "4 extra AAM windows per update"
+  },
+  "order": [
+    "C0",
+    "C1",
+    "A"
+  ],
+  "restart": "seed",
+  "training": {
+    "updates": 8000,
+    "check_every": 400,
+    "global_batch": 16,
+    "microbatch": 16,
+    "learning_rate": 0.0001,
+    "source_proportions": {
+      "guitarset": 1,
+      "swd": 1,
+      "billboard": 2
+    },
+    "selection_sources": [
+      "guitarset",
+      "swd"
+    ],
+    "augmentation": null,
+    "early_stopping": false,
+    "hmm": false,
+    "selection": "earliest strict maximum of the mean of GuitarSet and SWD dev Tetrads",
+    "learning_rate_schedule": "1e-4 to update 4,000, 5e-5 to update 6,000, then 2.5e-5"
+  },
+  "extra": {
+    "windows_per_update": 4,
+    "song_weight": 0.8,
+    "extra_weight": 0.2,
+    "replay_rng_seed_offset": 1000,
+    "aam_rng_seed_offset": 2000
+  },
+  "normalization": {
+    "mean": 0.4142470895443604,
+    "std": 0.7744170711982774,
+    "fit_partition": "train",
+    "refit_check_tolerance": 1e-06
+  },
+  "protected": {
+    "guitarset_players": [
+      "04"
+    ],
+    "billboard_partitions": [
+      "test",
+      "train_hidden"
+    ],
+    "rule": "never opened, scored or packaged"
+  },
+  "tools": {
+    "root": "runs/external/nnls-billboard",
+    "base_root": "runs/external/nnls-tools",
+    "host_sha256": "fd4d8c2bb62ff8c05d9fa5b7c89ebf43076c8ade452f123b966074966f7a1fd6",
+    "host_binary_sha256": "45a87177f3907ddc5e04309033f0abef5fe78e421c5b3c2410fbf492b0f3fc25",
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "transform_sha256_lf": "f93d582ba52b2b64392652a790f9798596779cf0d4f79a3e5afa541d850d3702",
+    "spectral_rollon_percent": 1
+  },
+  "frozen_sources": {
+    "src/acr/data/chroma.py": "3f2f4e5f04b6421769ff42e52857ad426669c2f541ae66b918eeb9988a45e2e2",
+    "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+    "configs/baselines/billboard-mixture.json": "c62d5fe7533698ffa1fbc2160892c5d4045e415b9a0e91cf93aa2ad9db1a92f1",
+    "configs/baselines/btc-b11-guitarset-batch16.json": "6ae4d209c12fbd2737da5a901066f398d1555d2cd8145974cb1306a7813e6bfd"
+  },
+  "earlier_song_cache": {
+    "protocol": "f-len-v2",
+    "source": "identity.inputs in run.json of the 12 returned runs",
+    "metadata_sha256": {
+      "guitarset": "3f2147a7a94e02267a9766260cb57a2907a2b6b30c7482f5797d9055e55037ba",
+      "swd": "78eda34edc37a12831e21b233b66b44b0f9b7fceb4f24cad1c99e44d88e56393",
+      "billboard": "f8c47895af112db46dd28beb9ce8828af23fe65e073f8d4488e164d3a25f7917"
+    }
+  },
+  "aam": {
+    "archive": {
+      "name": "0001-1000-audio-mixes.zip",
+      "source": "Zenodo 5794629 v1.1.0, CC BY 4.0",
+      "path": "data/raw/aux/aam/archives/0001-1000-audio-mixes.zip",
+      "bytes": 14710551938,
+      "md5": "55feacbd10405191098f1906174c374b"
+    },
+    "songs": {
+      "first": 1,
+      "last": 1000
+    },
+    "attribution": "AAM: Artificial Audio Multitracks Dataset v1.1.0, Fabian Ostermann and Igor Vatolkin, doi 10.5281/zenodo.5794629, CC BY 4.0. Changes: chroma extracted, labels partly masked, short excerpts cut.",
+    "audit_config": {
+      "path": "configs/auxaudit/aux-audit-v1.2.2.json",
+      "sha256_lf": "af5987f246b757078dbf275c51235585ba19c80de644f7baf0a6db1484f64446"
+    },
+    "pitch_config": {
+      "path": "configs/auxaudit/aux-audit-v1.2.1.json",
+      "sha256_lf": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+    },
+    "labels": {
+      "sounding_fraction": 0.5,
+      "sha256": "d46e6e93f2d1fb90b62c55825c397ae9f15e30f17b89f7c7a9f7f3b52a7cb6ba",
+      "rules": [
+        "A chord label counts when the song's bass and chord tracks support it (v1.2.2: exact or superset); otherwise ignored.",
+        "N counts only while no pitched instrument sounds, on the 0.01 s MIDI grid; otherwise ignored.",
+        "A chord label whose 24 chroma values are all 0 is ignored; N stays N there.",
+        "Time after the last label is ignored."
+      ]
+    },
+    "same_songs": {
+      "ids": [
+        "0001",
+        "0080",
+        "0192",
+        "0620",
+        "0758",
+        "0989"
+      ],
+      "small_pack": "data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3",
+      "length_seconds": 0.1,
+      "minimum_similarity": 0.9
+    },
+    "bad_files": {
+      "end_seconds": 0.1,
+      "minimum_peak": 0.01,
+      "maximum_full_scale_share": 0.01,
+      "maximum_empty_chroma_share": 0.02,
+      "maximum_songs": 20,
+      "report_full_scale_share": 0.001
+    },
+    "pitch_check": {
+      "minimum_win_share": 0.8,
+      "maximum_flagged_share": 0.02
+    },
+    "controls": {
+      "K1_songs": 100,
+      "K1_minimum_followed_share": 0.9,
+      "seed": 20261223
+    },
+    "minimum_labelled_hours": 30.0,
+    "level_percentiles": [
+      1,
+      99
+    ],
+    "excerpts": {
+      "count": 10,
+      "seconds": 20,
+      "seed": 20261223
+    },
+    "compute": {
+      "workers": 6,
+      "cap_seconds": 18000,
+      "smoke_songs": 12
+    }
+  },
+  "data_stage": {
+    "tag": "exp/f-aam-v1-data",
+    "work": "data/processed/f-aam-v1",
+    "reports": "reports/teachers/f-aam-v1",
+    "input": "runs/exports/f-aam-v1-inputs.zip",
+    "rehearsal_root": "runs/f-aam-v1-rehearsal"
+  },
+  "inputs_name": "f-aam-v1-inputs",
+  "inputs": {
+    "zip_sha256": null,
+    "manifest_sha256": null,
+    "cache_metadata_sha256": null,
+    "windows_sha256": null,
+    "songs": null,
+    "windows": null,
+    "labelled_frames": null
+  },
+  "parity": {
+    "probes": {
+      "aam": 10
+    },
+    "maximum_absolute_difference": 0.0001
+  },
+  "caps": {
+    "run_seconds": 2700,
+    "total_seconds": 32400,
+    "no_new_seed_after_session_seconds": 34200
+  },
+  "expected_seconds": {
+    "C0": 1050,
+    "C1": 1550,
+    "A": 1550
+  },
+  "decision": {
+    "primary": "Billboard dev Tetrads",
+    "checkpoint": "last",
+    "effect": 1.0,
+    "hurts": 1.0,
+    "selected_minimum": 0.0,
+    "limits": {
+      "guitarset": 1.0,
+      "swd": 1.0,
+      "maj": 3.0,
+      "min": 3.0,
+      "N": 3.0,
+      "false_N": 1.0,
+      "sevenths_time": 2.5,
+      "dominant": 5.0,
+      "min7": 2.0
+    },
+    "luck_percent": {
+      "guitarset": 0.1,
+      "swd": 2.2,
+      "maj": 0.0,
+      "min": 1.4,
+      "N": 3.7,
+      "false_N": 0.0,
+      "sevenths_time": 5.0,
+      "dominant": 4.5,
+      "min7": 4.9
+    },
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261119,
+      "interval": [
+        2.5,
+        97.5
+      ]
+    },
+    "billboard_dev_songs": 110,
+    "candidate_seed": 20300110,
+    "if_not_adopted": {
+      "protocol": "f-len-v1",
+      "arm": "L8",
+      "seed": 20280110,
+      "selected_state_sha256": "fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094"
+    }
+  },
+  "results": {
+    "name": "f-aam-v1-results.zip"
+  },
+  "implementer_readings": [
+    "Step 1: the runner never downloads. The first size or md5 mismatch asks for the one repeated download and is no verdict; the next run says so with --repeated-download, and a mismatch there is the STOP.",
+    "Step 2: any top folder is accepted, but a mix must be named by its four-digit song ID, alone or with 'mix' (0001.flac, 0001_mix.wav). Other audio names stop the run as UNKNOWN LAYOUT without a verdict on AAM, because they say nothing about the songs.",
+    "Step 3: chroma similarity is the median over frames of the cosine similarity of the two 24-bin NNLS chromas (stride 2, rollon 1, not normalized) over their common length; frames that are empty in both are skipped.",
+    "Step 4: 'labelled frames with empty chroma' are frames under any encodable chord label, supported by the MIDI or not. N is left out, because true N is silent. 'Full scale' is an absolute value of at least 32767/32768 in any channel.",
+    "Steps 5 and 6: the v1.2.1 code measures and scores every encodable chord segment of the songs left after step 4. K1's 100 songs and shifts, and K2's wrong labels, are drawn with v1.2.1's seed 20261223 from those songs; flagged songs are excluded afterwards.",
+    "Step 7: hours are counted on chroma frames of 4096/44100 s, after every mask and exclusion.",
+    "Step 8: F-AUX-v1's input check as it ran there: the median frame peak of the chord frames and that of all frames must both lie inside the songs' 1st to 99th percentile.",
+    "Frame rule: a frame takes the label at its start time, as for F's songs. The coordinator used the frame centre: 34.13 instead of 34.14 h.",
+    "N: inside an N label, only the parts of the 0.01 s MIDI grid in which no pitched track sounds stay N. Drums do not count.",
+    "Time limit: the 12-song smoke predicts the whole computing time; the 5 hours also count the seconds of interrupted sessions. Too slow is 'stop and report', not a verdict.",
+    "The excerpts are 16-bit mono WAV from the middle of ten songs, drawn with seed 20261223.",
+    "Songs without a labelled frame are listed in songs.csv but are not in the packed chroma.",
+    "The last checkpoint gives every number of the verdict: contrasts, song interval, limits, both notes. The selected one gives only E4 and the report.",
+    "Exact limits pass: +1.0 in E1 and E3, 0 in E4 and every limit. E2 needs a lower end above 0. A - C1 = -1.0 is AAM HURTS.",
+    "A failed limit is reported but does not rename CHECKS DISAGREE or NO USEFUL GAIN; the note's order decides.",
+    "'A predicts less seventh time' compares the share of Billboard dev time that is predicted as 7, maj7 or min7.",
+    "INVALID also covers a missing or failed parity.json or input-check.json in the results, and runs with another AAM input than the pinned one.",
+    "'No new seed after 9.5 h' is checked by the notebook before each seed's first run; the session starts with its first cell.",
+    "The smoke uses 4 updates with 2 checks on synthetic songs. expected_seconds only serves the remaining-time estimate."
+  ]
+}

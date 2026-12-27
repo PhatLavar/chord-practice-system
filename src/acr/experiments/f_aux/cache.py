@@ -205,20 +205,30 @@ def single_threaded():
 
 
 def extract_chunk(task):
-    """[(name, stride-2 chroma)] of a few clips: chroma.extract's steps, one process per clip."""
+    """[(name, stride-2 chroma)] of a few audio files."""
     clips, tools = task
+    return extract_waves(((name, *mono(Path(path).read_bytes())) for name, path in clips), tools)
+
+
+def extract_waves(waves, tools):
+    """[(name, stride-2 chroma)] of (name, mono samples, rate): chroma.extract's steps.
+
+    One Sonic Annotator process per recording, all in one launch.
+    """
     verify_tools(tools)
     result = []
     with tempfile.TemporaryDirectory(prefix="f-aux-") as temporary:
-        folder, durations = Path(temporary), []
-        for index, (_, path) in enumerate(clips):
-            samples, rate = mono(Path(path).read_bytes())
+        folder, names, durations = Path(temporary), [], []
+        for index, (name, samples, rate) in enumerate(waves):
+            names.append(name)
             samples = librosa.resample(
                 samples, orig_sr=rate, target_sr=nnls.RATE, res_type="soxr_hq"
             )
             durations.append(len(samples) / nnls.RATE)
             padded = np.pad(samples, (0, nnls.BLOCK))
             sf.write(folder / f"{index:04d}.wav", padded, nnls.RATE, subtype="FLOAT")
+        if not names:
+            return []
         script = folder / "extract.sh"
         script.write_text(SCRIPT, encoding="utf-8", newline="\n")
         subprocess.run(
@@ -234,7 +244,7 @@ def extract_chunk(task):
             check=True,
             capture_output=True,
         )
-        for index, (name, _) in enumerate(clips):
+        for index, name in enumerate(names):
             text = (folder / f"{index:04d}.csv").read_text(encoding="utf-8")
             times, x = nnls.parse_csv(text)
             result.append((name, x[times < durations[index]][::2]))
@@ -459,12 +469,24 @@ def package(plan_path=PLAN, cache=None, output=None):
     members["probes/reference.npz"] = reference.getvalue()
     for path in sorted(cache.iterdir()):
         members["cache/" + path.name] = path.read_bytes()
-    manifest = dict(
+    head = dict(
         name=name,
         protocol=plan["protocol"],
         rights="PRIVATE: contains isolated-guitar-chords audio and features. Internal research "
         "only; do not publish or redistribute.",
         reference_tools=meta["tools"],
+    )
+    return dict(
+        seal(head, members, output, (2026, 12, 24)),
+        cache_metadata_sha256=sha256_file(cache / "metadata.json"),
+    )
+
+
+def seal(head, members, output, date):
+    """Write `members` ({path: bytes}) and their manifest as one reproducible Kaggle Input ZIP."""
+    name = head["name"]
+    manifest = dict(
+        head,
         files=[
             dict(member=m, sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
             for m, raw in sorted(members.items())
@@ -475,7 +497,7 @@ def package(plan_path=PLAN, cache=None, output=None):
     temporary = output.with_name(output.name + ".part")
     with zipfile.ZipFile(temporary, "x", zipfile.ZIP_DEFLATED) as archive:
         for member, raw in sorted(members.items()):
-            info = zipfile.ZipInfo(f"{name}/{member}", date_time=(2026, 12, 24, 0, 0, 0))
+            info = zipfile.ZipInfo(f"{name}/{member}", date_time=(*date, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, raw)
     temporary.replace(output)
@@ -484,7 +506,6 @@ def package(plan_path=PLAN, cache=None, output=None):
         bytes=output.stat().st_size,
         sha256=sha256_file(output),
         manifest_sha256=hashlib.sha256(members["manifest.json"]).hexdigest(),
-        cache_metadata_sha256=sha256_file(cache / "metadata.json"),
     )
 
 

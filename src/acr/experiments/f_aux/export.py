@@ -2,7 +2,7 @@
 
     python -m acr.experiments.f_aux.export --work runs/f-aux-v1 --output <...>/f-aux-v1-results.zip
 
-The ZIP holds predictions, logs, checkpoints and receipts; no clip audio and no clip features.
+The ZIP holds predictions, logs, checkpoints and receipts; no audio and no clip or AAM features.
 """
 
 import argparse
@@ -28,6 +28,11 @@ STUDY_SOURCES = {
     ),
     "f-len-v1": ("configs/teachers/f-len-v1.json", "notebooks/teachers/t04_f_len.ipynb"),
     "f-len-v2": ("configs/teachers/f-len-v2.json", "notebooks/teachers/t05_f_len_16k.ipynb"),
+    "f-aam-v1": (
+        "configs/teachers/f-aam-v1.json",
+        "notebooks/teachers/t06_f_aam.ipynb",
+        "reports/teachers/f-aam-v1/data-s*.*",
+    ),
 }
 FORBIDDEN = (".wav", ".mp3", ".flac")
 

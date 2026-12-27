@@ -1,7 +1,7 @@
 """F-AUX-v1 section 7: metrics from the saved timelines and the mechanical verdict.
 
 The later studies reuse the validity checks and metrics below; their decisions live in
-`confirm.py`, `length.py` and `length_v2.py`.
+`confirm.py`, `length.py`, `length_v2.py` and `f_aam/score.py`.
 
     python -m acr.experiments.f_aux.score --root runs/f-aux-v1/full --output <fresh json>
 
@@ -38,6 +38,7 @@ SCORERS = {
     "f-aux-v2": "acr.experiments.f_aux.confirm",
     "f-len-v1": "acr.experiments.f_aux.length",
     "f-len-v2": "acr.experiments.f_aux.length_v2",
+    "f-aam-v1": "acr.experiments.f_aam.score",
 }
 SHARED = ("protocol", "plan_sha256_lf", "smoke", "effective", "inputs", "source_sha256_lf")
 SHARED += ("torch", "numpy", "mir_eval", "python", "revision", "device")
@@ -237,7 +238,7 @@ def decide(arm, rows, interval, rule):
 
 
 def flat(scores):
-    """The numbers the verdict uses, from the selected checkpoint."""
+    """The numbers the verdict uses, from one checkpoint's scores."""
     billboard = scores["billboard"]
     values = dict(
         tetrads=billboard["metrics"]["tetrads"],

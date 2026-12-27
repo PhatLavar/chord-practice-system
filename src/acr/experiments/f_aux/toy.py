@@ -2,7 +2,8 @@
 
 import numpy as np
 
-from acr.data.clip_cache import FRAME_SECONDS, ClipWindows, pack
+from acr.data.clip_cache import FRAME_SECONDS, FRAMES, ClipWindows, pack
+from acr.data.windows import Windows
 from acr.vocabulary import chord_label
 
 SIZES = dict(guitarset=(4, 2), swd=(3, 2), billboard=(5, 4))
@@ -64,3 +65,13 @@ def clips(seed=1):
         x = np.concatenate([p[0] for p in parts])
         result[source] = ClipWindows(x, y, offsets, pack([frames] * count, seed))
     return result
+
+
+def aam(seed=2):
+    """{"aam": windows} of toy songs with plain chords and N; song 0 has no label at all."""
+    rng, result = np.random.default_rng(seed), {}
+    for index in range(6):
+        x, y = sequence(rng, int(rng.integers(150, 260)), (0, 1, 2, 15, 16))
+        y[:: 12 if index else 1] = -100
+        result[f"{index:04d}"] = dict(x=x, y=y)
+    return dict(aam=Windows(result, FRAMES, 0))

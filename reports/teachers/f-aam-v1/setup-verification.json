@@ -1,0 +1,212 @@
+{
+  "protocol": "f-aam-v1",
+  "base_commit": "7558d77",
+  "status": "implemented; the AAM archive was not downloaded, the data stage did not run on it, the input pins are null, no training run and no development score of this study was computed",
+  "protocol_note_sha256": "3cbc7ffd1d5b9facd1db08331505b020276fd53427bdce85f7b6b90c2f6af4d6",
+  "sources": [
+    "github.com/fabianostermann/ArtificialSongGenerator (MIT): read by the coordinator for the file name <ID>_mix.<ext>; no code copied",
+    "doi 10.1186/s13636-023-00278-7 (CC BY 4.0): read by the coordinator for the format, FLAC at 44.1 kHz"
+  ],
+  "tests": [
+    {
+      "command": "full suite, 48 modules in 4 parts, one torch thread each; the parts did not all run at once",
+      "ran_by_part": [
+        12,
+        144,
+        148,
+        309
+      ],
+      "ran": 613,
+      "failed": 0,
+      "skipped": 2,
+      "skip_reason": "tag exp/f-aam-v1 does not exist yet",
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "Part 3 ran before the rehearsal ZIP got FLAC members, parts 1 and 3 before f_aam/data.py became f_aam/run.py. The first go of part 2 failed one test, test_repository_layout: every experiment package needs a run.py. After the rename part 2 ran again as a whole"
+    },
+    {
+      "command": "python -m unittest test_notebook_setup test_f_aam_data test_f_aam test_repository_layout",
+      "where": "final code",
+      "ran": 57,
+      "failed": 0,
+      "skipped": 2,
+      "seconds": 64
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_f_aam*.py",
+      "where": "clean local clone of 7558d77 plus this change; no runs/, data/ or protocol notes",
+      "ran": 45,
+      "failed": 0,
+      "skipped": 1
+    },
+    {
+      "command": ".venv/Scripts/python tools/verify_structure.py",
+      "exit_code": 0
+    }
+  ],
+  "smoke": {
+    "note": "synthetic data only, CPU; install, parity, run, smoke and export cells of the notebook executed with Kaggle paths replaced and a made-up AAM input; before the rename of f_aam/data.py, which the notebook does not name",
+    "runs": 18,
+    "seconds": 747,
+    "scorer": "SMOKE_ONLY",
+    "null_pins": "refused",
+    "parity": "WSL, largest difference 0.0",
+    "partial_export": "18 missing runs reported, no verdict",
+    "run_cell": "executed with a stand-in for the training process: stops at a failed run, starts no new seed after 9.6 h, restarts the whole seed in a new session",
+    "first_go": "an earlier smoke ended INVALID (revision differs) because HEAD moved from 05acbd3 to 7558d77 during its last run"
+  },
+  "rehearsal": {
+    "command": ".venv/Scripts/python -I -m acr.experiments.f_aam.run --rehearsal",
+    "note": "20 local mixes, 6 of them re-encoded as 16-bit FLAC, 14 mp3; final code, alone on the machine",
+    "status": "complete",
+    "steps": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "seconds_by_step": {
+      "file": 0.2,
+      "inventory": 0.0,
+      "labels": 6.6,
+      "smoke": 78.6,
+      "same_songs": 25.2,
+      "features": 26.7,
+      "bad_files": 0.2,
+      "pitch": 45.1,
+      "controls": 157.8,
+      "hours": 0.1,
+      "level": 17.7,
+      "input": 23.4
+    },
+    "seconds": 381.9,
+    "input": {
+      "sha256": "020eda320e40484d35ef03ceabfce382649c2eb251d70aefaee97a0d69c119ce",
+      "bytes": 18941172,
+      "songs": 19,
+      "windows": 278,
+      "labelled_hours": 0.7106338120433359
+    },
+    "pitch_check": {
+      "segments": 1368,
+      "wins": 1298,
+      "win_share": 0.9488304093567251,
+      "minimum": 0.8,
+      "holds": true
+    },
+    "flagged": 0,
+    "controls": {
+      "K1_followed": 1.0,
+      "K2_wins": 59,
+      "K3_wins": 918,
+      "K3_segments": 947
+    },
+    "against_v1_2_1": "same win for all 1,368 segments; correlation differs by at most 1.8e-06, only in the FLAC songs",
+    "same_song_similarity_minimum": 0.9999999997596437,
+    "peaks": [
+      0.992,
+      1.026
+    ],
+    "tail_seconds": 2.721,
+    "largest_empty_chroma_share": 0.0,
+    "song_median_peaks_all_mp3_rehearsal": [
+      3.31,
+      4.18
+    ],
+    "level": {
+      "allowed": [
+        -0.5349147319793701,
+        4.96078100681305
+      ],
+      "found": {
+        "chord_frames": 3.655566453933716,
+        "all_frames": 3.666632890701294
+      }
+    },
+    "interruption": "the same rehearsal, before the rename, killed twice (in the smoke and in K1) and resumed: ZIP, song table and every step equal to the uninterrupted run; the final code gives the same ZIP"
+  },
+  "labels_0001_1000": {
+    "frame_rule": "label at the frame's start time",
+    "hours": {
+      "maj": 18.376,
+      "min": 15.532,
+      "N": 0.234,
+      "total": 34.142
+    },
+    "windows": 15809,
+    "windows_with_label": 13542,
+    "songs_without_label": 16,
+    "coordinator": {
+      "maj": 18.36,
+      "min": 15.53,
+      "N": 0.23,
+      "total": 34.12,
+      "windows": 15804,
+      "windows_with_label": 13540,
+      "songs_without_label": 16
+    }
+  },
+  "forecast_1000_songs": "1.3 to 1.6 h of computing with 6 workers, from the rehearsals; hashing, labels and packaging come on top",
+  "regression": {
+    "rescoring": {
+      "f-aux-v1": {
+        "result": "byte-identical to the committed verdict.json",
+        "sha256": "22d94ce5721e6ad30fdcf9b8f9329be4ff0513104f73b050d982cf191b99aa9c"
+      },
+      "f-aux-v2": {
+        "result": "byte-identical to the committed verdict.json",
+        "sha256": "49d3d2258aff1fb44ad61d231d29c7ae6a8944221a837fa424843a7800fdffd2"
+      },
+      "f-len-v1": {
+        "result": "byte-identical to the committed verdict.json",
+        "sha256": "012681d6e05be8d91e2c7364e4ef7f30bacd7d3882b084113238539d8387f12b"
+      },
+      "f-len-v2": {
+        "result": "byte-identical to the committed verdict.json",
+        "sha256": "02c8ed5b32ab3adf5d1066a1da0d6541dd12955fca4bb3e410f32091e3d61fdd"
+      }
+    },
+    "C0": "draw hash at seed 20280110 equal to the returned F-LEN-v1 L8 run"
+  },
+  "sha256_lf": {
+    "configs/teachers/f-aam-v1.json": "b664d63ff82c35deee2d0b3e79fb6bf0d56ff2a0dbfb30598c413307d2d69368",
+    "notebooks/teachers/t06_f_aam.ipynb": "a61a6edb47cce5b29078a0da39f8bf02d6ddc4e815469dd2cbea771d9a948560",
+    "tests/test_f_aam.py": "2094f2d640165c1d69f46ce30b892b018f926c33601e8303c9ec91509cd89ca4",
+    "tests/test_f_aam_data.py": "cd4582069afc8506722c42571fd28f035e3f477015e1e1792823d73c8a7f005b",
+    "tests/test_matrix_f_aam.py": "3a3e315facc99e6dd29afb476dda72e692aed001c164cefb7bb3b0598fb70cb7",
+    "tests/test_f_len_v2.py": "e88a0fcc9703ac5d3ca91d23a8f7be37c97373e33bdcd9480d0a8d4eadbedb7a",
+    "tests/test_notebook_setup.py": "9588aedf3df38bc0d5c29c079df435cf85b112821c4a6b4f9e7667d04515b9cf",
+    "src/acr/experiments/f_aam/__init__.py": "7dea527bcac0813101e180253fd33b697cdcb9d1f4b5cfa52829a4c854053610",
+    "src/acr/experiments/f_aam/inputs.py": "262780ad0392dcd3188223d1a9016ce5454c1314fd36a9eac19bef70f2c6c3cc",
+    "src/acr/experiments/f_aam/labels.py": "6a4c0cfe586b5cabe5391711296cc2f6e8e5bab0caaa01ea5ceedf5c087e5a36",
+    "src/acr/experiments/f_aam/mixes.py": "9ca1f377dc2fefc79c284c5de84aa5d45d2fd58c589c0a1e19584a6e58386684",
+    "src/acr/experiments/f_aam/run.py": "c4d2d3f716466429a968654bb9948f6834128ad7969a60574d889c25566cdc1c",
+    "src/acr/experiments/f_aam/score.py": "a5d620467bfc786fdbf3a9c6e85ac12919b69d23cfdee6187d10341b58398ce9",
+    "src/acr/experiments/f_aux/__init__.py": "d08ec5504f54175f92cd63c3d5eb81dc66ea85cd3f23c13006821e807838ec43",
+    "src/acr/experiments/f_aux/cache.py": "2a88ddc33bcbfd0a6b377fb071d4712710a67faee442516f2a5c5b648279b0e8",
+    "src/acr/experiments/f_aux/check.py": "0f41e3959ba28742dc7dcae90dba6027f36363857a8439d2e3abfd48d5c0cbab",
+    "src/acr/experiments/f_aux/confirm.py": "54156da9bdbab8df4756b44b94b25796eed0e2af6b44692fe309b90e70ec33f7",
+    "src/acr/experiments/f_aux/export.py": "f830ea604ad3ba4bd587ca0fe99b3a9a509092c42dd454ddf85b9e7482ffc011",
+    "src/acr/experiments/f_aux/length.py": "b9b70ccf0b46d64bf67a1c4867b16ab4ca85fce4252633d3b18b386014ba8af6",
+    "src/acr/experiments/f_aux/length_v2.py": "2153dea84a777b4ae8b4ed88abeb2f44ff6287086d3b9e8bb216a439c23fc17a",
+    "src/acr/experiments/f_aux/protocol.py": "d5666112abaea19e14d1e80a8a4d1aa337dcb25264152d3268745d8fe5007416",
+    "src/acr/experiments/f_aux/run.py": "cd7e83091b2d224771fc8e4a6a2caa795bd59d1cc063081a04d3bcd56846409d",
+    "src/acr/experiments/f_aux/score.py": "774b9fee39d627250b06c1b808d6ce5f9611923751eed51db9491bd428e61c97",
+    "src/acr/experiments/f_aux/toy.py": "31655d4bc3b578487187d250e0c85f406ebf86398a4066bdca94787c2a27eb67"
+  },
+  "not_verified": [
+    "the real archive: its size and md5, names, format and everything the eight steps find in it",
+    "computing time and memory on 1,000 songs",
+    "the data stage from a real tag exp/f-aam-v1-data with the real archive",
+    "Kaggle: parity on AAM excerpts, song cache, GPU run time and memory, session limits and quota",
+    "the scorer on real runs of this study"
+  ]
+}

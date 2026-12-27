@@ -3,6 +3,7 @@
 python -m acr.experiments.f_aux.check --cache data/processed/f-aux-v1 --output <json>
 
 The F-LEN studies have no clips and no --cache: only the song inputs and the NNLS tools are checked.
+F-AAM-v1 checks the same, and its pinned AAM input with the level rule of its data stage.
 """
 
 import argparse
@@ -68,8 +69,22 @@ def gate(source, median, low, high, finite):
     return dict(source=source, median_frame_peak=median, passed=not reasons, reasons=reasons)
 
 
-def song_check(plan):
-    """Pinned tools, F's normalization refit, finite chroma, and the last study's song cache."""
+def aam_check(plan, cache, data):
+    """Every pin of the AAM input, and its level against the training songs."""
+    from acr.experiments.f_aam import inputs  # it imports `gate` and `levels` from here
+
+    windows, metadata = inputs.load(cache, plan)
+    songs = windows[inputs.SOURCE].songs
+    found = inputs.level(plan, data["train"], songs)
+    counts = dict(songs=len(songs), windows=len(windows[inputs.SOURCE]))
+    return dict(counts, cache_metadata_sha256=metadata, level=found)
+
+
+def song_check(plan, cache=None):
+    """Pinned tools, F's normalization refit, finite chroma, and the last study's song cache.
+
+    With `cache`, also F-AAM-v1's input.
+    """
     check_tools(plan, read_json(Path(plan["tools"]["root"]) / "tools.json"))
     data, drift = load_songs(plan)  # stops if the refit misses F's stored scalar
     peaks = {}
@@ -79,8 +94,11 @@ def song_check(plan):
             raise ValueError("Nonfinite song training chroma: " + corpus)
         peaks[corpus] = levels(x)
     earlier, found = plan["earlier_song_cache"], data["cache_metadata_sha256"]
+    extra = dict(aam=aam_check(plan, cache, data)) if cache else {}
+    holds = not extra or extra["aam"]["level"]["passed"]
     return dict(
-        status="pass",
+        status="pass" if holds else "stop",
+        **extra,
         normalization_refit_drift=drift,
         normalization_refit_tolerance=plan["normalization"]["refit_check_tolerance"],
         songs={
@@ -152,10 +170,19 @@ def main():
     plan = load_plan(args.plan)
     scope = "training inputs only; no model, no score"
     if "auxiliary" not in plan:
-        result = dict(protocol=plan["protocol"], scope=scope, **song_check(plan))
+        if "aam" in plan and args.cache is None:
+            parser.error("--cache is required for a study with AAM")
+        result = dict(
+            protocol=plan["protocol"],
+            scope=scope,
+            **song_check(plan, args.cache if "aam" in plan else None),
+        )
         write_json(args.output, result)
-        print("song check pass; normalization drift", result["normalization_refit_drift"])
+        drift = result["normalization_refit_drift"]
+        print(f"song check {result['status']}; normalization drift", drift)
         print("same song cache as", result["same_song_cache_as"])
+        if result["status"] != "pass":
+            raise SystemExit("Input check hit a stop condition; stop and report")
         return
     if args.cache is None:
         parser.error("--cache is required for a study with clips")

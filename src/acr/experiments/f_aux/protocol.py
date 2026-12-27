@@ -1,4 +1,4 @@
-"""Locked numbers of F-AUX-v1, F-AUX-v2, F-LEN-v1 and F-LEN-v2, pins and protected-data rules."""
+"""Locked numbers of F-AUX, F-LEN and F-AAM studies, pins and protected-data rules."""
 
 import csv
 from pathlib import Path
@@ -191,11 +191,109 @@ LOCKED_SECTIONS_LEN_V2 = dict(
         minimum_saving=0.1,
     ),
 )
+
+# F-AAM-v1: 4 AAM windows per update against 4 replayed song windows and against no extra windows,
+# all at F-LEN's base length L8. The last checkpoint decides. `aam` is the local data stage.
+PLAN_AAM = Path("configs/teachers/f-aam-v1.json")
+ARMS_AAM = ("C0", "C1", "A")
+LOCKED_AAM = dict(
+    protocol="f-aam-v1",
+    stage="AAM windows at 8,000 updates",
+    seeds=[20300110, 20300120, 20300130, 20300140, 20300150, 20300160],
+    order=list(ARMS_AAM),
+    restart="seed",
+    caps=dict(run_seconds=2700, total_seconds=32400, no_new_seed_after_session_seconds=34200),
+    pairing=None,
+    pretraining=None,
+    auxiliary=None,
+)
+LOCKED_SECTIONS_AAM = dict(
+    training=dict(LOCKED_SECTIONS["training"], updates=8000, check_every=400),
+    extra=dict(
+        windows_per_update=4,
+        song_weight=0.8,
+        extra_weight=0.2,
+        replay_rng_seed_offset=1000,
+        aam_rng_seed_offset=2000,
+    ),
+    normalization=dict(LOCKED_SECTIONS["normalization"], refit_check_tolerance=1e-6),
+    aam=dict(
+        archive=dict(
+            name="0001-1000-audio-mixes.zip",
+            source="Zenodo 5794629 v1.1.0, CC BY 4.0",
+            path="data/raw/aux/aam/archives/0001-1000-audio-mixes.zip",
+            bytes=14710551938,
+            md5="55feacbd10405191098f1906174c374b",
+        ),
+        songs=dict(first=1, last=1000),
+        same_songs=dict(
+            ids=["0001", "0080", "0192", "0620", "0758", "0989"],
+            small_pack="data/raw/aux/aam/unpacked/tinyAAM/audio-mixes-mp3",
+            length_seconds=0.1,
+            minimum_similarity=0.9,
+        ),
+        bad_files=dict(
+            end_seconds=0.1,
+            minimum_peak=0.01,
+            maximum_full_scale_share=0.01,
+            maximum_empty_chroma_share=0.02,
+            maximum_songs=20,
+            report_full_scale_share=0.001,
+        ),
+        pitch_check=dict(minimum_win_share=0.8, maximum_flagged_share=0.02),
+        controls=dict(K1_songs=100, K1_minimum_followed_share=0.9, seed=20261223),
+        minimum_labelled_hours=30.0,
+        level_percentiles=[1, 99],
+        excerpts=dict(count=10, seconds=20, seed=20261223),
+        compute=dict(workers=6, cap_seconds=18000, smoke_songs=12),
+    ),
+    parity=dict(probes=dict(aam=10), maximum_absolute_difference=1e-4),
+    decision=dict(
+        checkpoint="last",
+        effect=1.0,
+        hurts=1.0,
+        selected_minimum=0.0,
+        limits=dict(
+            guitarset=1.0,
+            swd=1.0,
+            maj=3.0,
+            min=3.0,
+            N=3.0,
+            false_N=1.0,
+            sevenths_time=2.5,
+            dominant=5.0,
+            min7=2.0,
+        ),
+        luck_percent=dict(
+            guitarset=0.1,
+            swd=2.2,
+            maj=0.0,
+            min=1.4,
+            N=3.7,
+            false_N=0.0,
+            sevenths_time=5.0,
+            dominant=4.5,
+            min7=4.9,
+        ),
+        bootstrap=dict(resamples=10000, seed=20261119, interval=[2.5, 97.5]),
+        billboard_dev_songs=110,
+        candidate_seed=20300110,
+        if_not_adopted=dict(
+            protocol="f-len-v1",
+            arm="L8",
+            seed=20280110,
+            selected_state_sha256=(
+                "fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094"
+            ),
+        ),
+    ),
+)
 SPECS = {
     "f-aux-v1": (LOCKED, LOCKED_SECTIONS, ARMS),
     "f-aux-v2": (LOCKED_V2, LOCKED_SECTIONS_V2, ARMS_V2),
     "f-len-v1": (LOCKED_LEN, LOCKED_SECTIONS_LEN, ARMS_LEN),
     "f-len-v2": (LOCKED_LEN_V2, LOCKED_SECTIONS_LEN_V2, ARMS_LEN_V2),
+    "f-aam-v1": (LOCKED_AAM, LOCKED_SECTIONS_AAM, ARMS_AAM),
 }
 
 
