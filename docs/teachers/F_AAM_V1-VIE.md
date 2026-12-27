@@ -1,0 +1,290 @@
+# F-AAM-v1: các bài nhạc nhân tạo của AAM có giúp teacher F trên bài hát thật không?
+
+[English](F_AAM_V1.md)
+
+**Trạng thái (27/12/2026): đã khóa, đã viết code, đã kiểm tra trên máy. Chưa tải AAM, chưa train gì và chưa có kết quả.** Protocol LOCKED by PhatLavar ngày 27/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_AAM_V1.md#appendix-a-locked-protocol-v1).
+
+**Đang chờ PhatLavar: việc tải AAM (FAAM-D2) chưa được duyệt.** Bản khóa cho phép viết code, thử code trên 20 bài AAM đã có sẵn trong máy và lưu code lên repo, không cho phép tải. Code cũng từ chối train cho đến khi dữ liệu AAM được chuẩn bị xong và bảy mã kiểm tra của nó được ghi vào config.
+
+**Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. HMM là bước làm mượt, giúp chuỗi hợp âm bớt nhảy lung tung. Cách train làm gốc vẫn là L8 (8.000 lượt trên bài hát). GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
+
+| Mục | Đường dẫn |
+|---|---|
+| Config | [f-aam-v1.json](../../configs/teachers/f-aam-v1.json) |
+| Notebook | [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb), ghim ở tag `exp/f-aam-v1`. **Tag này chưa có, nên notebook chưa chạy được** |
+| Tag (tên ghim một phiên bản code) | `exp/f-aam-v1-data` (`2b6d11f`) cho bước chuẩn bị dữ liệu; `exp/f-aam-v1` chỉ được tạo sau khi đã ghi các mã kiểm tra |
+| Receipt | [setup-verification.json](../../reports/teachers/f-aam-v1/setup-verification.json) |
+
+## 1. Câu hỏi
+
+F là model nghe nhạc rồi đoán hợp âm (nhóm nốt vang lên cùng lúc). AAM là một bộ bài nhạc do máy tính tạo ra, có sẵn nhãn hợp âm và file MIDI (bản ghi máy tính chơi nốt nào, lúc nào).
+
+Mỗi lượt học, F xem một số đoạn nhạc ngắn. Câu hỏi: nếu thêm 4 đoạn AAM vào mỗi lượt, thay vì thêm 4 đoạn lấy từ bài hát thật, thì F có đúng hơn ít nhất 1 điểm trên bài hát thật không? "Bài hát thật" ở đây là 110 bài Billboard dev, nhóm bài dùng để so sánh các model. Và F có giữ được các khả năng khác không: nhận ra hợp âm 7, nhận ra chỗ không có hợp âm, và điểm trên GuitarSet và SWD (hai bộ nhạc khác cũng dùng để kiểm tra)?
+
+**Ba điều phải loại trừ:**
+
+- "Cứ học thêm là hơn, không phải nhờ AAM." Nhánh C1 trả lời điều này.
+- "F hơn điểm vì đoán mọi thứ thành hợp âm đơn giản." AAM chỉ có hợp âm trưởng và thứ, hai loại cơ bản nhất, nên F có thể quên hợp âm 7 (trưởng hoặc thứ có thêm một nốt). Các giới hạn về hợp âm 7 trả lời điều này.
+- "Checkpoint (bản lưu của model) được chọn sao cho có lợi cho AAM." Checkpoint dùng để kết luận đã được định trước cho mọi nhánh.
+
+## 2. Đã biết những gì
+
+| Điều đã biết | Giá trị |
+|---|---|
+| Cách train làm gốc | L8, 8.000 lượt. Học gấp đôi không đủ lợi ([F-LEN-v2](F_LEN_V2-VIE.md#14-kết-quả-27122026)). Không được nói F đã học hết mức |
+| Trộn các đoạn chỉ có một hợp âm vào bài hát | có hại: kém C1 0,86 điểm, khả năng nhận ra chỗ không có hợp âm giảm từ 52,6 xuống 27,7 ([F-AUX-v1](F_AUX_V1-VIE.md)) |
+| Nhãn của AAM | đã được nhận vào; bước kiểm tra cao độ đạt 94,88%, nhưng mới thử trên 20 trong 3.000 bài ([AUX-AUDIT-v1.2](../baselines/AUX_AUDIT_V1_2-VIE.md)) |
+| Bài 0001–1000 | 42,63 giờ: trưởng 22,74, thứ 19,00, không có hợp âm 0,885. **Không có hợp âm 7** |
+| Phần nhãn mà MIDI xác nhận được | 33,90 trên 41,74 giờ; 18,8% không xác nhận được |
+| Còn lại để train sau khi bỏ các chỗ không chắc | khoảng 34,1 giờ |
+| Train F bằng AAM | dự án chưa từng làm |
+
+Một bài báo (arXiv 2508.05878) đã train một model khác với 192 bài AAM, chỉ xét hợp âm trưởng và thứ. Điểm trên Billboard tăng từ 77,55 lên 80,23, nhưng điểm trên một bộ nhạc khác (Winterreise) giảm từ 74,31 xuống 72,69. Bài báo không nói gì về hợp âm 7. Vì vậy, hơn 1 điểm là có thể xảy ra, không phải điều chắc sẽ có.
+
+## 3. Giai đoạn 1: chuẩn bị dữ liệu, tám bước tự động
+
+Mọi bước chạy trên máy của PhatLavar, trước khi train. Không ai phải nghe gì cả.
+
+**File cần tải, chỉ khi FAAM-D2 được duyệt:** `0001-1000-audio-mixes.zip`, Zenodo 5794629, 14.710.551.938 byte, giấy phép CC BY 4.0. Chương trình đọc từng bài trong ZIP, không chạy bất cứ thứ gì trong đó và không tải thêm file nào.
+
+| Bước | Kiểm tra gì | Bài không đạt | Dừng thí nghiệm khi |
+|---|---|---|---|
+| 1. File | đúng dung lượng và mã md5 | – | vẫn sai sau khi tải lại một lần |
+| 2. Đủ bài | mỗi bài trong 1.000 bài có đúng một file nhạc | – | thiếu, thừa hoặc trùng bài |
+| 3. Đúng bài đã kiểm tra trước đây | 6 bài đã biết phải có cùng độ dài và gần như cùng âm thanh | – | một trong 6 bài không đạt |
+| 4. File hỏng | mở được, đủ dài, không quá nhỏ, không bị vỡ tiếng nhiều, gần như không có chỗ trống dưới nhãn hợp âm | bị loại | hơn 20 bài hỏng |
+| 5. Kiểm tra cao độ | với mỗi hợp âm, nhãn đúng phải khớp âm thanh hơn các nhãn bị dịch đi | bài bị nghi sai thì loại | dưới 80% khớp, hoặc hơn 2% số bài bị nghi sai |
+| 6. Thử chính phép kiểm tra | cố ý dịch cao độ 100 bài và cố ý gắn nhãn sai: phép kiểm tra phải phát hiện được; nhạc thật của GuitarSet phải đạt | – | một phép thử không cho kết quả như mong đợi |
+| 7. Còn đủ nhiều | số giờ có nhãn sau khi bỏ các chỗ không chắc | – | còn dưới 30 giờ |
+| 8. Độ lớn | độ lớn của đặc trưng âm thanh nằm trong khoảng thường gặp ở bài hát thật | – | nằm ngoài khoảng đó |
+
+Nếu phải dừng thì kết luận là "AAM không dùng được theo cách đã thử". Không nới giới hạn và không tải ZIP thứ hai.
+
+**Những gì được đưa lên Kaggle:** một file ZIP **PRIVATE** gồm đặc trưng âm thanh, nhãn, phần ghi nguồn và mười đoạn AAM dài 20 giây. Mười đoạn này để Kaggle kiểm tra rằng nó tính ra đúng đặc trưng như trên máy.
+
+**Ghi nguồn:** "AAM: Artificial Audio Multitracks Dataset v1.1.0, Fabian Ostermann and Igor Vatolkin, doi 10.5281/zenodo.5794629, CC BY 4.0. Changes: chroma extracted, labels partly masked, short excerpts cut."
+
+## 4. Nhãn nào được dùng
+
+| Thời điểm trong bài AAM | F học gì |
+|---|---|
+| MIDI xác nhận được hợp âm | hợp âm trưởng hoặc thứ đó |
+| MIDI không xác nhận được (18,8% thời gian) | bỏ qua, phần còn lại của bài vẫn dùng |
+| Nhãn "không có hợp âm" (N), và không nhạc cụ nào chơi nốt (khoảng 0,23 giờ) | N |
+| Nhãn N nhưng vẫn có bè trầm (bass) hoặc giai điệu (khoảng 0,66 giờ) | bỏ qua |
+| Có nhãn hợp âm nhưng âm thanh trống | bỏ qua |
+| Sau nhãn cuối cùng của bài | bỏ qua |
+
+- **"Không xác nhận được" không có nghĩa là "sai".** Phần lớn là do thiếu nốt giúp phân biệt trưởng và thứ. Bỏ qua là cách an toàn.
+- **AAM không giúp F học N.** Chỉ khoảng 0,7% thời gian có nhãn là N, trong khi ở các bài Billboard dùng để train là khoảng 5%.
+- Đoạn nào không còn nhãn nào thì bị bỏ. Còn lại khoảng 13.540 đoạn. 16 bài không còn nhãn nào.
+
+## 5. Giai đoạn 2: ba nhánh
+
+| Nhánh | Thêm gì mỗi lượt | Vai trò | Thời gian mỗi lần chạy (ước tính) |
+|---|---|---|---|
+| **C0** | không thêm | cách train gốc L8, train lại; A phải hơn nhánh này mới đáng dùng | 1.050 giây |
+| **C1** | 4 đoạn lấy lại từ bài hát thật | học thêm bằng đúng chừng đó, nhưng không có dữ liệu mới | 1.550 giây |
+| **A** | 4 đoạn AAM | nhánh cần thử | 1.550 giây |
+
+- Ở C1 và A, bài hát chiếm 80% trọng số khi học, các đoạn thêm chiếm 20%.
+- Mọi nhánh học cùng các bài hát theo cùng thứ tự, bắt đầu giống nhau, mỗi lần 8.000 lượt.
+- **6 seed mới** (số khởi tạo ngẫu nhiên): 20300110, 20300120, 20300130, 20300140, 20300150, 20300160, tổng cộng 18 lần chạy.
+- **Không bỏ được nhánh nào.** Thiếu C1 thì không biết phần hơn là nhờ AAM hay nhờ học thêm. Thiếu C0 thì A có thể hơn một C1 vốn đã kém cách train gốc.
+
+## 6. Checkpoint nào dùng để kết luận
+
+**Checkpoint cuối cùng (lượt 8.000), cho cả ba nhánh.**
+
+- Điều này được quyết định **sau khi đã thấy kết quả F-LEN-v2**. Nó áp dụng như nhau cho mọi nhánh, và mọi seed đều mới.
+- Lý do: điểm dùng để chọn checkpoint chỉ dựa trên GuitarSet và SWD, không thấy Billboard. Trong 12 lần chạy L8 đã có, checkpoint cuối hơn trung bình 0,16 điểm trên Billboard.
+- Checkpoint được chọn vẫn được lưu và báo cáo, và không được cho kết quả trái ngược (điều kiện E4).
+
+## 7. Cách ra kết luận
+
+Thước đo chính là phần trăm thời gian F đoán đúng trọn hợp âm trên 110 bài Billboard dev, ở checkpoint cuối, trung bình 6 seed. Các mức dưới đây tính bằng điểm phần trăm. Đúng bằng mức yêu cầu thì tính là đạt.
+
+| Kiểm tra | Điều kiện | Để làm gì |
+|---|---|---|
+| **E1, chính** | A hơn C1 ít nhất 1,0 | chính dữ liệu AAM có ích |
+| E2 | khoảng tin cậy 95% của A trừ C1 nằm hẳn trên 0 | kết quả không chỉ nhờ vài bài |
+| E3 | A hơn C0 ít nhất 1,0 | đáng dùng thay cách train gốc |
+| E4 | ở checkpoint được chọn, A không kém C1 | hai checkpoint không trái ngược nhau |
+
+Khả năng đạt cả E1 và E3, chưa tính các giới hạn ở mục 8. "Dao động" là mức chênh lệch thay đổi giữa các seed; ở các thí nghiệm trước là từ 0,18 đến 0,64:
+
+| A thật sự hơn | Dao động 0,30 | Dao động 0,50 | Dao động 0,64 |
+|---|---|---|---|
+| 1,5 điểm | khoảng 100% | 99% | 95% |
+| 1,2 điểm | 91% | 74% | 66% |
+| 1,0 điểm | 33% | 33% | 33% |
+| 0,8 điểm | 1% | 6% | 10% |
+
+Kể cả khi AAM thật sự giúp hơn đúng 1,0 điểm thì cũng chỉ đạt một trong ba lần. Bản khóa chấp nhận điều này: lợi ít như vậy thì không đáng thêm một nguồn dữ liệu mới.
+
+## 8. Các giới hạn an toàn và khả năng báo động nhầm
+
+So A với C0 ở checkpoint cuối. "Báo động nhầm" là khả năng không đạt chỉ vì dao động ngẫu nhiên, dù AAM thật ra không làm thay đổi gì. Các số này ước tính từ hai thí nghiệm về độ dài.
+
+| Mục | Không được giảm quá | Mức của L8 | Báo động nhầm |
+|---|---|---|---|
+| điểm trên GuitarSet | 1,0 | 26,6 | 0,1% |
+| điểm trên SWD | 1,0 | 57,1 | 2,2% |
+| nhận ra hợp âm trưởng `maj` | 3,0 | 76,9 | khoảng 0% |
+| nhận ra hợp âm thứ `min` | 3,0 | 55,7 | 1,4% |
+| nhận ra chỗ không có hợp âm, N | 3,0 | 57,7 | 3,7% |
+| có hợp âm mà F nói "không có" (không được **tăng** quá) | 1,0 | 1,3 | khoảng 0% |
+| điểm trên các đoạn 7/maj7/min7 | 2,5 | 19,3 | 5,0% |
+| nhận ra hợp âm 7 | 5,0 | 27,7 | 4,5% |
+| nhận ra `min7` (mục mới) | 2,0 | 13,8 | 4,9% |
+
+- **Khả năng có ít nhất một mục báo động nhầm** là 6% đến 12% theo hai thí nghiệm về độ dài. Trường hợp xấu nhất là 26%.
+- Giới hạn cho hợp âm 7 rộng hơn trước. Nếu giữ mức cũ là 1,0 thì chỉ riêng may rủi đã loại oan AAM trong 32% đến 39% trường hợp.
+- **Điều phiên chính thấy khi thử phần mềm chấm điểm** ([mục 12](#12-đã-kiểm-tra-những-gì)): khi lấy L16 đóng vai A, khả năng nhận ra `min` giảm 4,06 điểm, vượt giới hạn 3,0. Như vậy chỉ thay đổi lượng học cũng có thể làm vượt giới hạn này. Luật đã khóa vẫn giữ nguyên. Báo cáo chỉ in sẵn mức chênh C1 so với C0 cho thước đo chính. Số của các mục khác được lưu theo từng nhánh và từng seed trong `verdict_numbers`, nên có thể tính mức chênh từ báo cáo.
+
+## 9. Các kết luận có thể có, xét theo thứ tự
+
+| Kết luận | Khi nào | Làm gì |
+|---|---|---|
+| INVALID (không hợp lệ) | mã kiểm tra lệch, các lần chạy không ghép cặp được, có số bị lỗi, hoặc thiếu lần chạy | chưa có kết luận; sửa nguyên nhân, giữ nguyên protocol |
+| AAM HURTS (AAM có hại) | A kém C1 từ 1,0 điểm | đóng lại |
+| **AAM HELPS (AAM có ích)** | E1–E4 và mọi giới hạn đều đạt | A chỉ mới là **ứng viên** |
+| NOT ADOPTED: LIMIT (không dùng, vì một giới hạn) | E1–E4 đạt nhưng một giới hạn không đạt | đóng lại; nêu rõ giới hạn nào và khả năng báo động nhầm. Không nói "có hại" nếu chỉ các mục hợp âm 7 không đạt |
+| NOT ADOPTED: CHECKS DISAGREE (không dùng, vì các kiểm tra không thống nhất) | E1 đạt nhưng E2, E3 hoặc E4 không đạt | đóng lại; nêu rõ kiểm tra nào |
+| NO USEFUL GAIN (không đủ lợi) | mọi trường hợp còn lại | đóng lại; ghi rõ nếu khoảng tin cậy vẫn chạm 1,0 |
+
+Báo cáo có thể kèm hai ghi chú, không làm đổi kết luận:
+
+- "Nhờ học thêm, không phải nhờ AAM": khi C1 hơn C0 ít nhất 1,0 điểm.
+- "Nghiêng về hợp âm đơn giản": khi A đoán ít hợp âm 7 hơn C0 ở cả 6 seed.
+
+**"Đóng lại" nghĩa là** thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc. Không thử tỷ lệ khác, không tải thêm ZIP, không thêm seed, không dùng checkpoint được chọn để cứu kết quả.
+
+## 10. Sau khi có kết luận, đã định trước
+
+- **Nếu AAM có ích:** ứng viên là A với seed 20300110 ở lượt 8.000. Teacher F + HMM hiện tại vẫn được giữ cho đến khi đủ ba việc: kiểm tra trên các bài chưa từng dùng hoặc PhatLavar quyết định rõ là bỏ qua; chỉnh lại HMM rồi so với F + HMM; và PhatLavar quyết định.
+- **Nếu không:** dữ liệu train của F giữ như hiện nay.
+- **Cả hai trường hợp đều có chung bước tiếp theo:** một protocol ngắn để chỉnh lại HMM cho F mới và so với F + HMM hiện tại. Bước này cần được duyệt riêng.
+
+**Kết quả sẽ không cho biết:** F có tốt hơn trên bài hát mới không, vì đây là thí nghiệm thứ năm dùng lại đúng 110 bài đó; tỷ lệ khác, nhiều AAM hơn hay nhiều bài thật hơn có tốt hơn không; AAM ảnh hưởng thế nào đến hợp âm 7 ngoài các giới hạn trên; hay bất cứ điều gì về HMM và student.
+
+## 11. Chi phí
+
+| Mục | Chi phí (ước tính, trừ khi ghi khác) |
+|---|---|
+| Tải file | 14,71 GB, một lần; khoảng 40 phút với mạng 50 Mbit/giây |
+| Chuẩn bị dữ liệu trên máy | 1,3 đến 1,6 giờ tính toán, cộng thêm một ít cho việc kiểm tra mã và đóng gói. Giới hạn cứng 5 giờ |
+| GPU trên Kaggle | 18 lần chạy, khoảng 6,9 giờ, cộng khoảng 1 giờ chuẩn bị |
+| Giới hạn GPU (cố định) | 45 phút mỗi lần chạy, tổng 9 giờ, tính cả các lần chạy bị dừng |
+
+Một phiên Kaggle khoảng 8 giờ là đủ, nếu Kaggle cho phép phiên dài như vậy (chưa kiểm chứng). Sau 9,5 giờ thì notebook không bắt đầu seed mới.
+
+## 12. Đã kiểm tra những gì
+
+**Người viết code** ([receipt](../../reports/teachers/f-aam-v1/setup-verification.json)):
+
+- Toàn bộ 613 test, 0 lỗi, 2 bỏ qua vì chưa có tag `exp/f-aam-v1`; kiểm tra cấu trúc repo đạt.
+- **Chạy thử bước chuẩn bị dữ liệu** trên 20 bài AAM đã có sẵn trong máy: cả 8 bước đạt, mất 382 giây. Đây chưa phải là chạy trên file thật.
+- Dừng giữa chừng rồi chạy tiếp vẫn cho ra đúng file như khi chạy một mạch.
+- **Chạy thử notebook** trên dữ liệu giả, bằng CPU, đủ 18 lần chạy và bước chấm điểm. Khi chưa có mã kiểm tra dữ liệu thì notebook từ chối chạy.
+- Chấm lại bốn thí nghiệm trước bằng code mới thì ra đúng y hệt kết quả cũ.
+
+**Phiên chính kiểm tra lại** (theo báo cáo của phiên chính, không có receipt):
+
+- Toàn bộ 613 test trên code cuối cùng: 0 lỗi, 2 bỏ qua cùng lý do. Trên bản clone sạch của `2b6d11f`, ba file test của F-AAM: 52 test, 0 lỗi, 1 bỏ qua.
+- **Nhãn:** dựng lại nhãn của lần chạy thử bằng một đoạn code khác, từ nhãn gốc và MIDI: 19 bài, 32.543 thời điểm, không lệch chỗ nào. Một phần code đọc file vẫn dùng chung, nên đây chưa phải là kiểm tra hoàn toàn độc lập.
+- **Luật cho N:** kiểm tra từng nốt trên cả 66 bài có nhãn N. Trong 34.325 thời điểm có nhãn N, code giữ 9.088 (0,234 giờ), phép kiểm tra giữ 9.079; lệch 57 thời điểm, khoảng 5 giây. Dữ liệu của lần chạy thử không có N nên lần đó chưa thử đến luật này.
+- **Phần mềm chấm điểm:** thử trên kết quả thật của F-LEN-v2, cho L8 đóng vai C0 và C1, L16 đóng vai A. Nó ra lại đúng các mức chênh lệch đã ghi (0,868 ở checkpoint cuối, 0,239 ở checkpoint được chọn) và kết luận NO USEFUL GAIN. **Đây chỉ là thử phần mềm, không phải kết quả về AAM.**
+
+## 13. Các bước chạy
+
+| Bước | Ai làm | Việc | Trạng thái |
+|---|---|---|---|
+| a | PhatLavar | quyết định có cho tải AAM không (FAAM-D2) | **còn mở** |
+| b | phiên chính | tải file ZIP và chạy bước chuẩn bị dữ liệu | chờ bước a |
+| c | phiên chính | ghi các mã kiểm tra, commit, tạo tag `exp/f-aam-v1` | chờ bước b đạt cả 8 bước |
+| d | PhatLavar | chạy t06 trên Kaggle | chờ bước c |
+| e | PhatLavar | gửi lại file kết quả | chờ bước d |
+
+PhatLavar không phải nghe hay kiểm tra bằng tay ở bước nào.
+
+**Lệnh của bước b và c** (phiên chính chạy):
+
+```powershell
+.venv/Scripts/python.exe -I -m acr.experiments.f_aam.run --archive data/raw/aux/aam/archives/0001-1000-audio-mixes.zip
+.venv/Scripts/python.exe -I -m acr.experiments.f_aam.inputs pin
+```
+
+**Bước d, trên Kaggle:**
+
+1. Tải `runs/exports/f-aam-v1-inputs.zip` lên thành một Dataset mới, để chế độ **PRIVATE**.
+2. Import [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb) thành một notebook private. Bật Internet, chọn một GPU T4 và gắn Dataset vừa tạo.
+3. Chạy mọi cell từ trên xuống, một mạch. Notebook chỉ in tiến độ, không in điểm.
+
+**Bước e:** tải `f-aam-v1-results.zip` về và đặt vào `runs/imports/`.
+
+**Nếu một bước kiểm tra trước khi train báo lỗi:** dừng lại và gửi thông báo lỗi.
+
+**Nếu một lần chạy bị dừng, hoặc đã quá 9,5 giờ nên không bắt đầu seed mới:**
+
+1. Chạy cell xuất kết quả. Cell này liệt kê các lần chạy còn thiếu rồi cố ý báo lỗi. Tải file ZIP chưa đủ về.
+2. Ở phiên thứ hai, gắn cả file ZIP đó và Dataset đầu vào, và chọn đúng loại GPU cũ.
+3. Nếu có seed đang dở thì ghi nguyên nhân vào `RESTART_CAUSE`, ví dụ `{20300120: "Kaggle session ended"}`.
+4. Chạy lại mọi cell. Seed nào đã xong cả ba lần chạy thì được giữ lại; seed đang dở chạy lại từ đầu.
+
+Khi đủ 18 lần chạy, kết quả được chấm một lần trên máy bằng lệnh dưới đây, rồi một verifier độc lập chấm lại:
+
+```powershell
+.venv/Scripts/python.exe -m acr.experiments.f_aam.score --root <returned>/full --output reports/teachers/f-aam-v1/verdict.json
+```
+
+## 14. Các quyết định
+
+| Mã | Quyết định | Trạng thái |
+|---|---|---|
+| **FAAM-D1** | Khóa thiết kế này | đã khóa |
+| **FAAM-D2** | Tải `0001-1000-audio-mixes.zip`, 14,71 GB | **chưa duyệt; cần PhatLavar đồng ý riêng** |
+| **FAAM-D3** | Kiểm tra cả 1.000 bài trước, trên máy, với luật dừng định sẵn | đã khóa |
+| **FAAM-D4** | Ba nhánh, 6 seed mới | đã khóa |
+| **FAAM-D5** | Kết luận theo checkpoint cuối, cho mọi nhánh | đã khóa |
+| **FAAM-D6** | Phải hơn ít nhất 1,0 điểm so với **cả** C1 và C0 | đã khóa |
+| **FAAM-D7** | Giới hạn cho hợp âm 7: 2,5 / 5,0 / 2,0 | đã khóa |
+| **FAAM-D8** | Bỏ qua hợp âm mà MIDI không xác nhận được, và N khi vẫn có bè trầm hoặc giai điệu | đã khóa |
+| **FAAM-D9** | Nếu AAM không đạt thì thôi thử dữ liệu bổ sung cho F, chuyển sang so sánh HMM | đã khóa |
+
+## 15. Những chỗ được hiểu cụ thể hơn khi viết code
+
+Người viết code báo là không làm khác bản khóa. Config ghi 19 điểm làm rõ. Các điểm chính:
+
+- Chương trình không tự tải gì. File sai lần đầu thì yêu cầu tải lại một lần; sai lần hai mới dừng thí nghiệm.
+- Tên file nhạc phải là số bài gồm bốn chữ số. Nếu tên khác hẳn thì chương trình dừng để hỏi, không kết luận gì về AAM.
+- 12 bài đầu được dùng để ước tính tổng thời gian. Nếu quá chậm thì dừng và báo lại, không phải là kết luận.
+- Mọi con số để kết luận lấy từ checkpoint cuối. Checkpoint được chọn chỉ dùng cho E4 và báo cáo.
+- A kém C1 đúng 1,0 điểm là AAM HURTS.
+
+## 16. Nguồn tham khảo
+
+Phiên chính tìm trên GitHub và đọc bài báo sau khi đã khóa. Bản khóa không thay đổi gì, và không chép code nào.
+
+| Nguồn | Giấy phép | Nội dung |
+|---|---|---|
+| [ArtificialSongGenerator](https://github.com/fabianostermann/ArtificialSongGenerator), chương trình đã tạo ra AAM | MIT | chỉ dùng hợp âm trưởng và thứ; một số bè đệm được bật hay tắt ngẫu nhiên |
+| Bài báo về AAM, EURASIP 2023, [doi 10.1186/s13636-023-00278-7](https://doi.org/10.1186/s13636-023-00278-7) | CC BY 4.0 | file nhạc là FLAC 44,1 kHz (nén không mất chất lượng). Tác giả nêu các hạn chế: nhịp đều, ít nhạc cụ, không có giọng hát |
+| [ChordMini](https://github.com/ptnghia-j/ChordMini), arXiv 2602.19778 | MIT | một hướng có thể xem xét sau này; chưa có kế hoạch và chưa được duyệt |
+
+- Vì bè đệm bật tắt ngẫu nhiên, có những chỗ ghi nhãn hợp âm mà không có nhạc cụ nào chơi hợp âm. Đây có lẽ là lý do của phần lớn nhãn không xác nhận được, nhưng chưa được chứng minh.
+- Bản khóa ghi là chưa đọc bài báo về AAM và chưa biết định dạng file. Hai điểm này nay đã rõ; bản khóa vẫn giữ nguyên văn.
+- Không tìm thấy chương trình công khai có sẵn nào để đọc nhãn hợp âm của AAM.
+
+## 17. CHƯA kiểm chứng
+
+- File AAM thật: dung lượng, mã md5, tên file, định dạng, và mọi điều mà tám bước sẽ tìm thấy trong đó.
+- Thời gian và bộ nhớ khi xử lý 1.000 bài.
+- 2.980 trong 3.000 bài AAM chưa từng được mở trong dự án này.
+- Trên Kaggle: việc tính lại đặc trưng của AAM, dữ liệu bài hát, thời gian chạy, bộ nhớ, giới hạn mỗi phiên và số giờ GPU còn lại.
+- Bước chấm điểm trên các lần chạy thật của thí nghiệm này.
+- Mọi mức dao động, khả năng báo động nhầm và khả năng đạt đều tính từ các thí nghiệm không có AAM.
+
+## 18. Kết quả
+
+Chưa chạy.

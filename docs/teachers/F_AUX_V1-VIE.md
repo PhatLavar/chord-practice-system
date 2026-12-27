@@ -17,6 +17,8 @@ F là model nghe nhạc rồi đoán hợp âm. Hiện F chỉ học từ bài h
 
 **Chỉ làm giai đoạn 1**, với jazznet và isolated-guitar-chords. AAM chưa được tải; giai đoạn 2 (AAM) cần PhatLavar duyệt riêng, kể cả việc tải. SECD đang tạm gác theo quyết định của PhatLavar ngày 24/12/2026.
 
+**Cập nhật ngày 27/12/2026:** giai đoạn 2 (train với AAM) chưa từng được duyệt theo protocol này và nay được thay bằng [F-AAM-v1](F_AAM_V1-VIE.md). Việc tải AAM vẫn chưa được duyệt.
+
 ## 2. Bốn nhánh so sánh
 
 Với cùng một seed (số khởi tạo ngẫu nhiên), mọi nhánh học cùng các đoạn bài hát, theo cùng thứ tự: 2.000 lần cập nhật, mỗi lần 16 đoạn. Dữ liệu bổ sung được cộng thêm, không thay chỗ bài hát. Có 3 seed, tổng cộng 12 lần chạy.

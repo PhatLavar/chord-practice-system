@@ -19,6 +19,8 @@ Does adding audited auxiliary clips to F's training improve chord recognition on
 
 **Stage 1 only**, with jazznet and isolated-guitar-chords. AAM is not downloaded; stage 2 (AAM) needs its own go and download approval from PhatLavar. SECD is on hold by PhatLavar's decision of 2026-12-24.
 
+**Update, 27 December 2026:** stage 2 (AAM training) was never approved under this protocol and is replaced by [F-AAM-v1](F_AAM_V1.md). The AAM download is still not approved.
+
 ## 2. The four arms
 
 All arms see the same song windows in the same order within a seed: 2,000 updates of 16 windows. Auxiliary data is added, never swapped in. Three seeds, so 12 runs.

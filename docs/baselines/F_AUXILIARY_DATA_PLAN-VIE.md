@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026).** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026). Thí nghiệm với AAM, [F-AAM-v1](../teachers/F_AAM_V1-VIE.md), đã khóa và đã viết code; việc tải AAM chưa được duyệt (27/12/2026).** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -219,4 +219,14 @@ Muốn thử AAM vẫn cần một protocol riêng, và phải train lại nhán
 **Thứ tự công việc:**
 
 1. F-LEN-v2: đã xong. Không thử 32.000 lượt trước AAM.
-2. **Tiếp theo:** protocol cho AAM, với 8.000 lượt và một nhánh đối chứng train lại. Protocol này chưa được viết và chưa được duyệt; việc tải AAM (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14.710.551.938 byte) chưa được phép. Một điểm còn mở, do phiên chính đề xuất và chưa được quyết định: định trước là tính điểm theo checkpoint được chọn hay checkpoint cuối.
+2. Protocol cho AAM, với 8.000 lượt và một nhánh đối chứng train lại: đã khóa và đã viết code, là F-AAM-v1 ở dưới.
+
+## Thí nghiệm train với AAM, F-AAM-v1 — 27 December 2026
+
+**Đã khóa, đã viết code và kiểm tra trên máy; chưa tải AAM, chưa train và chưa có kết quả.** [F-AAM-v1](../teachers/F_AAM_V1-VIE.md) hỏi: thêm 4 đoạn AAM vào mỗi lượt học có giúp F hơn so với thêm 4 đoạn bài hát thật (C1), và hơn cách train gốc L8 (C0) không? Thí nghiệm dùng 6 seed mới. Đây là phần từng được dự kiến làm giai đoạn 2 của F-AUX-v1, nay có protocol riêng.
+
+- **Trước khi train,** tám bước tự động kiểm tra cả 1.000 bài trên máy của PhatLavar, với luật dừng định sẵn.
+- **Muốn thành ứng viên,** AAM phải giúp hơn ít nhất 1,0 điểm trên Billboard dev so với cả C1 và C0, ở checkpoint cuối, và giữ được chín giới hạn an toàn.
+- **Nếu không đạt,** thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc (FAAM-D9).
+
+**Bước tiếp theo (còn mở):** PhatLavar quyết định FAAM-D2, tức có cho tải `0001-1000-audio-mixes.zip` (Zenodo 5794629, 14.710.551.938 byte, CC BY 4.0) hay không. Việc này **chưa được duyệt**. [Các bước sau đó](../teachers/F_AAM_V1-VIE.md#13-các-bước-chạy) đã được định sẵn.
