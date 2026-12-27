@@ -198,13 +198,13 @@
   },
   "inputs_name": "f-aam-v1-inputs",
   "inputs": {
-    "zip_sha256": null,
-    "manifest_sha256": null,
-    "cache_metadata_sha256": null,
-    "windows_sha256": null,
-    "songs": null,
-    "windows": null,
-    "labelled_frames": null
+    "zip_sha256": "9731d53045f67d044451215029e93049850a958fc90bfe046ffc31e230c7286c",
+    "manifest_sha256": "ddbc4fde2c45c6c1baecb1d8f9db7228b913d5bb02a1d193dd55fe51bc39285f",
+    "cache_metadata_sha256": "e002cf2261362614f6a9375b9292634c338c955d0c795a6704b6914bae25c592",
+    "windows_sha256": "66abcee064056e04e74b2686b5e4272919bafc659555b81a2c059a8cda305ca4",
+    "songs": 984,
+    "windows": 13542,
+    "labelled_frames": 1323344
   },
   "parity": {
     "probes": {

@@ -2,16 +2,25 @@
   "protocol": "f-aam-v1",
   "stage": "data",
   "rehearsal": false,
-  "status": "TOO SLOW",
+  "status": "complete",
   "aam_sha256": "ad5dc794cde6b2d97e11cd97920bd7997ffebfeaaaffab7e985a7e131d1ab0d5",
-  "revision": "f1d8d66bd272a666135cf77771207eccbcdccf1f",
+  "revision": "2383610e4403e60ee6054417da8bee2cac42b7e7",
   "code_tag": "exp/f-aam-v1-data",
   "isolated_python": true,
   "workers": 6,
   "timings": {
-    "file": 143.2,
-    "inventory": 0.1,
-    "labels": 488.0
+    "file": 34.4,
+    "inventory": 0.0,
+    "labels": 94.8,
+    "smoke": 68.4,
+    "same_songs": 24.0,
+    "features": 792.9,
+    "bad_files": 15.6,
+    "pitch": 1735.0,
+    "controls": 223.9,
+    "hours": 2.8,
+    "level": 10.9,
+    "input": 32.8
   },
   "steps": [
     {
@@ -36,6 +45,907 @@
       "ignored_members": [],
       "layout": [],
       "problems": []
+    },
+    {
+      "step": 3,
+      "name": "Same songs as audited",
+      "status": "pass",
+      "songs": [
+        {
+          "song": "0001",
+          "error": null,
+          "holds": true,
+          "length_difference": 0.0,
+          "similarity": 0.999898532595846
+        },
+        {
+          "song": "0080",
+          "error": null,
+          "holds": true,
+          "length_difference": 0.0,
+          "similarity": 0.9998692102665352
+        },
+        {
+          "song": "0192",
+          "error": null,
+          "holds": true,
+          "length_difference": 0.0,
+          "similarity": 0.999965410393329
+        },
+        {
+          "song": "0620",
+          "error": null,
+          "holds": true,
+          "length_difference": 0.0,
+          "similarity": 0.999959502020528
+        },
+        {
+          "song": "0758",
+          "error": null,
+          "holds": true,
+          "length_difference": 0.0,
+          "similarity": 0.9999380696772684
+        },
+        {
+          "song": "0989",
+          "error": null,
+          "holds": true,
+          "length_difference": 0.0,
+          "similarity": 0.9998711263403299
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Bad files",
+      "status": "pass",
+      "excluded": {},
+      "maximum_songs": 20,
+      "songs_above_0_1_percent_full_scale": [],
+      "songs_left": 1000
+    },
+    {
+      "step": 5,
+      "name": "Pitch check",
+      "status": "pass",
+      "P1": {
+        "segments": 69647,
+        "wins": 66274,
+        "win_share": 0.9515700604476862,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "P2": {
+        "files": 1000,
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "maximum": 0.02,
+        "holds": true,
+        "flagged_files": []
+      },
+      "identical_audio_with_other_labels": [],
+      "songs_without_chord_segment": [],
+      "segments_table": {
+        "path": "data/processed/f-aam-v1/pitch-segments.csv",
+        "sha256": "2f1e780a809bee3a392fa588ed5b66bd016021caf1e564872618e26f51f9f38b"
+      }
+    },
+    {
+      "step": 6,
+      "name": "Controls",
+      "status": "pass",
+      "seed": 20261223,
+      "K1": {
+        "files": 100,
+        "followed_share": 1.0,
+        "minimum": 0.9,
+        "valid": true,
+        "rows": [
+          {
+            "file": "0010",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "0015",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "0042",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0043",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0049",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0054",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0057",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0069",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0074",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0081",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "0082",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "0088",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "0099",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "0106",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0111",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "0121",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "0128",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "0133",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0163",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "0168",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0199",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0200",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0205",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0214",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "0218",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "0247",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0251",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "0273",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0310",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "0337",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "0344",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "0357",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "0358",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0365",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "0411",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0412",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "0430",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "0438",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "0457",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "0461",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0471",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "0472",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "0478",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0488",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0499",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0518",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "0527",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "0536",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "0541",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0550",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "0581",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0585",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "0591",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0610",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "0612",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0642",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "0648",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0658",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "0660",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0666",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0668",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "0669",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0684",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0686",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "0697",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "0707",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0710",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0711",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "0723",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "0745",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "0751",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0756",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0768",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "0772",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0778",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0807",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "0820",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0828",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "0835",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0837",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "0839",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "0849",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "0854",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0877",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "0879",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0880",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "0884",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "0892",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "0911",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0912",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0926",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "0930",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "0936",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0939",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "0950",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "0957",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "0963",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "0969",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "0981",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "0987",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          }
+        ]
+      },
+      "K2": {
+        "p1_on_wrong_labels": {
+          "segments": 69647,
+          "wins": 3071,
+          "win_share": 0.04409378724137436,
+          "minimum": 0.8,
+          "holds": false
+        },
+        "valid": true
+      },
+      "K3": {
+        "recordings": 120,
+        "P1": {
+          "segments": 947,
+          "wins": 918,
+          "win_share": 0.9693769799366421,
+          "minimum": 0.8,
+          "holds": true
+        },
+        "P2": {
+          "files": 112,
+          "flagged": 0,
+          "flagged_share": 0.0,
+          "maximum": 0.02,
+          "holds": true,
+          "flagged_files": []
+        },
+        "valid": true
+      }
+    },
+    {
+      "step": 7,
+      "name": "Enough left",
+      "status": "pass",
+      "minimum_hours": 30.0,
+      "songs": 1000,
+      "chord_frames_ignored_for_empty_chroma": 8,
+      "labelled_frames": 1323344,
+      "labelled_hours": 34.142208515998995,
+      "hours": {
+        "N": 0.23446994205089444,
+        "maj": 18.376039909297052,
+        "min": 15.531698664651046
+      },
+      "windows_before_dropping": 16057,
+      "windows": 13542,
+      "songs_without_label": [
+        "0001",
+        "0024",
+        "0127",
+        "0235",
+        "0243",
+        "0319",
+        "0368",
+        "0380",
+        "0488",
+        "0575",
+        "0645",
+        "0651",
+        "0696",
+        "0790",
+        "0868",
+        "0976"
+      ]
+    },
+    {
+      "step": 8,
+      "name": "Level",
+      "status": "pass",
+      "allowed_median": [
+        -0.5349147319793701,
+        4.96078100681305
+      ],
+      "gates": {
+        "chord_frames": {
+          "source": "aam",
+          "median_frame_peak": 3.71988582611084,
+          "passed": true,
+          "reasons": []
+        },
+        "all_frames": {
+          "source": "aam",
+          "median_frame_peak": 3.697895050048828,
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "song_training_frame_peaks": {
+        "frames": 1001898,
+        "p1": -0.5349147319793701,
+        "p25": 2.3879806995391846,
+        "median": 2.9681591987609863,
+        "p75": 3.583331346511841,
+        "p99": 4.96078100681305
+      },
+      "aam_frame_peaks": {
+        "frames": 1656283,
+        "p1": 1.2389569211006164,
+        "p25": 3.1989004611968994,
+        "median": 3.697895050048828,
+        "p75": 4.27441930770874,
+        "p99": 5.479222297668457
+      }
     }
   ],
   "archive": {
@@ -44,7 +954,7 @@
     "md5": "55feacbd10405191098f1906174c374b",
     "sha256": "9fb1f63ad99825cfeacd30ffb88d4184c18f83ec367d301dcdfe448afb1b0ab4"
   },
-  "compute_seconds": 964.5,
+  "compute_seconds": 3982.5,
   "identity": {
     "archive_sha256": "9fb1f63ad99825cfeacd30ffb88d4184c18f83ec367d301dcdfe448afb1b0ab4",
     "aam_sha256": "ad5dc794cde6b2d97e11cd97920bd7997ffebfeaaaffab7e985a7e131d1ab0d5",
@@ -87,14 +997,35 @@
       "0914"
     ],
     "predicted_seconds": {
-      "preparation": 631,
-      "features": 8675,
-      "pitch": 10882,
-      "K1": 1088,
-      "K3": 176
+      "preparation": 129,
+      "features": 2055,
+      "pitch": 1698,
+      "K1": 170,
+      "K3": 28
     },
-    "predicted_hours": 5.959168105269472,
+    "predicted_hours": 1.1331771363384127,
     "limit_hours": 5.0
   },
-  "reason": "6.0 h predicted, 5 h allowed"
+  "input": {
+    "path": "runs/exports/f-aam-v1-inputs.zip",
+    "bytes": 117047808,
+    "sha256": "9731d53045f67d044451215029e93049850a958fc90bfe046ffc31e230c7286c",
+    "manifest_sha256": "ddbc4fde2c45c6c1baecb1d8f9db7228b913d5bb02a1d193dd55fe51bc39285f",
+    "songs": 984,
+    "windows": 13542,
+    "labelled_frames": 1323344,
+    "labelled_hours": 34.142208515998995
+  },
+  "excerpts": [
+    "0537",
+    "0642",
+    "0779",
+    "0819",
+    "0827",
+    "0849",
+    "0855",
+    "0902",
+    "0934",
+    "0967"
+  ]
 }

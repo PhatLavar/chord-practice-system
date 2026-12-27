@@ -140,6 +140,7 @@ class DataStage(unittest.TestCase):
 
     def small_plan(self, small):
         plan = copy.deepcopy(load_plan(PLAN_AAM))
+        plan["inputs"] = dict.fromkeys(plan["inputs"])  # empty, also after the real pins are filled
         spec = plan["aam"]
         spec["songs"] = dict(ids=list(SONGS))
         spec["same_songs"].update(ids=["0001", "0400"], small_pack=str(small))

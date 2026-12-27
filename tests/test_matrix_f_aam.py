@@ -138,7 +138,7 @@ class Matrix(unittest.TestCase):
         self.assertEqual(changed[drift], original[drift])
 
     def test_invalid_matrices(self):
-        # Smoke runs, null pins and missing checks can never pass for the real matrix.
+        # Smoke runs, their input and missing checks can never pass for the real matrix.
         real = score.evaluate_matrix(self.root)
         self.assertEqual(real["verdict"], "INVALID")
         text = "\n".join(real["reasons"])
@@ -173,6 +173,11 @@ class Matrix(unittest.TestCase):
             write_json(folder / "checks/parity.json", dict(status="fail"))
             write_json(folder / "checks/input-check.json", dict(status="pass"))
             found = score.input_problems(folder / "full", runs, plan)
+            # An empty pin accepts nothing, not even a run without a recorded AAM input.
+            plan["inputs"]["cache_metadata_sha256"] = None
+            write_json(runs[SEEDS[0], "C0"] / "run.json", dict(identity=dict(inputs={})))
+            unpinned = score.input_problems(folder / "full", runs, plan)
+        self.assertEqual(unpinned, [f"{SEEDS[0]}/C0: AAM input differs from its pin", *found])
         self.assertEqual(
             found,
             [
