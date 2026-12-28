@@ -4,7 +4,7 @@
 
 **Trạng thái (28/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: NO USEFUL GAIN, tức AAM không giúp đủ nhiều. Thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc.** Xem [kết quả](#train-28122026-no-useful-gain). Protocol LOCKED by PhatLavar ngày 27/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_AAM_V1.md#appendix-a-locked-protocol-v1).
 
-**Việc tiếp theo, chưa được duyệt:** một protocol ngắn để chỉnh lại HMM cho F mới, rồi so với F + HMM hiện tại ([chi tiết](#bước-tiếp-theo)).
+**Việc tiếp theo, chưa được duyệt:** một protocol ngắn để chỉnh lại HMM cho F mới, rồi so với F + HMM hiện tại ([chi tiết](#bước-tiếp-theo)). **Cập nhật 28/12/2026:** PhatLavar chưa chọn làm bước này nên nó vẫn để mở và chưa được duyệt; thay vào đó, PhatLavar cho tìm tiếp dữ liệu train cho F ([khảo sát](../baselines/F_AUXILIARY_DATA_PLAN-VIE.md#khảo-sát-dataset-mới--28-december-2026)).
 
 **Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. HMM là bước làm mượt, giúp chuỗi hợp âm bớt nhảy lung tung. Cách train làm gốc vẫn là L8 (8.000 lượt trên bài hát). GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
 

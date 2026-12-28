@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026). Thí nghiệm với AAM, [F-AAM-v1](../teachers/F_AAM_V1-VIE.md), đã chạy và đã kiểm chứng: không đủ lợi (28/12/2026). Hướng này đã đóng: thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc.** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026). Thí nghiệm với AAM, [F-AAM-v1](../teachers/F_AAM_V1-VIE.md), đã chạy và đã kiểm chứng: không đủ lợi (28/12/2026). Thí nghiệm đó đã đóng, và L8 trên bài hát vẫn là cách train gốc. Cùng ngày, PhatLavar cho tìm tiếp dữ liệu train cho F: xem [khảo sát ngày 28/12/2026](#khảo-sát-dataset-mới--28-december-2026).** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -83,7 +83,7 @@ Quy ước đánh dấu: "đã kiểm chứng" nghĩa là đã kiểm tra trên 
 
 - [POP909](https://arxiv.org/pdf/2008.07142)-CL render ra audio (~8): vocabulary phong phú, domain pop, nhưng bản thân pipeline render là một can thiệp; chưa kiểm tra licence.
 - Slakh2100 (~6): chord suy ra từ MIDI, nhiễu; chưa kiểm tra licence.
-- RWC-Pop: chỉ khi lab mua RWC.
+- RWC-Pop: chỉ khi lab mua RWC. *(Cập nhật 28/12/2026: không cần mua nữa. Audio đã có trên Zenodo, licence CC BY-NC 4.0; xem [khảo sát mới](#khảo-sát-dataset-mới--28-december-2026).)*
 
 ### Bị loại
 
@@ -232,8 +232,92 @@ Muốn thử AAM vẫn cần một protocol riêng, và phải train lại nhán
 
 - A chỉ hơn C1 0,144 điểm và hơn C0 0,344 điểm, trong khi cần 1,0 ở cả hai.
 - Khả năng nhận ra `min7` (hợp âm thứ có thêm nốt bảy) giảm 6,08 điểm ở cả 6 seed, trong khi chỉ được giảm 2,0. Khả năng nhận ra hợp âm thứ thường tăng 5,83 điểm. Điểm trên các đoạn 7/maj7/min7 vượt giới hạn 0,010 điểm. Kết luận không phụ thuộc vào các giới hạn này, và kết luận AAM HURTS (A kém C1 từ 1,0 điểm) không áp dụng.
-- **Đã đóng (FAAM-D9):** thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc. Không thử tỷ lệ khác, không tải thêm ZIP, không thêm seed.
+- **Đã đóng (FAAM-D9):** thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc. Không thử tỷ lệ khác, không tải thêm ZIP, không thêm seed. *(Sau đó cùng ngày, PhatLavar cho tìm tiếp dữ liệu khác: [khảo sát](#khảo-sát-dataset-mới--28-december-2026).)*
 - Đã có năm thí nghiệm trong loạt này dùng đúng 110 bài đó, nên kết quả không nói gì về bài hát mới.
 - Teacher F + HMM hiện tại không thay đổi. [Kết quả và giới hạn](../teachers/F_AAM_V1-VIE.md#train-28122026-no-useful-gain).
 
-**Bước tiếp theo (còn mở, chưa được duyệt):** nằm ngoài kế hoạch này, là một protocol ngắn để chỉnh lại HMM cho L8 của F-LEN-v1, rồi so với F + HMM hiện tại ([chi tiết](../teachers/F_AAM_V1-VIE.md#bước-tiếp-theo)).
+**Bước tiếp theo:** [khảo sát dataset mới](#khảo-sát-dataset-mới--28-december-2026) ở dưới. Protocol chỉnh lại HMM cho L8 của F-LEN-v1 ([chi tiết](../teachers/F_AAM_V1-VIE.md#bước-tiếp-theo)) đã được đề nghị nhưng PhatLavar chưa chọn làm; việc này vẫn để mở và chưa được duyệt.
+
+## Khảo sát dataset mới — 28 December 2026
+
+**Ngày 28/12/2026, sau F-AAM-v1, PhatLavar cho tìm tiếp dữ liệu train cho F.** Quyết định này thay cho câu "thôi thử dữ liệu bổ sung cho F" ở phần việc tiếp theo. Kết luận và các luật của F-AAM-v1 không đổi. **Chưa dataset nào dưới đây được audit hay được nhận, và chưa được phép train gì.**
+
+### Các quyết định (PhatLavar, 28/12/2026)
+
+1. **Tìm tiếp dataset cho F.** Ưu tiên dataset có nhiều loại hợp âm khác nhau. Audio chỉ có một hợp âm mỗi đoạn cũng dùng được, và nên có audio. Thí nghiệm train mới nào cũng cần protocol riêng và cần được duyệt.
+2. **Chấp nhận dữ liệu có licence cấm dùng thương mại (NonCommercial, viết tắt là NC)** cho nghiên cứu phi thương mại này. Theo [hướng dẫn thận trọng của Creative Commons](https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/), model train bằng dữ liệu như vậy cũng phải giữ ở mục đích phi thương mại. Vì vậy, model nào đã học RWC thì phải ghi rõ và để riêng, không lẫn với F hiện tại. Đây không phải tư vấn pháp lý. Ukulele và Chords1217 từng bị loại vì NC thì vẫn bị loại; Chords1217 còn phải xin quyền truy cập.
+3. **Đã duyệt tải RWC-Pop:** audio từ Zenodo (khoảng 4,1 GB) và nhãn từ GitHub.
+4. **Protocol chỉnh lại HMM đã được đề nghị nhưng chưa được chọn làm.** Việc này vẫn để mở, chưa được duyệt, và không phải bước tiếp theo.
+
+### Tải RWC-Pop
+
+- **Nhãn: đã tải và mã kiểm tra khớp.** 206 file nhỏ, 794.136 byte, commit `0a1a6c31dbe73a7f5d44f7caef8cd0999402a4c2` của [rwc-annotations](https://github.com/rwc-music/rwc-annotations).
+- **Audio:** [Zenodo 18656623](https://zenodo.org/records/18656623), `RWC-P.zip`, 4.071.840.278 byte, md5 `960a11a2d7fb603ad0dae8428f53d4f0`.
+- **TRẠNG THÁI AUDIO (sẽ cập nhật): đang tải, chưa kiểm tra.**
+
+### Các ứng viên
+
+Điểm chấm theo [sáu tiêu chí đã duyệt](#tiêu-chí-chấm-điểm-phatlavar-đã-duyệt), mỗi tiêu chí 0–2 điểm, theo thứ tự: audio, licence, loại nhãn, số loại hợp âm, độ giống với nhạc đang dùng, quy mô. Điểm chỉ dựa trên thông tin mô tả và file nhãn.
+
+| Dataset | Điểm | Licence | Quy mô | Nhãn | Chưa kiểm tra, hoặc điểm yếu đã biết |
+|---|---|---|---|---|---|
+| **RWC-Pop** ([audio](https://zenodo.org/records/18656623), [nhãn](https://github.com/rwc-music/rwc-annotations), [bài báo](https://transactions.ismir.net/articles/10.5334/tismir.326)) | 2/1/2/2/2/1 = **10** | CC BY-NC 4.0 | 100 bài pop, 6,78 giờ có nhãn | giờ bắt đầu, giờ kết thúc và hợp âm; do Cho và Bello ghi, chuyển định dạng tháng 4/2026 | giờ của nhãn có khớp với bản audio năm 2026 không |
+| **BPSD v3** ([dữ liệu](https://zenodo.org/records/25488518), [bài báo](https://transactions.ismir.net/articles/10.5334/tismir.196)) | 2/2/2/1/1/1 = **9**, tạm tính | CC BY 3.0 | 32 chương nhạc của Beethoven × 4 bản thu đã hết bản quyền: 128 file WAV, 1,99 GB khi nén, khoảng 14,6 giờ (cộng từ bảng trong bài báo) | file hợp âm viết theo ký hiệu Harte, lấy từ bộ BPS-FH | chưa đếm được tỷ lệ từng loại hợp âm (Zenodo không phản hồi kịp); chỉ có 32 tác phẩm khác nhau |
+| **JazzSAMBA** ([dữ liệu](https://zenodo.org/records/24626406), [bài báo](https://arxiv.org/html/2609.34931)) | 2/1/1/2/1/1 = **8** | CC BY-NC-SA 4.0 | 76 bài jazz quen thuộc; bản phối ưu tiên dài 8,1 giờ, 2,57 GB | lấy từ bản nhạc viết sẵn rồi căn theo thời gian, nên người chơi có thể đánh khác nhãn | 50 bài thu không đồng thời chưa được đếm; vài bài có thể cũng có trong Billboard |
+
+### Các loại hợp âm trong RWC-Pop
+
+"Hợp âm có nốt bảy" là hợp âm ba nốt được thêm một nốt thứ tư. Ở đây có ba loại: `7`, `min7` (hợp âm thứ có thêm nốt bảy) và `maj7` (hợp âm trưởng có thêm nốt bảy).
+
+| Loại | Phần thời gian có nhãn |
+|---|---|
+| Hợp âm trưởng `maj` | 44,3% |
+| Hợp âm thứ `min` | 14,4% |
+| Ba loại có nốt bảy | **29,7%** (`min7` 14,3%; `maj7` 8,2%; `7` 7,2%) |
+| Hợp âm có ghi chú thêm hoặc bớt nốt | 2,9% |
+| Không có hợp âm, N | 2,5% |
+| Các loại hiếm | `maj6` 2,3%; `sus4` 1,4%; `dim` 0,8%; `sus2` 0,6%; `aug` 0,4%; `hdim7` 0,4%; `min6` 0,3%; `dim7` 0,1%; `minmaj7` 0,0% |
+
+So với các bài Billboard mà F đang học:
+
+| Nguồn | `7` | `min7` | `maj7` |
+|---|---|---|---|
+| RWC-Pop, 6,78 giờ | 0,49 giờ | 0,97 giờ | 0,56 giờ |
+| Billboard, 367 bài train, 22,0 giờ | 2,59 giờ (11,7%) | 1,96 giờ (8,9%) | 0,88 giờ (4,0%) |
+
+**Cách đếm:** các hợp âm nhiều nốt hơn nữa (9, 11, 13) được tính chung vào loại có nốt bảy tương ứng. Dòng Billboard còn tính cả hợp âm có ghi chú thêm hoặc bớt nốt vào loại gốc của nó, và 22,0 giờ này gồm cả 2,7 giờ hợp âm mà F không có lớp để học. Khi train, F bỏ nhãn của các hợp âm 9, 11, 13 này. Nếu chỉ đếm đúng các lớp của F thì `7`, `min7` và `maj7` có 0,47; 0,93 và 0,50 giờ trong RWC-Pop, còn trong Billboard là 2,12; 1,70 và 0,68 giờ ([receipt của Billboard](../../reports/p0/qualities.csv); phần đếm RWC-Pop chưa có receipt).
+
+**JazzSAMBA,** chỉ đếm trên 26 bài thu đồng thời (2,53 giờ): `7` 33,0%; `min7` 25,2%; `maj7` 17,0%; hợp âm trưởng thường 10,9%; hợp âm thứ thường 7,7%; `hdim7` 2,4%; `dim7` 1,3%. Ba loại có nốt bảy chiếm 75,3%.
+
+### Để sau hoặc ít giá trị
+
+| Dataset | Thông tin |
+|---|---|
+| MAPS | piano, khoảng 31 GB, CC BY-NC-SA 2.0 FR, phải điền đơn; không ghi rõ có loại hợp âm nào |
+| Multi-Keyboard 36-Class Piano Chord ([Zenodo 21077144](https://zenodo.org/records/21077144)) | CC BY 4.0; chỉ có `maj`, `min`, `dim` trong một quãng tám |
+| OGCP pilot (`Zaosusu/ogcp-pilot`) | 660 đoạn guitar, 14 loại hợp âm, CC BY 4.0 |
+| RWC Instruments ([Zenodo 17170844](https://zenodo.org/records/17170844)) | chỉ có nốt đơn, CC BY-NC 4.0 |
+| IdolSongsJp | 15 bài, cấm dùng thương mại; chưa tìm được cách truy cập |
+
+### Không dùng được
+
+| Dataset | Lý do |
+|---|---|
+| IDMT-SMT-Chords | trang của dataset ghi chỉ dùng để đánh giá; CC BY-NC-ND 4.0 |
+| osu2017 | 142 bài, chỉ có nhãn; audio nằm trên các trang sao chép game của bên thứ ba |
+| `SebastianBodza/decider-audio-pop909` | chỉ có phần test; licence ghi "other" |
+| `Leon299/chords1217`, `GVDVET/Chords`, `Leon299/chords_dataset` | không có trang mô tả, không có licence |
+| `Leon299/muse-cn-chord`, `ohollo/lmd_chords`, `PsiPi/captioned-ChordStream` | không có audio |
+| `ffatty/5000-chords` | trống |
+
+Trong các dataset một hợp âm mỗi đoạn trên Hugging Face, chưa thấy bộ nào tốt hơn jazznet, bộ đã thử trong F-AUX-v1 và v2.
+
+### Giới hạn của lần khảo sát
+
+- Chỉ tìm trên Zenodo, GitHub, Hugging Face và web, nên có thể còn sót.
+- Một lần tìm bị GitHub chặn vì quá giới hạn, và không mở được bài báo DAFx 2026.
+- NNLS24 phải tính từ audio. Đặc trưng chroma 12 cột không đổi sang NNLS24 được, còn CQT thì nhiều nhất cũng chỉ ra kết quả gần đúng.
+
+### Bước tiếp theo
+
+**Soạn protocol audit tự động cho RWC-Pop để PhatLavar duyệt.** Audit sẽ kiểm tra nhãn có khớp audio không, có bài nào trùng với các bài dùng để chấm điểm không, và NNLS24. Không bước nào cần PhatLavar nghe, và chưa được phép train gì.

@@ -6,17 +6,27 @@ Last updated: **28 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 
 ## 1. Current state and next authorized action
 
-**F-AAM-v1: RUN AND VERIFIED; VERDICT NO USEFUL GAIN; AUXILIARY DATA FOR F IS CLOSED, BASE RECIPE STAYS L8 ON SONGS (2026-12-28).** Do AAM's synthetic songs help teacher F on real songs? [Results, limits and locked note](docs/teachers/F_AAM_V1.md#training-28-december-2026-no-useful-gain) ([Vietnamese](docs/teachers/F_AAM_V1-VIE.md#train-28122026-no-useful-gain)), [config](configs/teachers/f-aam-v1.json), [verdict](reports/teachers/f-aam-v1/verdict.json). **The project teacher is still the frozen F + HMM.**
+**SEARCH FOR TRAINING DATA FOR F: REOPENED BY PHATLAVAR; RWC-POP APPROVED FOR DOWNLOAD, NOT AUDITED, NOT ADMITTED (2026-12-28).** After F-AAM-v1, PhatLavar decided to keep searching for datasets for F. [Survey, decisions and limits](docs/baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026) ([Vietnamese](docs/baselines/F_AUXILIARY_DATA_PLAN-VIE.md#khảo-sát-dataset-mới--28-december-2026)). **No training is authorized, and the project teacher is still the frozen F + HMM.**
+
+- **What to look for:** diverse chord qualities first; single-chord audio is acceptable; audio is preferred.
+- **NonCommercial licences are accepted** for this non-commercial research. A model that has seen RWC (CC BY-NC 4.0) must stay non-commercial under Creative Commons' cautious guidance, be labelled as such, and be kept apart from the current F. Not legal advice. Ukulele and Chords1217 stay rejected.
+- **Best candidates, scored on metadata and labels only:** RWC-Pop 10 of 12 (100 pop songs, 6.78 h labelled, sevenths 29.7%), BPSD v3 9 (provisional), JazzSAMBA 8.
+- **RWC-Pop labels:** downloaded and hash-checked, in `data/raw/aux/rwc-pop/` (ignored by Git).
+- **RWC-POP AUDIO STATUS (to be updated): downloading, not yet checked.**
+
+**Next step: draft an automatic audit protocol for RWC-Pop, for PhatLavar to approve.** It covers label/audio match, overlap with the evaluation songs, and NNLS24. No step needs PhatLavar to listen. A new training study needs its own protocol and approval.
+
+**F-AAM-v1: RUN AND VERIFIED; VERDICT NO USEFUL GAIN; STUDY CLOSED, BASE RECIPE STAYS L8 ON SONGS (2026-12-28).** Do AAM's synthetic songs help teacher F on real songs? [Results, limits and locked note](docs/teachers/F_AAM_V1.md#training-28-december-2026-no-useful-gain) ([Vietnamese](docs/teachers/F_AAM_V1-VIE.md#train-28122026-no-useful-gain)), [config](configs/teachers/f-aam-v1.json), [verdict](reports/teachers/f-aam-v1/verdict.json). **The project teacher is still the frozen F + HMM.**
 
 - **Billboard dev Tetrads, 6 seeds, last checkpoint:** C0 (L8, songs only) 53.59, C1 (plus replayed songs) 53.79, A (plus AAM) 53.93. A − C1 +0.144 and A − C0 +0.344 (+1.0 required for both), song interval of A − C1 [−0.489, 0.828].
 - **Limits:** two of nine fail. `min7` recall −6.08 (limit −2.0), down in all 6 seeds; time under sevenths −2.510 (limit −2.5), by 0.010, a coin toss. The verdict comes from E1 and does not depend on them. The verdict AAM HURTS does not apply. `min` recall rises by 5.83.
 - **Data stage:** passed 8 of 8 steps on 2026-12-28 ([details](docs/teachers/F_AAM_V1.md#18-results)).
 - **Exposure:** Billboard dev has now been used by five studies in this series, always the same 110 exposed songs. Nothing here is a claim about new songs.
-- **Closed by the locked rules (FAAM-D9):** auxiliary data for F; no ratio sweep, second ZIP, extra seed or rescue by the selected checkpoint. Do not run t06 again.
+- **Closed by the locked rules (FAAM-D9):** auxiliary data for F; no ratio sweep, second ZIP, extra seed or rescue by the selected checkpoint. Do not run t06 again. PhatLavar reopened the search for other data later the same day (above); the verdict and rules are unchanged.
 - **Protected data:** nothing is opened; `train_hidden`, Billboard test and GuitarSet player 04 stay sealed.
 - **NOT verified:** GPU training replay, starting weights, Kaggle song caches, session log ([list](docs/teachers/F_AAM_V1.md#17-not-verified)).
 
-**Next step (open, NOT approved): PhatLavar decides on a short HMM protocol.** Fixed in section 6 of the locked note: recalibrate the HMM for the new F, F-LEN-v1's L8 at seed 20280110, and compare it with the frozen F + HMM. It needs PhatLavar's own approval. The frozen F + HMM stays the project teacher until then ([details](docs/teachers/F_AAM_V1.md#next-step)).
+**HMM recalibration protocol: offered, not taken up, open and NOT approved; it is not the next step.** Section 6 of the locked note names it: recalibrate the HMM for the new F, F-LEN-v1's L8 at seed 20280110, and compare it with the frozen F + HMM. It needs PhatLavar's own approval. The frozen F + HMM stays the project teacher ([details](docs/teachers/F_AAM_V1.md#next-step)).
 
 **F-LEN-v2: RUN AND VERIFIED; VERDICT NO USEFUL GAIN; BASE RECIPE STAYS L8 (8,000 UPDATES), F NOT TO BE CALLED CONVERGED (2026-12-27).** [Results, limits and locked note](docs/teachers/F_LEN_V2.md#14-results-27-december-2026) ([Vietnamese](docs/teachers/F_LEN_V2-VIE.md#14-kết-quả-27122026)), [config](configs/teachers/f-len-v2.json), [verdict](reports/teachers/f-len-v2/verdict.json). **The project teacher is still the frozen F + HMM.**
 
@@ -91,7 +101,7 @@ Last updated: **28 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 - **For the later training protocol (nothing decided or trained):** notes above about MIDI 104 give F no NNLS input; use one NNLS recipe (F used rollon 1, A7 rollon 0); clips of a single chord need a mixing or pretraining design with a control F ([section 6](docs/baselines/AUX_AUDIT_V1_2.md#6-notes-for-the-later-training-protocol-nothing-decided-nothing-trained)).
 - **NOT verified:** A7 replay, full jazznet audio rescore (519 of 8,824 files done), absence of earlier unrecorded runs, Zenodo pages beyond the saved API JSON, the 2,980 AAM mixes.
 
-**Direction confirmed by PhatLavar (2026-12-23):** teacher F keeps NNLS24 chroma and the agreed architecture; the work now is enough accessible datasets; the student is deferred. (The work on more data for F closed on 2026-12-28 with F-AAM-v1, see above.) [New dataset survey](docs/baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--23-december-2026): SECD strict and isolated-guitar-chords are now audited (AUX-AUDIT-v2 and v2.2, above).
+**Direction confirmed by PhatLavar (2026-12-23):** teacher F keeps NNLS24 chroma and the agreed architecture; the work now is enough accessible datasets; the student is deferred. (F-AAM-v1 closed on 2026-12-28 without a gain; PhatLavar then reopened the search for data, see above.) [New dataset survey](docs/baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--23-december-2026): SECD strict and isolated-guitar-chords are now audited (AUX-AUDIT-v2 and v2.2, above).
 
 **Standing rule (PhatLavar, 2026-12-23):** no step may need PhatLavar to listen or check by hand. What cannot be settled automatically is recorded as inconclusive.
 
@@ -239,7 +249,8 @@ The broader ACR/MSA plan discusses musical section timelines. Current implemente
 1. This file: current state, latest user decision and working conventions. Then the [experiment registry](docs/EXPERIMENTS.md) and the [structure guide](docs/architecture/PROJECT_STRUCTURE.md).
    Report outline: [REPORT_OUTLINE.md](docs/report/REPORT_OUTLINE.md) ([Vietnamese](docs/report/REPORT_OUTLINE-VIE.md)).
    Latest data audit: [AUX-AUDIT-v2.2](docs/baselines/AUX_AUDIT_V2_2.md) (SECD ADMIT-WITH-MASK, verified, with a known label error; its section 7 covers v2.3, INCONCLUSIVE), after [AUX-AUDIT-v2](docs/baselines/AUX_AUDIT_V2.md) (isolated-guitar-chords ADMIT-WITH-MASK, verified). Before it: [AUX-AUDIT-v1.2.1](docs/baselines/AUX_AUDIT_V1_2.md) (A8 PASS for AAM and jazznet, verified) with the v1.2.2 AAM A4 correction (AAM ADMIT, verified), amending [AUX-AUDIT-v1.1](docs/baselines/AUX_AUDIT_V1_1.md) and [AUX-AUDIT-v1](docs/baselines/AUX_AUDIT_V1.md).
-   Latest teacher experiment: [F-AAM-v1](docs/teachers/F_AAM_V1.md) (verified: no useful gain from AAM's synthetic songs; auxiliary data for F is closed).
+   Latest teacher experiment: [F-AAM-v1](docs/teachers/F_AAM_V1.md) (verified: no useful gain from AAM's synthetic songs; study closed).
+   Latest data survey: [28 December 2026](docs/baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026) (RWC-Pop first, not audited).
    Before it: [F-LEN-v2](docs/teachers/F_LEN_V2.md) (verified: no useful gain from 16,000 updates, base recipe stays L8).
    Before it: [F-LEN-v1](docs/teachers/F_LEN_V1.md) (verified: longer training helps, base recipe L8).
    Before it: [F-AUX-v2](docs/teachers/F_AUX_V2.md) (verified: SCHEDULE, arm P not confirmed).
@@ -381,6 +392,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-27 | F-AAM-v1 (LOCKED by PhatLavar 2026-12-27; `2b6d11f`, tag `exp/f-aam-v1-data`): AAM's synthetic songs for teacher F, arms C0, C1 and A at 8,000 updates, 6 new seeds; implemented and locally checked, rehearsed on the 20 local mixes only. AAM is not downloaded, the input pins are empty, tag `exp/f-aam-v1` does not exist and nothing is trained. Docs: `docs/teachers/F_AAM_V1.md` + `-VIE.md`. Next, open: PhatLavar decides on the download (FAAM-D2, not approved). |
 | 2026-12-28 | F-AAM-v1: AAM file downloaded (FAAM-D2 approved by PhatLavar 2026-12-27) and data stage passed, 8 of 8 steps (first try `2383610` stopped by the time forecast; `582acfc`): 95.16% of 69,647 segments win, 0 songs flagged, 34.14 h with labels in 984 songs. Seven input pins filled, tag `exp/f-aam-v1`; not trained, no result about F. Next: PhatLavar runs t06 on Kaggle and returns the ZIP. |
 | 2026-12-28 | F-AAM-v1 returned from Kaggle and verified (`7d242b3`): **NO USEFUL GAIN**. C0 53.59, C1 53.79, A 53.93 Tetrads on Billboard dev; A − C1 +0.144, A − C0 +0.344 (+1.0 required). `min7` recall falls 6.08. Auxiliary data for F is closed, base recipe stays L8, frozen F + HMM unchanged. Next, open and not approved: a short protocol that recalibrates the HMM for F-LEN-v1's L8 and compares it with the frozen F + HMM. |
+| 2026-12-28 | PhatLavar reopened the search for training data for F after F-AAM-v1 (its verdict and rules are unchanged), accepted NonCommercial data for this non-commercial research, and approved the RWC-Pop download. Labels downloaded and hash-checked; audio downloading, not yet checked. [Survey](docs/baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026): RWC-Pop 10, BPSD v3 9 (provisional), JazzSAMBA 8; nothing audited or admitted. The HMM recalibration protocol was offered and not taken up; it stays open and unapproved. Next: draft an automatic audit protocol for RWC-Pop; no training is authorized. |
 
 ## 10. Copyable onboarding prompt
 

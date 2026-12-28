@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026). Its follow-up [F-LEN-v2](../teachers/F_LEN_V2.md), 16,000 against 8,000 updates, is run and verified: NO USEFUL GAIN, base recipe stays L8 (27 December 2026). The AAM study [F-AAM-v1](../teachers/F_AAM_V1.md) is run and verified: NO USEFUL GAIN (28 December 2026). This direction is closed: no more auxiliary data for F, and L8 on songs stays the base recipe.** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026). Its follow-up [F-LEN-v2](../teachers/F_LEN_V2.md), 16,000 against 8,000 updates, is run and verified: NO USEFUL GAIN, base recipe stays L8 (27 December 2026). The AAM study [F-AAM-v1](../teachers/F_AAM_V1.md) is run and verified: NO USEFUL GAIN (28 December 2026). That study is closed, and L8 on songs stays the base recipe. PhatLavar reopened the search for training data for F the same day: see the [survey of 28 December 2026](#new-dataset-survey--28-december-2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -83,7 +83,7 @@ Markings: "verified" means checked on the named source during the survey; "per p
 
 - [POP909](https://arxiv.org/pdf/2008.07142)-CL rendered to audio (~8): rich vocabulary, pop domain, but the rendering pipeline is itself an intervention; licence not checked.
 - Slakh2100 (~6): chords derived from MIDI, noisy; licence not checked.
-- RWC-Pop: only if the lab purchases RWC.
+- RWC-Pop: only if the lab purchases RWC. *(Update, 28 December 2026: no purchase is needed any more. The audio is on Zenodo under CC BY-NC 4.0; see the [new survey](#new-dataset-survey--28-december-2026).)*
 
 ### Rejected
 
@@ -232,8 +232,87 @@ An AAM comparison still needs its own protocol, with a fresh control at the chos
 
 - A − C1 is +0.144 and A − C0 is +0.344, with +1.0 required for both.
 - `min7` recall falls by 6.08 points (limit 2.0), in all 6 seeds; `min` recall rises by 5.83. Time under sevenths misses its limit by 0.010. The verdict does not depend on these limits, and AAM HURTS does not apply.
-- **Closed (FAAM-D9):** auxiliary data for F stops, and L8 on songs stays the base recipe. There is no ratio sweep, second ZIP or extra seed.
+- **Closed (FAAM-D9):** auxiliary data for F stops, and L8 on songs stays the base recipe. There is no ratio sweep, second ZIP or extra seed. *(PhatLavar reopened the search for other data later the same day: [survey](#new-dataset-survey--28-december-2026).)*
 - These 110 songs have now been used by five studies in this series, so the result says nothing about new songs.
 - The frozen F + HMM teacher does not change. [Results and limits](../teachers/F_AAM_V1.md#training-28-december-2026-no-useful-gain).
 
-**Next step (open, not approved):** outside this plan, a short protocol that recalibrates the HMM for F-LEN-v1's L8 and compares it with the frozen F + HMM ([details](../teachers/F_AAM_V1.md#next-step)).
+**Next step:** the [new dataset survey](#new-dataset-survey--28-december-2026) below. The HMM recalibration protocol for F-LEN-v1's L8 ([details](../teachers/F_AAM_V1.md#next-step)) was offered and not taken up; it stays open and unapproved.
+
+## New dataset survey — 28 December 2026
+
+**PhatLavar reopened the search for training data for F on 28 December 2026, after F-AAM-v1.** This replaces "auxiliary data for F is closed" as the next step. F-AAM-v1's verdict and rules do not change. **None of the datasets below is audited or admitted, and no training is authorized.**
+
+### Decisions (PhatLavar, 28 December 2026)
+
+1. **Keep searching for datasets for F.** Diverse chord qualities come first. Single-chord audio is acceptable, and audio is preferred. Any new training study needs its own protocol and approval.
+2. **Data under a NonCommercial (NC) licence is accepted** for this non-commercial research. Under [Creative Commons' cautious guidance](https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/), a model trained on such data must stay non-commercial. A model that has seen RWC must therefore be labelled as such and kept apart from the current F. This is not legal advice. The earlier NC rejections of Ukulele and Chords1217 are not reopened; Chords1217 is also gated.
+3. **The RWC-Pop download is approved:** audio from Zenodo (about 4.1 GB) and labels from GitHub.
+4. **The HMM recalibration protocol was offered and not taken up.** It stays open and unapproved, and it is not the next step.
+
+### RWC-Pop download
+
+- **Labels: downloaded and hash-checked.** 206 small files, 794,136 bytes, commit `0a1a6c31dbe73a7f5d44f7caef8cd0999402a4c2` of [rwc-annotations](https://github.com/rwc-music/rwc-annotations).
+- **Audio:** [Zenodo record 18656623](https://zenodo.org/records/18656623), `RWC-P.zip`, 4,071,840,278 bytes, md5 `960a11a2d7fb603ad0dae8428f53d4f0`.
+- **AUDIO STATUS (to be updated): downloading, not yet checked.**
+
+### Candidates
+
+Scores use the [six approved criteria](#scoring-criteria-approved-by-phatlavar), 0–2 each, in this order: audio, licence, label type, coverage, domain, scale. They rest on metadata and label files only.
+
+| Dataset | Score | Licence | Size | Labels | Not checked or known limits |
+|---|---|---|---|---|---|
+| **RWC-Pop** ([audio](https://zenodo.org/records/18656623), [labels](https://github.com/rwc-music/rwc-annotations), [paper](https://transactions.ismir.net/articles/10.5334/tismir.326)) | 2/1/2/2/2/1 = **10** | CC BY-NC 4.0 | 100 pop songs, 6.78 h labelled | start, end and chord; by Cho and Bello, converted in April 2026 | label timing against the 2026 audio |
+| **BPSD v3** ([data](https://zenodo.org/records/25488518), [paper](https://transactions.ismir.net/articles/10.5334/tismir.196)) | 2/2/2/1/1/1 = **9**, provisional | CC BY 3.0 | 32 Beethoven first movements × 4 public-domain recordings: 128 WAV, 1.99 GB zipped, about 14.6 h (sum of the paper's table) | chord files with Harte shorthand, derived from BPS-FH | chord shares not counted (Zenodo timed out); only 32 distinct works |
+| **JazzSAMBA** ([data](https://zenodo.org/records/24626406), [paper](https://arxiv.org/html/2609.34931)) | 2/1/1/2/1/1 = **8** | CC BY-NC-SA 4.0 | 76 jazz standards; preferred mixtures 8.1 h, 2.57 GB | from written lead sheets, time-aligned, so players may differ from the label | 50 asynchronous songs not counted; some tunes may also occur in Billboard |
+
+### Chords in RWC-Pop
+
+Share of labelled time, counted by base quality:
+
+| `maj` | `min` | `min7` | `maj7` | `7` | with modifiers | N | `maj6` | `sus4` | `dim` | `sus2` | `aug` | `hdim7` | `min6` | `dim7` | `minmaj7` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 44.3% | 14.4% | 14.3% | 8.2% | 7.2% | 2.9% | 2.5% | 2.3% | 1.4% | 0.8% | 0.6% | 0.4% | 0.4% | 0.3% | 0.1% | 0.0% |
+
+The three sevenths together (`7`, `min7`, `maj7`) take 29.7%. Compared with the Billboard songs F already trains on:
+
+| Source | `7` | `min7` | `maj7` |
+|---|---|---|---|
+| RWC-Pop, 6.78 h | 0.49 h | 0.97 h | 0.56 h |
+| Billboard training songs (367), 22.0 h | 2.59 h (11.7%) | 1.96 h (8.9%) | 0.88 h (4.0%) |
+
+**How this is counted:** ninths, elevenths and thirteenths count with their sevenths. The Billboard row also counts chords with modifiers under their base quality, and its 22.0 h include 2.7 h of chords that F has no class for. F gives those extended chords no label. By F's own classes the hours for `7`, `min7` and `maj7` are 0.47, 0.93 and 0.50 in RWC-Pop, and 2.12, 1.70 and 0.68 in Billboard ([receipt for Billboard](../../reports/p0/qualities.csv); the RWC-Pop count has no receipt).
+
+**JazzSAMBA,** counted on its 26 synchronous songs only (2.53 h): `7` 33.0%, `min7` 25.2%, `maj7` 17.0%, plain `maj` 10.9%, plain `min` 7.7%, `hdim7` 2.4%, `dim7` 1.3%; sevenths 75.3%.
+
+### Later or low value
+
+| Dataset | Facts |
+|---|---|
+| MAPS | piano, about 31 GB, CC BY-NC-SA 2.0 FR, behind a form; chord types not stated |
+| Multi-Keyboard 36-Class Piano Chord ([Zenodo 21077144](https://zenodo.org/records/21077144)) | CC BY 4.0; `maj`, `min` and `dim` in one octave |
+| OGCP pilot (`Zaosusu/ogcp-pilot`) | 660 guitar clips, 14 chord classes, CC BY 4.0 |
+| RWC Instruments ([Zenodo 17170844](https://zenodo.org/records/17170844)) | single notes, CC BY-NC 4.0 |
+| IdolSongsJp | 15 songs, non-commercial; access not found |
+
+### Not usable
+
+| Dataset | Reason |
+|---|---|
+| IDMT-SMT-Chords | its page says "for evaluation purpose"; CC BY-NC-ND 4.0 |
+| osu2017 | 142 tracks, labels only; the audio comes from third-party game mirrors |
+| `SebastianBodza/decider-audio-pop909` | test split only; licence "other" |
+| `Leon299/chords1217`, `GVDVET/Chords`, `Leon299/chords_dataset` | no dataset card, no licence |
+| `Leon299/muse-cn-chord`, `ohollo/lmd_chords`, `PsiPi/captioned-ChordStream` | no audio |
+| `ffatty/5000-chords` | empty |
+
+Among single-chord sets on Hugging Face, none was found that is better than jazznet, which F-AUX-v1 and v2 already tested.
+
+### Limits of the survey
+
+- Only Zenodo, GitHub, Hugging Face and web search were used. It is not exhaustive.
+- GitHub's search limit stopped one query, and the DAFx 2026 paper could not be opened.
+- NNLS24 needs audio. A 12-bin chroma cannot be converted to it, and a CQT could at best approximate it.
+
+### Next step
+
+**Draft an automatic audit protocol for RWC-Pop, for PhatLavar to approve.** It checks whether labels and audio match, whether any song overlaps with the evaluation songs, and NNLS24. No step needs PhatLavar to listen, and no training is authorized.

@@ -4,7 +4,7 @@
 
 **Status (28 December 2026): run on Kaggle and independently verified. Verdict: NO USEFUL GAIN. Auxiliary data for F is closed, and L8 on songs stays the base recipe.** See [results](#training-28-december-2026-no-useful-gain). Protocol LOCKED by PhatLavar on 2026-12-27, copied in full in the [appendix](#appendix-a-locked-protocol-v1).
 
-**Next step, not approved yet:** a short protocol that recalibrates the HMM for the new F and compares it with the frozen F + HMM ([details](#next-step)).
+**Next step, not approved yet:** a short protocol that recalibrates the HMM for the new F and compares it with the frozen F + HMM ([details](#next-step)). **Update, 28 December 2026:** PhatLavar did not take this step up, so it stays open and unapproved, and reopened the search for training data for F instead ([survey](../baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026)).
 
 **What stays the same:** the teacher in use is the frozen F + HMM. The base recipe is L8 (8,000 updates on songs). GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
 
