@@ -1,0 +1,239 @@
+{
+  "protocol": "aux-audit-v3",
+  "part": "E",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "87825a7021b188a29faa85fc1d34e66d1aedfb0009397904a58cb67b2add9b98",
+    "rules_sha256": "304722c7780d188e1580d53866896e6e495f96499bad5213142da9c0c6691c9a",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+      "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+      "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+      "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d"
+    }
+  },
+  "needs": {
+    "A": "2cc6f0b955aab7d64f37b50d313a84b1c2aa6edc201ff21688708fdad02ae3a0",
+    "B": "4f2a10c9542edcd595eef8b4f1c2f57dad9fa644eab0004437c4267c6d42eacd",
+    "C": "4da987148a2aea154608a94452878f6303c1d7b3054e8abf8f270b0446719d2b",
+    "D": "90812fc7d296db6c9cb3ed953ea29454abfcb471e9e0c46b05e370b8d98b9126"
+  },
+  "revision": "614f5a30607a7723ba32e588d6066d8b7063a766",
+  "uncommitted_source": [],
+  "seconds": 649.2,
+  "songs": 95,
+  "P1": {
+    "segments": 12061,
+    "wins": 9958,
+    "win_share": 0.8256363485614792,
+    "minimum": 0.8,
+    "holds": true
+  },
+  "P1_excused_by_chroma": false,
+  "P2": {
+    "songs": 95,
+    "flagged": [
+      "RWC_P031"
+    ],
+    "maximum": 5,
+    "holds": true
+  },
+  "detuned": [],
+  "controls": {
+    "K1": {
+      "files": 20,
+      "followed_share": 1.0,
+      "minimum": 0.9,
+      "valid": true,
+      "rows": [
+        {
+          "file": "RWC_P006",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "RWC_P007",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "RWC_P011",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "RWC_P017",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "RWC_P032",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "RWC_P044",
+          "applied": 6,
+          "best_shift_before": 0,
+          "best_shift_after": 6,
+          "followed": true
+        },
+        {
+          "file": "RWC_P048",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "RWC_P052",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "RWC_P056",
+          "applied": 5,
+          "best_shift_before": 0,
+          "best_shift_after": 5,
+          "followed": true
+        },
+        {
+          "file": "RWC_P064",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "RWC_P070",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "RWC_P071",
+          "applied": 4,
+          "best_shift_before": 0,
+          "best_shift_after": 4,
+          "followed": true
+        },
+        {
+          "file": "RWC_P072",
+          "applied": 2,
+          "best_shift_before": 0,
+          "best_shift_after": 2,
+          "followed": true
+        },
+        {
+          "file": "RWC_P074",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        },
+        {
+          "file": "RWC_P075",
+          "applied": -2,
+          "best_shift_before": 0,
+          "best_shift_after": 10,
+          "followed": true
+        },
+        {
+          "file": "RWC_P076",
+          "applied": 1,
+          "best_shift_before": 0,
+          "best_shift_after": 1,
+          "followed": true
+        },
+        {
+          "file": "RWC_P077",
+          "applied": -3,
+          "best_shift_before": 0,
+          "best_shift_after": 9,
+          "followed": true
+        },
+        {
+          "file": "RWC_P078",
+          "applied": 3,
+          "best_shift_before": 0,
+          "best_shift_after": 3,
+          "followed": true
+        },
+        {
+          "file": "RWC_P083",
+          "applied": -4,
+          "best_shift_before": 0,
+          "best_shift_after": 8,
+          "followed": true
+        },
+        {
+          "file": "RWC_P099",
+          "applied": -5,
+          "best_shift_before": 0,
+          "best_shift_after": 7,
+          "followed": true
+        }
+      ]
+    },
+    "K2": {
+      "p1_on_wrong_labels": {
+        "segments": 12061,
+        "wins": 903,
+        "win_share": 0.07486941381311665,
+        "minimum": 0.8,
+        "holds": false
+      },
+      "valid": true
+    },
+    "K3": {
+      "recordings": 120,
+      "P1": {
+        "segments": 947,
+        "wins": 918,
+        "win_share": 0.9693769799366421,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "P2": {
+        "files": 112,
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "maximum": 0.02,
+        "holds": true,
+        "flagged_files": []
+      },
+      "valid": true
+    }
+  },
+  "controls_valid": true,
+  "on_f_chroma": {
+    "rwc": {
+      "segments": 11935,
+      "wins": 10879,
+      "win_share": 0.911520737327189
+    },
+    "billboard_train": {
+      "segments": 30753,
+      "wins": 26154,
+      "win_share": 0.8504536142815335
+    }
+  },
+  "same_audio_with_other_labels": 0,
+  "table": {
+    "path": "reports/aux-audit-v3/e-pitch.csv",
+    "sha256_lf": "bf162e97e3c928efd2df444eab0dd67e8817dedf2c070a1d1b059d667dcb1854"
+  }
+}

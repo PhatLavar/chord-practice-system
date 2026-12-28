@@ -1,0 +1,61 @@
+{
+  "protocol": "aux-audit-v3",
+  "part": "C",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "87825a7021b188a29faa85fc1d34e66d1aedfb0009397904a58cb67b2add9b98",
+    "rules_sha256": "1024502d91a70a6649277bb7ea12f93e44e95f973ddcec4aae2a65eb4ff0944b",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+      "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+      "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+      "src/acr/experiments/f_aux/cache.py": "1802d365556516acda841e9cda35e61fd7e572b64c308519906a092b72ad0e0a"
+    }
+  },
+  "needs": {
+    "A": "2cc6f0b955aab7d64f37b50d313a84b1c2aa6edc201ff21688708fdad02ae3a0",
+    "B": "4f2a10c9542edcd595eef8b4f1c2f57dad9fa644eab0004437c4267c6d42eacd"
+  },
+  "revision": "614f5a30607a7723ba32e588d6066d8b7063a766",
+  "uncommitted_source": [],
+  "seconds": 257.5,
+  "archive": {
+    "bytes": 4071840278,
+    "md5": "960a11a2d7fb603ad0dae8428f53d4f0",
+    "sha256": "2ecdad824b4a0ac18734bedf07c893cbc20e04ff7de8c6a50416eeb0a19a0ad1",
+    "songs": 100,
+    "other_members": 0
+  },
+  "trial": {
+    "songs": [
+      "RWC_P001",
+      "RWC_P021",
+      "RWC_P041",
+      "RWC_P061",
+      "RWC_P081"
+    ],
+    "predicted_seconds": {
+      "spent": 477,
+      "features": 336,
+      "timing": 23,
+      "pitch": 417,
+      "K1": 83,
+      "K3": 43
+    },
+    "predicted_hours": 0.384,
+    "limit_hours": 2.0
+  },
+  "allowed_level": [
+    -0.5349147319793701,
+    4.96078100681305
+  ],
+  "results": {
+    "ok": 99,
+    "REJECT": 0,
+    "INCONCLUSIVE": 1
+  },
+  "table": {
+    "path": "reports/aux-audit-v3/c-features.csv",
+    "sha256_lf": "f9df4cba5c18a20379126bb4d751006f402ae9f8915561da540e58dfbb845f9d"
+  }
+}

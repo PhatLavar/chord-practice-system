@@ -1,0 +1,46 @@
+{
+  "protocol": "aux-audit-v3",
+  "part": "G",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "87825a7021b188a29faa85fc1d34e66d1aedfb0009397904a58cb67b2add9b98",
+    "rules_sha256": "54242d44d764e695b0e326fac51aed9af8f9d92f91bc64408c6838f68f1a4620",
+    "source_sha256_lf": {
+      "src/acr/experiments/auxaudit/v3_decide.py": "2313fb7a1e56db2a126706e021761396b59fc995a912d4c31dfa94b8783aa814"
+    }
+  },
+  "needs": {
+    "A": "2cc6f0b955aab7d64f37b50d313a84b1c2aa6edc201ff21688708fdad02ae3a0",
+    "B": "4f2a10c9542edcd595eef8b4f1c2f57dad9fa644eab0004437c4267c6d42eacd",
+    "C": "4da987148a2aea154608a94452878f6303c1d7b3054e8abf8f270b0446719d2b",
+    "D": "90812fc7d296db6c9cb3ed953ea29454abfcb471e9e0c46b05e370b8d98b9126",
+    "E": "5ca51ceaebeb99f33ed78490bb22f69894ef0dbc538df91b310f60f69b855636",
+    "F": "437a26ab0c6dad5bd6360852bc15deb276e87e0c9ea6d0cadc46fce15ccdab5f"
+  },
+  "revision": "614f5a30607a7723ba32e588d6066d8b7063a766",
+  "uncommitted_source": [],
+  "seconds": 0.2,
+  "outcome": "ADMIT",
+  "reasons": [
+    "candidate only: training on it needs its own locked protocol"
+  ],
+  "left": {
+    "songs": 94,
+    "labelled_hours": 6.102924444444445,
+    "sevenths_hours": 1.7795752777777776
+  },
+  "masked_types": [],
+  "missed_minimums": [],
+  "if_every_inconclusive_song_and_type_counted": {
+    "songs": 99,
+    "labelled_hours": 6.339922777777778,
+    "sevenths_hours": 1.8881669444444444
+  },
+  "minimums_missed_even_then": [],
+  "song_results": {
+    "ok": 94,
+    "REJECT": 1,
+    "INCONCLUSIVE": 5
+  },
+  "licence": "CC BY-NC 4.0: every model trained on it, and every student of such a model, is labelled non-commercial"
+}

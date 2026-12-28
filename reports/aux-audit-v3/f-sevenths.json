@@ -1,0 +1,103 @@
+{
+  "protocol": "aux-audit-v3",
+  "part": "F",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "87825a7021b188a29faa85fc1d34e66d1aedfb0009397904a58cb67b2add9b98",
+    "rules_sha256": "af7a9e58deab087916f6968a724312701f752c217f4d654fadb63d6d1b4b397b",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+      "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+      "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d"
+    }
+  },
+  "needs": {
+    "A": "2cc6f0b955aab7d64f37b50d313a84b1c2aa6edc201ff21688708fdad02ae3a0",
+    "B": "4f2a10c9542edcd595eef8b4f1c2f57dad9fa644eab0004437c4267c6d42eacd",
+    "C": "4da987148a2aea154608a94452878f6303c1d7b3054e8abf8f270b0446719d2b"
+  },
+  "revision": "614f5a30607a7723ba32e588d6066d8b7063a766",
+  "uncommitted_source": [],
+  "seconds": 19.6,
+  "songs": 99,
+  "types": {
+    "min7": {
+      "sound": {
+        "songs": 69,
+        "separation": 0.8749093718285615,
+        "interval": [
+          0.8391461030785131,
+          0.9085343065570796
+        ]
+      },
+      "midi_share": 0.8267611526349417,
+      "blind": true,
+      "sound_verdict": "inconclusive",
+      "midi_verdict": "pass",
+      "kept": true,
+      "failed": false,
+      "difference_to_billboard": 0.2250340994253618
+    },
+    "7": {
+      "sound": {
+        "songs": 56,
+        "separation": 0.8458652152684639,
+        "interval": [
+          0.7930467486761392,
+          0.8913271389112467
+        ]
+      },
+      "midi_share": 0.7902535960884014,
+      "blind": false,
+      "sound_verdict": "pass",
+      "midi_verdict": "pass",
+      "kept": true,
+      "failed": false,
+      "difference_to_billboard": 0.060220666880147045
+    },
+    "maj7": {
+      "sound": {
+        "songs": 57,
+        "separation": 0.879673875224927,
+        "interval": [
+          0.8391368601292535,
+          0.916669025836008
+        ]
+      },
+      "midi_share": 0.7852878839712187,
+      "blind": true,
+      "sound_verdict": "inconclusive",
+      "midi_verdict": "pass",
+      "kept": true,
+      "failed": false,
+      "difference_to_billboard": 0.0877938114211253
+    }
+  },
+  "reported_only": {
+    "maj6": {
+      "sound": {
+        "songs": 36,
+        "separation": 0.84507390409968,
+        "interval": [
+          0.7641489321009558,
+          0.9130012066369271
+        ]
+      },
+      "midi_share": 0.5628874674913895
+    },
+    "plain_triads_with_a_sounding_seventh": {
+      "maj": {
+        "minor seventh": 0.07577562824406765,
+        "major seventh": 0.07934462742931948
+      },
+      "min": {
+        "minor seventh": 0.33365962557235074,
+        "major seventh": 0.0033661670986386313
+      }
+    }
+  },
+  "table": {
+    "path": "reports/aux-audit-v3/f-sevenths.csv",
+    "sha256_lf": "13df9fea49e6acc34a1c393a88a75c43d94ea3bc92d758ef66b94e10bc8974fe"
+  }
+}
