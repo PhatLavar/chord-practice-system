@@ -1,0 +1,487 @@
+{
+  "protocol": "f-rwc-v1",
+  "stage": "RWC-Pop windows at 8,000 updates",
+  "kind": "Teacher F (BTC, NNLS24): do 4 RWC-Pop windows per update make F recognize sevenths better than 4 replayed song windows and no extra windows, at an equal count of sevenths? Development claim only, on 110 exposed songs.",
+  "tag": "exp/f-rwc-v1",
+  "locked": {
+    "date": "2026-12-28",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer-frwc-v1.md",
+        "sha256": "174996f3d409db700cc0dce09d0d9033fd79274b331471de81baa690ca6221a7"
+      }
+    ],
+    "decisions": "FRWC-D1 to FRWC-D7 as recommended; nothing protected is opened",
+    "not_approved": "a dataset download, uploading RWC audio, protected data, or replacing the frozen teacher",
+    "inherits": "f-aam-v1 (arms C0 and C1, loss shares, limits, caps), f-len-v1 (base recipe L8), aux-audit-v3 (RWC-Pop ADMIT)"
+  },
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "model_config": {
+    "path": "configs/baselines/btc-b11-guitarset-batch16.json",
+    "feature_size": 24
+  },
+  "seeds": [
+    20310110,
+    20310120,
+    20310130,
+    20310140,
+    20310150,
+    20310160
+  ],
+  "arms": {
+    "C0": "songs only: F-LEN's base recipe L8, trained again",
+    "C1": "4 extra replayed song windows per update: 1 GuitarSet, 1 SWD, 2 Billboard",
+    "R": "4 extra RWC-Pop windows per update"
+  },
+  "order": [
+    "C0",
+    "C1",
+    "R"
+  ],
+  "restart": "seed",
+  "training": {
+    "updates": 8000,
+    "check_every": 400,
+    "global_batch": 16,
+    "microbatch": 16,
+    "learning_rate": 0.0001,
+    "source_proportions": {
+      "guitarset": 1,
+      "swd": 1,
+      "billboard": 2
+    },
+    "selection_sources": [
+      "guitarset",
+      "swd"
+    ],
+    "augmentation": null,
+    "early_stopping": false,
+    "hmm": false,
+    "selection": "earliest strict maximum of the mean of GuitarSet and SWD dev Tetrads",
+    "learning_rate_schedule": "1e-4 to update 4,000, 5e-5 to update 6,000, then 2.5e-5"
+  },
+  "extra": {
+    "windows_per_update": 4,
+    "song_weight": 0.8,
+    "extra_weight": 0.2,
+    "replay_rng_seed_offset": 1000,
+    "source": {
+      "arm": "R",
+      "name": "rwc",
+      "rng_seed_offset": 2000
+    }
+  },
+  "normalization": {
+    "mean": 0.4142470895443604,
+    "std": 0.7744170711982774,
+    "fit_partition": "train",
+    "refit_check_tolerance": 1e-06
+  },
+  "protected": {
+    "guitarset_players": [
+      "04"
+    ],
+    "billboard_partitions": [
+      "test",
+      "train_hidden"
+    ],
+    "rule": "never opened, scored or packaged"
+  },
+  "tools": {
+    "root": "runs/external/nnls-billboard",
+    "base_root": "runs/external/nnls-tools",
+    "host_sha256": "fd4d8c2bb62ff8c05d9fa5b7c89ebf43076c8ade452f123b966074966f7a1fd6",
+    "host_binary_sha256": "45a87177f3907ddc5e04309033f0abef5fe78e421c5b3c2410fbf492b0f3fc25",
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "transform_sha256_lf": "f93d582ba52b2b64392652a790f9798596779cf0d4f79a3e5afa541d850d3702",
+    "spectral_rollon_percent": 1
+  },
+  "frozen_sources": {
+    "src/acr/data/chroma.py": "3f2f4e5f04b6421769ff42e52857ad426669c2f541ae66b918eeb9988a45e2e2",
+    "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+    "configs/baselines/billboard-mixture.json": "c62d5fe7533698ffa1fbc2160892c5d4045e415b9a0e91cf93aa2ad9db1a92f1",
+    "configs/baselines/btc-b11-guitarset-batch16.json": "6ae4d209c12fbd2737da5a901066f398d1555d2cd8145974cb1306a7813e6bfd",
+    "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+    "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+    "src/acr/data/windows.py": "352798ae2a312eef9e86ed304ce85ee053d40cb4b9bdb3db59e85e86e522c4fb",
+    "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187"
+  },
+  "earlier_song_cache": {
+    "protocol": "f-aam-v1",
+    "source": "identity.inputs in run.json of the 18 returned runs",
+    "required": true,
+    "metadata_sha256": {
+      "guitarset": "3f2147a7a94e02267a9766260cb57a2907a2b6b30c7482f5797d9055e55037ba",
+      "swd": "78eda34edc37a12831e21b233b66b44b0f9b7fceb4f24cad1c99e44d88e56393",
+      "billboard": "f8c47895af112db46dd28beb9ce8828af23fe65e073f8d4488e164d3a25f7917"
+    }
+  },
+  "rwc": {
+    "songs": 93,
+    "absent": [
+      "RWC_P030",
+      "RWC_P031",
+      "RWC_P041",
+      "RWC_P061",
+      "RWC_P062",
+      "RWC_P093",
+      "RWC_P096"
+    ],
+    "windows": 2297,
+    "labelled_frames": 233605,
+    "label_differences": 0,
+    "hours_rounding_seconds_per_song": 0.0005,
+    "allowed_level": [
+      -0.53,
+      4.96
+    ],
+    "level_percentiles": [
+      1,
+      99
+    ],
+    "overlap": {
+      "billboard_titles": 883,
+      "shared_titles": 0
+    },
+    "audit_config": {
+      "path": "configs/auxaudit/aux-audit-v3.json",
+      "sha256_lf": "da6d1a3f21614ca5fda88be4c62e300cf84182add624dbe4ab1c4155993e4432"
+    },
+    "audit": {
+      "A": {
+        "path": "reports/aux-audit-v3/a-labels.json",
+        "sha256_lf": "5ab3e6423cb1eda1261556f87bd5af076278663214dd42d98ab02d5a66c0ee0c",
+        "table": "reports/aux-audit-v3/a-labels.csv",
+        "table_sha256_lf": "75ceefec456c4a45def475d5875151835908a9739967077433488abca980d60f"
+      },
+      "B0": {
+        "path": "reports/aux-audit-v3/b-code-check.json",
+        "sha256_lf": "b9faf3cda0b27d286fe0bd4a06097a5adcd0609b86b5c26bf186c53e9b5542a7"
+      },
+      "B": {
+        "path": "reports/aux-audit-v3/b-meters.json",
+        "sha256_lf": "26e08bac80b972d93ada408e8453a8965d9e95f4903d7f08312b2babb0b9fdef",
+        "table": "reports/aux-audit-v3/b-meters.csv",
+        "table_sha256_lf": "891a1b758d4d04cb87a3dd73729e95ed091697e5f2791c8c85bc3eb344e73c89"
+      },
+      "C": {
+        "path": "reports/aux-audit-v3/c-features.json",
+        "sha256_lf": "02818a9288c20f3b9c3dad10390fc6dcbc125e1fe0dd421bb74599a224bb7dad",
+        "table": "reports/aux-audit-v3/c-features.csv",
+        "table_sha256_lf": "f9df4cba5c18a20379126bb4d751006f402ae9f8915561da540e58dfbb845f9d"
+      },
+      "D": {
+        "path": "reports/aux-audit-v3/d-timing.json",
+        "sha256_lf": "7dabc238cbc602cb5906ea4eec0768f7be7452f2433ab3f62740c35d236f87c6",
+        "table": "reports/aux-audit-v3/d-timing.csv",
+        "table_sha256_lf": "7566e0263c8ead9bf1544e23866e0cfecf8d8d0ec6c541692acac595fe40e310"
+      },
+      "E": {
+        "path": "reports/aux-audit-v3/e-pitch.json",
+        "sha256_lf": "4e2a184970d22f5ab15e5f9df80ccad465b18d9c1b260330ebbeb1b2e367e2ef",
+        "table": "reports/aux-audit-v3/e-pitch.csv",
+        "table_sha256_lf": "bf162e97e3c928efd2df444eab0dd67e8817dedf2c070a1d1b059d667dcb1854"
+      },
+      "F": {
+        "path": "reports/aux-audit-v3/f-sevenths.json",
+        "sha256_lf": "bc70af5c7983e45d7b7682724e07bbafe10075533bd19d65a1d65641a198dac8",
+        "table": "reports/aux-audit-v3/f-sevenths.csv",
+        "table_sha256_lf": "13df9fea49e6acc34a1c393a88a75c43d94ea3bc92d758ef66b94e10bc8974fe"
+      },
+      "G": {
+        "path": "reports/aux-audit-v3/g-decision.json",
+        "sha256_lf": "6b91ed1e6c384e243be2881685386b6032f553428bb1995c1503d031f59bc153"
+      }
+    },
+    "annotations": {
+      "root": "data/raw/aux/rwc-pop/download/annotations",
+      "source": "github.com/rwc-music/rwc-annotations at 0a1a6c31dbe73a7f5d44f7caef8cd0999402a4c2",
+      "pins": {
+        "metadata.csv": "eba3fe129f835db58a9c23dad554547201ab02ef3af90c10857ef5b50b8b99da",
+        "01_annotations_preprocessed/chords/RWC-P": {
+          "files": 100,
+          "sha256": "c6f613bf1d99107f749fa1dcb5c349cfb40f4c74ca349b54f62f5058549423d0"
+        },
+        "01_annotations_preprocessed/beats/RWC-P": {
+          "files": 100,
+          "sha256": "0254c5a6eae9a4b3b1edb7d2d4be979b43e1a5cf92fdf75f7237dcfb01145c81"
+        },
+        "01_annotations_preprocessed/MIDI_aligned/RWC-P": {
+          "files": 100,
+          "sha256": "eb2e30cae509372def4ce83b39074d5b57ecc0f9f14f6f17430ce3c383b5d3e0"
+        },
+        "01_annotations_preprocessed/MIDI_aligned/metadata_mapping_vocals.csv": "3b720432af1c9a5168908cf94aa46e184f7e7771904818f6b6848e64a4727dc1"
+      }
+    },
+    "chroma": {
+      "folder": "data/processed/rwc-pop-v3/songs",
+      "recipe": "spectral rollon 1%, native frames of 2048/44100 s; F takes every second one",
+      "files": {
+        "RWC_P001": "e2934f2a93e55746a6bd50891d247a539173a1b4abf593465a7c5f9983cc4f89",
+        "RWC_P002": "ff87b32f73439abc7f652cab7515b9dfeff3e620ca91832c80c0725661aa109c",
+        "RWC_P003": "d5c4ba06e5f8a818f01205c8eb61bd166eff88eb0caa50e7dc0e6f07a1802b60",
+        "RWC_P004": "dfe386502bfbf1750b4964870fd4a17bcd94f39906fa79bcdc5728dfd404e7fd",
+        "RWC_P005": "1a060fa4f4ad3ef4b656895a25f1b1f1fa160715dbbe9a875ab4a610c5a7894c",
+        "RWC_P006": "0c57d8031218d6883fcac088a9e60936b986160b2b31b73752ce77e9cb651914",
+        "RWC_P007": "6a23af60dea687422591522f7d7b538ce8b456c5870546a988a4fc5ab8eb4459",
+        "RWC_P008": "b71dfc4a37c14a89ffc40b8f439c40251de795582653e0630353cb1368249559",
+        "RWC_P009": "d35172f03110292896e4fb9384d8a2effe0d0c3bfe1f6b02015c29729b63d774",
+        "RWC_P010": "582458f82bdc68e1b900c7b10299b94eba593bbc9599b7e3ac37af268edd1e2d",
+        "RWC_P011": "4cbc462d36b64f43d263eb31f84731b5ac17c147c79d70f73ce9ec6b72c28e9e",
+        "RWC_P012": "26d2d0f0aa3a51682789acc16fcf26cacac564a76e38f9140f0a28dafe0e4f3d",
+        "RWC_P013": "da8525ab675300e4f6f9c8dcef9d0565b1854d4a25d1195ff646d2b101313bcd",
+        "RWC_P014": "403364e6a618a8f1206ea47ce965103d57f4d5e49f37a5eaa7a0a9d6eb67d804",
+        "RWC_P015": "c717ee6364e275620e742c6541d14051c7531aa24cfbe64ccdaf076a98ecc3bd",
+        "RWC_P016": "976f54a4c8ff8a400cb0f28f9b57cb238ebbd91b09c32dd39e182312383e3b1b",
+        "RWC_P017": "d36aca54ed3fdd8adee5ab43b1171e8c950aaf2b5ae1c4463fda3a93c6d15787",
+        "RWC_P018": "e0e1a563ff2dff048e096d0ef6f622e2ef502dd3ca35ce69737d396faeba0188",
+        "RWC_P019": "fef75404d3af6c5928b7ef5eb80873f0476a7b72551fc49d7f1fdcc2ef743e2d",
+        "RWC_P020": "e827ef9f0d812d66863c4147e246a943eb64babcdc912f8a39557c5a4377c595",
+        "RWC_P021": "f97973e083843ce60b2e4d377159c4020e66dfc99b9058329a93573b73d6d8bf",
+        "RWC_P022": "60a6448ee42f56dcd725a4a008ec8c0c7754a9d14b425ac516833eee01c55f97",
+        "RWC_P023": "208253c0cf27c1811a2c950de789464a050c6969828afa9007b458983a010ec9",
+        "RWC_P024": "137060f1225e520da7df3ffea211f59256efcc8e2f3b089b4faaf53ad0c3a90f",
+        "RWC_P025": "22953f74b9d52c689bbb4cae624eb394ede50db2349dc4e5b6f963550962c769",
+        "RWC_P026": "d3286b3963dcac0bceb311ed986388e69f630abe906f886427135d7fa0c2e699",
+        "RWC_P027": "1ebfae0088ff6b52672b88b56ee04843655c4c18158cff66b4957d36bc34d58d",
+        "RWC_P028": "4be468c82bd262462d88e5c72e34707f76db9030063b7c9597d847263bd50045",
+        "RWC_P029": "44863c4b9ee5bb8d381364631d17313d314e5644e3c1dda72aebef5e1c552954",
+        "RWC_P032": "f6acbdec58832cef1a7508384f1c28f9f992946b65750bbc7c15e4d5ff5cc5be",
+        "RWC_P033": "dbb94cd68757b5b39a3a810640e6630835e081d44cbd766ea264dc6f04eccb9a",
+        "RWC_P034": "67108c4a76ec60d7c6662f4d520d14d90a35ec1fbc20c69f3cc40bf5f3091f7f",
+        "RWC_P035": "2599edf6b1470df79203a0d8b76d8224c0d324f2399785e1e5f7f2742b7d5f21",
+        "RWC_P036": "240f8496a08f146d92f22e04a0ee405a10357ea9c0ad6fa7f75ee7eb3de2bbca",
+        "RWC_P037": "11af02543a58458756fadb4a08f0f9f3b258901499886c78d3bf3a70af935e78",
+        "RWC_P038": "13a44ba90310b9a9618daf7748947ad1b76d26926f52f530439d9e1099be0976",
+        "RWC_P039": "9c729cebfe249eabd219c73f4d5cfd37142ff5092b1b7ad41dc6252cc1c5798c",
+        "RWC_P040": "f7246617cfee2620052930134d522037dfc89cad7fa64b37c0fad6a97fd98dc9",
+        "RWC_P042": "07f41bd9426101a99467570d8839e4bbc11a0ff8ed97bdbdecb1684ca2550ae6",
+        "RWC_P043": "ed5be7758510f5719f30c9a4a4155bc6317923a8717a052d8639604dd2bf7a62",
+        "RWC_P044": "e323b05993acd8d191a3d5ee4ab90c8410e07bdc68396f6801855d08ecef7a79",
+        "RWC_P045": "6a53bab2f97cb293bbb4b183ddfdf156d5c37ad11d1d75e191309c7738c45ebe",
+        "RWC_P046": "a10ae1522aeb715d10420e1dfd0417d1a2f9123d7fc3f6e091c1b969c26af260",
+        "RWC_P047": "2f15c5d4d5e793a11f581bb072c877660724c34c1fe361c2943a48467377958f",
+        "RWC_P048": "8db58190e2cfdaf8eac7099c4ccf6425776f32754f3520003bd0ab0c0a583522",
+        "RWC_P049": "4e87bce62c73ff51e8279bc597d9291ad7ab501d1ecf8af7743e26d0a6f14be5",
+        "RWC_P050": "631234c3804f60b8f962d7352bee9231e63b24275f5c20ba0e68985c8f1a81c7",
+        "RWC_P051": "f3b3768c1a64afe0fe91f75816a6731c95b78734d2bef3490672f6c6df997a59",
+        "RWC_P052": "e7bef3198b9faf7c12c0d36547826bf09461f78be59822c542c8587587636064",
+        "RWC_P053": "a090d5e4fdc0d7ae7861e51c9a2b852e6a876db3db412458cb0de9fb0700b1b8",
+        "RWC_P054": "cad805405bdb8cd761d5334b3e2026f900d0f5cb68ae2df2891b81961265c408",
+        "RWC_P055": "b833a948cab396a5dd1eafdc3556ca3fc56540c5fc074c74384d85a39ab952ee",
+        "RWC_P056": "94ca670ad44ca2e405445ed7f00f3e507bdf7c9e7355ee50c9f8497219cda73b",
+        "RWC_P057": "960529d03bd63aecc8a3eaf3295e41a98999919ff28b93d0234b60bde55222ec",
+        "RWC_P058": "bf5e9039251381bd970cb5052008dd50260906cbafd139d6fa1bb8087ce2a361",
+        "RWC_P059": "b75ba6cdf4e2afef7d703b875bfb2e62d78483bd8c533429fb46dd4c2e130187",
+        "RWC_P060": "9500b00af5d931c848b738d6f895e21c43a0e717e214da278e4077b325f11f2c",
+        "RWC_P063": "83404c9ad1f0a601a6e450cfbddeceab8e973ee0e0d055181a5c1877ba1abf8f",
+        "RWC_P064": "38bdafca9baffeaada60404ad499f876ef24e0049215717817363284367aa6fa",
+        "RWC_P065": "c0c8d45cff71f6866e33ae4d5db729ee145c660038bc4e387849b55bb352e426",
+        "RWC_P066": "e915fda016a08469640d89c66eb86272b4b6c1ba8a01a424737df5eb5a5bae42",
+        "RWC_P067": "74e0f2c2166787585b2992ea8271390ac6a554ce0c9974abd8494940ca76b41b",
+        "RWC_P068": "31a3fab794db6e1add3a370a659ada3ae0ebc6c19c4fdf672171427515b38f34",
+        "RWC_P069": "3922f3daa204593f2ab0c445677671081ca94e61a3f163cce8885e61d35fe96a",
+        "RWC_P070": "13faec46848e9f4e4d8d3d4d5af792fbf221c325836383f260b464c72891880d",
+        "RWC_P071": "52509b2598c5d36ec8e7d7aea1a746abd3309724c28a12e2fa5ee6b69c010fdf",
+        "RWC_P072": "bc4d9d174a19d20fe0bfee4e074ca5ad922e88cc941a940f792475b96aebe0b8",
+        "RWC_P073": "66ced1d110a5b59dc607a3b63749b1c18b8966b228aaed78b6fc699c8238f5c1",
+        "RWC_P074": "7a4b4e7cb7c585ba3772693829ebf85fc26ac25f61c44c10329eeb26030166ea",
+        "RWC_P075": "8c24ae8d5c7df41b0c3ba33e412de4b885117598ce01250de93b3eca12d76e50",
+        "RWC_P076": "36a967a04b78d2444b98f3e63e7eb0ebdb8743e00d9e112af68a06c4e16fd55a",
+        "RWC_P077": "7cbcd303a29ebd42a8ead2bfb21ac51c5f6b098f19519f2f1065f4f8269a3412",
+        "RWC_P078": "05ae983a438aeddcced7b838058b44514e4ab0ab13d0330441774bfcd4bfb5a9",
+        "RWC_P079": "8d29fae8c62a5d5d3df11a73a0622f8a6d6aef7ee3d8b0d888626ad0131a0d4d",
+        "RWC_P080": "ee9f0abf82af0142b88751bcc114789fa06b05d1b24bf03107386a168cd8a409",
+        "RWC_P081": "00235f398c9a87599266a6818e58279fb0b326782bd96514f77bf051438907aa",
+        "RWC_P082": "4447f0661d9c1199bf4cecfb4889e6d0daa893ada10ef731c5330a43b2f64bcb",
+        "RWC_P083": "276460adf99927327022415ee4a9610c11f877a39cd8125a475965229cafdfe8",
+        "RWC_P084": "c7fd0a5890b27bf36f0d0b5a3ee72d2b4e806219aa063b784efa68456c3d3da8",
+        "RWC_P085": "5849573883fad769c78c113b5f30d6d23a3ca24b879f310712486f8c21704581",
+        "RWC_P086": "63624915dcdb5bfedaab09a3dc25a4a92f8d226cddefdf4153acca5c917ecd37",
+        "RWC_P087": "50a3254349b1dcd487a4c35dc8c76d6880fef743788300266a0da00758f40b71",
+        "RWC_P088": "44655163f43082cbc690989c98dfbb7fd1550ab56e9f7d0c3bda761e7b923a9f",
+        "RWC_P089": "9d13b4ee30a3250aa5c6d5dcd9c316d085af93b29d8d8fe20a8e336927c988de",
+        "RWC_P090": "3ec5aec132b6c4e0d9ce6ee8a4c3f8f44580676371637ea67f65ec430dc3677b",
+        "RWC_P091": "66e1d8995c0146828fcf0ba5d9645ff2bdc4ebb2bb349394874b637068f29261",
+        "RWC_P092": "0d1086640c011c946191cd0fa5c4557338d6050ac205bf7bb5b9af64dbfc1866",
+        "RWC_P094": "12f787cf1938550c7d5732839381545d986531c1f1ea319d2cf8ea74aab6dccf",
+        "RWC_P095": "5eeb7cbc2f06f9cebf2136eed5b1edba3b1a1ddddddb9f8a1b0a2a1ead372e60",
+        "RWC_P097": "08d0e8b4780cc7382407172b2e298060d44272f5b045d9921e960ffd8e261c7b",
+        "RWC_P098": "329cf3541b0ebdc508e6d2d1a026799e5e910b78f6daabc8a899bee4eb191475",
+        "RWC_P099": "0ed98eb00567800993ce308c2b1a204823d510bfd40e2d50201e5820e6f707c0",
+        "RWC_P100": "dafb26466b23ce06090cf176839e2001839bd56a28326c5927e5df3b78ad9bc7"
+      }
+    },
+    "labels": {
+      "option": "a: keep every label",
+      "rules": [
+        "A frame takes the label at its start time.",
+        "N stays N. One of F's 14 types drops its bass. Every other label, X included, is ignored.",
+        "A chord label whose 24 chroma values are all 0 is ignored; N stays N there.",
+        "Time outside the audio is ignored."
+      ]
+    },
+    "excerpts": {
+      "count": 10,
+      "seconds": 20,
+      "archive": {
+        "path": "runs/exports/f-aam-v1-inputs.zip",
+        "sha256": "9731d53045f67d044451215029e93049850a958fc90bfe046ffc31e230c7286c"
+      },
+      "files": {
+        "0537": "5ae83c9298dbfa9953d38b930b2b97d009519e92f501c8822c42b9de541030af",
+        "0642": "d31cace04dbc0ac7315f7d98418e4b80efdfe2eaa23d8ff546b53e0120bba686",
+        "0779": "fe8fdd123238613c480db1158f747841805ae969c92a3251521613da30b7d857",
+        "0819": "82e159466b2d075416b7f3162e69b5edcb53a8cbd0d59bdffc042d4723f814a5",
+        "0827": "8994184132ed8a1b493078f750be1fb269b1e92b029bf40f1e3194d9a83ed6c2",
+        "0849": "0429a1e4244a0622ad995bc3571530981330e3a8acc6ab15bbdd58b328f8cd69",
+        "0855": "48b8ee372989effb022fcdbb4a6835080f6f9b2b7d10bea05ad65c2fd8c41422",
+        "0902": "dc8e86757bdf61233c530c25f090aa6603b93bbe9ab902a7323f798ae41c93d7",
+        "0934": "8805ab3ec885d14eb692c22766585424e20fdcdb3c384a4a1e962d580b71bd37",
+        "0967": "6c26558006b7a6bc311a73a47f683b1aeac15c5144904d601e4b05f36ae3f3a7"
+      },
+      "reference_sha256": "b128c86eddf9a791e48745b09e815eb19aa35ea36e525355b2abd5564627a5a2",
+      "attribution": "AAM: Artificial Audio Multitracks Dataset v1.1.0, Fabian Ostermann and Igor Vatolkin, doi 10.5281/zenodo.5794629, CC BY 4.0. Changes: chroma extracted, labels partly masked, short excerpts cut."
+    },
+    "attribution": "RWC Music Database: Popular Music (Goto et al. 2002; RWC 2.0, Balke et al. 2026), chord labels by Cho and Bello 2011 from rwc-annotations, CC BY-NC 4.0. Changes: chroma extracted, labels mapped to F's classes."
+  },
+  "rights": {
+    "arms": [
+      "R"
+    ],
+    "file": "NON-COMMERCIAL.txt",
+    "text": "NON-COMMERCIAL. Every model trained on RWC, and every student of such a model, is non-commercial.\n\nRWC Music Database: Popular Music (Goto et al. 2002; RWC 2.0, Balke et al. 2026), chord labels by Cho and Bello 2011 from rwc-annotations, CC BY-NC 4.0. Changes: chroma extracted, labels mapped to F's classes."
+  },
+  "data_stage": {
+    "work": "data/processed/f-rwc-v1",
+    "reports": "reports/teachers/f-rwc-v1",
+    "input": "runs/exports/f-rwc-v1-inputs.zip",
+    "trial_root": "runs/f-rwc-v1-trial"
+  },
+  "inputs_name": "f-rwc-v1-inputs",
+  "inputs": {
+    "zip_sha256": null,
+    "manifest_sha256": null,
+    "cache_metadata_sha256": null,
+    "windows_sha256": null,
+    "songs": null,
+    "windows": null,
+    "labelled_frames": null
+  },
+  "parity": {
+    "probes": {
+      "aam": 10
+    },
+    "maximum_absolute_difference": 0.0001
+  },
+  "caps": {
+    "run_seconds": 2700,
+    "total_seconds": 32400,
+    "no_new_seed_after_session_seconds": 34200
+  },
+  "expected_seconds": {
+    "C0": 1050,
+    "C1": 1550,
+    "R": 1550
+  },
+  "decision": {
+    "primary": "Billboard dev sevenths score at equal count, R - C1",
+    "checkpoint": "last",
+    "effect": 2.0,
+    "effect_over_base": 2.0,
+    "overall_minimum": 0.0,
+    "selected_minimum": 0.0,
+    "hurts": {
+      "tetrads": 1.0,
+      "sevenths_at_equal_count": 2.0
+    },
+    "equal_count": {
+      "outputs": [
+        "7",
+        "min7",
+        "maj7"
+      ],
+      "tolerance_points": 0.01,
+      "maximum_replay_difference_points": 0.01,
+      "curve_points": [
+        10,
+        12,
+        15,
+        20
+      ]
+    },
+    "notes": {
+      "raw_sevenths": 3.0,
+      "extra_training": 2.0,
+      "overall": 1.0,
+      "few_songs": 5
+    },
+    "limits": {
+      "guitarset": 1.0,
+      "swd": 1.0,
+      "maj": 3.0,
+      "N": 3.0,
+      "false_N": 1.0,
+      "dominant": 5.0,
+      "min7": 2.0,
+      "sevenths_time": 2.5,
+      "min": 5.0,
+      "minor_chord": 3.0
+    },
+    "luck_percent": {
+      "guitarset": 0.1,
+      "swd": 2.2,
+      "maj": 0.0,
+      "N": 3.7,
+      "false_N": 0.0,
+      "dominant": 4.5,
+      "min7": 4.9,
+      "sevenths_time": 5.0,
+      "min": 0.0,
+      "minor_chord": 0.0
+    },
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261119,
+      "interval": [
+        2.5,
+        97.5
+      ]
+    },
+    "billboard_dev_songs": 110,
+    "candidate_seed": 20310110,
+    "if_not_adopted": {
+      "protocol": "f-len-v1",
+      "arm": "L8",
+      "seed": 20280110,
+      "selected_state_sha256": "fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094"
+    }
+  },
+  "results": {
+    "name": "f-rwc-v1-results.zip"
+  },
+  "implementer_readings": [
+    "Data stage, check 3: hours per type are compared song by song with d-timing.csv; each of its numbers is rounded to 1 ms, so 0.5 ms per song and type is allowed.",
+    "Data stage, check 5: the bounds are used as written, -0.53 to 4.96, on both medians (all frames, chord frames). Kaggle repeats the check with the percentiles computed from the songs.",
+    "Data stage, check 7: the ZIP may hold only the listed members. Audio is recognized by its name and by its first bytes.",
+    "Parity repeats F-AAM-v1's check: the ten excerpts are extracted again on Kaggle and compared with their reference chroma.",
+    "The rebuilt song cache must have F-AAM-v1's three metadata hashes; otherwise the notebook stops before any training. Those files also name tool and library versions, so another Kaggle image can cause a stop although the chroma is equal.",
+    "Seventh time said is the share of the whole Billboard dev timeline, the short tail without frames included; this is the `predicted_sevenths` of F-AAM-v1.",
+    "The constant is added to the 36 outputs of 7, min7 and maj7. It is the value at which the seventh time said comes closest to R's; a difference above 0.01 points makes the matrix INVALID.",
+    "The search reads outputs and frame times only. References enter after the constants are fixed.",
+    "Constant 0 must give the saved predictions. At most 0.01% of one checkpoint's dev frames may differ (about 25 of 257,382); more is INVALID. The protocol says 'a few frames'.",
+    "R's numbers and all raw numbers come from the saved predictions. The other arm's numbers at equal count come from its replayed outputs with its constant.",
+    "The song interval averages correct and eligible seconds over seeds, resamples songs in pairs and keeps the constants fixed, as F-AAM-v1's interval did.",
+    "Minor chord right: over dev time whose label is min or min7, the share in which F writes min or min7 on the same root.",
+    "E5 finds its own constants at the selected checkpoints.",
+    "Exact limits pass: +2.0 in E1 and E3, 0 in E4, E5 and every limit. E2 needs a lower end above 0. Exactly -1.0 or -2.0 is RWC HURTS.",
+    "A failed limit is reported with every verdict, but renames only the case in which E1 to E5 hold.",
+    "Extra training, not RWC: C0 is moved to C1's count.",
+    "Few songs: the five songs with most labelled seventh time are left out with the constants unchanged; the note appears only when E1 itself holds.",
+    "Curve points move every arm, R included, to 10, 12, 15 and 20% of seventh time. They are report only.",
+    "The non-commercial note lies in every R run folder and in the results ZIP.",
+    "'No new seed after 9.5 h' is checked by the notebook before each seed's first run; the session starts with its first cell.",
+    "The smoke uses 4 updates with 2 checks on synthetic songs. expected_seconds only serves the remaining-time estimate."
+  ]
+}

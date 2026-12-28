@@ -2,7 +2,7 @@
 
     python -m acr.experiments.f_aux.export --work runs/f-aux-v1 --output <...>/f-aux-v1-results.zip
 
-The ZIP holds predictions, logs, checkpoints and receipts; no audio and no clip or AAM features.
+The ZIP holds predictions, logs, checkpoints and receipts; no audio and no clip or dataset features.
 """
 
 import argparse
@@ -32,6 +32,11 @@ STUDY_SOURCES = {
         "configs/teachers/f-aam-v1.json",
         "notebooks/teachers/t06_f_aam.ipynb",
         "reports/teachers/f-aam-v1/data-s*.*",
+    ),
+    "f-rwc-v1": (
+        "configs/teachers/f-rwc-v1.json",
+        "notebooks/teachers/t07_f_rwc.ipynb",
+        "reports/teachers/f-rwc-v1/data-stage.json",
     ),
 }
 FORBIDDEN = (".wav", ".mp3", ".flac")
@@ -63,6 +68,8 @@ def export(work, output, plan_path=PLAN):
         for pattern in (*SOURCES, *STUDY_SOURCES[plan["protocol"]]):
             for path in sorted(Path().glob(pattern)):
                 add(path, "inputs/" + path.as_posix())
+        if rights := plan.get("rights"):
+            archive.writestr(f"{root}/{rights['file']}", rights["text"] + "\n")
         record = dict(protocol=plan["protocol"], missing_runs=missing, files=manifest)
         archive.writestr(f"{root}/export_manifest.json", json.dumps(record, indent=2) + "\n")
     temporary.replace(output)

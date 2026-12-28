@@ -4,13 +4,13 @@
         --root runs/f-aux-v1/full --device cuda
 
 The config names the protocol, its seeds and its arms: C0, C1, M and P in F-AUX-v1; P, S and C0 in
-F-AUX-v2; C0, L4 and L8 in F-LEN-v1; L8 and L16 in F-LEN-v2; C0, C1 and A in F-AAM-v1, whose
---cache is the AAM input. The arms of the F-LEN studies differ only in length and need no --cache.
-Arms share initial weights and song windows within a seed. A finished run is kept; a stopped run
-restarts from zero and only with --restart-cause, in the F-LEN and F-AAM studies together with its
-whole seed. Selection scores are saved, never printed. F-LEN-v2 also records where an early-stopping
-rule would have stopped; training itself always runs to the end. The verdict needs every run;
-`score.SCORERS` names each study's scorer.
+F-AUX-v2; C0, L4 and L8 in F-LEN-v1; L8 and L16 in F-LEN-v2; C0, C1 and A in F-AAM-v1; C0, C1 and R
+in F-RWC-v1. The --cache of the last two is the AAM or RWC input. The arms of the F-LEN studies
+differ only in length and need no --cache. Arms share initial weights and song windows within a
+seed. A finished run is kept; a stopped run restarts from zero and only with --restart-cause, since
+F-LEN-v1 together with its whole seed. Selection scores are saved, never printed. F-LEN-v2 also
+records where an early-stopping rule would have stopped; training itself always runs to the end.
+The verdict needs every run; `score.SCORERS` names each study's scorer.
 """
 
 import argparse
@@ -32,16 +32,16 @@ from acr.data import chroma
 from acr.data.clip_cache import load, section_sha256, validate
 from acr.data.windows import Windows
 from acr.evaluation.btc import evaluate
-from acr.experiments.f_aam import inputs as aam_inputs
+from acr.experiments.f_aam import inputs as source_inputs
 from acr.experiments.f_aux import toy
 from acr.experiments.f_aux.check import load_songs
-from acr.experiments.f_aux.protocol import ARMS, PLAN, SOURCES, SPECS, load_plan
+from acr.experiments.f_aux.protocol import ARMS, PLAN, SOURCES, SPECS, extra_source, load_plan
 from acr.models.btc import verify_vendor
 from acr.training import btc, loop
 from acr.training.two_stream import optimizer_step
 
-REPLAY = ("C1", "S")  # extra windows are songs; M and P take auxiliary clips, A takes AAM
-MIXED = ("C1", "M", "A")  # extra windows in every update, with their own share of the loss
+REPLAY = ("C1", "S")  # extra windows are songs; M and P take auxiliary clips, A and R a dataset
+MIXED = ("C1", "M", "A", "R")  # extra windows in every update, with their own share of the loss
 PRETRAINED = ("P", "S")
 
 
@@ -85,7 +85,7 @@ def settings_for(plan, smoke, arm=None):
 
 
 def extra_sampler(plan, arm, seed, songs, clips):
-    """C1 and S replay songs; M and P use one auxiliary stream; A uses AAM. All apart from songs."""
+    """C1 and S replay songs; M and P use one auxiliary stream; A and R the study's own dataset."""
     extra = plan.get("extra")
     if arm in REPLAY:
         return loop.SourceSampler(
@@ -101,12 +101,21 @@ def extra_sampler(plan, arm, seed, songs, clips):
             seed + extra["auxiliary_rng_seed_offset"],
             extra["auxiliary_proportions"],
         )
-    if arm == "A":
-        source = aam_inputs.SOURCE
+    source = extra_source(plan)
+    if source and arm == source["arm"]:
+        name = source["name"]
         return loop.SourceSampler(
-            {source: len(clips[source])}, [source], seed + extra["aam_rng_seed_offset"]
+            {name: len(clips[name])}, [name], seed + source["rng_seed_offset"]
         )
     return None
+
+
+def rights_text(plan, arm):
+    """Licence note kept beside the checkpoints of an arm trained on restricted data, or None."""
+    rights = plan.get("rights")
+    if not rights or arm not in rights["arms"]:
+        return None
+    return rights["text"] + "\n"
 
 
 def song_sampler(plan, seed, songs):
@@ -195,18 +204,20 @@ class Stream:
 
 
 def prepare(plan_path, cache, smoke):
-    """Songs and auxiliary or AAM windows; the smoke uses synthetic data only."""
+    """Songs and the windows of the clips or dataset; the smoke uses synthetic data only."""
     plan = load_plan(plan_path)
+    source = extra_source(plan)
     verify_vendor()
     if smoke:
-        clips = toy.aam() if "aam" in plan else toy.clips()
+        clips = toy.dataset(source["name"]) if source else toy.clips()
         return plan, toy.songs(), clips, dict(toy=True)
-    if "aam" in plan:
-        windows, metadata = aam_inputs.load(cache, plan)
+    if source:
+        windows, metadata = source_inputs.load(cache, plan)
         data, _ = load_songs(plan)
-        hashes = dict(
-            aam_metadata_sha256=metadata, song_metadata_sha256=data["cache_metadata_sha256"]
-        )
+        hashes = {
+            source["name"] + "_metadata_sha256": metadata,
+            "song_metadata_sha256": data["cache_metadata_sha256"],
+        }
         return plan, data, windows, hashes
     if "auxiliary" not in plan:
         data, _ = load_songs(plan)
@@ -395,6 +406,8 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
     record = dict(status="running", kind="train", identity=expected, streams=streams)
     write_json(output / "run.json", record)
     write_json(output / "references.json", data["references"])
+    if rights := rights_text(plan, arm):
+        (output / plan["rights"]["file"]).write_text(rights, encoding="utf-8", newline="\n")
     started, history = time.monotonic(), []
     pretraining = settings["pretraining_updates"] if arm in PRETRAINED else 0
     total = pretraining + settings["updates"]
@@ -568,8 +581,8 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--restart-cause")
     args = parser.parse_args()
-    needed = {"auxiliary", "aam"} & set(load_plan(args.plan))
-    if args.cache is None and not args.smoke and needed:
+    plan = load_plan(args.plan)
+    if args.cache is None and not args.smoke and ("auxiliary" in plan or extra_source(plan)):
         parser.error("--cache is required outside the smoke")
     run(
         args.plan,

@@ -1,4 +1,6 @@
-"""F-AAM-v1's training input: AAM chroma, labels and windows, their ZIP and their pins.
+"""A study's own training input: chroma, labels and windows, their ZIP and their pins.
+
+Written for F-AAM-v1; F-RWC-v1 uses the same cache under its own source name.
 
     python -I -m acr.experiments.f_aam.inputs pin   # after the data stage: fill the config's pins
 
@@ -24,7 +26,7 @@ from acr.data.windows import Windows
 from acr.experiments.auxaudit.common import sample
 from acr.experiments.f_aux.cache import probe_chroma, seal
 from acr.experiments.f_aux.check import gate, levels
-from acr.experiments.f_aux.protocol import PLAN_AAM, load_plan
+from acr.experiments.f_aux.protocol import PLAN_AAM, extra_source, load_plan
 
 SOURCE = "aam"
 RIGHTS = (
@@ -49,11 +51,11 @@ def write_cache(folder, plan, songs, table, origin):
     `origin` says where the audio came from and whether this is the rehearsal. Nothing here depends
     on the clock, so an interrupted run ends with the same bytes.
     """
-    folder, songs = Path(folder), training_songs(songs)
+    folder, songs, source = Path(folder), training_songs(songs), extra_source(plan)["name"]
     folder.mkdir(parents=True)
     offsets = np.cumsum([0] + [len(song["y"]) for song in songs.values()])
     np.savez_compressed(
-        folder / "aam.npz",
+        folder / f"{source}.npz",
         x=np.concatenate([song["x"] for song in songs.values()]).astype(np.float32),
         y=np.concatenate([song["y"] for song in songs.values()]).astype(np.int64),
         offsets=offsets,
@@ -68,8 +70,8 @@ def write_cache(folder, plan, songs, table, origin):
         status="complete",
         protocol=plan["protocol"],
         **origin,
-        aam_sha256=section_sha256(plan["aam"]),
-        attribution=plan["aam"]["attribution"],
+        **{f"{source}_sha256": section_sha256(plan[source])},
+        attribution=plan[source]["attribution"],
         songs=len(songs),
         windows=len(windows),
         labelled_frames=labelled,
@@ -82,16 +84,16 @@ def write_cache(folder, plan, songs, table, origin):
     return validate(folder)
 
 
-def read_cache(folder):
+def read_cache(folder, source=SOURCE):
     """{song: raw chroma and ids} and the fixed windows of a validated cache."""
     folder = Path(folder)
     listed = read_json(folder / "windows.json")
-    with np.load(folder / "aam.npz", allow_pickle=False) as data:
+    with np.load(folder / f"{source}.npz", allow_pickle=False) as data:
         x, y, offsets = data["x"], data["y"], data["offsets"]
     if len(offsets) != len(listed["songs"]) + 1 or not offsets[-1] == len(x) == len(y):
-        raise ValueError("AAM cache arrays do not fit together")
+        raise ValueError(f"{source.upper()} cache arrays do not fit together")
     if x.shape[1:] != (24,) or not np.isfinite(x).all():
-        raise ValueError("AAM chroma is not finite 24-bin chroma")
+        raise ValueError(f"{source.upper()} chroma is not finite 24-bin chroma")
     songs = {
         sid: dict(x=x[a:b], y=y[a:b]) for sid, a, b in zip(listed["songs"], offsets, offsets[1:])
     }
@@ -99,7 +101,7 @@ def read_cache(folder):
 
 
 def normalized(songs, normalization):
-    """F's stored scalar, fitted on GuitarSet and SWD. AAM is never used to fit one."""
+    """F's stored scalar, fitted on GuitarSet and SWD. No other dataset is used to fit one."""
     mean, std = normalization["mean"], normalization["std"]
     return {
         sid: dict(song, x=((song["x"] - mean) / std).astype(np.float32))
@@ -108,14 +110,15 @@ def normalized(songs, normalization):
 
 
 def level(plan, train, songs):
-    """Step 8, F-AUX-v1's input check. train: {corpus: normalized songs}. songs: normalized AAM."""
+    """F-AUX-v1's input check. train: {corpus: normalized songs}. songs: the study's own."""
+    source = extra_source(plan)["name"]
     real = np.concatenate([s["x"] for c in chroma.CORPORA for s in train[c].values()])
-    low, high = np.percentile(real.max(axis=1), plan["aam"]["level_percentiles"])
+    low, high = np.percentile(real.max(axis=1), plan[source]["level_percentiles"])
     x = np.concatenate([song["x"] for song in songs.values()])
     chords = x[np.concatenate([song["y"] for song in songs.values()]) > 0]
     finite = bool(np.isfinite(x).all())
     gates = {
-        name: gate(SOURCE, float(np.median(part.max(axis=1))), low, high, finite)
+        name: gate(source, float(np.median(part.max(axis=1))), low, high, finite)
         for name, part in (("chord_frames", chords), ("all_frames", x))
     }
     return dict(
@@ -123,13 +126,14 @@ def level(plan, train, songs):
         allowed_median=[float(low), float(high)],
         gates=gates,
         song_training_frame_peaks=levels(real),
-        aam_frame_peaks=levels(x),
+        **{f"{source}_frame_peaks": levels(x)},
     )
 
 
 def load(folder, plan):
-    """({"aam": windows}, metadata hash) for training; refuses everything the pins do not name."""
-    pins = plan["inputs"]
+    """({source: windows}, metadata hash) for training; refuses everything the pins do not name."""
+    pins, source = plan["inputs"], extra_source(plan)["name"]
+    name = source.upper()
     if empty := [name for name, value in pins.items() if value is None]:
         raise ValueError(
             "No training yet: the data stage has not filled these pins: " + ", ".join(empty)
@@ -138,22 +142,22 @@ def load(folder, plan):
     meta = validate(folder, pins["cache_metadata_sha256"])
     if meta["rehearsal"]:
         raise ValueError("This is the rehearsal input; it is never trained on")
-    if meta["aam_sha256"] != section_sha256(plan["aam"]):
-        raise ValueError("AAM input was built from another recipe")
+    if meta[f"{source}_sha256"] != section_sha256(plan[source]):
+        raise ValueError(f"{name} input was built from another recipe")
     if meta["artifact_sha256"]["windows.json"] != pins["windows_sha256"]:
-        raise ValueError("AAM windows differ from their pin")
-    songs, listed = read_cache(folder)
+        raise ValueError(f"{name} windows differ from their pin")
+    songs, listed = read_cache(folder, source)
     windows = Windows(normalized(songs, plan["normalization"]), FRAMES, 0)
     if [list(window) for window in windows.windows] != listed:
-        raise ValueError("AAM windows differ from the fixed list")
+        raise ValueError(f"{name} windows differ from the fixed list")
     found = dict(
         songs=len(songs),
         windows=len(windows),
         labelled_frames=sum(int((song["y"] >= 0).sum()) for song in songs.values()),
     )
-    if wrong := [name for name, value in found.items() if value != pins[name]]:
-        raise ValueError("AAM input differs from its pinned counts: " + ", ".join(wrong))
-    return {SOURCE: windows}, sha256_file(folder / "metadata.json")
+    if wrong := [key for key, value in found.items() if value != pins[key]]:
+        raise ValueError(f"{name} input differs from its pinned counts: " + ", ".join(wrong))
+    return {source: windows}, sha256_file(folder / "metadata.json")
 
 
 # Private ZIP ---------------------------------------------------------------------------------
@@ -178,12 +182,6 @@ def excerpt_songs(plan, songs):
 
 def package(cache, excerpts, tools, plan, output):
     """One PRIVATE Kaggle Input ZIP. excerpts: {song: WAV bytes}."""
-    output, meta = Path(output), validate(cache)
-    if output.exists():
-        raise FileExistsError("Refusing to overwrite " + str(output))
-    name = plan["inputs_name"] + (MARK if meta["rehearsal"] else "")
-    if output.name != name + ".zip":
-        raise ValueError("This input must be named " + name + ".zip")
     if len(excerpts) != plan["parity"]["probes"][SOURCE]:
         raise ValueError("Unexpected number of excerpts")
     members = {f"probes/{SOURCE}/{sid}.wav": raw for sid, raw in excerpts.items()}
@@ -191,18 +189,25 @@ def package(cache, excerpts, tools, plan, output):
     stream = io.BytesIO()
     np.savez_compressed(stream, **reference)
     members["probes/reference.npz"] = stream.getvalue()
-    members["ATTRIBUTION.txt"] = (plan["aam"]["attribution"] + "\n").encode()
+    tools = {k: v for k, v in tools.items() if k not in ("host", "plugin")}
+    head = dict(rights=RIGHTS, attribution=plan["aam"]["attribution"], reference_tools=tools)
+    return seal_input(cache, members, head, plan, output, SEALED)
+
+
+def seal_input(cache, members, head, plan, output, date):
+    """The ZIP of one cache, its parity probes (`members`) and its attribution."""
+    output, meta = Path(output), validate(cache)
+    if output.exists():
+        raise FileExistsError("Refusing to overwrite " + str(output))
+    name = plan["inputs_name"] + (MARK if meta["rehearsal"] else "")
+    if output.name != name + ".zip":
+        raise ValueError("This input must be named " + name + ".zip")
+    members = dict(members)
+    members["ATTRIBUTION.txt"] = (head["attribution"] + "\n").encode()
     for path in sorted(Path(cache).iterdir()):
         members["cache/" + path.name] = path.read_bytes()
-    head = dict(
-        name=name,
-        protocol=plan["protocol"],
-        rehearsal=meta["rehearsal"],
-        rights=RIGHTS,
-        attribution=plan["aam"]["attribution"],
-        reference_tools={k: v for k, v in tools.items() if k not in ("host", "plugin")},
-    )
-    return seal(head, members, output, SEALED)
+    head = dict(name=name, protocol=plan["protocol"], rehearsal=meta["rehearsal"], **head)
+    return seal(head, members, output, date)
 
 
 # Pins ----------------------------------------------------------------------------------------
@@ -219,6 +224,11 @@ def pins_from(receipt, archive, plan):
         raise ValueError("The receipt is not about the locked archive")
     if [step["status"] for step in receipt["steps"]] != ["pass"] * 8:
         raise ValueError("Not every step of the data stage passed")
+    return archive_pins(receipt, archive, plan)
+
+
+def archive_pins(receipt, archive, plan):
+    """The `inputs` values of the ZIP that a complete receipt names."""
     if sha256_file(archive) != receipt["input"]["sha256"]:
         raise ValueError("The input ZIP differs from its receipt")
     root = plan["inputs_name"]
@@ -240,10 +250,10 @@ def pins_from(receipt, archive, plan):
     )
 
 
-def pin(plan_path, receipt, archive):
+def pin(plan_path, receipt, archive, read=pins_from):
     """Fill the null pins of the config. Pins that are already filled are never changed."""
     plan = load_plan(plan_path)
-    pins = pins_from(read_json(receipt), archive, plan)
+    pins = read(read_json(receipt), archive, plan)
     if set(pins) != set(plan["inputs"]):
         raise ValueError("The config names other pins")
     if plan["inputs"] == pins:

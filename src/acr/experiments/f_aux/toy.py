@@ -67,11 +67,11 @@ def clips(seed=1):
     return result
 
 
-def aam(seed=2):
-    """{"aam": windows} of toy songs with plain chords and N; song 0 has no label at all."""
+def dataset(name, seed=2):
+    """{name: windows} of toy songs with plain chords and N; song 0 has no label at all."""
     rng, result = np.random.default_rng(seed), {}
     for index in range(6):
         x, y = sequence(rng, int(rng.integers(150, 260)), (0, 1, 2, 15, 16))
         y[:: 12 if index else 1] = -100
         result[f"{index:04d}"] = dict(x=x, y=y)
-    return dict(aam=Windows(result, FRAMES, 0))
+    return {name: Windows(result, FRAMES, 0)}

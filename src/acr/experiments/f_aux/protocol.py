@@ -1,4 +1,4 @@
-"""Locked numbers of F-AUX, F-LEN and F-AAM studies, pins and protected-data rules."""
+"""Locked numbers of the F-AUX, F-LEN, F-AAM and F-RWC studies, pins, protected-data rules."""
 
 import csv
 from pathlib import Path
@@ -288,12 +288,92 @@ LOCKED_SECTIONS_AAM = dict(
         ),
     ),
 )
+
+# F-RWC-v1: F-AAM-v1's design with 4 RWC-Pop windows per update. The last checkpoint decides, on the
+# sevenths score at equal count. `rwc` is the local data stage on the audited chroma.
+PLAN_RWC = Path("configs/teachers/f-rwc-v1.json")
+ARMS_RWC = ("C0", "C1", "R")
+LOCKED_RWC = dict(
+    LOCKED_AAM,
+    protocol="f-rwc-v1",
+    stage="RWC-Pop windows at 8,000 updates",
+    seeds=[20310110, 20310120, 20310130, 20310140, 20310150, 20310160],
+    order=list(ARMS_RWC),
+)
+LOCKED_SECTIONS_RWC = dict(
+    training=LOCKED_SECTIONS_AAM["training"],
+    extra=dict(
+        windows_per_update=4,
+        song_weight=0.8,
+        extra_weight=0.2,
+        replay_rng_seed_offset=1000,
+        source=dict(arm="R", name="rwc", rng_seed_offset=2000),
+    ),
+    normalization=LOCKED_SECTIONS_AAM["normalization"],
+    rwc=dict(
+        songs=93,
+        absent=[f"RWC_P{n:03d}" for n in (30, 31, 41, 61, 62, 93, 96)],
+        windows=2297,
+        labelled_frames=233605,
+        label_differences=0,
+        hours_rounding_seconds_per_song=0.0005,
+        allowed_level=[-0.53, 4.96],
+        level_percentiles=[1, 99],
+        overlap=dict(billboard_titles=883, shared_titles=0),
+    ),
+    parity=dict(probes=dict(aam=10), maximum_absolute_difference=1e-4),
+    rights=dict(arms=["R"], file="NON-COMMERCIAL.txt"),
+    decision=dict(
+        checkpoint="last",
+        effect=2.0,
+        effect_over_base=2.0,
+        overall_minimum=0.0,
+        selected_minimum=0.0,
+        hurts=dict(tetrads=1.0, sevenths_at_equal_count=2.0),
+        equal_count=dict(
+            outputs=["7", "min7", "maj7"],
+            tolerance_points=0.01,
+            maximum_replay_difference_points=0.01,
+            curve_points=[10, 12, 15, 20],
+        ),
+        notes=dict(raw_sevenths=3.0, extra_training=2.0, overall=1.0, few_songs=5),
+        limits=dict(
+            guitarset=1.0,
+            swd=1.0,
+            maj=3.0,
+            N=3.0,
+            false_N=1.0,
+            dominant=5.0,
+            min7=2.0,
+            sevenths_time=2.5,
+            min=5.0,
+            minor_chord=3.0,
+        ),
+        luck_percent=dict(
+            guitarset=0.1,
+            swd=2.2,
+            maj=0.0,
+            N=3.7,
+            false_N=0.0,
+            dominant=4.5,
+            min7=4.9,
+            sevenths_time=5.0,
+            min=0.0,
+            minor_chord=0.0,
+        ),
+        bootstrap=dict(resamples=10000, seed=20261119, interval=[2.5, 97.5]),
+        billboard_dev_songs=110,
+        candidate_seed=20310110,
+        if_not_adopted=LOCKED_SECTIONS_AAM["decision"]["if_not_adopted"],
+    ),
+)
 SPECS = {
     "f-aux-v1": (LOCKED, LOCKED_SECTIONS, ARMS),
     "f-aux-v2": (LOCKED_V2, LOCKED_SECTIONS_V2, ARMS_V2),
     "f-len-v1": (LOCKED_LEN, LOCKED_SECTIONS_LEN, ARMS_LEN),
     "f-len-v2": (LOCKED_LEN_V2, LOCKED_SECTIONS_LEN_V2, ARMS_LEN_V2),
     "f-aam-v1": (LOCKED_AAM, LOCKED_SECTIONS_AAM, ARMS_AAM),
+    "f-rwc-v1": (LOCKED_RWC, LOCKED_SECTIONS_RWC, ARMS_RWC),
 }
 
 
@@ -312,6 +392,18 @@ def load_plan(path=PLAN):
         if lf_sha256(name) != pin:
             raise ValueError("Frozen source changed: " + name)
     return plan
+
+
+def extra_source(plan):
+    """The outside dataset of a study: dict(arm, name, rng_seed_offset), or None.
+
+    `name` is the config section and the name of the cache file. F-AAM-v1's locked config predates
+    the setting and names only its stream.
+    """
+    extra = plan.get("extra") or {}
+    if "aam_rng_seed_offset" in extra:
+        return dict(arm="A", name="aam", rng_seed_offset=extra["aam_rng_seed_offset"])
+    return extra.get("source")
 
 
 def pinned(item):

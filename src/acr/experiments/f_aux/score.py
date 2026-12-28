@@ -1,7 +1,7 @@
 """F-AUX-v1 section 7: metrics from the saved timelines and the mechanical verdict.
 
 The later studies reuse the validity checks and metrics below; their decisions live in
-`confirm.py`, `length.py`, `length_v2.py` and `f_aam/score.py`.
+`confirm.py`, `length.py`, `length_v2.py`, `f_aam/score.py` and `f_rwc/score.py`.
 
     python -m acr.experiments.f_aux.score --root runs/f-aux-v1/full --output <fresh json>
 
@@ -39,6 +39,7 @@ SCORERS = {
     "f-len-v1": "acr.experiments.f_aux.length",
     "f-len-v2": "acr.experiments.f_aux.length_v2",
     "f-aam-v1": "acr.experiments.f_aam.score",
+    "f-rwc-v1": "acr.experiments.f_rwc.score",
 }
 SHARED = ("protocol", "plan_sha256_lf", "smoke", "effective", "inputs", "source_sha256_lf")
 SHARED += ("torch", "numpy", "mir_eval", "python", "revision", "device")

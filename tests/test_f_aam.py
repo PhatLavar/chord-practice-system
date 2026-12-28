@@ -25,10 +25,12 @@ from acr.experiments.f_aux.protocol import (
     PLAN_AAM,
     PLAN_LEN,
     PLAN_LEN_V2,
+    PLAN_RWC,
     PLAN_V2,
     load_plan,
     refuse_protected,
 )
+from acr.experiments.f_rwc import score as rwc_score
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = [20300110, 20300120, 20300130, 20300140, 20300150, 20300160]
@@ -110,6 +112,7 @@ class Config(unittest.TestCase):
             PLAN_LEN: length,
             PLAN_LEN_V2: length_v2,
             PLAN_AAM: score,
+            PLAN_RWC: rwc_score,
         }
         names = sorted(module.__name__ for module in scorers.values())
         self.assertEqual(sorted(first_score.SCORERS.values()), names)

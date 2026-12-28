@@ -23,7 +23,7 @@ from acr.experiments.f_aux.confirm import (
     songs_losing_no_chord,
     verdict_rows,
 )
-from acr.experiments.f_aux.protocol import PLAN_AAM, load_plan
+from acr.experiments.f_aux.protocol import PLAN_AAM, extra_source, load_plan
 from acr.experiments.f_aux.run import settings_for
 from acr.experiments.f_aux.score import (
     SCORERS,
@@ -64,12 +64,13 @@ def numbers(result):
 
 
 def input_problems(root, folders, plan):
-    """The AAM input of every run, and the parity and input checks of the notebook."""
+    """The own input of every run, and the parity and input checks of the notebook."""
     problems, pin = [], plan["inputs"]["cache_metadata_sha256"]
+    source = extra_source(plan)["name"]
     for (seed, arm), folder in folders.items():
         used = read_json(folder / "run.json")["identity"]["inputs"]
-        if pin is None or used.get("aam_metadata_sha256") != pin:
-            problems.append(f"{seed}/{arm}: AAM input differs from its pin")
+        if pin is None or used.get(f"{source}_metadata_sha256") != pin:
+            problems.append(f"{seed}/{arm}: {source.upper()} input differs from its pin")
     for name in ("parity.json", "input-check.json"):
         path = Path(root).parent / "checks" / name
         if not path.is_file() or read_json(path)["status"] != "pass":
@@ -77,11 +78,11 @@ def input_problems(root, folders, plan):
     return problems
 
 
-def limit_table(contrast, rule):
-    """A against C0 for every limited metric. A change of exactly the limit passes."""
+def limit_table(contrast, rule, arm="A"):
+    """The treatment against C0 for every limited metric. A change of exactly the limit passes."""
     table = {}
     for key, limit in rule["limits"].items():
-        change = contrast("A", "C0", key)
+        change = contrast(arm, "C0", key)
         loss = change["mean"] if key in RISES else -change["mean"]
         table[key] = dict(
             holds=loss <= limit, limit=limit, change=change, luck_percent=rule["luck_percent"][key]
@@ -144,16 +145,16 @@ def decide(rows, interval, rule):
     )
 
 
-def next_model(plan, folders, verdict):
-    """The F that goes into the HMM comparison: A's fixed seed, or F-LEN-v1's L8 as before."""
+def next_model(plan, folders, verdict, arm="A", helps="AAM HELPS"):
+    """The F that goes into the HMM comparison: the arm's fixed seed, or F-LEN-v1's L8 as before."""
     rule = plan["decision"]
-    if verdict != "AAM HELPS":
+    if verdict != helps:
         return dict(rule["if_not_adopted"])
     seed = rule["candidate_seed"]
-    state = read_json(folders[seed, "A"] / "summary.json")["last_state_sha256"]
+    state = read_json(folders[seed, arm] / "summary.json")["last_state_sha256"]
     return dict(
         protocol=plan["protocol"],
-        arm="A",
+        arm=arm,
         seed=seed,
         checkpoint="last.pt, update 8,000",
         last_state_sha256=state,

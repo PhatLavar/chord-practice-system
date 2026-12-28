@@ -3,7 +3,8 @@
 python -m acr.experiments.f_aux.check --cache data/processed/f-aux-v1 --output <json>
 
 The F-LEN studies have no clips and no --cache: only the song inputs and the NNLS tools are checked.
-F-AAM-v1 checks the same, and its pinned AAM input with the level rule of its data stage.
+F-AAM-v1 and F-RWC-v1 check the same, and their pinned AAM or RWC input with F-AAM's level rule.
+F-RWC-v1 also stops when the song cache differs from the earlier study's.
 """
 
 import argparse
@@ -21,6 +22,7 @@ from acr.experiments.f_aux.protocol import (
     PLAN,
     SOURCES,
     check_tools,
+    extra_source,
     load_plan,
     refuse_protected,
 )
@@ -69,21 +71,21 @@ def gate(source, median, low, high, finite):
     return dict(source=source, median_frame_peak=median, passed=not reasons, reasons=reasons)
 
 
-def aam_check(plan, cache, data):
-    """Every pin of the AAM input, and its level against the training songs."""
+def source_check(plan, cache, data):
+    """Every pin of the AAM or RWC input, and its level against the training songs."""
     from acr.experiments.f_aam import inputs  # it imports `gate` and `levels` from here
 
     windows, metadata = inputs.load(cache, plan)
-    songs = windows[inputs.SOURCE].songs
-    found = inputs.level(plan, data["train"], songs)
-    counts = dict(songs=len(songs), windows=len(windows[inputs.SOURCE]))
+    own = windows[extra_source(plan)["name"]]
+    found = inputs.level(plan, data["train"], own.songs)
+    counts = dict(songs=len(own.songs), windows=len(own))
     return dict(counts, cache_metadata_sha256=metadata, level=found)
 
 
 def song_check(plan, cache=None):
     """Pinned tools, F's normalization refit, finite chroma, and the last study's song cache.
 
-    With `cache`, also F-AAM-v1's input.
+    With `cache`, also the input of the study's own dataset.
     """
     check_tools(plan, read_json(Path(plan["tools"]["root"]) / "tools.json"))
     data, drift = load_songs(plan)  # stops if the refit misses F's stored scalar
@@ -94,8 +96,11 @@ def song_check(plan, cache=None):
             raise ValueError("Nonfinite song training chroma: " + corpus)
         peaks[corpus] = levels(x)
     earlier, found = plan["earlier_song_cache"], data["cache_metadata_sha256"]
-    extra = dict(aam=aam_check(plan, cache, data)) if cache else {}
-    holds = not extra or extra["aam"]["level"]["passed"]
+    extra = {extra_source(plan)["name"]: source_check(plan, cache, data)} if cache else {}
+    holds = all(part["level"]["passed"] for part in extra.values())
+    same = {c: found[c] == earlier["metadata_sha256"][c] for c in chroma.CORPORA}
+    required = earlier.get("required", False)
+    holds = holds and (all(same.values()) or not required)
     return dict(
         status="pass" if holds else "stop",
         **extra,
@@ -109,8 +114,8 @@ def song_check(plan, cache=None):
         song_cache_metadata_sha256=found,
         same_song_cache_as=dict(
             protocol=earlier["protocol"],
-            corpora={c: found[c] == earlier["metadata_sha256"][c] for c in chroma.CORPORA},
-            note="report only, not a gate",
+            corpora=same,
+            note="required" if required else "report only, not a gate",
         ),
     )
 
@@ -170,12 +175,13 @@ def main():
     plan = load_plan(args.plan)
     scope = "training inputs only; no model, no score"
     if "auxiliary" not in plan:
-        if "aam" in plan and args.cache is None:
-            parser.error("--cache is required for a study with AAM")
+        source = extra_source(plan)
+        if source and args.cache is None:
+            parser.error("--cache is required for a study with its own dataset")
         result = dict(
             protocol=plan["protocol"],
             scope=scope,
-            **song_check(plan, args.cache if "aam" in plan else None),
+            **song_check(plan, args.cache if source else None),
         )
         write_json(args.output, result)
         drift = result["normalization_refit_drift"]
