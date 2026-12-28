@@ -17,7 +17,7 @@ F là model nghe nhạc rồi đoán hợp âm. Hiện F chỉ học từ bài h
 
 **Chỉ làm giai đoạn 1**, với jazznet và isolated-guitar-chords. AAM chưa được tải; giai đoạn 2 (AAM) cần PhatLavar duyệt riêng, kể cả việc tải. SECD đang tạm gác theo quyết định của PhatLavar ngày 24/12/2026.
 
-**Cập nhật ngày 27/12/2026:** giai đoạn 2 (train với AAM) chưa từng được duyệt theo protocol này và nay được thay bằng [F-AAM-v1](F_AAM_V1-VIE.md). PhatLavar đã duyệt việc tải AAM cho F-AAM-v1 trong cùng ngày.
+**Cập nhật ngày 27/12/2026:** giai đoạn 2 (train với AAM) chưa từng được duyệt theo protocol này và nay được thay bằng [F-AAM-v1](F_AAM_V1-VIE.md). PhatLavar đã duyệt việc tải AAM cho F-AAM-v1 trong cùng ngày. Thí nghiệm đó đã chạy và đã kiểm chứng ngày 28/12/2026: [không đủ lợi](F_AAM_V1-VIE.md#train-28122026-no-useful-gain); thôi thử dữ liệu bổ sung cho F.
 
 ## 2. Bốn nhánh so sánh
 

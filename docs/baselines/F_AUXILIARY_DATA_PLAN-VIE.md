@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026). Thí nghiệm với AAM, [F-AAM-v1](../teachers/F_AAM_V1-VIE.md), đã khóa và đã viết code; bước chuẩn bị dữ liệu đã đạt, sẵn sàng chạy trên Kaggle, chưa train (28/12/2026).** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026). Thí nghiệm với AAM, [F-AAM-v1](../teachers/F_AAM_V1-VIE.md), đã chạy và đã kiểm chứng: không đủ lợi (28/12/2026). Hướng này đã đóng: thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc.** **Trạng thái audit mới nhất: SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -219,14 +219,21 @@ Muốn thử AAM vẫn cần một protocol riêng, và phải train lại nhán
 **Thứ tự công việc:**
 
 1. F-LEN-v2: đã xong. Không thử 32.000 lượt trước AAM.
-2. Protocol cho AAM, với 8.000 lượt và một nhánh đối chứng train lại: đã khóa và đã viết code, là F-AAM-v1 ở dưới.
+2. Protocol cho AAM, với 8.000 lượt và một nhánh đối chứng train lại: đã xong, là F-AAM-v1 ở dưới.
 
 ## Thí nghiệm train với AAM, F-AAM-v1 — 27 December 2026
 
-**Đã khóa và đã viết code; bước chuẩn bị dữ liệu đã đạt ngày 28/12/2026. Chưa train và chưa có kết quả.** [F-AAM-v1](../teachers/F_AAM_V1-VIE.md) hỏi: thêm 4 đoạn AAM vào mỗi lượt học có giúp F hơn so với thêm 4 đoạn bài hát thật (C1), và hơn cách train gốc L8 (C0) không? Thí nghiệm dùng 6 seed mới. Đây là phần từng được dự kiến làm giai đoạn 2 của F-AUX-v1, nay có protocol riêng.
+**Đã chạy trên Kaggle và đã kiểm chứng ngày 28/12/2026.** [F-AAM-v1](../teachers/F_AAM_V1-VIE.md) hỏi: thêm 4 đoạn AAM vào mỗi lượt học có giúp F hơn so với thêm 4 đoạn bài hát thật (C1), và hơn cách train gốc L8 (C0) không? Thí nghiệm dùng 6 seed mới. Đây là phần từng được dự kiến làm giai đoạn 2 của F-AUX-v1, nay có protocol riêng.
 
 - **Trước khi train,** tám bước tự động đã kiểm tra cả 1.000 bài trên máy của PhatLavar, với luật dừng định sẵn. Cả 8 bước đều đạt: ở 95,16% trong 69.647 đoạn hợp âm, nhãn đúng khớp âm thanh nhất (cần 80%); không bài nào bị nghi sai; còn 34,14 giờ có nhãn trong 984 bài ([chi tiết](../teachers/F_AAM_V1-VIE.md#18-kết-quả)).
 - **Muốn thành ứng viên,** AAM phải giúp hơn ít nhất 1,0 điểm trên Billboard dev so với cả C1 và C0, ở checkpoint cuối, và giữ được chín giới hạn an toàn.
-- **Nếu không đạt,** thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc (FAAM-D9).
 
-**Bước tiếp theo:** PhatLavar chạy t06 trên Kaggle ([các bước chạy](../teachers/F_AAM_V1-VIE.md#13-các-bước-chạy)). Việc tải (FAAM-D2) đã được PhatLavar duyệt ngày 27/12/2026, chỉ cho file `0001-1000-audio-mixes.zip` (Zenodo 5794629, 14.710.551.938 byte, CC BY 4.0).
+**Kết quả (điểm đúng trọn hợp âm trên Billboard dev, 6 seed, checkpoint cuối):** C0 53,59; C1 53,79; A 53,93. **Kết luận: NO USEFUL GAIN (không đủ lợi).**
+
+- A chỉ hơn C1 0,144 điểm và hơn C0 0,344 điểm, trong khi cần 1,0 ở cả hai.
+- Khả năng nhận ra `min7` (hợp âm thứ có thêm nốt bảy) giảm 6,08 điểm ở cả 6 seed, trong khi chỉ được giảm 2,0. Khả năng nhận ra hợp âm thứ thường tăng 5,83 điểm. Điểm trên các đoạn 7/maj7/min7 vượt giới hạn 0,010 điểm. Kết luận không phụ thuộc vào các giới hạn này, và kết luận AAM HURTS (A kém C1 từ 1,0 điểm) không áp dụng.
+- **Đã đóng (FAAM-D9):** thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc. Không thử tỷ lệ khác, không tải thêm ZIP, không thêm seed.
+- Đã có năm thí nghiệm trong loạt này dùng đúng 110 bài đó, nên kết quả không nói gì về bài hát mới.
+- Teacher F + HMM hiện tại không thay đổi. [Kết quả và giới hạn](../teachers/F_AAM_V1-VIE.md#train-28122026-no-useful-gain).
+
+**Bước tiếp theo (còn mở, chưa được duyệt):** nằm ngoài kế hoạch này, là một protocol ngắn để chỉnh lại HMM cho L8 của F-LEN-v1, rồi so với F + HMM hiện tại ([chi tiết](../teachers/F_AAM_V1-VIE.md#bước-tiếp-theo)).

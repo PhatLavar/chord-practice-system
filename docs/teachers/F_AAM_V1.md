@@ -2,9 +2,9 @@
 
 [Tiếng Việt](F_AAM_V1-VIE.md)
 
-**Status (28 December 2026): AAM is downloaded, the data stage passed all 8 steps and the notebook is ready to run. No training has run, so there is no result about teacher F.** Protocol LOCKED by PhatLavar on 2026-12-27, copied in full in the [appendix](#appendix-a-locked-protocol-v1).
+**Status (28 December 2026): run on Kaggle and independently verified. Verdict: NO USEFUL GAIN. Auxiliary data for F is closed, and L8 on songs stays the base recipe.** See [results](#training-28-december-2026-no-useful-gain). Protocol LOCKED by PhatLavar on 2026-12-27, copied in full in the [appendix](#appendix-a-locked-protocol-v1).
 
-**Next: PhatLavar runs t06 on Kaggle** ([step d](#13-run-steps)). PhatLavar approved the download (FAAM-D2) on 27 December 2026. What the data stage found is in [section 18](#18-results).
+**Next step, not approved yet:** a short protocol that recalibrates the HMM for the new F and compares it with the frozen F + HMM ([details](#next-step)).
 
 **What stays the same:** the teacher in use is the frozen F + HMM. The base recipe is L8 (8,000 updates on songs). GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
 
@@ -14,7 +14,7 @@
 | Notebook | [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb), pinned to tag `exp/f-aam-v1` (`582acfc`) |
 | Code | [f_aam package](../../src/acr/experiments/f_aam/__init__.py): data stage [run.py](../../src/acr/experiments/f_aam/run.py), scorer [score.py](../../src/acr/experiments/f_aam/score.py). Training uses the [f_aux package](../../src/acr/experiments/f_aux/__init__.py) |
 | Tags | `exp/f-aam-v1-data` (`2b6d11f`) for the data stage; `exp/f-aam-v1` (`582acfc`), with the seven input pins filled, for training |
-| Receipts | [setup-verification.json](../../reports/teachers/f-aam-v1/setup-verification.json); data stage: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) and, per song, [data-songs.csv](../../reports/teachers/f-aam-v1/data-songs.csv) |
+| Receipts | [setup-verification.json](../../reports/teachers/f-aam-v1/setup-verification.json); data stage: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) and, per song, [data-songs.csv](../../reports/teachers/f-aam-v1/data-songs.csv); training: [verdict.json](../../reports/teachers/f-aam-v1/verdict.json), [parity.json](../../reports/teachers/f-aam-v1/returned/parity.json), [input-check.json](../../reports/teachers/f-aam-v1/returned/input-check.json) |
 | Tests | [test_f_aam.py](../../tests/test_f_aam.py), [test_f_aam_data.py](../../tests/test_f_aam_data.py), [test_matrix_f_aam.py](../../tests/test_matrix_f_aam.py) |
 
 ## 1. Question
@@ -39,7 +39,7 @@ AAM (Artificial Audio Multitracks) is a set of computer-made songs with chord an
 | Songs 0001–1000 | 42.63 h: major 22.74, minor 19.00, N 0.885, X 0.01. **No seventh chords** |
 | Chord time that the MIDI supports | 33.90 of 41.74 h; 18.8% is not supported |
 | Left for training after all masks | 34.12 h by the locked note's count, 34.14 h by the code's frame rule |
-| Training F on AAM | never done in this project |
+| Training F on AAM | not done in this project before this study |
 
 One paper (arXiv 2508.05878, Table 3) trained a different model on NNLS chroma with major/minor chords only. With 192 AAM songs, Billboard MajMin went from 77.55 ± 7.01 to 80.23 ± 5.23, and Winterreise fell from 74.31 to 72.69. It says nothing about sevenths. A gain of 1 point or more in full Tetrads is therefore possible, not expected.
 
@@ -172,6 +172,8 @@ Two notes are printed when true and never change the verdict:
 - **If it does not:** F's training data is settled as it is.
 - **In both cases the next step is the same:** a short protocol that recalibrates the HMM for the new F and compares it with the frozen F + HMM. That step needs its own approval.
 
+**Outcome (28 December 2026):** AAM did not pass, so F's training data is settled as it is, and F-LEN-v1's L8 goes into the HMM comparison.
+
 **What the result cannot show:** performance on new songs, because this is the fifth study in this series on the same 110 exposed Billboard songs; whether another ratio, more AAM or more real songs would do better; whether AAM is good or bad for sevenths beyond the limits above; anything about the HMM or the student.
 
 ## 11. Cost
@@ -180,10 +182,10 @@ Two notes are printed when true and never change the verdict:
 |---|---|
 | Download | 14.71 GB once; **done** on 28 December 2026 |
 | Data stage | **done**: 3,982 s = 1.1 h of computing (measured). The forecast from the rehearsals was 1.3 to 1.6 h plus hashing, labels and packaging. Hard limit 5 h |
-| GPU | 18 runs, 24,900 s = 6.9 h, plus about 1 h of preparation |
+| GPU | **done**: 18 runs, 24,646 s = 6.8 h (measured). The estimate was 24,900 s = 6.9 h, plus about 1 h of preparation |
 | GPU limits (fixed) | 45 minutes per run, 9 h in total, stopped runs included |
 
-One Kaggle session of about 8 h should do, if the session limit allows it (not verified). No new seed starts after 9.5 h of session time.
+One Kaggle session was enough: about 7.2 h, preparation included. No new seed starts after 9.5 h of session time.
 
 ## 12. Setup verification
 
@@ -211,8 +213,8 @@ One Kaggle session of about 8 h should do, if the session limit allows it (not v
 | a | PhatLavar | decide on the download, FAAM-D2 | done: approved on 27 December 2026 |
 | b | coordinator (main session) | download the ZIP and run the data stage | done on 28 December 2026: all 8 steps pass ([section 18](#18-results)) |
 | c | coordinator | fill the pins, commit, cut tag `exp/f-aam-v1`, push | done: `582acfc` |
-| d | PhatLavar | run t06 on Kaggle | **next** |
-| e | PhatLavar | return the results ZIP | waits for d |
+| d | PhatLavar | run t06 on Kaggle | done on 28 December 2026; do not run it again |
+| e | PhatLavar | return the results ZIP | done; scored and verified on 28 December 2026 ([results](#training-28-december-2026-no-useful-gain)) |
 
 PhatLavar never has to listen or check by hand.
 
@@ -228,13 +230,13 @@ PhatLavar never has to listen or check by hand.
 .venv/Scripts/python.exe -I -m acr.experiments.f_aam.inputs pin
 ```
 
-**Step d.** About 8 hours: about 1 hour of preparation and 7 hours of training. The notebook takes its code from GitHub at tag `exp/f-aam-v1`.
+**Step d (done; kept as a record).** About 8 hours: about 1 hour of preparation and 7 hours of training. The notebook takes its code from GitHub at tag `exp/f-aam-v1`.
 
 1. Upload `runs/exports/f-aam-v1-inputs.zip` (117,047,808 bytes) as a new **PRIVATE** Kaggle dataset.
 2. Import [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb) as a private notebook. Turn Internet on, select one GPU T4 and attach that dataset.
 3. Run every cell from top to bottom, in one go. The notebook prints progress, never a score.
 
-**Step e.** Download `f-aam-v1-results.zip` and put it in `runs/imports/`.
+**Step e (done; kept as a record).** Download `f-aam-v1-results.zip` and put it in `runs/imports/`.
 
 **If a check before training fails:** stop and report the message.
 
@@ -298,9 +300,15 @@ The coordinator searched GitHub and read the paper after the lock, under agent r
 - The coordinator's recount of the data stage and the cause of the slow first try have no receipt ([section 18](#18-results)).
 - The data stage has not been repeated by an independent verifier.
 - 1,986 of AAM's 3,000 mixes have never been opened in this project. All of them are outside this ZIP.
-- On Kaggle: parity on AAM excerpts, the song cache, GPU run time and memory, session limits and quota.
-- The scorer on real runs of this study.
-- All spreads, luck rates and power values come from studies without AAM.
+- All luck rates and power values come from studies without AAM.
+
+After the run:
+
+- A replay of the GPU training.
+- The starting weights. The three arms of each seed report the same starting hash, but rebuilding the weights from the seed gives another hash on this machine. The same happens for the F-LEN-v1 and F-LEN-v2 runs that were tried.
+- The song caches built on Kaggle: their hash equals F-LEN-v2's, but the verifier did not rebuild them.
+- The Kaggle session log.
+- The `min7` count, the 1.005 and the 55 against 55 in [section 18](#18-results) have no receipt.
 
 ## 18. Results
 
@@ -340,9 +348,121 @@ Receipts: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) and
 
 **Training input:** `runs/exports/f-aam-v1-inputs.zip`, 117,047,808 bytes, sha256 `9731d53045f67d044451215029e93049850a958fc90bfe046ffc31e230c7286c`, **PRIVATE**. It holds 984 songs, 13,542 windows and 1,323,344 labelled frames. Its seven pins are in the config.
 
-### Training
+### Training (28 December 2026): NO USEFUL GAIN
 
-Not run yet.
+**Verdict: NO USEFUL GAIN. The study closes: auxiliary data for F stops, and L8 on songs stays the base recipe. The frozen F + HMM teacher does not change.** The result-verifier confirmed the verdict.
+
+All 18 runs finished on Kaggle in one session, with no restart: 24,646 s = 6.8 GPU-hours, against an estimate of 6.9 and a limit of 9. The session took about 7.2 h by the file times in the ZIP. A C0 run took 990 to 1,059 s, a C1 run 1,520 to 1,568 s and an A run 1,516 to 1,589 s. Parity on the ten AAM excerpts passed with a largest difference of 0, and the input check passed ([returned checks](../../reports/teachers/f-aam-v1/returned/)). Results ZIP: `runs/imports/f-aam-v1-results.zip`, 598,299,832 bytes, sha256 `49c5b4137e0f613e7620a3ff3fceebac5492411160c3794a3d7765fbbf43e7da`. Receipt: [verdict.json](../../reports/teachers/f-aam-v1/verdict.json), commit `7d242b3`.
+
+#### Scores
+
+Percent, mean of 6 seeds, last checkpoint unless stated:
+
+| Measure | C0 (songs only) | C1 (more songs) | A (AAM) |
+|---|---|---|---|
+| **Billboard dev Tetrads** | 53.59 | 53.79 | 53.93 |
+| Billboard dev Tetrads, selected checkpoint | 53.70 | 53.59 | 53.91 |
+| GuitarSet Tetrads | 26.55 | 26.73 | 26.56 |
+| SWD Tetrads | 57.81 | 57.61 | 58.71 |
+| Billboard `maj` recall | 76.45 | 76.35 | 76.46 |
+| Billboard `min` recall | 56.00 | 54.38 | 61.83 |
+| Billboard dominant-7 recall | 29.15 | 29.66 | 29.25 |
+| Billboard `min7` recall | 11.57 | 16.41 | 5.49 |
+| Tetrads over 7/maj7/min7 time | 19.17 | 21.43 | 16.66 |
+| Billboard N recall | 57.16 | 58.11 | 56.95 |
+| False N (chord time called N) | 1.32 | 1.43 | 1.32 |
+| Share of time predicted as 7/maj7/min7 | 11.28 | 11.97 | 9.05 |
+
+#### Contrasts per seed
+
+Billboard dev Tetrads, last checkpoint; the last column uses the selected checkpoint:
+
+| Seed | C0 | C1 | A | A − C1 | A − C0 | C1 − C0 | A − C1, selected |
+|---|---|---|---|---|---|---|---|
+| 20300110 | 53.04 | 52.68 | 53.36 | +0.676 | +0.323 | −0.353 | +0.099 |
+| 20300120 | 54.26 | 54.49 | 54.88 | +0.392 | +0.629 | +0.237 | +0.415 |
+| 20300130 | 54.08 | 54.48 | 53.87 | −0.610 | −0.211 | +0.399 | +0.087 |
+| 20300140 | 53.69 | 53.89 | 54.37 | +0.481 | +0.678 | +0.197 | +0.481 |
+| 20300150 | 53.01 | 53.21 | 53.16 | −0.049 | +0.156 | +0.205 | +0.104 |
+| 20300160 | 53.46 | 53.97 | 53.95 | −0.025 | +0.489 | +0.513 | +0.734 |
+| **Mean** | **53.59** | **53.79** | **53.93** | **+0.144** | **+0.344** | **+0.200** | **+0.320** |
+| 95% song interval | | | | [−0.489, 0.828] | [−0.199, 0.923] | [−0.132, 0.498] | [−0.339, 1.034] |
+
+#### Checks
+
+| Check | Value | Result |
+|---|---|---|
+| E1, A − C1 at least +1.0 | +0.144 | **fail** |
+| E2, 95% song interval of A − C1 above 0 | [−0.489, 0.828] | **fail** |
+| E3, A − C0 at least +1.0 | +0.344 | **fail** |
+| E4, A − C1 at the selected checkpoint at least 0 | +0.320 | pass |
+
+The song interval does not reach +1.0.
+
+#### Limits: two of nine fail
+
+A against C0, last checkpoint, in points:
+
+| Metric | Limit | A − C0, mean | Worst seed | Fails by luck | Result |
+|---|---|---|---|---|---|
+| GuitarSet Tetrads | −1.0 | +0.01 | −0.51 | 0.1% | holds |
+| SWD Tetrads | −1.0 | +0.91 | −0.62 | 2.2% | holds |
+| `maj` recall | −3.0 | +0.02 | −1.00 | about 0% | holds |
+| `min` recall | −3.0 | +5.83 | +4.40 | 1.4% | holds |
+| N recall | −3.0 | −0.21 | −2.37 | 3.7% | holds |
+| false N (upper limit) | +1.0 | 0.00 | +0.10 | about 0% | holds |
+| Tetrads over 7/maj7/min7 time | −2.5 | −2.510 | −4.72 | 5.0% | **fails** |
+| dominant-7 recall | −5.0 | +0.09 | −4.37 | 4.5% | holds |
+| `min7` recall | −2.0 | −6.08 | −7.21 | 4.9% | **fails** |
+
+- **`min7` recall fails clearly:** it falls in all 6 seeds, by 5.0 to 7.2 points.
+- **Time under sevenths fails by 0.010 points.** That is a coin toss: without seed 20300110, or without 20300160, it holds.
+- **The verdict does not depend on these two limits.** It comes from E1: A − C1 is +0.144, and +1.0 was required.
+- **The verdict AAM HURTS does not apply.** It needs A − C1 at most −1.0.
+
+**The two notes of [section 9](#9-verdicts-in-this-order):** "Drift to plain chords" applies. A predicts less seventh time than C0 in all 6 seeds (−3.65, −2.58, −1.37, −2.00, −1.02, −2.80 points). "Extra training, not AAM" does not apply: C1 − C0 is +0.200, below +1.0.
+
+#### How firm the verdict is
+
+- The verdict is the same without any one seed, and no single seed reaches +1.0 in A − C1. The highest is +0.676.
+- Without seed 20300130 the upper end of the song interval is 1.005, so it would just reach +1.0. The verdict would still be NO USEFUL GAIN.
+- Song 0629 alone carries the small A − C1: without it the mean is −0.012.
+- Against C1, A is better on 55 songs and worse on 55.
+
+The 1.005 and the 55 against 55 are in no receipt. They were recomputed from the returned runs with the scorer's own functions.
+
+#### Where minor and `min7` chords went (descriptive only)
+
+Counted from the stored last-checkpoint predictions, all 6 seeds together, as a share of the Billboard dev frames of that chord type. Only frames with a reference label count. There is no receipt, and frame counts differ slightly from the time-weighted recall above.
+
+| True chord | F writes, on the same root | C0 | C1 | A |
+|---|---|---|---|---|
+| `min7` (8.1% of labelled time) | plain `min` | 57.9% | 53.5% | 66.9% |
+| `min7` | `min7` | 11.8% | 16.7% | 5.6% |
+| `min` (15.1% of labelled time) | `min` | 56.8% | 55.2% | 62.3% |
+
+AAM's usable labels hold only major, minor and a little N ([section 4](#4-labels)). That fits this shift, but the study does not test the cause.
+
+#### Limits of the result
+
+- Billboard dev has now been used by five studies in this series: F-AUX-v1, F-AUX-v2, F-LEN-v1, F-LEN-v2 and this one. The 110 songs are exposed, so luck with them can repeat. The result says nothing about new songs.
+- It does not show whether another ratio, more AAM or more real songs would do better.
+
+#### What the verifier checked
+
+There is no `result-verification.json`; the verifier's record is its handoff note.
+
+- Archive, manifest, pins, AAM input, parity, input check, pairing, draws, exposure, learning rate and checkpoint selection. No protected data is in the ZIP.
+- Rescoring from the raw annotations gives the same verdict. Only Billboard Root differs from `verdict.json`, by up to 0.058, and Root is in no rule.
+- A CPU replay of the 18 last and 18 selected checkpoints: 5 of 10,589,328 frames differ.
+
+What it could not check is in [section 17](#17-not-verified).
+
+#### Next step
+
+By the locked rules ([section 9](#9-verdicts-in-this-order) and FAAM-D9), there is no ratio sweep, second ZIP, extra seed or rescue by the selected checkpoint. Do not run t06 again.
+
+**Next, fixed in section 6 of the locked note: a short protocol that recalibrates the HMM for the new F and compares it with the frozen F + HMM.** The new F is F-LEN-v1's L8 at seed 20280110, state sha256 `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. **This step is not approved yet; it needs PhatLavar's own approval.** Until then the frozen F + HMM stays the project teacher, and [the conditions for replacing it](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) are all still open.
 
 ## Appendix A: locked protocol v1
 

@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026). Its follow-up [F-LEN-v2](../teachers/F_LEN_V2.md), 16,000 against 8,000 updates, is run and verified: NO USEFUL GAIN, base recipe stays L8 (27 December 2026). The AAM study [F-AAM-v1](../teachers/F_AAM_V1.md) is locked and implemented; its data stage passed and it is ready to run on Kaggle, not trained (28 December 2026).** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026). Its follow-up [F-LEN-v2](../teachers/F_LEN_V2.md), 16,000 against 8,000 updates, is run and verified: NO USEFUL GAIN, base recipe stays L8 (27 December 2026). The AAM study [F-AAM-v1](../teachers/F_AAM_V1.md) is run and verified: NO USEFUL GAIN (28 December 2026). This direction is closed: no more auxiliary data for F, and L8 on songs stays the base recipe.** **Latest state: SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -219,14 +219,21 @@ An AAM comparison still needs its own protocol, with a fresh control at the chos
 **Order of work:**
 
 1. F-LEN-v2: done. There is no 32,000-update study before AAM.
-2. The AAM protocol, at 8,000 updates with a fresh control: locked and implemented as F-AAM-v1, below.
+2. The AAM protocol, at 8,000 updates with a fresh control: done as F-AAM-v1, below.
 
 ## AAM training study F-AAM-v1 — 27 December 2026
 
-**Locked and implemented; the data stage passed on 28 December 2026. Nothing is trained and there is no result.** [F-AAM-v1](../teachers/F_AAM_V1.md) asks whether 4 AAM windows per update help F more than 4 replayed song windows (C1) and more than the base recipe L8 (C0), on 6 new seeds. It takes up what F-AUX-v1 had planned as stage 2, under its own protocol.
+**Run on Kaggle and verified on 28 December 2026.** [F-AAM-v1](../teachers/F_AAM_V1.md) asks whether 4 AAM windows per update help F more than 4 replayed song windows (C1) and more than the base recipe L8 (C0), on 6 new seeds. It takes up what F-AUX-v1 had planned as stage 2, under its own protocol.
 
 - **Before any training,** eight automatic steps checked all 1,000 songs on PhatLavar's computer, with fixed stop rules. All 8 passed: 95.16% of 69,647 chord segments fit their label best (80% required), 0 songs flagged, 34.14 h with labels in 984 songs ([details](../teachers/F_AAM_V1.md#18-results)).
-- **To be adopted as a candidate,** AAM must gain at least 1.0 point on Billboard dev Tetrads over C1 and over C0, at the last checkpoint, and hold nine limits.
-- **If it does not pass,** auxiliary data for F stops and L8 on songs stays the base recipe (FAAM-D9).
+- **To be adopted as a candidate,** AAM had to gain at least 1.0 point on Billboard dev Tetrads over C1 and over C0, at the last checkpoint, and hold nine limits.
 
-**Next step:** PhatLavar runs t06 on Kaggle ([run steps](../teachers/F_AAM_V1.md#13-run-steps)). The download (FAAM-D2) was approved by PhatLavar on 27 December 2026, for `0001-1000-audio-mixes.zip` (Zenodo 5794629, 14,710,551,938 bytes, CC BY 4.0) only.
+**Results (Billboard dev Tetrads, 6 seeds, last checkpoint):** C0 53.59, C1 53.79, A 53.93. **Verdict: NO USEFUL GAIN.**
+
+- A − C1 is +0.144 and A − C0 is +0.344, with +1.0 required for both.
+- `min7` recall falls by 6.08 points (limit 2.0), in all 6 seeds; `min` recall rises by 5.83. Time under sevenths misses its limit by 0.010. The verdict does not depend on these limits, and AAM HURTS does not apply.
+- **Closed (FAAM-D9):** auxiliary data for F stops, and L8 on songs stays the base recipe. There is no ratio sweep, second ZIP or extra seed.
+- These 110 songs have now been used by five studies in this series, so the result says nothing about new songs.
+- The frozen F + HMM teacher does not change. [Results and limits](../teachers/F_AAM_V1.md#training-28-december-2026-no-useful-gain).
+
+**Next step (open, not approved):** outside this plan, a short protocol that recalibrates the HMM for F-LEN-v1's L8 and compares it with the frozen F + HMM ([details](../teachers/F_AAM_V1.md#next-step)).

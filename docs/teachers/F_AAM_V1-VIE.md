@@ -2,9 +2,9 @@
 
 [English](F_AAM_V1.md)
 
-**Trạng thái (28/12/2026): đã tải AAM, bước chuẩn bị dữ liệu đạt cả 8 bước, notebook đã sẵn sàng để chạy. Chưa train gì nên chưa có kết quả nào về teacher F.** Protocol LOCKED by PhatLavar ngày 27/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_AAM_V1.md#appendix-a-locked-protocol-v1).
+**Trạng thái (28/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: NO USEFUL GAIN, tức AAM không giúp đủ nhiều. Thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc.** Xem [kết quả](#train-28122026-no-useful-gain). Protocol LOCKED by PhatLavar ngày 27/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_AAM_V1.md#appendix-a-locked-protocol-v1).
 
-**Việc tiếp theo: PhatLavar chạy t06 trên Kaggle** ([bước d](#13-các-bước-chạy)). PhatLavar đã duyệt việc tải AAM (FAAM-D2) ngày 27/12/2026. Bước chuẩn bị dữ liệu tìm thấy gì thì xem ở [mục 18](#18-kết-quả).
+**Việc tiếp theo, chưa được duyệt:** một protocol ngắn để chỉnh lại HMM cho F mới, rồi so với F + HMM hiện tại ([chi tiết](#bước-tiếp-theo)).
 
 **Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. HMM là bước làm mượt, giúp chuỗi hợp âm bớt nhảy lung tung. Cách train làm gốc vẫn là L8 (8.000 lượt trên bài hát). GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
 
@@ -13,7 +13,7 @@
 | Config | [f-aam-v1.json](../../configs/teachers/f-aam-v1.json) |
 | Notebook | [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb), ghim ở tag `exp/f-aam-v1` (`582acfc`) |
 | Tag (tên ghim một phiên bản code) | `exp/f-aam-v1-data` (`2b6d11f`) cho bước chuẩn bị dữ liệu; `exp/f-aam-v1` (`582acfc`), đã ghi đủ bảy mã kiểm tra, để train |
-| Receipt | [setup-verification.json](../../reports/teachers/f-aam-v1/setup-verification.json); bước chuẩn bị dữ liệu: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) và bảng từng bài [data-songs.csv](../../reports/teachers/f-aam-v1/data-songs.csv) |
+| Receipt | [setup-verification.json](../../reports/teachers/f-aam-v1/setup-verification.json); bước chuẩn bị dữ liệu: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) và bảng từng bài [data-songs.csv](../../reports/teachers/f-aam-v1/data-songs.csv); kết quả train: [verdict.json](../../reports/teachers/f-aam-v1/verdict.json), [parity.json](../../reports/teachers/f-aam-v1/returned/parity.json), [input-check.json](../../reports/teachers/f-aam-v1/returned/input-check.json) |
 
 ## 1. Câu hỏi
 
@@ -37,7 +37,7 @@ Mỗi lượt học, F xem một số đoạn nhạc ngắn. Câu hỏi: nếu t
 | Bài 0001–1000 | 42,63 giờ: trưởng 22,74, thứ 19,00, không có hợp âm 0,885. **Không có hợp âm 7** |
 | Phần nhãn mà MIDI xác nhận được | 33,90 trên 41,74 giờ; 18,8% không xác nhận được |
 | Còn lại để train sau khi bỏ các chỗ không chắc | khoảng 34,1 giờ |
-| Train F bằng AAM | dự án chưa từng làm |
+| Train F bằng AAM | trước thí nghiệm này, dự án chưa từng làm |
 
 Một bài báo (arXiv 2508.05878) đã train một model khác với 192 bài AAM, chỉ xét hợp âm trưởng và thứ. Điểm trên Billboard tăng từ 77,55 lên 80,23, nhưng điểm trên một bộ nhạc khác (Winterreise) giảm từ 74,31 xuống 72,69. Bài báo không nói gì về hợp âm 7. Vì vậy, hơn 1 điểm là có thể xảy ra, không phải điều chắc sẽ có.
 
@@ -166,6 +166,8 @@ Báo cáo có thể kèm hai ghi chú, không làm đổi kết luận:
 - **Nếu không:** dữ liệu train của F giữ như hiện nay.
 - **Cả hai trường hợp đều có chung bước tiếp theo:** một protocol ngắn để chỉnh lại HMM cho F mới và so với F + HMM hiện tại. Bước này cần được duyệt riêng.
 
+**Thực tế (28/12/2026):** AAM không đạt, nên dữ liệu train của F giữ như hiện nay, và L8 của F-LEN-v1 là F mới trong bước so sánh HMM.
+
 **Kết quả sẽ không cho biết:** F có tốt hơn trên bài hát mới không, vì đây là thí nghiệm thứ năm dùng lại đúng 110 bài đó; tỷ lệ khác, nhiều AAM hơn hay nhiều bài thật hơn có tốt hơn không; AAM ảnh hưởng thế nào đến hợp âm 7 ngoài các giới hạn trên; hay bất cứ điều gì về HMM và student.
 
 ## 11. Chi phí
@@ -174,10 +176,10 @@ Báo cáo có thể kèm hai ghi chú, không làm đổi kết luận:
 |---|---|
 | Tải file | 14,71 GB, một lần; **đã xong** ngày 28/12/2026 |
 | Chuẩn bị dữ liệu trên máy | **đã xong**: 3.982 giây, tức 1,1 giờ tính toán (đo thật). Dự đoán trước đó là 1,3 đến 1,6 giờ, chưa kể việc kiểm tra mã và đóng gói. Giới hạn cứng 5 giờ |
-| GPU trên Kaggle | 18 lần chạy, khoảng 6,9 giờ, cộng khoảng 1 giờ chuẩn bị |
+| GPU trên Kaggle | **đã xong**: 18 lần chạy, 24.646 giây, tức 6,8 giờ (đo thật). Ước tính trước đó là 6,9 giờ, cộng khoảng 1 giờ chuẩn bị |
 | Giới hạn GPU (cố định) | 45 phút mỗi lần chạy, tổng 9 giờ, tính cả các lần chạy bị dừng |
 
-Một phiên Kaggle khoảng 8 giờ là đủ, nếu Kaggle cho phép phiên dài như vậy (chưa kiểm chứng). Sau 9,5 giờ thì notebook không bắt đầu seed mới.
+Một phiên Kaggle là đủ: khoảng 7,2 giờ, tính cả phần chuẩn bị. Sau 9,5 giờ thì notebook không bắt đầu seed mới.
 
 ## 12. Đã kiểm tra những gì
 
@@ -205,8 +207,8 @@ Một phiên Kaggle khoảng 8 giờ là đủ, nếu Kaggle cho phép phiên d�
 | a | PhatLavar | quyết định có cho tải AAM không (FAAM-D2) | xong: đã duyệt ngày 27/12/2026 |
 | b | phiên chính | tải file ZIP và chạy bước chuẩn bị dữ liệu | xong ngày 28/12/2026: cả 8 bước đạt ([mục 18](#18-kết-quả)) |
 | c | phiên chính | ghi các mã kiểm tra, commit, tạo tag `exp/f-aam-v1` | xong: `582acfc` |
-| d | PhatLavar | chạy t06 trên Kaggle | **việc tiếp theo** |
-| e | PhatLavar | gửi lại file kết quả | chờ bước d |
+| d | PhatLavar | chạy t06 trên Kaggle | xong ngày 28/12/2026; không chạy lại |
+| e | PhatLavar | gửi lại file kết quả | xong; đã chấm và kiểm chứng ngày 28/12/2026 ([kết quả](#train-28122026-no-useful-gain)) |
 
 PhatLavar không phải nghe hay kiểm tra bằng tay ở bước nào.
 
@@ -217,13 +219,13 @@ PhatLavar không phải nghe hay kiểm tra bằng tay ở bước nào.
 .venv/Scripts/python.exe -I -m acr.experiments.f_aam.inputs pin
 ```
 
-**Bước d, trên Kaggle.** Mất khoảng 8 giờ: khoảng 1 giờ chuẩn bị và 7 giờ train. Notebook lấy code từ GitHub ở tag `exp/f-aam-v1`.
+**Bước d, trên Kaggle (đã xong, giữ lại để tra cứu).** Mất khoảng 8 giờ: khoảng 1 giờ chuẩn bị và 7 giờ train. Notebook lấy code từ GitHub ở tag `exp/f-aam-v1`.
 
 1. Tải `runs/exports/f-aam-v1-inputs.zip` (117.047.808 byte) lên thành một Dataset mới, để chế độ **PRIVATE**.
 2. Import [t06_f_aam.ipynb](../../notebooks/teachers/t06_f_aam.ipynb) thành một notebook private. Bật Internet, chọn một GPU T4 và gắn Dataset vừa tạo.
 3. Chạy mọi cell từ trên xuống, một mạch. Notebook chỉ in tiến độ, không in điểm.
 
-**Bước e:** tải `f-aam-v1-results.zip` về và đặt vào `runs/imports/`.
+**Bước e (đã xong, giữ lại để tra cứu):** tải `f-aam-v1-results.zip` về và đặt vào `runs/imports/`.
 
 **Nếu một bước kiểm tra trước khi train báo lỗi:** dừng lại và gửi thông báo lỗi.
 
@@ -283,9 +285,15 @@ Phiên chính tìm trên GitHub và đọc bài báo sau khi đã khóa. Bản k
 - Phần phiên chính đếm lại và nguyên nhân lần chạy đầu bị chậm: không có receipt ([mục 18](#18-kết-quả)).
 - Chưa có verifier độc lập nào chạy lại bước chuẩn bị dữ liệu.
 - 1.986 trong 3.000 bài AAM chưa từng được mở trong dự án này. Các bài đó đều nằm ngoài file ZIP này.
-- Trên Kaggle: việc tính lại đặc trưng của AAM, dữ liệu bài hát, thời gian chạy, bộ nhớ, giới hạn mỗi phiên và số giờ GPU còn lại.
-- Bước chấm điểm trên các lần chạy thật của thí nghiệm này.
-- Mọi mức dao động, khả năng báo động nhầm và khả năng đạt đều tính từ các thí nghiệm không có AAM.
+- Mọi khả năng báo động nhầm và khả năng đạt đều tính từ các thí nghiệm không có AAM.
+
+Sau khi chạy:
+
+- Chưa chạy lại phần train trên GPU.
+- Trọng số lúc bắt đầu: ba nhánh của mỗi seed ghi cùng một mã, nhưng khi dựng lại từ seed trên máy này thì ra mã khác. Các lần chạy của F-LEN-v1 và F-LEN-v2 đã thử cũng vậy.
+- Dữ liệu bài hát được xử lý trên Kaggle: trùng mã với F-LEN-v2, nhưng verifier không tự dựng lại.
+- Nhật ký của phiên Kaggle.
+- Bảng đếm `min7`, số 1,005 và tỷ lệ 55 trên 55 ở [mục 18](#18-kết-quả): không có receipt.
 
 ## 18. Kết quả
 
@@ -325,6 +333,120 @@ Receipt: [data-stage.json](../../reports/teachers/f-aam-v1/data-stage.json) và 
 
 **File để train:** `runs/exports/f-aam-v1-inputs.zip`, 117.047.808 byte, sha256 `9731d53045f67d044451215029e93049850a958fc90bfe046ffc31e230c7286c`, phải để **PRIVATE**. Trong đó có 984 bài, 13.542 đoạn và 1.323.344 thời điểm có nhãn. Bảy mã kiểm tra của file đã được ghi vào config.
 
-### Train
+### Train (28/12/2026): NO USEFUL GAIN
 
-Chưa chạy.
+**Kết luận: NO USEFUL GAIN (không đủ lợi). Hướng này đóng lại: thôi thử dữ liệu bổ sung cho F, và L8 trên bài hát vẫn là cách train gốc. Teacher F + HMM hiện tại không thay đổi.** Result-verifier đã xác nhận kết luận này.
+
+Cả 18 lần chạy đều xong trên Kaggle trong một phiên, không lần nào phải chạy lại: tổng 24.646 giây, tức 6,8 giờ GPU, trong khi ước tính là 6,9 và giới hạn là 9. Theo giờ ghi trong file ZIP, cả phiên mất khoảng 7,2 giờ. Mỗi lần chạy C0 mất 990 đến 1.059 giây, C1 mất 1.520 đến 1.568 giây, A mất 1.516 đến 1.589 giây. Kaggle tính ra đúng đặc trưng của mười đoạn AAM như trên máy (chênh lệch lớn nhất là 0), và bước kiểm tra dữ liệu đầu vào đạt ([kết quả kiểm tra](../../reports/teachers/f-aam-v1/returned/)). File kết quả: `runs/imports/f-aam-v1-results.zip`, 598.299.832 byte, sha256 `49c5b4137e0f613e7620a3ff3fceebac5492411160c3794a3d7765fbbf43e7da`. Receipt: [verdict.json](../../reports/teachers/f-aam-v1/verdict.json), commit `7d242b3`.
+
+#### Điểm số
+
+Tính bằng phần trăm, trung bình 6 seed, ở checkpoint cuối (trừ khi ghi khác). `min7` là hợp âm thứ có thêm nốt bảy.
+
+| Thước đo | C0 (chỉ bài hát) | C1 (thêm bài hát) | A (thêm AAM) |
+|---|---|---|---|
+| **Đúng trọn hợp âm, Billboard dev** | 53,59 | 53,79 | 53,93 |
+| Đúng trọn hợp âm, Billboard dev, checkpoint được chọn | 53,70 | 53,59 | 53,91 |
+| Đúng trọn hợp âm, GuitarSet | 26,55 | 26,73 | 26,56 |
+| Đúng trọn hợp âm, SWD | 57,81 | 57,61 | 58,71 |
+| Nhận ra hợp âm trưởng `maj` | 76,45 | 76,35 | 76,46 |
+| Nhận ra hợp âm thứ `min` | 56,00 | 54,38 | 61,83 |
+| Nhận ra hợp âm 7 | 29,15 | 29,66 | 29,25 |
+| Nhận ra `min7` | 11,57 | 16,41 | 5,49 |
+| Đúng trên các đoạn 7/maj7/min7 | 19,17 | 21,43 | 16,66 |
+| Nhận ra chỗ không có hợp âm, N | 57,16 | 58,11 | 56,95 |
+| Có hợp âm mà F nói "không có" (càng thấp càng tốt) | 1,32 | 1,43 | 1,32 |
+| Phần thời gian F đoán là 7/maj7/min7 | 11,28 | 11,97 | 9,05 |
+
+#### Chênh lệch ở từng seed
+
+Điểm đúng trọn hợp âm trên Billboard dev, ở checkpoint cuối; cột cuối cùng tính ở checkpoint được chọn:
+
+| Seed | C0 | C1 | A | A hơn C1 | A hơn C0 | C1 hơn C0 | A hơn C1, được chọn |
+|---|---|---|---|---|---|---|---|
+| 20300110 | 53,04 | 52,68 | 53,36 | +0,676 | +0,323 | −0,353 | +0,099 |
+| 20300120 | 54,26 | 54,49 | 54,88 | +0,392 | +0,629 | +0,237 | +0,415 |
+| 20300130 | 54,08 | 54,48 | 53,87 | −0,610 | −0,211 | +0,399 | +0,087 |
+| 20300140 | 53,69 | 53,89 | 54,37 | +0,481 | +0,678 | +0,197 | +0,481 |
+| 20300150 | 53,01 | 53,21 | 53,16 | −0,049 | +0,156 | +0,205 | +0,104 |
+| 20300160 | 53,46 | 53,97 | 53,95 | −0,025 | +0,489 | +0,513 | +0,734 |
+| **Trung bình** | **53,59** | **53,79** | **53,93** | **+0,144** | **+0,344** | **+0,200** | **+0,320** |
+| Khoảng tin cậy 95% theo bài | | | | [−0,489; 0,828] | [−0,199; 0,923] | [−0,132; 0,498] | [−0,339; 1,034] |
+
+Số âm nghĩa là kém hơn.
+
+#### Từng điều kiện
+
+| Điều kiện | Kết quả | |
+|---|---|---|
+| E1, A hơn C1 ít nhất 1,0 | +0,144 | **không đạt** |
+| E2, khoảng tin cậy 95% của A trừ C1 nằm hẳn trên 0 | [−0,489; 0,828] | **không đạt** |
+| E3, A hơn C0 ít nhất 1,0 | +0,344 | **không đạt** |
+| E4, ở checkpoint được chọn, A không kém C1 | +0,320 | đạt |
+
+Khoảng tin cậy không chạm mức 1,0.
+
+#### Các giới hạn an toàn: hai trong chín mục không đạt
+
+So A với C0 ở checkpoint cuối, tính bằng điểm phần trăm:
+
+| Mục | Giới hạn | Trung bình | Seed tệ nhất | Báo động nhầm | |
+|---|---|---|---|---|---|
+| điểm trên GuitarSet | −1,0 | +0,01 | −0,51 | 0,1% | đạt |
+| điểm trên SWD | −1,0 | +0,91 | −0,62 | 2,2% | đạt |
+| nhận ra hợp âm trưởng `maj` | −3,0 | +0,02 | −1,00 | khoảng 0% | đạt |
+| nhận ra hợp âm thứ `min` | −3,0 | +5,83 | +4,40 | 1,4% | đạt |
+| nhận ra chỗ không có hợp âm, N | −3,0 | −0,21 | −2,37 | 3,7% | đạt |
+| nói nhầm là không có hợp âm (giới hạn trên) | +1,0 | 0,00 | +0,10 | khoảng 0% | đạt |
+| điểm trên các đoạn 7/maj7/min7 | −2,5 | −2,510 | −4,72 | 5,0% | **không đạt** |
+| nhận ra hợp âm 7 | −5,0 | +0,09 | −4,37 | 4,5% | đạt |
+| nhận ra `min7` | −2,0 | −6,08 | −7,21 | 4,9% | **không đạt** |
+
+- **Khả năng nhận ra `min7` không đạt một cách rõ ràng:** giảm ở cả 6 seed, từ 5,0 đến 7,2 điểm.
+- **Điểm trên các đoạn 7/maj7/min7 chỉ vượt giới hạn 0,010 điểm.** Mức này giống như tung đồng xu: bỏ seed 20300110 hoặc bỏ seed 20300160 thì lại đạt.
+- **Kết luận không phụ thuộc vào hai mục này.** Kết luận đến từ E1: A chỉ hơn C1 0,144 điểm, trong khi cần 1,0.
+- **Kết luận AAM HURTS không áp dụng ở đây.** Muốn vậy thì A phải kém C1 từ 1,0 điểm.
+
+**Hai ghi chú ở [mục 9](#9-các-kết-luận-có-thể-có-xét-theo-thứ-tự):** "Nghiêng về hợp âm đơn giản" có xảy ra: ở cả 6 seed, A đoán ít hợp âm 7 hơn C0 (−3,65; −2,58; −1,37; −2,00; −1,02; −2,80 điểm). "Nhờ học thêm, không phải nhờ AAM" thì không: C1 chỉ hơn C0 0,200 điểm, chưa tới 1,0.
+
+#### Kết luận chắc đến đâu
+
+- Bỏ bất kỳ seed nào thì kết luận vẫn vậy. Không seed nào có A hơn C1 tới 1,0 điểm; cao nhất là 0,676.
+- Nếu bỏ seed 20300130 thì đầu trên của khoảng tin cậy là 1,005, tức vừa chạm mức 1,0. Kết luận vẫn là NO USEFUL GAIN.
+- Phần hơn nhỏ của A so với C1 đến từ đúng một bài, 0629. Bỏ bài này thì mức chênh trung bình là −0,012.
+- So với C1, A tốt hơn ở 55 bài và kém hơn ở 55 bài.
+
+Số 1,005 và tỷ lệ 55 trên 55 không có trong receipt nào. Hai số này được tính lại từ các lần chạy đã gửi về, bằng chính các hàm của phần mềm chấm điểm.
+
+#### Hợp âm thứ và `min7` được F ghi thành gì (chỉ để mô tả)
+
+Đếm từ các dự đoán đã lưu ở checkpoint cuối, gộp cả 6 seed, chỉ tính những thời điểm có nhãn đúng để so. Phần này không có receipt. Cách đếm theo thời điểm nên số hơi khác bảng điểm ở trên.
+
+| Hợp âm thật | F ghi là (cùng nốt gốc) | C0 | C1 | A |
+|---|---|---|---|---|
+| `min7`, tức hợp âm thứ có thêm nốt bảy (8,1% thời gian) | hợp âm thứ thường | 57,9% | 53,5% | 66,9% |
+| `min7` | `min7`, tức ghi đúng | 11,8% | 16,7% | 5,6% |
+| hợp âm thứ thường (15,1% thời gian) | hợp âm thứ thường, tức ghi đúng | 56,8% | 55,2% | 62,3% |
+
+Như vậy, khi học thêm AAM, F hay bỏ mất nốt bảy và ghi thành hợp âm thứ thường nhiều hơn. Các nhãn dùng được của AAM chỉ có hợp âm trưởng, hợp âm thứ và một ít N ([mục 4](#4-nhãn-nào-được-dùng)). Điều đó phù hợp với sự thay đổi này, nhưng thí nghiệm không kiểm tra nguyên nhân.
+
+#### Giới hạn của kết quả
+
+- Đã có năm thí nghiệm trong loạt này dùng đúng 110 bài Billboard dev: F-AUX-v1, F-AUX-v2, F-LEN-v1, F-LEN-v2 và lần này. Vì vậy sự may mắn với riêng các bài này có thể lặp lại. Kết quả không nói gì về bài hát mới.
+- Kết quả cũng không cho biết tỷ lệ khác, nhiều AAM hơn hay nhiều bài thật hơn có tốt hơn không.
+
+#### Verifier đã kiểm tra gì
+
+Không có file `result-verification.json`; ghi chép của verifier nằm trong handoff.
+
+- File ZIP, các mã kiểm tra, dữ liệu AAM, việc ghép cặp, thứ tự và số lượng đoạn đã học, tốc độ học và cách chọn checkpoint. Trong ZIP không có dữ liệu đang giữ kín.
+- Chấm lại từ nhãn gốc thì ra cùng kết luận. Chỉ điểm về nốt gốc (Root) trên Billboard lệch tối đa 0,058, và không luật nào dùng điểm này.
+- Chạy lại 18 checkpoint cuối và 18 checkpoint được chọn trên CPU: lệch 5 trong 10.589.328 thời điểm.
+
+Những gì verifier không kiểm tra được thì xem ở [mục 17](#17-chưa-kiểm-chứng).
+
+#### Bước tiếp theo
+
+Theo luật đã khóa ([mục 9](#9-các-kết-luận-có-thể-có-xét-theo-thứ-tự) và FAAM-D9), không thử tỷ lệ khác, không tải thêm ZIP, không thêm seed và không dùng checkpoint được chọn để cứu kết quả. Không chạy lại t06.
+
+**Việc tiếp theo đã được định sẵn trong mục 6 của bản khóa: một protocol ngắn để chỉnh lại HMM cho F mới, rồi so với F + HMM hiện tại.** F mới là L8 của F-LEN-v1, seed 20280110, mã trạng thái `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. **Việc này chưa được duyệt; cần PhatLavar duyệt riêng.** Cho đến lúc đó, F + HMM hiện tại vẫn là teacher của dự án, và [các điều kiện để thay teacher](F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại) vẫn còn nguyên.
