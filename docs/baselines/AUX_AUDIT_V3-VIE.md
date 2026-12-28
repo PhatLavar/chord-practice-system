@@ -159,4 +159,4 @@ Hai khoảng ở trên và con số 3,6% không có trong receipt nào.
 
 ## 9. Bước tiếp theo
 
-**Còn mở, CHƯA được duyệt:** PhatLavar quyết định có soạn protocol train F với RWC-Pop hay không. Chưa được phép train gì. F + HMM hiện tại vẫn là teacher của dự án.
+**Cập nhật ngày 28/12/2026:** protocol train F với RWC-Pop là [F-RWC-v1](../teachers/F_RWC_V1-VIE.md), LOCKED by PhatLavar. Đã chuẩn bị xong dữ liệu, chưa train. F + HMM hiện tại vẫn là teacher của dự án.

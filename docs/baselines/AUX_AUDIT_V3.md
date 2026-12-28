@@ -149,7 +149,7 @@ The two intervals and the 3.6% are in no receipt.
 
 ## 9. Next step
 
-**Open, NOT approved:** PhatLavar decides whether to have a training protocol for F with RWC-Pop drafted. No training is authorized. The frozen F + HMM stays the project teacher.
+**Update, 28 December 2026:** the training protocol for F with RWC-Pop is [F-RWC-v1](../teachers/F_RWC_V1.md), LOCKED by PhatLavar. Its data stage passed; it is not trained yet. The frozen F + HMM stays the project teacher.
 
 ## Appendix A: locked protocol v3
 
