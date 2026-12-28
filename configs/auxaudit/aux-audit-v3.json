@@ -1,0 +1,357 @@
+{
+  "protocol": "aux-audit-v3",
+  "kind": "Audit of RWC-Pop as a training source for teacher F. No training. No step needs PhatLavar to listen or check by hand.",
+  "tag": "exp/aux-audit-v3",
+  "locked": {
+    "date": "2026-12-28",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer-aux-audit-v3.md",
+        "sha256": "1d4006aee89f398d0c3095a66cc9bbade04c8afba9352f81e41e3b7fe4d38a0b"
+      }
+    ],
+    "decisions": "D1 to D7 as recommended, with the MIDI (D2)"
+  },
+  "base_configs": {
+    "v1": {
+      "path": "configs/auxaudit/aux-audit-v1.json",
+      "sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f"
+    },
+    "v1.1": {
+      "path": "configs/auxaudit/aux-audit-v1.1.json",
+      "sha256_lf": "cd413e819d6a4e8145741f77d43ced7c88c3b20d37fb3cbbbec41d9e1e9b658e"
+    },
+    "v1.2": {
+      "path": "configs/auxaudit/aux-audit-v1.2.json",
+      "sha256_lf": "529c402a26482a8220ae70484769deed870c1d5990f91c351c011172bc2a1c6d"
+    },
+    "v1.2.1": {
+      "path": "configs/auxaudit/aux-audit-v1.2.1.json",
+      "sha256_lf": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+    }
+  },
+  "layout": {
+    "reports_root": "reports/aux-audit-v3",
+    "work": "data/processed/rwc-pop-v3"
+  },
+  "compute": {
+    "workers": 6,
+    "cap_seconds": 7200,
+    "trial_songs": 5
+  },
+  "shared": {
+    "seed": 20261228,
+    "rwc": {
+      "songs": 100,
+      "licence": "CC BY-NC 4.0: every model trained on it, and every student of such a model, is labelled non-commercial",
+      "credit": "Goto et al. 2002, Balke et al. 2026, Cho and Bello 2011",
+      "archive": {
+        "path": "data/raw/aux/rwc-pop/download/RWC-P.zip",
+        "bytes": 4071840278,
+        "md5": "960a11a2d7fb603ad0dae8428f53d4f0",
+        "source": "Zenodo 18656623"
+      },
+      "annotations": "data/raw/aux/rwc-pop/download/annotations",
+      "annotations_source": "github.com/rwc-music/rwc-annotations at 0a1a6c31dbe73a7f5d44f7caef8cd0999402a4c2",
+      "pins": {
+        "metadata.csv": "eba3fe129f835db58a9c23dad554547201ab02ef3af90c10857ef5b50b8b99da",
+        "01_annotations_preprocessed/chords/RWC-P": {
+          "files": 100,
+          "sha256": "c6f613bf1d99107f749fa1dcb5c349cfb40f4c74ca349b54f62f5058549423d0"
+        },
+        "01_annotations_preprocessed/beats/RWC-P": {
+          "files": 100,
+          "sha256": "0254c5a6eae9a4b3b1edb7d2d4be979b43e1a5cf92fdf75f7237dcfb01145c81"
+        },
+        "01_annotations_preprocessed/MIDI_aligned/RWC-P": {
+          "files": 100,
+          "sha256": "eb2e30cae509372def4ce83b39074d5b57ecc0f9f14f6f17430ce3c383b5d3e0"
+        },
+        "01_annotations_preprocessed/MIDI_aligned/metadata_mapping_vocals.csv": "3b720432af1c9a5168908cf94aa46e184f7e7771904818f6b6848e64a4727dc1"
+      }
+    },
+    "billboard_split": "splits/billboard-v1.csv",
+    "billboard_split_sha256_lf": "b5015fb99982eb7fef3705faa5328c6dd49347fdcc31704fae13b71d8f36e0f0",
+    "caches": {
+      "root": "data/processed/whole-record-nnls1/full",
+      "metadata_sha256": {
+        "guitarset": "66382fb45cf25668bbedffd778931ae7357a8a3b5b9a3d5fade26ec4e131baf2",
+        "swd": "69889a2cd7538f8ab90b536f538a561644f56c5116cf1574957fd956998b48d2",
+        "billboard": "762a4a0aa1d98eeab008e16ae489a28bd38e6259d763a49318a03ad97891ee41"
+      }
+    },
+    "jazznet": {
+      "root": "data/processed/f-aux-v1",
+      "metadata_sha256": "65805af754fa99076ed1ab1697b33394ddb692734b1f67b2028cf886f413863f"
+    }
+  },
+  "parts": {
+    "A": {
+      "labels": "F's 14 types without the bass, N, and X for everything else; time after the audio is removed",
+      "overlap": "normalized title and artist drop a song, a title alone is listed"
+    },
+    "B": {
+      "trial": {
+        "seed": 20261228,
+        "interval_seed": 1,
+        "songs": [
+          "0006",
+          "0015",
+          "0021",
+          "0030",
+          "0035",
+          "0083",
+          "0092",
+          "0104",
+          "0105",
+          "0109",
+          "0111",
+          "0119",
+          "0122",
+          "0133",
+          "0134",
+          "0157",
+          "0160",
+          "0177",
+          "0180",
+          "0183",
+          "0185",
+          "0187",
+          "0192",
+          "0198",
+          "0210",
+          "0212",
+          "0216",
+          "0224",
+          "0234",
+          "0236",
+          "0257",
+          "0293",
+          "0294",
+          "0296",
+          "0304",
+          "0306",
+          "0312",
+          "0314",
+          "0331",
+          "0339",
+          "0355",
+          "0358",
+          "0364",
+          "0366",
+          "0367",
+          "0370",
+          "0371",
+          "0385",
+          "0389",
+          "0400",
+          "0401",
+          "0417",
+          "0418",
+          "0433",
+          "0455",
+          "0472",
+          "0473",
+          "0474",
+          "0484",
+          "0497",
+          "0511",
+          "0516",
+          "0530",
+          "0545",
+          "0559",
+          "0570",
+          "0580",
+          "0592",
+          "0605",
+          "0651",
+          "0654",
+          "0663",
+          "0690",
+          "0731",
+          "0734",
+          "0746",
+          "0747",
+          "0752",
+          "0773",
+          "0779",
+          "0793",
+          "0807",
+          "0814",
+          "0821",
+          "0822",
+          "0828",
+          "0831",
+          "0838",
+          "0890",
+          "0905",
+          "0917",
+          "0941",
+          "0948",
+          "0986",
+          "0991",
+          "1009",
+          "1011",
+          "1019",
+          "1034",
+          "1040",
+          "1042",
+          "1048",
+          "1051",
+          "1056",
+          "1061",
+          "1071",
+          "1082",
+          "1104",
+          "1106",
+          "1112",
+          "1153",
+          "1169",
+          "1178",
+          "1221",
+          "1228",
+          "1239",
+          "1248",
+          "1258",
+          "1270",
+          "1272",
+          "1276",
+          "1277"
+        ],
+        "expected": {
+          "median offset": -0.108,
+          "offset within": 89.3,
+          "drift within": 86.1,
+          "both within": 81.1,
+          "caught: stretch 0.2%": 97.5,
+          "caught: jump 0.5 s": 100.0,
+          "caught: shift 0.2 s": 99.2,
+          "caught: shift 1 s": 100.0,
+          "min7": [
+            0.741,
+            0.633,
+            0.839,
+            19
+          ],
+          "7": [
+            0.805,
+            0.744,
+            0.862,
+            46
+          ],
+          "maj7": [
+            0.772,
+            0.669,
+            0.869,
+            21
+          ]
+        }
+      },
+      "songs": 245,
+      "timing_limits": {
+        "offset": 0.1,
+        "drift": 0.15
+      },
+      "minimum_changes_per_third": 5,
+      "segment_seconds": 0.5,
+      "segments_per_side": 2,
+      "draws": 10000,
+      "minimum_beat_seconds": 0.4,
+      "beat_distance": 0.1,
+      "put_in_shift": 0.2,
+      "minimum": {
+        "offset_within": 0.8,
+        "both_within": 0.7,
+        "errors_caught": 0.9,
+        "separation": 0.6,
+        "known_separation": 0.9,
+        "beat_within": 0.9,
+        "beat_caught": 0.9
+      }
+    },
+    "C": {
+      "length_seconds": 0.1,
+      "minimum_peak": 0.01,
+      "maximum_full_scale_share": 0.001,
+      "maximum_empty_chroma_share": 0.02,
+      "recipe": {
+        "path": "configs/teachers/f-aux-v1.json",
+        "sha256_lf": "24c99abfdc8f8ab2361dd84976d21420e2ff60680b1abc38c3ed6af38a0fb8d3"
+      },
+      "level": {
+        "percentiles": [
+          1,
+          99
+        ],
+        "expected": [
+          -0.5349147319793701,
+          4.96078100681305
+        ],
+        "tolerance": 1e-06,
+        "source": "reports/teachers/f-aam-v1/data-stage.json, step 8"
+      }
+    },
+    "D": {
+      "set_margin": 0.05,
+      "move_seconds": [
+        0.1,
+        3.0
+      ],
+      "beat_distance": 0.1
+    },
+    "E": {
+      "P1_minimum_win_share": 0.8,
+      "P2_maximum_songs": 5,
+      "K1_songs": 20,
+      "K1_minimum_followed": 18,
+      "K3_maximum_flagged_share": 0.02,
+      "seed": 20261223,
+      "maximum_cents": 33,
+      "chroma_margin": 0.05
+    },
+    "F": {
+      "draws": 10000,
+      "sounding_share": 0.5,
+      "sound": {
+        "pass_separation": 0.6,
+        "pass_interval_above": 0.5,
+        "fail_interval_below": 0.6,
+        "minimum_songs": 15
+      },
+      "midi": {
+        "pass_share": 0.7,
+        "fail_share": 0.5
+      }
+    },
+    "G": {
+      "minimum": {
+        "songs": 50,
+        "labelled_hours": 3.5,
+        "sevenths_hours": 0.9
+      }
+    }
+  },
+  "implementer_readings": [
+    "Status: none of these is a change of the protocol. Each is the narrowest reading of a rule that leaves something open, written down before any RWC sound is scored.",
+    "Meters: timing and sevenths use every native chroma frame (0.046 s), as in the trial. Level, empty chroma, hours and the second pitch view use every second frame, as F does.",
+    "Thirds: thirds of the chord-labelled frames. A chord change is a chord that differs from the chord before it; N and ignored time in between is no change.",
+    "Caught: a song with a put-in error is caught when it does not pass both limits around the median of the undisturbed songs, as in the trial. A song without a drift value does not pass. The stricter share, among songs that pass undisturbed, is reported and decides nothing.",
+    "Shuffled labels: the seventh and plain segments of one song and root are dealt out again once, seed 20261228. A good meter fails this test by luck in about 5% of cases per type.",
+    "Beat meter: the share is taken over every GuitarSet training chord recording with a beat of at least 0.4 s. Eight recordings have no performed chord of F's 14 types, so they have no chord change; those with a long enough beat count as neither within the limit nor caught. The share without them is reported and decides nothing. Fixed before any beat distance was computed.",
+    "jazznet: every labelled segment of at least 0.5 s in F-AUX-v1's cache, one-chord clips and progressions; one value per root. One-chord clips alone are reported.",
+    "Reference medians: Billboard's 245 songs, GuitarSet's training chord recordings, SWD's training recordings.",
+    "Level: the median over all frames and the median over chord frames must both lie inside, as in F-AUX-v1.",
+    "Whole set shifted: the move goes to the middle of the reference range. Every song must still have a move of 0.10 to 3 s and pass both meters after it; with a smaller move of the whole set its songs are INCONCLUSIVE.",
+    "Part F uses every song that part C lets through, with unmoved labels, because its table names only B and C as inputs.",
+    "K1 and K2 keep the seed of v1.2.1 (20261223). K3 keeps the limits of v1.2.1: P1 80%, P2 at most 2% of the recordings.",
+    "MIDI: drums are channel 10 and every track with a drum name; the voice is the track listed in metadata_mapping_vocals.csv. The share counts all labelled time of a type, also segments below 0.5 s.",
+    "Tuning: one estimate over the whole song, v2's rule.",
+    "Overlap: the normalized titles are equal and at least one credited artist is equal.",
+    "Hours: labelled time on F's frames, N included. The time of a masked type also leaves the labelled hours, because it becomes X.",
+    "Order of the outcomes: literal. A run with an INCONCLUSIVE reason stays INCONCLUSIVE when P1 or P2 fails as well.",
+    "Missed only because of inconclusive songs or types: every minimum would be met if all of them counted. A type that a meter failed does not count.",
+    "Sound timing meter not valid: every song is INCONCLUSIVE. Beat meter not valid: no song is moved.",
+    "Drift is one of the two limits of part D, so the test 'offset and drift together' and the put-in errors use both, 0.10 and 0.15 s."
+  ]
+}

@@ -181,7 +181,10 @@ def arrays(path):
 
 
 def read_task(task):
-    """Decode a few songs and extract their chroma; every song is saved with its facts."""
+    """Decode a few songs and extract their chroma; every song is saved with its facts.
+
+    Every second frame is kept, as F reads them, unless `extract` in the task says otherwise.
+    """
     started, found = time.perf_counter(), {}
 
     def waves():
@@ -196,7 +199,7 @@ def read_task(task):
             if found[path]["finite"]:
                 yield path, samples.mean(axis=1), rate
 
-    chromas = dict(extract_waves(waves(), task["tools"]))
+    chromas = dict(extract_waves(waves(), task["tools"], **task.get("extract", {})))
     seconds = (time.perf_counter() - started) / len(task["songs"])
     for path, facts in found.items():
         chroma = {"x": chromas[path]} if path in chromas else {}

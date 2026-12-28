@@ -1,0 +1,311 @@
+{
+  "protocol": "aux-audit-v3",
+  "part": "B",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "87825a7021b188a29faa85fc1d34e66d1aedfb0009397904a58cb67b2add9b98",
+    "rules_sha256": "06bbc6cc424012a23437ed46cc500c7a83b8b0a92fa5dda41ebe0e02512c95f7",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+      "src/acr/experiments/auxaudit/v3_meters.py": "435b75806ca0955442ef954a1f6e90cfdb92b1bb807a1c35e12d71d81237c63a"
+    }
+  },
+  "needs": {
+    "B0": "803e4187af706ead8d59e3234b6b0133f521a21cfdb1b2944a8a503832cfd166"
+  },
+  "revision": "f0248872f2732b332af92c639bf3124b63104d8f",
+  "uncommitted_source": [
+    "src/acr/experiments/auxaudit/common.py",
+    "src/acr/experiments/auxaudit/run.py",
+    "src/acr/experiments/f_aam/mixes.py",
+    "src/acr/experiments/f_aam/run.py",
+    "src/acr/experiments/f_aux/cache.py",
+    "configs/auxaudit/aux-audit-v3.json",
+    "src/acr/data/auxaudit/meters.py",
+    "src/acr/data/auxaudit/rwc.py",
+    "src/acr/experiments/auxaudit/v3_audit.py",
+    "src/acr/experiments/auxaudit/v3_common.py",
+    "src/acr/experiments/auxaudit/v3_decide.py",
+    "src/acr/experiments/auxaudit/v3_meters.py"
+  ],
+  "seconds": 97.4,
+  "valid": {
+    "timing": true,
+    "beats": true,
+    "min7": false,
+    "7": true,
+    "maj7": false
+  },
+  "tests": [
+    {
+      "test": "offset",
+      "value": 0.8285714285714286,
+      "limit": 0.8,
+      "holds": true,
+      "needed_for": "timing"
+    },
+    {
+      "test": "offset and drift",
+      "value": 0.7551020408163265,
+      "limit": 0.7,
+      "holds": true,
+      "needed_for": "timing"
+    },
+    {
+      "test": "caught: stretch 0.2%",
+      "value": 0.9673469387755103,
+      "limit": 0.9,
+      "holds": true,
+      "needed_for": "timing"
+    },
+    {
+      "test": "caught: jump 0.5 s",
+      "value": 1.0,
+      "limit": 0.9,
+      "holds": true,
+      "needed_for": "timing"
+    },
+    {
+      "test": "caught: shift 0.2 s",
+      "value": 0.9795918367346939,
+      "limit": 0.9,
+      "holds": true,
+      "needed_for": "timing"
+    },
+    {
+      "test": "caught: shift 1 s",
+      "value": 1.0,
+      "limit": 0.9,
+      "holds": true,
+      "needed_for": "timing"
+    },
+    {
+      "test": "beat meter, known good",
+      "value": 0.9038461538461539,
+      "limit": 0.9,
+      "holds": true,
+      "needed_for": "beats"
+    },
+    {
+      "test": "beat meter, shift caught",
+      "value": 0.9038461538461539,
+      "limit": 0.9,
+      "holds": true,
+      "needed_for": "beats"
+    },
+    {
+      "test": "min7, pop",
+      "value": 0.6498752724031998,
+      "limit": 0.6,
+      "holds": true,
+      "needed_for": "min7"
+    },
+    {
+      "test": "min7, known answers",
+      "value": 0.8172779339885774,
+      "limit": 0.9,
+      "holds": false,
+      "needed_for": "min7"
+    },
+    {
+      "test": "min7, shuffled labels",
+      "value": [
+        0.42762848312502566,
+        0.5244100638623286
+      ],
+      "limit": "contains 0.50",
+      "holds": true,
+      "needed_for": "min7"
+    },
+    {
+      "test": "7, pop",
+      "value": 0.7856445483883169,
+      "limit": 0.6,
+      "holds": true,
+      "needed_for": "7"
+    },
+    {
+      "test": "7, known answers",
+      "value": 0.9176465934593563,
+      "limit": 0.9,
+      "holds": true,
+      "needed_for": "7"
+    },
+    {
+      "test": "7, shuffled labels",
+      "value": [
+        0.4728285692431556,
+        0.5384142652506311
+      ],
+      "limit": "contains 0.50",
+      "holds": true,
+      "needed_for": "7"
+    },
+    {
+      "test": "maj7, pop",
+      "value": 0.7918800638038017,
+      "limit": 0.6,
+      "holds": true,
+      "needed_for": "maj7"
+    },
+    {
+      "test": "maj7, known answers",
+      "value": 0.8216796142287315,
+      "limit": 0.9,
+      "holds": false,
+      "needed_for": "maj7"
+    },
+    {
+      "test": "maj7, shuffled labels",
+      "value": [
+        0.45054535866627704,
+        0.5856202159895599
+      ],
+      "limit": "contains 0.50",
+      "holds": true,
+      "needed_for": "maj7"
+    }
+  ],
+  "median_offsets": {
+    "billboard": -0.10592375741155365,
+    "guitarset": -0.11082126079900151,
+    "swd": -0.04843700759732367
+  },
+  "songs": {
+    "billboard": 245,
+    "guitarset": 120,
+    "swd": 38
+  },
+  "timing": {
+    "songs": 245,
+    "median_offset": -0.10592375741155365,
+    "offset_within": 0.8285714285714286,
+    "drift_within": 0.8530612244897959,
+    "both_within": 0.7551020408163265,
+    "without_drift_value": 9,
+    "errors_caught": {
+      "stretch 0.2%": 0.9673469387755103,
+      "jump 0.5 s": 1.0,
+      "shift 0.2 s": 0.9795918367346939,
+      "shift 1 s": 1.0
+    },
+    "errors_caught_among_songs_that_pass_without_error": {
+      "stretch 0.2%": 0.9621621621621621,
+      "jump 0.5 s": 1.0,
+      "shift 0.2 s": 0.9891891891891892,
+      "shift 1 s": 1.0
+    }
+  },
+  "sevenths": {
+    "real": {
+      "min7": {
+        "songs": 43,
+        "separation": 0.6498752724031998,
+        "interval": [
+          0.5528251363664,
+          0.7400046652912218
+        ]
+      },
+      "7": {
+        "songs": 84,
+        "separation": 0.7856445483883169,
+        "interval": [
+          0.7319511994606556,
+          0.8334489998051681
+        ]
+      },
+      "maj7": {
+        "songs": 35,
+        "separation": 0.7918800638038017,
+        "interval": [
+          0.7075292968036657,
+          0.8689951449761599
+        ]
+      }
+    },
+    "shuffled": {
+      "min7": {
+        "songs": 43,
+        "separation": 0.4758925531910365,
+        "interval": [
+          0.42762848312502566,
+          0.5244100638623286
+        ]
+      },
+      "7": {
+        "songs": 84,
+        "separation": 0.5048327181017265,
+        "interval": [
+          0.4728285692431556,
+          0.5384142652506311
+        ]
+      },
+      "maj7": {
+        "songs": 35,
+        "separation": 0.5177156907645075,
+        "interval": [
+          0.45054535866627704,
+          0.5856202159895599
+        ]
+      }
+    },
+    "jazznet": {
+      "all": {
+        "min7": {
+          "roots": 12,
+          "separation": 0.8172779339885774,
+          "seventh_segments": 1531,
+          "plain_segments": 191
+        },
+        "7": {
+          "roots": 12,
+          "separation": 0.9176465934593563,
+          "seventh_segments": 6344,
+          "plain_segments": 189
+        },
+        "maj7": {
+          "roots": 12,
+          "separation": 0.8216796142287315,
+          "seventh_segments": 3343,
+          "plain_segments": 189
+        }
+      },
+      "one-chord clips": {
+        "min7": {
+          "roots": 0,
+          "separation": null,
+          "seventh_segments": 0,
+          "plain_segments": 0
+        },
+        "7": {
+          "roots": 12,
+          "separation": 0.9098399657910528,
+          "seventh_segments": 247,
+          "plain_segments": 189
+        },
+        "maj7": {
+          "roots": 12,
+          "separation": 0.8218632013822315,
+          "seventh_segments": 250,
+          "plain_segments": 189
+        }
+      }
+    }
+  },
+  "beats": {
+    "recordings": 104,
+    "left_out_for_a_short_beat": 16,
+    "within": 0.9038461538461539,
+    "shifts_caught": 0.9038461538461539,
+    "without_a_chord_change": 10,
+    "among_recordings_with_a_chord_change": {
+      "within": 1.0,
+      "shifts_caught": 1.0
+    }
+  },
+  "meter_seconds_per_song": 1.4057172155140767,
+  "table": {
+    "path": "reports/aux-audit-v3/b-meters.csv",
+    "sha256_lf": "891a1b758d4d04cb87a3dd73729e95ed091697e5f2791c8c85bc3eb344e73c89"
+  }
+}

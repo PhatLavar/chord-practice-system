@@ -210,10 +210,10 @@ def extract_chunk(task):
     return extract_waves(((name, *mono(Path(path).read_bytes())) for name, path in clips), tools)
 
 
-def extract_waves(waves, tools):
-    """[(name, stride-2 chroma)] of (name, mono samples, rate): chroma.extract's steps.
+def extract_waves(waves, tools, stride=2):
+    """[(name, chroma of every `stride`-th frame)] of (name, mono samples, rate).
 
-    One Sonic Annotator process per recording, all in one launch.
+    The steps of chroma.extract. One Sonic Annotator process per recording, all in one launch.
     """
     verify_tools(tools)
     result = []
@@ -247,7 +247,7 @@ def extract_waves(waves, tools):
         for index, name in enumerate(names):
             text = (folder / f"{index:04d}.csv").read_text(encoding="utf-8")
             times, x = nnls.parse_csv(text)
-            result.append((name, x[times < durations[index]][::2]))
+            result.append((name, x[times < durations[index]][::stride]))
     return result
 
 

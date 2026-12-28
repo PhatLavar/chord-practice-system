@@ -17,6 +17,7 @@ LATER = (
     "aux-audit-v2",
     "aux-audit-v2.2",
     "aux-audit-v2.3",
+    "aux-audit-v3",
 )
 CHECKS = ("A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8")
 
@@ -26,9 +27,9 @@ def load(path=CONFIG):
     if cfg["protocol"] == "aux-audit-v1":
         return cfg
     if cfg["protocol"] in LATER:
-        # v1.2 and v1.2.1 replace A8, v1.2.2 corrects the AAM A4 run and
-        # v2, v2.2 and v2.3 audit SECD and isolated-guitar-chords: labels and dataset rules come
-        # from the pinned earlier configs.
+        # v1.2 and v1.2.1 replace A8, v1.2.2 corrects the AAM A4 run,
+        # v2, v2.2 and v2.3 audit SECD and isolated-guitar-chords and v3 audits RWC-Pop: labels,
+        # dataset rules and the GuitarSet control come from the pinned earlier configs.
         for pin in cfg["base_configs"].values():
             if lf_sha256(pin["path"]) != pin["sha256_lf"]:
                 raise ValueError("Base config differs from its pin: " + pin["path"])

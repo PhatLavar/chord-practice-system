@@ -47,6 +47,14 @@ need src/ and configs/ to equal the exp/aux-audit-v2.3 tag:
     --stage v23-notes | --stage v23-rescore     (may run at the same time)
     --stage v23-decide
 
+v3 (RWC-Pop), with --config configs/auxaudit/aux-audit-v3.json; v3-c to v3-g need src/ and configs/
+to equal the exp/aux-audit-v3 tag and the finished receipts of the parts before them:
+    --stage v3-a          (labels, overlap by title; text files only)
+    --stage v3-b-check    (the coordinator's trial again), then --stage v3-b (once, trusted songs)
+    --stage v3-c          (ZIP, five-song time trial, chroma), then v3-d (timing), v3-e (pitch)
+    --stage v3-f          (sevenths; one part at a time, they share the clock and six processes)
+    --stage v3-g          (outcome; also says INVALID when a file check has stopped a part)
+
 Readers run with `python -I`, from the repository root, never inside a data directory.
 """
 
@@ -356,6 +364,37 @@ def audit_v23(stage, cfg):
     }[name](cfg)
 
 
+V3_STAGES = tuple("v3-" + name for name in ("a", "b-check", "b", "c", "d", "e", "f", "g"))
+
+
+def audit_v3(stage, path):
+    """One part. A failed file check or time limit is written into the part's receipt."""
+    from acr.experiments.auxaudit import v3_audit, v3_common, v3_decide, v3_meters
+    from acr.experiments.f_aam.run import require_source
+
+    part, function = {
+        "a": ("A", v3_audit.labels_part),
+        "b-check": ("B0", v3_meters.code_check),
+        "b": ("B", v3_meters.meter_part),
+        "c": ("C", v3_audit.features_part),
+        "d": ("D", v3_audit.timing_part),
+        "e": ("E", v3_audit.pitch_part),
+        "f": ("F", v3_audit.sevenths_part),
+        "g": ("G", v3_decide.decide_part),
+    }[stage.removeprefix("v3-")]
+    cfg = v3_common.load(path)
+    if part in "CDEFG":
+        require_source(cfg["tag"])
+    clock = v3_common.clock(cfg)
+    try:
+        receipt = function(cfg, clock)
+    except v3_common.Stopped as stop:
+        receipt = v3_common.write_receipt(cfg, part, "STOP", clock, reason=str(stop))
+    except v3_common.Halt as halt:
+        receipt = v3_common.write_receipt(cfg, part, halt.status, clock, reason=str(halt))
+    return {k: receipt[k] for k in ("status", "reason", "outcome", "reasons") if k in receipt}
+
+
 def audit_v2(parser, args, cfg):
     from acr.experiments.auxaudit import v2_audit, v2_decide, v2_pitch
 
@@ -394,6 +433,7 @@ def main():
             *V2_STAGES,
             *V22_STAGES,
             *V23_STAGES,
+            *V3_STAGES,
         ),
         required=True,
     )
@@ -419,6 +459,12 @@ def main():
         parser.error("v22 stages go with configs/auxaudit/aux-audit-v2.2.json and only with it")
     if (cfg["protocol"] == "aux-audit-v2.3") != args.stage.startswith("v23-"):
         parser.error("v23 stages go with configs/auxaudit/aux-audit-v2.3.json and only with it")
+    if (cfg["protocol"] == "aux-audit-v3") != args.stage.startswith("v3-"):
+        parser.error("v3 stages go with configs/auxaudit/aux-audit-v3.json and only with it")
+    if args.stage.startswith("v3-"):
+        found = audit_v3(args.stage, args.config)
+        print(json.dumps(found, indent=2))
+        raise SystemExit(0 if found["status"] == "complete" else 3)
     if args.stage.startswith("v23-"):
         print(json.dumps(audit_v23(args.stage, cfg), indent=2))
         return

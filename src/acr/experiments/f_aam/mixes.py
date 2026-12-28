@@ -26,8 +26,8 @@ MAXIMUM_BYTES = 500_000_000  # one song; a larger member is not a mix
 FULL_SCALE = 32767 / 32768
 
 
-def inventory(archive, expected):
-    """{song: member} and what is wrong with the ZIP.
+def inventory(archive, expected, song_name=NAME):
+    """{song: member} and what is wrong with the ZIP. The first group of `song_name` is the song.
 
     `layout` lists names that this reader cannot place; they say nothing about the songs, so they
     stop the run without a verdict on AAM. `problems` are the missing, extra and double songs.
@@ -46,7 +46,7 @@ def inventory(archive, expected):
         if "__MACOSX" in path.parts or path.name.startswith("."):
             ignored.append(name)
             continue
-        match, suffix = NAME.fullmatch(path.stem), path.suffix.lower()
+        match, suffix = song_name.fullmatch(path.stem), path.suffix.lower()
         if match and suffix in FORMATS:
             found.setdefault(match.group(1), []).append(name)
             if size > MAXIMUM_BYTES:

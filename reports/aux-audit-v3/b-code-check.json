@@ -1,0 +1,135 @@
+{
+  "protocol": "aux-audit-v3",
+  "part": "B0",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "87825a7021b188a29faa85fc1d34e66d1aedfb0009397904a58cb67b2add9b98",
+    "rules_sha256": "06bbc6cc424012a23437ed46cc500c7a83b8b0a92fa5dda41ebe0e02512c95f7",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+      "src/acr/experiments/auxaudit/v3_meters.py": "435b75806ca0955442ef954a1f6e90cfdb92b1bb807a1c35e12d71d81237c63a"
+    }
+  },
+  "needs": {},
+  "revision": "f0248872f2732b332af92c639bf3124b63104d8f",
+  "uncommitted_source": [
+    "src/acr/experiments/auxaudit/common.py",
+    "src/acr/experiments/auxaudit/run.py",
+    "src/acr/experiments/f_aam/mixes.py",
+    "src/acr/experiments/f_aam/run.py",
+    "src/acr/experiments/f_aux/cache.py",
+    "configs/auxaudit/aux-audit-v3.json",
+    "src/acr/data/auxaudit/meters.py",
+    "src/acr/data/auxaudit/rwc.py",
+    "src/acr/experiments/auxaudit/v3_audit.py",
+    "src/acr/experiments/auxaudit/v3_common.py",
+    "src/acr/experiments/auxaudit/v3_decide.py",
+    "src/acr/experiments/auxaudit/v3_meters.py"
+  ],
+  "seconds": 70.2,
+  "measured": {
+    "median offset": -0.108,
+    "offset within": 89.3,
+    "drift within": 86.1,
+    "both within": 81.1,
+    "caught: stretch 0.2%": 97.5,
+    "caught: jump 0.5 s": 100.0,
+    "caught: shift 0.2 s": 99.2,
+    "caught: shift 1 s": 100.0,
+    "min7": [
+      0.741,
+      0.633,
+      0.839,
+      19
+    ],
+    "7": [
+      0.805,
+      0.744,
+      0.862,
+      46
+    ],
+    "maj7": [
+      0.772,
+      0.669,
+      0.869,
+      21
+    ]
+  },
+  "differences_measured_then_expected": {},
+  "timing": {
+    "as in the trial": {
+      "songs": 122,
+      "median_offset": -0.10848542486301177,
+      "offset_within": 0.8934426229508197,
+      "drift_within": 0.860655737704918,
+      "both_within": 0.8114754098360656,
+      "without_drift_value": 0,
+      "errors_caught": {
+        "stretch 0.2%": 0.9754098360655737,
+        "jump 0.5 s": 1.0,
+        "shift 0.2 s": 0.9918032786885246,
+        "shift 1 s": 1.0
+      },
+      "errors_caught_among_songs_that_pass_without_error": {
+        "stretch 0.2%": 0.9696969696969697,
+        "jump 0.5 s": 1.0,
+        "shift 0.2 s": 0.98989898989899,
+        "shift 1 s": 1.0
+      }
+    },
+    "locked rules": {
+      "songs": 122,
+      "median_offset": -0.10781449046018465,
+      "offset_within": 0.8934426229508197,
+      "drift_within": 0.860655737704918,
+      "both_within": 0.8114754098360656,
+      "without_drift_value": 11,
+      "errors_caught": {
+        "stretch 0.2%": 0.9754098360655737,
+        "jump 0.5 s": 1.0,
+        "shift 0.2 s": 1.0,
+        "shift 1 s": 1.0
+      },
+      "errors_caught_among_songs_that_pass_without_error": {
+        "stretch 0.2%": 0.9696969696969697,
+        "jump 0.5 s": 1.0,
+        "shift 0.2 s": 1.0,
+        "shift 1 s": 1.0
+      }
+    }
+  },
+  "songs_that_pass_only_in_the_trial": [
+    "0092",
+    "1056"
+  ],
+  "songs_that_pass_only_by_the_locked_rules": [
+    "0111",
+    "0192"
+  ],
+  "sevenths": {
+    "min7": {
+      "songs": 19,
+      "separation": 0.7412403110009665,
+      "interval": [
+        0.6332240107807191,
+        0.8394742885474243
+      ]
+    },
+    "7": {
+      "songs": 46,
+      "separation": 0.8048295529407653,
+      "interval": [
+        0.7436149308501978,
+        0.8621837559939968
+      ]
+    },
+    "maj7": {
+      "songs": 21,
+      "separation": 0.7723937960351603,
+      "interval": [
+        0.6688124805510988,
+        0.86915147353798
+      ]
+    }
+  }
+}

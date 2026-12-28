@@ -1,0 +1,63 @@
+{
+  "protocol": "aux-audit-v3",
+  "date": "2026-12-28",
+  "tests": {
+    "command": "PYTHONPATH=src;tests python -m unittest <modules>",
+    "runs": [
+      {
+        "modules": "test_aux_audit_v3 test_aux_audit_v3_run",
+        "tests": 52,
+        "failures": 0
+      },
+      {
+        "modules": "test_aux_audit test_aux_audit_v11 test_aux_audit_v12 test_aux_audit_v121",
+        "tests": 92,
+        "failures": 0
+      },
+      {
+        "modules": "test_aux_audit_v122 test_aux_audit_v2 test_repository_layout",
+        "tests": 54,
+        "failures": 0
+      },
+      {
+        "modules": "test_aux_audit_v22 test_aux_audit_v23",
+        "tests": 65,
+        "failures": 0
+      },
+      {
+        "modules": "test_f_aam test_f_aam_data",
+        "tests": 45,
+        "failures": 0
+      },
+      {
+        "modules": "test_f_aux test_f_aux_v2 test_matrix_f_aux test_matrix_f_aux_v2 test_matrix_f_aam",
+        "tests": 66,
+        "failures": 0,
+        "note": "run before the last edits of v3_meters.py and the run.py docstring, which these modules do not test"
+      }
+    ],
+    "not_run": "the full test suite"
+  },
+  "smoke": {
+    "what": "two GuitarSet training recordings through the real NNLS tools and the tuning estimate, two Billboard training songs through the workers of parts D and F, two processes",
+    "largest_difference_to_the_cached_chroma_of_F": 0.0,
+    "tool_pins": "match"
+  },
+  "rwc_audio_opened": false,
+  "source_sha256_lf": {
+    "configs/auxaudit/aux-audit-v3.json": "da6d1a3f21614ca5fda88be4c62e300cf84182add624dbe4ab1c4155993e4432",
+    "src/acr/experiments/auxaudit/v3_common.py": "ba2a0b4aa1bf475e892e1b35ac7fe11960103c99c94c7e7dd320fdd873b3eaa1",
+    "src/acr/experiments/auxaudit/v3_meters.py": "435b75806ca0955442ef954a1f6e90cfdb92b1bb807a1c35e12d71d81237c63a",
+    "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+    "src/acr/experiments/auxaudit/v3_decide.py": "2313fb7a1e56db2a126706e021761396b59fc995a912d4c31dfa94b8783aa814",
+    "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+    "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+    "src/acr/experiments/auxaudit/common.py": "2b1c4f9a603635b71b0393db08f1141be3a469c1c40c01b703c2f8fdb0a734d5",
+    "src/acr/experiments/auxaudit/run.py": "073b253eeef0c0756deb7a5033e57a62a0ee20f8b5e295e31150bccc9300f196",
+    "src/acr/experiments/f_aam/mixes.py": "77ef4bf6647203368e2b048d2a28e60a6c706510548078909a5cfcabf3de7e4e",
+    "src/acr/experiments/f_aam/run.py": "e62cc24bde029239047e4cc773add82fe0b82793d8b583951469d93d85837b17",
+    "src/acr/experiments/f_aux/cache.py": "1802d365556516acda841e9cda35e61fd7e572b64c308519906a092b72ad0e0a",
+    "tests/test_aux_audit_v3.py": "7be17167da454cbcd9495e0dc8213a429b131b8e7fa9b87cec1d2cdd33764e9b",
+    "tests/test_aux_audit_v3_run.py": "ae4ca3c587ad9c209d64d45ac69dbd60b88d545d343e3860a17b87861a08d629"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "protocol": "aux-audit-v3",
+  "part": "A",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "87825a7021b188a29faa85fc1d34e66d1aedfb0009397904a58cb67b2add9b98",
+    "rules_sha256": "eb6104e62b909076b7ca7fd8f161ac35a169bba8e2893135c38fc21430330dd4",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+      "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d"
+    }
+  },
+  "needs": {},
+  "revision": "f0248872f2732b332af92c639bf3124b63104d8f",
+  "uncommitted_source": [
+    "src/acr/experiments/auxaudit/common.py",
+    "src/acr/experiments/auxaudit/run.py",
+    "src/acr/experiments/f_aam/mixes.py",
+    "src/acr/experiments/f_aam/run.py",
+    "src/acr/experiments/f_aux/cache.py",
+    "configs/auxaudit/aux-audit-v3.json",
+    "src/acr/data/auxaudit/meters.py",
+    "src/acr/data/auxaudit/rwc.py",
+    "src/acr/experiments/auxaudit/v3_audit.py",
+    "src/acr/experiments/auxaudit/v3_common.py",
+    "src/acr/experiments/auxaudit/v3_decide.py",
+    "src/acr/experiments/auxaudit/v3_meters.py"
+  ],
+  "seconds": 0.4,
+  "songs": 100,
+  "segments": 13467,
+  "hours_as_written": {
+    "N": 0.169,
+    "maj": 3.003,
+    "min": 0.977,
+    "dim": 0.055,
+    "aug": 0.028,
+    "sus2": 0.038,
+    "sus4": 0.096,
+    "maj6": 0.158,
+    "min6": 0.02,
+    "7": 0.465,
+    "min7": 0.929,
+    "maj7": 0.497,
+    "minmaj7": 0.0,
+    "hdim7": 0.026,
+    "dim7": 0.005,
+    "X": 0.314
+  },
+  "hours_inside_the_audio": {
+    "N": 0.118,
+    "maj": 3.002,
+    "min": 0.977,
+    "dim": 0.055,
+    "aug": 0.028,
+    "sus2": 0.038,
+    "sus4": 0.096,
+    "maj6": 0.158,
+    "min6": 0.02,
+    "7": 0.465,
+    "min7": 0.929,
+    "maj7": 0.497,
+    "minmaj7": 0.0,
+    "hdim7": 0.026,
+    "dim7": 0.005,
+    "X": 0.314
+  },
+  "labelled_hours": 6.413,
+  "sevenths_hours": 1.891,
+  "hours_after_the_audio": 0.0524,
+  "plain_chords_with_a_bass_outside": {
+    "segments": 203,
+    "hours": 0.1
+  },
+  "compared_billboard_titles": 883,
+  "dropped_same_title_and_artist": [],
+  "same_title_only": [],
+  "table": {
+    "path": "reports/aux-audit-v3/a-labels.csv",
+    "sha256_lf": "75ceefec456c4a45def475d5875151835908a9739967077433488abca980d60f"
+  }
+}
