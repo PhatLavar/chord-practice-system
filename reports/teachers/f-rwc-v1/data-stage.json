@@ -1,0 +1,120 @@
+{
+  "protocol": "f-rwc-v1",
+  "stage": "data",
+  "rehearsal": false,
+  "status": "complete",
+  "rwc_sha256": "5eb885f22c25a33ca6d27dcb1a3d57f3fb9fb6e9927a195e9bd2fd910e196eba",
+  "revision": "e7bdae60c9855582ac0b3099a7a4bd04f67c6d3a",
+  "source_sha256_lf": {
+    "src/acr/experiments/f_rwc/run.py": "1e812e1f9330d7c1f86076a4ab0b13469f51e15181c4f7f040d087fa3d9997f9",
+    "src/acr/experiments/f_rwc/relabel.py": "ed34af41250ca1264217d158ba01532e02ca003b9cef5f9178ded748c3d1ce84",
+    "src/acr/experiments/f_aam/inputs.py": "b4196f8804100eaec71a64d5bebe8f0a244099e9ca7126791155e5f367ad2a1a",
+    "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+    "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+    "src/acr/data/windows.py": "352798ae2a312eef9e86ed304ce85ee053d40cb4b9bdb3db59e85e86e522c4fb",
+    "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187"
+  },
+  "checks": [
+    {
+      "check": 1,
+      "name": "Pins",
+      "status": "pass",
+      "receipts": 8,
+      "annotations": 5,
+      "chroma_files": 93
+    },
+    {
+      "check": 2,
+      "name": "Songs",
+      "status": "pass",
+      "songs": 93,
+      "absent": [
+        "RWC_P030",
+        "RWC_P031",
+        "RWC_P041",
+        "RWC_P061",
+        "RWC_P062",
+        "RWC_P093",
+        "RWC_P096"
+      ]
+    },
+    {
+      "check": 3,
+      "name": "Counts",
+      "status": "pass",
+      "songs_with_labels": 93,
+      "windows": 2297,
+      "labelled_frames": 233605,
+      "hours": {
+        "N": 0.1152,
+        "maj": 2.807,
+        "min": 0.9226,
+        "dim": 0.0548,
+        "aug": 0.0276,
+        "sus2": 0.0357,
+        "sus4": 0.0909,
+        "maj6": 0.1575,
+        "min6": 0.0196,
+        "7": 0.4623,
+        "min7": 0.8595,
+        "maj7": 0.4426,
+        "minmaj7": 0.0,
+        "hdim7": 0.0263,
+        "dim7": 0.0053
+      }
+    },
+    {
+      "check": 4,
+      "name": "Labels",
+      "status": "pass",
+      "frames": 243384,
+      "different_frames": 0
+    },
+    {
+      "check": 5,
+      "name": "Level",
+      "status": "pass",
+      "allowed": [
+        -0.53,
+        4.96
+      ],
+      "median_peak": {
+        "all_frames": 3.0163564682006836,
+        "chord_frames": 3.039386749267578
+      },
+      "frame_peaks": {
+        "frames": 243384,
+        "p1": -0.5349147319793701,
+        "p25": 2.506417989730835,
+        "median": 3.016356587409973,
+        "p75": 3.5735079050064087,
+        "p99": 4.95340748786926
+      }
+    },
+    {
+      "check": 6,
+      "name": "Overlap",
+      "status": "pass",
+      "compared_billboard_titles": 883,
+      "shared_titles": 0
+    },
+    {
+      "check": 7,
+      "name": "ZIP",
+      "status": "pass",
+      "audio_files": 10,
+      "bytes": 34300950
+    }
+  ],
+  "input": {
+    "path": "runs/exports/f-rwc-v1-inputs.zip",
+    "bytes": 34300950,
+    "sha256": "d553b06d655c61c6c94d1a5a24287373246bbdeceb7a7f81ef9f0c10a07a80fa",
+    "manifest_sha256": "65a898cd4a58eedf49c440dbfe0407d553834ff98f3145d3a2db93f840118afe",
+    "songs": 93,
+    "windows": 2297,
+    "labelled_frames": 233605,
+    "labelled_hours": 6.026997228521038
+  },
+  "seconds": 16.3
+}

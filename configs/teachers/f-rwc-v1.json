@@ -361,13 +361,13 @@
   },
   "inputs_name": "f-rwc-v1-inputs",
   "inputs": {
-    "zip_sha256": null,
-    "manifest_sha256": null,
-    "cache_metadata_sha256": null,
-    "windows_sha256": null,
-    "songs": null,
-    "windows": null,
-    "labelled_frames": null
+    "zip_sha256": "d553b06d655c61c6c94d1a5a24287373246bbdeceb7a7f81ef9f0c10a07a80fa",
+    "manifest_sha256": "65a898cd4a58eedf49c440dbfe0407d553834ff98f3145d3a2db93f840118afe",
+    "cache_metadata_sha256": "73019bd1eb4242455880387a525e210cfd66d2f5260e38d34d6a378473c92a89",
+    "windows_sha256": "3e83bb9fbd9e883d1021684f58056082a80d3de8d920afcdc2918ee24793e9f7",
+    "songs": 93,
+    "windows": 2297,
+    "labelled_frames": 233605
   },
   "parity": {
     "probes": {
