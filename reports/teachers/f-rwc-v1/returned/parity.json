@@ -1,0 +1,57 @@
+{
+  "status": "pass",
+  "maximum_allowed": 0.0001,
+  "maximum": 0.0,
+  "probes": [
+    {
+      "probe": "probes/aam/0537.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/aam/0642.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/aam/0779.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/aam/0819.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/aam/0827.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/aam/0849.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/aam/0855.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/aam/0902.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/aam/0934.wav",
+      "difference": 0.0,
+      "passed": true
+    },
+    {
+      "probe": "probes/aam/0967.wav",
+      "difference": 0.0,
+      "passed": true
+    }
+  ]
+}
