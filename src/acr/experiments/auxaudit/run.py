@@ -55,6 +55,14 @@ to equal the exp/aux-audit-v3 tag and the finished receipts of the parts before 
     --stage v3-f          (sevenths; one part at a time, they share the clock and six processes)
     --stage v3-g          (outcome; also says INVALID when a file check has stopped a part)
 
+v4 (JazzSAMBA and BPSD v3), with --config configs/auxaudit/aux-audit-v4.json:
+    --stage v4-b          (the meters on trusted songs; no candidate file)
+Everything else names its dataset, needs a valid part B, src/ and configs/ equal to the
+exp/aux-audit-v4 tag, and `python -I`. The two datasets may run side by side, with --workers 3 each:
+    --stage v4-download --dataset jazzsamba|bpsd    (the only stage that uses the network)
+    --stage v4-a (labels), v4-c (five-recording time trial, files, chroma, tuning, MIDI),
+        v4-d (timing), v4-e (pitch), v4-f (third and seventh), v4-g (outcome), in this order
+
 Readers run with `python -I`, from the repository root, never inside a data directory.
 """
 
@@ -63,6 +71,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import sys
 import zipfile
 
 import soundfile as sf
@@ -395,6 +404,43 @@ def audit_v3(stage, path):
     return {k: receipt[k] for k in ("status", "reason", "outcome", "reasons") if k in receipt}
 
 
+V4_STAGES = tuple("v4-" + name for name in ("b", "download", "a", "c", "d", "e", "f", "g"))
+
+
+def audit_v4(stage, path, dataset, workers):
+    """One part of one dataset. A failed file check or time limit goes into the part's receipt."""
+    from acr.experiments.auxaudit import v4_audit, v4_common, v4_decide, v4_download, v4_meters
+    from acr.experiments.auxaudit.v3_common import Halt, Stopped
+    from acr.experiments.f_aam.run import require_source
+
+    name = stage.removeprefix("v4-")
+    part = name if name == "download" else name.upper()
+    cfg = v4_common.load(path)
+    if part == v4_common.METERS:
+        receipt = v4_meters.meter_part(cfg, v4_common.clock(cfg), workers)
+        return {k: receipt[k] for k in ("status", "valid")}
+    require_source(cfg["tag"])
+    if not sys.flags.isolated:
+        raise ValueError("Candidate files are untrusted; run with python -I")
+    function = {
+        "download": v4_download.download_part,
+        "A": v4_audit.labels_part,
+        "C": v4_audit.features_part,
+        "D": v4_audit.timing_part,
+        "E": v4_audit.pitch_part,
+        "F": v4_audit.played_part,
+        "G": v4_decide.decide_part,
+    }[part]
+    clock = v4_common.clock(cfg, dataset)
+    try:
+        receipt = function(cfg, dataset, clock, workers)
+    except Stopped as stop:
+        receipt = v4_common.write_receipt(cfg, part, "STOP", dataset, clock, reason=str(stop))
+    except Halt as halt:
+        receipt = v4_common.write_receipt(cfg, part, halt.status, dataset, clock, reason=str(halt))
+    return {k: receipt[k] for k in ("status", "reason", "outcome", "reasons") if k in receipt}
+
+
 def audit_v2(parser, args, cfg):
     from acr.experiments.auxaudit import v2_audit, v2_decide, v2_pitch
 
@@ -434,13 +480,23 @@ def main():
             *V22_STAGES,
             *V23_STAGES,
             *V3_STAGES,
+            *V4_STAGES,
         ),
         required=True,
     )
     parser.add_argument(
         "--dataset",
-        choices=("aam", "jazznet", "guitar-techs", "secd", "isolated-guitar-chords"),
+        choices=(
+            "aam",
+            "jazznet",
+            "guitar-techs",
+            "secd",
+            "isolated-guitar-chords",
+            "jazzsamba",
+            "bpsd",
+        ),
     )
+    parser.add_argument("--workers", type=int, choices=range(1, 7), help="v4 only")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--results", type=Path)
     args = parser.parse_args()
@@ -461,6 +517,14 @@ def main():
         parser.error("v23 stages go with configs/auxaudit/aux-audit-v2.3.json and only with it")
     if (cfg["protocol"] == "aux-audit-v3") != args.stage.startswith("v3-"):
         parser.error("v3 stages go with configs/auxaudit/aux-audit-v3.json and only with it")
+    if (cfg["protocol"] == "aux-audit-v4") != args.stage.startswith("v4-"):
+        parser.error("v4 stages go with configs/auxaudit/aux-audit-v4.json and only with it")
+    if args.stage.startswith("v4-"):
+        if (args.stage == "v4-b") != (args.dataset not in ("jazzsamba", "bpsd")):
+            parser.error("--dataset jazzsamba or bpsd goes with every v4 stage except v4-b")
+        found = audit_v4(args.stage, args.config, args.dataset, args.workers)
+        print(json.dumps(found, indent=2))
+        raise SystemExit(0 if found["status"] == "complete" else 3)
     if args.stage.startswith("v3-"):
         found = audit_v3(args.stage, args.config)
         print(json.dumps(found, indent=2))

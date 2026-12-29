@@ -1,0 +1,360 @@
+{
+  "protocol": "aux-audit-v4",
+  "kind": "Audit of JazzSAMBA and of BPSD v3 as training sources for teacher F, one verdict each. No training. No step needs PhatLavar to listen or check by hand.",
+  "tag": "exp/aux-audit-v4",
+  "locked": {
+    "date": "2026-12-29",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer-aux-audit-v4.md",
+        "sha256": "3a03dd49f2f6bd424b803a48e73266811f0af9e20e37437f5be36778ec5bfa3b"
+      }
+    ],
+    "decisions": "V4-D1 to V4-D8 as recommended, with both downloads"
+  },
+  "base_configs": {
+    "v1": {
+      "path": "configs/auxaudit/aux-audit-v1.json",
+      "sha256_lf": "92adae639b8b94b6c9749009ebf29e331a12f4b897429ae7f0ed79f848b1777f"
+    },
+    "v1.1": {
+      "path": "configs/auxaudit/aux-audit-v1.1.json",
+      "sha256_lf": "cd413e819d6a4e8145741f77d43ced7c88c3b20d37fb3cbbbec41d9e1e9b658e"
+    },
+    "v1.2": {
+      "path": "configs/auxaudit/aux-audit-v1.2.json",
+      "sha256_lf": "529c402a26482a8220ae70484769deed870c1d5990f91c351c011172bc2a1c6d"
+    },
+    "v1.2.1": {
+      "path": "configs/auxaudit/aux-audit-v1.2.1.json",
+      "sha256_lf": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+    },
+    "v3": {
+      "path": "configs/auxaudit/aux-audit-v3.json",
+      "sha256_lf": "da6d1a3f21614ca5fda88be4c62e300cf84182add624dbe4ab1c4155993e4432"
+    }
+  },
+  "layout": {
+    "reports_root": "reports/aux-audit-v4",
+    "work": "data/processed/aux-audit-v4"
+  },
+  "compute": {
+    "workers": 6,
+    "cap_seconds": 14400,
+    "trial_recordings": 5
+  },
+  "members": {
+    "path": "configs/auxaudit/aux-audit-v4-members.csv",
+    "sha256_lf": "746b7693762dcb793291ba9c1f9eb5397f89bae716a00ed30eb10861b3e67ae1",
+    "source": "the ZIP directories read during the survey; `until` is where the next member of the ZIP begins"
+  },
+  "shared": {
+    "jaah": {
+      "root": "data/processed/p2-jaah",
+      "recordings": 103,
+      "frame_seconds": 0.046439909297052155,
+      "sha256": "6cb9d4a68acd5ff295a3d671d9aa6e222fee0be9b796f424ed6e89bc369389e9",
+      "source": "github.com/MTG/JAAH at 6fec3f6dd1d60c21cf9af855ea173be38e6d7243"
+    }
+  },
+  "datasets": {
+    "jazzsamba": {
+      "record": 24626406,
+      "licence": "CC BY-NC-SA 4.0: a model trained on it stays private and non-commercial",
+      "folder": "data/raw/aux/jazzsamba-v1",
+      "recordings": 74,
+      "groups": {
+        "sync": "together",
+        "async": "overdubbed"
+      },
+      "left_out": [
+        "almost_like_being_in_love",
+        "autumn_leaves"
+      ],
+      "needs": [
+        "timing: jaah",
+        "notes: third",
+        "notes: 7",
+        "notes: min7",
+        "notes: maj7",
+        "pitch: jaah",
+        "wrong: notes",
+        "tuning"
+      ],
+      "main_types": [
+        "7",
+        "min7",
+        "maj7"
+      ],
+      "group_may_move": true,
+      "sevenths_by_sound": [],
+      "P1": {
+        "view": "notes",
+        "pass": 0.7,
+        "fail": 0.5
+      },
+      "P2_maximum": 4,
+      "K2_maximum": 0.5,
+      "minimum": {
+        "pieces": 40,
+        "labelled_hours": 3.0,
+        "sevenths_hours": 0.9,
+        "main_types_kept": 2
+      }
+    },
+    "bpsd": {
+      "record": 25488518,
+      "licence": "CC BY 3.0, with credit; public domain recordings in the EU",
+      "folder": "data/raw/aux/bpsd-v3",
+      "archive": "bpsd-v3.zip",
+      "bytes": 2120561609,
+      "root": "Beethoven_Piano_Sonata_Dataset_v3",
+      "recordings": 127,
+      "left_out": [
+        "Op057-01_FJ62"
+      ],
+      "missing_measure": {
+        "work": "Beethoven_Op002No3-01",
+        "measure": 322
+      },
+      "needs": [
+        "timing: swd",
+        "notes: third",
+        "notes: 7",
+        "sound: 7",
+        "pitch: swd",
+        "wrong: chroma",
+        "tuning"
+      ],
+      "main_types": [
+        "7"
+      ],
+      "group_may_move": false,
+      "sevenths_by_sound": [
+        "7"
+      ],
+      "P1": {
+        "view": "chroma",
+        "pass": 0.8,
+        "fail": 0.8
+      },
+      "P2_maximum": 6,
+      "K2_maximum": 0.8,
+      "minimum": {
+        "pieces": 24,
+        "labelled_hours": 2.5,
+        "sevenths_hours": 0.5,
+        "main_types_kept": 1
+      }
+    }
+  },
+  "parts": {
+    "download": {
+      "records": "https://zenodo.org/api/records/",
+      "agent": "dataset-survey",
+      "parallel": 4,
+      "http": {
+        "attempts": 8,
+        "first_wait_seconds": 2,
+        "longest_wait_seconds": 300,
+        "timeout_seconds": 60,
+        "maximum_json_bytes": 2000000
+      }
+    },
+    "A": {
+      "labels": "F's 14 types without the bass, N, and X for everything else"
+    },
+    "B": {
+      "stretch_ends_late_seconds": 0.5,
+      "wrong_label_seeds": [
+        20261228,
+        1,
+        2,
+        3,
+        4
+      ],
+      "minimum": {
+        "good_recordings": 0.7,
+        "errors_caught": 0.9,
+        "notes_true": 0.7,
+        "own_pitch": 0.95,
+        "tuning": 0.9,
+        "separation": 0.6
+      },
+      "maximum": {
+        "notes_false": 0.5,
+        "wrong_notes": 0.5,
+        "wrong_chroma": 0.8
+      },
+      "tuning": {
+        "seed": 1,
+        "recordings": 24,
+        "cents": [
+          -40,
+          -20,
+          20,
+          40
+        ],
+        "within_cents": 5
+      },
+      "expected": {
+        "timing, jaah": 83.5,
+        "timing, jaah, stretch 0.5 s": 100.0,
+        "timing, jaah, jump 0.5 s": 100.0,
+        "timing, jaah, shift 0.2 s": 97.1,
+        "timing, jaah, shift 1 s": 100.0,
+        "median offset, jaah": -0.267,
+        "pitch share, jaah": 52.1,
+        "timing, swd": 100.0,
+        "timing, swd, stretch 0.5 s": 100.0,
+        "timing, swd, jump 0.5 s": 100.0,
+        "timing, swd, shift 0.2 s": 100.0,
+        "timing, swd, shift 1 s": 100.0,
+        "median offset, swd": -0.048,
+        "timing, whole band": 96.0,
+        "median offset, whole band": -0.049,
+        "timing, one track, odd songs": 92.0,
+        "own pitch, jaah": [
+          103,
+          103
+        ],
+        "own pitch, swd": [
+          38,
+          38
+        ],
+        "true labels, notes": 85.0,
+        "segments, notes": 11138,
+        "wrong labels, notes": [
+          1.3,
+          1.4,
+          1.4,
+          1.0,
+          1.2
+        ],
+        "dealt inside, notes": 24.6,
+        "true labels, chroma": 92.9,
+        "segments, chroma": 3116,
+        "wrong labels, chroma": [
+          0.7,
+          0.9,
+          0.8,
+          0.7,
+          0.7
+        ],
+        "dealt inside, chroma": 25.7,
+        "7 by sound, swd": [
+          0.912,
+          0.878,
+          0.942,
+          36
+        ],
+        "tuning, share within 5 cents": 100.0,
+        "tuning, worst cents": 4.0,
+        "judged, odd songs": 88.1,
+        "judged, even songs": 89.2,
+        "7, third, odd songs": 88.7,
+        "7, third flipped, odd songs": 2.6,
+        "7, seventh, odd songs": 70.5,
+        "7, third, even songs": 91.3,
+        "7, third flipped, even songs": 3.8,
+        "7, seventh, even songs": 85.2,
+        "min7, third, odd songs": 94.2,
+        "min7, third flipped, odd songs": 1.6,
+        "min7, seventh, odd songs": 84.6,
+        "min7, third, even songs": 93.1,
+        "min7, third flipped, even songs": 0.7,
+        "min7, seventh, even songs": 75.7,
+        "maj7, third, odd songs": 92.3,
+        "maj7, third flipped, odd songs": 1.4,
+        "maj7, seventh, odd songs": 78.5,
+        "maj7, third, even songs": 90.7,
+        "maj7, third flipped, even songs": 2.5,
+        "maj7, seventh, even songs": 85.7,
+        "maj, third, odd songs": 87.2,
+        "maj, third flipped, odd songs": 5.0,
+        "maj, third, even songs": 93.2,
+        "maj, third flipped, even songs": 0.8,
+        "min, third, odd songs": 97.3,
+        "min, third flipped, odd songs": 1.1,
+        "min, third, even songs": 96.5,
+        "min, third flipped, even songs": 2.8,
+        "maj, claimed as 7, odd songs": 13.2,
+        "maj, claimed as 7, even songs": 8.0,
+        "maj, claimed as maj7, odd songs": 6.8,
+        "maj, claimed as maj7, even songs": 7.5,
+        "min, claimed as min7, odd songs": 30.7,
+        "min, claimed as min7, even songs": 36.8,
+        "7, claimed as maj7, odd songs": 1.1,
+        "7, claimed as maj7, even songs": 2.9,
+        "maj7, claimed as 7, odd songs": 2.4,
+        "maj7, claimed as 7, even songs": 4.1
+      }
+    },
+    "C": {
+      "maximum_cents": 33,
+      "maximum_cents_between_thirds": 25,
+      "minimum_key_strengths": 10,
+      "notes_fit_seconds": 0.1
+    },
+    "D": {
+      "range": [
+        -0.161,
+        0.002
+      ],
+      "target": -0.08,
+      "notes_reference": -0.049,
+      "agreement": 0.1
+    },
+    "E": {
+      "seed": 20261228,
+      "K1_recordings": 20,
+      "K1_minimum_followed": 18
+    },
+    "F": {
+      "pass": 0.7,
+      "fail": 0.5,
+      "minimum_judged": 0.5,
+      "minimum_pieces": 15,
+      "maximum_false": 0.5
+    },
+    "G": {
+      "order": [
+        "INVALID",
+        "INCONCLUSIVE",
+        "REJECT",
+        "ADMIT-WITH-MASK",
+        "ADMIT"
+      ]
+    }
+  },
+  "implementer_readings": [
+    "Status: none of these is a change of the protocol. Each is the narrowest reading of a rule that leaves something open, written down before any candidate audio, MIDI or note was opened.",
+    "Inserted silence in BPSD: the note says that the table gives no end time and the length is read from the audio. The table has no end but does list silence_duration, and the authors' script inserts exactly that many zero samples. The place is the insert point plus everything inserted before it, that is after the copied passage. X covers the run of exact zeros in the audio and the listed length, whichever reaches further; both are reported.",
+    "JazzSAMBA labels: any 9th, 11th, 13th, added 9th or altered note gives X, also sus4 with a seventh and power chords. Half-diminished is only the exact form 'dim, min, alt_b5'. Three chords that stand out of time order are sorted; chords without length are dropped.",
+    "Silent piano: X when no piano note sounds at any moment of the chord, notes held by the pedal included, at the chord's final place. 'N' stays N.",
+    "Pedal: controller 64 from value 64 on. A held note ends when the pedal goes up or the same key is struck again.",
+    "'Different notes' means different pitch classes, as in the measured rule. Time is counted on the 0.046 s frames of F's chroma.",
+    "Part B, timing by notes: both the whole band and the one chord-playing track of all 100 songs must pass. Third and seventh: the limits must hold in the odd and in the even songs, each half on its own.",
+    "Part B, `7` by sound: v3's receipt says valid, and on SWD v3's two limits hold as well: separation at least 0.60, and with shuffled labels an interval that contains 0.50.",
+    "Part B, wrong labels: the highest of the five draws counts. As measured, the wrong label comes from another recording with the same chord type.",
+    "Timing by notes is no condition for a verdict: it is needed only for a group move, and without it no group moves.",
+    "MIDI against the mixture: notes and F's chroma of the mixture are compared; the best offset must lie within 0.10 s of zero. On RWC-Pop, with one chord-playing track, 98 of 100 songs pass and 99 show their own pitch. This number is reported in part B and decides nothing there.",
+    "Tuning: one estimate for the whole recording and one per third of its length; two thirds are compared around the circle of 100 cents. Tuning belongs to part C, so a detuned recording never reaches timing or pitch.",
+    "Audio covers the labels: the last label may end at most 0.1 s (v3's limit) after the audio.",
+    "Group median: over the recordings that part C lets through. The group counts of the note are before the two left-out songs; 25 and 49 remain. When a group moves, its labels move so that its median becomes -0.080 s.",
+    "P1 counts segments, as v1.2.1 does. P1 and P2 use every recording that parts C and D let through. Between 50 and 70% P1 is undecided for JazzSAMBA; BPSD has no such zone.",
+    "P1 by sound for JazzSAMBA is reported on F's chroma, where JAAH's 52.1% was measured.",
+    "P2 and K1 use the timing meter's score at the group's remaining median offset, for all 12 pitches. K1 resamples the audio by -5 to +6 semitones, makes F's chroma again, and the best pitch must move by the same step.",
+    "K1 needs 18 recordings that follow, also when fewer than 20 are left. K1 and K2 use seed 20261228.",
+    "Part F uses the recordings that C, D and E let through, with their final labels: only those would be trained on.",
+    "Part F, BPSD: recordings of one work share the weight of one work, by notes and by sound. 'Fewer than 15 songs or works' counts songs or works with at least one judged segment of the type.",
+    "Part F, control: `7` against `maj7` and flipped thirds are checked per type. A cell with fewer than 15 songs or works is reported only. One false label above 50% makes the whole notes check inconclusive.",
+    "Third and seventh must both be right for a seventh type to stay. `maj` and `min` are judged by the third. All other types have no rule and stay as labelled; `maj6`, `hdim7` and `dim7` are reported.",
+    "Hours: labelled time on F's frames, N included. A type that is not kept leaves the labelled hours too, main type or not.",
+    "BPSD: `7` is its only main type and also its minimum of 0.5 h, so ADMIT-WITH-MASK cannot occur there.",
+    "Outcome order: literal. An INCONCLUSIVE reason wins over a failed P1 or P2. INVALID leaves a STOP receipt, so the part can be repeated after a fix.",
+    "Titles: JazzSAMBA's songs are compared by title alone with all of Billboard's titles. A match outside the training part stops the audit.",
+    "Limit of 4 h: computing time of part B and of both datasets together, also when they run side by side. Waiting for the download does not count."
+  ]
+}

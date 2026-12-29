@@ -1,0 +1,45 @@
+{
+  "protocol": "aux-audit-v4",
+  "date": "2026-12-29",
+  "tests": {
+    "command": "PYTHONPATH=src;tests python -m unittest <modules>",
+    "runs": [
+      {
+        "modules": "test_aux_audit test_aux_audit_v11 test_aux_audit_v12 test_aux_audit_v121 test_aux_audit_v122 test_aux_audit_v2 test_aux_audit_v22 test_aux_audit_v23 test_aux_audit_v3 test_aux_audit_v3_run test_aux_audit_v4 test_aux_audit_v4_run test_f_aam test_f_aam_data test_f_rwc test_f_rwc_data test_f_aux test_repository_layout test_common test_notebook_setup",
+        "tests": 465,
+        "failures": 0,
+        "skipped": 1
+      }
+    ],
+    "not_run": "the full test suite"
+  },
+  "smoke": {
+    "what": "four SWD training recordings through the real NNLS tools: the features task and control K1 with two pitch moves each",
+    "largest_difference_to_the_cached_chroma_of_F": 0.0,
+    "pitch_moves_followed": "8 of 8"
+  },
+  "part_B": {
+    "receipt": "reports/aux-audit-v4/b-meters.json",
+    "sha256": "11416b1669fb32b5225b82ac862e2ac7f5942ff7a43032ea9d8a33eb92ab8df7"
+  },
+  "candidate_files_opened": false,
+  "zenodo_contacted": false,
+  "source_sha256_lf": {
+    "src/acr/experiments/auxaudit/v4_audit.py": "9245cd9efba3d1567756ba7f8ce09c7545ec894e912a7c1eb2119c73e72acfc7",
+    "src/acr/experiments/auxaudit/v4_common.py": "6f766326497db8b54aa86b16f5097a3e32ecf0ff90d5b811a9c93aac897b5555",
+    "src/acr/experiments/auxaudit/v4_data.py": "a2b16532c2896088a73c84e6f64339f02938a7f64ee62af2f7126230db49a65f",
+    "src/acr/experiments/auxaudit/v4_decide.py": "205dc2f114810f09f8139c9af3c5a564ea2e30477532c1d7ae421c5ad4949311",
+    "src/acr/experiments/auxaudit/v4_download.py": "c87f2fdb527f2dece05b2d1c27d31d4717ddb78efd77f16dc22e158a01179fd0",
+    "src/acr/experiments/auxaudit/v4_meters.py": "70bf4dd3883cdb5118c1416a70cc628eb16e12bb1cbf026fcd7d1e109f2db9f8",
+    "src/acr/data/auxaudit/remote.py": "ea9f03b30d7dbb6e306073b9fcf52952ebb2e66ede53c8f583acd5c74d2b274f",
+    "src/acr/data/auxaudit/jazzsamba.py": "37f06e39c431ad6f6450b589343c2aa162b3c4d8fefc389732e5ce4f274eb081",
+    "src/acr/data/auxaudit/bpsd.py": "cb65f8fe19850fc2891e5e9c15537a2baefb706eb78ee8f9892006800834f893",
+    "src/acr/data/auxaudit/played.py": "d50d3d864b212f059508098b92bf207e68a5eddc7d8cf6de6b7f780247ecd254",
+    "src/acr/experiments/auxaudit/run.py": "596a6fabfe7d3058576c9d5b8a1184dc7b94a7a0131099014e7c3a532a0b1ea9",
+    "src/acr/experiments/auxaudit/common.py": "6bbdef9a75f21cc112cc9fc679e18c50c5b9802c01c39d7d13d620e1c09931b8",
+    "configs/auxaudit/aux-audit-v4.json": "780298267fca2302cba5cf558f9d0ef91d2bf298bfb142ccf7c9ad29500ef492",
+    "configs/auxaudit/aux-audit-v4-members.csv": "746b7693762dcb793291ba9c1f9eb5397f89bae716a00ed30eb10861b3e67ae1",
+    "tests/test_aux_audit_v4.py": "2bd498bfff40b14f8b931c2ffbb22f9a83ea67ebe91c9d074e4798735e937b82",
+    "tests/test_aux_audit_v4_run.py": "096df8247896cb672ce6dccaa09462b3adbcac0ce5eeba569ac11a1e1b0fed09"
+  }
+}
