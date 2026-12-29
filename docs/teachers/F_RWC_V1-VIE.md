@@ -2,9 +2,9 @@
 
 [English](F_RWC_V1.md)
 
-**Trạng thái (28/12/2026): đã viết code, bước chuẩn bị dữ liệu đạt cả 7 phép kiểm tra, dữ liệu để train đã được ghim mã. Chưa train gì nên chưa có kết quả nào về teacher F.** Protocol LOCKED by PhatLavar ngày 28/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_RWC_V1.md#appendix-a-locked-protocol-v1).
+**Trạng thái (29/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: RWC HELPS (RWC có ích), nhưng chỉ trên 110 bài cũ. Nhánh R là ứng viên, phi thương mại, và chưa thay teacher.** Xem [kết quả](#train-29122026-rwc-helps-chỉ-là-ứng-viên). Protocol LOCKED by PhatLavar ngày 28/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_RWC_V1.md#appendix-a-locked-protocol-v1).
 
-**Việc tiếp theo: PhatLavar chạy t07 trên Kaggle** ([bước c](#13-các-bước-chạy)).
+**Bước tiếp theo: còn mở, PhatLavar quyết định.** Chưa có việc nào tiếp theo được duyệt.
 
 **Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. Cách train làm gốc vẫn là L8 (8.000 lượt trên bài hát). GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
 
@@ -12,8 +12,8 @@
 |---|---|
 | Config | [f-rwc-v1.json](../../configs/teachers/f-rwc-v1.json) |
 | Notebook | [t07_f_rwc.ipynb](../../notebooks/teachers/t07_f_rwc.ipynb), ghim ở tag `exp/f-rwc-v1` (tag là tên ghim một phiên bản code) |
-| Commit | `e7bdae6` (code, test, notebook), `ccb89e0` (chuẩn bị dữ liệu và ghim mã). Tag `exp/f-rwc-v1` trỏ vào `ccb89e0` |
-| Receipt | [data-stage.json](../../reports/teachers/f-rwc-v1/data-stage.json) |
+| Commit | `e7bdae6` (code, test, notebook), `ccb89e0` (chuẩn bị dữ liệu và ghim mã). Tag `exp/f-rwc-v1` trỏ vào `ccb89e0`. Kết luận: `94a7fa6` |
+| Receipt | chuẩn bị dữ liệu: [data-stage.json](../../reports/teachers/f-rwc-v1/data-stage.json); train: [verdict.json](../../reports/teachers/f-rwc-v1/verdict.json), [parity.json](../../reports/teachers/f-rwc-v1/returned/parity.json), [input-check.json](../../reports/teachers/f-rwc-v1/returned/input-check.json) |
 
 **Các từ dùng trong trang này.**
 
@@ -218,13 +218,15 @@ Có bốn ghi chú được in ra khi đúng, và không bao giờ làm đổi k
 - **Nếu không:** thôi dùng RWC cho F (FRWC-D6). Không thử tỷ lệ khác, cách bỏ nhãn khác, danh sách bài khác, không thêm seed và không dùng checkpoint được chọn để cứu kết quả. L8 trên bài hát vẫn là cách train gốc.
 - **Khi đó, ứng viên tiếp theo** của coordinator là JazzSAMBA. Việc tải và việc audit đều phải được duyệt riêng.
 
+**Kết quả (29/12/2026):** RWC có ích, nên áp dụng dòng đầu tiên: R ở seed 20310110 là ứng viên, và F + HMM hiện tại vẫn được dùng ([kết quả](#train-29122026-rwc-helps-chỉ-là-ứng-viên)).
+
 ## 12. Chi phí
 
 | Mục | Chi phí |
 |---|---|
 | Tải dữ liệu | không có |
 | Chuẩn bị dữ liệu | **đã xong**: 16 giây |
-| GPU trên Kaggle | 18 lần chạy; cùng cách làm này ở F-AAM-v1 mất 24.646 giây, tức 6,8 giờ |
+| GPU trên Kaggle | **đã xong**: 18 lần chạy, 23.566 giây, tức 6,5 giờ. Cùng cách làm này ở F-AAM-v1 mất 24.646 giây, tức 6,8 giờ |
 | Giới hạn GPU (cố định) | 45 phút mỗi lần chạy, tổng 9 giờ, tính cả lần chạy bị dừng |
 | Một phiên Kaggle | khoảng 7 đến 8 giờ, tính cả phần chuẩn bị. Sau 9,5 giờ thì không bắt đầu seed mới |
 
@@ -234,18 +236,18 @@ Có bốn ghi chú được in ra khi đúng, và không bao giờ làm đổi k
 |---|---|---|---|
 | a | coordinator (phiên chính) | chuẩn bị dữ liệu | xong ngày 28/12/2026, đạt 7 trên 7 |
 | b | coordinator | ghim mã, commit, đặt tag `exp/f-rwc-v1`, đưa lên GitHub | xong ngày 28/12/2026: `ccb89e0`, tag đã có trên GitHub |
-| c | PhatLavar | chạy t07 trên Kaggle | **việc tiếp theo** |
-| d | PhatLavar | gửi lại file kết quả | chờ bước c |
+| c | PhatLavar | chạy t07 trên Kaggle | đã xong; không chạy lại |
+| d | PhatLavar | gửi lại file kết quả | đã xong; đã chấm và kiểm chứng ngày 29/12/2026 ([kết quả](#train-29122026-rwc-helps-chỉ-là-ứng-viên)) |
 
 PhatLavar không phải nghe hay kiểm tra gì bằng tay.
 
-**Bước c, trên Kaggle.** Mất khoảng 7 đến 8 giờ. Notebook tự lấy code từ GitHub ở tag `exp/f-rwc-v1`; nếu chưa có tag này, nó dừng ngay ở ô đầu tiên.
+**Bước c, trên Kaggle (đã xong; giữ lại để tra cứu).** Mất khoảng 7 đến 8 giờ. Notebook tự lấy code từ GitHub ở tag `exp/f-rwc-v1`; nếu chưa có tag này, nó dừng ngay ở ô đầu tiên.
 
 1. Tải `runs/exports/f-rwc-v1-inputs.zip` (34.300.950 byte) lên Kaggle thành một dataset mới, để chế độ **PRIVATE**.
 2. Nhập [t07_f_rwc.ipynb](../../notebooks/teachers/t07_f_rwc.ipynb) thành notebook **PRIVATE**. Bật Internet, chọn một GPU T4 và gắn dataset vừa tạo.
 3. Chạy hết các ô từ trên xuống dưới, một lượt. Notebook chỉ in tiến độ, không in điểm.
 
-**Bước d:** tải `f-rwc-v1-results.zip` về và đặt vào `runs/imports/`.
+**Bước d (đã xong; giữ lại để tra cứu):** tải `f-rwc-v1-results.zip` về và đặt vào `runs/imports/`.
 
 **Nếu một phép kiểm tra trước khi train không đạt:** dừng lại và gửi thông báo lỗi. Một nguyên nhân đã biết là Kaggle đổi phiên bản phần mềm: dữ liệu bài hát phải trùng mã với F-AAM-v1, mà mã đó tính cả phiên bản thư viện.
 
@@ -256,7 +258,7 @@ PhatLavar không phải nghe hay kiểm tra gì bằng tay.
 3. Nếu có seed đang chạy dở, ghi lý do vào `RESTART_CAUSE`, ví dụ `{20310120: "Kaggle session ended"}`.
 4. Chạy lại tất cả các ô. Seed nào đã đủ ba lần chạy thì được giữ; seed dở dang chạy lại từ đầu.
 
-Sau khi nhận kết quả, máy của PhatLavar chấm điểm bằng CPU, khoảng 20 phút (ước tính). Lệnh chấm nằm ở [bản tiếng Anh](F_RWC_V1.md#13-run-steps).
+Kết quả được chấm bằng CPU trên máy của PhatLavar. Lệnh chấm nằm ở [bản tiếng Anh](F_RWC_V1.md#13-run-steps).
 
 ## 14. Các quyết định đã khóa
 
@@ -298,14 +300,18 @@ Phần ghi công của RWC-Pop (CC BY-NC 4.0) và AAM (CC BY 4.0) nằm ở [b�
 
 ### CHƯA kiểm chứng
 
-- Mọi lần chạy trên GPU hoặc Kaggle, và t07 từ đầu đến cuối.
-- RWC có giúp F hay không.
-- Phần mềm chấm điểm trên các lần chạy thật của nhánh R.
+- RWC có giúp F trên những bài ngoài 110 bài này hay không.
 - Các số có dấu *. Phần mềm chấm điểm đã ra lại đúng các mức chênh và mức dao động ở cùng số lượng trên các lần chạy của F-AAM-v1 ([mục 18](#kiểm-tra-code)); các số khác chưa được tính lại.
-- Mức dao động của E5 chưa từng được đo, nên E5 có thể trượt do may rủi nhiều hơn các điều kiện khác.
 - Mọi khả năng báo động nhầm và khả năng đạt đều tính từ các thí nghiệm không có RWC.
 - Nhãn và MIDI của RWC có được làm độc lập với nhau không.
-- Chưa có verifier độc lập nào chạy lại bước chuẩn bị dữ liệu.
+
+Những điểm verifier còn để ngỏ sau khi chạy:
+
+- Chưa train lại trên GPU để so.
+- Trọng số lúc bắt đầu: mã kiểm tra tính trên máy của PhatLavar khác với mã trên Kaggle, giống như ở F-AAM-v1. Chưa chứng minh được nguyên nhân.
+- File `NON-COMMERCIAL.txt` ở thư mục ngoài cùng của ZIP kết quả không nằm trong danh sách file đã ghi mã. Nội dung của nó khớp với config.
+- Chưa kiểm tra dataset và notebook trên Kaggle có thật sự để riêng tư hay không.
+- Đặc trưng của RWC mới được tính lại từ audio cho 4 bài, ở AUX-AUDIT-v3.
 
 ## 18. Kết quả
 
@@ -331,6 +337,120 @@ Receipt: [data-stage.json](../../reports/teachers/f-rwc-v1/data-stage.json), ch�
 - **F-AAM-v1 không bị ảnh hưởng:** thứ tự các đoạn học của nó không đổi.
 - **Chấm thử trên các lần chạy cũ của F-AAM-v1, ở cùng số lượng:** C1 hơn C0 1,29; A kém C1 0,25; A hơn C0 0,80, đúng như mục 11 của bản khóa. **Đây là kiểm tra phần mềm, không phải kết quả về RWC.**
 
-### Train
+### Train (29/12/2026): RWC HELPS, chỉ là ứng viên
 
-**Đang chờ. Chưa chạy.**
+**Kết luận: RWC HELPS (RWC có ích). E1 đến E5 và cả mười giới hạn đều đạt. Nhánh R chỉ là ứng viên: F + HMM hiện tại vẫn là teacher của dự án.** Result-verifier dùng phần mềm chấm điểm riêng, không mở `verdict.json`, và ra cùng kết luận.
+
+**Đây vẫn là 110 bài cũ, được dùng lần thứ sáu trong loạt thí nghiệm này. Kết quả chỉ có nghĩa là có triển vọng trên các bài này, không nói gì về bài mới.**
+
+Cả 18 lần chạy đều xong trên Kaggle: tổng 23.566 giây, tức 6,5 giờ GPU theo bản ghi của các lần chạy, giới hạn là 9 giờ. Giờ ghi trong file ZIP trải dài khoảng 6,9 giờ. Mỗi lần chạy C0 mất 953 đến 999 giây, C1 mất 1.456 đến 1.516 giây, R mất 1.450 đến 1.499 giây. Kaggle tính ra đúng đặc trưng của mười đoạn AAM như trên máy (chênh lệch lớn nhất là 0). Bước kiểm tra dữ liệu đầu vào đạt, và dữ liệu bài hát trùng mã với F-AAM-v1 ([kết quả kiểm tra](../../reports/teachers/f-rwc-v1/returned/)). File kết quả: `runs/imports/f-rwc-v1-results.zip`, 598.450.688 byte, sha256 `bb12a41816d67cd8707e777d07a4ee651f630856a79e1305f482a751c8cb3514`. Receipt: [verdict.json](../../reports/teachers/f-rwc-v1/verdict.json), commit `94a7fa6`.
+
+#### Từng điều kiện
+
+Trung bình 6 seed, tính bằng điểm phần trăm:
+
+| Điều kiện | Kết quả | |
+|---|---|---|
+| **E1**, điểm hợp âm bốn nốt ở cùng số lượng, R hơn C1 ít nhất 2,0 | **+4,31** | đạt, ở cả 6 seed |
+| E2, khoảng tin cậy 95% của E1 nằm hẳn trên 0 | [1,75; 7,17] | đạt |
+| E3, cũng thước đo đó, R hơn C0 ít nhất 2,0 | +4,83 | đạt |
+| E4, điểm chung, R không kém C1 và không kém C0 | +1,90 và +1,80 | đạt |
+| E5, như E1 ở checkpoint được chọn, R không kém C1 | +3,38 | đạt |
+
+**Bốn ghi chú ở [mục 9](#9-các-kết-luận-có-thể-có-xét-theo-thứ-tự):**
+
+- "Điểm chung cũng tăng": có. R hơn cả hai nhánh kia ít nhất 1,0 điểm chung.
+- "Nhờ học thêm, không phải nhờ RWC": không. Ở cùng số lượng, C1 chỉ hơn C0 0,62 điểm, nên riêng việc học lại bài cũ không giải thích được mức tăng này.
+- "Chỉ nhờ vài bài": không. Bỏ năm bài có nhiều hợp âm bốn nốt nhất thì E1 là +5,57.
+- "Nói nhiều hơn chứ không đúng hơn": không, vì E1 đạt.
+
+#### Điểm số
+
+Tính bằng phần trăm, trung bình 6 seed, ở checkpoint cuối (trừ khi ghi khác), giữ nguyên câu trả lời của F. Đo trên Billboard dev, trừ hai dòng cuối:
+
+| Thước đo | C0 (chỉ bài hát) | C1 (thêm bài hát) | R (thêm RWC-Pop) |
+|---|---|---|---|
+| **Đúng trọn hợp âm, Billboard dev (điểm chung)** | 53,42 | 53,32 | 55,22 |
+| Điểm chung, checkpoint được chọn | 53,72 | 53,56 | 55,07 |
+| **Điểm hợp âm bốn nốt, chưa chỉnh số lượng** | 16,72 | 19,35 | 26,33 |
+| Phần thời gian F nói "bốn nốt" | 9,92 | 11,35 | 13,39 |
+| Nhận ra `min7` | 11,00 | 15,29 | 30,02 |
+| Nhận ra `7` | 24,68 | 26,30 | 26,99 |
+| Nhận ra `maj7` (chỉ báo cáo: 0,12 giờ trong 27 bài) | 0,85 | 1,70 | 8,19 |
+| Nhận ra `maj` | 77,02 | 76,17 | 77,06 |
+| Nhận ra `min` | 55,76 | 54,92 | 54,89 |
+| Đúng hợp âm thứ | 63,26 | 64,71 | 67,72 |
+| Nhận ra chỗ không có hợp âm, N | 57,59 | 57,12 | 57,90 |
+| Có hợp âm mà F nói "không có" (càng thấp càng tốt) | 1,17 | 1,27 | 1,16 |
+| Điểm trên GuitarSet | 26,76 | 26,79 | 27,47 |
+| Điểm trên SWD | 56,40 | 56,24 | 57,07 |
+
+#### Chênh lệch ở từng seed
+
+Bốn cột đầu là điểm hợp âm bốn nốt ở cùng số lượng, hai cột cuối là điểm chung. Số âm nghĩa là kém hơn:
+
+| Seed | R hơn C1 (E1) | R hơn C0 (E3) | C1 hơn C0 | R hơn C1, được chọn (E5) | Điểm chung, R hơn C1 | Điểm chung, R hơn C0 |
+|---|---|---|---|---|---|---|
+| 20310110 | +4,14 | +5,93 | +1,89 | +3,45 | +2,01 | +2,18 |
+| 20310120 | +5,22 | +5,06 | −0,05 | +3,42 | +2,52 | +1,79 |
+| 20310130 | +3,96 | +4,64 | +0,78 | +3,76 | +1,96 | +1,97 |
+| 20310140 | +4,45 | +3,55 | −0,24 | +3,84 | +1,38 | +1,33 |
+| 20310150 | +4,52 | +4,81 | +0,03 | +3,83 | +1,98 | +1,60 |
+| 20310160 | +3,57 | +4,98 | +1,32 | +1,97 | +1,54 | +1,97 |
+| **Trung bình** | **+4,31** | **+4,83** | **+0,62** | **+3,38** | **+1,90** | **+1,80** |
+| Khoảng tin cậy 95% theo bài | [1,75; 7,17] | [2,16; 7,74] | [−0,19; 1,43] | [0,74; 6,17] | [1,24; 2,60] | [1,09; 2,56] |
+
+Khi cho mọi nhánh nói "bốn nốt" ở 10, 12, 15 và 20% thời gian, R hơn C1 lần lượt 3,08; 3,76; 4,81 và 5,78 điểm. Phần này chỉ để báo cáo.
+
+#### Các giới hạn an toàn: cả mười mục đều đạt
+
+So R với C0 ở checkpoint cuối, tính bằng điểm phần trăm:
+
+| Mục | Giới hạn | Trung bình | Seed tệ nhất | |
+|---|---|---|---|---|
+| điểm trên GuitarSet | −1,0 | +0,72 | +0,18 | đạt |
+| điểm trên SWD | −1,0 | +0,67 | −0,35 | đạt |
+| nhận ra `maj` | −3,0 | +0,04 | −0,69 | đạt |
+| nhận ra chỗ không có hợp âm, N | −3,0 | +0,32 | −3,31 | đạt |
+| nói nhầm là không có hợp âm (giới hạn trên) | +1,0 | −0,01 | +0,27 | đạt |
+| nhận ra `7` | −5,0 | +2,30 | −0,86 | đạt |
+| nhận ra `min7` | −2,0 | +19,02 | +17,55 | đạt |
+| điểm hợp âm bốn nốt, chưa chỉnh số lượng | −2,5 | +9,62 | +7,45 | đạt |
+| nhận ra `min` | −5,0 | −0,87 | −2,58 | đạt |
+| đúng hợp âm thứ | −3,0 | +4,46 | +3,60 | đạt |
+
+#### Phần tăng nằm ở đâu
+
+- **Chủ yếu ở `min7`** (hợp âm thứ có thêm nốt bảy). Khả năng nhận ra loại này là 11,00 ở C0, 15,29 ở C1 và 30,02 ở R. So với C0, seed nào cũng tăng, từ 17,6 đến 20,5 điểm.
+- **`7` gần như không đổi:** R chỉ hơn C1 0,69 điểm, tùy seed từ −0,25 đến +1,64. So với C0 thì R hơn 2,30, nhưng phần lớn mức đó C1 cũng đã có.
+- **`maj7` có quá ít dữ liệu** để kết luận (0,12 giờ trong 27 bài).
+- **Khả năng nhận ra chỗ không có hợp âm (N) dao động mạnh theo seed:** từ −3,31 đến +4,03 so với C0. Giới hạn tính trên mức trung bình, là +0,32.
+- Khi bài hát có `min7`, F ghi thành `min` thường ở 54,9% thời gian (C0), 52,8% (C1) và 43,0% (R). Ngược lại, `min` bị ghi thành `min7` ở 4,9%, 6,8% và 8,6%. Đây là trung bình 6 seed của các số trong receipt.
+
+Thí nghiệm không kiểm tra phần nào của RWC đã giúp F ([mục 17](#17-kết-quả-sẽ-không-cho-biết)).
+
+#### Ứng viên
+
+| Mục | Giá trị |
+|---|---|
+| Model | nhánh R, seed 20310110, lượt 8.000 (`last.pt`), đã chọn từ trước khi chạy |
+| Mã trạng thái | `e6b822aa08aaa738379e63b3368f4d931108930a2d04c0ca13ebddecdf6ccf32` |
+| Nằm ở đâu | trong file ZIP kết quả, `full/20310110/R/` |
+| Quyền sử dụng | **PHI THƯƠNG MẠI**, mọi student của nó cũng vậy. Để riêng với F hiện tại |
+
+**Ứng viên này chưa thay teacher.** Các điều kiện để thay là các điều kiện ở mục 6 của bản khóa ([mục 11](#11-sau-đó-làm-gì-chốt-từ-bây-giờ)), và chưa được lên lịch.
+
+#### Verifier đã kiểm tra gì
+
+Không có file `result-verification.json`; ghi chép của verifier nằm trong handoff.
+
+- Tính nguyên vẹn của file, việc ghép cặp, thứ tự các đoạn đã học và đặc trưng trên Kaggle: đạt ở cả 18 lần chạy.
+- **Làm lại bước chuẩn bị dữ liệu:** 93 bài, 2.297 đoạn, 233.605 thời điểm có nhãn, không nhãn nào khác, không có audio của RWC.
+- Chạy lại 18 checkpoint cuối và 18 checkpoint được chọn: không thời điểm nào khác.
+- E1 đến E5, các giới hạn và các ghi chú, bằng phần mềm chấm điểm riêng.
+
+Những gì verifier không kiểm tra được thì xem ở [mục 17](#chưa-kiểm-chứng).
+
+#### Bước tiếp theo
+
+**Còn mở: PhatLavar quyết định.** Chưa có việc nào tiếp theo được duyệt. Không chạy lại t07.

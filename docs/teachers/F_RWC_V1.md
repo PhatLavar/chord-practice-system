@@ -2,9 +2,9 @@
 
 [Tiếng Việt](F_RWC_V1-VIE.md)
 
-**Status (28 December 2026): the code is written, the data stage passed all 7 checks and the training input is pinned. No training has run, so there is no result about teacher F.** Protocol LOCKED by PhatLavar on 2026-12-28, copied in full in the [appendix](#appendix-a-locked-protocol-v1).
+**Status (29 December 2026): run on Kaggle and independently verified. Verdict: RWC HELPS, on the same 110 exposed songs only. Arm R is a candidate, non-commercial; it does not replace the teacher.** See [results](#training-29-december-2026-rwc-helps-candidate-only). Protocol LOCKED by PhatLavar on 2026-12-28, copied in full in the [appendix](#appendix-a-locked-protocol-v1).
 
-**Next: PhatLavar runs t07 on Kaggle** ([step c](#13-run-steps)).
+**Next step: open, PhatLavar decides.** Nothing further is approved.
 
 **What stays the same:** the teacher in use is the frozen F + HMM. The base recipe is L8 (8,000 updates on songs). GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
 
@@ -13,8 +13,8 @@
 | Config | [f-rwc-v1.json](../../configs/teachers/f-rwc-v1.json) |
 | Notebook | [t07_f_rwc.ipynb](../../notebooks/teachers/t07_f_rwc.ipynb), pinned to tag `exp/f-rwc-v1` |
 | Code | [f_rwc package](../../src/acr/experiments/f_rwc/__init__.py): data stage [run.py](../../src/acr/experiments/f_rwc/run.py), label check [relabel.py](../../src/acr/experiments/f_rwc/relabel.py), equal count [equal_count.py](../../src/acr/experiments/f_rwc/equal_count.py), scorer [score.py](../../src/acr/experiments/f_rwc/score.py). Training uses the [f_aux package](../../src/acr/experiments/f_aux/__init__.py) |
-| Commits | `e7bdae6` (code, tests, notebook), `ccb89e0` (data stage and pins). Tag `exp/f-rwc-v1` points to `ccb89e0` |
-| Receipt | [data-stage.json](../../reports/teachers/f-rwc-v1/data-stage.json) |
+| Commits | `e7bdae6` (code, tests, notebook), `ccb89e0` (data stage and pins). Tag `exp/f-rwc-v1` points to `ccb89e0`. Verdict: `94a7fa6` |
+| Receipts | data stage: [data-stage.json](../../reports/teachers/f-rwc-v1/data-stage.json); training: [verdict.json](../../reports/teachers/f-rwc-v1/verdict.json), [parity.json](../../reports/teachers/f-rwc-v1/returned/parity.json), [input-check.json](../../reports/teachers/f-rwc-v1/returned/input-check.json) |
 | Tests | [test_f_rwc.py](../../tests/test_f_rwc.py), [test_f_rwc_data.py](../../tests/test_f_rwc_data.py), [test_matrix_f_rwc.py](../../tests/test_matrix_f_rwc.py) |
 
 **Words used here.**
@@ -219,13 +219,15 @@ Four notes are printed when true and never change the verdict:
 - **If it does not:** RWC is closed for F (FRWC-D6). There is no other ratio, mask, song list, extra seed, limit or count, and no rescue by the selected checkpoint. L8 on songs stays the base recipe.
 - **After a failure,** the coordinator's next candidate is JazzSAMBA. Its download and an audit each need their own approval.
 
+**Outcome (29 December 2026):** RWC helps, so the first line applies: R at seed 20310110 is the candidate, and the frozen F + HMM stays ([results](#training-29-december-2026-rwc-helps-candidate-only)).
+
 ## 12. Cost
 
 | Item | Cost |
 |---|---|
 | Download | none |
 | Data stage | **done**: 16 s |
-| GPU | 18 runs; the same design took 24,646 s = 6.8 h in F-AAM-v1 |
+| GPU | **done**: 18 runs, 23,566 s = 6.5 h (run records). The same design took 24,646 s = 6.8 h in F-AAM-v1 |
 | GPU limits (fixed) | 45 minutes per run, 9 h in total, stopped runs included |
 | Kaggle session | about 7 to 8 h, preparation included. No new seed starts after 9.5 h of session time |
 
@@ -235,18 +237,18 @@ Four notes are printed when true and never change the verdict:
 |---|---|---|---|
 | a | coordinator (main session) | run the data stage | done on 28 December 2026: 7 of 7 checks pass |
 | b | coordinator | fill the pins, commit, set tag `exp/f-rwc-v1`, push | done on 28 December 2026: `ccb89e0`, tag on GitHub |
-| c | PhatLavar | run t07 on Kaggle | **next** |
-| d | PhatLavar | return the results ZIP | waits for c |
+| c | PhatLavar | run t07 on Kaggle | done; do not run it again |
+| d | PhatLavar | return the results ZIP | done; scored and verified on 29 December 2026 ([results](#training-29-december-2026-rwc-helps-candidate-only)) |
 
 PhatLavar never has to listen or check by hand.
 
-**Step c.** About 7 to 8 hours. The notebook takes its code from GitHub at tag `exp/f-rwc-v1` and stops in its first cell if that tag is not there.
+**Step c (done; kept as a record).** About 7 to 8 hours. The notebook takes its code from GitHub at tag `exp/f-rwc-v1` and stops in its first cell if that tag is not there.
 
 1. Upload `runs/exports/f-rwc-v1-inputs.zip` (34,300,950 bytes) as a new **PRIVATE** Kaggle dataset.
 2. Import [t07_f_rwc.ipynb](../../notebooks/teachers/t07_f_rwc.ipynb) as a **PRIVATE** notebook. Turn Internet on, select one T4 GPU and attach that dataset.
 3. Run every cell from top to bottom, in one go. The notebook prints progress, never a score.
 
-**Step d.** Download `f-rwc-v1-results.zip` and put it in `runs/imports/`.
+**Step d (done; kept as a record).** Download `f-rwc-v1-results.zip` and put it in `runs/imports/`.
 
 **If a check before training fails:** stop and report the message. One known cause is a new Kaggle image: the song cache must have the same hashes as in F-AAM-v1, and those hashes also cover library versions.
 
@@ -257,7 +259,7 @@ PhatLavar never has to listen or check by hand.
 3. If a seed is unfinished, write its cause in `RESTART_CAUSE`, for example `{20310120: "Kaggle session ended"}`.
 4. Run all cells again. Seeds with all three runs finished are kept; an unfinished seed starts again whole.
 
-After the return, the results are scored on the CPU, in about 20 minutes (estimate):
+The results were scored on the CPU:
 
 ```powershell
 .venv/Scripts/python.exe -m acr.experiments.f_rwc.score --root <returned>/full --output reports/teachers/f-rwc-v1/verdict.json
@@ -307,14 +309,18 @@ RWC audio is not uploaded. The input ZIP, the Kaggle dataset and the notebook st
 
 ### NOT verified
 
-- Any GPU or Kaggle run, and t07 from start to end.
-- Any benefit of RWC for F.
-- The scorer on real runs of arm R.
+- Any benefit of RWC on songs outside these 110.
 - The numbers marked *. The implementer's scorer reproduces the equal-count means and spreads on F-AAM-v1's returned runs ([section 18](#checks-of-the-code)); the others were not repeated.
-- E5's spread at equal count was never measured. E5 may fail by luck more often than the other checks.
 - All luck rates and chances come from studies without RWC.
 - Whether RWC's labels and MIDI were made independently.
-- The data stage has not been repeated by an independent verifier.
+
+After the run, the verifier's open points:
+
+- The GPU training was not repeated.
+- The starting weights: their hashes differ between PhatLavar's computer and Kaggle, as they did for F-AAM-v1. The cause is not proven.
+- `NON-COMMERCIAL.txt` in the root of the results ZIP is not in the export manifest. Its text matches the config.
+- Whether the Kaggle dataset and notebook are private was not checked.
+- RWC's chroma was re-made from audio for 4 songs only, in AUX-AUDIT-v3.
 
 ## 18. Results
 
@@ -340,9 +346,123 @@ Receipt: [data-stage.json](../../reports/teachers/f-rwc-v1/data-stage.json), run
 - **F-AAM-v1 is not affected:** its draws are unchanged.
 - **Equal count on F-AAM-v1's returned runs:** the implementer's scorer gives C1 − C0 +1.29, A − C1 −0.25 and A − C0 +0.80, with spreads 0.86, 0.97 and 0.89, as in the locked note's section 11. Two frames differ in the replay. The song intervals differ from the note by up to 0.03, because the random draws are different. **This is a software check, not a result about RWC.**
 
-### Training
+### Training (29 December 2026): RWC HELPS, candidate only
 
-**Pending. Not run yet.**
+**Verdict: RWC HELPS. E1 to E5 and all ten limits hold. Arm R is a candidate only: the frozen F + HMM stays the project teacher.** The result-verifier reached the same verdict with its own scorer, without opening `verdict.json`.
+
+**These are the same 110 exposed songs, used for the sixth time in this series. The result is promising on these songs only; it says nothing about new songs.**
+
+All 18 runs finished on Kaggle, each complete: 23,566 s = 6.5 GPU-hours by the run records, against a limit of 9. The file times in the ZIP span about 6.9 h. A C0 run took 953 to 999 s, a C1 run 1,456 to 1,516 s and an R run 1,450 to 1,499 s. Parity on the ten AAM excerpts passed with a largest difference of 0. The input check passed, and the song cache has F-AAM-v1's hashes ([returned checks](../../reports/teachers/f-rwc-v1/returned/)). Results ZIP: `runs/imports/f-rwc-v1-results.zip`, 598,450,688 bytes, sha256 `bb12a41816d67cd8707e777d07a4ee651f630856a79e1305f482a751c8cb3514`. Receipt: [verdict.json](../../reports/teachers/f-rwc-v1/verdict.json), commit `94a7fa6`.
+
+#### Checks
+
+Mean of 6 seeds, in points:
+
+| Check | Value | Result |
+|---|---|---|
+| **E1**, sevenths at equal count, R − C1 at least +2.0 | **+4.31** | pass, in 6 of 6 seeds |
+| E2, 95% song interval of E1 above 0 | [1.75, 7.17] | pass |
+| E3, sevenths at equal count, R − C0 at least +2.0 | +4.83 | pass |
+| E4, overall Tetrads, R − C1 and R − C0 at least 0 | +1.90 and +1.80 | pass |
+| E5, as E1 at the selected checkpoint, at least 0 | +3.38 | pass |
+
+**The four notes of [section 9](#9-verdicts-in-this-order):**
+
+- "Overall gain too" applies: R is at least 1.0 point better overall than both other arms.
+- "Extra training, not RWC" does not: C1 − C0 is +0.62 at equal count. Extra replay alone does not explain the gain.
+- "Few songs" does not: without the five songs that hold most seventh time, E1 is +5.57.
+- "More sevenths, not better ones" does not, because E1 holds.
+
+#### Scores
+
+Percent, mean of 6 seeds, last checkpoint unless stated, F's own answers without any constant. Billboard dev unless stated:
+
+| Measure | C0 (songs only) | C1 (more songs) | R (RWC-Pop) |
+|---|---|---|---|
+| **Billboard dev Tetrads (overall)** | 53.42 | 53.32 | 55.22 |
+| Billboard dev Tetrads, selected checkpoint | 53.72 | 53.56 | 55.07 |
+| **Sevenths score, raw** | 16.72 | 19.35 | 26.33 |
+| Seventh time said | 9.92 | 11.35 | 13.39 |
+| `min7` recall | 11.00 | 15.29 | 30.02 |
+| `7` recall | 24.68 | 26.30 | 26.99 |
+| `maj7` recall (report only: 0.12 h in 27 songs) | 0.85 | 1.70 | 8.19 |
+| `maj` recall | 77.02 | 76.17 | 77.06 |
+| `min` recall | 55.76 | 54.92 | 54.89 |
+| Minor chord right | 63.26 | 64.71 | 67.72 |
+| N recall | 57.59 | 57.12 | 57.90 |
+| False N (lower is better) | 1.17 | 1.27 | 1.16 |
+| GuitarSet Tetrads | 26.76 | 26.79 | 27.47 |
+| SWD Tetrads | 56.40 | 56.24 | 57.07 |
+
+#### Contrasts per seed
+
+The first four columns are the sevenths score at equal count; the last two are overall Tetrads:
+
+| Seed | R − C1 (E1) | R − C0 (E3) | C1 − C0 | R − C1, selected (E5) | Overall, R − C1 | Overall, R − C0 |
+|---|---|---|---|---|---|---|
+| 20310110 | +4.14 | +5.93 | +1.89 | +3.45 | +2.01 | +2.18 |
+| 20310120 | +5.22 | +5.06 | −0.05 | +3.42 | +2.52 | +1.79 |
+| 20310130 | +3.96 | +4.64 | +0.78 | +3.76 | +1.96 | +1.97 |
+| 20310140 | +4.45 | +3.55 | −0.24 | +3.84 | +1.38 | +1.33 |
+| 20310150 | +4.52 | +4.81 | +0.03 | +3.83 | +1.98 | +1.60 |
+| 20310160 | +3.57 | +4.98 | +1.32 | +1.97 | +1.54 | +1.97 |
+| **Mean** | **+4.31** | **+4.83** | **+0.62** | **+3.38** | **+1.90** | **+1.80** |
+| 95% song interval | [1.75, 7.17] | [2.16, 7.74] | [−0.19, 1.43] | [0.74, 6.17] | [1.24, 2.60] | [1.09, 2.56] |
+
+With all arms moved to 10, 12, 15 and 20% of seventh time, R − C1 is +3.08, +3.76, +4.81 and +5.78. This is reported only.
+
+#### Limits: all ten hold
+
+R against C0, last checkpoint, in points:
+
+| Metric | Limit | R − C0, mean | Worst seed | Result |
+|---|---|---|---|---|
+| GuitarSet Tetrads | −1.0 | +0.72 | +0.18 | holds |
+| SWD Tetrads | −1.0 | +0.67 | −0.35 | holds |
+| `maj` recall | −3.0 | +0.04 | −0.69 | holds |
+| N recall | −3.0 | +0.32 | −3.31 | holds |
+| False N (upper limit) | +1.0 | −0.01 | +0.27 | holds |
+| `7` recall | −5.0 | +2.30 | −0.86 | holds |
+| `min7` recall | −2.0 | +19.02 | +17.55 | holds |
+| Sevenths score, raw | −2.5 | +9.62 | +7.45 | holds |
+| `min` recall | −5.0 | −0.87 | −2.58 | holds |
+| Minor chord right | −3.0 | +4.46 | +3.60 | holds |
+
+#### Where the gain is
+
+- **Mostly `min7`.** Its recall is 11.00 in C0, 15.29 in C1 and 30.02 in R. Against C0 it rises in every seed, by 17.6 to 20.5 points.
+- **`7` barely moves:** +0.69 against C1, between −0.25 and +1.64 by seed. The gain of +2.30 against C0 is mostly there in C1 already.
+- **`maj7` has too little data** for a conclusion (0.12 h in 27 songs).
+- **N recall swings by seed:** −3.31 to +4.03 against C0. The limit is on the mean, +0.32.
+- True `min7` written as plain `min` on the same root: 54.9% (C0), 52.8% (C1), 43.0% (R). True `min` written as `min7`: 4.9%, 6.8%, 8.6%. Averages over the 6 seeds of the receipt's figures.
+
+The study does not test which part of RWC helped ([section 17](#17-what-the-result-cannot-show)).
+
+#### The candidate
+
+| Item | Value |
+|---|---|
+| Model | arm R, seed 20310110, update 8,000 (`last.pt`), fixed before the run |
+| State sha256 | `e6b822aa08aaa738379e63b3368f4d931108930a2d04c0ca13ebddecdf6ccf32` |
+| Where | in the results ZIP, `full/20310110/R/` |
+| Rights | **NON-COMMERCIAL**, and so is every student of it. Kept apart from the current F |
+
+**It does not replace the teacher.** The conditions are those of section 6 of the locked note ([section 11](#11-what-happens-next-fixed-now)). They are not scheduled.
+
+#### What the verifier checked
+
+There is no `result-verification.json`; the verifier's record is its handoff note.
+
+- Integrity, pairing, draws and parity: pass for 18 of 18 runs.
+- **The data stage, repeated:** 93 songs, 2,297 windows, 233,605 labelled frames, 0 label differences, no RWC audio.
+- A replay of the 18 last and 18 selected checkpoints: 0 frames differ.
+- E1 to E5, the limits and the notes, with its own scorer.
+
+What it could not check is in [section 17](#not-verified).
+
+#### Next step
+
+**Open: PhatLavar decides.** Nothing further is approved. Do not run t07 again.
 
 ## Appendix A: locked protocol v1
 
