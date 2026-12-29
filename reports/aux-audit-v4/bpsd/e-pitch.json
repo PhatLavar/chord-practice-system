@@ -1,0 +1,212 @@
+{
+  "protocol": "aux-audit-v4",
+  "part": "E",
+  "dataset": "bpsd",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "996283b5cf2b7ce12d7375d68467b54d5c13150019644166174a183161d0502d",
+    "dataset_sha256": "80796458597040adca41cc01d86c83a073bf72e19996bfae31dd91f748ce4d8d",
+    "rules_sha256": "b119e4d88809668aa7a7adbd7b6294e6150f892619e26b0e62549da3fb973d82",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+      "src/acr/data/auxaudit/played.py": "d50d3d864b212f059508098b92bf207e68a5eddc7d8cf6de6b7f780247ecd254",
+      "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+      "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+      "src/acr/experiments/auxaudit/v3_meters.py": "435b75806ca0955442ef954a1f6e90cfdb92b1bb807a1c35e12d71d81237c63a",
+      "src/acr/data/auxaudit/midi.py": "a0eb5ee3663886d9debfbf2cdbf58b6b5a0c5652f3fb317da117ae83d6752233",
+      "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+      "src/acr/data/auxaudit/jazzsamba.py": "37f06e39c431ad6f6450b589343c2aa162b3c4d8fefc389732e5ce4f274eb081",
+      "src/acr/data/auxaudit/bpsd.py": "cb65f8fe19850fc2891e5e9c15537a2baefb706eb78ee8f9892006800834f893",
+      "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+      "src/acr/experiments/auxaudit/v4_data.py": "a2b16532c2896088a73c84e6f64339f02938a7f64ee62af2f7126230db49a65f",
+      "src/acr/experiments/auxaudit/v4_audit.py": "9245cd9efba3d1567756ba7f8ce09c7545ec894e912a7c1eb2119c73e72acfc7",
+      "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+      "src/acr/experiments/f_aux/cache.py": "1802d365556516acda841e9cda35e61fd7e572b64c308519906a092b72ad0e0a"
+    }
+  },
+  "needs": {
+    "download": "9374798ff921c4924046807a135aeee47df11b170e969953cfb30450711ee27c",
+    "C": "6b06182494b97fd4ebfae0460f555f7a419f0e4ca7cf5f28bc35a052a20ac934",
+    "D": "38cf4b3752455e1af4b5f4b067176e8312a335c2de38934a7aaf2b7d56c0e456",
+    "B": "11416b1669fb32b5225b82ac862e2ac7f5942ff7a43032ea9d8a33eb92ab8df7"
+  },
+  "revision": "c92fb863e7753849745e0739145727920ad8d10b",
+  "uncommitted_source": [],
+  "seconds": 1390.1,
+  "recordings": 124,
+  "P1": {
+    "view": "chroma",
+    "segments": 41565,
+    "win_share": 0.8823529411764706,
+    "verdict": "pass"
+  },
+  "P2": {
+    "wrong": [],
+    "maximum": 6,
+    "holds": true
+  },
+  "controls": {
+    "K1": {
+      "followed": 20,
+      "needed": 18,
+      "valid": true,
+      "rows": [
+        {
+          "recording": "Beethoven_Op007-01_FG58",
+          "moved": 6,
+          "before": 0,
+          "after": 6,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op010No3-01_FJ62",
+          "moved": 5,
+          "before": 0,
+          "after": 5,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op022-01_FJ62",
+          "moved": 2,
+          "before": 0,
+          "after": 2,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op026-01_FG58",
+          "moved": 4,
+          "before": 0,
+          "after": 4,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op026-01_WK64",
+          "moved": -1,
+          "before": 0,
+          "after": 11,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op027No1-01_WK64",
+          "moved": 5,
+          "before": 0,
+          "after": 5,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op027No2-01_FG58",
+          "moved": 1,
+          "before": 0,
+          "after": 1,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op028-01_AS35",
+          "moved": 6,
+          "before": 0,
+          "after": 6,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op031No2-01_FG58",
+          "moved": -4,
+          "before": 0,
+          "after": 8,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op031No3-01_FG58",
+          "moved": -4,
+          "before": 0,
+          "after": 8,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op053-01_AS35",
+          "moved": -1,
+          "before": 0,
+          "after": 11,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op053-01_FJ62",
+          "moved": 2,
+          "before": 0,
+          "after": 2,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op078-01_FG58",
+          "moved": -3,
+          "before": 0,
+          "after": 9,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op081a-01_AS35",
+          "moved": 3,
+          "before": 0,
+          "after": 3,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op090-01_FJ62",
+          "moved": 6,
+          "before": 0,
+          "after": 6,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op106-01_WK64",
+          "moved": 2,
+          "before": 0,
+          "after": 2,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op109-01_AS35",
+          "moved": -1,
+          "before": 0,
+          "after": 11,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op109-01_FG58",
+          "moved": 3,
+          "before": 0,
+          "after": 3,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op110-01_FG58",
+          "moved": -1,
+          "before": 0,
+          "after": 11,
+          "followed": true
+        },
+        {
+          "recording": "Beethoven_Op110-01_WK64",
+          "moved": -1,
+          "before": 0,
+          "after": 11,
+          "followed": true
+        }
+      ]
+    },
+    "K2": {
+      "win_share": 0.009214483339348009,
+      "maximum": 0.8,
+      "valid": true,
+      "segments_without_a_wrong_label": 0
+    }
+  },
+  "reported_only": {
+    "on_f_chroma": 0.8823529411764706,
+    "labels_dealt_out_inside_a_recording": 0.18765788523998556,
+    "v3_sound_measurement": 0.8736329935125116
+  },
+  "table": {
+    "path": "reports/aux-audit-v4/bpsd/e-pitch.csv",
+    "sha256_lf": "6ab85d436ddfeca571d959468c2d747601a1434d04f9c2b085cf77e2ddbc882e"
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "protocol": "aux-audit-v4",
+  "part": "F",
+  "dataset": "bpsd",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "996283b5cf2b7ce12d7375d68467b54d5c13150019644166174a183161d0502d",
+    "dataset_sha256": "80796458597040adca41cc01d86c83a073bf72e19996bfae31dd91f748ce4d8d",
+    "rules_sha256": "71b1005090e8fc3fc0adb8a80f10c006186edcebda7cb941beeb203ba4a5b69a",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+      "src/acr/data/auxaudit/played.py": "d50d3d864b212f059508098b92bf207e68a5eddc7d8cf6de6b7f780247ecd254",
+      "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+      "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+      "src/acr/experiments/auxaudit/v3_meters.py": "435b75806ca0955442ef954a1f6e90cfdb92b1bb807a1c35e12d71d81237c63a",
+      "src/acr/data/auxaudit/midi.py": "a0eb5ee3663886d9debfbf2cdbf58b6b5a0c5652f3fb317da117ae83d6752233",
+      "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+      "src/acr/data/auxaudit/jazzsamba.py": "37f06e39c431ad6f6450b589343c2aa162b3c4d8fefc389732e5ce4f274eb081",
+      "src/acr/data/auxaudit/bpsd.py": "cb65f8fe19850fc2891e5e9c15537a2baefb706eb78ee8f9892006800834f893",
+      "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+      "src/acr/experiments/auxaudit/v4_data.py": "a2b16532c2896088a73c84e6f64339f02938a7f64ee62af2f7126230db49a65f",
+      "src/acr/experiments/auxaudit/v4_audit.py": "9245cd9efba3d1567756ba7f8ce09c7545ec894e912a7c1eb2119c73e72acfc7"
+    }
+  },
+  "needs": {
+    "download": "9374798ff921c4924046807a135aeee47df11b170e969953cfb30450711ee27c",
+    "C": "6b06182494b97fd4ebfae0460f555f7a419f0e4ca7cf5f28bc35a052a20ac934",
+    "D": "38cf4b3752455e1af4b5f4b067176e8312a335c2de38934a7aaf2b7d56c0e456",
+    "E": "b677e10c5721882720650092b54fa6b624d63568d7f37790bc5e7acd85a2a7ab",
+    "B": "11416b1669fb32b5225b82ac862e2ac7f5942ff7a43032ea9d8a33eb92ab8df7"
+  },
+  "revision": "c92fb863e7753849745e0739145727920ad8d10b",
+  "uncommitted_source": [],
+  "seconds": 16.7,
+  "recordings": 124,
+  "pieces": 32,
+  "types": {
+    "maj": {
+      "third": "pass",
+      "kept": true,
+      "failed": false
+    },
+    "7": {
+      "third": "pass",
+      "seventh_by_notes": "pass",
+      "seventh_by_sound": "pass",
+      "kept": true,
+      "failed": false
+    },
+    "maj7": {
+      "third": "inconclusive",
+      "seventh_by_notes": "inconclusive",
+      "kept": false,
+      "failed": false
+    },
+    "min": {
+      "third": "pass",
+      "kept": true,
+      "failed": false
+    },
+    "min7": {
+      "third": "pass",
+      "seventh_by_notes": "pass",
+      "kept": true,
+      "failed": false
+    }
+  },
+  "control": {
+    "maximum": 0.5,
+    "too_often_confirmed": [],
+    "valid": true
+  },
+  "sevenths_by_sound": {
+    "7": {
+      "songs": 32,
+      "separation": 0.9539232359655263,
+      "interval": [
+        0.9397049168287239,
+        0.9662682497443774
+      ]
+    }
+  },
+  "shares": {
+    "7 both": {
+      "share": 0.8191,
+      "hours": 0.983,
+      "pieces": 32
+    },
+    "7 claimed as maj7": {
+      "share": 0.0066,
+      "hours": 0.983,
+      "pieces": 32
+    },
+    "7 seventh": {
+      "share": 0.8665,
+      "hours": 0.983,
+      "pieces": 32
+    },
+    "7 third": {
+      "share": 0.9482,
+      "hours": 0.983,
+      "pieces": 32
+    },
+    "7 third flipped": {
+      "share": 0.0076,
+      "hours": 0.983,
+      "pieces": 32
+    },
+    "7 time": {
+      "share": 0.9949,
+      "hours": 0.988,
+      "pieces": 32
+    },
+    "aug time": {
+      "share": 0.5997,
+      "hours": 0.007,
+      "pieces": 8
+    },
+    "dim time": {
+      "share": 0.9933,
+      "hours": 0.083,
+      "pieces": 29
+    },
+    "dim7 extra note": {
+      "share": 0.8776,
+      "hours": 0.236,
+      "pieces": 32
+    },
+    "dim7 time": {
+      "share": 0.9984,
+      "hours": 0.237,
+      "pieces": 32
+    },
+    "hdim7 extra note": {
+      "share": 0.774,
+      "hours": 0.033,
+      "pieces": 24
+    },
+    "hdim7 time": {
+      "share": 0.9726,
+      "hours": 0.034,
+      "pieces": 24
+    },
+    "maj claimed as 7": {
+      "share": 0.0179,
+      "hours": 1.448,
+      "pieces": 32
+    },
+    "maj claimed as maj7": {
+      "share": 0.0989,
+      "hours": 1.448,
+      "pieces": 32
+    },
+    "maj third": {
+      "share": 0.9754,
+      "hours": 1.448,
+      "pieces": 32
+    },
+    "maj third flipped": {
+      "share": 0.0086,
+      "hours": 1.448,
+      "pieces": 32
+    },
+    "maj time": {
+      "share": 0.9374,
+      "hours": 1.545,
+      "pieces": 32
+    },
+    "maj7 both": {
+      "share": 0.8816,
+      "hours": 0.008,
+      "pieces": 10
+    },
+    "maj7 claimed as 7": {
+      "share": 0.0,
+      "hours": 0.008,
+      "pieces": 10
+    },
+    "maj7 seventh": {
+      "share": 0.9375,
+      "hours": 0.008,
+      "pieces": 10
+    },
+    "maj7 third": {
+      "share": 0.9441,
+      "hours": 0.008,
+      "pieces": 10
+    },
+    "maj7 third flipped": {
+      "share": 0.0,
+      "hours": 0.008,
+      "pieces": 10
+    },
+    "maj7 time": {
+      "share": 0.96,
+      "hours": 0.009,
+      "pieces": 11
+    },
+    "min claimed as min7": {
+      "share": 0.0462,
+      "hours": 0.576,
+      "pieces": 32
+    },
+    "min third": {
+      "share": 0.9745,
+      "hours": 0.576,
+      "pieces": 32
+    },
+    "min third flipped": {
+      "share": 0.0128,
+      "hours": 0.576,
+      "pieces": 32
+    },
+    "min time": {
+      "share": 0.9515,
+      "hours": 0.606,
+      "pieces": 32
+    },
+    "min7 both": {
+      "share": 0.8981,
+      "hours": 0.055,
+      "pieces": 24
+    },
+    "min7 seventh": {
+      "share": 0.9431,
+      "hours": 0.055,
+      "pieces": 24
+    },
+    "min7 third": {
+      "share": 0.9334,
+      "hours": 0.055,
+      "pieces": 24
+    },
+    "min7 third flipped": {
+      "share": 0.0368,
+      "hours": 0.055,
+      "pieces": 24
+    },
+    "min7 time": {
+      "share": 0.9944,
+      "hours": 0.055,
+      "pieces": 24
+    }
+  },
+  "reported_only": {
+    "by_part": {},
+    "if_only_confirmed_segments_were_used": {
+      "maj": {
+        "all_hours": 1.545,
+        "confirmed_hours": 1.413
+      },
+      "7": {
+        "all_hours": 0.988,
+        "confirmed_hours": 0.805
+      },
+      "maj7": {
+        "all_hours": 0.009,
+        "confirmed_hours": 0.007
+      },
+      "min": {
+        "all_hours": 0.606,
+        "confirmed_hours": 0.562
+      },
+      "min7": {
+        "all_hours": 0.055,
+        "confirmed_hours": 0.049
+      }
+    }
+  },
+  "table": {
+    "path": "reports/aux-audit-v4/bpsd/f-played.csv",
+    "sha256_lf": "7897c6eb7c19e871d53364225c837171569301bde3ef2f0ec87ec27ece49c8da"
+  }
+}

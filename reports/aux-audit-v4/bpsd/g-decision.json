@@ -1,0 +1,70 @@
+{
+  "protocol": "aux-audit-v4",
+  "part": "G",
+  "dataset": "bpsd",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "996283b5cf2b7ce12d7375d68467b54d5c13150019644166174a183161d0502d",
+    "dataset_sha256": "80796458597040adca41cc01d86c83a073bf72e19996bfae31dd91f748ce4d8d",
+    "rules_sha256": "77478bd1f0d0ae4361679ebb71cb52b48313f7efc339fcc45cc68753ec204a5d",
+    "source_sha256_lf": {
+      "src/acr/experiments/auxaudit/v4_decide.py": "205dc2f114810f09f8139c9af3c5a564ea2e30477532c1d7ae421c5ad4949311"
+    }
+  },
+  "needs": {
+    "download": "9374798ff921c4924046807a135aeee47df11b170e969953cfb30450711ee27c",
+    "A": "f3b3f8307ec3d31bde6b0bee0acfef5c44d30785b2f1e3cf2cd4bd7a449b10cb",
+    "C": "6b06182494b97fd4ebfae0460f555f7a419f0e4ca7cf5f28bc35a052a20ac934",
+    "D": "38cf4b3752455e1af4b5f4b067176e8312a335c2de38934a7aaf2b7d56c0e456",
+    "E": "b677e10c5721882720650092b54fa6b624d63568d7f37790bc5e7acd85a2a7ab",
+    "F": "57e756922e8e4e68aa19603c560793c1c3fbece35b716b47cdf6238d80298a61",
+    "B": "11416b1669fb32b5225b82ac862e2ac7f5942ff7a43032ea9d8a33eb92ab8df7"
+  },
+  "revision": "c92fb863e7753849745e0739145727920ad8d10b",
+  "uncommitted_source": [],
+  "seconds": 0.2,
+  "outcome": "ADMIT",
+  "reasons": [
+    "on the list for the combined training, which needs its own locked protocol"
+  ],
+  "left": {
+    "pieces": 32,
+    "labelled_hours": 3.549665046296296,
+    "sevenths_hours": 0.9870134722222222,
+    "main_types_kept": 1
+  },
+  "masked_types": [
+    "maj7"
+  ],
+  "missed_minimums": [],
+  "if_every_inconclusive_recording_and_type_counted": {
+    "pieces": 32,
+    "labelled_hours": 3.4965903472222224,
+    "sevenths_hours": 0.9704004629629629,
+    "main_types_kept": 1
+  },
+  "minimums_missed_even_then": [],
+  "minimum": {
+    "pieces": 24,
+    "labelled_hours": 2.5,
+    "sevenths_hours": 0.5,
+    "main_types_kept": 1
+  },
+  "types_with_a_rule": [
+    "maj",
+    "7",
+    "maj7",
+    "min",
+    "min7"
+  ],
+  "recordings": {
+    "ok": 124,
+    "REJECT": 0,
+    "INCONCLUSIVE": 3
+  },
+  "licence": "CC BY 3.0, with credit; public domain recordings in the EU",
+  "table": {
+    "path": "reports/aux-audit-v4/bpsd/g-decision.csv",
+    "sha256_lf": "ee83a87cb4e0e5b0689f4ec55fe22c4f692782dbb80780745d02462ac9c73c41"
+  }
+}

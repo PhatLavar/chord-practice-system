@@ -1,0 +1,78 @@
+{
+  "protocol": "aux-audit-v4",
+  "part": "G",
+  "dataset": "jazzsamba",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "996283b5cf2b7ce12d7375d68467b54d5c13150019644166174a183161d0502d",
+    "dataset_sha256": "4e2f09cf042ede7ead20038c777db036cfcbaf6ace9926bc8ae7b04570bd4b28",
+    "rules_sha256": "77478bd1f0d0ae4361679ebb71cb52b48313f7efc339fcc45cc68753ec204a5d",
+    "source_sha256_lf": {
+      "src/acr/experiments/auxaudit/v4_decide.py": "205dc2f114810f09f8139c9af3c5a564ea2e30477532c1d7ae421c5ad4949311"
+    }
+  },
+  "needs": {
+    "download": "b9c965b6ef324ad8c9740d0dbc9a6cb4a9ada49b6450c1c12bbf64dd61de7586",
+    "A": "8574eb641591246f1c96440b4f8f4bc99c0d84093dc137cb000945a14592bfe4",
+    "C": "817c79d68a9f901edff6643b73e01d19c8234606cbf77de202b2e5e61b521ed7",
+    "D": "7d277979e46dbdb11df02fa4c91ecd3324cf0696dc7bca52a0e73c0cf271d51f",
+    "E": "f9a512060aa3034d4136a9f86709b0025567dfd5154e8489ad525c6dd7189f9d",
+    "F": "b354a8da9572f186fba558aab55044bc9f83c2e7a7d6e9ff2f808f79aa7eb44f",
+    "B": "11416b1669fb32b5225b82ac862e2ac7f5942ff7a43032ea9d8a33eb92ab8df7"
+  },
+  "revision": "c92fb863e7753849745e0739145727920ad8d10b",
+  "uncommitted_source": [],
+  "seconds": 0.3,
+  "outcome": "INCONCLUSIVE",
+  "reasons": [
+    "P1 is undecided",
+    "missed only because of inconclusive recordings or types: labelled_hours, main_types_kept",
+    "not on the list"
+  ],
+  "left": {
+    "pieces": 45,
+    "labelled_hours": 2.056410555555556,
+    "sevenths_hours": 1.2561736111111113,
+    "main_types_kept": 1
+  },
+  "masked_types": [
+    "maj",
+    "maj7",
+    "min",
+    "min7"
+  ],
+  "missed_minimums": [
+    "labelled_hours",
+    "main_types_kept"
+  ],
+  "if_every_inconclusive_recording_and_type_counted": {
+    "pieces": 74,
+    "labelled_hours": 4.6027625,
+    "sevenths_hours": 3.535831388888889,
+    "main_types_kept": 3
+  },
+  "minimums_missed_even_then": [],
+  "minimum": {
+    "pieces": 40,
+    "labelled_hours": 3.0,
+    "sevenths_hours": 0.9,
+    "main_types_kept": 2
+  },
+  "types_with_a_rule": [
+    "maj",
+    "7",
+    "maj7",
+    "min",
+    "min7"
+  ],
+  "recordings": {
+    "ok": 45,
+    "REJECT": 0,
+    "INCONCLUSIVE": 29
+  },
+  "licence": "CC BY-NC-SA 4.0: a model trained on it stays private and non-commercial",
+  "table": {
+    "path": "reports/aux-audit-v4/jazzsamba/g-decision.csv",
+    "sha256_lf": "147c53adb96039a63ef023df865091bfed330d7038781b01f7f9436ca99ce0d9"
+  }
+}

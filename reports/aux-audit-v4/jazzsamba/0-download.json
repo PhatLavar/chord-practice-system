@@ -1,0 +1,37 @@
+{
+  "protocol": "aux-audit-v4",
+  "part": "download",
+  "dataset": "jazzsamba",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "996283b5cf2b7ce12d7375d68467b54d5c13150019644166174a183161d0502d",
+    "dataset_sha256": "4e2f09cf042ede7ead20038c777db036cfcbaf6ace9926bc8ae7b04570bd4b28",
+    "rules_sha256": "b36af88f7778b37d5e2bc50046a658508c73d8695ad0dbf04d05496a4f3d37c8",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/remote.py": "ea9f03b30d7dbb6e306073b9fcf52952ebb2e66ede53c8f583acd5c74d2b274f",
+      "src/acr/experiments/auxaudit/v4_download.py": "c87f2fdb527f2dece05b2d1c27d31d4717ddb78efd77f16dc22e158a01179fd0"
+    }
+  },
+  "needs": {
+    "B": "11416b1669fb32b5225b82ac862e2ac7f5942ff7a43032ea9d8a33eb92ab8df7"
+  },
+  "revision": "c92fb863e7753849745e0739145727920ad8d10b",
+  "uncommitted_source": [],
+  "seconds": null,
+  "songs": 74,
+  "files": 518,
+  "bytes": 2531656458,
+  "check": "size and CRC-32 of every member",
+  "licence_in_the_record": "cc-by-nc-sa-4.0",
+  "zips": {
+    "async": {
+      "bytes": 10762324672
+    },
+    "sync": {
+      "bytes": 6027545598
+    },
+    "README.md": {
+      "bytes": 14362
+    }
+  }
+}

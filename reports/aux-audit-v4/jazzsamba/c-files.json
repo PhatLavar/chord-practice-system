@@ -1,0 +1,72 @@
+{
+  "protocol": "aux-audit-v4",
+  "part": "C",
+  "dataset": "jazzsamba",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "996283b5cf2b7ce12d7375d68467b54d5c13150019644166174a183161d0502d",
+    "dataset_sha256": "4e2f09cf042ede7ead20038c777db036cfcbaf6ace9926bc8ae7b04570bd4b28",
+    "rules_sha256": "e6c7fd21143f2a55e32d92e9bdeb22ede9b0ec6ff308e1bbd917a33c149bb18e",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+      "src/acr/data/auxaudit/played.py": "d50d3d864b212f059508098b92bf207e68a5eddc7d8cf6de6b7f780247ecd254",
+      "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+      "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+      "src/acr/experiments/auxaudit/v3_meters.py": "435b75806ca0955442ef954a1f6e90cfdb92b1bb807a1c35e12d71d81237c63a",
+      "src/acr/data/auxaudit/midi.py": "a0eb5ee3663886d9debfbf2cdbf58b6b5a0c5652f3fb317da117ae83d6752233",
+      "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+      "src/acr/data/auxaudit/jazzsamba.py": "37f06e39c431ad6f6450b589343c2aa162b3c4d8fefc389732e5ce4f274eb081",
+      "src/acr/data/auxaudit/bpsd.py": "cb65f8fe19850fc2891e5e9c15537a2baefb706eb78ee8f9892006800834f893",
+      "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+      "src/acr/experiments/auxaudit/v4_data.py": "a2b16532c2896088a73c84e6f64339f02938a7f64ee62af2f7126230db49a65f",
+      "src/acr/experiments/auxaudit/v4_audit.py": "9245cd9efba3d1567756ba7f8ce09c7545ec894e912a7c1eb2119c73e72acfc7",
+      "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+      "src/acr/experiments/f_aux/cache.py": "1802d365556516acda841e9cda35e61fd7e572b64c308519906a092b72ad0e0a"
+    }
+  },
+  "needs": {
+    "download": "b9c965b6ef324ad8c9740d0dbc9a6cb4a9ada49b6450c1c12bbf64dd61de7586",
+    "A": "8574eb641591246f1c96440b4f8f4bc99c0d84093dc137cb000945a14592bfe4",
+    "B": "11416b1669fb32b5225b82ac862e2ac7f5942ff7a43032ea9d8a33eb92ab8df7"
+  },
+  "revision": "c92fb863e7753849745e0739145727920ad8d10b",
+  "uncommitted_source": [],
+  "seconds": 474.3,
+  "trial": {
+    "recordings": [
+      "00-a_night_in_tunisia",
+      "15-frenesi",
+      "29-my_favorite_things",
+      "43-the_girl_from_ipanema",
+      "58-dont_fence_me_in"
+    ],
+    "workers": 5,
+    "predicted_seconds": {
+      "features": 489,
+      "timing": 7,
+      "K1": 198,
+      "spent": 52,
+      "other_lanes": 220
+    },
+    "predicted_hours": 0.269,
+    "limit_hours": 4.0
+  },
+  "allowed_level": [
+    -0.5349147319793701,
+    4.96078100681305
+  ],
+  "results": {
+    "ok": 50,
+    "REJECT": 0,
+    "INCONCLUSIVE": 24
+  },
+  "reasons": {
+    "MIDI: another time than the mixture": 24,
+    "too_short": 0
+  },
+  "inserted_silence": [],
+  "table": {
+    "path": "reports/aux-audit-v4/jazzsamba/c-files.csv",
+    "sha256_lf": "56d57b268c2ead26d931fc2174ebf8a188faf667bba2d63da11f4c278a827175"
+  }
+}

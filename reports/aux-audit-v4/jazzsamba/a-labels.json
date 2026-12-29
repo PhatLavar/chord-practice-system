@@ -1,0 +1,85 @@
+{
+  "protocol": "aux-audit-v4",
+  "part": "A",
+  "dataset": "jazzsamba",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "996283b5cf2b7ce12d7375d68467b54d5c13150019644166174a183161d0502d",
+    "dataset_sha256": "4e2f09cf042ede7ead20038c777db036cfcbaf6ace9926bc8ae7b04570bd4b28",
+    "rules_sha256": "25751aea10740d44450f92e15862cc5b0059f49fffc6d98132007be6be7afbe7",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+      "src/acr/data/auxaudit/played.py": "d50d3d864b212f059508098b92bf207e68a5eddc7d8cf6de6b7f780247ecd254",
+      "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+      "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+      "src/acr/experiments/auxaudit/v3_meters.py": "435b75806ca0955442ef954a1f6e90cfdb92b1bb807a1c35e12d71d81237c63a",
+      "src/acr/data/auxaudit/midi.py": "a0eb5ee3663886d9debfbf2cdbf58b6b5a0c5652f3fb317da117ae83d6752233",
+      "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+      "src/acr/data/auxaudit/jazzsamba.py": "37f06e39c431ad6f6450b589343c2aa162b3c4d8fefc389732e5ce4f274eb081",
+      "src/acr/data/auxaudit/bpsd.py": "cb65f8fe19850fc2891e5e9c15537a2baefb706eb78ee8f9892006800834f893",
+      "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+      "src/acr/experiments/auxaudit/v4_data.py": "a2b16532c2896088a73c84e6f64339f02938a7f64ee62af2f7126230db49a65f",
+      "src/acr/experiments/auxaudit/v4_audit.py": "9245cd9efba3d1567756ba7f8ce09c7545ec894e912a7c1eb2119c73e72acfc7"
+    }
+  },
+  "needs": {
+    "download": "b9c965b6ef324ad8c9740d0dbc9a6cb4a9ada49b6450c1c12bbf64dd61de7586",
+    "B": "11416b1669fb32b5225b82ac862e2ac7f5942ff7a43032ea9d8a33eb92ab8df7"
+  },
+  "revision": "c92fb863e7753849745e0739145727920ad8d10b",
+  "uncommitted_source": [],
+  "seconds": 13.2,
+  "recordings": 74,
+  "pieces": 74,
+  "groups": {
+    "overdubbed": 49,
+    "together": 25
+  },
+  "hours_as_written": {
+    "N": 0.026,
+    "maj": 0.153,
+    "min": 0.32,
+    "dim": 0.012,
+    "aug": 0.0,
+    "sus2": 0.001,
+    "sus4": 0.002,
+    "maj6": 0.572,
+    "min6": 0.105,
+    "7": 2.08,
+    "min7": 2.153,
+    "maj7": 1.151,
+    "minmaj7": 0.067,
+    "hdim7": 0.221,
+    "dim7": 0.15,
+    "X": 0.871
+  },
+  "hours_after_the_rules": {
+    "N": 0.026,
+    "maj": 0.137,
+    "min": 0.299,
+    "dim": 0.011,
+    "aug": 0.0,
+    "sus2": 0.001,
+    "sus4": 0.002,
+    "maj6": 0.545,
+    "min6": 0.1,
+    "7": 1.934,
+    "min7": 1.998,
+    "maj7": 1.084,
+    "minmaj7": 0.066,
+    "hdim7": 0.203,
+    "dim7": 0.142,
+    "X": 1.336
+  },
+  "labelled_hours": 6.546,
+  "short_chords": {
+    "chords": 21669,
+    "shorter_than_half_a_second": 575
+  },
+  "copied_seconds": {},
+  "same_title_as_a_billboard_training_song": [],
+  "table": {
+    "path": "reports/aux-audit-v4/jazzsamba/a-labels.csv",
+    "sha256_lf": "22332d4afbd5faa13679b13157d1477d56b3852547eb60579ba57b5a5d6c082d"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "protocol": "aux-audit-v4",
+  "part": "A",
+  "dataset": "bpsd",
+  "status": "complete",
+  "identity": {
+    "shared_sha256": "996283b5cf2b7ce12d7375d68467b54d5c13150019644166174a183161d0502d",
+    "dataset_sha256": "80796458597040adca41cc01d86c83a073bf72e19996bfae31dd91f748ce4d8d",
+    "rules_sha256": "25751aea10740d44450f92e15862cc5b0059f49fffc6d98132007be6be7afbe7",
+    "source_sha256_lf": {
+      "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+      "src/acr/data/auxaudit/played.py": "d50d3d864b212f059508098b92bf207e68a5eddc7d8cf6de6b7f780247ecd254",
+      "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+      "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+      "src/acr/experiments/auxaudit/v3_meters.py": "435b75806ca0955442ef954a1f6e90cfdb92b1bb807a1c35e12d71d81237c63a",
+      "src/acr/data/auxaudit/midi.py": "a0eb5ee3663886d9debfbf2cdbf58b6b5a0c5652f3fb317da117ae83d6752233",
+      "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+      "src/acr/data/auxaudit/jazzsamba.py": "37f06e39c431ad6f6450b589343c2aa162b3c4d8fefc389732e5ce4f274eb081",
+      "src/acr/data/auxaudit/bpsd.py": "cb65f8fe19850fc2891e5e9c15537a2baefb706eb78ee8f9892006800834f893",
+      "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+      "src/acr/experiments/auxaudit/v4_data.py": "a2b16532c2896088a73c84e6f64339f02938a7f64ee62af2f7126230db49a65f",
+      "src/acr/experiments/auxaudit/v4_audit.py": "9245cd9efba3d1567756ba7f8ce09c7545ec894e912a7c1eb2119c73e72acfc7"
+    }
+  },
+  "needs": {
+    "download": "9374798ff921c4924046807a135aeee47df11b170e969953cfb30450711ee27c",
+    "B": "11416b1669fb32b5225b82ac862e2ac7f5942ff7a43032ea9d8a33eb92ab8df7"
+  },
+  "revision": "c92fb863e7753849745e0739145727920ad8d10b",
+  "uncommitted_source": [],
+  "seconds": 14.2,
+  "recordings": 127,
+  "pieces": 32,
+  "groups": {
+    "AS35": 32,
+    "FG58": 32,
+    "FJ62": 31,
+    "WK64": 32
+  },
+  "hours_as_written": {
+    "N": 0.0,
+    "maj": 6.139,
+    "min": 2.385,
+    "dim": 0.326,
+    "aug": 0.026,
+    "sus2": 0.0,
+    "sus4": 0.0,
+    "maj6": 0.0,
+    "min6": 0.0,
+    "7": 3.929,
+    "min7": 0.219,
+    "maj7": 0.034,
+    "minmaj7": 0.0,
+    "hdim7": 0.135,
+    "dim7": 0.927,
+    "X": 0.102
+  },
+  "hours_after_the_rules": {
+    "N": 0.0,
+    "maj": 6.125,
+    "min": 2.385,
+    "dim": 0.326,
+    "aug": 0.026,
+    "sus2": 0.0,
+    "sus4": 0.0,
+    "maj6": 0.0,
+    "min6": 0.0,
+    "7": 3.914,
+    "min7": 0.219,
+    "maj7": 0.034,
+    "minmaj7": 0.0,
+    "hdim7": 0.135,
+    "dim7": 0.927,
+    "X": 0.13
+  },
+  "labelled_hours": 14.091,
+  "short_chords": {
+    "chords": 44449,
+    "shorter_than_half_a_second": 12070
+  },
+  "copied_seconds": {
+    "AS35": 153,
+    "FG58": 0,
+    "FJ62": 381,
+    "WK64": 1617
+  },
+  "same_title_as_a_billboard_training_song": [],
+  "table": {
+    "path": "reports/aux-audit-v4/bpsd/a-labels.csv",
+    "sha256_lf": "320d83946832d0641560698f883f0ecc5ae58a2319229dd6f5c4ffc9f60bf639"
+  }
+}
