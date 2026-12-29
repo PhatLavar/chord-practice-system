@@ -1,0 +1,151 @@
+{
+  "protocol": "f-mix-v1",
+  "stage": "data",
+  "rehearsal": false,
+  "status": "complete",
+  "bpsd_sha256": "778800f59b6841a69958fc2d9d9a9cffc8db0743363336e6dc58922daa5669b3",
+  "revision": "045d3b4b57f2ec39c79839924be1cf4d492c7851",
+  "source_sha256_lf": {
+    "src/acr/experiments/f_mix/run.py": "38ea4ff7771f54a39a1e946bd66c726ef4b8fe495c11910ac13669369bc13bb9",
+    "src/acr/experiments/f_mix/relabel.py": "9f324563a06566e193f988aa0ab7d272c6e9b82138718787da9f8e5a9a72e67b",
+    "src/acr/experiments/f_mix/draws.py": "4a16ffe3de0d51ba718510032f6de9889f41644fbf02faefc795aff17aba9f3a",
+    "src/acr/experiments/f_rwc/run.py": "96428cdedcbfadbb6cf6eae0d41ac99af8536cdc3dfd57dd01577364485c5445",
+    "src/acr/experiments/f_aam/inputs.py": "9c73414bb8ea98742f976005d4b580f375fab2ca3a5a098567f8b851d7d90b38",
+    "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+    "src/acr/experiments/auxaudit/v4_data.py": "a2b16532c2896088a73c84e6f64339f02938a7f64ee62af2f7126230db49a65f",
+    "src/acr/data/auxaudit/bpsd.py": "cb65f8fe19850fc2891e5e9c15537a2baefb706eb78ee8f9892006800834f893",
+    "src/acr/data/windows.py": "352798ae2a312eef9e86ed304ce85ee053d40cb4b9bdb3db59e85e86e522c4fb",
+    "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187"
+  },
+  "checks": [
+    {
+      "check": 1,
+      "name": "Pins",
+      "status": "pass",
+      "receipts": 8,
+      "rwc_files": 16,
+      "chroma_files": 124,
+      "archive_sha256": "4fb3f0a49489407b2700bd0ce124ee6cd9c225fa0f39b69ae1a7e924dc27488c"
+    },
+    {
+      "check": 2,
+      "name": "Recordings",
+      "status": "pass",
+      "recordings": 124,
+      "works": 32,
+      "absent": [
+        "Beethoven_Op049No2-01_FJ62",
+        "Beethoven_Op057-01_FJ62",
+        "Beethoven_Op081a-01_FG58",
+        "Beethoven_Op101-01_FJ62"
+      ]
+    },
+    {
+      "check": 3,
+      "name": "Counts",
+      "status": "pass",
+      "recordings": 124,
+      "windows": 5096,
+      "labelled_frames": 535007,
+      "ignored_frames": {
+        "maj7": 1313
+      },
+      "hours_each_work_once": {
+        "N": 0.0,
+        "maj": 1.5428,
+        "min": 0.6052,
+        "dim": 0.0827,
+        "aug": 0.0066,
+        "sus2": 0.0,
+        "sus4": 0.0,
+        "maj6": 0.0,
+        "min6": 0.0,
+        "7": 0.987,
+        "min7": 0.0551,
+        "maj7": 0.0,
+        "minmaj7": 0.0,
+        "hdim7": 0.0339,
+        "dim7": 0.2365
+      },
+      "labelled_hours_each_work_once": 3.5497,
+      "rwc": {
+        "songs": 93,
+        "windows": 2297,
+        "labelled_frames": 233605
+      }
+    },
+    {
+      "check": 4,
+      "name": "Labels",
+      "status": "pass",
+      "frames": 549448,
+      "different_frames": 0
+    },
+    {
+      "check": 5,
+      "name": "Level",
+      "status": "pass",
+      "allowed": [
+        -0.53,
+        4.96
+      ],
+      "median_peak": {
+        "all": {
+          "all_frames": 3.2568018436431885,
+          "chord_frames": 3.2719359397888184
+        },
+        "AS35": {
+          "all_frames": 3.2280447483062744,
+          "chord_frames": 3.2451999187469482
+        },
+        "FG58": {
+          "all_frames": 3.2918930053710938,
+          "chord_frames": 3.3058581352233887
+        },
+        "FJ62": {
+          "all_frames": 3.168671131134033,
+          "chord_frames": 3.1800732612609863
+        },
+        "WK64": {
+          "all_frames": 3.3329367637634277,
+          "chord_frames": 3.3523383140563965
+        }
+      },
+      "frame_peaks": {
+        "frames": 549448,
+        "p1": 1.1240074026584626,
+        "p25": 2.711976170539856,
+        "median": 3.2568018436431885,
+        "p75": 3.816861867904663,
+        "p99": 5.010756974220278
+      }
+    },
+    {
+      "check": 6,
+      "name": "Overlap",
+      "status": "pass",
+      "works": 32,
+      "compared_billboard_titles": 883,
+      "shared_titles": 0,
+      "titles_naming_beethoven_or_a_sonata": 0
+    },
+    {
+      "check": 7,
+      "name": "ZIP",
+      "status": "pass",
+      "audio_files": 10,
+      "bytes": 65032683
+    }
+  ],
+  "input": {
+    "path": "runs/exports/f-mix-v1-inputs.zip",
+    "bytes": 65032683,
+    "sha256": "9f175e50c8d667cbf4cfe7ba68b402b174531388463ffb2613fcec7a7127bc70",
+    "manifest_sha256": "5c1494adde53cda9730ec9c59c88f0a0cd986c2fb3398f40e2c3d7de311943f3",
+    "songs": 124,
+    "windows": 5096,
+    "labelled_frames": 535007,
+    "labelled_hours": 13.803153640715546
+  },
+  "seconds": 21.5
+}

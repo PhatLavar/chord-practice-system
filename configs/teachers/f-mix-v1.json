@@ -402,13 +402,13 @@
   },
   "inputs_name": "f-mix-v1-inputs",
   "inputs": {
-    "zip_sha256": null,
-    "manifest_sha256": null,
-    "cache_metadata_sha256": null,
-    "windows_sha256": null,
-    "songs": null,
-    "windows": null,
-    "labelled_frames": null
+    "zip_sha256": "9f175e50c8d667cbf4cfe7ba68b402b174531388463ffb2613fcec7a7127bc70",
+    "manifest_sha256": "5c1494adde53cda9730ec9c59c88f0a0cd986c2fb3398f40e2c3d7de311943f3",
+    "cache_metadata_sha256": "060ba29696856104ae63813030e62865d9e9723d1a53ea9cd314fc3aac238827",
+    "windows_sha256": "4e8fc93baa311dfb6b1a68c68d58b248f897b67dd4dd791bf9ab959a0ae801ab",
+    "songs": 124,
+    "windows": 5096,
+    "labelled_frames": 535007
   },
   "parity": {
     "probes": {
