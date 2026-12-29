@@ -383,6 +383,8 @@ The audit of RWC-Pop is done; see the next section.
 - **A pass does not show that BPSD helps F.** AAM passed its audit and did not help.
 - **For a combined training:** draw BPSD by work, and give credit (CC BY 3.0) ([list](AUX_AUDIT_V4.md#4-what-a-combined-training-must-know-about-bpsd)).
 
+**Reference check after the audit, no new verdict:** on hand-made jazz voicings (Chord-Jazzification) the same rule gives 86.9%. By the reading fixed beforehand, this says nothing about whether 70% is fair for played jazz; JazzSAMBA stays INCONCLUSIVE ([details](AUX_AUDIT_V4.md#reference-check-after-the-audit-29-december-2026)).
+
 **Datasets for F now:** RWC-Pop qualified and helped F in F-RWC-v1, adoption postponed; BPSD v3 qualified, never trained on; JazzSAMBA inconclusive. `maj7` is still the scarcest type.
 
 **Next step: open, PhatLavar decides.** No training is approved.

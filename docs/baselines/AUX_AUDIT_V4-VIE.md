@@ -66,6 +66,18 @@ MIDI là file ghi lại người chơi bấm nốt nào, lúc nào.
 - **Mức 70% là một lựa chọn,** vì trên máy chưa có bộ nhạc jazz đáng tin nào có kèm nốt để so.
 - **Hòa thì tính là thua.** 10,8% số đoạn hòa đúng bằng nhau. Nếu tính hòa là thắng thì P1 là 71,5% (không có receipt). Mức 70% và luật tính hòa vẫn giữ nguyên, và phiên bản sau không được dựa vào các con số này để chọn luật.
 
+### Phép so sánh làm sau audit (29/12/2026)
+
+**Đây không phải kết luận mới. JazzSAMBA vẫn chưa kết luận được, và các mức đã khóa vẫn giữ nguyên.** Phép so sánh này không chấm gì cho JazzSAMBA.
+
+- **Câu hỏi:** với nhạc jazz, đòi 70% số nhãn phải khớp nốt có công bằng không?
+- **Dữ liệu:** 50 file Excel của [Chord-Jazzification](https://github.com/Tsung-Ping/Chord-Jazzification) (ISMIR 2020), 1.155.155 byte, commit `b89e15990bcf3a10b957d42d878c57fbd11995e4`. PhatLavar đã duyệt việc tải ngày 29/12/2026, và mọi mã kiểm tra đều khớp. File nằm ở `data/raw/aux/chord-jazzification`, Git bỏ qua. Không thấy licence trong repository, nên chỉ dùng cho phép đo này: không train, không chia sẻ lại.
+- **Sạch hơn nhạc chơi thật:** tác giả tự tay chọn nốt cho từng hợp âm từ các bản nhạc piano pop-jazz đã xuất bản, khi đã biết tên hợp âm.
+- **Kết quả, theo đúng luật đã khóa:** **86,9%** số hợp âm có nhãn khớp nhất (khoảng tin cậy theo bài từ 84,6 đến 89,1), trên 5.890 hợp âm của 50 bài. Có 10,9% hòa đúng bằng nhau, 2,3% khớp hơn ở nốt gốc khác, và nhãn có nốt gốc cố ý làm sai chỉ thắng 0,3%. Đã bỏ ra 625 hợp âm mở rộng hoặc loại khác, 27 chỗ thiếu tên hợp âm hoặc thiếu nốt, và 158 hợp âm có ít hơn 3 nốt khác nhau.
+- **Cách đọc, chốt trước khi tính:** nếu trên 85% thì kết quả không cho biết mức 70% có công bằng với nhạc jazz chơi thật hay không. Kết quả nằm ngay trên 85, còn khoảng tin cậy thì chạm xuống dưới một chút.
+- **Hệ quả:** không lấy mức mới nào từ con số này, và không soạn bản v5 dựa trên nó.
+- **Chưa được kiểm chứng độc lập,** và không có receipt trong repository.
+
 ## 4. Khi train chung, cần biết gì về BPSD
 
 - **Chọn theo tác phẩm, không theo bản thu.** Bốn bản thu có cùng chuỗi hợp âm, và âm thanh của chúng giống nhau đến 0,94 trên 1 (không có receipt).

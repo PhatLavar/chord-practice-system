@@ -62,6 +62,18 @@ LOCKED by PhatLavar on 2026-12-29, with decisions V4-D1 to V4-D8 as recommended,
 - **The 70% limit is a choice:** no trusted jazz with notes was on disk.
 - **Ties count as lost.** 10.8% of the segments are exact ties. Counted as wins, P1 would be 71.5% (no receipt). The limit and the tie rule stay, and a later version must not take them from these numbers.
 
+### Reference check after the audit (29 December 2026)
+
+**This is not a new verdict. JazzSAMBA stays INCONCLUSIVE, and the locked limits stay.** Nothing was scored for JazzSAMBA here.
+
+- **Question:** is the 70% limit for P1 fair for jazz?
+- **Data:** the 50 numbered Excel files of [Chord-Jazzification](https://github.com/Tsung-Ping/Chord-Jazzification) (ISMIR 2020), 1,155,155 bytes, commit `b89e15990bcf3a10b957d42d878c57fbd11995e4`. PhatLavar approved the download on 29 December 2026, and all Git blob hashes match. The files are in `data/raw/aux/chord-jazzification`, ignored by Git. No licence was seen in the repository, so they serve this measurement only: no training, no redistribution.
+- **Cleaner than a performance:** the authors chose each chord's notes by hand from published pop-jazz piano scores, knowing the chord symbol.
+- **Result with the locked strict rule:** P1 is **86.9%** (interval by song 84.6 to 89.1), on 5,890 chords in 50 songs. Exact ties are 10.9%, another pitch fits better in 2.3%, and wrong roots win 0.3%. Left out: 625 extended or other symbols, 27 chords without a symbol or notes, and 158 with fewer than 3 different notes.
+- **How to read it, fixed before any share was computed:** a value above 85% says nothing about whether 70% is fair for played jazz. The value is just above 85, and its interval reaches just below it.
+- **Consequence:** no new limit is taken from it, and no v5 is drafted on this basis.
+- **Not independently verified,** and there is no receipt in the repository.
+
 ## 4. What a combined training must know about BPSD
 
 - **Draw by work, not by recording.** The four versions carry the same chord sequence, and their chroma similarity is 0.94 (no receipt).

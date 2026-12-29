@@ -388,6 +388,8 @@ Audit RWC-Pop đã xong; xem mục kế tiếp.
 - **Được nhận không có nghĩa là BPSD sẽ giúp F.** AAM cũng từng được nhận mà không giúp được.
 - **Khi train chung:** chọn BPSD theo tác phẩm, và phải ghi công (CC BY 3.0) ([danh sách](AUX_AUDIT_V4-VIE.md#4-khi-train-chung-cần-biết-gì-về-bpsd)).
 
+**Phép so sánh làm sau audit, không phải kết luận mới:** với các hợp âm jazz được chọn nốt bằng tay (Chord-Jazzification), cùng luật này cho 86,9%. Theo cách đọc đã chốt từ trước, con số đó không cho biết mức 70% có công bằng với nhạc jazz chơi thật hay không. JazzSAMBA vẫn chưa kết luận được ([chi tiết](AUX_AUDIT_V4-VIE.md#phép-so-sánh-làm-sau-audit-29122026)).
+
 **Các dataset cho F lúc này:** RWC-Pop đạt yêu cầu và đã giúp F trong F-RWC-v1, việc đưa vào bộ train được để sau; BPSD v3 đạt yêu cầu, chưa từng train; JazzSAMBA chưa kết luận được. `maj7` vẫn là loại F thiếu nhất.
 
 **Bước tiếp theo: còn mở, PhatLavar quyết định.** Chưa có việc train nào được duyệt.
