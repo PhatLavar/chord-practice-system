@@ -108,4 +108,4 @@ MIDI là file ghi lại người chơi bấm nốt nào, lúc nào.
 | BPSD v3 | đạt yêu cầu; chưa từng train |
 | JazzSAMBA | chưa kết luận được; chưa vào danh sách |
 
-**Bước tiếp theo: còn mở, PhatLavar quyết định.** Chưa có việc train nào được duyệt. F + HMM hiện tại vẫn là teacher của dự án.
+**Cập nhật ngày 29/12/2026:** thí nghiệm train chung là [F-MIX-v1](../teachers/F_MIX_V1-VIE.md), LOCKED by PhatLavar, dùng RWC-Pop và BPSD v3; chưa train. F + HMM hiện tại vẫn là teacher của dự án.

@@ -104,7 +104,7 @@ LOCKED by PhatLavar on 2026-12-29, with decisions V4-D1 to V4-D8 as recommended,
 | BPSD v3 | qualified; never trained on |
 | JazzSAMBA | inconclusive; not on the list |
 
-**Next step: open, PhatLavar decides.** No training is approved. The frozen F + HMM stays the project teacher.
+**Update, 29 December 2026:** the combined training is [F-MIX-v1](../teachers/F_MIX_V1.md), LOCKED by PhatLavar. It takes RWC-Pop and BPSD v3; it is not trained yet. The frozen F + HMM stays the project teacher.
 
 ## Appendix A: locked protocol v4
 

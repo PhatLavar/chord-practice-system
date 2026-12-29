@@ -4,7 +4,7 @@
 
 **Trạng thái (29/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: RWC HELPS (RWC có ích), nhưng chỉ trên 110 bài cũ. Nhánh R là ứng viên, phi thương mại, và chưa thay teacher.** Xem [kết quả](#train-29122026-rwc-helps-chỉ-là-ứng-viên). Protocol LOCKED by PhatLavar ngày 28/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_RWC_V1.md#appendix-a-locked-protocol-v1).
 
-**PhatLavar quyết định ngày 29/12/2026:** RWC-Pop đã đủ điều kiện nhưng chưa đưa vào bộ dữ liệu train chính thức của F. Trước hết tìm và kiểm tra thêm dataset mới, sau đó gộp các bộ đạt yêu cầu để train chung. L8 trên bài hát vẫn là cách train gốc ([hướng đi và bước tiếp theo](../baselines/F_AUXILIARY_DATA_PLAN-VIE.md#hướng-đi-và-cập-nhật-khảo-sát--29-december-2026)).
+**PhatLavar quyết định ngày 29/12/2026:** RWC-Pop đã đủ điều kiện nhưng chưa đưa vào bộ dữ liệu train chính thức của F. Trước hết tìm và kiểm tra thêm dataset mới, sau đó gộp các bộ đạt yêu cầu để train chung. L8 trên bài hát vẫn là cách train gốc ([hướng đi và bước tiếp theo](../baselines/F_AUXILIARY_DATA_PLAN-VIE.md#hướng-đi-và-cập-nhật-khảo-sát--29-december-2026)). **Cập nhật ngày 29/12/2026:** thí nghiệm train chung là [F-MIX-v1](F_MIX_V1-VIE.md), đã khóa, chưa train.
 
 **Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. Cách train làm gốc vẫn là L8 (8.000 lượt trên bài hát). GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
 
