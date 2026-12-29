@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026). Thí nghiệm với AAM, [F-AAM-v1](../teachers/F_AAM_V1-VIE.md), đã chạy và đã kiểm chứng: không đủ lợi (28/12/2026). Thí nghiệm đó đã đóng, và L8 trên bài hát vẫn là cách train gốc. Cùng ngày, PhatLavar cho tìm tiếp dữ liệu train cho F: xem [khảo sát ngày 28/12/2026](#khảo-sát-dataset-mới--28-december-2026). Thí nghiệm train F với RWC-Pop, [F-RWC-v1](../teachers/F_RWC_V1-VIE.md), đã chạy và đã kiểm chứng: RWC có ích trên đúng 110 bài cũ, chỉ là ứng viên (29/12/2026).** **Trạng thái audit mới nhất: RWC-Pop [AUX-AUDIT-v3, 28/12/2026](#audit-rwc-pop--28-december-2026-aux-audit-v3), được nhận (ADMIT), chỉ là ứng viên; SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026). Thí nghiệm với AAM, [F-AAM-v1](../teachers/F_AAM_V1-VIE.md), đã chạy và đã kiểm chứng: không đủ lợi (28/12/2026). Thí nghiệm đó đã đóng, và L8 trên bài hát vẫn là cách train gốc. Cùng ngày, PhatLavar cho tìm tiếp dữ liệu train cho F: xem [khảo sát ngày 28/12/2026](#khảo-sát-dataset-mới--28-december-2026). Thí nghiệm train F với RWC-Pop, [F-RWC-v1](../teachers/F_RWC_V1-VIE.md), đã chạy và đã kiểm chứng: RWC có ích trên đúng 110 bài cũ, chỉ là ứng viên (29/12/2026). Hướng đi do PhatLavar chọn sau đó: chưa đưa RWC-Pop vào bộ train chính thức, trước hết tìm và kiểm tra thêm dataset mới ([29/12/2026](#hướng-đi-và-cập-nhật-khảo-sát--29-december-2026)).** **Trạng thái audit mới nhất: RWC-Pop [AUX-AUDIT-v3, 28/12/2026](#audit-rwc-pop--28-december-2026-aux-audit-v3), được nhận (ADMIT), chỉ là ứng viên; SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -348,4 +348,33 @@ Audit RWC-Pop đã xong; xem mục kế tiếp.
 - **Giới hạn:** đây là thí nghiệm thứ sáu trên đúng 110 bài đó, nên chỉ có nghĩa là có triển vọng trên các bài này. F mới chỉ là ứng viên; F + HMM hiện tại không thay đổi.
 - **Licence:** mọi model học từ RWC, và mọi student của nó, đều là phi thương mại.
 
-**Bước tiếp theo: còn mở, PhatLavar quyết định.** Chưa có việc nào tiếp theo được duyệt. [Kết quả và giới hạn](../teachers/F_RWC_V1-VIE.md#train-29122026-rwc-helps-chỉ-là-ứng-viên).
+[Kết quả và giới hạn](../teachers/F_RWC_V1-VIE.md#train-29122026-rwc-helps-chỉ-là-ứng-viên). Việc tiếp theo nằm ở mục kế tiếp.
+
+## Hướng đi và cập nhật khảo sát — 29 December 2026
+
+**PhatLavar quyết định ngày 29/12/2026: RWC-Pop đã đủ điều kiện, nhưng chưa đưa vào bộ dữ liệu train chính thức của F.** Trước hết tìm và kiểm tra thêm các dataset mới. Khi có đủ dataset đạt yêu cầu thì gộp lại và train chung một lần. Trong lúc đó, L8 trên bài hát vẫn là cách train gốc, và F + HMM hiện tại không thay đổi.
+
+**Cập nhật khảo sát,** do phiên chính làm, chỉ dựa trên thông tin công bố và file nhãn. Chưa mở audio nào và chưa nhận dataset nào.
+
+| Dataset | Có gì mới | Trạng thái |
+|---|---|---|
+| **JazzSAMBA** ([Zenodo 24626406](https://zenodo.org/records/24626406), CC BY-NC-SA 4.0) | đã đếm đủ 76 bài: 8,03 giờ có nhãn trong các bản thu ưu tiên | sẽ audit tiếp theo |
+| **BPSD v3** ([Zenodo 25488518](https://zenodo.org/records/25488518), CC BY 3.0) | đã đếm một trong bốn bản thu đã hết bản quyền: 32 chương nhạc, 3,65 giờ | sẽ audit tiếp theo |
+| FaiSonic MMD ([GitHub](https://github.com/Kreuzter0421/FaiSonic-MMD), arXiv 2611.13503) | mới tìm thấy: 500 bài pop (250 tiếng Trung, 250 tiếng Anh), hợp âm do nhạc sĩ chuyên nghiệp ghi | hiện chưa dùng được: không có audio, chỉ có phổ mel (một dạng ảnh của âm thanh), không ghi licence |
+| JAAH | xem lại: chroma (bảng độ mạnh của từng nốt) được công bố chỉ có 12 cột, F cần 24; đã thử ở P2 | không dùng được cho F |
+| JSIR | 267 bản thu jazz, 25,6 giờ; audio chỉ là mã video YouTube | không dùng được |
+| Jazz Trio Database | audio bị hạn chế truy cập; các nguồn đã xem chỉ nói về nhịp, không nói về nhãn hợp âm | hiện chưa dùng được |
+
+**JazzSAMBA, số giờ của từng loại hợp âm:**
+
+| Nhóm bài | Tổng số giờ | `7` | `min7` | `maj7` | `hdim7` | `dim7` | Ba loại `7`, `min7`, `maj7` | Thời gian có nốt thêm hoặc nốt biến đổi |
+|---|---|---|---|---|---|---|---|---|
+| 26 bài thu đồng thời | 2,53 | 0,84 | 0,64 | 0,43 | chưa có số | chưa có số | 75,3% | 10,5% |
+| 50 bài thu không đồng thời | 5,50 | 1,98 | 1,57 | 0,77 | 0,17 | 0,12 | 78,5% | 14,7% |
+
+- F bỏ qua các hợp âm có nốt thêm hoặc nốt biến đổi, nên số giờ dùng được sẽ thấp hơn.
+- Có một bài trùng tên với một trong 883 tên bài của Billboard: "Almost Like Being in Love", nằm trong phần test đang giữ kín. Mới chỉ biết là trùng tên. Bài này sẽ bị bỏ ra.
+
+**BPSD v3, một bản thu:** `maj` 42,9%; `7` 27,6% (1,01 giờ); `min` 16,9%; `dim7` 6,7%; `dim` 2,3%; `min7` 1,5%; `hdim7` 1,0%; `maj7` 0,2%. Cả bốn bản thu có khoảng 14,6 giờ, nhưng chỉ gồm 32 tác phẩm khác nhau.
+
+**Bước tiếp theo:** đang soạn protocol audit cho JazzSAMBA và BPSD v3 (AUX-AUDIT-v4). Protocol chưa khóa, và chưa có việc tải nào được duyệt.

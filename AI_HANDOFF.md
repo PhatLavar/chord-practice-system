@@ -6,6 +6,13 @@ Last updated: **29 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 
 ## 1. Current state and next authorized action
 
+**DIRECTION FOR F'S TRAINING DATA (PHATLAVAR, 2026-12-29): RWC-POP QUALIFIED, NOT ADOPTED YET; FIND AND CHECK MORE DATASETS FIRST.** Once enough datasets qualify, combine them and train together. L8 on songs stays the base recipe meanwhile, and the frozen F + HMM is unchanged. [Decision and survey update](docs/baselines/F_AUXILIARY_DATA_PLAN.md#direction-and-survey-update--29-december-2026) ([Vietnamese](docs/baselines/F_AUXILIARY_DATA_PLAN-VIE.md#hướng-đi-và-cập-nhật-khảo-sát--29-december-2026)).
+
+- **Next to audit:** JazzSAMBA (76 songs, 8.03 h labelled, CC BY-NC-SA 4.0) and BPSD v3 (32 works, about 14.6 h over four versions, CC BY 3.0). Counted from metadata and label files only; no audio opened, nothing admitted.
+- **Not usable now:** FaiSonic MMD, JAAH, JSIR, Jazz Trio Database.
+
+**Next step: an audit protocol for JazzSAMBA and BPSD v3 (AUX-AUDIT-v4) is being drafted.** It is not locked. No download and no training is approved.
+
 **F-RWC-V1: RWC HELPS, VERIFIED; ARM R IS A CANDIDATE ONLY, THE TEACHER DOES NOT CHANGE (2026-12-29).** Does RWC-Pop help teacher F to hear sevenths (`7`, `min7`, `maj7`)? [Results, limits and locked protocol](docs/teachers/F_RWC_V1.md#training-29-december-2026-rwc-helps-candidate-only) ([Vietnamese](docs/teachers/F_RWC_V1-VIE.md#train-29122026-rwc-helps-chỉ-là-ứng-viên)), [config](configs/teachers/f-rwc-v1.json), [verdict](reports/teachers/f-rwc-v1/verdict.json). **The project teacher is still the frozen F + HMM.**
 
 - **Main result:** compared at equal count (the other arm is made to say "seventh" as often as R), R gets 4.31 points more of the sevenths right than C1 (song interval [1.75, 7.17], +2.0 required, 6 of 6 seeds) and 4.83 more than C0. All ten limits hold.
@@ -15,7 +22,7 @@ Last updated: **29 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 - **Limit:** sixth study on the same 110 exposed songs, so promising on these songs only.
 - **NOT verified:** GPU training was not repeated; starting-weight hashes differ between this PC and Kaggle, cause not proven ([list](docs/teachers/F_RWC_V1.md#not-verified)).
 
-**Next step: open, PhatLavar decides.** Nothing further is approved. Do not run t07 again.
+**Next step recorded then (since decided, 2026-12-29):** RWC-Pop is not adopted yet, see above. Do not run t07 again.
 
 **AUX-AUDIT-v3: RWC-POP ADMIT, CANDIDATE ONLY, VERIFIED (2026-12-28).** Do RWC-Pop's chord labels fit its audio, and are its sevenths really there? [Results, limits and locked protocol](docs/baselines/AUX_AUDIT_V3.md) ([Vietnamese](docs/baselines/AUX_AUDIT_V3-VIE.md)), [config](configs/auxaudit/aux-audit-v3.json), [decision](reports/aux-audit-v3/g-decision.json). **The project teacher is still the frozen F + HMM.**
 
@@ -273,7 +280,7 @@ The broader ACR/MSA plan discusses musical section timelines. Current implemente
    Latest data audit: [AUX-AUDIT-v3](docs/baselines/AUX_AUDIT_V3.md) (RWC-Pop ADMIT, candidate only, verified). Before it: [AUX-AUDIT-v2.2](docs/baselines/AUX_AUDIT_V2_2.md) (SECD ADMIT-WITH-MASK, verified, with a known label error; its section 7 covers v2.3, INCONCLUSIVE), after [AUX-AUDIT-v2](docs/baselines/AUX_AUDIT_V2.md) (isolated-guitar-chords ADMIT-WITH-MASK, verified). Before it: [AUX-AUDIT-v1.2.1](docs/baselines/AUX_AUDIT_V1_2.md) (A8 PASS for AAM and jazznet, verified) with the v1.2.2 AAM A4 correction (AAM ADMIT, verified), amending [AUX-AUDIT-v1.1](docs/baselines/AUX_AUDIT_V1_1.md) and [AUX-AUDIT-v1](docs/baselines/AUX_AUDIT_V1.md).
    Latest teacher experiment: [F-RWC-v1](docs/teachers/F_RWC_V1.md) (verified: RWC-Pop helps on Billboard dev; candidate only, teacher unchanged).
    Before it: [F-AAM-v1](docs/teachers/F_AAM_V1.md) (verified: no useful gain from AAM's synthetic songs; study closed).
-   Latest data survey: [28 December 2026](docs/baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026) (RWC-Pop first; audited since, see AUX-AUDIT-v3).
+   Latest data survey: [29 December 2026](docs/baselines/F_AUXILIARY_DATA_PLAN.md#direction-and-survey-update--29-december-2026) (JazzSAMBA and BPSD v3 next; not audited). Before it: [28 December 2026](docs/baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026) (RWC-Pop first; audited since, see AUX-AUDIT-v3).
    Before it: [F-LEN-v2](docs/teachers/F_LEN_V2.md) (verified: no useful gain from 16,000 updates, base recipe stays L8).
    Before it: [F-LEN-v1](docs/teachers/F_LEN_V1.md) (verified: longer training helps, base recipe L8).
    Before it: [F-AUX-v2](docs/teachers/F_AUX_V2.md) (verified: SCHEDULE, arm P not confirmed).
@@ -419,6 +426,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-28 | AUX-AUDIT-v3 (LOCKED by PhatLavar 2026-12-28; `614f5a3`, `4cb28b6`, tag `exp/aux-audit-v3`): RWC-Pop downloaded (310 files, all hashes match), audited and verified: **ADMIT**, candidate only. 94 songs, 6.103 h labelled, 1.780 h of sevenths, nothing masked; `min7` and `maj7` rest on the MIDI alone. Models trained on it, and their students, are labelled non-commercial. Docs: `docs/baselines/AUX_AUDIT_V3.md` + `-VIE.md`. Next, open and not approved: PhatLavar decides whether to have a training protocol for F with RWC-Pop drafted. |
 | 2026-12-28 | F-RWC-v1 LOCKED by PhatLavar (FRWC-D1 to D7 as recommended), implemented (`e7bdae6`), data stage passed 7 of 7 and pinned (`ccb89e0`): 93 songs, 2,297 windows, 233,605 labelled frames, 6.027 h. Three arms (C0, C1, R), 6 new seeds; the main measure is sevenths at equal count, +2.0 required. Not trained. Docs: `docs/teachers/F_RWC_V1.md` + `-VIE.md`. Next: PhatLavar runs t07 on Kaggle. |
 | 2026-12-29 | F-RWC-v1 returned from Kaggle and verified (`94a7fa6`): **RWC HELPS**, on the same 110 exposed songs. Sevenths at equal count: R − C1 +4.31 [1.75, 7.17], R − C0 +4.83; overall Tetrads +1.90 and +1.80; all ten limits hold. Mostly `min7`. Arm R, seed 20310110, update 8,000 is a candidate only, non-commercial; frozen F + HMM unchanged. Next: open, PhatLavar decides. |
+| 2026-12-29 | PhatLavar: RWC-Pop qualified but is NOT adopted into F's official training set yet; first find and check more new datasets, then combine those that qualify and train together. L8 on songs stays the base recipe, frozen F + HMM unchanged. Survey update from metadata and labels only: [section](docs/baselines/F_AUXILIARY_DATA_PLAN.md#direction-and-survey-update--29-december-2026). Next: AUX-AUDIT-v4 (JazzSAMBA, BPSD v3) is being drafted; not locked, no download approved. |
 
 ## 10. Copyable onboarding prompt
 
