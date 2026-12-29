@@ -39,7 +39,7 @@ src/acr/
   experiments/
     step0/run.py         # Step 0 F + HMM control
     s2a/{targets,run}.py # S2a pseudo-label bank and student stages
-    auxaudit/            # AUX-AUDIT-v1 to v3 auxiliary-data admission audit (run, probe, amend, pitch_check, note_range, aam_content, v2_audit, v2_pitch, v2_decide, v22_validation, v22_secd, v22_decide, v23_worlds, v23_notes, v23_decide, v3_common, v3_meters, v3_audit, v3_decide); readers in data/auxaudit/
+    auxaudit/            # AUX-AUDIT-v1 to v4 auxiliary-data admission audit (run, probe, amend, pitch_check, note_range, aam_content, v2_audit, v2_pitch, v2_decide, v22_validation, v22_secd, v22_decide, v23_worlds, v23_notes, v23_decide, v3_common, v3_meters, v3_audit, v3_decide, v4_common, v4_data, v4_meters, v4_download, v4_audit, v4_decide); readers in data/auxaudit/
     f_aux/               # F-AUX-v1 and v2: teacher F with auxiliary clips; F-LEN-v1 and v2: training length (protocol, cache, check, run, score, confirm = F-AUX-v2 scorer, length = F-LEN-v1 scorer, length_v2 = F-LEN-v2 scorer, export, toy)
     f_aam/               # F-AAM-v1: AAM songs for teacher F (run = local data stage, mixes, labels, inputs = input ZIP and pins, score); training runs through f_aux/run.py with configs/teachers/f-aam-v1.json. Notebook t06, receipts in reports/teachers/f-aam-v1/
     f_rwc/               # F-RWC-v1: RWC-Pop for teacher F (run = local data stage and pins, relabel = second label reader, equal_count, score); training runs through f_aux/run.py with configs/teachers/f-rwc-v1.json. Notebook t07, receipt in reports/teachers/f-rwc-v1/
