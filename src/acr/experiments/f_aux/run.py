@@ -5,11 +5,12 @@
 
 The config names the protocol, its seeds and its arms: C0, C1, M and P in F-AUX-v1; P, S and C0 in
 F-AUX-v2; C0, L4 and L8 in F-LEN-v1; L8 and L16 in F-LEN-v2; C0, C1 and A in F-AAM-v1; C0, C1 and R
-in F-RWC-v1. The --cache of the last two is the AAM or RWC input. The arms of the F-LEN studies
-differ only in length and need no --cache. Arms share initial weights and song windows within a
-seed. A finished run is kept; a stopped run restarts from zero and only with --restart-cause, since
-F-LEN-v1 together with its whole seed. Selection scores are saved, never printed. F-LEN-v2 also
-records where an early-stopping rule would have stopped; training itself always runs to the end.
+in F-RWC-v1; C0, R and RB in F-MIX-v1. The --cache of the last three is their AAM, RWC or RWC and
+BPSD input. The arms of the F-LEN studies differ only in length and need no --cache. Arms share
+initial weights and song windows within a seed, F-MIX-v1's R and RB also the RWC windows. A
+finished run is kept; a stopped run restarts from zero and only with --restart-cause, since F-LEN-v1
+together with its whole seed. Selection scores are saved, never printed. F-LEN-v2 also records where
+an early-stopping rule would have stopped; training itself always runs to the end.
 The verdict needs every run; `score.SCORERS` names each study's scorer.
 """
 
@@ -32,16 +33,27 @@ from acr.data import chroma
 from acr.data.clip_cache import load, section_sha256, validate
 from acr.data.windows import Windows
 from acr.evaluation.btc import evaluate
-from acr.experiments.f_aam import inputs as source_inputs
+from acr.experiments.f_aam import inputs
 from acr.experiments.f_aux import toy
 from acr.experiments.f_aux.check import load_songs
-from acr.experiments.f_aux.protocol import ARMS, PLAN, SOURCES, SPECS, extra_source, load_plan
+from acr.experiments.f_aux.protocol import (
+    ARMS,
+    PLAN,
+    SOURCES,
+    SPECS,
+    extra_source,
+    load_plan,
+    source_inputs,
+)
+from acr.experiments.f_aux.score import shared_draws
+from acr.experiments.f_mix.draws import PieceSampler
 from acr.models.btc import verify_vendor
 from acr.training import btc, loop
 from acr.training.two_stream import optimizer_step
 
 REPLAY = ("C1", "S")  # extra windows are songs; M and P take auxiliary clips, A and R a dataset
-MIXED = ("C1", "M", "A", "R")  # extra windows in every update, with their own share of the loss
+# Extra windows in every update, with their own share of the loss.
+MIXED = ("C1", "M", "A", "R", "RB")
 PRETRAINED = ("P", "S")
 
 
@@ -110,12 +122,32 @@ def extra_sampler(plan, arm, seed, songs, clips):
     return None
 
 
+def joined_samplers(plan, arm, seed, songs, clips, updates):
+    """{source: (sampler, its windows, windows per update)} of an arm that joins several sources."""
+    result = {}
+    for part in plan["extra"]["streams"].get(arm, ()):
+        name, count, start = part["source"], part["windows"], seed + part["rng_seed_offset"]
+        if name == "replay":
+            result[name] = song_sampler(plan, start, songs), songs, count
+        elif part.get("draw") == "piece by length":
+            sampler = PieceSampler(name, clips[name].windows, start, updates * count)
+            result[name] = sampler, clips, count
+        else:
+            sampler = loop.SourceSampler({name: len(clips[name])}, [name], start)
+            result[name] = sampler, clips, count
+    return result
+
+
+def joins_sources(plan):
+    return "streams" in (plan.get("extra") or {})
+
+
 def rights_text(plan, arm):
     """Licence note kept beside the checkpoints of an arm trained on restricted data, or None."""
     rights = plan.get("rights")
     if not rights or arm not in rights["arms"]:
         return None
-    return rights["text"] + "\n"
+    return rights.get("text_by_arm", {}).get(arm, rights["text"]) + "\n"
 
 
 def song_sampler(plan, seed, songs):
@@ -136,16 +168,21 @@ def planned_streams(plan, arm, seed, songs, clips, settings):
             result.update(json.dumps(sampler.draw(size)).encode())
         return result.hexdigest()
 
-    extra = extra_sampler(plan, arm, seed, songs, clips)
     draws = settings["updates"]
-    if arm in PRETRAINED:
-        draws = settings["pretraining_updates"] * settings["global_batch"]
-        draws //= settings["extra_windows"]
+    if joins_sources(plan):
+        parts = joined_samplers(plan, arm, seed, songs, clips, draws)
+        planned = {name: stream(sampler, draws, n) for name, (sampler, _, n) in parts.items()}
+    else:
+        extra = extra_sampler(plan, arm, seed, songs, clips)
+        if arm in PRETRAINED:
+            draws = settings["pretraining_updates"] * settings["global_batch"]
+            draws //= settings["extra_windows"]
+        planned = stream(extra, draws, settings["extra_windows"]) if extra else None
     return dict(
         songs=stream(
             song_sampler(plan, seed, songs), settings["updates"], settings["global_batch"]
         ),
-        extra=stream(extra, draws, settings["extra_windows"]) if extra else None,
+        extra=planned or None,
     )
 
 
@@ -202,22 +239,53 @@ class Stream:
             for c in self.windows
         }
 
+    def digest(self):
+        return self.hash.hexdigest()
+
+
+class JoinedStream:
+    """One batch from several sources, each drawn, hashed and counted on its own."""
+
+    def __init__(self, parts):
+        self.parts = {name: (Stream(s, pools), count) for name, (s, pools, count) in parts.items()}
+
+    def batch(self, size):
+        if size != sum(count for _, count in self.parts.values()):
+            raise ValueError("The sources do not fill the extra windows of one update")
+        batches = [stream.batch(count) for stream, count in self.parts.values()]
+        return tuple(torch.cat(values) for values in zip(*batches))
+
+    def exposure(self):
+        return {c: row for stream, _ in self.parts.values() for c, row in stream.exposure().items()}
+
+    def digest(self):
+        return {name: stream.digest() for name, (stream, _) in self.parts.items()}
+
+
+def open_extra(plan, arm, seed, songs, clips, settings):
+    """The extra windows of one arm as a stream, or None."""
+    if joins_sources(plan):
+        parts = joined_samplers(plan, arm, seed, songs, clips, settings["updates"])
+        return JoinedStream(parts) if parts else None
+    sampler = extra_sampler(plan, arm, seed, songs, clips)
+    return Stream(sampler, songs if arm in REPLAY else clips) if sampler else None
+
 
 def prepare(plan_path, cache, smoke):
-    """Songs and the windows of the clips or dataset; the smoke uses synthetic data only."""
+    """Songs and the windows of the clips or datasets; the smoke uses synthetic data only."""
     plan = load_plan(plan_path)
-    source = extra_source(plan)
+    sources = source_inputs(plan, cache)
     verify_vendor()
     if smoke:
-        clips = toy.dataset(source["name"]) if source else toy.clips()
+        clips = {k: v for name in sources for k, v in toy.dataset(name).items()} or toy.clips()
         return plan, toy.songs(), clips, dict(toy=True)
-    if source:
-        windows, metadata = source_inputs.load(cache, plan)
+    if sources:
+        windows, hashes = {}, {}
+        for name, (view, folder) in sources.items():
+            found, hashes[name + "_metadata_sha256"] = inputs.load(folder, view)
+            windows.update(found)
         data, _ = load_songs(plan)
-        hashes = {
-            source["name"] + "_metadata_sha256": metadata,
-            "song_metadata_sha256": data["cache_metadata_sha256"],
-        }
+        hashes["song_metadata_sha256"] = data["cache_metadata_sha256"]
         return plan, data, windows, hashes
     if "auxiliary" not in plan:
         data, _ = load_songs(plan)
@@ -301,6 +369,8 @@ def restart_seed(folder, arms, arm, cause):
 def check_pairing(root, seed, arm, initial, streams, arms=ARMS, prefixes=None):
     """Same weights and song draws in every finished arm of the seed; M and P share clips.
 
+    Arms that join several sources share the draws of every source they have in common.
+
     With `prefixes`, the arms differ in length and only the draws they share are compared.
     """
     for other in arms:
@@ -320,6 +390,9 @@ def check_pairing(root, seed, arm, initial, streams, arms=ARMS, prefixes=None):
             raise ValueError(f"Song draws differ from arm {other} of seed {seed}")
         if {arm, other} == {"M", "P"} and record["streams"]["extra"] != streams["extra"]:
             raise ValueError("M and P do not share the auxiliary draws")
+        for source, draws in shared_draws({arm: dict(streams=streams), other: record}).items():
+            if len(set(draws.values())) != 1:
+                raise ValueError(f"{source} draws differ from arm {other} of seed {seed}")
 
 
 def selection_score(model, data, sources):
@@ -440,8 +513,7 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
         initial = record["initial_state_sha256"]
         check_pairing(root, seed, arm, initial, streams, plan["order"], prefixes)
         song_stream = Stream(song_sampler(plan, seed, songs), songs)
-        sampler = extra_sampler(plan, arm, seed, songs, clips)
-        extra_stream = Stream(sampler, songs if arm in REPLAY else clips) if sampler else None
+        extra_stream = open_extra(plan, arm, seed, songs, clips, settings)
         if device == "cuda":
             torch.cuda.reset_peak_memory_stats()
 
@@ -525,7 +597,7 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
             losses, extra_losses = [], []
         drawn = dict(
             songs=song_stream.hash.hexdigest(),
-            extra=extra_stream.hash.hexdigest() if extra_stream else None,
+            extra=extra_stream.digest() if extra_stream else None,
         )
         if drawn != streams:
             raise ValueError("Window draws differ from the planned streams")
@@ -582,7 +654,7 @@ def main():
     parser.add_argument("--restart-cause")
     args = parser.parse_args()
     plan = load_plan(args.plan)
-    if args.cache is None and not args.smoke and ("auxiliary" in plan or extra_source(plan)):
+    if args.cache is None and not args.smoke and ("auxiliary" in plan or source_inputs(plan)):
         parser.error("--cache is required outside the smoke")
     run(
         args.plan,

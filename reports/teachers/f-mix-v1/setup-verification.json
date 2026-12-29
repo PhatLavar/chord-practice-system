@@ -1,0 +1,80 @@
+{
+  "protocol": "f-mix-v1",
+  "date": "2026-12-29",
+  "base_revision": "ddaa654dbd60a3fac581316fb9d0e0f893448c9e",
+  "scope": "Local CPU checks before the commit. No model was trained for a result.",
+  "tests": {
+    "command": "PYTHONPATH=\"src;tests\" python -m unittest <module>",
+    "passed": {
+      "test_f_mix": "25, 1 skipped (long replay, see old_studies)",
+      "test_f_mix_data": 21,
+      "test_matrix_f_mix": 6,
+      "test_f_rwc + test_f_rwc_data + test_matrix_f_rwc": "35 (1 skipped) + 18 + 5",
+      "test_f_aam + test_f_aam_data + test_matrix_f_aam": "all passed",
+      "test_f_aux, test_f_aux_v2, test_f_len, test_f_len_v2 and their matrix modules": "all passed",
+      "test_aux_audit_v3, _v3_run, _v4, _v4_run": 107,
+      "test_notebook_setup": "7, 2 skipped"
+    }
+  },
+  "trial_data_stage": {
+    "command": "python -I -m acr.experiments.f_mix.run --trial",
+    "checks_passed": 7,
+    "recordings": 124,
+    "windows": 5096,
+    "labelled_frames": 535007,
+    "ignored_maj7_frames": 1313,
+    "labelled_hours_each_work_once": 3.5497,
+    "dominant_hours_each_work_once": 0.987,
+    "compared_frames": 549448,
+    "different_frames": 0,
+    "zip_bytes": 65033847,
+    "zip_sha256": "8f64aa89a7ec95c5236cd7f799d670a292a41a8c57303979d3306d845093831b",
+    "note": "two trials gave the same bytes; never an input for training"
+  },
+  "old_studies": {
+    "f_rwc_v1_scorer": "all fields equal to reports/teachers/f-rwc-v1/verdict.json, from the returned runs",
+    "dominant_alone_as_in_M3": {
+      "R-C1": [
+        1.51,
+        1.02
+      ],
+      "R-C0": [
+        2.29,
+        0.55
+      ],
+      "C1-C0": [
+        0.81,
+        0.54
+      ]
+    },
+    "draws": "F-AAM-v1 seed 20300110 and F-RWC-v1 seed 20310110 equal their saved hashes"
+  },
+  "real_data_smoke": "install, input check and 4 updates per arm on CPU with the trial input; the rehearsal mark was lifted in that process only. The song cache on this PC has other metadata hashes than the pinned Kaggle ones, so the input check says stop here.",
+  "not_verified": [
+    "GPU and Kaggle",
+    "the notebook run as a whole",
+    "the real data stage and its pins",
+    "time and memory with eight extra windows",
+    "the scorer on real R and RB runs"
+  ],
+  "sha256_lf": {
+    "configs/teachers/f-mix-v1.json": "75c3363ef2fffe50994381967a3e5badbafcef592f87fd5bd91c2555a47b4973",
+    "notebooks/teachers/t08_f_mix.ipynb": "0d92a9f2be611cf9b21a6032cbf478d53cf535ecd99049b1c1b6c9d24ace2d90",
+    "src/acr/experiments/f_mix/__init__.py": "d0ba9c4fb05d491c735c813f143258aa710b276b7ab99998243b904e96917ffd",
+    "src/acr/experiments/f_mix/draws.py": "4a16ffe3de0d51ba718510032f6de9889f41644fbf02faefc795aff17aba9f3a",
+    "src/acr/experiments/f_mix/relabel.py": "9f324563a06566e193f988aa0ab7d272c6e9b82138718787da9f8e5a9a72e67b",
+    "src/acr/experiments/f_mix/run.py": "38ea4ff7771f54a39a1e946bd66c726ef4b8fe495c11910ac13669369bc13bb9",
+    "src/acr/experiments/f_mix/score.py": "548852d365fce7da331258813b18893a98817b1714c290298cfc0482f7ddb3da",
+    "src/acr/experiments/f_aam/inputs.py": "9c73414bb8ea98742f976005d4b580f375fab2ca3a5a098567f8b851d7d90b38",
+    "src/acr/experiments/f_aam/score.py": "862b9d37ef38faf91ec35a040c861a6b64fc6e071ae0b7e5f51ebdfc8a4cd807",
+    "src/acr/experiments/f_aux/check.py": "2d91fb981110a611696410f3aed20431ff8fc5d6d6d186917bf3ad77be847bec",
+    "src/acr/experiments/f_aux/export.py": "9e4eb3dd47536503ff0f966770ccca8b5fbe57cc5f8055cbdb8d8216cb0b62ef",
+    "src/acr/experiments/f_aux/protocol.py": "23653ba9f1c457797d4602ef6b1d69c3f2b1048b9cf8624b7bf08c60149f81ff",
+    "src/acr/experiments/f_aux/run.py": "a25892624d7d1d7a55bb1a681f97e32955822aaa8b6981a6ef27029e8e816b06",
+    "src/acr/experiments/f_aux/score.py": "09c131f7813e32a955a70154dd4df6e62d971219321b41b65b0d8949da5e6df5",
+    "src/acr/experiments/f_aux/toy.py": "28834a8e30b39fca80e35e8ec3dbf8b808dae02b324d61437318470581978680",
+    "src/acr/experiments/f_rwc/equal_count.py": "a65ebf3e95077c829bba3e6a9b6bc58e4a9bc468316fa32f4aea90a2c8e7212f",
+    "src/acr/experiments/f_rwc/run.py": "96428cdedcbfadbb6cf6eae0d41ac99af8536cdc3dfd57dd01577364485c5445",
+    "src/acr/experiments/f_rwc/score.py": "f61a96fa571c870eadb354dde2d1db4f5d38838d49296e33826fa8f67651ca2f"
+  }
+}

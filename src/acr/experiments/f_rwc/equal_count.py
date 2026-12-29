@@ -30,6 +30,7 @@ MINOR = ("min", "min7")
 CHECKPOINTS = dict(selected="best.pt", last="last.pt")
 SYMBOLS = btc_symbols(torch.arange(OUTPUTS))
 IS_SEVENTH = np.array([quality_of(symbol) in SEVENTHS for symbol in SYMBOLS])
+IS_DOMINANT = np.array([quality_of(symbol) == "7" for symbol in SYMBOLS])
 
 
 class Invalid(ValueError):
@@ -39,13 +40,13 @@ class Invalid(ValueError):
 # Outputs -------------------------------------------------------------------------------------
 
 
-def split(logits):
-    """What a constant can change. logits: frames x 170 outputs.
+def split(logits, moved=IS_SEVENTH):
+    """What a constant can change. logits: frames x 170 outputs. moved: the outputs that get it.
 
     Best seventh, best other output, and the margin between them: with a constant c the answer is
     the seventh exactly where margin < c.
     """
-    sevenths, others = np.flatnonzero(IS_SEVENTH), np.flatnonzero(~IS_SEVENTH)
+    sevenths, others = np.flatnonzero(moved), np.flatnonzero(~moved)
     first = sevenths[logits[:, sevenths].argmax(1)]
     second = others[logits[:, others].argmax(1)]
     rows = np.arange(len(logits))
@@ -61,17 +62,17 @@ def answers(outputs, constant=0.0):
     }
 
 
-def seventh_time(ids, intervals):
+def seventh_time(ids, intervals, moved=IS_SEVENTH):
     """Percent of the whole timeline that is called a seventh; a tail without frames counts too."""
     called = total = 0.0
     for rid, values in ids.items():
         seconds = np.diff(intervals[rid], axis=1).ravel()
-        called += float(seconds[: len(values)][IS_SEVENTH[values]].sum())
+        called += float(seconds[: len(values)][moved[values]].sum())
         total += float(seconds.sum())
     return 100 * called / total
 
 
-def find_constant(outputs, intervals, target):
+def find_constant(outputs, intervals, target, moved=IS_SEVENTH):
     """dict(constant, seventh_time, gap): the constant that comes closest to `target` percent.
 
     outputs: {song: `split`}. intervals: {song: frame intervals, and a tail if there is one}. A
@@ -97,7 +98,7 @@ def find_constant(outputs, intervals, target):
         constant = float(margins[-1]) + 1.0
     else:
         constant = float(margins[best - 1] + margins[best]) / 2
-    found = seventh_time(answers(outputs, constant), intervals)
+    found = seventh_time(answers(outputs, constant), intervals, moved)
     return dict(constant=constant, seventh_time=found, gap=found - target)
 
 
@@ -228,8 +229,11 @@ def load_model(folder, kind):
 
 
 @torch.inference_mode()
-def replay(model, songs):
-    """{song: `split`} on CPU: F's own blocks of 108 frames, a few at a time."""
+def replay(model, songs, dominant=False):
+    """{song: `split`} on CPU: F's own blocks of 108 frames, a few at a time.
+
+    dominant: also the split for a constant on the 12 outputs of `7` alone, under that name.
+    """
     result = {}
     for rid, song in songs.items():
         count = len(song["x"])
@@ -242,6 +246,8 @@ def replay(model, songs):
         if not np.isfinite(logits).all():
             raise Invalid(f"{rid}: an output is not finite")
         result[rid] = split(logits)
+        if dominant:
+            result[rid]["dominant"] = split(logits, IS_DOMINANT)
     return result
 
 
@@ -262,7 +268,8 @@ def seed_scores(task):
     """All arms of one seed at one checkpoint. task: see `score.equal_counts`.
 
     pairs: [(target arm, arm that is moved to its count)]. curve: percents of seventh time to which
-    every arm is moved, for the report only.
+    every arm is moved, for the report only. dominant (optional): also compare `7` alone, after a
+    constant on `7` alone has made both arms say as much of it.
     """
     torch.set_num_threads(1)
     kind, folders, rule = task["kind"], task["folders"], task["rule"]
@@ -274,10 +281,11 @@ def seed_scores(task):
         raise Invalid("The arms of one seed have different references")
     # The toy songs have too few frames for a share, and a GPU smoke is replayed on CPU.
     allowed = None if task["smoke"] else rule["maximum_replay_difference_points"]
+    alone = dict(dominant=True) if task.get("dominant") else {}
     arms, frames = {}, {}
     for arm, folder in folders.items():
         ids, intervals = saved(folder, kind, songs)
-        outputs = replay(load_model(folder, kind), songs)
+        outputs = replay(load_model(folder, kind), songs, **alone)
         check = same_answers(outputs, ids, allowed)
         arms[arm] = dict(ids=ids, outputs=outputs)
         frames[arm] = dict(check, seventh_time=seventh_time(ids, intervals))
@@ -290,6 +298,12 @@ def seed_scores(task):
         for (a, b), found in moved.items():
             if not abs(found["gap"]) <= rule["tolerance_points"]:
                 raise Invalid(f"{b} cannot say as much seventh time as {a}: {found}")
+    dominant = {}
+    for a, b in task["pairs"] if alone else ():
+        outputs = {rid: song["dominant"] for rid, song in arms[b]["outputs"].items()}
+        target = seventh_time(arms[a]["ids"], intervals, IS_DOMINANT)
+        found = find_constant(outputs, intervals, target, IS_DOMINANT)
+        dominant[a, b] = dict(found, target_time=target), answers(outputs, found["constant"])
     curve = {
         (arm, point): find_constant(part["outputs"], intervals, point)
         for arm, part in arms.items()
@@ -310,11 +324,25 @@ def seed_scores(task):
             scores=pooled(songs_b),
             songs={rid: pick(song, SEVENTHS) for rid, song in songs_b.items()},
         )
-    points = defaultdict(dict)
+    points, rest = defaultdict(dict), {}
     for (arm, point), found in curve.items():
         numbers = pooled(at(arm, found))
         points[arm][str(point)] = dict(
             found, sevenths=numbers["sevenths"], tetrads=numbers["tetrads"]
+        )
+    if alone:
+        rest["dominant"] = dict(
+            raw={a: {rid: pick(song, ("7",)) for rid, song in v.items()} for a, v in raw.items()},
+            pairs={
+                f"{a}-{b}": dict(
+                    found,
+                    songs={
+                        rid: pick(song, ("7",))
+                        for rid, song in scores_of(ids, intervals, first).items()
+                    },
+                )
+                for (a, b), (found, ids) in dominant.items()
+            },
         )
     return dict(
         replay=frames,
@@ -327,4 +355,5 @@ def seed_scores(task):
         },
         pairs=pairs,
         curve=dict(points),
+        **rest,
     )

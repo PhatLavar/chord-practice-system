@@ -23,7 +23,7 @@ from acr.experiments.f_aux.confirm import (
     songs_losing_no_chord,
     verdict_rows,
 )
-from acr.experiments.f_aux.protocol import PLAN_AAM, extra_source, load_plan
+from acr.experiments.f_aux.protocol import PLAN_AAM, load_plan, source_inputs
 from acr.experiments.f_aux.run import settings_for
 from acr.experiments.f_aux.score import (
     SCORERS,
@@ -65,12 +65,16 @@ def numbers(result):
 
 def input_problems(root, folders, plan):
     """The own input of every run, and the parity and input checks of the notebook."""
-    problems, pin = [], plan["inputs"]["cache_metadata_sha256"]
-    source = extra_source(plan)["name"]
+    problems = []
+    pins = {
+        source: view["inputs"]["cache_metadata_sha256"]
+        for source, (view, _) in source_inputs(plan).items()
+    }
     for (seed, arm), folder in folders.items():
         used = read_json(folder / "run.json")["identity"]["inputs"]
-        if pin is None or used.get(f"{source}_metadata_sha256") != pin:
-            problems.append(f"{seed}/{arm}: {source.upper()} input differs from its pin")
+        for source, pin in pins.items():
+            if pin is None or used.get(f"{source}_metadata_sha256") != pin:
+                problems.append(f"{seed}/{arm}: {source.upper()} input differs from its pin")
     for name in ("parity.json", "input-check.json"):
         path = Path(root).parent / "checks" / name
         if not path.is_file() or read_json(path)["status"] != "pass":
@@ -78,11 +82,11 @@ def input_problems(root, folders, plan):
     return problems
 
 
-def limit_table(contrast, rule, arm="A"):
-    """The treatment against C0 for every limited metric. A change of exactly the limit passes."""
+def limit_table(contrast, rule, arm="A", base="C0"):
+    """`arm` against `base` for every limited metric. A change of exactly the limit passes."""
     table = {}
     for key, limit in rule["limits"].items():
-        change = contrast(arm, "C0", key)
+        change = contrast(arm, base, key)
         loss = change["mean"] if key in RISES else -change["mean"]
         table[key] = dict(
             holds=loss <= limit, limit=limit, change=change, luck_percent=rule["luck_percent"][key]

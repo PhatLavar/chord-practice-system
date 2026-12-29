@@ -28,7 +28,7 @@ from acr.experiments.f_aux.confirm import (
     verdict_rows,
 )
 from acr.experiments.f_aux.protocol import PLAN_RWC, load_plan
-from acr.experiments.f_aux.run import settings_for
+from acr.experiments.f_aux.run import rights_text, settings_for
 from acr.experiments.f_aux.score import (
     SCORERS,
     WORKERS,
@@ -57,8 +57,10 @@ ACTIONS = {
 # Equal count over all seeds ------------------------------------------------------------------
 
 
-def equal_counts(plan, folders, rule, contrasts=CONTRASTS, kinds=KINDS, smoke=False, workers=1):
-    """{(seed, checkpoint): `seed_scores`}. The curve is computed for the last checkpoint only."""
+def equal_counts(
+    plan, folders, rule, contrasts=CONTRASTS, kinds=KINDS, smoke=False, workers=1, dominant=False
+):
+    """{(seed, checkpoint): `seed_scores`}. Curve and `dominant`: at the last checkpoint only."""
     seeds = sorted({seed for seed, _ in folders})
     tasks = {
         (seed, kind): dict(
@@ -69,6 +71,7 @@ def equal_counts(plan, folders, rule, contrasts=CONTRASTS, kinds=KINDS, smoke=Fa
             rule=rule,
             curve=rule["curve_points"] if kind == "last" else (),
             smoke=smoke,
+            dominant=dominant and kind == "last",
         )
         for kind in kinds
         for seed in seeds
@@ -138,6 +141,12 @@ def agreement_problems(rows, found):
                 if not abs(part["scores"][own] - rows[seed][arm][usual]) <= AGREEMENT:
                     problems.append(f"{seed}/{arm} {kind}: two scorers disagree on {own}")
     return problems
+
+
+def add_minor_chord(rows, found):
+    for seed, arms in rows.items():
+        for arm, row in arms.items():
+            row["minor_chord"] = found[seed, "last"]["raw"][arm]["scores"]["minor_chord"]
 
 
 # Decision ------------------------------------------------------------------------------------
@@ -214,13 +223,13 @@ def decide(rows, equal, equal_selected, few, rule):
 # Report --------------------------------------------------------------------------------------
 
 
-def report(plan, results, folders, rows, found, equal):
+def report(plan, results, folders, rows, found, equal, contrasts=CONTRASTS):
     """Report only: equal counts, curves, confusions, raw contrasts, training loss, every run."""
     contrast, bootstrap = paired_contrast(rows), plan["decision"]["bootstrap"]
     keys = [k for k in next(iter(rows.values()))["R"] if k not in ("tetrads", "selected_tetrads")]
     raw = {}
     songs = {kind: billboard_songs(results, plan, "scores", kind) for kind in KINDS}
-    for a, b in CONTRASTS:
+    for a, b in contrasts:
         raw[f"{a}-{b}"] = dict(
             last=contrast(a, b),
             selected=contrast(a, b, "selected_tetrads"),
@@ -277,12 +286,12 @@ def report(plan, results, folders, rows, found, equal):
 
 
 def rights_problems(plan, folders):
-    """Every run of an RWC-trained arm must carry the non-commercial note."""
-    rights, problems = plan["rights"], []
+    """Every run of an arm trained on restricted data must carry its note, and no other run."""
+    problems = []
     for (seed, arm), folder in folders.items():
-        path = folder / rights["file"]
-        marked = path.is_file() and path.read_text(encoding="utf-8").strip() == rights["text"]
-        if marked != (arm in rights["arms"]):
+        path = folder / plan["rights"]["file"]
+        found = path.read_text(encoding="utf-8") if path.is_file() else None
+        if found != rights_text(plan, arm):
             problems.append(f"{seed}/{arm}: wrong non-commercial mark")
     return problems
 
@@ -315,9 +324,7 @@ def evaluate_matrix(root, plan_path=PLAN_RWC, smoke=False, workers=WORKERS):
         return invalid([str(error)])
     if problems := agreement_problems(rows, found):
         return invalid(problems)
-    for seed, arms in rows.items():
-        for arm, row in arms.items():
-            row["minor_chord"] = found[seed, "last"]["raw"][arm]["scores"]["minor_chord"]
+    add_minor_chord(rows, found)
     equal = {kind: equal_summary(found, kind, CONTRASTS, rule["bootstrap"]) for kind in KINDS}
     few = without_top_songs(found, CONTRASTS[0], rule["notes"]["few_songs"])
     decision = decide(rows, equal["last"], equal["selected"], few, rule)

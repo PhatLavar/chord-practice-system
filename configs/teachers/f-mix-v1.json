@@ -1,0 +1,546 @@
+{
+  "protocol": "f-mix-v1",
+  "stage": "RWC-Pop and BPSD windows at 8,000 updates",
+  "kind": "Teacher F (BTC, NNLS24): which data goes into its training set: songs, songs + RWC-Pop, or songs + RWC-Pop + BPSD v3? Development claim only, on 110 exposed songs.",
+  "tag": "exp/f-mix-v1",
+  "locked": {
+    "date": "2026-12-29",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer-fmix-v1.md",
+        "sha256": "877a5554dfe2b2c7a16aaf3f838882eee9306a18fabf3474146d9c596a44a946"
+      }
+    ],
+    "decisions": "FMIX-D1 to FMIX-D6 as recommended; nothing protected is opened",
+    "not_approved": "a dataset download, uploading RWC or BPSD audio, protected data, replacing the frozen teacher, or any further training",
+    "inherits": "f-rwc-v1 (arm R, C1's replay draws, equal count, limits, caps), f-len-v1 (base recipe L8), aux-audit-v3 (RWC-Pop ADMIT), aux-audit-v4 (BPSD v3 ADMIT)"
+  },
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "model_config": {
+    "path": "configs/baselines/btc-b11-guitarset-batch16.json",
+    "feature_size": 24
+  },
+  "seeds": [
+    20320110,
+    20320120,
+    20320130,
+    20320140,
+    20320150,
+    20320160
+  ],
+  "arms": {
+    "C0": "songs only: F-LEN's base recipe L8, trained again",
+    "R": "4 RWC-Pop windows and 4 replayed song windows (1 GuitarSet, 1 SWD, 2 Billboard) per update",
+    "RB": "the same 4 RWC-Pop windows and 4 BPSD windows per update"
+  },
+  "order": [
+    "C0",
+    "R",
+    "RB"
+  ],
+  "restart": "seed",
+  "training": {
+    "updates": 8000,
+    "check_every": 400,
+    "global_batch": 16,
+    "microbatch": 16,
+    "learning_rate": 0.0001,
+    "source_proportions": {
+      "guitarset": 1,
+      "swd": 1,
+      "billboard": 2
+    },
+    "selection_sources": [
+      "guitarset",
+      "swd"
+    ],
+    "augmentation": null,
+    "early_stopping": false,
+    "hmm": false,
+    "selection": "earliest strict maximum of the mean of GuitarSet and SWD dev Tetrads",
+    "learning_rate_schedule": "1e-4 to update 4,000, 5e-5 to update 6,000, then 2.5e-5"
+  },
+  "extra": {
+    "windows_per_update": 8,
+    "song_weight": 0.6666666666666666,
+    "extra_weight": 0.3333333333333333,
+    "streams": {
+      "R": [
+        {
+          "source": "rwc",
+          "windows": 4,
+          "rng_seed_offset": 2000
+        },
+        {
+          "source": "replay",
+          "windows": 4,
+          "rng_seed_offset": 1000
+        }
+      ],
+      "RB": [
+        {
+          "source": "rwc",
+          "windows": 4,
+          "rng_seed_offset": 2000
+        },
+        {
+          "source": "bpsd",
+          "windows": 4,
+          "rng_seed_offset": 3000,
+          "draw": "piece by length"
+        }
+      ]
+    }
+  },
+  "normalization": {
+    "mean": 0.4142470895443604,
+    "std": 0.7744170711982774,
+    "fit_partition": "train",
+    "refit_check_tolerance": 1e-06
+  },
+  "protected": {
+    "guitarset_players": [
+      "04"
+    ],
+    "billboard_partitions": [
+      "test",
+      "train_hidden"
+    ],
+    "rule": "never opened, scored or packaged"
+  },
+  "tools": {
+    "root": "runs/external/nnls-billboard",
+    "base_root": "runs/external/nnls-tools",
+    "host_sha256": "fd4d8c2bb62ff8c05d9fa5b7c89ebf43076c8ade452f123b966074966f7a1fd6",
+    "host_binary_sha256": "45a87177f3907ddc5e04309033f0abef5fe78e421c5b3c2410fbf492b0f3fc25",
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "transform_sha256_lf": "f93d582ba52b2b64392652a790f9798596779cf0d4f79a3e5afa541d850d3702",
+    "spectral_rollon_percent": 1
+  },
+  "frozen_sources": {
+    "src/acr/data/chroma.py": "3f2f4e5f04b6421769ff42e52857ad426669c2f541ae66b918eeb9988a45e2e2",
+    "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+    "configs/baselines/billboard-mixture.json": "c62d5fe7533698ffa1fbc2160892c5d4045e415b9a0e91cf93aa2ad9db1a92f1",
+    "configs/baselines/btc-b11-guitarset-batch16.json": "6ae4d209c12fbd2737da5a901066f398d1555d2cd8145974cb1306a7813e6bfd",
+    "src/acr/data/auxaudit/rwc.py": "71508e4d5fede67460a047c33b59fb7d8599eb22649e2a555607eccb3a56a16c",
+    "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+    "src/acr/data/windows.py": "352798ae2a312eef9e86ed304ce85ee053d40cb4b9bdb3db59e85e86e522c4fb",
+    "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187",
+    "configs/teachers/f-rwc-v1.json": "60533438a5147f3b6036d1c4233b66aa3fcd6634b9657180e299202ea3930510",
+    "src/acr/data/auxaudit/bpsd.py": "cb65f8fe19850fc2891e5e9c15537a2baefb706eb78ee8f9892006800834f893",
+    "src/acr/experiments/auxaudit/v4_data.py": "a2b16532c2896088a73c84e6f64339f02938a7f64ee62af2f7126230db49a65f"
+  },
+  "earlier_song_cache": {
+    "protocol": "f-rwc-v1",
+    "source": "identity.inputs in run.json of the 18 returned runs",
+    "required": true,
+    "metadata_sha256": {
+      "guitarset": "3f2147a7a94e02267a9766260cb57a2907a2b6b30c7482f5797d9055e55037ba",
+      "swd": "78eda34edc37a12831e21b233b66b44b0f9b7fceb4f24cad1c99e44d88e56393",
+      "billboard": "f8c47895af112db46dd28beb9ce8828af23fe65e073f8d4488e164d3a25f7917"
+    }
+  },
+  "earlier_results": {
+    "protocol": "f-rwc-v1",
+    "path": "reports/teachers/f-rwc-v1/verdict.json",
+    "sha256_lf": "c4f02015262d2f78fbf57349079dbd0f9d26f2ccd023905052b55b466abb89eb"
+  },
+  "bpsd": {
+    "recordings": 124,
+    "works": 32,
+    "versions": [
+      "AS35",
+      "FG58",
+      "FJ62",
+      "WK64"
+    ],
+    "absent": [
+      "Beethoven_Op049No2-01_FJ62",
+      "Beethoven_Op057-01_FJ62",
+      "Beethoven_Op081a-01_FG58",
+      "Beethoven_Op101-01_FJ62"
+    ],
+    "windows": 5096,
+    "labelled_frames": 535007,
+    "ignored": {
+      "type": "maj7",
+      "frames": 1313
+    },
+    "hours_each_work_once": {
+      "labelled": 3.55,
+      "dominant": 0.987
+    },
+    "label_differences": 0,
+    "hours_rounding_seconds_per_recording": 0.0005,
+    "allowed_level": [
+      -0.53,
+      4.96
+    ],
+    "level_percentiles": [
+      1,
+      99
+    ],
+    "overlap": {
+      "billboard_titles": 883,
+      "shared_titles": 0
+    },
+    "audit_config": {
+      "path": "configs/auxaudit/aux-audit-v4.json",
+      "sha256_lf": "780298267fca2302cba5cf558f9d0ef91d2bf298bfb142ccf7c9ad29500ef492"
+    },
+    "audit": {
+      "download": {
+        "path": "reports/aux-audit-v4/bpsd/0-download.json",
+        "sha256_lf": "547424e977bc05c0aaaed734ef3d0c7ce1b0031a73151af906767b33074e611a"
+      },
+      "B": {
+        "path": "reports/aux-audit-v4/b-meters.json",
+        "sha256_lf": "525e9c707af57bc16cb694dfe8c5b63884ca21ff7b77f67af8178546c8465d6a",
+        "table": "reports/aux-audit-v4/b-meters.csv",
+        "table_sha256_lf": "c671d1cb9f22eb54ea2ab4f000ab266ee07cd403180d73bc045ec62224dcb394"
+      },
+      "A": {
+        "path": "reports/aux-audit-v4/bpsd/a-labels.json",
+        "sha256_lf": "da8113383271c4f0e5279428df4805fa2c71f255ad1796e7b84c393f015bc69e",
+        "table": "reports/aux-audit-v4/bpsd/a-labels.csv",
+        "table_sha256_lf": "320d83946832d0641560698f883f0ecc5ae58a2319229dd6f5c4ffc9f60bf639"
+      },
+      "C": {
+        "path": "reports/aux-audit-v4/bpsd/c-files.json",
+        "sha256_lf": "e4a44e03120c7beca8798f51dcdf1f3bb67d3749c1b290ae5a60a56bf4942a87",
+        "table": "reports/aux-audit-v4/bpsd/c-files.csv",
+        "table_sha256_lf": "327322a52b7245c1f44a2bcf6c79f96b1217226b5b9a14280d33ece2c710d11e"
+      },
+      "D": {
+        "path": "reports/aux-audit-v4/bpsd/d-timing.json",
+        "sha256_lf": "78f90d21edec73657aa1a07066561579495e929a0915c3a5efedcf6f4954cf54",
+        "table": "reports/aux-audit-v4/bpsd/d-timing.csv",
+        "table_sha256_lf": "573fa630a1058264691add811fad8d47d58ae931d9c42a55ca410aa8f864856f"
+      },
+      "E": {
+        "path": "reports/aux-audit-v4/bpsd/e-pitch.json",
+        "sha256_lf": "2af30ecd2ce6eb7d9e1013bbfbecd45cb2ddc9a147cf2076e33c5c430cae4605",
+        "table": "reports/aux-audit-v4/bpsd/e-pitch.csv",
+        "table_sha256_lf": "6ab85d436ddfeca571d959468c2d747601a1434d04f9c2b085cf77e2ddbc882e"
+      },
+      "F": {
+        "path": "reports/aux-audit-v4/bpsd/f-played.json",
+        "sha256_lf": "481fee6f21318414e60c9bd605a6dab637aa2ba9303136578b795affec74ad38",
+        "table": "reports/aux-audit-v4/bpsd/f-played.csv",
+        "table_sha256_lf": "7897c6eb7c19e871d53364225c837171569301bde3ef2f0ec87ec27ece49c8da"
+      },
+      "G": {
+        "path": "reports/aux-audit-v4/bpsd/g-decision.json",
+        "sha256_lf": "6781c87071ff96ebc69b8f1d128f30a74bb3b6c811fb04963247b737f5404423",
+        "table": "reports/aux-audit-v4/bpsd/g-decision.csv",
+        "table_sha256_lf": "ee83a87cb4e0e5b0689f4ec55fe22c4f692782dbb80780745d02462ac9c73c41"
+      }
+    },
+    "archive": {
+      "path": "data/raw/aux/bpsd-v3/bpsd-v3.zip",
+      "bytes": 2120561609,
+      "md5": "1e093cf3b7280aa6e20787c911eaa7fb",
+      "sha256": "4fb3f0a49489407b2700bd0ce124ee6cd9c225fa0f39b69ae1a7e924dc27488c"
+    },
+    "chroma": {
+      "folder": "data/processed/aux-audit-v4/bpsd/recordings",
+      "recipe": "spectral rollon 1%, native frames of 2048/44100 s; F takes every second one",
+      "files": {
+        "Beethoven_Op002No1-01_AS35": "525eac481140142febce7c60ce4dd0073b4aafea05534a32f7855aa8af981dad",
+        "Beethoven_Op002No1-01_FG58": "abce07c6ac9e98631dbe9a984e56b451abda2ee17558b6417c3e39e57fb73957",
+        "Beethoven_Op002No1-01_FJ62": "f38555283921e5139c84b16840f73931481433b1829612bbc5a9ee600debb3cf",
+        "Beethoven_Op002No1-01_WK64": "95be883cb39e5dd018d64c810c9a8d376ddb418dd7cd6e15c64c3c67fd7f93f2",
+        "Beethoven_Op002No2-01_AS35": "b8fdd683ba72cd7b2e975542422d041ea193e86b157aaeae39bccf60a8e95b83",
+        "Beethoven_Op002No2-01_FG58": "abff755fa79ca2cacabf29dfc34c55a495b959a7a6268416dddbcd47142ca300",
+        "Beethoven_Op002No2-01_FJ62": "fb8deee8b3578e50cf083676f2c489d2c1a3642618273e32be1fa2de0b4a74b1",
+        "Beethoven_Op002No2-01_WK64": "879aa77674a26e95e48700d26c35fdffad2bcf03d617659d7cfdcca506681c0b",
+        "Beethoven_Op002No3-01_AS35": "e28be8bf509ae9ff29b0e0bc7396f8fbfdc893f0063a5656a1ec126ea80d522d",
+        "Beethoven_Op002No3-01_FG58": "f7056fbf8a8a67c8b03a5d23a67d3d896eee89b8709c465b1c329dc015c24348",
+        "Beethoven_Op002No3-01_FJ62": "b61180bcefb060755d521a2f7e94346be5e348ae1781b02c9f50364481ff3371",
+        "Beethoven_Op002No3-01_WK64": "6db6208fa757d310dd0c477d7ab178a145e1f8ca99eff69430546112b8d3fc7b",
+        "Beethoven_Op007-01_AS35": "f5dc5dc7d210ce244af813d8b87970efbb3840e0fc2719da47eb52b1ba5ea4b1",
+        "Beethoven_Op007-01_FG58": "bc502b3242cc3e223951337cb1ba73eb9d716a7819b88c43eef6b92e9280d023",
+        "Beethoven_Op007-01_FJ62": "edc2e222717f43246528d23f581cf91c802e4924bc00c8eba91f99362d3705b4",
+        "Beethoven_Op007-01_WK64": "2707f77410c2b857843ede92d58648f5b4ca785df48f95b2324c8883b7999355",
+        "Beethoven_Op010No1-01_AS35": "3c33b27661782f0eb96d5d8a4a2c533835876947cab668b83ee1dcae4fad54fe",
+        "Beethoven_Op010No1-01_FG58": "b61a1564d9ae33557d6f7e48e7301785ad05a04f9847451b4d6b4918498ce0e3",
+        "Beethoven_Op010No1-01_FJ62": "26f4b0d608e35f704bdbfbb928628d97a928f72390f0904d42faa46702eef5f8",
+        "Beethoven_Op010No1-01_WK64": "502ac7ac4cf49170b271658c759cb1f403d1c556db6b097afc26f28a6626b572",
+        "Beethoven_Op010No2-01_AS35": "a9326d7b05108ad645a15098bbaab25a80bc7a51775261e309a60b0e4c292d97",
+        "Beethoven_Op010No2-01_FG58": "fb9868174334101cae5e8ba359ab029f0d1b0dde081454cc972a4854b65df9b5",
+        "Beethoven_Op010No2-01_FJ62": "140e00aaf901fe28fb9815dc219a8da276b128387fada78604b3371608026c0c",
+        "Beethoven_Op010No2-01_WK64": "36d132611b2e7b4ae124472032f4f5bb9df770bad8de87723f304b3b7943b696",
+        "Beethoven_Op010No3-01_AS35": "07271d54e43444c392a93d2f7661d3a0f1cbcb3b41c11fe90b27bb4ef7750a7e",
+        "Beethoven_Op010No3-01_FG58": "2cea53cbff84ed6f690179c8b5a751a4bab66e735e411a63159dea9eea95aad5",
+        "Beethoven_Op010No3-01_FJ62": "8f8197a5dac58c1f8bf0232473c368ae9be2a5a82e354daf3158f4bafbdfb8ed",
+        "Beethoven_Op010No3-01_WK64": "d567d60141e3768f32c0b472cb9b14ff336078b224b3d694397e9174fd1a0a2f",
+        "Beethoven_Op013-01_AS35": "61d40491a8c9ebd13bd7cfaea43915580b5fad88c92c2df4caf77ba5d8dbac33",
+        "Beethoven_Op013-01_FG58": "b5847ee9d248ede4c164734bf2f9db0d776f5674b494df6fa1b63f5dfcbb9bd8",
+        "Beethoven_Op013-01_FJ62": "85860005a87d6763c8eef71278fba8bc8d6c6074f016a017cbef5387efe49f7a",
+        "Beethoven_Op013-01_WK64": "04668109236f7a49e008ca3308b54402985b34aeba778c4b4911875ef4e85919",
+        "Beethoven_Op014No1-01_AS35": "36319dce0421e3452018b9babf3eb5ff9e6ac71b5504a89d572df61c52b06785",
+        "Beethoven_Op014No1-01_FG58": "ff40942d63c1beb26b7a56ba1c27401e6d84287915bfc96368c95f217966e3ce",
+        "Beethoven_Op014No1-01_FJ62": "03eb0abace8ecef114ef41736dfd60732f23d1155ebb0dc2290bae9349fb7d16",
+        "Beethoven_Op014No1-01_WK64": "b82485b538815d4bbab51fb8464120372af405f37dea575b341c48327ec54316",
+        "Beethoven_Op014No2-01_AS35": "11184ac0e3cc1b70099ea0a98fb1de94aa4ff4a0b125098abdb29d138ecbc273",
+        "Beethoven_Op014No2-01_FG58": "8ed46c0a31ad80104a964fc6ec74c8741ebbb402ad1c5807606033ba72464b69",
+        "Beethoven_Op014No2-01_FJ62": "1c249bfd8fa31e82b1bfcb4e02d8aafa50d237bb50bcc1ad783e122111dda121",
+        "Beethoven_Op014No2-01_WK64": "92c2c2f70cff2cec2c21f62c689c17366a44c9e7cde8439272d1a994b504edf4",
+        "Beethoven_Op022-01_AS35": "5e40421e2b96ad6e6c3ed23ac975edafefd883f055d365eb3f6eb04f4c2a8c68",
+        "Beethoven_Op022-01_FG58": "0bef17ba613bc16fc1375b70ca5bf6063abbea271e34ef52d19aa1f99f541e90",
+        "Beethoven_Op022-01_FJ62": "daf1097aeee5988a866c775219c494ef2fae743b10409ecd539295266acd80e3",
+        "Beethoven_Op022-01_WK64": "33543a11cd890b67dbc39afe6d7ddabd429d0d29bae40c2e59caa55bbd01e0e8",
+        "Beethoven_Op026-01_AS35": "5ec2dd151e1fd76a6d552a854b4f12d0b77178530c0fa2105a5699ebe8958d32",
+        "Beethoven_Op026-01_FG58": "f23135f7ed91acbae23bf5589a2b499ac3d8f012fada4e9bafdbaed49a5bb399",
+        "Beethoven_Op026-01_FJ62": "862f67472fd0c41d5bf41016f0daea7f9dbd0bf94a4e93ad0ce301d95c2ef37c",
+        "Beethoven_Op026-01_WK64": "a42a7607a4eaa24bd689e168187d3bec4163080701b4555e79d7c6b01cdd15a2",
+        "Beethoven_Op027No1-01_AS35": "55d57a06d9fa95461404b8b390a1b5e4e36209419ea4ed68a2b371920468c9c9",
+        "Beethoven_Op027No1-01_FG58": "596dfcaa378f3be132fdf21e62e7d5fe907109fbf3c89cf6e9db0cd3b192d9bc",
+        "Beethoven_Op027No1-01_FJ62": "8e1484f028050f63e4db059bfb0020fd39caa17075eebd891685cfac59e4c7a0",
+        "Beethoven_Op027No1-01_WK64": "6dcda88987ad099994e2a9636a7d36b22d55e6310006406e02a3a943d51fe20e",
+        "Beethoven_Op027No2-01_AS35": "5dabeb0aa12a3aed81c7657897dce35a9ae6affaee2cc502120cec9386a62c5b",
+        "Beethoven_Op027No2-01_FG58": "4a5d4dd92f6f385720a1dbd9a022fd07939403c007a1dff93f99b938b6bfc58e",
+        "Beethoven_Op027No2-01_FJ62": "11f7166e6e53f15dee2bfc750c094c4234d3c0eb5e155ddbb98d820ebdb853e6",
+        "Beethoven_Op027No2-01_WK64": "7ecc8a285ce497b9a18defe30c44d517a9e794ad169c70b598912226724f6bf2",
+        "Beethoven_Op028-01_AS35": "6c264343677477c6e6bda314939a80aa37c9bf526fdc9ac2d63a47fca74c838f",
+        "Beethoven_Op028-01_FG58": "7328490ccd384e9f072b373705678c92d838779e65538b8d3f765895eb3ed294",
+        "Beethoven_Op028-01_FJ62": "c68ce48fb4c17a88f70e82c19fa755d8c32bbe2c5121ca07bb0f759c00771d89",
+        "Beethoven_Op028-01_WK64": "6317f31c1e0b9cac7f32996ccdcbde90d568b499766248842e2d6350e1941236",
+        "Beethoven_Op031No1-01_AS35": "9dd46faf8f14af11f83a414207d72598f34e022458167c31a5156d5a80028f37",
+        "Beethoven_Op031No1-01_FG58": "f4dad124a1db4d74a43c8bac5fecaed21a42583724635c55baa704f1d6e54fde",
+        "Beethoven_Op031No1-01_FJ62": "4b3b5914e35f8e7e8dbf1771823f323047756923fd405b7316bab7e9e6f2be1e",
+        "Beethoven_Op031No1-01_WK64": "091efd750e4da261aa3d419bbe89c52256b931fbc739403922dcde73e1536de5",
+        "Beethoven_Op031No2-01_AS35": "9125967a2070ba6b61e2cb048922fa03e4d461c6046e38c6fb680e71ce2c4d64",
+        "Beethoven_Op031No2-01_FG58": "fd07f497c9942728e401e6b5de2a39e81a4235a48a6a1328c476158020baa620",
+        "Beethoven_Op031No2-01_FJ62": "7af4c3703f2511283d2f9bc81707f149e64f30f12fe686eaf077ec04ab19d431",
+        "Beethoven_Op031No2-01_WK64": "39b7c7c7116f162e3d463937be3f816e58e9e05ed76b65f861720bcceb95cfde",
+        "Beethoven_Op031No3-01_AS35": "6e9229f9cc74c01309f688344003cecbf9b14d872c434ae6bf0f6249cea66410",
+        "Beethoven_Op031No3-01_FG58": "720799b1e716cd0053a6dbb5ff4bea9739c1ac1c052db6f895d5f316c7729919",
+        "Beethoven_Op031No3-01_FJ62": "4afb3359096ac22e3137f178792447be64e60f6e01c754a7e0f46b0e7dfbd9f7",
+        "Beethoven_Op031No3-01_WK64": "0f757837d9c905829d1d136c40a39143d07ead4837d819b8a308b7968e3248b3",
+        "Beethoven_Op049No1-01_AS35": "e89f2edc732b35b180d290ee6d5a85acc8f7b44e7b87b55a4988d0db5509e91c",
+        "Beethoven_Op049No1-01_FG58": "870d6828e51412527a2e25e148d70fcf08aa2c376941a236b48b5429d2922839",
+        "Beethoven_Op049No1-01_FJ62": "79250dc99e6cd052c4613969f831fd4bacce6c8708a88701ebde3b562118535f",
+        "Beethoven_Op049No1-01_WK64": "858b6b64dff3036757200cd57896e8dba8d1e96b0a148b8c70936bfdc9bdf2e2",
+        "Beethoven_Op049No2-01_AS35": "e98e830203ee583ad1549fe7cfb575db012967457ed3ffef754c1ebc0ae9bb71",
+        "Beethoven_Op049No2-01_FG58": "e91ddbfa037ab38dc10add33ad1637d8cf854977a58e214a7d84b00a171d9310",
+        "Beethoven_Op049No2-01_WK64": "900f047d360e58949f5f6724e15b09a216c26666e75ee1eec19e496b0b4e8d32",
+        "Beethoven_Op053-01_AS35": "d12a9ea8524eeb33d8427a8dc7523db230c28e02ed3a0ebc96b236c70a07655e",
+        "Beethoven_Op053-01_FG58": "74f01f055f8de7663e9767fc9fad6e8b8af1772a8f8982027b4a130fe99991c0",
+        "Beethoven_Op053-01_FJ62": "d67434ad6b75af1dfa9eb5322b61d12e792088f1fe1fccfccd9da7ae076de05e",
+        "Beethoven_Op053-01_WK64": "bea4136d7ca11552f86d868e0cb8cf8aa24bfd00aae39fdceeed20fa15f86442",
+        "Beethoven_Op054-01_AS35": "630b7ae7bba36ea2809adeb34d52c834e2e53a415a20092d9d95d6c4cb281d1c",
+        "Beethoven_Op054-01_FG58": "0a819c1024c9fe58e7405d592bdbc5c416747e2ae3014a9255e8d60bbf6e1137",
+        "Beethoven_Op054-01_FJ62": "b8889b00774af16115535d4469215907a6d2c98c7b4db1ab4ff0ccd53c1ce5a4",
+        "Beethoven_Op054-01_WK64": "1d94099912d55570fa41a9d57318cec8ca8bfe3622cc09422ce3e88f421aeb1d",
+        "Beethoven_Op057-01_AS35": "fdc93a1ade8e2ee02f9449b56b6155126424b503024b2dd617f1e20707f4ffad",
+        "Beethoven_Op057-01_FG58": "3fa876255735803ebb8e520bc72b97e8e5b3127b28db96e7913aa995a6cb0310",
+        "Beethoven_Op057-01_WK64": "cf903c825ddb3d2aa937f3dc914bc07f8008726668d7f4ee91bbb2c683f158a4",
+        "Beethoven_Op078-01_AS35": "9c26fc2b77bfc3b74a72016dc414baced219b81a1873c9619fd0f6e0a1ee1190",
+        "Beethoven_Op078-01_FG58": "e4f0434ae172de00f9ac59d248c3ad9d28514cc6b711031b7a33f19e0075bec6",
+        "Beethoven_Op078-01_FJ62": "db02eaa5c3818725c1ab9faefc0517db9a4c676d26452fb030994fd79420e1ec",
+        "Beethoven_Op078-01_WK64": "8dee6d2ba387000e3a2f19c179e3d9765f58c77299a645bbcc058e8c11b69fe5",
+        "Beethoven_Op079-01_AS35": "f88cc0332f2382121f3d1ce711a3af2997434b9df2232332e9890daa22cd615a",
+        "Beethoven_Op079-01_FG58": "9facdae7c1d78584c814330b24a9adc55f3247d3c80ad877b5f94dd485cdf8b5",
+        "Beethoven_Op079-01_FJ62": "80a96e27c49ed8684af1d5505b2c9348b90b593aaa0c141daac986c7fe8006cb",
+        "Beethoven_Op079-01_WK64": "789d2bda23b83a718a757d3cd4396e09f1a8c82b043832eea1764409b8471d5f",
+        "Beethoven_Op081a-01_AS35": "29558501b29c4f1fc9c0e15bdc428e2a2806ebd87ccd71129c80e20d58a3b312",
+        "Beethoven_Op081a-01_FJ62": "edd84e0b7a8c0a2f34d62ce480746f40cba819e3c0c935d1ef900f727e88e85f",
+        "Beethoven_Op081a-01_WK64": "41cf201cba39803b7ea17ef920d695b8ada9db52497a8f6c5f665db43664bab9",
+        "Beethoven_Op090-01_AS35": "8f01b67671e53f5fbfcf57b27504f6bf082e9fc81e6c4741e9507b6eb297a763",
+        "Beethoven_Op090-01_FG58": "56e137dbe96f4b9f8948e8cef44206008ae81afbae84dbc952ca336571d56cd4",
+        "Beethoven_Op090-01_FJ62": "ec0f58f33d85d46e5d6bd54e4bc2e32cb0e90171170e23c00d5582b4c609fb8a",
+        "Beethoven_Op090-01_WK64": "ff8c6e14a26544219d9485dea47a476d6ce5240743f21f26c21dd6f397b5df62",
+        "Beethoven_Op101-01_AS35": "252f850889ad266a55edeaf2efb3ab807430bef4f317a015983aa00111cc0849",
+        "Beethoven_Op101-01_FG58": "9152a7247d465bdcf7ebfadd57fbb5704f664f30645d696a3a9fbdcf4faef7db",
+        "Beethoven_Op101-01_WK64": "e684d81c0bd466f0bb36e4cf969b5d842bd97293141169fadb5e09c222681f19",
+        "Beethoven_Op106-01_AS35": "ee4a08138708ab24cd85f617497b24ac4133b1bf00cfcd8de23a16d476e0bd51",
+        "Beethoven_Op106-01_FG58": "1aa52719e993c8c14dd8e6a528b44d5e42ae3086bae17c2089b26c90e0702213",
+        "Beethoven_Op106-01_FJ62": "03d949350d03ed9c75cd1f4d27294467a33271f85e696d929200044b0596d347",
+        "Beethoven_Op106-01_WK64": "bd26718a60e7949da7de30ea77b3774981dfa53dbcda9e1e39d5147c1bb98558",
+        "Beethoven_Op109-01_AS35": "c852cedf2d0d87b9bb6436e435b636169623149f44517f705e31ab482171a9f6",
+        "Beethoven_Op109-01_FG58": "df0f0e12354b02e782e9e7e7efebc6427322f5ff887f71cc5e2d4532f062a165",
+        "Beethoven_Op109-01_FJ62": "93647d2c95fdfced71d12fbf307497f62f625a918578420edadb7d4950d99283",
+        "Beethoven_Op109-01_WK64": "651f8115deb0d4e8571fb1c842dee04127c0dbf8bb1d644acfc2a41ea01edb7c",
+        "Beethoven_Op110-01_AS35": "1e97c5dfcb51ce986d35fd16f46df5c0dcf3aebf406fa88e4ba6655d9d122d24",
+        "Beethoven_Op110-01_FG58": "0ffeca8f3d9ffa2b5e0215ef510cd588d9e10dfe3d508119880fba665e33b47c",
+        "Beethoven_Op110-01_FJ62": "972714e65cd988506af107ca67815a9c991d5122d12aecd55f2505f71082b783",
+        "Beethoven_Op110-01_WK64": "f2ae43ee0cd7db868393be293e68193c730213004762619ccaa8b4268bf7a985",
+        "Beethoven_Op111-01_AS35": "c2c78c1090414a22c7a1c77a49946ebc6e5e9e589bbcbf24e18437dc90016d8f",
+        "Beethoven_Op111-01_FG58": "604a010c1b3312cf00ab043b33301078539e23e6265994b7f7394593cda5e97c",
+        "Beethoven_Op111-01_FJ62": "182c3eaa080f9ae8474a4dc538139fac9381e0ba1b3fe1c20a77f856bc987751",
+        "Beethoven_Op111-01_WK64": "a94affb38969ceda8c7f700c5d109b09e6f31c1d9350dd2197da527a89585e9e"
+      }
+    },
+    "labels": {
+      "rules": [
+        "A frame takes the label at its start time.",
+        "One of F's 14 types drops its bass. maj7, and chords spelled by their notes, are ignored. BPSD has no N.",
+        "Inserted silence and measure 322 of Op002No3-01 are ignored; copied passages are kept.",
+        "A chord label whose 24 chroma values are all 0 is ignored; time outside the audio too."
+      ]
+    },
+    "attribution": "Beethoven Piano Sonata Dataset v3 (Johannes Zeitler, Christof Weiß, Vlora Arifi-Müller, Meinard Müller), Zenodo 25488518, TISMIR article 10.5334/tismir.196, CC BY 3.0. Changes: chroma extracted, labels mapped to F's classes, `maj7` ignored."
+  },
+  "rights": {
+    "arms": [
+      "R",
+      "RB"
+    ],
+    "file": "NON-COMMERCIAL.txt",
+    "text": "NON-COMMERCIAL. Every model trained on RWC, and every student of such a model, is non-commercial.\n\nRWC Music Database: Popular Music (Goto et al. 2002; RWC 2.0, Balke et al. 2026), chord labels by Cho and Bello 2011 from rwc-annotations, CC BY-NC 4.0. Changes: chroma extracted, labels mapped to F's classes.\n\nBeethoven Piano Sonata Dataset v3 (Johannes Zeitler, Christof Weiß, Vlora Arifi-Müller, Meinard Müller), Zenodo 25488518, TISMIR article 10.5334/tismir.196, CC BY 3.0. Changes: chroma extracted, labels mapped to F's classes, `maj7` ignored.",
+    "text_by_arm": {
+      "R": "NON-COMMERCIAL. Every model trained on RWC, and every student of such a model, is non-commercial.\n\nRWC Music Database: Popular Music (Goto et al. 2002; RWC 2.0, Balke et al. 2026), chord labels by Cho and Bello 2011 from rwc-annotations, CC BY-NC 4.0. Changes: chroma extracted, labels mapped to F's classes."
+    }
+  },
+  "data_stage": {
+    "work": "data/processed/f-mix-v1",
+    "reports": "reports/teachers/f-mix-v1",
+    "input": "runs/exports/f-mix-v1-inputs.zip",
+    "trial_root": "runs/f-mix-v1-trial"
+  },
+  "inputs_name": "f-mix-v1-inputs",
+  "inputs": {
+    "zip_sha256": null,
+    "manifest_sha256": null,
+    "cache_metadata_sha256": null,
+    "windows_sha256": null,
+    "songs": null,
+    "windows": null,
+    "labelled_frames": null
+  },
+  "parity": {
+    "probes": {
+      "aam": 10
+    },
+    "maximum_absolute_difference": 0.0001
+  },
+  "caps": {
+    "run_seconds": 2700,
+    "total_seconds": 32400,
+    "no_new_seed_after_session_seconds": 34200
+  },
+  "expected_seconds": {
+    "C0": 1000,
+    "R": 1600,
+    "RB": 1600
+  },
+  "decision": {
+    "primary": "Step 1: R - C0, step 2: RB - R; Billboard dev sevenths score at equal count",
+    "checkpoint": "last",
+    "base": {
+      "effect": 2.0,
+      "overall_minimum": 0.0
+    },
+    "added": {
+      "effect": 1.0,
+      "overall_minimum": 0.0,
+      "selected_minimum": 0.0
+    },
+    "hurts": 1.0,
+    "equal_count": {
+      "outputs": [
+        "7",
+        "min7",
+        "maj7"
+      ],
+      "tolerance_points": 0.01,
+      "maximum_replay_difference_points": 0.01,
+      "curve_points": [
+        10,
+        12,
+        15,
+        20
+      ]
+    },
+    "few_songs": 5,
+    "limits": {
+      "guitarset": 1.0,
+      "swd": 1.0,
+      "maj": 3.0,
+      "N": 3.0,
+      "false_N": 1.0,
+      "dominant": 5.0,
+      "min7": 2.0,
+      "sevenths_time": 2.5,
+      "min": 5.0,
+      "minor_chord": 3.0
+    },
+    "luck_percent": {
+      "C0": {
+        "guitarset": 0.0,
+        "swd": 0.0,
+        "maj": 0.0,
+        "N": 0.4,
+        "false_N": 0.0,
+        "dominant": 0.0,
+        "min7": 0.0,
+        "sevenths_time": 0.0,
+        "min": 0.0,
+        "minor_chord": 0.0
+      },
+      "R": {
+        "guitarset": 0.0,
+        "swd": 2.1,
+        "maj": 0.0,
+        "N": 1.9,
+        "false_N": 0.0,
+        "dominant": 0.0,
+        "min7": 0.0,
+        "sevenths_time": 0.0,
+        "min": 0.0,
+        "minor_chord": 0.0
+      }
+    },
+    "luck_of_any_limit_percent": {
+      "C0": 0.4,
+      "R": 4.0
+    },
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261119,
+      "interval": [
+        2.5,
+        97.5
+      ]
+    },
+    "billboard_dev_songs": 110,
+    "candidate_seed": 20320110,
+    "if_not_adopted": {
+      "protocol": "f-len-v1",
+      "arm": "L8",
+      "seed": 20280110,
+      "selected_state_sha256": "fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094"
+    }
+  },
+  "results": {
+    "name": "f-mix-v1-results.zip"
+  },
+  "implementer_readings": [
+    "What this list does not mention is read as in f-rwc-v1's implementer_readings: replay limit, constants, song interval, minor chord right, seventh time, caps, parity, song cache.",
+    "Overall Tetrads in B3, P3 and 'BPSD hurts' are the raw numbers at the last checkpoint, without a constant, as E4 was in F-RWC-v1.",
+    "Equal count: C0 is moved to R's count and, separately, to RB's; in step 2 R is moved to RB's. P4 finds its own constant at the selected checkpoints.",
+    "Exact limits pass (+2.0, +1.0, 0 and every limit); B2 and P2 need a lower end above 0; exactly -1.0 at equal count or overall is 'BPSD hurts'.",
+    "Reasons in SONGS + RWC, first match: BPSD hurts; no useful gain (P1 fails); checks disagree (P2, P3, P4 or RB's B1 to B3 fails); limit (only P5 or RB's B4 fails). All checks and limits are reported in every case. This names the reason only, never the verdict.",
+    "Luck rates per limit are M1's: against C0 those of R - C0 (N 0.4%, the others 0), against R those of R - C1 (SWD 2.1%, N 1.9%, the others 0). No rate for RB - C0 was measured, so it uses R - C0's.",
+    "The note 'Few songs' appears only when P1 itself holds. The five songs hold most labelled seventh time; the constants stay unchanged.",
+    "'Speaks up less' is written for each comparison in which a sevenths limit (sevenths, 7, min7) fails while that arm says less seventh time.",
+    "If nothing is adopted, the report says that this study and F-RWC-v1 disagree; the model named for the next step is then F-LEN-v1's L8, as in F-RWC-v1.",
+    "The eight extra windows form one batch: RWC's four first, then the four others. Their loss is averaged over all labelled frames of the eight, so a source with more labelled frames weighs a little more. Each source is drawn and hashed on its own.",
+    "BPSD's draws keep the order of random calls of the dry run (m2_four.py): first the works of the whole run, then the windows. The hours of section 5 therefore come out exactly.",
+    "A work's length is its windows with at least one label, summed over its kept versions and divided by their number.",
+    "BPSD labels: maj7 and chords spelled by their notes are ignored; dim, dim7, hdim7 and aug stay. maj7 is ignored after the audit's own label code, so the hours before that step can be compared with d-timing.csv.",
+    "Inserted silence comes from the audit's part C receipt, whose times are rounded to 1 ms, and not from its unsealed work files. The longer of it and the listed length is ignored, as in the audit.",
+    "Data stage, check 1: BPSD's whole ZIP is compared with the md5 and sha256 of the audit's download receipt, and its directory with the pinned member list. No audio member is opened. RWC's cache is F-RWC-v1's four files byte for byte, under that study's own pins.",
+    "Data stage, check 3: hours per recording and type may differ by 0.5 ms from d-timing.csv, the two totals (each work once) must equal 3.550 and 0.987 after rounding to three decimals.",
+    "Data stage, check 5: both medians, all frames and chord frames, for BPSD as a whole and for each of the four versions.",
+    "Data stage, check 6: BPSD's file names give only 'Beethoven' and an opus number, so an exact title match is a weak test. As a stricter reading a Billboard title that names Beethoven or a sonata also stops the stage. There is none.",
+    "Data stage, check 7: the ZIP may hold only the listed members. The ten AAM excerpts, their reference chroma and the tool record come from F-RWC-v1's ZIP, which holds F-AAM-v1's.",
+    "`inputs` pins the ZIP and BPSD's cache. RWC's cache is pinned by f-rwc-v1.json, which is itself pinned here.",
+    "The non-commercial note lies in every R and RB run folder. R's credits RWC, RB's credits RWC and BPSD; the results ZIP carries the longer one.",
+    "BPSD's credit names the four authors in the order of the Zenodo record.",
+    "`7` alone, reported only: the constant is added to the 12 outputs of 7, until the other arm says 7 for as much of the dev timeline. How often F says dim, dim7 and hdim7 is a share of the whole timeline too.",
+    "expected_seconds only serves the remaining-time estimate: C0 as measured in F-RWC-v1, R and RB its 1,475 s plus the protocol's allowance for four more windows."
+  ]
+}

@@ -1,6 +1,6 @@
 """A study's own training input: chroma, labels and windows, their ZIP and their pins.
 
-Written for F-AAM-v1; F-RWC-v1 uses the same cache under its own source name.
+Written for F-AAM-v1; F-RWC-v1 and F-MIX-v1 use the same cache under their own source names.
 
     python -I -m acr.experiments.f_aam.inputs pin   # after the data stage: fill the config's pins
 
@@ -227,15 +227,15 @@ def pins_from(receipt, archive, plan):
     return archive_pins(receipt, archive, plan)
 
 
-def archive_pins(receipt, archive, plan):
-    """The `inputs` values of the ZIP that a complete receipt names."""
+def archive_pins(receipt, archive, plan, cache="cache"):
+    """The `inputs` values of the ZIP that a complete receipt names. cache: its folder there."""
     if sha256_file(archive) != receipt["input"]["sha256"]:
         raise ValueError("The input ZIP differs from its receipt")
     root = plan["inputs_name"]
     with zipfile.ZipFile(archive) as stream:
         manifest = stream.read(root + "/manifest.json")
-        metadata = stream.read(root + "/cache/metadata.json")
-        windows = stream.read(root + "/cache/windows.json")
+        metadata = stream.read(f"{root}/{cache}/metadata.json")
+        windows = stream.read(f"{root}/{cache}/windows.json")
     head, meta = json.loads(manifest), json.loads(metadata)
     if head["rehearsal"] is not False or meta["rehearsal"] is not False:
         raise ValueError("This is the rehearsal input")

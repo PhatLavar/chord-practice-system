@@ -38,6 +38,13 @@ STUDY_SOURCES = {
         "notebooks/teachers/t07_f_rwc.ipynb",
         "reports/teachers/f-rwc-v1/data-stage.json",
     ),
+    # RWC's input is checked against F-RWC-v1's config.
+    "f-mix-v1": (
+        "configs/teachers/f-rwc-v1.json",
+        "configs/teachers/f-mix-v1.json",
+        "notebooks/teachers/t08_f_mix.ipynb",
+        "reports/teachers/f-mix-v1/data-stage.json",
+    ),
 }
 FORBIDDEN = (".wav", ".mp3", ".flac")
 

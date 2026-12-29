@@ -3,8 +3,8 @@
 python -m acr.experiments.f_aux.check --cache data/processed/f-aux-v1 --output <json>
 
 The F-LEN studies have no clips and no --cache: only the song inputs and the NNLS tools are checked.
-F-AAM-v1 and F-RWC-v1 check the same, and their pinned AAM or RWC input with F-AAM's level rule.
-F-RWC-v1 also stops when the song cache differs from the earlier study's.
+F-AAM-v1, F-RWC-v1 and F-MIX-v1 check the same, and each pinned input of their own (AAM, RWC, BPSD)
+with F-AAM's level rule. The last two also stop when the song cache differs from the earlier study's.
 """
 
 import argparse
@@ -25,6 +25,7 @@ from acr.experiments.f_aux.protocol import (
     extra_source,
     load_plan,
     refuse_protected,
+    source_inputs,
 )
 
 
@@ -72,7 +73,7 @@ def gate(source, median, low, high, finite):
 
 
 def source_check(plan, cache, data):
-    """Every pin of the AAM or RWC input, and its level against the training songs."""
+    """Every pin of one outside dataset's input, and its level against the training songs."""
     from acr.experiments.f_aam import inputs  # it imports `gate` and `levels` from here
 
     windows, metadata = inputs.load(cache, plan)
@@ -85,7 +86,7 @@ def source_check(plan, cache, data):
 def song_check(plan, cache=None):
     """Pinned tools, F's normalization refit, finite chroma, and the last study's song cache.
 
-    With `cache`, also the input of the study's own dataset.
+    With `cache`, also the input of the study's own datasets.
     """
     check_tools(plan, read_json(Path(plan["tools"]["root"]) / "tools.json"))
     data, drift = load_songs(plan)  # stops if the refit misses F's stored scalar
@@ -96,7 +97,8 @@ def song_check(plan, cache=None):
             raise ValueError("Nonfinite song training chroma: " + corpus)
         peaks[corpus] = levels(x)
     earlier, found = plan["earlier_song_cache"], data["cache_metadata_sha256"]
-    extra = {extra_source(plan)["name"]: source_check(plan, cache, data)} if cache else {}
+    own = source_inputs(plan, cache).items() if cache else ()
+    extra = {name: source_check(view, folder, data) for name, (view, folder) in own}
     holds = all(part["level"]["passed"] for part in extra.values())
     same = {c: found[c] == earlier["metadata_sha256"][c] for c in chroma.CORPORA}
     required = earlier.get("required", False)
@@ -175,7 +177,7 @@ def main():
     plan = load_plan(args.plan)
     scope = "training inputs only; no model, no score"
     if "auxiliary" not in plan:
-        source = extra_source(plan)
+        source = source_inputs(plan)
         if source and args.cache is None:
             parser.error("--cache is required for a study with its own dataset")
         result = dict(

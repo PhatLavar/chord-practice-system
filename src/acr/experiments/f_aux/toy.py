@@ -68,10 +68,14 @@ def clips(seed=1):
 
 
 def dataset(name, seed=2):
-    """{name: windows} of toy songs with plain chords and N; song 0 has no label at all."""
+    """{name: windows} of toy songs with plain chords and N; song 0 has no label at all.
+
+    For BPSD, two recordings each are versions of one piece.
+    """
     rng, result = np.random.default_rng(seed), {}
     for index in range(6):
         x, y = sequence(rng, int(rng.integers(150, 260)), (0, 1, 2, 15, 16))
         y[:: 12 if index else 1] = -100
-        result[f"{index:04d}"] = dict(x=x, y=y)
+        rid = f"{index // 2:04d}_{index % 2}" if name == "bpsd" else f"{index:04d}"
+        result[rid] = dict(x=x, y=y)
     return {name: Windows(result, FRAMES, 0)}

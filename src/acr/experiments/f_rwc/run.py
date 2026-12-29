@@ -64,7 +64,7 @@ CACHE_FILES = ("metadata.json", "rwc.npz", "songs.csv", "windows.json")
 
 
 class Stop(Exception):
-    """A failed check: an error in our code or files, never a verdict on RWC."""
+    """A failed check: an error in our code or files, never a verdict on the dataset."""
 
 
 # Pure checks ---------------------------------------------------------------------------------
@@ -104,14 +104,14 @@ def sounds_like_audio(name, raw):
     return Path(name).suffix.lower() in SOUND_NAMES or raw.startswith(SOUNDS)
 
 
-def zip_problems(path, root, excerpts, reference):
+def zip_problems(path, root, excerpts, reference, cache=CACHE_FILES):
     """Every reason why the finished ZIP may not leave this PC.
 
     excerpts: {member: sha256} of the only audio allowed. reference: hash of their chroma.
     Any other member than the ones listed here is refused as well, whatever it holds.
     """
     expected = {"manifest.json", "ATTRIBUTION.txt", "probes/reference.npz", *excerpts}
-    expected |= {"cache/" + name for name in CACHE_FILES}
+    expected |= {"cache/" + name for name in cache}
     problems, seen = [], []
     with zipfile.ZipFile(path) as archive:
         for full in archive.namelist():
@@ -135,8 +135,13 @@ def zip_problems(path, root, excerpts, reference):
 
 
 class Stage:
+    """The seven checks in their order. F-MIX-v1 replaces what each of them does."""
+
+    source, about, names, sources = SOURCE, "RWC", CHECKS, SOURCES
+
     def __init__(self, plan, trial=False):
-        self.plan, self.spec, self.trial = plan, plan[SOURCE], trial
+        self.plan, self.spec, self.trial = plan, plan[self.source], trial
+        self.probe_spec = self.probes_of(plan)
         paths = plan["data_stage"]
         name = plan["inputs_name"]
         self.folder, self.reports = Path(paths["work"]), Path(paths["reports"])
@@ -148,8 +153,12 @@ class Stage:
         self.name = self.output.stem
         self.receipt_path = self.reports / "data-stage.json"
         self.excerpts = {
-            f"probes/aam/{sid}.wav": sha for sid, sha in self.spec["excerpts"]["files"].items()
+            f"probes/aam/{sid}.wav": sha for sid, sha in self.probe_spec["files"].items()
         }
+
+    def probes_of(self, plan):
+        """The config section that pins the parity excerpts."""
+        return plan[self.source]["excerpts"]
 
     def write(self, **values):
         self.receipt.update(values)
@@ -157,10 +166,10 @@ class Stage:
 
     def check(self, number, problems, **values):
         """Record one check; any problem stops the stage."""
-        row = dict(check=number, name=CHECKS[number], status="STOP" if problems else "pass")
+        row = dict(check=number, name=self.names[number], status="STOP" if problems else "pass")
         self.receipt["checks"].append(dict(row, **values))
         self.write()
-        print(f"check {number} ({CHECKS[number]}): {row['status']}", flush=True)
+        print(f"check {number} ({self.names[number]}): {row['status']}", flush=True)
         if problems:
             more = f" (and {len(problems) - 5} more)" if len(problems) > 5 else ""
             raise Stop("; ".join(problems[:5]) + more)
@@ -177,9 +186,9 @@ class Stage:
             stage="data",
             rehearsal=self.trial,
             status="running",
-            rwc_sha256=section_sha256(self.spec),
+            **{self.source + "_sha256": section_sha256(self.spec)},
             revision=git("rev-parse", "HEAD")[1],
-            source_sha256_lf={path: lf_sha256(path) for path in SOURCES},
+            source_sha256_lf={path: lf_sha256(path) for path in self.sources},
             checks=[],
         )
         jobs = (
@@ -196,16 +205,16 @@ class Stage:
                 job()
             except (Stop, ValueError, OSError, KeyError, zipfile.BadZipFile) as error:
                 kind = "" if isinstance(error, Stop) else type(error).__name__ + ": "
-                reason = f"check {number} ({CHECKS[number]}): {kind}{error}"
-                note = "an error in our code or files, not a verdict on RWC"
+                reason = f"check {number} ({self.names[number]}): {kind}{error}"
+                note = f"an error in our code or files, not a verdict on {self.about}"
                 self.write(status="STOP", reason=reason, note=note)
                 print(f"STOP: {reason}. This is {note}.", flush=True)
                 return self.receipt
         self.write(status="complete", seconds=round(time.monotonic() - started, 1))
         return self.receipt
 
-    def pins(self):
-        """1. Audit receipts A to G with their tables, annotation files, 93 chroma files."""
+    def audit_pins(self):
+        """The dataset's audit receipts and tables, after a check of every hash."""
         self.audit, self.tables = {}, {}
         for part, pin in self.spec["audit"].items():
             self.audit[part] = read_json(verified(pin["path"], pin["sha256_lf"], lf_sha256))
@@ -215,7 +224,11 @@ class Stage:
                 path = verified(pin["table"], pin["table_sha256_lf"], lf_sha256)
                 self.tables[part] = read_table(path)
         if self.audit["G"]["outcome"] != "ADMIT":
-            raise Stop("the audit did not admit RWC-Pop")
+            raise Stop("the audit did not admit " + self.about)
+
+    def pins(self):
+        """1. Audit receipts A to G with their tables, annotation files, 93 chroma files."""
+        self.audit_pins()
         self.notes, wrong = Path(self.spec["annotations"]["root"]), []
         for name, pin in self.spec["annotations"]["pins"].items():
             path = self.notes / name
@@ -329,7 +342,7 @@ class Stage:
 
     def probes(self):
         """The ten excerpts, their chroma and the tools that made it, from F-AAM-v1's ZIP."""
-        spec = self.spec["excerpts"]
+        spec = self.probe_spec
         path = verified(spec["archive"]["path"], spec["archive"]["sha256"])
         root, members = path.stem + "/", {}
         with zipfile.ZipFile(path) as archive:
@@ -368,14 +381,17 @@ class Stage:
         )
         meta = inputs.write_cache(cache, self.plan, self.training, self.table(), origin)
         members, tools = self.probes()
-        attribution = self.spec["attribution"] + "\n\n" + self.spec["excerpts"]["attribution"]
+        attribution = self.spec["attribution"] + "\n\n" + self.probe_spec["attribution"]
         head = dict(rights=RIGHTS, attribution=attribution, reference_tools=tools)
         # Built and checked in the work folder first: nothing unchecked reaches the export folder.
         draft = self.folder / self.output.name
         draft.unlink(missing_ok=True)
         sealed = inputs.seal_input(cache, members, head, self.plan, draft, SEALED)
-        reference = self.spec["excerpts"]["reference_sha256"]
-        problems = zip_problems(draft, self.name, self.excerpts, reference)
+        reference = self.probe_spec["reference_sha256"]
+        self.publish(draft, sealed, meta, zip_problems(draft, self.name, self.excerpts, reference))
+
+    def publish(self, draft, sealed, meta, problems):
+        """Record check 7 and move the checked ZIP to the export folder."""
         self.check(7, problems, audio_files=len(self.excerpts), bytes=sealed["bytes"])
         if not self.output.exists():
             self.output.parent.mkdir(parents=True, exist_ok=True)
@@ -389,24 +405,24 @@ class Stage:
 # Pins ----------------------------------------------------------------------------------------
 
 
-def pins_from(receipt, archive, plan):
+def pins_from(receipt, archive, plan, source=SOURCE, cache="cache"):
     """The config's `inputs` values, from the receipt of this stage and the ZIP itself."""
     if receipt.get("rehearsal") is not False or receipt.get("status") != "complete":
         raise ValueError("Pins come only from a complete data stage, never from the trial")
-    if (receipt["protocol"], receipt["rwc_sha256"]) != (
+    if (receipt["protocol"], receipt[source + "_sha256"]) != (
         plan["protocol"],
-        section_sha256(plan[SOURCE]),
+        section_sha256(plan[source]),
     ):
         raise ValueError("The receipt belongs to another protocol or recipe")
     if [row["status"] for row in receipt["checks"]] != ["pass"] * len(CHECKS):
         raise ValueError("Not every check of the data stage passed")
-    return inputs.archive_pins(receipt, archive, plan)
+    return inputs.archive_pins(receipt, archive, plan, cache)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(description=__doc__, config=PLAN_RWC, kind=Stage, read=pins_from):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("stage", nargs="?", choices=("data", "pin"), default="data")
-    parser.add_argument("--plan", type=Path, default=PLAN_RWC)
+    parser.add_argument("--plan", type=Path, default=config)
     parser.add_argument("--trial", action="store_true")
     args = parser.parse_args()
     plan = load_plan(args.plan)
@@ -415,12 +431,12 @@ def main():
             parser.error("pins never come from the trial")
         paths = plan["data_stage"]
         receipt = Path(paths["reports"]) / "data-stage.json"
-        pins = inputs.pin(args.plan, receipt, Path(paths["input"]), pins_from)
+        pins = inputs.pin(args.plan, receipt, Path(paths["input"]), read)
         print(json.dumps(pins, indent=2))
         return
     if not args.trial:
         require_source("HEAD")
-    stage = Stage(plan, args.trial)
+    stage = kind(plan, args.trial)
     receipt = stage.run()
     print(json.dumps({k: receipt.get(k) for k in ("status", "reason", "input")}, indent=2))
     print("receipt:", stage.receipt_path)

@@ -1,7 +1,7 @@
 """F-AUX-v1 section 7: metrics from the saved timelines and the mechanical verdict.
 
 The later studies reuse the validity checks and metrics below; their decisions live in
-`confirm.py`, `length.py`, `length_v2.py`, `f_aam/score.py` and `f_rwc/score.py`.
+`confirm.py`, `length.py`, `length_v2.py`, `f_aam/score.py`, `f_rwc/score.py` and `f_mix/score.py`.
 
     python -m acr.experiments.f_aux.score --root runs/f-aux-v1/full --output <fresh json>
 
@@ -40,6 +40,7 @@ SCORERS = {
     "f-len-v2": "acr.experiments.f_aux.length_v2",
     "f-aam-v1": "acr.experiments.f_aam.score",
     "f-rwc-v1": "acr.experiments.f_rwc.score",
+    "f-mix-v1": "acr.experiments.f_mix.score",
 }
 SHARED = ("protocol", "plan_sha256_lf", "smoke", "effective", "inputs", "source_sha256_lf")
 SHARED += ("torch", "numpy", "mir_eval", "python", "revision", "device")
@@ -117,6 +118,17 @@ def missing_runs(root, plan):
     return missing
 
 
+def shared_draws(runs):
+    """{source: {arm: draw hash}} of arms that join several sources. runs: {arm: run.json}."""
+    result = defaultdict(dict)
+    for arm, record in runs.items():
+        extra = record["streams"]["extra"]
+        if isinstance(extra, dict):
+            for source, digest in extra.items():
+                result[source][arm] = digest
+    return result
+
+
 def pairing_problems(records, prefix=False):
     """records[(seed, arm)] = run.json. Pins, environment, weights and draws.
 
@@ -138,6 +150,9 @@ def pairing_problems(records, prefix=False):
         if {"M", "P"} <= set(runs):
             if runs["M"]["streams"]["extra"] != runs["P"]["streams"]["extra"]:
                 problems.append(f"{seed}: M and P auxiliary draws differ")
+        for source, draws in shared_draws(runs).items():
+            if len(set(draws.values())) != 1:
+                problems.append(f"{seed}: {source} draws differ between {' and '.join(draws)}")
     return problems
 
 

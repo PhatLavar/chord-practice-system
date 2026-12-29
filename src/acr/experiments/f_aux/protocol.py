@@ -1,4 +1,4 @@
-"""Locked numbers of the F-AUX, F-LEN, F-AAM and F-RWC studies, pins, protected-data rules."""
+"""Locked numbers of the F-AUX, F-LEN, F-AAM, F-RWC and F-MIX studies, pins, protected data."""
 
 import csv
 from pathlib import Path
@@ -367,6 +367,76 @@ LOCKED_SECTIONS_RWC = dict(
         if_not_adopted=LOCKED_SECTIONS_AAM["decision"]["if_not_adopted"],
     ),
 )
+
+# F-MIX-v1: songs + 4 RWC windows + 4 more windows per update, replayed songs (R) or BPSD (RB). R
+# and RB share the songs and the RWC draws. RWC's input is F-RWC-v1's, unchanged; `bpsd` is the
+# local data stage on the audited chroma of BPSD v3.
+PLAN_MIX = Path("configs/teachers/f-mix-v1.json")
+ARMS_MIX = ("C0", "R", "RB")
+RWC_STREAM = dict(source="rwc", windows=4, rng_seed_offset=2000)
+LOCKED_MIX = dict(
+    LOCKED_AAM,
+    protocol="f-mix-v1",
+    stage="RWC-Pop and BPSD windows at 8,000 updates",
+    seeds=[20320110, 20320120, 20320130, 20320140, 20320150, 20320160],
+    order=list(ARMS_MIX),
+)
+LOCKED_SECTIONS_MIX = dict(
+    training=LOCKED_SECTIONS_AAM["training"],
+    extra=dict(
+        windows_per_update=8,
+        song_weight=16 / 24,
+        extra_weight=8 / 24,
+        streams=dict(
+            R=[RWC_STREAM, dict(source="replay", windows=4, rng_seed_offset=1000)],
+            RB=[
+                RWC_STREAM,
+                dict(source="bpsd", windows=4, rng_seed_offset=3000, draw="piece by length"),
+            ],
+        ),
+    ),
+    normalization=LOCKED_SECTIONS_AAM["normalization"],
+    bpsd=dict(
+        recordings=124,
+        works=32,
+        versions=["AS35", "FG58", "FJ62", "WK64"],
+        absent=[
+            "Beethoven_Op049No2-01_FJ62",
+            "Beethoven_Op057-01_FJ62",
+            "Beethoven_Op081a-01_FG58",
+            "Beethoven_Op101-01_FJ62",
+        ],
+        windows=5096,
+        labelled_frames=535007,
+        ignored=dict(type="maj7", frames=1313),
+        hours_each_work_once=dict(labelled=3.550, dominant=0.987),
+        label_differences=0,
+        hours_rounding_seconds_per_recording=0.0005,
+        allowed_level=[-0.53, 4.96],
+        level_percentiles=[1, 99],
+        overlap=dict(billboard_titles=883, shared_titles=0),
+    ),
+    parity=dict(probes=dict(aam=10), maximum_absolute_difference=1e-4),
+    rights=dict(arms=["R", "RB"], file="NON-COMMERCIAL.txt"),
+    decision=dict(
+        checkpoint="last",
+        base=dict(effect=2.0, overall_minimum=0.0),
+        added=dict(effect=1.0, overall_minimum=0.0, selected_minimum=0.0),
+        hurts=1.0,
+        equal_count=LOCKED_SECTIONS_RWC["decision"]["equal_count"],
+        few_songs=5,
+        limits=LOCKED_SECTIONS_RWC["decision"]["limits"],
+        luck_percent=dict(
+            C0=dict(dict.fromkeys(LOCKED_SECTIONS_RWC["decision"]["limits"], 0.0), N=0.4),
+            R=dict(dict.fromkeys(LOCKED_SECTIONS_RWC["decision"]["limits"], 0.0), swd=2.1, N=1.9),
+        ),
+        luck_of_any_limit_percent=dict(C0=0.4, R=4.0),
+        bootstrap=LOCKED_SECTIONS_RWC["decision"]["bootstrap"],
+        billboard_dev_songs=110,
+        candidate_seed=20320110,
+        if_not_adopted=LOCKED_SECTIONS_AAM["decision"]["if_not_adopted"],
+    ),
+)
 SPECS = {
     "f-aux-v1": (LOCKED, LOCKED_SECTIONS, ARMS),
     "f-aux-v2": (LOCKED_V2, LOCKED_SECTIONS_V2, ARMS_V2),
@@ -374,6 +444,7 @@ SPECS = {
     "f-len-v2": (LOCKED_LEN_V2, LOCKED_SECTIONS_LEN_V2, ARMS_LEN_V2),
     "f-aam-v1": (LOCKED_AAM, LOCKED_SECTIONS_AAM, ARMS_AAM),
     "f-rwc-v1": (LOCKED_RWC, LOCKED_SECTIONS_RWC, ARMS_RWC),
+    "f-mix-v1": (LOCKED_MIX, LOCKED_SECTIONS_MIX, ARMS_MIX),
 }
 
 
@@ -404,6 +475,19 @@ def extra_source(plan):
     if "aam_rng_seed_offset" in extra:
         return dict(arm="A", name="aam", rng_seed_offset=extra["aam_rng_seed_offset"])
     return extra.get("source")
+
+
+def source_inputs(plan, cache=None):
+    """{outside dataset: (the plan that pins its input, its cache folder)}.
+
+    F-MIX-v1 has two: RWC exactly as F-RWC-v1 sealed it, under that study's own pins, and BPSD.
+    """
+    if not (plan.get("extra") or {}).get("streams"):
+        source = extra_source(plan)
+        return {source["name"]: (plan, cache)} if source else {}
+    own = dict(plan, extra=dict(source=dict(name="bpsd")))
+    plans = dict(rwc=load_plan(PLAN_RWC), bpsd=own)
+    return {name: (view, Path(cache) / name if cache else None) for name, view in plans.items()}
 
 
 def pinned(item):

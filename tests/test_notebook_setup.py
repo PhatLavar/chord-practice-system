@@ -21,8 +21,9 @@ FLEN = "exp/f-len-v1"
 FLEN2 = "exp/f-len-v2"
 FAAM = "exp/f-aam-v1"
 FRWC = "exp/f-rwc-v1"
+FMIX = "exp/f-mix-v1"
 # Experiment tags are cut by the main session on the commit that pins their notebook.
-PENDING_TAGS = {S2A, AUX, AUX11, AUX2, FAUX, FAUX2, FLEN, FLEN2, FAAM, FRWC}
+PENDING_TAGS = {S2A, AUX, AUX11, AUX2, FAUX, FAUX2, FLEN, FLEN2, FAAM, FRWC, FMIX}
 EXPECTED_REVISIONS = {
     "notebooks/student/s02a_pseudo_labels.ipynb": S2A,
     "notebooks/auxaudit/a01_aux_nnls_probe.ipynb": AUX,
@@ -34,6 +35,7 @@ EXPECTED_REVISIONS = {
     "notebooks/teachers/t05_f_len_16k.ipynb": FLEN2,
     "notebooks/teachers/t06_f_aam.ipynb": FAAM,
     "notebooks/teachers/t07_f_rwc.ipynb": FRWC,
+    "notebooks/teachers/t08_f_mix.ipynb": FMIX,
 }
 
 # tests/ has no __init__.py, so a regular `tests` package elsewhere on sys.path (as on
@@ -191,7 +193,7 @@ class NotebookPinning(unittest.TestCase):
         cls.notebooks = sorted((ROOT / "notebooks").rglob("*.ipynb"))
 
     def test_every_notebook_defines_the_expected_revision(self):
-        self.assertEqual(len(self.notebooks), 49)
+        self.assertEqual(len(self.notebooks), 50)
         for notebook in self.notebooks:
             relative = notebook.relative_to(ROOT).as_posix()
             with self.subTest(notebook=relative):
