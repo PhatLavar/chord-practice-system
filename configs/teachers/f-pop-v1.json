@@ -1,6 +1,7 @@
 {
   "protocol": "f-pop-v1",
-  "kind": "Teacher F (BTC, NNLS24): does a first training phase on POP909-CL, rendered here, help? Stage 1 only: the data and its 13 checks. The arms of stage 2 are added after stage 1.",
+  "stage": "a first phase on POP909-CL before songs + RWC",
+  "kind": "Teacher F (BTC, NNLS24): does a first training phase on POP909-CL, rendered here, help before songs + RWC-Pop? Development claim only, on 110 exposed songs.",
   "tag": "exp/f-pop-v1",
   "locked": {
     "date": "2026-12-30",
@@ -13,6 +14,127 @@
     ],
     "decisions": "FPOP-D1 to FPOP-D6 as recommended",
     "not_approved": "any other download, uploading RWC or rendered audio, protected data, replacing the frozen teacher, or any further data run for F"
+  },
+  "billboard_plan": "configs/baselines/billboard-mixture.json",
+  "model_config": {
+    "path": "configs/baselines/btc-b11-guitarset-batch16.json",
+    "feature_size": 24
+  },
+  "seeds": [
+    20330110,
+    20330120,
+    20330130,
+    20330140,
+    20330150,
+    20330160
+  ],
+  "arms": {
+    "R": "the present recipe, F-MIX-v1's arm R: 16 song windows, 4 RWC-Pop windows and 4 replayed song windows per update, 8,000 updates",
+    "S": "a first phase of 1,500 updates on R's own mix from fresh streams, then R",
+    "P": "a first phase of 1,500 updates on 24 POP909-CL windows, then R"
+  },
+  "order": [
+    "R",
+    "S",
+    "P"
+  ],
+  "restart": "seed",
+  "pretraining": {
+    "updates": 1500,
+    "learning_rate": 0.0001,
+    "windows_per_update": 24,
+    "first_part_windows": 16,
+    "streams": {
+      "S": [
+        {
+          "source": "songs",
+          "windows": 16,
+          "rng_seed_offset": 4000
+        },
+        {
+          "source": "rwc",
+          "windows": 4,
+          "rng_seed_offset": 5000
+        },
+        {
+          "source": "replay",
+          "windows": 4,
+          "rng_seed_offset": 6000
+        }
+      ],
+      "P": [
+        {
+          "source": "pop909",
+          "windows": 24,
+          "rng_seed_offset": 7000
+        }
+      ]
+    },
+    "then": "the weights are kept; optimizer and random state start fresh; no check in the first phase"
+  },
+  "training": {
+    "updates": 8000,
+    "check_every": 400,
+    "global_batch": 16,
+    "microbatch": 16,
+    "learning_rate": 0.0001,
+    "source_proportions": {
+      "guitarset": 1,
+      "swd": 1,
+      "billboard": 2
+    },
+    "selection_sources": [
+      "guitarset",
+      "swd"
+    ],
+    "augmentation": null,
+    "early_stopping": false,
+    "hmm": false,
+    "selection": "earliest strict maximum of the mean of GuitarSet and SWD dev Tetrads",
+    "learning_rate_schedule": "1e-4 to update 4,000, 5e-5 to update 6,000, then 2.5e-5"
+  },
+  "extra": {
+    "windows_per_update": 8,
+    "song_weight": 0.6666666666666666,
+    "extra_weight": 0.3333333333333333,
+    "streams": {
+      "R": [
+        {
+          "source": "rwc",
+          "windows": 4,
+          "rng_seed_offset": 2000
+        },
+        {
+          "source": "replay",
+          "windows": 4,
+          "rng_seed_offset": 1000
+        }
+      ],
+      "S": [
+        {
+          "source": "rwc",
+          "windows": 4,
+          "rng_seed_offset": 2000
+        },
+        {
+          "source": "replay",
+          "windows": 4,
+          "rng_seed_offset": 1000
+        }
+      ],
+      "P": [
+        {
+          "source": "rwc",
+          "windows": 4,
+          "rng_seed_offset": 2000
+        },
+        {
+          "source": "replay",
+          "windows": 4,
+          "rng_seed_offset": 1000
+        }
+      ]
+    }
   },
   "pop909": {
     "source": "POP909-CL at 0e06063995ef237585c2ad48336cfae1b960beae, MIT",
@@ -540,6 +662,12 @@
       "allowance_seconds": 600
     }
   },
+  "input_check": {
+    "percentiles": [
+      1,
+      99
+    ]
+  },
   "normalization": {
     "mean": 0.4142470895443604,
     "std": 0.7744170711982774,
@@ -579,6 +707,34 @@
     "configs/teachers/f-mix-v1.json": "b1f85de3d6eef6840e99b8bce08d22792feaec0df00905c87bd0b1f43f3ca1f3",
     "configs/teachers/f-rwc-v1.json": "60533438a5147f3b6036d1c4233b66aa3fcd6634b9657180e299202ea3930510"
   },
+  "earlier_song_cache": {
+    "protocol": "f-mix-v1",
+    "source": "identity.inputs in run.json of the 18 returned runs",
+    "required": true,
+    "metadata_sha256": {
+      "guitarset": "3f2147a7a94e02267a9766260cb57a2907a2b6b30c7482f5797d9055e55037ba",
+      "swd": "78eda34edc37a12831e21b233b66b44b0f9b7fceb4f24cad1c99e44d88e56393",
+      "billboard": "f8c47895af112db46dd28beb9ce8828af23fe65e073f8d4488e164d3a25f7917"
+    }
+  },
+  "earlier_results": {
+    "protocol": "f-mix-v1",
+    "path": "reports/teachers/f-mix-v1/verdict.json",
+    "sha256_lf": "6223f7cca3732dfb23d892b09af7fecdfdcecf3d74b5acc0e6f78c4298d2cccb"
+  },
+  "rights": {
+    "arms": [
+      "R",
+      "S",
+      "P"
+    ],
+    "file": "NON-COMMERCIAL.txt",
+    "text": "NON-COMMERCIAL. Every model trained on RWC, and every student of such a model, is non-commercial.\n\nRWC Music Database: Popular Music (Goto et al. 2002; RWC 2.0, Balke et al. 2026), chord labels by Cho and Bello 2011 from rwc-annotations, CC BY-NC 4.0. Changes: chroma extracted, labels mapped to F's classes.\n\nPOP909-CL (AndyWeasley2004/POP909-CL-Dataset at 0e06063995ef237585c2ad48336cfae1b960beae), MIT, rendered by us with FluidSynth 2.6.4, FluidR3 (MIT) and GeneralUser GS 2.0.3. Changes: chroma extracted, chord labels named by our own rules.",
+    "text_by_arm": {
+      "R": "NON-COMMERCIAL. Every model trained on RWC, and every student of such a model, is non-commercial.\n\nRWC Music Database: Popular Music (Goto et al. 2002; RWC 2.0, Balke et al. 2026), chord labels by Cho and Bello 2011 from rwc-annotations, CC BY-NC 4.0. Changes: chroma extracted, labels mapped to F's classes.",
+      "S": "NON-COMMERCIAL. Every model trained on RWC, and every student of such a model, is non-commercial.\n\nRWC Music Database: Popular Music (Goto et al. 2002; RWC 2.0, Balke et al. 2026), chord labels by Cho and Bello 2011 from rwc-annotations, CC BY-NC 4.0. Changes: chroma extracted, labels mapped to F's classes."
+    }
+  },
   "data_stage": {
     "tag": "exp/f-pop-v1-data",
     "work": "data/processed/f-pop-v1",
@@ -587,6 +743,114 @@
     "trial_root": "runs/f-pop-v1-trial"
   },
   "inputs_name": "f-pop-v1-inputs",
+  "inputs": {
+    "zip_sha256": null,
+    "manifest_sha256": null,
+    "cache_metadata_sha256": null,
+    "windows_sha256": null,
+    "songs": null,
+    "windows": null,
+    "labelled_frames": null
+  },
+  "parity": {
+    "probes": {
+      "aam": 10
+    },
+    "maximum_absolute_difference": 0.0001
+  },
+  "caps": {
+    "run_seconds": 3000,
+    "total_seconds": 36000,
+    "no_new_seed_after_session_seconds": 36000
+  },
+  "expected_seconds": {
+    "R": 1530,
+    "S": 1820,
+    "P": 1820
+  },
+  "decision": {
+    "primary": "P - S; Billboard dev sevenths score at equal count, last checkpoint, mean of six seeds",
+    "checkpoint": "last",
+    "effect": 1.0,
+    "effect_over_recipe": 1.0,
+    "overall_minimum": 0.0,
+    "selected_minimum": 0.0,
+    "hurts": 1.0,
+    "equal_count": {
+      "outputs": [
+        "7",
+        "min7",
+        "maj7"
+      ],
+      "tolerance_points": 0.01,
+      "maximum_replay_difference_points": 0.01,
+      "curve_points": [
+        10,
+        12,
+        15,
+        20
+      ]
+    },
+    "limits": {
+      "guitarset": 1.0,
+      "swd": 1.0,
+      "maj": 3.0,
+      "N": 3.0,
+      "false_N": 1.0,
+      "dominant": 5.0,
+      "min7": 2.0,
+      "sevenths_time": 2.5,
+      "min": 5.0,
+      "minor_chord": 3.0
+    },
+    "luck_percent": {
+      "guitarset": 0.0,
+      "swd": 2.1,
+      "maj": 0.0,
+      "N": 1.9,
+      "false_N": 0.0,
+      "dominant": 0.0,
+      "min7": 0.0,
+      "sevenths_time": 0.0,
+      "min": 0.0,
+      "minor_chord": 0.0
+    },
+    "luck_of_any_limit_percent": 4.0,
+    "rare_types": {
+      "maj7": {
+        "minimum_songs_better": 10
+      },
+      "sus4": {
+        "minimum_recall": 10.0,
+        "minimum_songs_right": 5,
+        "minimum_share_right": 30.0
+      },
+      "numbers_only": [
+        "sus2",
+        "dim"
+      ]
+    },
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 20261119,
+      "interval": [
+        2.5,
+        97.5
+      ]
+    },
+    "billboard_dev_songs": 110,
+    "candidate_seed": 20330110,
+    "if_not_adopted": {
+      "protocol": "f-mix-v1",
+      "arm": "R",
+      "seed": 20320110,
+      "checkpoint": "last.pt, update 8,000",
+      "last_state_sha256": "00b4da46efa88797a2a43e96a5ce6ac91d7d321dfa7962c03621408072777094"
+    }
+  },
+  "results": {
+    "name": "f-pop-v1-results.zip"
+  },
   "implementer_readings": [
     "'Sounds' means that a key is down, as in the audit's MIDI reader, for the note check of 5.4 and for the piano's lowest note in the sus test. For N, a piano or bridge note that only the pedal holds counts as sounding too, which gives less N and never more.",
     "N where only the melody sounds stays N: the table names CHORDS, PIANO and BRIDGE only.",
@@ -608,6 +872,12 @@
     "Check 11 uses the fixed range of the note, -0.53 to 4.96.",
     "POP909-CL's MIDI files are read inside their ZIP and never unpacked.",
     "A gain correction after check 6 is a new value of gain_correction_db in this config. It needs an empty work folder, and a second failure ends the trial.",
-    "The drawn 80 to 125 beats per minute replace the file's beat of 0.6 s, whatever note that beat is. Quarter notes per minute are the drawn number x 600,000 / the file's own tempo: half in the 13 files with 1,200,000 microseconds per quarter, x 1.5 in 092 with 400,000. The rendered file holds whole microseconds per quarter, and labels and spans use that same number."
+    "The drawn 80 to 125 beats per minute replace the file's beat of 0.6 s, whatever note that beat is. Quarter notes per minute are the drawn number x 600,000 / the file's own tempo: half in the 13 files with 1,200,000 microseconds per quarter, x 1.5 in 092 with 400,000. The rendered file holds whole microseconds per quarter, and labels and spans use that same number.",
+    "Stage 2: P's first phase draws 24 POP909-CL windows per update from one stream; the first 16 form the 16/24 part of the loss, the other 8 the 8/24 part.",
+    "Stage 2: 'right in at least 5 songs' (sus4) is the mean over the six seeds of the number of songs with any right second. 'At least 10 songs improve' (maj7) compares each song's right seconds averaged over the six seeds.",
+    "Stage 2: the rare types are judged on the raw predictions of the last checkpoint, without the equal-count constant.",
+    "Stage 2: 'not finished' is given only when runs are missing and the recorded GPU seconds of all runs, stopped ones included, reach the total cap. Any other partial matrix is INVALID.",
+    "Stage 2: the luck rates beside the ten limits are F-MIX-v1's figures against R; they were not measured for P.",
+    "Stage 2: 'S beats R clearly' means S - R at least +1.0 and its song interval above 0. It only adds a note."
   ]
 }

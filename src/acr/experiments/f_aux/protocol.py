@@ -1,4 +1,4 @@
-"""Locked numbers of the F-AUX, F-LEN, F-AAM, F-RWC and F-MIX studies, pins, protected data."""
+"""Locked numbers of F-AUX, F-LEN, F-AAM, F-RWC, F-MIX and F-POP, their pins, protected data."""
 
 import csv
 from pathlib import Path
@@ -6,6 +6,7 @@ from pathlib import Path
 from acr.common.hashing import lf_sha256
 from acr.common.io import read_json
 from acr.data.chroma import local_path
+from acr.experiments.f_pop.protocol import LIMITS as POP_DATA_LIMITS
 
 PLAN = Path("configs/teachers/f-aux-v1.json")
 ARMS = ("C0", "C1", "M", "P")
@@ -437,6 +438,73 @@ LOCKED_SECTIONS_MIX = dict(
         if_not_adopted=LOCKED_SECTIONS_AAM["decision"]["if_not_adopted"],
     ),
 )
+
+# F-POP-v1: F-MIX-v1's arm R alone, after a first phase on songs + RWC (S), or after one on
+# POP909-CL (P). The main phase is the same in all arms. `pop909` is the local data stage.
+PLAN_POP = Path("configs/teachers/f-pop-v1.json")
+ARMS_POP = ("R", "S", "P")
+LOCKED_POP = {k: v for k, v in LOCKED_AAM.items() if k != "pretraining"} | dict(
+    protocol="f-pop-v1",
+    stage="a first phase on POP909-CL before songs + RWC",
+    seeds=[20330110, 20330120, 20330130, 20330140, 20330150, 20330160],
+    order=list(ARMS_POP),
+    caps=dict(run_seconds=3000, total_seconds=36000, no_new_seed_after_session_seconds=36000),
+)
+LOCKED_SECTIONS_POP = dict(
+    training=LOCKED_SECTIONS_MIX["training"],
+    pretraining=dict(
+        updates=1500,
+        learning_rate=1e-4,
+        windows_per_update=24,
+        first_part_windows=16,
+        streams=dict(
+            S=[
+                dict(source="songs", windows=16, rng_seed_offset=4000),
+                dict(source="rwc", windows=4, rng_seed_offset=5000),
+                dict(source="replay", windows=4, rng_seed_offset=6000),
+            ],
+            P=[dict(source="pop909", windows=24, rng_seed_offset=7000)],
+        ),
+    ),
+    extra=dict(
+        windows_per_update=8,
+        song_weight=16 / 24,
+        extra_weight=8 / 24,
+        streams=dict.fromkeys(ARMS_POP, LOCKED_SECTIONS_MIX["extra"]["streams"]["R"]),
+    ),
+    normalization=LOCKED_SECTIONS_AAM["normalization"],
+    pop909=POP_DATA_LIMITS,
+    input_check=dict(percentiles=[1, 99]),
+    parity=dict(probes=dict(aam=10), maximum_absolute_difference=1e-4),
+    rights=dict(arms=list(ARMS_POP), file="NON-COMMERCIAL.txt"),
+    decision=dict(
+        checkpoint="last",
+        effect=1.0,
+        effect_over_recipe=1.0,
+        overall_minimum=0.0,
+        selected_minimum=0.0,
+        hurts=1.0,
+        equal_count=LOCKED_SECTIONS_MIX["decision"]["equal_count"],
+        limits=LOCKED_SECTIONS_MIX["decision"]["limits"],
+        luck_percent=LOCKED_SECTIONS_MIX["decision"]["luck_percent"]["R"],
+        luck_of_any_limit_percent=4.0,
+        rare_types=dict(
+            maj7=dict(minimum_songs_better=10),
+            sus4=dict(minimum_recall=10.0, minimum_songs_right=5, minimum_share_right=30.0),
+            numbers_only=["sus2", "dim"],
+        ),
+        bootstrap=LOCKED_SECTIONS_MIX["decision"]["bootstrap"],
+        billboard_dev_songs=110,
+        candidate_seed=20330110,
+        if_not_adopted=dict(
+            protocol="f-mix-v1",
+            arm="R",
+            seed=20320110,
+            checkpoint="last.pt, update 8,000",
+            last_state_sha256="00b4da46efa88797a2a43e96a5ce6ac91d7d321dfa7962c03621408072777094",
+        ),
+    ),
+)
 SPECS = {
     "f-aux-v1": (LOCKED, LOCKED_SECTIONS, ARMS),
     "f-aux-v2": (LOCKED_V2, LOCKED_SECTIONS_V2, ARMS_V2),
@@ -445,6 +513,7 @@ SPECS = {
     "f-aam-v1": (LOCKED_AAM, LOCKED_SECTIONS_AAM, ARMS_AAM),
     "f-rwc-v1": (LOCKED_RWC, LOCKED_SECTIONS_RWC, ARMS_RWC),
     "f-mix-v1": (LOCKED_MIX, LOCKED_SECTIONS_MIX, ARMS_MIX),
+    "f-pop-v1": (LOCKED_POP, LOCKED_SECTIONS_POP, ARMS_POP),
 }
 
 
@@ -480,13 +549,19 @@ def extra_source(plan):
 def source_inputs(plan, cache=None):
     """{outside dataset: (the plan that pins its input, its cache folder)}.
 
-    F-MIX-v1 has two: RWC exactly as F-RWC-v1 sealed it, under that study's own pins, and BPSD.
+    F-MIX-v1 and F-POP-v1 have two: RWC exactly as F-RWC-v1 sealed it, under that study's own
+    pins, and their own dataset.
     """
     if not (plan.get("extra") or {}).get("streams"):
         source = extra_source(plan)
         return {source["name"]: (plan, cache)} if source else {}
-    own = dict(plan, extra=dict(source=dict(name="bpsd")))
-    plans = dict(rwc=load_plan(PLAN_RWC), bpsd=own)
+    (name,) = {
+        part["source"]
+        for section in (plan["extra"], plan.get("pretraining") or {})
+        for parts in section.get("streams", {}).values()
+        for part in parts
+    } - {"rwc", "songs", "replay"}
+    plans = {"rwc": load_plan(PLAN_RWC), name: dict(plan, extra=dict(source=dict(name=name)))}
     return {name: (view, Path(cache) / name if cache else None) for name, view in plans.items()}
 
 

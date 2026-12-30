@@ -1,6 +1,7 @@
 """A study's own training input: chroma, labels and windows, their ZIP and their pins.
 
-Written for F-AAM-v1; F-RWC-v1 and F-MIX-v1 use the same cache under their own source names.
+Written for F-AAM-v1; F-RWC-v1, F-MIX-v1 and F-POP-v1 use the same cache under their
+own source names.
 
     python -I -m acr.experiments.f_aam.inputs pin   # after the data stage: fill the config's pins
 
@@ -113,7 +114,9 @@ def level(plan, train, songs):
     """F-AUX-v1's input check. train: {corpus: normalized songs}. songs: the study's own."""
     source = extra_source(plan)["name"]
     real = np.concatenate([s["x"] for c in chroma.CORPORA for s in train[c].values()])
-    low, high = np.percentile(real.max(axis=1), plan[source]["level_percentiles"])
+    # F-POP-v1 names them outside the section to which its finished data stage is bound.
+    percentiles = plan[source].get("level_percentiles") or plan["input_check"]["percentiles"]
+    low, high = np.percentile(real.max(axis=1), percentiles)
     x = np.concatenate([song["x"] for song in songs.values()])
     chords = x[np.concatenate([song["y"] for song in songs.values()]) > 0]
     finite = bool(np.isfinite(x).all())

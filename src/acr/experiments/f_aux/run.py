@@ -5,10 +5,11 @@
 
 The config names the protocol, its seeds and its arms: C0, C1, M and P in F-AUX-v1; P, S and C0 in
 F-AUX-v2; C0, L4 and L8 in F-LEN-v1; L8 and L16 in F-LEN-v2; C0, C1 and A in F-AAM-v1; C0, C1 and R
-in F-RWC-v1; C0, R and RB in F-MIX-v1. The --cache of the last three is their AAM, RWC or RWC and
-BPSD input. The arms of the F-LEN studies differ only in length and need no --cache. Arms share
-initial weights and song windows within a seed, F-MIX-v1's R and RB also the RWC windows. A
-finished run is kept; a stopped run restarts from zero and only with --restart-cause, since F-LEN-v1
+in F-RWC-v1; C0, R and RB in F-MIX-v1; R, S and P in F-POP-v1. The --cache of the last four is
+their AAM, RWC, RWC and BPSD, or RWC and POP909-CL input. The arms of the F-LEN studies differ only
+in length and need no --cache. Arms share initial weights and song windows within a seed, F-MIX-v1's
+R and RB also the RWC windows, F-POP-v1's arms every window of the main phase.
+A finished run is kept; a stopped run restarts from zero and only with --restart-cause, since F-LEN-v1
 together with its whole seed. Selection scores are saved, never printed. F-LEN-v2 also records where
 an early-stopping rule would have stopped; training itself always runs to the end.
 The verdict needs every run; `score.SCORERS` names each study's scorer.
@@ -86,6 +87,8 @@ def settings_for(plan, smoke, arm=None):
     extra, pretraining = plan["extra"], {}
     if "pretraining" in plan:
         pretraining = dict(pretraining_updates=1 if smoke else plan["pretraining"]["updates"])
+        if "streams" in plan["pretraining"]:
+            pretraining["pretraining_windows"] = plan["pretraining"]["windows_per_update"]
     return dict(
         updates=4 if smoke else training["updates"],
         check_every=2 if smoke else training["check_every"],
@@ -122,12 +125,15 @@ def extra_sampler(plan, arm, seed, songs, clips):
     return None
 
 
-def joined_samplers(plan, arm, seed, songs, clips, updates):
-    """{source: (sampler, its windows, windows per update)} of an arm that joins several sources."""
+def joined_samplers(plan, arm, seed, songs, clips, updates, section="extra"):
+    """{source: (sampler, its windows, windows per update)} of an arm that joins several sources.
+
+    section: `extra` for the main phase, `pretraining` for the first one.
+    """
     result = {}
-    for part in plan["extra"]["streams"].get(arm, ()):
+    for part in plan[section]["streams"].get(arm, ()):
         name, count, start = part["source"], part["windows"], seed + part["rng_seed_offset"]
-        if name == "replay":
+        if name in ("replay", "songs"):
             result[name] = song_sampler(plan, start, songs), songs, count
         elif part.get("draw") == "piece by length":
             sampler = PieceSampler(name, clips[name].windows, start, updates * count)
@@ -138,8 +144,13 @@ def joined_samplers(plan, arm, seed, songs, clips, updates):
     return result
 
 
-def joins_sources(plan):
-    return "streams" in (plan.get("extra") or {})
+def joins_sources(plan, section="extra"):
+    return "streams" in (plan.get(section) or {})
+
+
+def mixes(plan, arm):
+    """True when every update of the main phase takes extra windows."""
+    return arm in (plan["extra"]["streams"] if joins_sources(plan) else MIXED)
 
 
 def rights_text(plan, arm):
@@ -178,11 +189,18 @@ def planned_streams(plan, arm, seed, songs, clips, settings):
             draws = settings["pretraining_updates"] * settings["global_batch"]
             draws //= settings["extra_windows"]
         planned = stream(extra, draws, settings["extra_windows"]) if extra else None
+    first = {}
+    if joins_sources(plan, "pretraining"):
+        updates = settings["pretraining_updates"]
+        parts = joined_samplers(plan, arm, seed, songs, clips, updates, "pretraining")
+        found = {name: stream(sampler, updates, n) for name, (sampler, _, n) in parts.items()}
+        first = dict(first=found or None)
     return dict(
         songs=stream(
             song_sampler(plan, seed, songs), settings["updates"], settings["global_batch"]
         ),
         extra=planned or None,
+        **first,
     )
 
 
@@ -269,6 +287,33 @@ def open_extra(plan, arm, seed, songs, clips, settings):
         return JoinedStream(parts) if parts else None
     sampler = extra_sampler(plan, arm, seed, songs, clips)
     return Stream(sampler, songs if arm in REPLAY else clips) if sampler else None
+
+
+class FirstPhase:
+    """F-POP-v1's first phase: 24 windows per update with the main phase's two-part loss.
+
+    The first 16 windows form one part, the other 8 the second. S draws songs, RWC and replayed
+    songs from streams of its own; both parts of P are POP909-CL.
+    """
+
+    def __init__(self, plan, arm, seed, songs, clips, settings):
+        updates = settings["pretraining_updates"]
+        parts = joined_samplers(plan, arm, seed, songs, clips, updates, "pretraining")
+        self.stream, self.settings = JoinedStream(parts), settings
+        self.border = plan["pretraining"]["first_part_windows"]
+        self.weights = plan["extra"]["song_weight"], plan["extra"]["extra_weight"]
+
+    def update(self, model, optimizer):
+        """One optimizer step. Returns the loss of each part."""
+        x, y = self.stream.batch(self.settings["pretraining_windows"])
+        halves = (slice(None, self.border), slice(self.border, None))
+        parts = [(w, x[h], y[h]) for w, h in zip(self.weights, halves)]
+        done = optimizer_step(model, optimizer, parts, self.settings["microbatch"])
+        return [part["loss"] for part in done]
+
+    def exposure(self):
+        """By source: `songs` and `replay` hold the same three corpora."""
+        return {name: stream.exposure() for name, (stream, _) in self.stream.parts.items()}
 
 
 def prepare(plan_path, cache, smoke):
@@ -514,6 +559,9 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
         check_pairing(root, seed, arm, initial, streams, plan["order"], prefixes)
         song_stream = Stream(song_sampler(plan, seed, songs), songs)
         extra_stream = open_extra(plan, arm, seed, songs, clips, settings)
+        first = None
+        if pretraining and joins_sources(plan, "pretraining"):
+            first = FirstPhase(plan, arm, seed, songs, clips, settings)
         if device == "cuda":
             torch.cuda.reset_peak_memory_stats()
 
@@ -523,15 +571,18 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
                 group["lr"] = plan["pretraining"]["learning_rate"]
             size, losses = settings["extra_windows"], []
             for step in range(1, pretraining + 1):
-                x, y = extra_stream.batch(size, settings["global_batch"] // size)
-                losses.append(
-                    btc.optimizer_step(model, optimizer, x, y, settings["microbatch"])["loss"]
-                )
+                if first:
+                    losses.append(first.update(model, optimizer))
+                else:
+                    x, y = extra_stream.batch(size, settings["global_batch"] // size)
+                    losses.append(
+                        btc.optimizer_step(model, optimizer, x, y, settings["microbatch"])["loss"]
+                    )
                 guard(step)
                 if step % settings["check_every"] == 0:
-                    history.append(
-                        dict(phase="pretraining", update=step, loss=float(np.mean(losses)))
-                    )
+                    means = np.atleast_1d(np.mean(losses, axis=0)).tolist()
+                    row = dict(zip(("loss", "extra_loss"), means))
+                    history.append(dict(phase="pretraining", update=step, **row))
                     report("pretraining", step, history[-1]["loss"], step)
                     losses = []
             record["pretrained_state_sha256"] = btc.state_hash(model)
@@ -548,7 +599,7 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
             for group in optimizer.param_groups:
                 group["lr"] = rate
             x, y = song_stream.batch(settings["global_batch"])
-            if arm in MIXED:
+            if mixes(plan, arm):
                 extra = extra_stream.batch(settings["extra_windows"])
                 weights = plan["extra"]["song_weight"], plan["extra"]["extra_weight"]
                 parts = optimizer_step(
@@ -599,6 +650,8 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
             songs=song_stream.hash.hexdigest(),
             extra=extra_stream.digest() if extra_stream else None,
         )
+        if joins_sources(plan, "pretraining"):
+            drawn["first"] = first.stream.digest() if first else None
         if drawn != streams:
             raise ValueError("Window draws differ from the planned streams")
         torch.save(
@@ -620,6 +673,7 @@ def run(plan_path, cache, arm, seed, root, device="cpu", smoke=False, restart_ca
             exposure=dict(
                 songs=song_stream.exposure(),
                 extra=extra_stream.exposure() if extra_stream else None,
+                **(dict(first=first.exposure()) if first else {}),
             ),
         )
         if stop:

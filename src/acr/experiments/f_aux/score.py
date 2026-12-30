@@ -41,6 +41,7 @@ SCORERS = {
     "f-aam-v1": "acr.experiments.f_aam.score",
     "f-rwc-v1": "acr.experiments.f_rwc.score",
     "f-mix-v1": "acr.experiments.f_mix.score",
+    "f-pop-v1": "acr.experiments.f_pop.score",
 }
 SHARED = ("protocol", "plan_sha256_lf", "smoke", "effective", "inputs", "source_sha256_lf")
 SHARED += ("torch", "numpy", "mir_eval", "python", "revision", "device")

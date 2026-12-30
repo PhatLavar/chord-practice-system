@@ -3,8 +3,9 @@
 python -m acr.experiments.f_aux.check --cache data/processed/f-aux-v1 --output <json>
 
 The F-LEN studies have no clips and no --cache: only the song inputs and the NNLS tools are checked.
-F-AAM-v1, F-RWC-v1 and F-MIX-v1 check the same, and each pinned input of their own (AAM, RWC, BPSD)
-with F-AAM's level rule. The last two also stop when the song cache differs from the earlier study's.
+F-AAM-v1, F-RWC-v1, F-MIX-v1 and F-POP-v1 check the same, and each pinned input of their own (AAM,
+RWC, BPSD, POP909-CL) with F-AAM's level rule. The last three also stop when the
+song cache differs from the earlier study's.
 """
 
 import argparse

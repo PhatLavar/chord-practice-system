@@ -149,6 +149,7 @@ def curves(folders):
                 state_sha256=row["state_sha256"],
             )
             for row in read_json(folder / "history.json")
+            if row["phase"] == "training"
         ]
         for key, folder in folders.items()
     }

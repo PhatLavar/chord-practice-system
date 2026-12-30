@@ -26,12 +26,14 @@ from acr.experiments.f_aux.protocol import (
     PLAN_LEN,
     PLAN_LEN_V2,
     PLAN_MIX,
+    PLAN_POP,
     PLAN_RWC,
     PLAN_V2,
     load_plan,
     refuse_protected,
 )
 from acr.experiments.f_mix import score as mix_score
+from acr.experiments.f_pop import score as pop_score
 from acr.experiments.f_rwc import score as rwc_score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,6 +118,7 @@ class Config(unittest.TestCase):
             PLAN_AAM: score,
             PLAN_RWC: rwc_score,
             PLAN_MIX: mix_score,
+            PLAN_POP: pop_score,
         }
         names = sorted(module.__name__ for module in scorers.values())
         self.assertEqual(sorted(first_score.SCORERS.values()), names)

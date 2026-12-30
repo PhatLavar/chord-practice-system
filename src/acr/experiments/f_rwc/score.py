@@ -272,6 +272,7 @@ def report(plan, results, folders, rows, found, equal, contrasts=CONTRASTS):
             f"{seed}/{arm}": [
                 dict(update=row["update"], loss=row["extra_loss"])
                 for row in read_json(folder / "history.json")
+                if row["phase"] == "training"
             ]
             for (seed, arm), folder in folders.items()
             if arm != "C0"

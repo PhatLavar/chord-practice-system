@@ -1,0 +1,295 @@
+{
+  "protocol": "f-pop-v1",
+  "part": "B, stage 2",
+  "date": "2026-12-30",
+  "base_revision": "88972f90411face44e0584d62236743474788621",
+  "scope": "Local CPU checks before the commit, on synthetic data. No model was trained for a result.",
+  "tests": {
+    "command": "PYTHONPATH=\"src;tests\" python -m unittest <modules>",
+    "note": "run in a worktree without data/ and runs/, so tests that need local caches were skipped",
+    "runs": [
+      {
+        "modules": "test_matrix_f_pop",
+        "ran": 5,
+        "skipped": 0
+      },
+      {
+        "modules": "test_f_pop_stage2 test_notebook_setup test_f_aam test_f_rwc test_f_mix test_f_mix_data test_f_rwc_data test_f_aam_data",
+        "ran": 183,
+        "skipped": 25
+      },
+      {
+        "modules": "test_f_pop_labels test_f_pop_render test_f_pop_data test_matrix_f_mix test_matrix_f_rwc test_matrix_f_aam",
+        "ran": 87,
+        "skipped": 1
+      },
+      {
+        "modules": "test_f_pop_stage2 test_f_aux test_f_aux_v2 test_f_len test_f_len_v2 test_matrix_f_aux_v2 test_matrix_f_len",
+        "ran": 144,
+        "skipped": 1
+      },
+      {
+        "modules": "test_f_pop_stage2 test_notebook_setup test_f_aam",
+        "ran": 65,
+        "skipped": 3
+      }
+    ],
+    "failures": 0,
+    "not_run": "test_matrix_f_aux, test_matrix_f_len_v2 and the full suite",
+    "after_these_runs": "six readings were added to implementer_readings; the last entry of this list was run on the final config"
+  },
+  "smoke": "test_matrix_f_pop: 18 runs of the real runner, the scorer with replay, export, restore and restart by seed",
+  "regression": {
+    "draws": "arm R at seed 20320110 gives the draw hashes saved by F-MIX-v1's returned run",
+    "training": "arm R and F-MIX-v1's arm R end in the same state on toy songs",
+    "first_phase": "a first phase that moves no weight but uses random numbers leaves arm R's end state"
+  },
+  "data_section_sha256": "789412a803db5f629d6639a641634248db15426acd42f4c937a0a81b0f750de0",
+  "dry_run_R_and_S": {
+    "note": "real song and RWC caches, read only; arm P waits for its input",
+    "seeds": [
+      20330110,
+      20330120,
+      20330130,
+      20330140,
+      20330150,
+      20330160
+    ],
+    "whole_run_hours": {
+      "R": {
+        "N": 11.6519,
+        "maj": 225.8483,
+        "min": 89.4934,
+        "dim": 1.4683,
+        "aug": 1.0769,
+        "sus2": 2.2448,
+        "sus4": 3.4751,
+        "maj6": 5.4287,
+        "min6": 0.9743,
+        "7": 53.8765,
+        "min7": 34.5155,
+        "maj7": 17.5058,
+        "minmaj7": 0.1393,
+        "hdim7": 5.0943,
+        "dim7": 2.7696,
+        "ignored": 79.4252,
+        "labelled": 455.5625
+      },
+      "S": {
+        "N": 13.8062,
+        "maj": 268.3211,
+        "min": 106.2744,
+        "dim": 1.7428,
+        "aug": 1.2749,
+        "sus2": 2.6706,
+        "sus4": 4.1139,
+        "maj6": 6.4598,
+        "min6": 1.1563,
+        "7": 63.9452,
+        "min7": 40.9466,
+        "maj7": 20.7975,
+        "minmaj7": 0.1638,
+        "hdim7": 6.0717,
+        "dim7": 3.2881,
+        "ignored": 94.2649,
+        "labelled": 541.0331
+      }
+    },
+    "first_phase_hours_S": {
+      "N": 2.1544,
+      "maj": 42.4728,
+      "min": 16.7811,
+      "dim": 0.2745,
+      "aug": 0.198,
+      "sus2": 0.4258,
+      "sus4": 0.6388,
+      "maj6": 1.0311,
+      "min6": 0.182,
+      "7": 10.0687,
+      "min7": 6.4311,
+      "maj7": 3.2917,
+      "minmaj7": 0.0245,
+      "hdim7": 0.9774,
+      "dim7": 0.5185,
+      "ignored": 14.8396,
+      "labelled": 85.4706
+    },
+    "windows_S_first": {
+      "guitarset": {
+        "available": 740,
+        "drawn": 7500,
+        "passes": 10.135,
+        "different_per_seed": [
+          740,
+          740,
+          740,
+          740,
+          740,
+          740
+        ],
+        "most_often_per_seed": [
+          21,
+          23,
+          22,
+          23,
+          21,
+          21
+        ]
+      },
+      "swd": {
+        "available": 655,
+        "drawn": 7500,
+        "passes": 11.45,
+        "different_per_seed": [
+          655,
+          655,
+          655,
+          655,
+          655,
+          655
+        ],
+        "most_often_per_seed": [
+          23,
+          24,
+          23,
+          21,
+          24,
+          23
+        ]
+      },
+      "billboard": {
+        "available": 7837,
+        "drawn": 15000,
+        "passes": 1.914,
+        "different_per_seed": [
+          6670,
+          6709,
+          6676,
+          6658,
+          6698,
+          6719
+        ],
+        "most_often_per_seed": [
+          10,
+          10,
+          8,
+          10,
+          9,
+          9
+        ]
+      },
+      "rwc": {
+        "available": 2297,
+        "drawn": 6000,
+        "passes": 2.612,
+        "different_per_seed": [
+          2129,
+          2147,
+          2143,
+          2135,
+          2122,
+          2124
+        ],
+        "most_often_per_seed": [
+          8,
+          9,
+          9,
+          11,
+          10,
+          10
+        ]
+      }
+    },
+    "windows_main": {
+      "guitarset": {
+        "available": 740,
+        "drawn": 40000,
+        "passes": 54.054,
+        "different_per_seed": [
+          740,
+          740,
+          740,
+          740,
+          740,
+          740
+        ],
+        "most_often_per_seed": [
+          79,
+          85,
+          81,
+          82,
+          79,
+          79
+        ]
+      },
+      "swd": {
+        "available": 655,
+        "drawn": 40000,
+        "passes": 61.069,
+        "different_per_seed": [
+          655,
+          655,
+          655,
+          655,
+          655,
+          655
+        ],
+        "most_often_per_seed": [
+          86,
+          90,
+          84,
+          86,
+          88,
+          85
+        ]
+      },
+      "billboard": {
+        "available": 7837,
+        "drawn": 80000,
+        "passes": 10.208,
+        "different_per_seed": [
+          7837,
+          7837,
+          7837,
+          7836,
+          7836,
+          7836
+        ],
+        "most_often_per_seed": [
+          24,
+          25,
+          23,
+          23,
+          22,
+          25
+        ]
+      },
+      "rwc": {
+        "available": 2297,
+        "drawn": 32000,
+        "passes": 13.931,
+        "different_per_seed": [
+          2297,
+          2297,
+          2297,
+          2297,
+          2297,
+          2297
+        ],
+        "most_often_per_seed": [
+          27,
+          28,
+          27,
+          28,
+          29,
+          28
+        ]
+      }
+    }
+  },
+  "sha256_lf": {
+    "configs/teachers/f-pop-v1.json": "f95825d0cd2e2eb1bf2ce58983044fb796060c299aba46f503a6d4e3bdbbf42e",
+    "notebooks/teachers/t09_f_pop.ipynb": "1fd4cd6eecbbf0b24430d66bd0aafa39ece0bcff5827a0bdc5ab9ab61d2880a6"
+  },
+  "expected_gpu_seconds": 31020
+}

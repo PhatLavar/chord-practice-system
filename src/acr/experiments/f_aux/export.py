@@ -45,6 +45,13 @@ STUDY_SOURCES = {
         "notebooks/teachers/t08_f_mix.ipynb",
         "reports/teachers/f-mix-v1/data-stage.json",
     ),
+    "f-pop-v1": (
+        "configs/teachers/f-rwc-v1.json",
+        "configs/teachers/f-pop-v1.json",
+        "notebooks/teachers/t09_f_pop.ipynb",
+        "reports/teachers/f-pop-v1/data-stage.json",
+        "reports/teachers/f-pop-v1/draws.json",
+    ),
 }
 FORBIDDEN = (".wav", ".mp3", ".flac")
 
