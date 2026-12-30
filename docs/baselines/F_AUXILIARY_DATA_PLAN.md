@@ -81,7 +81,7 @@ Markings: "verified" means checked on the named source during the survey; "per p
 
 ### Conditional / later
 
-- [POP909](https://arxiv.org/pdf/2008.07142)-CL rendered to audio (~8): rich vocabulary, pop domain, but the rendering pipeline is itself an intervention; licence not checked.
+- [POP909](https://arxiv.org/pdf/2008.07142)-CL rendered to audio (~8): rich vocabulary, pop domain, but the rendering pipeline is itself an intervention; licence not checked. *(Update, 30 December 2026: checked, and first in the [new survey](#survey-for-maj7-dim-and-sus--30-december-2026).)*
 - Slakh2100 (~6): chords derived from MIDI, noisy; licence not checked.
 - RWC-Pop: only if the lab purchases RWC. *(Update, 28 December 2026: no purchase is needed any more. The audio is on Zenodo under CC BY-NC 4.0; see the [new survey](#new-dataset-survey--28-december-2026).)*
 
@@ -414,4 +414,88 @@ The audit of RWC-Pop is done; see the next section.
 
 `maj7` is still the scarcest type. [Results and limits](../teachers/F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted).
 
-**Next step: open, PhatLavar decides.** No training is approved.
+**Next step: open, PhatLavar decides.** No training is approved. A new survey follows in the next section.
+
+## Survey for maj7, dim and sus — 30 December 2026
+
+**Survey only, requested by PhatLavar: nothing is admitted or downloaded, and no protocol or training is approved.** Two questions: which sets have many `maj7`, `dim` and `sus` chords, and what about the sets popular in chord-recognition papers? Work by the main session, from label files, metadata and web pages. The counts and shares have no receipt.
+
+**Conclusion: no ready-made set with legal audio, real songs and many `maj7`, `dim` or `sus` was found.** Of the three, `dim` is the weakest: no usable real-song source was found. First candidate for an audit: POP909-CL, which has no audio and would have to be rendered.
+
+### What the present labels hold
+
+Hours, with the number of songs in brackets. Billboard means the 367 training songs only; protected partitions were not read. GuitarSet and SWD are not counted here. RWC-Pop means all 100 songs; F trains on 93 of them (6.027 h).
+
+| Source | `maj7` | `sus4` | `sus2` | `dim` | `aug` | `dim7` | `hdim7` | No class in F |
+|---|---|---|---|---|---|---|---|---|
+| Billboard, 22.01 h | 0.68 (87) | 0.15 (54) | 0.05 (18) | 0.04 (30) | 0.01 (10) | 0.01 (3) | 0.04 (19) | 2.66 h |
+| RWC-Pop, 6.78 h | 0.50 (74) | 0.10 (48) | 0.04 (15) | 0.05 (37) | 0.03 (16) | 0.01 (6) | 0.03 (14) | 0.31 h |
+
+Chords without a class are ignored today. Some are close to `sus4` or `maj7`:
+
+- **Billboard:** `sus4(b7,9)` 0.171 h, `sus4(b7)` 0.139 h, `sus4(b7,9,13)` 0.015 h, `maj9` 0.156 h, `maj13` 0.034 h.
+- **RWC-Pop:** `sus4(b7)` 0.079 h in two spellings, `maj9` 0.062 h, `maj7(9)` 0.002 h.
+
+If they were reduced to `sus4` and `maj7`, `sus4` would grow from about 0.25 to 0.65 h and `maj7` from about 1.18 to 1.43 h. `dim` would gain nothing. This needs no new data, but it changes training labels, and `sus4(b7)` would lose its seventh. It needs its own locked protocol. **It is noted here, not decided.**
+
+### First candidate: POP909-CL
+
+[Repository](https://github.com/AndyWeasley2004/POP909-CL-Dataset), commit `0e06063995ef237585c2ad48336cfae1b960beae`, MIT; [arXiv 2510.06528](https://arxiv.org/abs/2510.06528).
+
+- **Content:** 906 Chinese pop songs as piano-arrangement MIDI (melody, bridge, piano). Professional musicians corrected the chords; the labels were then derived from the annotated chord notes by template matching.
+- **Size:** `POP909_processed.zip`, 4,814,351 bytes. **There is no audio; it would have to be rendered.**
+
+Share of duration in a sample, every 8th song's label file (114 songs), read online:
+
+| `maj` | `min` | `min7` | `sus2` | `sus4` | `maj7` | `7` | N | `dim` | `aug` | `hdim7` | `dim7`, `minmaj7` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 51.3% | 33.5% | 4.6% | 2.4% | 2.3% | 2.1% | 1.6% | 1.4% | 0.6% | 0.1% | 0.1% | 0.0% |
+
+Songs in the sample with the type: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26.
+
+**Estimate for all 906 songs, not a count,** at the files' fixed 0.6 s per beat: about 49 h, with `sus2` 1.2 h, `sus4` 1.1 h, `maj7` 1.0 h, `dim` 0.3 h and `aug` 0.05 h.
+
+**Risks:**
+
+- **Rendered sound.** AAM, also synthetic, [gave F no useful gain](../teachers/F_AAM_V1.md#training-28-december-2026-no-useful-gain). A thesis ([arXiv 2512.22621](https://arxiv.org/abs/2512.22621)) saw no meaningful gain on real pop from generated audio.
+- `sus2` and `sus4` can share the same notes; then only the bass tells them apart.
+- Whether the labels match the notes is not audited. `dim7` and `aug` stay near zero.
+- MIT covers the repository. The songs belong to others, so rendered audio must stay private.
+
+**Reference for rendering:** [decider-audio-pop909](https://huggingface.co/datasets/SebastianBodza/decider-audio-pop909): 23 ensembles, 4 SoundFonts, tinysoundfont, 2,000 clips, 4.48 h, test split only. Its licence is "other"; it is no training data for F.
+
+### Sets popular in chord-recognition papers
+
+| Set | State |
+|---|---|
+| Billboard, RWC-Pop | already in F's training |
+| Isophonics (Beatles, Queen, Carole King, Zweieck), Robbie Williams, USPOP2002 | labels public, no audio provided; PhatLavar has none. USPOP, 195 label files, 14.0 h: `maj7` 2.5%, `sus4` 1.3%, `sus2` 0.7%, so not richer in `sus` than POP909-CL; its `dim` share was not reported |
+| [JSIR](https://github.com/MALerLab/JSIR), 267 jazz recordings | richest in `maj7` by share, **but blocked:** audio only as YouTube and MusicBrainz identifiers. About 22.1 h, counted below |
+| JAAH | labels and 12-bin chroma only; it cannot become NNLS24 |
+| [m-a-p/Chords1217](https://huggingface.co/datasets/m-a-p/Chords1217), CC BY-NC 4.0 | stays rejected. Gated, only folder names seen. The 1,217-song collection of this name [contains Billboard](teacher-review/PAPER_DATA_ACCESS_REVIEW.md), so it probably overlaps our protected songs. The uploader's right to share the audio is not shown |
+| `Leon299/chords1217` | 5.27 GB ZIP without card or licence; not used |
+
+**JSIR's shares:** `7` 32.1%, `min7` 26.6%, `maj7` 16.8% (203 recordings), `hdim7` 4.1%, `sus4(b7)` 1.8% (11 recordings), `dim7` 0.5%, `dim` 0.3%, `sus4` 0.1%. Each interval is capped at 30 s and the set's valid-segment masks are not applied, so the hours differ from the 25.6 h noted on 29 December.
+
+### Others, not used
+
+| Set | Reason |
+|---|---|
+| `audio-tau/pop909-with-songs` | gated; rights to the songs unknown |
+| PIANO-AUG ([Zenodo 6327395](https://zenodo.org/records/6327395), CC BY 4.0) | too small: 29 min, one rendered piano, root position |
+| Simple Chords ([Zenodo 7030288](https://zenodo.org/records/7030288)) | piano-roll vectors, no audio |
+| `mrBird006/piano-chord-decting-dataset` | 12,261 synthesized isolated notes and chords, names made by detection; same family as jazznet |
+| osu2017 (`instr3/osu-dataset`) | 142 tracks; audio only from game mirrors |
+| MulTTiPop | evaluation only, YouTube links |
+| GOAT (guitar) | on request; no chord symbols |
+| UMA-Piano | no download page or licence found |
+
+### Limits of the survey
+
+- POP909-CL's shares come from a sample.
+- Gated sets were not opened.
+- GitHub's search limit stopped part of the first pass. Queries on datasets, guitar and jazz were repeated later and gave nothing new.
+
+### Next step
+
+**Proposed to PhatLavar, waiting for an answer:** download POP909-CL's labels and MIDI, and draft an audit protocol that includes a rendering trial. Until then nothing is downloaded or trained.

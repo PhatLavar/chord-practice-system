@@ -81,7 +81,7 @@ Quy ước đánh dấu: "đã kiểm chứng" nghĩa là đã kiểm tra trên 
 
 ### Có điều kiện / để sau
 
-- [POP909](https://arxiv.org/pdf/2008.07142)-CL render ra audio (~8): vocabulary phong phú, domain pop, nhưng bản thân pipeline render là một can thiệp; chưa kiểm tra licence.
+- [POP909](https://arxiv.org/pdf/2008.07142)-CL render ra audio (~8): vocabulary phong phú, domain pop, nhưng bản thân pipeline render là một can thiệp; chưa kiểm tra licence. *(Cập nhật 30/12/2026: đã xem licence, và đứng đầu [khảo sát mới](#khảo-sát-tìm-maj7-dim-và-sus--30-december-2026).)*
 - Slakh2100 (~6): chord suy ra từ MIDI, nhiễu; chưa kiểm tra licence.
 - RWC-Pop: chỉ khi lab mua RWC. *(Cập nhật 28/12/2026: không cần mua nữa. Audio đã có trên Zenodo, licence CC BY-NC 4.0; xem [khảo sát mới](#khảo-sát-dataset-mới--28-december-2026).)*
 
@@ -419,4 +419,92 @@ Audit RWC-Pop đã xong; xem mục kế tiếp.
 
 `maj7` vẫn là loại F thiếu nhất. [Kết quả và giới hạn](../teachers/F_MIX_V1-VIE.md#train-30122026-bài-hát--rwc-không-nhận-bpsd).
 
-**Bước tiếp theo: còn mở, PhatLavar quyết định.** Chưa có việc train nào được duyệt.
+**Bước tiếp theo: còn mở, PhatLavar quyết định.** Chưa có việc train nào được duyệt. Khảo sát mới nằm ở mục kế tiếp.
+
+## Khảo sát tìm maj7, dim và sus — 30 December 2026
+
+**Chỉ là khảo sát, theo yêu cầu của PhatLavar: chưa nhận và chưa tải dataset nào, chưa duyệt protocol hay việc train nào.** Có hai câu hỏi: bộ nào có nhiều hợp âm `maj7`, `dim` và `sus`, và các bộ hay dùng trong những bài báo về nhận dạng hợp âm thì sao? Phiên chính làm khảo sát này, dựa trên file nhãn, thông tin công bố và trang web. Các số đếm và tỷ lệ không có receipt.
+
+- **`maj7`:** hợp âm trưởng có thêm nốt bảy.
+- **`sus2`, `sus4`:** hợp âm "treo", nốt thứ ba được thay bằng nốt thứ hai hoặc nốt thứ tư.
+- **`dim`:** hợp âm giảm, hai nốt trên gần nốt gốc hơn so với hợp âm trưởng.
+
+**Kết luận: chưa tìm thấy bộ có sẵn nào vừa có audio hợp pháp, vừa là bài hát thật, vừa có nhiều `maj7`, `dim` hoặc `sus`.** Trong ba loại, `dim` là yếu nhất: chưa thấy nguồn bài hát thật nào dùng được. Bộ nên kiểm tra trước là POP909-CL, nhưng bộ này không có audio, phải tự tạo âm thanh từ file nốt nhạc.
+
+### Nhãn hiện có đang chứa bao nhiêu
+
+Đơn vị là giờ, trong ngoặc là số bài. Billboard ở đây chỉ gồm 367 bài dùng để train; không đọc các phần đang giữ kín. GuitarSet và SWD không tính trong bảng này. RWC-Pop tính đủ 100 bài; F chỉ học từ 93 bài trong số đó (6,027 giờ).
+
+| Nguồn | `maj7` | `sus4` | `sus2` | `dim` | `aug` | `dim7` | `hdim7` | F không có loại này |
+|---|---|---|---|---|---|---|---|---|
+| Billboard, 22,01 giờ | 0,68 (87) | 0,15 (54) | 0,05 (18) | 0,04 (30) | 0,01 (10) | 0,01 (3) | 0,04 (19) | 2,66 giờ |
+| RWC-Pop, 6,78 giờ | 0,50 (74) | 0,10 (48) | 0,04 (15) | 0,05 (37) | 0,03 (16) | 0,01 (6) | 0,03 (14) | 0,31 giờ |
+
+Những hợp âm F không có loại tương ứng thì hiện bị bỏ qua. Một số gần giống `sus4` hoặc `maj7`:
+
+- **Billboard:** `sus4(b7,9)` 0,171 giờ, `sus4(b7)` 0,139 giờ, `sus4(b7,9,13)` 0,015 giờ, `maj9` 0,156 giờ, `maj13` 0,034 giờ.
+- **RWC-Pop:** `sus4(b7)` 0,079 giờ (hai cách viết), `maj9` 0,062 giờ, `maj7(9)` 0,002 giờ.
+
+Nếu rút gọn chúng về `sus4` và `maj7` thì `sus4` tăng từ khoảng 0,25 lên 0,65 giờ, `maj7` từ khoảng 1,18 lên 1,43 giờ. `dim` không được thêm gì. Cách này không cần dữ liệu mới, nhưng làm thay đổi nhãn dùng để train, và `sus4(b7)` sẽ mất nốt bảy. Muốn làm thì cần một protocol riêng được khóa. **Ở đây chỉ ghi lại, chưa quyết định.**
+
+### Bộ nên kiểm tra trước: POP909-CL
+
+[Kho dữ liệu](https://github.com/AndyWeasley2004/POP909-CL-Dataset), commit `0e06063995ef237585c2ad48336cfae1b960beae`, licence MIT; [arXiv 2510.06528](https://arxiv.org/abs/2510.06528).
+
+- **Nội dung:** 906 bài pop tiếng Trung, ở dạng MIDI (file ghi nốt nhạc, không phải âm thanh) của bản chuyển soạn cho piano. Nhạc sĩ chuyên nghiệp đã sửa hợp âm; sau đó tên hợp âm được suy ra tự động từ các nốt họ ghi.
+- **Dung lượng:** `POP909_processed.zip`, 4.814.351 byte. **Không có audio; phải tự tạo âm thanh từ MIDI.**
+
+Tỷ lệ thời gian trong một mẫu, cứ 8 bài đọc file nhãn của 1 bài (114 bài), đọc trực tuyến:
+
+| `maj` | `min` | `min7` | `sus2` | `sus4` | `maj7` | `7` | N | `dim` | `aug` | `hdim7` | `dim7`, `minmaj7` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 51,3% | 33,5% | 4,6% | 2,4% | 2,3% | 2,1% | 1,6% | 1,4% | 0,6% | 0,1% | 0,1% | 0,0% |
+
+Số bài trong mẫu có loại đó: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26.
+
+**Ước tính cho cả 906 bài, không phải số đếm,** với nhịp cố định 0,6 giây mỗi phách như trong file: khoảng 49 giờ, trong đó `sus2` 1,2 giờ, `sus4` 1,1 giờ, `maj7` 1,0 giờ, `dim` 0,3 giờ và `aug` 0,05 giờ.
+
+**Rủi ro:**
+
+- **Âm thanh do máy tạo.** AAM cũng là âm thanh do máy tạo và [không giúp F đủ nhiều](../teachers/F_AAM_V1-VIE.md#train-28122026-no-useful-gain). Một luận văn ([arXiv 2512.22621](https://arxiv.org/abs/2512.22621)) cũng không thấy lợi đáng kể trên nhạc pop thật khi train thêm bằng âm thanh do máy tạo.
+- `sus2` và `sus4` có thể gồm đúng những nốt giống nhau; khi đó chỉ nốt bass (nốt thấp nhất) mới phân biệt được.
+- Chưa kiểm tra nhãn có khớp với nốt hay không. `dim7` và `aug` vẫn gần như không có.
+- Licence MIT chỉ áp dụng cho kho dữ liệu. Các bài hát thuộc về người khác, nên âm thanh tạo ra phải giữ riêng tư.
+
+**Tham khảo về cách tạo âm thanh:** [decider-audio-pop909](https://huggingface.co/datasets/SebastianBodza/decider-audio-pop909): 23 nhóm nhạc cụ, 4 bộ tiếng nhạc cụ, công cụ tinysoundfont, 2.000 đoạn, 4,48 giờ, chỉ có phần test. Licence của bộ này ghi là "other"; không dùng để train F.
+
+### Các bộ hay gặp trong bài báo về nhận dạng hợp âm
+
+| Bộ | Tình trạng |
+|---|---|
+| Billboard, RWC-Pop | F đã học |
+| Isophonics (Beatles, Queen, Carole King, Zweieck), Robbie Williams, USPOP2002 | nhãn công khai nhưng không kèm audio, và PhatLavar không có audio. USPOP, 195 file nhãn, 14,0 giờ: `maj7` 2,5%, `sus4` 1,3%, `sus2` 0,7%, tức không nhiều `sus` hơn POP909-CL; tỷ lệ `dim` chưa được báo cáo |
+| [JSIR](https://github.com/MALerLab/JSIR), 267 bản thu jazz | có tỷ lệ `maj7` cao nhất, **nhưng không dùng được:** audio chỉ là mã YouTube và MusicBrainz. Khoảng 22,1 giờ, tỷ lệ ở bên dưới |
+| JAAH | chỉ có nhãn và chroma 12 cột; không đổi được sang dạng 24 cột mà F cần |
+| [m-a-p/Chords1217](https://huggingface.co/datasets/m-a-p/Chords1217), CC BY-NC 4.0 | vẫn bị loại. Phải xin quyền truy cập, mới chỉ thấy tên thư mục. Bộ 1.217 bài mang tên này [có chứa Billboard](teacher-review/PAPER_DATA_ACCESS_REVIEW-VIE.md), nên có thể trùng với các bài đang giữ kín. Cũng chưa rõ người đăng có quyền chia sẻ audio hay không |
+| `Leon299/chords1217` | file ZIP 5,27 GB, không có trang mô tả, không có licence; không dùng |
+
+**Tỷ lệ trong JSIR:** `7` 32,1%; `min7` 26,6%; `maj7` 16,8% (203 bản thu); `hdim7` 4,1%; `sus4(b7)` 1,8% (11 bản thu); `dim7` 0,5%; `dim` 0,3%; `sus4` 0,1%. Mỗi đoạn chỉ tính tối đa 30 giây và chưa bỏ những phần mà bộ này đánh dấu là không hợp lệ, nên số giờ khác con số 25,6 giờ ghi ngày 29/12.
+
+### Các bộ khác, không dùng
+
+| Bộ | Lý do |
+|---|---|
+| `audio-tau/pop909-with-songs` | phải xin quyền truy cập; không rõ quyền đối với các bài hát |
+| PIANO-AUG ([Zenodo 6327395](https://zenodo.org/records/6327395), CC BY 4.0) | quá nhỏ: 29 phút, một tiếng piano do máy tạo, nốt gốc luôn ở dưới cùng |
+| Simple Chords ([Zenodo 7030288](https://zenodo.org/records/7030288)) | chỉ có bảng nốt, không có audio |
+| `mrBird006/piano-chord-decting-dataset` | 12.261 nốt và hợp âm rời do máy tạo, tên hợp âm do máy đoán; cùng kiểu với jazznet |
+| osu2017 (`instr3/osu-dataset`) | 142 bài; audio chỉ có trên các trang sao chép của game |
+| MulTTiPop | chỉ để đánh giá, audio là link YouTube |
+| GOAT (guitar) | phải hỏi xin; không có tên hợp âm |
+| UMA-Piano | không tìm thấy trang tải hay licence |
+
+### Giới hạn của khảo sát
+
+- Tỷ lệ của POP909-CL tính từ một mẫu.
+- Chưa mở các bộ phải xin quyền truy cập.
+- Lượt tìm đầu trên GitHub bị giới hạn một phần. Các lượt tìm về dataset, guitar và jazz sau đó đã được làm lại và không thấy gì mới.
+
+### Bước tiếp theo
+
+**Đã đề xuất với PhatLavar, đang chờ trả lời:** tải nhãn và MIDI của POP909-CL, rồi soạn protocol kiểm tra, trong đó có phần thử tạo âm thanh. Từ giờ đến lúc đó không tải và không train gì.

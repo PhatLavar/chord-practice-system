@@ -18,6 +18,8 @@ Last updated: **30 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 
 **Next step: open, PhatLavar decides.** No training is approved. Do not run t08 again.
 
+**Survey for `maj7`, `dim` and `sus` (2026-12-30), nothing admitted or downloaded:** no ready-made set with legal audio, real songs and many of these chords was found. First candidate for an audit is POP909-CL (MIDI and labels, MIT, no audio, would have to be rendered). [Survey](docs/baselines/F_AUXILIARY_DATA_PLAN.md#survey-for-maj7-dim-and-sus--30-december-2026) ([Vietnamese](docs/baselines/F_AUXILIARY_DATA_PLAN-VIE.md#khảo-sát-tìm-maj7-dim-và-sus--30-december-2026)). **Proposed to PhatLavar, waiting for an answer:** download its labels and MIDI, and draft an audit protocol with a rendering trial.
+
 **AUX-AUDIT-v4: BPSD v3 ADMIT; JAZZSAMBA INCONCLUSIVE; BOTH VERIFIED (2026-12-29).** Do their chord labels fit the audio, and are their sevenths really played? [Results, limits and locked protocol](docs/baselines/AUX_AUDIT_V4.md) ([Vietnamese](docs/baselines/AUX_AUDIT_V4-VIE.md)), [config](configs/auxaudit/aux-audit-v4.json), [receipts](reports/aux-audit-v4). **The project teacher is still the frozen F + HMM.**
 
 - **BPSD v3: admitted to the combined training (F-MIX-v1, above, which did not adopt it).** 124 of 127 recordings, all 32 works; 3.550 h with each work counted once, `7` 0.987 h; `maj7` masked. P1 88.2% (80% needed). A pass does not show that it helps F.
@@ -305,7 +307,7 @@ The broader ACR/MSA plan discusses musical section timelines. Current implemente
    Latest teacher experiment: [F-MIX-v1](docs/teachers/F_MIX_V1.md) (verified: F's official training set is songs + RWC-Pop; BPSD not adopted; teacher unchanged).
    Before it: [F-RWC-v1](docs/teachers/F_RWC_V1.md) (verified: RWC-Pop helps on Billboard dev; candidate only, teacher unchanged).
    Before it: [F-AAM-v1](docs/teachers/F_AAM_V1.md) (verified: no useful gain from AAM's synthetic songs; study closed).
-   Latest data survey: [29 December 2026](docs/baselines/F_AUXILIARY_DATA_PLAN.md#direction-and-survey-update--29-december-2026) (JazzSAMBA and BPSD v3; audited since, see AUX-AUDIT-v4). Before it: [28 December 2026](docs/baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026) (RWC-Pop first; audited since, see AUX-AUDIT-v3).
+   Latest data survey: [30 December 2026](docs/baselines/F_AUXILIARY_DATA_PLAN.md#survey-for-maj7-dim-and-sus--30-december-2026) (`maj7`, `dim`, `sus`; nothing admitted). Before it: [29 December 2026](docs/baselines/F_AUXILIARY_DATA_PLAN.md#direction-and-survey-update--29-december-2026) (JazzSAMBA and BPSD v3; audited since, see AUX-AUDIT-v4). Before it: [28 December 2026](docs/baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026) (RWC-Pop first; audited since, see AUX-AUDIT-v3).
    Before it: [F-LEN-v2](docs/teachers/F_LEN_V2.md) (verified: no useful gain from 16,000 updates, base recipe stays L8).
    Before it: [F-LEN-v1](docs/teachers/F_LEN_V1.md) (verified: longer training helps, base recipe L8).
    Before it: [F-AUX-v2](docs/teachers/F_AUX_V2.md) (verified: SCHEDULE, arm P not confirmed).
@@ -456,6 +458,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-29 | Reference check after AUX-AUDIT-v4, no new verdict: Chord-Jazzification (50 Excel files, download approved by PhatLavar, measurement only) gives P1 86.9%. By the reading fixed beforehand it says nothing about the 70% limit for played jazz; JazzSAMBA stays INCONCLUSIVE, limits stay. [Details](docs/baselines/AUX_AUDIT_V4.md#reference-check-after-the-audit-29-december-2026). Next: open, PhatLavar decides. |
 | 2026-12-29 | F-MIX-v1 LOCKED by PhatLavar (FMIX-D1 to D6 as recommended), implemented (`045d3b4`), data stage passed 7 of 7 and pinned (`21090b4`, tag `exp/f-mix-v1`): BPSD 124 recordings, 5,096 windows, 535,007 labelled frames. Arms C0, R, RB, 6 new seeds; the outcome names F's official training set and leads to no further run. Not trained. Docs: `docs/teachers/F_MIX_V1.md` + `-VIE.md`. Next: PhatLavar runs t08 on Kaggle. |
 | 2026-12-30 | F-MIX-v1 returned from Kaggle and verified (`50d6aa9`): **SONGS + RWC**, on the same 110 exposed songs. Sevenths at equal count: R − C0 +5.89 [3.21, 8.79], RB − R +0.88 [−1.44, 3.26] (+1.0 required); `min7` recall of RB against R −2.84 (limit −2.0). F's official training set is songs + RWC-Pop as in arm R (data recipe, not the teacher); BPSD is closed for F; no further training follows. Candidate: arm R, seed 20320110, state `00b4da46efa8…`, non-commercial. Frozen F + HMM unchanged. Docs: `docs/teachers/F_MIX_V1.md` + `-VIE.md`. Next: open, PhatLavar decides. |
+| 2026-12-30 | Survey for `maj7`, `dim` and `sus`, requested by PhatLavar: nothing admitted, downloaded or approved. No ready-made set with legal audio and real songs found; POP909-CL is the first candidate for an audit. Docs: `docs/baselines/F_AUXILIARY_DATA_PLAN.md` + `-VIE.md`. Waiting for PhatLavar's answer on downloading its labels and MIDI. |
 
 ## 10. Copyable onboarding prompt
 
