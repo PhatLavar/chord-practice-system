@@ -507,4 +507,15 @@ Số bài trong mẫu có loại đó: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26
 
 ### Bước tiếp theo
 
-**Đã đề xuất với PhatLavar, đang chờ trả lời:** tải nhãn và MIDI của POP909-CL, rồi soạn protocol kiểm tra, trong đó có phần thử tạo âm thanh. Từ giờ đến lúc đó không tải và không train gì.
+PhatLavar đã chọn POP909-CL làm lần thử dữ liệu cuối cùng cho F, xem bên dưới. Bản nháp protocol F-POP-v1 đang được soạn và phải được khóa riêng. Từ giờ đến lúc đó không tải và không train gì.
+
+### Luật dừng cho dữ liệu của F (PhatLavar, 30/12/2026)
+
+1. **POP909-CL là lần thử dữ liệu cuối cùng cho F.** Nếu có ích thì thêm vào bộ train. Nếu không thì bộ train vẫn là bài hát + RWC-Pop ([F-MIX-v1](../teachers/F_MIX_V1-VIE.md)). Sau đó không tìm thêm dataset và không thử thêm dữ liệu nào cho F.
+2. **Các loại hợp âm thường gặp** (trưởng, thứ và `7`) phải giữ được mức hiện nay.
+3. **Sau đó mới đến ba [điều kiện đã có](../teachers/F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại) để thay teacher:** kiểm tra trên các bài chưa từng dùng, hoặc PhatLavar chọn bỏ qua; chỉnh lại HMM (bước làm mượt chuỗi hợp âm) rồi so với F + HMM; PhatLavar quyết định. Bước HMM từng được gác lại ngày 28/12, nay trở lại kế hoạch, sau lần thử POP909-CL. Chưa lên lịch.
+4. **F không cần nhận ra được `dim` hay `sus` trước.** Đề xuất cho student sau này, chưa phải thiết lập đã khóa: ở giai đoạn 2, các loại này học từ nhãn do người ghi, không học từ F ([ý tưởng](../student/S2B_SKETCH-VIE.md#14-ý-tưởng-thêm-sau-giai-đoạn-1-không-dùng-nhãn-người-30122026)).
+
+**Lý do:** RWC-Pop có ích. AAM, BPSD và việc train lâu gấp đôi đều không cho đủ lợi.
+
+**Quyết định này chưa cho phép:** tải dữ liệu, train, dùng dữ liệu đang giữ kín hay thay teacher.

@@ -303,7 +303,7 @@ Có hai seed kém C0 quá 3 điểm ở checkpoint được chọn: L4 với see
 
 ### Còn cần gì trước khi một F mới thay teacher hiện tại
 
-Theo mục 6 của bản khóa, tất cả đều chưa làm:
+Theo mục 6 của bản khóa, tất cả đều chưa làm. **Cập nhật ngày 30/12/2026:** PhatLavar đưa các điều kiện này, kể cả bước HMM, trở lại kế hoạch, [sau lần thử POP909-CL](../baselines/F_AUXILIARY_DATA_PLAN-VIE.md#luật-dừng-cho-dữ-liệu-của-f-phatlavar-30122026); chưa lên lịch.
 
 1. Kiểm tra trên các bài chưa từng dùng, hoặc PhatLavar quyết định rõ là bỏ qua bước này.
 2. Chỉnh lại HMM cho model mới rồi so với F + HMM.

@@ -498,4 +498,15 @@ Songs in the sample with the type: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26.
 
 ### Next step
 
-**Proposed to PhatLavar, waiting for an answer:** download POP909-CL's labels and MIDI, and draft an audit protocol that includes a rendering trial. Until then nothing is downloaded or trained.
+PhatLavar chose POP909-CL as the last data trial for F, see below. A draft protocol, F-POP-v1, is being written and needs its own lock. Until then nothing is downloaded or trained.
+
+### Stopping rule for F's data (PhatLavar, 30 December 2026)
+
+1. **POP909-CL is the last data trial for F.** If it helps, it joins the recipe. If not, the recipe stays songs + RWC-Pop ([F-MIX-v1](../teachers/F_MIX_V1.md)). After it, no further dataset search or data trial for F.
+2. **The common chord types** (major, minor, dominant 7) must keep their present level.
+3. **Then the three [existing conditions](../teachers/F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) for a new teacher:** a check on unexposed songs, or PhatLavar's choice to skip it; a recalibrated HMM compared with F + HMM; PhatLavar's decision. The HMM step, passed over on 28 December, is back in the plan after the POP909-CL trial. It is not scheduled yet.
+4. **F need not recognise `dim` or `sus` first.** Proposal for the later student, not a locked setting: in stage 2, human labels teach those types and F does not ([idea](../student/S2B_SKETCH.md#14-later-idea-stage-1-without-human-labels-30-december-2026)).
+
+**Reasons:** RWC-Pop helped. AAM, BPSD and training twice as long gave no useful gain.
+
+**Not approved by this decision:** any download, training, use of protected data or replacement of the teacher.

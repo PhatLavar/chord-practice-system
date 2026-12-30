@@ -216,3 +216,16 @@ Nguyên văn của PhatLavar: "bạn phải duyệt tải khoảng 8 GB audio v�
 3. Chạy thử trước (P0: CPU, khoảng 50 bài; §6), rồi mới khóa protocol.
 4. Khoảng 6 giờ GPU trên Kaggle (ước lượng từ S2a, không phải thời gian đã đo; trần 8 GPU-h; §6).
 5. Sau đó vẫn còn kiểm chứng độc lập và ghi tài liệu.
+
+## 14. Ý tưởng thêm sau: giai đoạn 1 không dùng nhãn người (30/12/2026)
+
+**Một ý tưởng cho luận văn, chưa được phép làm và chưa khóa.** Mục này được thêm sau, không thuộc bản phác thảo. Các thông tin về bài báo do phiên chính đọc.
+
+| | Giai đoạn 1 | Giai đoạn 2 |
+|---|---|---|
+| Phan và cộng sự ([arXiv 2602.19778v5](https://arxiv.org/abs/2602.19778v5)) | **không dùng nhãn người:** học nhãn cứng (một đáp án duy nhất) của teacher trên 100% thời điểm | nhãn người cộng với KD có chọn lọc, tức học thêm từ teacher ở một số chỗ (α 0,3; τ 3,0), tốc độ học 1e-5 so với mức cao nhất 3e-4 |
+| Hình framework của ta | có nhãn người | có nhãn người |
+
+- **Ý tưởng:** giai đoạn 1 chỉ học nhãn của teacher, trên nhiều nhạc chưa có nhãn. Giai đoạn 2 học nhãn người với tốc độ học thấp, cộng KD có chọn lọc. So với cách train chung đã được kiểm chứng ([S2a](S2A_INSTRUCTION-VIE.md), Billboard test b − a +1,63), với số lượt học bằng nhau.
+- **Trong bản v5,** student BTC đạt Tetrads 63,54 sau giai đoạn 1, so với 63,72 của teacher, và 67,00 sau giai đoạn 2. Trên nhãn sạch, bài báo không tách riêng phần nhờ KD và phần nhờ giai đoạn 1.
+- **Đề xuất về hợp âm hiếm:** ở giai đoạn 2, F không dạy `dim` và `sus`; nhãn người dạy ([luật dừng của PhatLavar cho F](../baselines/F_AUXILIARY_DATA_PLAN-VIE.md#luật-dừng-cho-dữ-liệu-của-f-phatlavar-30122026)).

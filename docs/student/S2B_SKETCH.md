@@ -214,3 +214,16 @@ Recorded on 2026-12-13 at PhatLavar's request. PhatLavar's list, kept in order; 
 3. A pilot run first (P0: CPU, about 50 tracks; §6), then the protocol must be locked.
 4. About 6 GPU-hours on Kaggle (estimate from S2a, not measured runtime; cap 8 GPU-h; §6).
 5. Afterwards, independent verification and documentation are still required.
+
+## 14. Later idea: stage 1 without human labels (30 December 2026)
+
+**An idea for the thesis, not authorized and not locked.** It was added after the sketch and is not part of it. The paper's facts were read by the main session.
+
+| | Stage 1 | Stage 2 |
+|---|---|---|
+| Phan et al. ([arXiv 2602.19778v5](https://arxiv.org/abs/2602.19778v5)) | **no human labels:** hard teacher labels on 100% of frames | human labels plus selective KD (α 0.3, τ 3.0), learning rate 1e-5 against a peak of 3e-4 |
+| Our framework figure | human labels | human labels |
+
+- **Idea:** stage 1 learns from teacher labels only, on a large unlabeled pool. Stage 2 learns from human labels with a low learning rate and selective KD. Compare it with the verified joint recipe ([S2a](S2A_INSTRUCTION.md#7-billboard-test-one-shot-13-december-2026), Billboard test b − a +1.63) at equal update counts.
+- **In v5** the BTC student reaches Tetrads 63.54 after stage 1, against the teacher's 63.72, and 67.00 after stage 2. On clean labels, the paper does not separate what KD brings from what stage 1 brings.
+- **Proposal on rare chords:** in stage 2, F does not teach `dim` and `sus`; human labels do ([PhatLavar's stopping rule for F](../baselines/F_AUXILIARY_DATA_PLAN.md#stopping-rule-for-fs-data-phatlavar-30-december-2026)).

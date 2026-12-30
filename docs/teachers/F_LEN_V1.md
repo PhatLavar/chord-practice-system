@@ -303,7 +303,7 @@ The score rises up to update 4,800, shortly after the first learning-rate cut, a
 
 ### Before a new F could replace the frozen teacher
 
-From section 6 of the locked note, all still open:
+From section 6 of the locked note, all still open. **Update, 30 December 2026:** PhatLavar put these conditions, including the HMM step, back in the plan [after the POP909-CL trial](../baselines/F_AUXILIARY_DATA_PLAN.md#stopping-rule-for-fs-data-phatlavar-30-december-2026); not scheduled yet.
 
 1. A check on unexposed songs, or PhatLavar's explicit choice to skip it.
 2. A recalibrated HMM, compared with F + HMM.
