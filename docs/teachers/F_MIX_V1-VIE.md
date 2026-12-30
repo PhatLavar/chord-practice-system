@@ -4,7 +4,7 @@
 
 **Trạng thái (30/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: SONGS + RWC. Bộ train chính thức của F là bài hát + RWC-Pop, như nhánh R; BPSD v3 không được nhận. Đây là công thức dữ liệu, không phải việc thay teacher.** Xem [kết quả](#train-30122026-bài-hát--rwc-không-nhận-bpsd). Protocol LOCKED by PhatLavar ngày 29/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_MIX_V1.md#appendix-a-locked-protocol).
 
-**Bước tiếp theo: còn mở, PhatLavar quyết định.** Không chạy lại t08.
+**Bước tiếp theo (cập nhật 30/12/2026):** [F-POP-v1](F_POP_V1-VIE.md), lần thử dữ liệu cuối cùng cho F, đã được khóa. Không chạy lại t08.
 
 **Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. Độ dài train vẫn là 8.000 lượt như L8. GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
 
@@ -461,4 +461,4 @@ Những gì verifier không kiểm tra được thì xem ở [mục 17](#chưa-k
 
 #### Bước tiếp theo
 
-**Còn mở, PhatLavar quyết định.** Không chạy lại t08.
+**Còn mở, PhatLavar quyết định.** Không chạy lại t08. **Cập nhật ngày 30/12/2026:** sau đó PhatLavar đã khóa [F-POP-v1](F_POP_V1-VIE.md), lần thử dữ liệu cuối cùng cho F.

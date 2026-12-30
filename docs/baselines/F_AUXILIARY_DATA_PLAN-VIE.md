@@ -464,6 +464,8 @@ Số bài trong mẫu có loại đó: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26
 
 **Ước tính cho cả 906 bài, không phải số đếm,** với nhịp cố định 0,6 giây mỗi phách như trong file: khoảng 49 giờ, trong đó `sus2` 1,2 giờ, `sus4` 1,1 giờ, `maj7` 1,0 giờ, `dim` 0,3 giờ và `aug` 0,05 giờ.
 
+**Đính chính ngày 30/12/2026:** chương trình đặt nhãn của bộ này bỏ qua nốt thấp nhất, nên việc tách `sus2` và `sus4` không đáng tin. Đếm lại đúng 114 file đó theo luật nốt thấp nhất của [F-POP-v1](../teachers/F_POP_V1-VIE.md) thì ước tính cả bộ có khoảng 1,6 giờ `sus2` và 0,7 giờ `sus4`, thay vì 1,2 và 1,1. Khoảng 0,1 giờ `min7` có thể là `maj6`. Đây cũng chỉ là ước tính, và bảng ở trên vẫn giữ tên gốc của bộ dữ liệu.
+
 **Rủi ro:**
 
 - **Âm thanh do máy tạo.** AAM cũng là âm thanh do máy tạo và [không giúp F đủ nhiều](../teachers/F_AAM_V1-VIE.md#train-28122026-no-useful-gain). Một luận văn ([arXiv 2512.22621](https://arxiv.org/abs/2512.22621)) cũng không thấy lợi đáng kể trên nhạc pop thật khi train thêm bằng âm thanh do máy tạo.
@@ -507,7 +509,7 @@ Số bài trong mẫu có loại đó: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26
 
 ### Bước tiếp theo
 
-PhatLavar đã chọn POP909-CL làm lần thử dữ liệu cuối cùng cho F, xem bên dưới. Bản nháp protocol F-POP-v1 đang được soạn và phải được khóa riêng. Từ giờ đến lúc đó không tải và không train gì.
+PhatLavar đã chọn POP909-CL làm lần thử dữ liệu cuối cùng cho F, xem bên dưới. **Protocol của lần thử này, [F-POP-v1](../teachers/F_POP_V1-VIE.md), đã LOCKED by PhatLavar (30/12/2026); đang viết code, chưa có kết quả.** Bản khóa cho phép tải bốn file.
 
 ### Luật dừng cho dữ liệu của F (PhatLavar, 30/12/2026)
 
@@ -518,4 +520,6 @@ PhatLavar đã chọn POP909-CL làm lần thử dữ liệu cuối cùng cho F,
 
 **Lý do:** RWC-Pop có ích. AAM, BPSD và việc train lâu gấp đôi đều không cho đủ lợi.
 
-**Quyết định này chưa cho phép:** tải dữ liệu, train, dùng dữ liệu đang giữ kín hay thay teacher.
+**Quyết định này chưa cho phép:** tải dữ liệu, train, dùng dữ liệu đang giữ kín hay thay teacher. Sau đó trong cùng ngày, bản khóa riêng của F-POP-v1 đã cho phép tải bốn file và train theo protocol đó.
+
+**Các mục còn lại:** không mở lại JazzSAMBA và các bộ đang tạm dừng. Ý tưởng rút gọn `sus4(b7)` hoặc `maj9` về các loại F có vẫn chỉ được ghi lại; PhatLavar chưa quyết định.

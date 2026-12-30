@@ -1117,3 +1117,11 @@ Survey only, requested by PhatLavar: [English](F_AUXILIARY_DATA_PLAN.md#survey-f
 ## 2026-12-30 — PhatLavar's stopping rule for teacher F's data
 
 Decided by PhatLavar: POP909-CL is the last data trial for F; if it does not help, the recipe stays songs + RWC-Pop. Major, minor and dominant 7 must keep their present level. Then come the three existing conditions for a new teacher; the HMM step is back in the plan after the trial, not scheduled. F need not recognise `dim` or `sus` first. [Rule and reasons](F_AUXILIARY_DATA_PLAN.md#stopping-rule-for-fs-data-phatlavar-30-december-2026). No download, training, protected data or teacher replacement is approved; the draft protocol F-POP-v1 needs its own lock. Same day, an idea for the thesis, not authorized: [stage 1 without human labels](../student/S2B_SKETCH.md#14-later-idea-stage-1-without-human-labels-30-december-2026).
+
+## 2026-12-30 — F-POP-v1 locked: POP909-CL, rendered to audio, as a first phase for teacher F (no result)
+
+LOCKED by PhatLavar on 2026-12-30 with FPOP-D1 to FPOP-D6 as recommended (note sha256 `80eb72b5…7f60`). [Protocol](../teachers/F_POP_V1.md), [Vietnamese](../teachers/F_POP_V1-VIE.md). Implementation is in progress; nothing is trained or scored. This is the last data trial for F.
+
+Stage 1, local: four downloads (170,159,110 bytes, plus licence texts), labels from the chord notes with the bass deciding `sus2` or `sus4`, rendering without the chord track, 13 automatic checks. Stage 2, only if stage 1 passes every rule and then without a new approval: arms R (present recipe), S (1,500 more updates on the same data first) and P (1,500 updates on POP909-CL first), 6 new seeds (20330110 to 20330160). P is adopted only if Q1 to Q6 all pass: P − S and P − R at least +1.0 on sevenths at equal count, song interval above 0, no overall loss, no contradiction at the selected checkpoint, ten limits against R. The chance is estimated below 1 in 10 if the gain is like earlier trials.
+
+Correction to the survey of the same day: the dataset's label function ignores the bass. With the bass rule, the same 114 sampled files give `sus2` about 1.6 h and `sus4` about 0.7 h for all songs (estimate, no receipt), instead of 1.2 and 1.1. Not approved: other downloads, uploading RWC or rendered audio, protected data, replacing the frozen teacher, any further data run for F.

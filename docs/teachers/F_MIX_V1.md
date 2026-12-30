@@ -4,7 +4,7 @@
 
 **Status (30 December 2026): run on Kaggle and independently verified. Verdict: SONGS + RWC. F's official training set is songs + RWC-Pop, as in arm R; BPSD v3 is not adopted. This is a data recipe; it does not replace the teacher.** See [results](#training-30-december-2026-songs--rwc-bpsd-not-adopted). Protocol LOCKED by PhatLavar on 2026-12-29, copied in full in the [appendix](#appendix-a-locked-protocol).
 
-**Next step: open, PhatLavar decides.** Do not run t08 again.
+**Next step (updated 30 December 2026):** [F-POP-v1](F_POP_V1.md), F's last data trial, is locked. Do not run t08 again.
 
 **What stays the same:** the teacher in use is the frozen F + HMM. The training length is still L8's 8,000 updates. GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
 
@@ -472,7 +472,7 @@ What it could not check is in [section 17](#not-verified).
 
 #### Next step
 
-**Open, PhatLavar decides.** Do not run t08 again.
+**Open, PhatLavar decides.** Do not run t08 again. **Update, 30 December 2026:** PhatLavar has since locked [F-POP-v1](F_POP_V1.md) as F's last data trial.
 
 ## Appendix A: locked protocol
 

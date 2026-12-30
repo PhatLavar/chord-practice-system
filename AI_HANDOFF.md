@@ -6,6 +6,16 @@ Last updated: **30 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 
 ## 1. Current state and next authorized action
 
+**F-POP-V1: LOCKED BY PHATLAVAR, IMPLEMENTATION IN PROGRESS, NO RESULT (2026-12-30).** Does POP909-CL (906 pop songs as MIDI, rendered to audio by us) help teacher F as a first phase before real songs? [Protocol](docs/teachers/F_POP_V1.md) ([Vietnamese](docs/teachers/F_POP_V1-VIE.md)). **It is the last data trial for F. The project teacher is still the frozen F + HMM.**
+
+- **Stage 1, local, automatic:** four downloads (170,159,110 bytes), labels from the chord notes, rendering, 13 checks. If it ends early, the recipe stays songs + RWC-Pop.
+- **Stage 2, Kaggle, only if stage 1 passes every rule; no new approval needed:** arms R (present recipe), S (longer, same data) and P (POP909-CL first); 6 seeds, 18 runs, about 8.6 GPU-hours (estimate).
+- **Rule:** P − S and P − R at least +1.0 on sevenths at equal count, the song interval of P − S above 0, no overall loss, ten limits. `sus`, `dim` and `maj7` are only reported.
+- **Chance of success is low:** below 1 in 10 if the gain is like earlier trials (estimate).
+- **Not approved:** other downloads, uploading RWC or rendered audio, protected data, teacher replacement, any further data run for F.
+
+**Next step: the main session finishes the code and runs stage 1.** PhatLavar has nothing to do until then.
+
 **F-MIX-V1: SONGS + RWC, VERIFIED; BPSD NOT ADOPTED; THE TEACHER DOES NOT CHANGE (2026-12-30).** Which data goes into teacher F's official training set? [Results, limits and locked protocol](docs/teachers/F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted) ([Vietnamese](docs/teachers/F_MIX_V1-VIE.md#train-30122026-bài-hát--rwc-không-nhận-bpsd)), [config](configs/teachers/f-mix-v1.json), [verdict](reports/teachers/f-mix-v1/verdict.json). **The project teacher is still the frozen F + HMM.**
 
 - **Official training set for F: songs + RWC-Pop, as in arm R.** Per update 16 song windows, 4 RWC windows and 4 replayed song windows, for 8,000 updates. It replaces "L8 on songs" as the data recipe; the training length stays L8's. It does not replace the teacher.
@@ -16,7 +26,7 @@ Last updated: **30 December 2026**, Asia/Bangkok. S1 training baseline: `421d83d
 - **Limit:** seventh study on the same 110 exposed songs; it says nothing about new songs.
 - **NOT verified:** GPU training was not repeated; the effect with an HMM; chroma was not made again from audio ([list](docs/teachers/F_MIX_V1.md#not-verified)).
 
-**Next step: the draft protocol F-POP-v1 (POP909-CL) is being written; it needs PhatLavar's lock.** No download or training is approved. Do not run t08 again.
+**Next step recorded then (since decided, 2026-12-30):** F-POP-v1, see above. Do not run t08 again.
 
 **STOPPING RULE FOR F'S DATA (PHATLAVAR, 2026-12-30).** POP909-CL is the last data trial for F. If it helps, it joins the recipe; if not, the recipe stays songs + RWC-Pop, and no further data search or trial for F follows. Major, minor and dominant 7 must keep their present level. Then come the [three existing conditions](docs/teachers/F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) for a new teacher, including the recalibrated HMM; not scheduled yet. F need not recognise `dim` or `sus` first. [Rule](docs/baselines/F_AUXILIARY_DATA_PLAN.md#stopping-rule-for-fs-data-phatlavar-30-december-2026) ([Vietnamese](docs/baselines/F_AUXILIARY_DATA_PLAN-VIE.md#luật-dừng-cho-dữ-liệu-của-f-phatlavar-30122026)). Idea for the thesis, not authorized: [stage 1 without human labels](docs/student/S2B_SKETCH.md#14-later-idea-stage-1-without-human-labels-30-december-2026).
 
@@ -306,6 +316,7 @@ The broader ACR/MSA plan discusses musical section timelines. Current implemente
 1. This file: current state, latest user decision and working conventions. Then the [experiment registry](docs/EXPERIMENTS.md) and the [structure guide](docs/architecture/PROJECT_STRUCTURE.md).
    Report outline: [REPORT_OUTLINE.md](docs/report/REPORT_OUTLINE.md) ([Vietnamese](docs/report/REPORT_OUTLINE-VIE.md)).
    Latest data audit: [AUX-AUDIT-v4](docs/baselines/AUX_AUDIT_V4.md) (BPSD v3 ADMIT, JazzSAMBA INCONCLUSIVE, verified). Before it: [AUX-AUDIT-v3](docs/baselines/AUX_AUDIT_V3.md) (RWC-Pop ADMIT, candidate only, verified). Before it: [AUX-AUDIT-v2.2](docs/baselines/AUX_AUDIT_V2_2.md) (SECD ADMIT-WITH-MASK, verified, with a known label error; its section 7 covers v2.3, INCONCLUSIVE), after [AUX-AUDIT-v2](docs/baselines/AUX_AUDIT_V2.md) (isolated-guitar-chords ADMIT-WITH-MASK, verified). Before it: [AUX-AUDIT-v1.2.1](docs/baselines/AUX_AUDIT_V1_2.md) (A8 PASS for AAM and jazznet, verified) with the v1.2.2 AAM A4 correction (AAM ADMIT, verified), amending [AUX-AUDIT-v1.1](docs/baselines/AUX_AUDIT_V1_1.md) and [AUX-AUDIT-v1](docs/baselines/AUX_AUDIT_V1.md).
+   Pending experiment: [F-POP-v1](docs/teachers/F_POP_V1.md) (POP909-CL as a first phase; locked, implementation in progress).
    Latest teacher experiment: [F-MIX-v1](docs/teachers/F_MIX_V1.md) (verified: F's official training set is songs + RWC-Pop; BPSD not adopted; teacher unchanged).
    Before it: [F-RWC-v1](docs/teachers/F_RWC_V1.md) (verified: RWC-Pop helps on Billboard dev; candidate only, teacher unchanged).
    Before it: [F-AAM-v1](docs/teachers/F_AAM_V1.md) (verified: no useful gain from AAM's synthetic songs; study closed).
@@ -462,6 +473,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-30 | F-MIX-v1 returned from Kaggle and verified (`50d6aa9`): **SONGS + RWC**, on the same 110 exposed songs. Sevenths at equal count: R − C0 +5.89 [3.21, 8.79], RB − R +0.88 [−1.44, 3.26] (+1.0 required); `min7` recall of RB against R −2.84 (limit −2.0). F's official training set is songs + RWC-Pop as in arm R (data recipe, not the teacher); BPSD is closed for F; no further training follows. Candidate: arm R, seed 20320110, state `00b4da46efa8…`, non-commercial. Frozen F + HMM unchanged. Docs: `docs/teachers/F_MIX_V1.md` + `-VIE.md`. Next: open, PhatLavar decides. |
 | 2026-12-30 | Survey for `maj7`, `dim` and `sus`, requested by PhatLavar: nothing admitted, downloaded or approved. No ready-made set with legal audio and real songs found; POP909-CL is the first candidate for an audit. Docs: `docs/baselines/F_AUXILIARY_DATA_PLAN.md` + `-VIE.md`. Waiting for PhatLavar's answer on downloading its labels and MIDI. |
 | 2026-12-30 | PhatLavar's stopping rule for F's data: POP909-CL is the last data trial, otherwise the recipe stays songs + RWC-Pop; common chord types must keep their level; then the three conditions of F-LEN-v1, HMM step included, not scheduled. Nothing is approved for download or training. Docs: `docs/baselines/F_AUXILIARY_DATA_PLAN.md` + `-VIE.md`. Next: F-POP-v1 draft, then PhatLavar's lock. |
+| 2026-12-30 | F-POP-v1 LOCKED by PhatLavar (FPOP-D1 to D6 as recommended): last data trial for F, POP909-CL rendered by us as a first phase. Approved: four downloads (170,159,110 bytes, plus licence texts), running `fluidsynth.exe` locally, and stage 2 without a new approval if stage 1 passes every rule. Implementation in progress, no result. Docs: `docs/teachers/F_POP_V1.md` + `-VIE.md`. |
 
 ## 10. Copyable onboarding prompt
 

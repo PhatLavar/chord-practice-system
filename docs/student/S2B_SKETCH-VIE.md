@@ -224,7 +224,9 @@ Nguyên văn của PhatLavar: "bạn phải duyệt tải khoảng 8 GB audio v�
 | | Giai đoạn 1 | Giai đoạn 2 |
 |---|---|---|
 | Phan và cộng sự ([arXiv 2602.19778v5](https://arxiv.org/abs/2602.19778v5)) | **không dùng nhãn người:** học nhãn cứng (một đáp án duy nhất) của teacher trên 100% thời điểm | nhãn người cộng với KD có chọn lọc, tức học thêm từ teacher ở một số chỗ (α 0,3; τ 3,0), tốc độ học 1e-5 so với mức cao nhất 3e-4 |
-| Hình framework của ta | có nhãn người | có nhãn người |
+| Hình framework của ta (PhatLavar, đồ án chuyên ngành) | nhãn cứng của teacher (α 0,3) cùng với nhãn người (1 − α) | nhãn người cộng với KD có chọn lọc (dự kiến) |
+
+*(Dòng về hình của ta được sửa ngày 30/12/2026.)*
 
 - **Ý tưởng:** giai đoạn 1 chỉ học nhãn của teacher, trên nhiều nhạc chưa có nhãn. Giai đoạn 2 học nhãn người với tốc độ học thấp, cộng KD có chọn lọc. So với cách train chung đã được kiểm chứng ([S2a](S2A_INSTRUCTION-VIE.md), Billboard test b − a +1,63), với số lượt học bằng nhau.
 - **Trong bản v5,** student BTC đạt Tetrads 63,54 sau giai đoạn 1, so với 63,72 của teacher, và 67,00 sau giai đoạn 2. Trên nhãn sạch, bài báo không tách riêng phần nhờ KD và phần nhờ giai đoạn 1.

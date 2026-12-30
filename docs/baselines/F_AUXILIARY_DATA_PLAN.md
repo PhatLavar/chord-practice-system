@@ -455,6 +455,8 @@ Songs in the sample with the type: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26.
 
 **Estimate for all 906 songs, not a count,** at the files' fixed 0.6 s per beat: about 49 h, with `sus2` 1.2 h, `sus4` 1.1 h, `maj7` 1.0 h, `dim` 0.3 h and `aug` 0.05 h.
 
+**Correction, 30 December 2026:** the dataset's label function ignores the bass, so its split between `sus2` and `sus4` is unreliable. A recount of the same 114 files with the bass rule of [F-POP-v1](../teachers/F_POP_V1.md) gives `sus2` about 1.6 h and `sus4` about 0.7 h for all songs, instead of 1.2 and 1.1. About 0.1 h of `min7` may be `maj6`. These are estimates too, and the table above keeps the dataset's own names.
+
 **Risks:**
 
 - **Rendered sound.** AAM, also synthetic, [gave F no useful gain](../teachers/F_AAM_V1.md#training-28-december-2026-no-useful-gain). A thesis ([arXiv 2512.22621](https://arxiv.org/abs/2512.22621)) saw no meaningful gain on real pop from generated audio.
@@ -498,7 +500,7 @@ Songs in the sample with the type: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26.
 
 ### Next step
 
-PhatLavar chose POP909-CL as the last data trial for F, see below. A draft protocol, F-POP-v1, is being written and needs its own lock. Until then nothing is downloaded or trained.
+PhatLavar chose POP909-CL as the last data trial for F, see below. **Its protocol, [F-POP-v1](../teachers/F_POP_V1.md), is LOCKED by PhatLavar (30 December 2026); implementation is in progress and there is no result.** The lock approves four downloads.
 
 ### Stopping rule for F's data (PhatLavar, 30 December 2026)
 
@@ -509,4 +511,6 @@ PhatLavar chose POP909-CL as the last data trial for F, see below. A draft proto
 
 **Reasons:** RWC-Pop helped. AAM, BPSD and training twice as long gave no useful gain.
 
-**Not approved by this decision:** any download, training, use of protected data or replacement of the teacher.
+**Not approved by this decision:** any download, training, use of protected data or replacement of the teacher. F-POP-v1's own lock, later the same day, approves its four downloads and its training.
+
+**Other open items:** JazzSAMBA and the other paused sets are not reopened. The idea of reducing `sus4(b7)` or `maj9` to F's classes stays noted; PhatLavar has not decided on it.
