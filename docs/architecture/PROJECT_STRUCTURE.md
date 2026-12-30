@@ -44,6 +44,7 @@ src/acr/
     f_aam/               # F-AAM-v1: AAM songs for teacher F (run = local data stage, mixes, labels, inputs = input ZIP and pins, score); training runs through f_aux/run.py with configs/teachers/f-aam-v1.json. Notebook t06, receipts in reports/teachers/f-aam-v1/
     f_rwc/               # F-RWC-v1: RWC-Pop for teacher F (run = local data stage and pins, relabel = second label reader, equal_count, score); training runs through f_aux/run.py with configs/teachers/f-rwc-v1.json. Notebook t07, receipt in reports/teachers/f-rwc-v1/
     f_mix/               # F-MIX-v1: songs, songs + RWC, or songs + RWC + BPSD for teacher F (run = local data stage and pins, relabel = second BPSD label reader, draws = BPSD by work and length, score); training runs through f_aux/run.py with configs/teachers/f-mix-v1.json. Notebook t08, receipts in reports/teachers/f-mix-v1/
+    f_pop/               # F-POP-v1: POP909-CL, rendered to audio, as a first phase for teacher F (run = local data stage, labels, relabel = second label reader, render, pins, draws, rare = rare types, score); training runs through f_aux/run.py with configs/teachers/f-pop-v1.json. Notebook t09, receipts in reports/teachers/f-pop-v1/
   vendor/btc/            # Pinned upstream code and MIT/provenance files, unchanged
 tools/verify_structure.py  # The only tool left in tools/
 ```
@@ -99,6 +100,7 @@ Every notebook's setup cell sets `REVISION = "<tag>"`, runs `git fetch --tags or
 | t06 (teachers) | `exp/f-aam-v1` (`582acfc`); its data stage ran locally at `exp/f-aam-v1-data` (`2b6d11f`) |
 | t07 (teachers) | `exp/f-rwc-v1` (`ccb89e0`); its data stage ran locally at `e7bdae6` |
 | t08 (teachers) | `exp/f-mix-v1` (`21090b4`); its data stage ran locally at `045d3b4` |
+| t09 (teachers) | `exp/f-pop-v1`; its data stage ran locally at `exp/f-pop-v1-data` (`88972f9`) |
 | a01 (auxaudit) | `exp/aux-audit-v1` (`f7a54a4`); superseded: A7 moved to a02 (v1.1 D5), do not run a01 |
 | a02 (auxaudit) | `exp/aux-audit-v1.1` (`9ec2d58`); use the notebook on `main` (setup cell fixed in `ec32f44`, tag not moved) |
 | a03 (auxaudit) | `exp/aux-audit-v2` (`e3196b8`); use the notebook on `main` (manifest hash added in `ed7c6c1`, tag not moved) |

@@ -744,13 +744,13 @@
   },
   "inputs_name": "f-pop-v1-inputs",
   "inputs": {
-    "zip_sha256": null,
-    "manifest_sha256": null,
-    "cache_metadata_sha256": null,
-    "windows_sha256": null,
-    "songs": null,
-    "windows": null,
-    "labelled_frames": null
+    "zip_sha256": "9d04e47863f648cef559af3d27a7875344283fbefc0738c96c90f00676b584fe",
+    "manifest_sha256": "55a79daf66c2b0af4868d485c8289afbda2d93a3596b5e12157f48f9cfc84c0a",
+    "cache_metadata_sha256": "a6c2528d9cfd2b78cfe45b62887eeca431902a950a6505f3be903385585e4757",
+    "windows_sha256": "027e59113a7a280d58dc26003013432f08fd9a1a2d67eb3ff917fd828f0ed6cd",
+    "songs": 904,
+    "windows": 18511,
+    "labelled_frames": 1911791
   },
   "parity": {
     "probes": {

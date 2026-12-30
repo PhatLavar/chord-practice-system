@@ -455,7 +455,7 @@ Songs in the sample with the type: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26.
 
 **Estimate for all 906 songs, not a count,** at the files' fixed 0.6 s per beat: about 49 h, with `sus2` 1.2 h, `sus4` 1.1 h, `maj7` 1.0 h, `dim` 0.3 h and `aug` 0.05 h.
 
-**Correction, 30 December 2026:** the dataset's label function ignores the bass, so its split between `sus2` and `sus4` is unreliable. A recount of the same 114 files with the bass rule of [F-POP-v1](../teachers/F_POP_V1.md) gives `sus2` about 1.6 h and `sus4` about 0.7 h for all songs, instead of 1.2 and 1.1. About 0.1 h of `min7` may be `maj6`. These are estimates too, and the table above keeps the dataset's own names.
+**Correction, 30 December 2026:** the dataset's label function ignores the bass, so its split between `sus2` and `sus4` is unreliable. A recount of the same 114 files with the bass rule of [F-POP-v1](../teachers/F_POP_V1.md) gives `sus2` about 1.6 h and `sus4` about 0.7 h for all songs, instead of 1.2 and 1.1. About 0.1 h of `min7` may be `maj6`. These are estimates too, and the table above keeps the dataset's own names. **Measured later the same day** in F-POP-v1's [data stage](../teachers/F_POP_V1.md#data-stage-30-december-2026-all-13-checks-pass), after all its rules: `sus2` 1.27 h, `sus4` 0.68 h, `maj7` 0.96 h, `dim` 0.24 h; `aug` was too rare and is ignored.
 
 **Risks:**
 
@@ -500,7 +500,7 @@ Songs in the sample with the type: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26.
 
 ### Next step
 
-PhatLavar chose POP909-CL as the last data trial for F, see below. **Its protocol, [F-POP-v1](../teachers/F_POP_V1.md), is LOCKED by PhatLavar (30 December 2026); implementation is in progress and there is no result.** The lock approves four downloads.
+PhatLavar chose POP909-CL as the last data trial for F, see below. **Its protocol, [F-POP-v1](../teachers/F_POP_V1.md), is LOCKED by PhatLavar (30 December 2026). Its data stage passed all 13 checks; the training waits for PhatLavar's Kaggle run, and there is no training result.** The lock approved four downloads.
 
 ### Stopping rule for F's data (PhatLavar, 30 December 2026)
 

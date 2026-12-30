@@ -1,0 +1,1328 @@
+{
+  "protocol": "f-pop-v1",
+  "stage": "data",
+  "rehearsal": false,
+  "status": "complete",
+  "pop909_sha256": "789412a803db5f629d6639a641634248db15426acd42f4c937a0a81b0f750de0",
+  "revision": "88972f90411face44e0584d62236743474788621",
+  "code_tag": "exp/f-pop-v1-data",
+  "isolated_python": true,
+  "workers": 6,
+  "timings": {
+    "Files": 0.5,
+    "Inventory": 17.9,
+    "Label code": 0.0,
+    "Labels against the played notes": 9.7,
+    "Presets": 0.1,
+    "Pilot": 0.3,
+    "Bad songs": 7567.2,
+    "Timing": 190.9,
+    "Pitch in the sound": 12.2,
+    "Controls": 647.0,
+    "Level": 4.5,
+    "Enough left": 3.9,
+    "ZIP": 19.6
+  },
+  "checks": [
+    {
+      "check": 1,
+      "name": "Files",
+      "status": "pass",
+      "found": {
+        "pop909-cl": {
+          "bytes": 4814351,
+          "sha256": "d18882cb5f4a633fe607bcb69c76c47021032d74b9c3b143aa3d34b85269b4a7",
+          "git_blob": "0d0e326f3b8a1161a632b42201620f4d1753ee1e"
+        },
+        "fluidsynth": {
+          "bytes": 2731260,
+          "sha256": "c61d0a5df1228b67efed6d7265ca51075153f6d7edb5d38bbb5fc4b806282ac4",
+          "git_blob": "bd5f00e5721092d4e468d5cf7528b33783711dc1"
+        },
+        "fluidr3": {
+          "bytes": 130294103,
+          "sha256": "c815769e44d86f1507b946a6c48c997c7f650699aea1ec4b11ba66e3415c26b9",
+          "git_blob": "18dc7e79a9596ce69305ea051657cca57ec63f17"
+        },
+        "generaluser-gs": {
+          "bytes": 32319396,
+          "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe",
+          "git_blob": "298b552d2e9d1307e03e5c5c99d2c046aaed9ec3"
+        }
+      }
+    },
+    {
+      "check": 2,
+      "name": "Inventory",
+      "status": "pass",
+      "midi_files": 906,
+      "other_members": [
+        "POP909_processed/metadata.csv"
+      ],
+      "meters": {
+        "4/4": 872,
+        "3/4": 15,
+        "6/8": 3,
+        "3/8": 11,
+        "4/4 then 3/4 then 4/4": 2,
+        "4/4 then 6/8 then 4/4": 1,
+        "4/4 then 3/4 then 4/4 then 5/4 then 4/4": 2
+      },
+      "beat_is_no_quarter": [
+        "092",
+        "102",
+        "107",
+        "152",
+        "173",
+        "176",
+        "203",
+        "215",
+        "231",
+        "254",
+        "280",
+        "307",
+        "328",
+        "369"
+      ]
+    },
+    {
+      "check": 3,
+      "name": "Label code",
+      "status": "pass",
+      "hand_made_groups": 492,
+      "hand_made_wrong": 0,
+      "compared_frames": 1957767,
+      "different_frames": 0,
+      "songs_with_different_frames": {},
+      "marked_groups": 115312,
+      "equal_note_sets": 1.0,
+      "unlike_groups": {}
+    },
+    {
+      "check": 4,
+      "name": "Labels against the played notes",
+      "status": "pass",
+      "types": {
+        "maj": {
+          "hours": 25.655565008211706,
+          "judged_hours": 25.395187757470868,
+          "songs": 906,
+          "share": 0.9598229164791362,
+          "fails": ""
+        },
+        "min": {
+          "hours": 17.48110242763643,
+          "judged_hours": 17.323182107960562,
+          "songs": 906,
+          "share": 0.9860263734649207,
+          "fails": ""
+        },
+        "dim": {
+          "hours": 0.2387160939814822,
+          "judged_hours": 0.23468250675925992,
+          "songs": 211,
+          "share": 0.9417514692830237,
+          "fails": ""
+        },
+        "aug": {
+          "hours": 0.04260169125000002,
+          "judged_hours": 0.042185024583333355,
+          "songs": 46,
+          "share": 0.7704616228395182,
+          "fails": "0.042 h judged"
+        },
+        "sus2": {
+          "hours": 1.2673292063888635,
+          "judged_hours": 1.2572901477777527,
+          "songs": 576,
+          "share": 0.7111321772926302,
+          "fails": ""
+        },
+        "sus4": {
+          "hours": 0.6776120422222167,
+          "judged_hours": 0.671296216111106,
+          "songs": 448,
+          "share": 0.8486647638543063,
+          "fails": ""
+        },
+        "7": {
+          "hours": 0.6680947695833305,
+          "judged_hours": 0.666851587638886,
+          "songs": 428,
+          "share": 0.7501246818218286,
+          "fails": ""
+        },
+        "min7": {
+          "hours": 2.2209241777777353,
+          "judged_hours": 2.218020473888846,
+          "songs": 628,
+          "share": 0.7763425517102389,
+          "fails": ""
+        },
+        "maj7": {
+          "hours": 0.9644899978472078,
+          "judged_hours": 0.9599363775694302,
+          "songs": 526,
+          "share": 0.7367551472660622,
+          "fails": ""
+        },
+        "minmaj7": {
+          "hours": 0.01069385666666667,
+          "judged_hours": 0.01052719,
+          "songs": 17,
+          "share": null,
+          "fails": "0.011 h judged"
+        },
+        "hdim7": {
+          "hours": 0.07572417138888882,
+          "judged_hours": 0.07559083805555548,
+          "songs": 77,
+          "share": null,
+          "fails": "0.076 h judged"
+        },
+        "dim7": {
+          "hours": 0.005165152777777772,
+          "judged_hours": 0.005165152777777772,
+          "songs": 11,
+          "share": null,
+          "fails": "0.005 h judged"
+        }
+      },
+      "types_left_out": [
+        "aug",
+        "dim7",
+        "hdim7",
+        "minmaj7"
+      ],
+      "types_without_a_claim": [
+        "minmaj7",
+        "hdim7",
+        "dim7"
+      ],
+      "songs_at_another_pitch": [],
+      "errors_put_in": {
+        "all roots one semitone up": {
+          "shares": {
+            "maj": 0.04062224883138369,
+            "min": 0.005127744654004691
+          },
+          "limit": 0.5,
+          "caught": true
+        },
+        "sus2 and sus4 exchanged": {
+          "shares": {
+            "sus2": 0.2585726439895069,
+            "sus4": 0.14709342166403613
+          },
+          "limit": 0.5,
+          "caught": true
+        },
+        "7 and maj7 exchanged": {
+          "shares": {
+            "7": 0.0008902109069947475,
+            "maj7": 0.004151121472538907
+          },
+          "limit": 0.5,
+          "caught": true
+        },
+        "songs moved 3 semitones": {
+          "songs": 20,
+          "named": 20,
+          "minimum": 18,
+          "missed": [],
+          "caught": true
+        }
+      },
+      "songs_left": 906,
+      "hours": {
+        "N": 0.29715426668113304,
+        "maj": 25.65556500822028,
+        "min": 17.481102427638508,
+        "dim": 0.23871609398148125,
+        "sus2": 1.2673292063888808,
+        "sus4": 0.6776120422222202,
+        "7": 0.6680947695833303,
+        "min7": 2.2209241777777913,
+        "maj7": 0.9644899978472122
+      },
+      "labelled_hours": 49.47098799034084,
+      "sus_hours": 1.944941248611101,
+      "ignored_hours": {
+        "fewer than 3 different notes": 0.06337717432870361,
+        "no chord type of F": 0.10361509499999987,
+        "sus over its fifth": 0.004326095,
+        "same notes as a sixth chord in root position": 0.1963812780555554,
+        "sus: another piano bass": 0.21195080138888864,
+        "piano or bridge without a chord": 0.3139621774276613,
+        "chord type left out by check 4": 0.13418487208333318
+      }
+    },
+    {
+      "check": 5,
+      "name": "Presets",
+      "status": "pass",
+      "presets": 39,
+      "renders": 78,
+      "left_the_list": [],
+      "instruments": {
+        "MELODY": {
+          "voice_like": [
+            52,
+            53,
+            54,
+            85
+          ],
+          "lead": [
+            65,
+            66,
+            73,
+            80,
+            81
+          ]
+        },
+        "BRIDGE": {
+          "any": [
+            11,
+            24,
+            26,
+            46,
+            48,
+            68,
+            71,
+            73
+          ]
+        },
+        "PIANO": {
+          "piano": [
+            0,
+            1
+          ],
+          "electric_piano": [
+            2,
+            4,
+            5
+          ],
+          "guitar": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "strings": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "organ": [
+            16,
+            17,
+            19
+          ]
+        },
+        "BASS": {
+          "any": [
+            32,
+            33,
+            34,
+            35,
+            38,
+            39
+          ]
+        }
+      },
+      "table": {
+        "path": "reports/teachers/f-pop-v1/presets.csv",
+        "sha256_lf": "00686dfabb945ab671f40cbe8d0aa714f178de5dc8452a6c3f644c5352ae8b0d"
+      }
+    },
+    {
+      "check": 6,
+      "name": "Pilot",
+      "status": "pass",
+      "songs": [
+        "001",
+        "076",
+        "151",
+        "226",
+        "301",
+        "377",
+        "452",
+        "527",
+        "603",
+        "679",
+        "754",
+        "829"
+      ],
+      "seconds_per_second_of_music": {
+        "render": 0.07271,
+        "chroma": 0.07646,
+        "pitch": 0.07037
+      },
+      "predicted_seconds": {
+        "so_far": 232,
+        "songs": 6652,
+        "K1": 479,
+        "K3": 29,
+        "meters_and_input": 600
+      },
+      "predicted_hours": 2.219806242165636,
+      "hours_of_music": 50.49878548362269,
+      "level": {
+        "allowed": [
+          -0.53,
+          4.96
+        ],
+        "median_peak": {
+          "all_frames": 3.6485610008239746,
+          "chord_frames": 3.692600727081299
+        },
+        "frame_peaks": {
+          "frames": 27454,
+          "p1": -0.5349147319793701,
+          "p25": 3.0481902956962585,
+          "median": 3.6485610008239746,
+          "p75": 4.231206059455872,
+          "p99": 5.49449848651886
+        }
+      }
+    },
+    {
+      "check": 7,
+      "name": "Bad songs",
+      "status": "pass",
+      "excluded": {
+        "173": "2.1% of labelled frames with empty chroma"
+      },
+      "songs_left": 905
+    },
+    {
+      "check": 8,
+      "name": "Timing",
+      "status": "pass"
+    },
+    {
+      "check": 9,
+      "name": "Pitch in the sound",
+      "status": "pass",
+      "wins": {
+        "segments": 113878,
+        "wins": 105985,
+        "win_share": 0.9306889829466622,
+        "minimum": 0.8,
+        "holds": true
+      },
+      "songs": {
+        "files": 905,
+        "flagged": 1,
+        "flagged_share": 0.0011049723756906078,
+        "maximum": 0.02,
+        "holds": true,
+        "flagged_files": [
+          "063"
+        ]
+      }
+    },
+    {
+      "check": 10,
+      "name": "Controls",
+      "status": "pass",
+      "seed": 20330100,
+      "K1": {
+        "files": 100,
+        "followed_share": 1.0,
+        "minimum": 0.9,
+        "valid": true,
+        "rows": [
+          {
+            "file": "008",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "010",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "020",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "021",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "045",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "049",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "065",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "096",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "097",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "099",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "100",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "105",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "129",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "140",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "157",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "165",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "174",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "178",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "179",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "193",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "194",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "207",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "231",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "237",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "275",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "288",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "292",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "296",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "297",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "299",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "302",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "304",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "312",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "314",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "330",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "337",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "343",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "346",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "354",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "360",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "375",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "395",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "396",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "424",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "428",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "434",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "461",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "475",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "483",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "505",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "521",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "535",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "539",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "541",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "547",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "549",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "559",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "562",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "566",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "569",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "571",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "578",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "579",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "580",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "581",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "586",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "593",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "596",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "600",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "620",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "634",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "639",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "664",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "674",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "713",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "715",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "717",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "723",
+            "applied": -1,
+            "best_shift_before": 0,
+            "best_shift_after": 11,
+            "followed": true
+          },
+          {
+            "file": "728",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "737",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "743",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "754",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "759",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "761",
+            "applied": 1,
+            "best_shift_before": 0,
+            "best_shift_after": 1,
+            "followed": true
+          },
+          {
+            "file": "768",
+            "applied": -5,
+            "best_shift_before": 0,
+            "best_shift_after": 7,
+            "followed": true
+          },
+          {
+            "file": "806",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "812",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "815",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "822",
+            "applied": 2,
+            "best_shift_before": 0,
+            "best_shift_after": 2,
+            "followed": true
+          },
+          {
+            "file": "823",
+            "applied": 6,
+            "best_shift_before": 0,
+            "best_shift_after": 6,
+            "followed": true
+          },
+          {
+            "file": "825",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "826",
+            "applied": -4,
+            "best_shift_before": 0,
+            "best_shift_after": 8,
+            "followed": true
+          },
+          {
+            "file": "844",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          },
+          {
+            "file": "855",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "857",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "860",
+            "applied": 4,
+            "best_shift_before": 0,
+            "best_shift_after": 4,
+            "followed": true
+          },
+          {
+            "file": "882",
+            "applied": 3,
+            "best_shift_before": 0,
+            "best_shift_after": 3,
+            "followed": true
+          },
+          {
+            "file": "884",
+            "applied": -3,
+            "best_shift_before": 0,
+            "best_shift_after": 9,
+            "followed": true
+          },
+          {
+            "file": "899",
+            "applied": -2,
+            "best_shift_before": 0,
+            "best_shift_after": 10,
+            "followed": true
+          },
+          {
+            "file": "902",
+            "applied": 5,
+            "best_shift_before": 0,
+            "best_shift_after": 5,
+            "followed": true
+          }
+        ]
+      },
+      "K2": {
+        "p1_on_wrong_labels": {
+          "segments": 113878,
+          "wins": 6117,
+          "win_share": 0.053715379616782875,
+          "minimum": 0.8,
+          "holds": false
+        },
+        "valid": true
+      },
+      "K3": {
+        "recordings": 120,
+        "P1": {
+          "segments": 947,
+          "wins": 918,
+          "win_share": 0.9693769799366421,
+          "minimum": 0.8,
+          "holds": true
+        },
+        "P2": {
+          "files": 112,
+          "flagged": 0,
+          "flagged_share": 0.0,
+          "maximum": 0.02,
+          "holds": true,
+          "flagged_files": []
+        },
+        "valid": true
+      }
+    },
+    {
+      "check": 11,
+      "name": "Level",
+      "status": "pass",
+      "allowed": [
+        -0.53,
+        4.96
+      ],
+      "median_peak": {
+        "all_frames": 3.6882944107055664,
+        "chord_frames": 3.7192273139953613
+      },
+      "frame_peaks": {
+        "frames": 1998670,
+        "p1": -0.5349147319793701,
+        "p25": 3.1405467987060547,
+        "median": 3.688294291496277,
+        "p75": 4.259737014770508,
+        "p99": 5.403336701393128
+      }
+    },
+    {
+      "check": 12,
+      "name": "Enough left",
+      "status": "pass",
+      "minimum_hours": {
+        "labelled": 30.0,
+        "maj7": 0.5,
+        "sus": 1.0
+      },
+      "found": {
+        "labelled": 49.324111463844794,
+        "maj7": 0.9625703199798438,
+        "sus": 1.9440778029730412
+      },
+      "hours": {
+        "N": 0.3034590073066264,
+        "maj": 25.557688082640464,
+        "min": 17.432200352733688,
+        "dim": 0.2387011337868481,
+        "sus2": 1.2660809271856892,
+        "sus4": 0.677996875787352,
+        "7": 0.6664126984126985,
+        "min7": 2.21900206601159,
+        "maj7": 0.9625703199798438
+      },
+      "ignored_hours": {
+        "fewer than 3 different notes": 0.06354527588813304,
+        "no chord type of F": 0.10353519778281682,
+        "sus over its fifth": 0.0043343915343915344,
+        "same notes as a sixth chord in root position": 0.19512501889644748,
+        "sus: another piano bass": 0.21192078609221468,
+        "piano or bridge without a chord": 0.30763859914336106,
+        "chord type left out by check 4": 0.1343403376165281,
+        "empty chroma": 0.034417132779037546,
+        "after the last note": 1.1866170823885112
+      },
+      "songs": 904
+    },
+    {
+      "check": 13,
+      "name": "ZIP",
+      "status": "pass",
+      "audio_files": 10,
+      "bytes": 141491173
+    }
+  ],
+  "files": {
+    "pop909-cl": {
+      "bytes": 4814351,
+      "sha256": "d18882cb5f4a633fe607bcb69c76c47021032d74b9c3b143aa3d34b85269b4a7",
+      "git_blob": "0d0e326f3b8a1161a632b42201620f4d1753ee1e"
+    },
+    "fluidsynth": {
+      "bytes": 2731260,
+      "sha256": "c61d0a5df1228b67efed6d7265ca51075153f6d7edb5d38bbb5fc4b806282ac4",
+      "git_blob": "bd5f00e5721092d4e468d5cf7528b33783711dc1"
+    },
+    "fluidr3": {
+      "bytes": 130294103,
+      "sha256": "c815769e44d86f1507b946a6c48c997c7f650699aea1ec4b11ba66e3415c26b9",
+      "git_blob": "18dc7e79a9596ce69305ea051657cca57ec63f17"
+    },
+    "generaluser-gs": {
+      "bytes": 32319396,
+      "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe",
+      "git_blob": "298b552d2e9d1307e03e5c5c99d2c046aaed9ec3"
+    }
+  },
+  "compute_seconds": 8699.7,
+  "hours_before_check_4": {
+    "labelled": {
+      "N": 0.29715426668113304,
+      "maj": 25.65556500822028,
+      "min": 17.481102427638508,
+      "dim": 0.23871609398148125,
+      "aug": 0.04260169124999993,
+      "sus2": 1.2673292063888808,
+      "sus4": 0.6776120422222202,
+      "7": 0.6680947695833303,
+      "min7": 2.2209241777777913,
+      "maj7": 0.9644899978472122,
+      "minmaj7": 0.010693856666666666,
+      "hdim7": 0.07572417138888882,
+      "dim7": 0.005165152777777778
+    },
+    "ignored": {
+      "fewer than 3 different notes": 0.06337717432870361,
+      "no chord type of F": 0.10361509499999987,
+      "sus over its fifth": 0.004326095,
+      "same notes as a sixth chord in root position": 0.1963812780555554,
+      "sus: another piano bass": 0.21195080138888864,
+      "piano or bridge without a chord": 0.3139621774276613
+    }
+  },
+  "identity": {
+    "pop909_sha256": "789412a803db5f629d6639a641634248db15426acd42f4c937a0a81b0f750de0",
+    "source_sha256_lf": {
+      "src/acr/experiments/f_pop/run.py": "b0a18beb52dde58a3b489c281afe093a43decfba2c77266acab7df94ef72db3e",
+      "src/acr/experiments/f_pop/song.py": "5151b00b056856d2c512a0130da5cd58daf31ec151c74a07eb6bf191e5cbbef6",
+      "src/acr/experiments/f_pop/labels.py": "f86fff2bfa123403e734a5da23226084a2f48b7c69fce0cfb1c11efc54500bdf",
+      "src/acr/experiments/f_pop/relabel.py": "64425c5fa4349ddc554225644f70ef4f1cc8c197a327439a6a6ca7932e6d46ae",
+      "src/acr/experiments/f_pop/render.py": "ed664cdba477f3842d1b2938c6330813df0a15933993404b011de6e74477dc7d",
+      "src/acr/experiments/f_pop/tasks.py": "1f496ea39fa21ed07453000e00c56b67f70d8124f2b8004934a52a7c628d54b3",
+      "src/acr/experiments/f_aam/run.py": "e62cc24bde029239047e4cc773add82fe0b82793d8b583951469d93d85837b17",
+      "src/acr/experiments/f_aux/cache.py": "1802d365556516acda841e9cda35e61fd7e572b64c308519906a092b72ad0e0a",
+      "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+      "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+      "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+      "src/acr/data/auxaudit/played.py": "d50d3d864b212f059508098b92bf207e68a5eddc7d8cf6de6b7f780247ecd254",
+      "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa"
+    },
+    "nnls": "e2ceebe140b283b5e18187c4565f0c74e67a7375bfd6e4fcf2a147850ad02e48",
+    "python": "3.13.6",
+    "libraries": {
+      "librosa": "0.11.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "numba": "0.68.1",
+      "soxr": "1.1.0",
+      "soundfile": "0.13.1",
+      "mir_eval": "0.8.2"
+    }
+  },
+  "renders": {
+    "path": "reports/teachers/f-pop-v1/renders.csv",
+    "sha256_lf": "3d7aa463878542b2c9c5490783486ceeda29da85d2851f9f6314e70d783e912a",
+    "songs_with_a_drum_meter": 889
+  },
+  "input": {
+    "path": "runs/exports/f-pop-v1-inputs.zip",
+    "bytes": 141491173,
+    "sha256": "9d04e47863f648cef559af3d27a7875344283fbefc0738c96c90f00676b584fe",
+    "manifest_sha256": "55a79daf66c2b0af4868d485c8289afbda2d93a3596b5e12157f48f9cfc84c0a",
+    "songs": 904,
+    "windows": 18511,
+    "labelled_frames": 1911791,
+    "labelled_hours": 49.324111463844794
+  }
+}

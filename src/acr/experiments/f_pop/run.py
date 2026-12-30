@@ -635,7 +635,8 @@ class Stage:
             (str(self.song(s)), self.spans(s), part["minimum_changes_per_third"]) for s in self.left
         ]
         found = pooled(timing_task, tasks, self.workers, "timing", self.clock)
-        self.step(8, *timing_verdict(found, references, rules, limits))
+        problems, values = timing_verdict(found, references, rules, limits)
+        self.step(8, problems, **values)
 
     # Checks 9 and 10
 

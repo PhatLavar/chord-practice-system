@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_POP_V1-VIE.md)
 
-**Status (30 December 2026): LOCKED by PhatLavar on 2026-12-30; implementation in progress; no result.** The locked protocol is copied in full in the [appendix](#appendix-a-locked-protocol).
+**Status (30 December 2026): LOCKED by PhatLavar on 2026-12-30. The data stage is complete, all 13 checks passed, and stage 2 is ready for Kaggle. It waits for PhatLavar's run; there is no training result.** The locked protocol is copied in full in the [appendix](#appendix-a-locked-protocol).
 
 **This is the last data trial for F** ([PhatLavar's stopping rule](../baselines/F_AUXILIARY_DATA_PLAN.md#stopping-rule-for-fs-data-phatlavar-30-december-2026)). Whatever comes out, F's data recipe is then settled.
 
@@ -10,8 +10,12 @@
 
 | Item | State |
 |---|---|
-| Config, code, tests, notebook | in progress |
-| Commits, tag, receipts | in progress |
+| Config | [f-pop-v1.json](../../configs/teachers/f-pop-v1.json) |
+| Code | `src/acr/experiments/f_pop/`; training runs through `f_aux/run.py` |
+| Notebook | [t09_f_pop.ipynb](../../notebooks/teachers/t09_f_pop.ipynb), waiting for PhatLavar's Kaggle run |
+| Data stage | done at tag `exp/f-pop-v1-data` (`88972f9`), [results](#data-stage-30-december-2026-all-13-checks-pass) |
+| Stage 2 | code in `f7587cc`; the notebook uses tag `exp/f-pop-v1` |
+| Receipts | [reports/teachers/f-pop-v1](../../reports/teachers/f-pop-v1) |
 
 **Words used here.**
 
@@ -21,7 +25,7 @@
 - **At equal count:** two arms are compared after one constant has made the other arm say as much seventh time ([how it works](F_RWC_V1.md#how-equal-count-works)).
 - **To render** is to let a program play written notes (MIDI) as sound. A **SoundFont** is the set of instrument sounds it uses.
 
-Numbers marked * are estimates, counts or arithmetic made before the lock and have **no receipt**.
+Numbers marked * are estimates, counts or arithmetic made before the lock and have **no receipt**. Measured numbers are in [section 18](#18-results).
 
 ## 1. Question
 
@@ -44,7 +48,7 @@ Does a first phase on POP909-CL make F better on real songs than the same first 
 | Recall of `dim`, `sus2` and `sus4` is 0 in every F so far | locked note |
 | POP909-CL: 906 Chinese pop songs as MIDI, about 49 h*; no audio | [survey](../baselines/F_AUXILIARY_DATA_PLAN.md#survey-for-maj7-dim-and-sus--30-december-2026) |
 
-**The dataset's own `sus` names are not reliable.** `sus2` and `sus4` can share the same three notes; only the lowest note tells them apart. The dataset's label function ignores the lowest note. With our bass rule, the same 114 sampled files give `sus2` about 1.6 h* and `sus4` about 0.7 h* for all songs, instead of 1.2 and 1.1. About 0.1 h* of its `min7` may be `maj6`. So we read the chord notes ourselves and do not use its names.
+**The dataset's own `sus` names are not reliable.** `sus2` and `sus4` can share the same three notes; only the lowest note tells them apart. The dataset's label function ignores the lowest note. With our bass rule, the same 114 sampled files give `sus2` about 1.6 h* and `sus4` about 0.7 h* for all songs, instead of 1.2 and 1.1. About 0.1 h* of its `min7` may be `maj6`. So we read the chord notes ourselves and do not use its names. (Measured in the data stage, after all our rules: `sus2` 1.27 h, `sus4` 0.68 h.)
 
 ## 3. Downloads
 
@@ -57,7 +61,7 @@ The four approved files, 170,159,110 bytes in total, plus their licence texts:
 | `fluid-soundfont.tar.gz` (FluidR3) | 130,294,103 | instrument sounds |
 | `GeneralUser-GS.sf2` v2.0.3 | 32,319,396 | instrument sounds |
 
-Every file is treated as untrusted, in its own folder; only `fluidsynth.exe` is executed. Hashes are in the [appendix](#4-downloads-fpop-d2).
+Every file is treated as untrusted, in its own folder; only `fluidsynth.exe` is executed. Hashes are in the [appendix](#4-downloads-fpop-d2). All four files arrived with the expected size and hash; FluidR3 had no published hash, so its own is recorded in the [receipt](../../reports/teachers/f-pop-v1/data-stage.json).
 
 ## 4. Labels
 
@@ -96,7 +100,7 @@ Thirteen checks, in order ([full table](#53-automatic-checks-in-order)). The one
 | Bad songs | at most 20 excluded |
 | Enough left | at least 30 h labelled, `maj7` at least 0.5 h, `sus2` + `sus4` at least 1.0 h |
 
-**"End" means:** POP909-CL is not used, stage 2 does not start, and the recipe stays songs + RWC-Pop. PhatLavar never has to listen or check by hand.
+**"End" means:** POP909-CL is not used, stage 2 does not start, and the recipe stays songs + RWC-Pop. PhatLavar never has to listen or check by hand. **All thirteen passed,** see [section 18](#data-stage-30-december-2026-all-13-checks-pass).
 
 ## 7. Stage 2: the three arms
 
@@ -168,9 +172,9 @@ Q3 to Q6 lower this further. **If the gain is only as large as in earlier trials
 
 | Item | Estimate |
 |---|---|
-| Stage 1, on PhatLavar's computer | about 2 h*, hard limit 5 h |
+| Stage 1, on PhatLavar's computer | about 2 h*, hard limit 5 h. **Measured: 2.42 h** |
 | Disk | about 1.5 GB at the peak* |
-| Private Kaggle ZIP | about 150 to 200 MB* |
+| Private Kaggle ZIP | about 150 to 200 MB*. **Measured: 141,491,173 bytes** |
 | Stage 2 | 18 runs, about 8.6 GPU-hours* |
 | Limits | 3,000 s per run, 10 h in total; no new seed after 10 h of session |
 
@@ -178,10 +182,33 @@ Q3 to Q6 lower this further. **If the gain is only as large as in earlier trials
 
 | Step | Who | What | State |
 |---|---|---|---|
-| a | main session | write the code and tests | in progress |
-| b | main session | stage 1: downloads, labels, rendering, checks | downloads started; the rest waits for a |
-| c | PhatLavar | upload one **PRIVATE** ZIP and run one notebook on Kaggle | only if stage 1 passes |
+| a | main session | write the code and tests | done: `88972f9`, `f7587cc` |
+| b | main session | stage 1: downloads, labels, rendering, checks | done on 30 December 2026: 13 of 13 checks pass |
+| c | PhatLavar | upload one **PRIVATE** ZIP and run t09 on Kaggle | **next** |
 | d | PhatLavar | return one ZIP | waits for c |
+
+**Step c.** The notebook takes its code from GitHub at tag `exp/f-pop-v1`.
+
+1. Upload `runs/exports/f-pop-v1-inputs.zip` (141,491,173 bytes) as a new **PRIVATE** Kaggle dataset.
+2. Import [t09_f_pop.ipynb](../../notebooks/teachers/t09_f_pop.ipynb) as a **PRIVATE** notebook. Turn Internet on, select one T4 GPU and attach that dataset.
+3. Run every cell from top to bottom, in one go. Expect about half an hour of preparation and 8.6 hours of training*. The notebook prints progress, never a score.
+
+**Step d.** Download `f-pop-v1-results.zip` and put it in `runs/imports/`.
+
+**If a check before training fails:** stop and report the message.
+
+**If a run stops, or no new seed starts after 10 h:**
+
+1. Run the export cell. It lists the missing runs and ends with an error on purpose. Download the partial ZIP.
+2. In a second session, attach that ZIP as well as the input dataset.
+3. If a seed is unfinished, write its cause in `RESTART_CAUSE`, for example `{20330120: "Kaggle session ended"}`.
+4. Run all cells again. Seeds with all three runs finished are kept; an unfinished seed starts again whole.
+
+After the return, the results are scored once, on the CPU:
+
+```powershell
+.venv/Scripts/python.exe -m acr.experiments.f_pop.score --root <returned>/full --output reports/teachers/f-pop-v1/verdict.json
+```
 
 ## 14. Locked decisions
 
@@ -199,6 +226,17 @@ All six were approved by PhatLavar as recommended.
 **The lock also covers** running `fluidsynth.exe` on PhatLavar's computer, and stage 2 without a new approval, but only if stage 1 passes every rule.
 
 **Not approved:** any other download, uploading RWC or rendered audio, protected data, replacing the frozen teacher, or any further data run for F.
+
+### Readings of the locked note, stage 2
+
+These are the implementer's readings where the note leaves something open. They are not part of the locked text. All 27 readings, 21 of them about the data stage, are in `implementer_readings` in the [config](../../configs/teachers/f-pop-v1.json).
+
+1. **Loss in P's first phase:** its 24 windows per update come from one stream. The first 16 form the 16/24 part of the loss, the other 8 the 8/24 part.
+2. **Song counts for rare types:** "right in at least 5 songs" (`sus4`) is the mean over the six seeds of the number of songs with any right second. "At least 10 songs improve" (`maj7`) compares each song's right seconds, averaged over the six seeds.
+3. **Rare types** are judged on the raw predictions of the last checkpoint, without the equal-count constant.
+4. **"Not finished"** is given only when runs are missing and the recorded GPU time of all runs, stopped ones included, reaches the total cap. Any other partial set of runs is INVALID.
+5. **The luck rates** beside the ten limits are F-MIX-v1's figures against R. They were not measured for P.
+6. **"S beats R clearly"** means S − R at least +1.0 with its song interval above 0. It only adds a note.
 
 ## 15. Sources and licences
 
@@ -220,21 +258,94 @@ The full list, with what was read and not read, is in the [appendix](#3-sources-
 
 ## 17. NOT verified
 
-- How many hours of `sus2`, `sus4`, `min7` and `hdim7` remain under our rules.
-- That FluidSynth runs here, its speed, and that two renders are byte-identical.
-- The contents of the downloaded archives.
-- The time per update of the first phase, and how often a limit fails by luck for P.
-- Whether a song is shared with Billboard dev, GuitarSet or SWD: the download has no song titles.
-- That the 70% limit also suits `sus`, `dim` and `aug`.
+- The Kaggle run itself, the time per update of the first phase, and how often a limit fails by luck for P.
+- **Whether a song is shared with Billboard, GuitarSet or SWD.** Titles were compared with Billboard's only, and that comparison is weak ([correction](#correction-the-download-does-hold-song-titles)).
+- That the 70% limit also suits `sus` and `dim`.
+- That F reads rendered sound as it reads real recordings. The checks test labels, timing, pitch and level, not realism.
 - The numbers marked *.
 
 ## 18. Results
 
-**Pending. Nothing has been trained or scored, and stage 1 has no result yet.**
+**No training result yet.** Nothing has been trained or scored for this study.
+
+### Data stage (30 December 2026): all 13 checks pass
+
+Receipts: [data-stage.json](../../reports/teachers/f-pop-v1/data-stage.json), [timing.json](../../reports/teachers/f-pop-v1/timing.json), [data-songs.csv](../../reports/teachers/f-pop-v1/data-songs.csv), [renders.csv](../../reports/teachers/f-pop-v1/renders.csv), [presets.csv](../../reports/teachers/f-pop-v1/presets.csv). Run at tag `exp/f-pop-v1-data` (`88972f9`), 8,699.7 s (2.42 h) of computing. This is a check of the data. It is not a result about teacher F.
+
+| Check | Found |
+|---|---|
+| 1. Files | all four as expected |
+| 2. Inventory | 906 MIDI files |
+| 3. Label code | 492 hand-made groups, 0 wrong; 1,957,767 frames read twice, 0 different; 115,312 marked groups, all with the same notes |
+| 4. Labels against the played notes | see the next table; every error put in on purpose was caught, 20 of 20 moved songs were named |
+| 5. Presets | all 39 stay |
+| 6. Pilot, 12 songs | passed; 2.22 h predicted |
+| 7. Bad songs | 1 excluded: 173, empty chroma in 2.1% of its labelled frames (limit 2%) |
+| 8. Timing | 91.2% of songs near the median (at least 80%); put-in errors caught in 90.9% and 99.9% of songs (at least 90%) |
+| 9. Pitch in the sound | labels win 93.1% of segments (at least 80%); 1 of 905 songs fits another pitch better: 063, excluded |
+| 10. Controls | shifted songs followed in 100 of 100; wrong labels win only 5.4% of segments; GuitarSet train passes with 96.9% |
+| 11. Level | median peak 3.69 on all frames, 3.72 on chord frames (allowed −0.53 to 4.96) |
+| 12. Enough left | 904 songs, 49.32 h labelled (at least 30); `maj7` 0.96 h (at least 0.5); `sus2` + `sus4` 1.94 h (at least 1.0) |
+| 13. ZIP | passed; the only audio is F-MIX-v1's ten AAM excerpts, no rendered audio |
+
+**Check 8's numbers come from a second receipt.** A slip in the code dropped them from `data-stage.json`, which only says "pass". They were computed again from the same songs with the same limits, into `timing.json`. `data-stage.json` was not edited. The 90.9%, for labels moved by 0.2 s, is close to its limit of 90%.
+
+**Chord types.** The share is how much of the judged time the type's claim holds; 70% was needed. It is measured on all 906 songs. Hours are those of the 904 songs that stay.
+
+| Type | Share | Hours kept |
+|---|---|---|
+| `maj` | 96.0% | 25.56 |
+| `min` | 98.6% | 17.43 |
+| `min7` | 77.6% | 2.22 |
+| `sus2` | **71.1%** | 1.27 |
+| `maj7` | 73.7% | 0.96 |
+| `sus4` | 84.9% | 0.68 |
+| `7` | 75.0% | 0.67 |
+| N | not tested | 0.30 |
+| `dim` | 94.2% | 0.24 |
+| `aug`, `dim7`, `hdim7`, `minmaj7` | under 0.1 h judged | 0, now X |
+
+**`sus2` is a narrow pass:** 71.1% against 70%.
+
+**Tempo.** In 14 files the beat is not a quarter note (three in 6/8, eleven in 3/8). This was found in code review and handled before any song was rendered.
+
+**Training input:** `runs/exports/f-pop-v1-inputs.zip`, 141,491,173 bytes, 18,511 windows, sha256 `9d04e47863f648cef559af3d27a7875344283fbefc0738c96c90f00676b584fe`, **PRIVATE**, not in Git.
+
+### What each arm will hear: dry run of the draws
+
+Only the draws were made: no model, no training, no score. Labelled hours over the whole run, mean of the six seeds; a window counts each time it is drawn. [Receipt](../../reports/teachers/f-pop-v1/draws.json).
+
+| Type | R | S | P |
+|---|---|---|---|
+| `7` | 53.9 | 63.9 | 55.2 |
+| `min7` | 34.5 | 40.9 | 38.8 |
+| `maj7` | 17.5 | 20.8 | 19.4 |
+| `sus2` | 2.2 | 2.7 | 4.7 |
+| `sus4` | 3.5 | 4.1 | 4.8 |
+| `dim` | 1.5 | 1.7 | 1.9 |
+| `maj` | 225.8 | 268.3 | 275.5 |
+| `min` | 89.5 | 106.3 | 123.4 |
+| N | 11.7 | 13.8 | 12.2 |
+| all labelled | 455.6 | 541.0 | 551.5 |
+
+- **P hears fewer hours of `7`, `min7` and `maj7` than S,** and more of `sus2`, `sus4` and `dim`.
+- P hears more of all these types than R, because R has no first phase.
+- **This is a fact about the draws, not a result.** The verdict, however, rests on sevenths and on P − S.
+
+### Correction: the download does hold song titles
+
+Section 7 of the locked note says that the download has no song titles. **That is wrong:** `metadata.csv` in the ZIP holds titles and artists. The locked text stays as it is; this is the correction.
+
+The titles were then compared with all Billboard titles, after removing case, spaces and punctuation: **no match**. The comparison is weak, because only 4 titles are in Latin letters. Covers under another title cannot be excluded. No rule depends on this, and the comparison has no receipt.
+
+### Checks of the code
+
+The [setup receipt](../../reports/teachers/f-pop-v1/setup-verification.json) lists the tests run before the commit, on synthetic data: no failure, 18 toy runs through the real runner and the scorer included. Arm R draws the same windows as F-MIX-v1's returned run at seed 20320110. The full suite was not part of that receipt.
+
 
 ## Appendix A: locked protocol
 
-Copied word for word from the gitignored note `.claude/handoff/01-protocol-designer-fpop-v1.md` (sha256 `80eb72b50a8286668820fe9730bc4e6f495745359f6f6ee436a8d8f9449b7f60`). Only the title line is dropped and heading levels are shifted. It contains a summary in Vietnamese for PhatLavar.
+Copied word for word from the gitignored note `.claude/handoff/01-protocol-designer-fpop-v1.md` (sha256 `80eb72b50a8286668820fe9730bc4e6f495745359f6f6ee436a8d8f9449b7f60`). Only the title line is dropped and heading levels are shifted. It contains a summary in Vietnamese for PhatLavar. One statement in its section 7 is wrong and is [corrected in section 18](#correction-the-download-does-hold-song-titles); the text below is unchanged.
 
 **Status: LOCKED by PhatLavar on 2026-12-30.** All six decisions FPOP-D1 to FPOP-D6 approved as recommended, including the four downloads, running `fluidsynth.exe` on this PC, and stage 2 without a new approval if stage 1 passes every rule. Written 2026-12-30 by protocol-designer, amended by the coordinator before the lock (recounted `sus` hours, wording). Identity `f-pop-v1`. Nothing was downloaded, rendered, trained or scored before the lock.
 

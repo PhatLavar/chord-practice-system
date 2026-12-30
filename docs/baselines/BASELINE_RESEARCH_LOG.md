@@ -1125,3 +1125,15 @@ LOCKED by PhatLavar on 2026-12-30 with FPOP-D1 to FPOP-D6 as recommended (note s
 Stage 1, local: four downloads (170,159,110 bytes, plus licence texts), labels from the chord notes with the bass deciding `sus2` or `sus4`, rendering without the chord track, 13 automatic checks. Stage 2, only if stage 1 passes every rule and then without a new approval: arms R (present recipe), S (1,500 more updates on the same data first) and P (1,500 updates on POP909-CL first), 6 new seeds (20330110 to 20330160). P is adopted only if Q1 to Q6 all pass: P − S and P − R at least +1.0 on sevenths at equal count, song interval above 0, no overall loss, no contradiction at the selected checkpoint, ten limits against R. The chance is estimated below 1 in 10 if the gain is like earlier trials.
 
 Correction to the survey of the same day: the dataset's label function ignores the bass. With the bass rule, the same 114 sampled files give `sus2` about 1.6 h and `sus4` about 0.7 h for all songs (estimate, no receipt), instead of 1.2 and 1.1. Not approved: other downloads, uploading RWC or rendered audio, protected data, replacing the frozen teacher, any further data run for F.
+
+## 2026-12-30 — F-POP-v1 data stage complete, stage 2 ready for Kaggle (no training result)
+
+[Details](../teachers/F_POP_V1.md#data-stage-30-december-2026-all-13-checks-pass), [Vietnamese](../teachers/F_POP_V1-VIE.md#chuẩn-bị-dữ-liệu-30122026-đạt-cả-13-phép-kiểm-tra), [receipts](../../reports/teachers/f-pop-v1). Run at `exp/f-pop-v1-data` (`88972f9`), 2.42 h of computing. All 13 checks passed: 904 of 906 songs kept (173 excluded for empty chroma, 063 because another pitch fits better), 18,511 windows, 49.32 h labelled. Kept hours: `maj` 25.56, `min` 17.43, `min7` 2.22, `sus2` 1.27, `maj7` 0.96, `sus4` 0.68, `7` 0.67, N 0.30, `dim` 0.24. `aug`, `dim7`, `hdim7` and `minmaj7` are X. `sus2` held in 71.1% against the 70% limit, a narrow pass.
+
+Check 8 lost its numbers in `data-stage.json` through a code slip. They were recomputed from the same songs with the same limits into `timing.json`: 91.2% of songs near the median, put-in errors caught in 90.9% and 99.9%. `data-stage.json` was not edited. In 14 files the beat is not a quarter note; this was handled before any song was rendered.
+
+Draw dry run, labelled hours over the whole run for R / S / P, mean of six seeds: `7` 53.9 / 63.9 / 55.2, `min7` 34.5 / 40.9 / 38.8, `maj7` 17.5 / 20.8 / 19.4, `sus2` 2.2 / 2.7 / 4.7, `sus4` 3.5 / 4.1 / 4.8, `dim` 1.5 / 1.7 / 1.9. P hears fewer hours of the three sevenths than S. This is a fact about the draws, not a result.
+
+Correction to section 7 of the locked note: `metadata.csv` does hold titles and artists. No normalized title matches a Billboard title, but only 4 titles are in Latin letters, so covers under other titles cannot be excluded. No rule depends on it.
+
+Input `runs/exports/f-pop-v1-inputs.zip`, 141,491,173 bytes, sha256 `9d04e47863f648cef559af3d27a7875344283fbefc0738c96c90f00676b584fe`, PRIVATE. Next: PhatLavar runs t09 at `exp/f-pop-v1` on Kaggle (18 runs, about 8.6 GPU-hours by estimate, cap 10 h) and returns `f-pop-v1-results.zip`.

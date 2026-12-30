@@ -467,6 +467,24 @@ class DataStage(unittest.TestCase):
         with mock.patch.object(tasks, "extract_waves", silent):
             self.ended(self.stage(), 7, "10 bad songs")
 
+    def test_check_8_keeps_its_numbers(self):
+        check = self.stage(until=8)["checks"][7]
+        self.assertEqual((check["check"], check["status"]), (8, "pass"))
+        self.assertEqual(check["songs"], len(IDS))
+        low, high = check["allowed_median"]
+        self.assertTrue(low <= check["median_offset"] <= high)
+        self.assertEqual(check["share_within"], 1.0)
+        self.assertTrue(check["errors_caught"])
+        self.assertEqual(check["songs_without_a_drift_value"], 0)
+
+    def test_check_8_ends_the_trial(self):
+        self.plan["pop909"]["timing"]["margin"] = -1.0  # no median can pass
+        receipt = self.stage()
+        self.ended(receipt, 8, "median offset")
+        check = receipt["checks"][-1]
+        self.assertEqual((check["check"], check["status"]), (8, "END"))
+        self.assertEqual(check["songs"], len(IDS))
+
     def test_check_9(self):
         self.stage(until=8)
         real = run.Stage.vectors

@@ -1,0 +1,25 @@
+{
+  "protocol": "f-pop-v1",
+  "check": 8,
+  "name": "Timing",
+  "status": "pass",
+  "note": "data-stage.json records check 8 as passed but lost its numbers: the stage passed them in the wrong argument. Recomputed on 2026-12-30 from the same kept songs with the stage's own code and limits. data-stage.json is left as it was written.",
+  "limits": {
+    "margin": 0.05,
+    "within": 0.1,
+    "minimum_share": 0.8,
+    "minimum_caught": 0.9
+  },
+  "songs": 905,
+  "median_offset": -0.013949493706542497,
+  "allowed_median": [
+    -0.1608212607990015,
+    0.0015629924026763359
+  ],
+  "share_within": 0.9116022099447514,
+  "errors_caught": {
+    "shift 0.2 s": 0.9093922651933701,
+    "jump 0.5 s": 0.9988950276243094
+  },
+  "songs_without_a_drift_value": 1
+}

@@ -464,7 +464,7 @@ Số bài trong mẫu có loại đó: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26
 
 **Ước tính cho cả 906 bài, không phải số đếm,** với nhịp cố định 0,6 giây mỗi phách như trong file: khoảng 49 giờ, trong đó `sus2` 1,2 giờ, `sus4` 1,1 giờ, `maj7` 1,0 giờ, `dim` 0,3 giờ và `aug` 0,05 giờ.
 
-**Đính chính ngày 30/12/2026:** chương trình đặt nhãn của bộ này bỏ qua nốt thấp nhất, nên việc tách `sus2` và `sus4` không đáng tin. Đếm lại đúng 114 file đó theo luật nốt thấp nhất của [F-POP-v1](../teachers/F_POP_V1-VIE.md) thì ước tính cả bộ có khoảng 1,6 giờ `sus2` và 0,7 giờ `sus4`, thay vì 1,2 và 1,1. Khoảng 0,1 giờ `min7` có thể là `maj6`. Đây cũng chỉ là ước tính, và bảng ở trên vẫn giữ tên gốc của bộ dữ liệu.
+**Đính chính ngày 30/12/2026:** chương trình đặt nhãn của bộ này bỏ qua nốt thấp nhất, nên việc tách `sus2` và `sus4` không đáng tin. Đếm lại đúng 114 file đó theo luật nốt thấp nhất của [F-POP-v1](../teachers/F_POP_V1-VIE.md) thì ước tính cả bộ có khoảng 1,6 giờ `sus2` và 0,7 giờ `sus4`, thay vì 1,2 và 1,1. Khoảng 0,1 giờ `min7` có thể là `maj6`. Đây cũng chỉ là ước tính, và bảng ở trên vẫn giữ tên gốc của bộ dữ liệu. **Số đo thật, có sau đó trong cùng ngày,** ở bước [chuẩn bị dữ liệu](../teachers/F_POP_V1-VIE.md#chuẩn-bị-dữ-liệu-30122026-đạt-cả-13-phép-kiểm-tra) của F-POP-v1, sau khi áp dụng mọi luật: `sus2` 1,27 giờ, `sus4` 0,68 giờ, `maj7` 0,96 giờ, `dim` 0,24 giờ; `aug` quá ít nên bị bỏ qua.
 
 **Rủi ro:**
 
@@ -509,7 +509,7 @@ Số bài trong mẫu có loại đó: `sus4` 72, `maj7` 70, `sus2` 66, `dim` 26
 
 ### Bước tiếp theo
 
-PhatLavar đã chọn POP909-CL làm lần thử dữ liệu cuối cùng cho F, xem bên dưới. **Protocol của lần thử này, [F-POP-v1](../teachers/F_POP_V1-VIE.md), đã LOCKED by PhatLavar (30/12/2026); đang viết code, chưa có kết quả.** Bản khóa cho phép tải bốn file.
+PhatLavar đã chọn POP909-CL làm lần thử dữ liệu cuối cùng cho F, xem bên dưới. **Protocol của lần thử này, [F-POP-v1](../teachers/F_POP_V1-VIE.md), đã LOCKED by PhatLavar (30/12/2026). Phần chuẩn bị dữ liệu đạt cả 13 phép kiểm tra; phần train đang chờ PhatLavar chạy trên Kaggle, chưa có kết quả train.** Bản khóa cho phép tải bốn file.
 
 ### Luật dừng cho dữ liệu của F (PhatLavar, 30/12/2026)
 
