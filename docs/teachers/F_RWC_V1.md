@@ -4,9 +4,9 @@
 
 **Status (29 December 2026): run on Kaggle and independently verified. Verdict: RWC HELPS, on the same 110 exposed songs only. Arm R is a candidate, non-commercial; it does not replace the teacher.** See [results](#training-29-december-2026-rwc-helps-candidate-only). Protocol LOCKED by PhatLavar on 2026-12-28, copied in full in the [appendix](#appendix-a-locked-protocol-v1).
 
-**Decided by PhatLavar on 29 December 2026:** RWC-Pop qualified but is not adopted into F's official training set yet. First more new datasets are found and checked; then those that qualify are combined for one training. L8 on songs stays the base recipe ([direction and next step](../baselines/F_AUXILIARY_DATA_PLAN.md#direction-and-survey-update--29-december-2026)). **Update, 29 December 2026:** the combined training is [F-MIX-v1](F_MIX_V1.md), locked and not trained yet.
+**Decided by PhatLavar on 29 December 2026:** RWC-Pop qualified but is not adopted into F's official training set yet. First more new datasets are found and checked; then those that qualify are combined for one training. L8 on songs stays the base recipe ([direction and next step](../baselines/F_AUXILIARY_DATA_PLAN.md#direction-and-survey-update--29-december-2026)). **Update, 30 December 2026:** F's official training set is now songs + RWC-Pop, decided in [F-MIX-v1](F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted); the length of 8,000 updates stays. The candidate below is kept as a record; F-MIX-v1's arm R follows it.
 
-**What stays the same:** the teacher in use is the frozen F + HMM. The base recipe is L8 (8,000 updates on songs). GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
+**What stays the same:** the teacher in use is the frozen F + HMM. The base recipe is L8 (8,000 updates on songs). GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed. *(Before F-MIX-v1; see the update above.)*
 
 | Item | Path |
 |---|---|
@@ -462,7 +462,7 @@ What it could not check is in [section 17](#not-verified).
 
 #### Next step
 
-**Decided by PhatLavar on 29 December 2026:** RWC-Pop qualified but is not adopted into F's official training set yet. First more new datasets are found and checked; then those that qualify are combined for one training. L8 on songs stays the base recipe ([direction and next step](../baselines/F_AUXILIARY_DATA_PLAN.md#direction-and-survey-update--29-december-2026)). Do not run t07 again.
+**Decided by PhatLavar on 29 December 2026:** RWC-Pop qualified but is not adopted into F's official training set yet. First more new datasets are found and checked; then those that qualify are combined for one training. L8 on songs stays the base recipe ([direction and next step](../baselines/F_AUXILIARY_DATA_PLAN.md#direction-and-survey-update--29-december-2026)). Do not run t07 again. **Since decided:** [F-MIX-v1](F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted) puts RWC-Pop into the official training set.
 
 ## Appendix A: locked protocol v1
 

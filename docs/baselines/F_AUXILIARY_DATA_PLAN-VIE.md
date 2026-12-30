@@ -2,7 +2,7 @@
 
 [English](F_AUXILIARY_DATA_PLAN.md)
 
-**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026). Thí nghiệm với AAM, [F-AAM-v1](../teachers/F_AAM_V1-VIE.md), đã chạy và đã kiểm chứng: không đủ lợi (28/12/2026). Thí nghiệm đó đã đóng, và L8 trên bài hát vẫn là cách train gốc. Cùng ngày, PhatLavar cho tìm tiếp dữ liệu train cho F: xem [khảo sát ngày 28/12/2026](#khảo-sát-dataset-mới--28-december-2026). Thí nghiệm train F với RWC-Pop, [F-RWC-v1](../teachers/F_RWC_V1-VIE.md), đã chạy và đã kiểm chứng: RWC có ích trên đúng 110 bài cũ, chỉ là ứng viên (29/12/2026). Hướng đi do PhatLavar chọn sau đó: chưa đưa RWC-Pop vào bộ train chính thức, trước hết tìm và kiểm tra thêm dataset mới ([29/12/2026](#hướng-đi-và-cập-nhật-khảo-sát--29-december-2026)). Thí nghiệm train chung, [F-MIX-v1](../teachers/F_MIX_V1-VIE.md), đã khóa, đã viết code và đã chuẩn bị xong dữ liệu; chưa train (29/12/2026).** **Trạng thái audit mới nhất: BPSD v3 được nhận (ADMIT) và JazzSAMBA chưa kết luận được, [AUX-AUDIT-v4, 29/12/2026](#audit-jazzsamba-và-bpsd-v3--29-december-2026-aux-audit-v4); RWC-Pop [AUX-AUDIT-v3, 28/12/2026](#audit-rwc-pop--28-december-2026-aux-audit-v3), được nhận (ADMIT), chỉ là ứng viên; SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
+**Trạng thái: chỉ ghi nhận ý tưởng; người dùng yêu cầu hoãn ngày 2026-12-06. Kết quả [notebook b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) đã được kiểm chứng ngày 2026-12-07; xem cập nhật cuối tài liệu. Chưa triển khai admission, tải dataset, thêm code/config/notebook hoặc chạy train cho hướng này.** Ngày 2026-12-21 đã bổ sung khảo sát và chấm điểm nguồn dữ liệu (chỉ trong docs); xem [mục có ngày bên dưới](#khảo-sát-và-chấm-điểm-nguồn-dữ-liệu--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1-VIE.md) giai đoạn 1 đã chạy và đã kiểm chứng: cách trộn có hại (HARM), cách học đoạn ngắn trước đạt (PASS) nhưng mới là gợi ý; bước xác nhận [F-AUX-v2](../teachers/F_AUX_V2-VIE.md) đã chạy và đã kiểm chứng: không được xác nhận, kết luận SCHEDULE (25/12/2026). Thí nghiệm về độ dài train [F-LEN-v1](../teachers/F_LEN_V1-VIE.md) đã chạy và đã kiểm chứng: học lâu hơn có ích và vẫn còn tăng, cách train làm gốc là L8 (26/12/2026). Thí nghiệm tiếp theo [F-LEN-v2](../teachers/F_LEN_V2-VIE.md), so 16.000 lượt với 8.000 lượt, đã chạy và đã kiểm chứng: không đủ lợi, cách train làm gốc vẫn là L8 (27/12/2026). Thí nghiệm với AAM, [F-AAM-v1](../teachers/F_AAM_V1-VIE.md), đã chạy và đã kiểm chứng: không đủ lợi (28/12/2026). Thí nghiệm đó đã đóng, và L8 trên bài hát vẫn là cách train gốc. Cùng ngày, PhatLavar cho tìm tiếp dữ liệu train cho F: xem [khảo sát ngày 28/12/2026](#khảo-sát-dataset-mới--28-december-2026). Thí nghiệm train F với RWC-Pop, [F-RWC-v1](../teachers/F_RWC_V1-VIE.md), đã chạy và đã kiểm chứng: RWC có ích trên đúng 110 bài cũ, chỉ là ứng viên (29/12/2026). Hướng đi do PhatLavar chọn sau đó: chưa đưa RWC-Pop vào bộ train chính thức, trước hết tìm và kiểm tra thêm dataset mới ([29/12/2026](#hướng-đi-và-cập-nhật-khảo-sát--29-december-2026)). Thí nghiệm train chung, [F-MIX-v1](../teachers/F_MIX_V1-VIE.md), đã chạy và đã kiểm chứng: bộ train chính thức của F là bài hát + RWC-Pop, không nhận BPSD (30/12/2026).** **Trạng thái audit mới nhất: BPSD v3 được nhận (ADMIT) và JazzSAMBA chưa kết luận được, [AUX-AUDIT-v4, 29/12/2026](#audit-jazzsamba-và-bpsd-v3--29-december-2026-aux-audit-v4); RWC-Pop [AUX-AUDIT-v3, 28/12/2026](#audit-rwc-pop--28-december-2026-aux-audit-v3), được nhận (ADMIT), chỉ là ứng viên; SECD [AUX-AUDIT-v2.2, 24/12/2026](#audit-lại-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-secd-strict-và-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM và jazznet: [v1.2.1 và v1.2.2](#kết-quả-a8-và-đính-chính-aam--23-december-2026-aux-audit-v121).**
 
 ## Câu hỏi và đối chứng dự kiến
 
@@ -390,17 +390,33 @@ Audit RWC-Pop đã xong; xem mục kế tiếp.
 
 **Phép so sánh làm sau audit, không phải kết luận mới:** với các hợp âm jazz được chọn nốt bằng tay (Chord-Jazzification), cùng luật này cho 86,9%. Theo cách đọc đã chốt từ trước, con số đó không cho biết mức 70% có công bằng với nhạc jazz chơi thật hay không. JazzSAMBA vẫn chưa kết luận được ([chi tiết](AUX_AUDIT_V4-VIE.md#phép-so-sánh-làm-sau-audit-29122026)).
 
-**Các dataset cho F lúc này:** RWC-Pop đạt yêu cầu và đã giúp F trong F-RWC-v1, việc đưa vào bộ train được để sau; BPSD v3 đạt yêu cầu, chưa từng train; JazzSAMBA chưa kết luận được. `maj7` vẫn là loại F thiếu nhất.
+**Các dataset cho F khi đó** (hiện nay: xem [mục kế tiếp](#train-chung-f-mix-v1--29-december-2026))**:** RWC-Pop đạt yêu cầu và đã giúp F trong F-RWC-v1, việc đưa vào bộ train được để sau; BPSD v3 đạt yêu cầu, chưa từng train; JazzSAMBA chưa kết luận được. `maj7` vẫn là loại F thiếu nhất.
 
 **Bước tiếp theo khi đó (nay đã quyết định):** train chung; xem mục kế tiếp.
 
 ## Train chung F-MIX-v1 — 29 December 2026
 
-**LOCKED by PhatLavar, đã viết code, đã chuẩn bị xong dữ liệu; chưa train nên chưa có kết quả.** [F-MIX-v1](../teachers/F_MIX_V1-VIE.md) hỏi: bộ train chính thức của F nên là chỉ bài hát (C0), bài hát + RWC-Pop (R), hay bài hát + RWC-Pop + BPSD v3 (RB)? Thí nghiệm dùng 6 seed mới.
+**Đã chạy trên Kaggle và đã kiểm chứng ngày 30/12/2026: bài hát + RWC; không nhận BPSD.** [F-MIX-v1](../teachers/F_MIX_V1-VIE.md), LOCKED by PhatLavar ngày 29/12/2026, hỏi: bộ train chính thức của F nên là chỉ bài hát (C0), bài hát + RWC-Pop (R), hay bài hát + RWC-Pop + BPSD v3 (RB)? Thí nghiệm dùng 6 seed mới.
 
 - **Bước 1:** R phải đúng hợp âm bốn nốt nhiều hơn C0 ít nhất 2,0 điểm, khi hai nhánh nói "bốn nốt" nhiều bằng nhau. Nếu không đạt thì bộ train vẫn chỉ có bài hát.
 - **Bước 2:** chỉ thêm BPSD nếu RB hơn R ít nhất 1,0 điểm.
 - **Kết luận nào cũng không dẫn đến một lần train khác.** F + HMM hiện tại không thay đổi.
 - **BPSD được chọn theo tác phẩm và độ dài,** bỏ qua `maj7`, và phải ghi công. R, RB và student của chúng là phi thương mại vì có RWC.
 
-**Bước tiếp theo:** PhatLavar chạy t08 trên Kaggle ([các bước](../teachers/F_MIX_V1-VIE.md#13-các-bước-chạy)).
+**Kết quả:**
+
+- **Bước 1 đạt:** R hơn C0 5,89 điểm (khoảng tin cậy theo bài [3,21; 8,79]) và giữ được cả mười giới hạn.
+- **Bước 2 không đạt:** RB chỉ hơn R 0,88 điểm, khoảng tin cậy theo bài [−1,44; 3,26] có chứa số 0, và khả năng nhận ra `min7` giảm 2,84 điểm (giới hạn là 2,0).
+- Với BPSD, điều này nghĩa là "chưa cho thấy có lợi", không phải "BPSD vô ích": khoảng tin cậy rộng hơn dự tính. Quyết định vẫn giữ nguyên.
+- Đây vẫn là 110 bài cũ, được dùng lần thứ bảy.
+
+| Dataset cho F | Tình trạng ngày 30/12/2026 |
+|---|---|
+| Bài hát + RWC-Pop | **bộ train chính thức của F**, như nhánh R; model và student đều là phi thương mại |
+| BPSD v3 | đã qua kiểm tra; không được nhận, thôi dùng cho F |
+| JazzSAMBA | chưa kết luận được; chưa vào danh sách |
+| AAM | đã qua kiểm tra; không đủ lợi, đã đóng |
+
+`maj7` vẫn là loại F thiếu nhất. [Kết quả và giới hạn](../teachers/F_MIX_V1-VIE.md#train-30122026-bài-hát--rwc-không-nhận-bpsd).
+
+**Bước tiếp theo: còn mở, PhatLavar quyết định.** Chưa có việc train nào được duyệt.

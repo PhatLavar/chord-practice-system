@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_AUXILIARY_DATA_PLAN-VIE.md)
 
-**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026). Its follow-up [F-LEN-v2](../teachers/F_LEN_V2.md), 16,000 against 8,000 updates, is run and verified: NO USEFUL GAIN, base recipe stays L8 (27 December 2026). The AAM study [F-AAM-v1](../teachers/F_AAM_V1.md) is run and verified: NO USEFUL GAIN (28 December 2026). That study is closed, and L8 on songs stays the base recipe. PhatLavar reopened the search for training data for F the same day: see the [survey of 28 December 2026](#new-dataset-survey--28-december-2026). Training F with RWC-Pop, [F-RWC-v1](../teachers/F_RWC_V1.md), is run and verified: RWC HELPS on the same 110 exposed songs, candidate only (29 December 2026). PhatLavar's direction since then: RWC-Pop is not adopted yet; first find and check more new datasets ([29 December 2026](#direction-and-survey-update--29-december-2026)). The combined training, [F-MIX-v1](../teachers/F_MIX_V1.md), is locked and implemented, and its data stage passed; it is not trained yet (29 December 2026).** **Latest state: BPSD v3 ADMIT and JazzSAMBA INCONCLUSIVE, [AUX-AUDIT-v4, 29 December 2026](#audit-of-jazzsamba-and-bpsd-v3--29-december-2026-aux-audit-v4); RWC-Pop [AUX-AUDIT-v3, 28 December 2026](#rwc-pop-audit--28-december-2026-aux-audit-v3), ADMIT, candidate only; SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
+**Status: documentation only; deferred by the user on 2026-12-06. The [b11](../../notebooks/baselines/b11_cqt_chroma_fe.ipynb) result is verified on 2026-12-07; see the status update below. No auxiliary dataset admission/download, code, configuration, notebook or training is to be started now.** A source survey and scoring (documentation only) was added on 2026-12-21; see [the dated section below](#source-survey-and-scoring--21-december-2026). **Training: [F-AUX-v1](../teachers/F_AUX_V1.md) stage 1 is run and verified: mixing HARM, pretraining PASS as a lead only; its confirmation, [F-AUX-v2](../teachers/F_AUX_V2.md), is run and verified: not confirmed, verdict SCHEDULE (25 December 2026). The training-length study [F-LEN-v1](../teachers/F_LEN_V1.md) is run and verified: LONGER HELPS, STILL IMPROVING, base recipe L8 (26 December 2026). Its follow-up [F-LEN-v2](../teachers/F_LEN_V2.md), 16,000 against 8,000 updates, is run and verified: NO USEFUL GAIN, base recipe stays L8 (27 December 2026). The AAM study [F-AAM-v1](../teachers/F_AAM_V1.md) is run and verified: NO USEFUL GAIN (28 December 2026). That study is closed, and L8 on songs stays the base recipe. PhatLavar reopened the search for training data for F the same day: see the [survey of 28 December 2026](#new-dataset-survey--28-december-2026). Training F with RWC-Pop, [F-RWC-v1](../teachers/F_RWC_V1.md), is run and verified: RWC HELPS on the same 110 exposed songs, candidate only (29 December 2026). PhatLavar's direction since then: RWC-Pop is not adopted yet; first find and check more new datasets ([29 December 2026](#direction-and-survey-update--29-december-2026)). The combined training, [F-MIX-v1](../teachers/F_MIX_V1.md), is run and verified: F's official training set is songs + RWC-Pop, and BPSD is not adopted (30 December 2026).** **Latest state: BPSD v3 ADMIT and JazzSAMBA INCONCLUSIVE, [AUX-AUDIT-v4, 29 December 2026](#audit-of-jazzsamba-and-bpsd-v3--29-december-2026-aux-audit-v4); RWC-Pop [AUX-AUDIT-v3, 28 December 2026](#rwc-pop-audit--28-december-2026-aux-audit-v3), ADMIT, candidate only; SECD [AUX-AUDIT-v2.2, 24 December 2026](#re-audit-of-secd-strict--24-december-2026-aux-audit-v22); isolated-guitar-chords [AUX-AUDIT-v2](#audit-of-secd-strict-and-isolated-guitar-chords--23-december-2026-aux-audit-v2); AAM and jazznet: [v1.2.1 and v1.2.2](#a8-result-and-aam-correction--23-december-2026-aux-audit-v121).**
 
 ## Question and proposed controls
 
@@ -385,17 +385,33 @@ The audit of RWC-Pop is done; see the next section.
 
 **Reference check after the audit, no new verdict:** on hand-made jazz voicings (Chord-Jazzification) the same rule gives 86.9%. By the reading fixed beforehand, this says nothing about whether 70% is fair for played jazz; JazzSAMBA stays INCONCLUSIVE ([details](AUX_AUDIT_V4.md#reference-check-after-the-audit-29-december-2026)).
 
-**Datasets for F now:** RWC-Pop qualified and helped F in F-RWC-v1, adoption postponed; BPSD v3 qualified, never trained on; JazzSAMBA inconclusive. `maj7` is still the scarcest type.
+**Datasets for F then** (now: [next section](#combined-training-f-mix-v1--29-december-2026))**:** RWC-Pop qualified and helped F in F-RWC-v1, adoption postponed; BPSD v3 qualified, never trained on; JazzSAMBA inconclusive. `maj7` is still the scarcest type.
 
 **Next step then (since decided):** the combined training; see the next section.
 
 ## Combined training F-MIX-v1 — 29 December 2026
 
-**LOCKED by PhatLavar, implemented, data stage passed; not trained yet, so there is no result.** [F-MIX-v1](../teachers/F_MIX_V1.md) asks which data goes into F's official training set: songs only (C0), songs + RWC-Pop (R), or songs + RWC-Pop + BPSD v3 (RB), on 6 new seeds.
+**Run on Kaggle and verified on 30 December 2026: SONGS + RWC; BPSD not adopted.** [F-MIX-v1](../teachers/F_MIX_V1.md), LOCKED by PhatLavar on 2026-12-29, asks which data goes into F's official training set: songs only (C0), songs + RWC-Pop (R), or songs + RWC-Pop + BPSD v3 (RB), on 6 new seeds.
 
 - **Step 1:** R must beat C0 by at least 2.0 points on sevenths at equal count. If it fails, the set stays songs only.
 - **Step 2:** BPSD is added only if RB beats R by at least 1.0 point.
 - **No outcome leads to another training run.** The frozen F + HMM does not change.
 - **BPSD is drawn by work and length,** `maj7` is ignored, and credit is needed. R, RB and their students are non-commercial because of RWC.
 
-**Next step:** PhatLavar runs t08 on Kaggle ([steps](../teachers/F_MIX_V1.md#13-run-steps)).
+**Result:**
+
+- **Step 1 passes:** R − C0 is +5.89 (song interval [3.21, 8.79]), and all ten limits hold.
+- **Step 2 fails:** RB − R is +0.88, the song interval [−1.44, 3.26] includes 0, and `min7` recall falls by 2.84 (limit 2.0).
+- For BPSD this means "no gain shown", not "BPSD does nothing": the interval was wider than planned. The decision stands.
+- These are the same 110 exposed songs, for the seventh time.
+
+| Dataset for F | State on 30 December 2026 |
+|---|---|
+| Songs + RWC-Pop | **F's official training set**, as in arm R; models and students are non-commercial |
+| BPSD v3 | passed its audit; not adopted, closed for F |
+| JazzSAMBA | inconclusive; not on the list |
+| AAM | passed its audit; no useful gain, closed |
+
+`maj7` is still the scarcest type. [Results and limits](../teachers/F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted).
+
+**Next step: open, PhatLavar decides.** No training is approved.

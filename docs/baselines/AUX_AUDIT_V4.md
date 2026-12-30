@@ -2,7 +2,7 @@
 
 [Vietnamese](AUX_AUDIT_V4-VIE.md)
 
-**Status (29 December 2026): run and checked by the result-verifier with separate code. BPSD v3 is ADMIT: on the list for the later combined training. JazzSAMBA is INCONCLUSIVE: not on the list, and not rejected.** Nothing is trained, and no training is approved.
+**Status (29 December 2026): run and checked by the result-verifier with separate code. BPSD v3 is ADMIT: on the list for the later combined training. JazzSAMBA is INCONCLUSIVE: not on the list, and not rejected.** The audit itself trained nothing. **Update, 30 December 2026:** BPSD was tried in [F-MIX-v1](../teachers/F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted) and is not adopted for F.
 
 ## In plain words
 
@@ -100,11 +100,11 @@ LOCKED by PhatLavar on 2026-12-29, with decisions V4-D1 to V4-D8 as recommended,
 
 | Dataset | State |
 |---|---|
-| RWC-Pop | qualified, and helped F in [F-RWC-v1](../teachers/F_RWC_V1.md); adoption postponed |
-| BPSD v3 | qualified; never trained on |
+| RWC-Pop | qualified, and helped F in [F-RWC-v1](../teachers/F_RWC_V1.md); in F's official training set since F-MIX-v1 |
+| BPSD v3 | qualified; tried in F-MIX-v1, not adopted, closed for F |
 | JazzSAMBA | inconclusive; not on the list |
 
-**Update, 29 December 2026:** the combined training is [F-MIX-v1](../teachers/F_MIX_V1.md), LOCKED by PhatLavar. It takes RWC-Pop and BPSD v3; it is not trained yet. The frozen F + HMM stays the project teacher.
+**Update, 30 December 2026:** the combined training [F-MIX-v1](../teachers/F_MIX_V1.md) is run and verified: [songs + RWC-Pop, without BPSD](../teachers/F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted). Next step: open, PhatLavar decides. The frozen F + HMM stays the project teacher.
 
 ## Appendix A: locked protocol v4
 

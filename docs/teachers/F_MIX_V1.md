@@ -2,19 +2,19 @@
 
 [Tiếng Việt](F_MIX_V1-VIE.md)
 
-**Status (29 December 2026): the code is written, the data stage passed all 7 checks and the training input is pinned. No training has run, so there is no result.** Protocol LOCKED by PhatLavar on 2026-12-29, copied in full in the [appendix](#appendix-a-locked-protocol).
+**Status (30 December 2026): run on Kaggle and independently verified. Verdict: SONGS + RWC. F's official training set is songs + RWC-Pop, as in arm R; BPSD v3 is not adopted. This is a data recipe; it does not replace the teacher.** See [results](#training-30-december-2026-songs--rwc-bpsd-not-adopted). Protocol LOCKED by PhatLavar on 2026-12-29, copied in full in the [appendix](#appendix-a-locked-protocol).
 
-**Next: PhatLavar runs t08 on Kaggle** ([step c](#13-run-steps)).
+**Next step: open, PhatLavar decides.** Do not run t08 again.
 
-**What stays the same:** the teacher in use is the frozen F + HMM. The base recipe is L8 (8,000 updates on songs). GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
+**What stays the same:** the teacher in use is the frozen F + HMM. The training length is still L8's 8,000 updates. GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
 
 | Item | Path |
 |---|---|
 | Config | [f-mix-v1.json](../../configs/teachers/f-mix-v1.json) |
 | Notebook | [t08_f_mix.ipynb](../../notebooks/teachers/t08_f_mix.ipynb), pinned to tag `exp/f-mix-v1` |
 | Code | [f_mix package](../../src/acr/experiments/f_mix/__init__.py): data stage [run.py](../../src/acr/experiments/f_mix/run.py), second label reader [relabel.py](../../src/acr/experiments/f_mix/relabel.py), BPSD's draws [draws.py](../../src/acr/experiments/f_mix/draws.py), scorer [score.py](../../src/acr/experiments/f_mix/score.py). Training uses the [f_aux package](../../src/acr/experiments/f_aux/__init__.py) |
-| Commits | `045d3b4` (code, tests, notebook), `21090b4` (data stage and pins). Tag `exp/f-mix-v1` points to `21090b4` |
-| Receipts | [data-stage.json](../../reports/teachers/f-mix-v1/data-stage.json), [setup-verification.json](../../reports/teachers/f-mix-v1/setup-verification.json) |
+| Commits | `045d3b4` (code, tests, notebook), `21090b4` (data stage and pins). Tag `exp/f-mix-v1` points to `21090b4`. Verdict: `50d6aa9` |
+| Receipts | data and setup: [data-stage.json](../../reports/teachers/f-mix-v1/data-stage.json), [setup-verification.json](../../reports/teachers/f-mix-v1/setup-verification.json); training: [verdict.json](../../reports/teachers/f-mix-v1/verdict.json), [parity.json](../../reports/teachers/f-mix-v1/returned/parity.json), [input-check.json](../../reports/teachers/f-mix-v1/returned/input-check.json) |
 | Tests | [test_f_mix.py](../../tests/test_f_mix.py), [test_f_mix_data.py](../../tests/test_f_mix_data.py), [test_matrix_f_mix.py](../../tests/test_matrix_f_mix.py) |
 
 **Words used here.**
@@ -42,7 +42,7 @@ Should F's official training set be **songs + RWC-Pop + BPSD v3**, **songs + RWC
 | Data | State |
 |---|---|
 | RWC-Pop | helped in [F-RWC-v1](F_RWC_V1.md#training-29-december-2026-rwc-helps-candidate-only): R − C1 +4.31 and R − C0 +4.83 at equal count, on these same 110 songs |
-| BPSD v3 | passed its audit ([AUX-AUDIT-v4](../baselines/AUX_AUDIT_V4.md)); never trained on. A pass does not show that it helps F |
+| BPSD v3 | passed its audit ([AUX-AUDIT-v4](../baselines/AUX_AUDIT_V4.md)); never trained on before this study. A pass does not show that it helps F |
 | AAM | also passed an audit, and did not help ([F-AAM-v1](F_AAM_V1.md#training-28-december-2026-no-useful-gain)) |
 
 **Related work,** checked by the coordinator on GitHub; no code is copied. [ISMIR2019-Large-Vocabulary-Chord-Recognition](https://github.com/music-x-lab/ISMIR2019-Large-Vocabulary-Chord-Recognition) pools all its sets and takes one sample per song. [BTC-ISMIR19](https://github.com/jayg996/BTC-ISMIR19) joins three sets in one pool. Neither compares with and without a set, nor handles several versions of one piece.
@@ -195,7 +195,7 @@ P2 is not in this table and can be the harder check. For BPSD: a quarter more `7
 |---|---|
 | Download | none |
 | Data stage | **done**: 21.5 s |
-| GPU | 18 runs, about 7 h (estimate); at worst 8.3 h* |
+| GPU | 18 runs: **6.76 h used**. Estimate before the run: about 7 h, at worst 8.3 h* |
 | GPU limits (fixed) | 45 minutes per run, 9 h in total |
 | Kaggle session | about 7.6 h, preparation included (estimate). No new seed starts after 9.5 h of session time |
 
@@ -205,10 +205,10 @@ P2 is not in this table and can be the harder check. For BPSD: a quarter more `7
 |---|---|---|---|
 | a | coordinator (main session) | run the data stage | done on 29 December 2026: 7 of 7 checks pass |
 | b | coordinator | fill the pins, commit, set tag `exp/f-mix-v1`, push | done: `21090b4`, tag on GitHub |
-| c | PhatLavar | run t08 on Kaggle | **next** |
-| d | PhatLavar | return the results ZIP | waits for c |
+| c | PhatLavar | run t08 on Kaggle | done, 18 of 18 runs; do not run it again |
+| d | PhatLavar | return the results ZIP | done; verified on 30 December 2026, `50d6aa9` |
 
-PhatLavar never has to listen or check by hand.
+PhatLavar never has to listen or check by hand. The steps below are kept as a record.
 
 **Step c.** The notebook takes its code from GitHub at tag `exp/f-mix-v1`.
 
@@ -280,12 +280,16 @@ Credit texts:
 
 ### NOT verified
 
-- Any GPU or Kaggle run, and t08 from start to end.
-- Any benefit of BPSD, or of RWC and BPSD together, for F.
-- Time and memory with eight extra windows.
-- The scorer on real runs of R and RB.
 - The numbers marked *: no receipt. The luck and pass rates come from runs without BPSD.
-- The data stage has not been repeated by an independent verifier.
+- Any benefit of this training set on songs outside these 110.
+
+After the run, the verifier's open points:
+
+- The GPU training was not repeated.
+- The effect together with an HMM.
+- The chroma was not made again from audio.
+
+Covered since by the [run and its verification](#training-30-december-2026-songs--rwc-bpsd-not-adopted): the GPU and Kaggle run, t08 from start to end, time and memory with eight extra windows, the scorer on real runs, and an independent rebuild of BPSD's input.
 
 ## 18. Results
 
@@ -310,9 +314,165 @@ Receipt: [data-stage.json](../../reports/teachers/f-mix-v1/data-stage.json), run
 - **Full suite before the commit,** run by the main session: 58 modules, 830 tests, 4 skipped, no failure. The six related modules were run again after the pins were filled, with no failure. In a clean copy without local data, the tests that the notebook calls pass (46 run, 16 of them skipped). These runs have no receipt.
 - **Older studies are unchanged:** F-RWC-v1's scorer still gives its committed verdict file, and the draws of F-AAM-v1 and F-RWC-v1 equal their saved hashes for one seed each ([setup receipt](../../reports/teachers/f-mix-v1/setup-verification.json)).
 
-### Training
+### Training (30 December 2026): SONGS + RWC; BPSD not adopted
 
-**Pending. Not run yet.**
+**Verdict: SONGS + RWC. F's official training set is now songs + RWC-Pop, as in arm R. BPSD is not adopted and is closed for F. Official reason: "no useful gain: +0.88; the song interval still reaches +1".** The frozen F + HMM stays the project teacher. The result-verifier wrote down the same verdict with its own code before the official file existed.
+
+**These are the same 110 exposed songs, used for the seventh time in this series. The result says nothing about new songs.**
+
+**The run.** All 18 runs finished on Kaggle (one Tesla T4) at revision `21090b4`, with no restart.
+
+| Item | Value |
+|---|---|
+| GPU time | 24,321 s = 6.76 GPU-hours, limit 9 |
+| One run | C0 989 to 1,007 s, R 1,498 to 1,561 s, RB 1,496 to 1,555 s; limit 2,700 s |
+| Peak GPU memory (allocated), from the run records | C0 447,879,680 bytes, R and RB 426,949,120 bytes |
+| Parity on the ten AAM excerpts | pass, largest difference 0 |
+| Input check | pass ([returned checks](../../reports/teachers/f-mix-v1/returned/)) |
+| Results ZIP | `runs/imports/f-mix-v1-results.zip`, 598,617,259 bytes, sha256 `46550ccdd91736790cbe3798937a3f79ee9a6bb436575e4fffdc9beb75e0cd6b` |
+| Receipt | [verdict.json](../../reports/teachers/f-mix-v1/verdict.json), commit `50d6aa9` |
+
+#### Step 1: do the recipes beat songs only? Both do
+
+Mean of 6 seeds, in points:
+
+| Check | R − C0 | RB − C0 | Result |
+|---|---|---|---|
+| B1, sevenths at equal count, at least +2.0 | **+5.89** | **+7.03** | both pass, in 6 of 6 seeds |
+| B2, its 95% song interval above 0 | [3.21, 8.79] | [4.46, 9.87] | both pass |
+| B3, overall Tetrads at least 0 | +1.84 | +2.23 | both pass |
+| B4, the ten limits | all hold | all hold | both pass |
+
+#### Step 2: does BPSD add something? Not enough is shown
+
+| Check | RB − R | Result |
+|---|---|---|
+| **P1**, sevenths at equal count, at least +1.0 | **+0.88** | **fail**, by 0.12 |
+| P2, its 95% song interval above 0 | [−1.44, 3.26] | **fail** |
+| P3, overall Tetrads at least 0 | +0.40 | pass |
+| P4, as P1 at the selected checkpoint, at least 0 | +1.27 | pass |
+| P5, the ten limits against R | `min7` recall −2.84, limit −2.0 | **fail**; luck rate 0.0%* |
+| P6, RB passes B1 to B4 | yes | pass |
+
+- **+0.88 is a fail by the rule fixed beforehand, although it is close.** The decision does not hang on P1 alone: P2 and P5 fail as well.
+- "Few songs" applies only when P1 holds. Without the five songs that hold most seventh time, RB − R is +1.11.
+- "Speaks up less" does not apply: RB says more seventh time than R.
+
+#### Contrasts per seed
+
+The first four columns are the sevenths score at equal count; the last three are overall Tetrads:
+
+| Seed | R − C0 (B1) | RB − C0 (B1) | RB − R (P1) | RB − R, selected (P4) | Overall, R − C0 | Overall, RB − C0 | Overall, RB − R |
+|---|---|---|---|---|---|---|---|
+| 20320110 | +5.70 | +6.55 | +0.67 | +0.46 | +1.63 | +2.30 | +0.68 |
+| 20320120 | +4.26 | +5.32 | +0.76 | +2.29 | +1.23 | +1.54 | +0.32 |
+| 20320130 | +5.31 | +7.53 | +2.04 | +0.58 | +1.79 | +2.17 | +0.38 |
+| 20320140 | +7.13 | +6.56 | −0.89 | +0.43 | +2.35 | +2.35 | +0.00 |
+| 20320150 | +7.70 | +9.37 | +1.30 | +2.44 | +2.28 | +2.73 | +0.45 |
+| 20320160 | +5.26 | +6.87 | +1.43 | +1.43 | +1.75 | +2.31 | +0.56 |
+| **Mean** | **+5.89** | **+7.03** | **+0.88** | **+1.27** | **+1.84** | **+2.23** | **+0.40** |
+| 95% song interval | [3.21, 8.79] | [4.46, 9.87] | [−1.44, 3.26] | [−1.22, 3.76] | [1.04, 2.67] | [1.38, 3.15] | [−0.08, 0.91] |
+
+#### Limits in all three comparisons
+
+Last checkpoint, in points: the mean, and the worst seed in brackets. The limit is on the mean. Bold marks the one that fails:
+
+| Metric | Limit | R − C0 | RB − C0 | RB − R |
+|---|---|---|---|---|
+| GuitarSet Tetrads | −1.0 | +0.85 (+0.25) | +0.57 (+0.34) | −0.28 (−0.88) |
+| SWD Tetrads | −1.0 | +1.15 (−0.19) | +4.52 (+2.34) | +3.37 (+2.53) |
+| `maj` recall | −3.0 | −0.45 (−1.30) | −0.79 (−1.19) | −0.34 (−1.13) |
+| `min` recall | −5.0 | −2.84 (−6.16) | −1.28 (−4.18) | +1.56 (−0.22) |
+| Minor chord right | −3.0 | +2.64 (−0.04) | +2.58 (−1.29) | −0.05 (−1.25) |
+| N recall | −3.0 | +1.03 (−1.10) | −0.05 (−3.63) | −1.08 (−5.08) |
+| `7` recall | −5.0 | +4.94 (+1.73) | +12.12 (+9.57) | +7.17 (+5.31) |
+| `min7` recall | −2.0 | +22.10 (+17.84) | +19.26 (+17.14) | **−2.84 (−5.40)** |
+| Sevenths score, raw | −2.5 | +12.18 (+9.74) | +14.43 (+12.03) | +2.25 (+1.16) |
+| False N (upper limit) | +1.0 | +0.09 (+0.46) | −0.09 (+0.49) | −0.19 (+0.30) |
+
+#### Scores
+
+Percent, mean of 6 seeds, last checkpoint unless stated, F's own answers without any constant. Billboard dev unless stated:
+
+| Measure | C0 (songs) | R (songs + RWC) | RB (songs + RWC + BPSD) |
+|---|---|---|---|
+| **Billboard dev Tetrads (overall)** | 53.82 | 55.66 | 56.06 |
+| Billboard dev Tetrads, selected checkpoint | 53.72 | 55.63 | 56.05 |
+| **Sevenths score, raw** | 17.61 | 29.79 | 32.04 |
+| Seventh time said | 9.88 | 14.34 | 15.19 |
+| `min7` recall | 12.48 | 34.57 | 31.73 |
+| `7` recall | 25.34 | 30.28 | 37.46 |
+| `maj7` recall (too little data to judge) | 0.53 | 7.99 | 6.72 |
+| `maj` recall | 77.20 | 76.74 | 76.41 |
+| `min` recall | 57.09 | 54.25 | 55.81 |
+| Minor chord right | 65.43 | 68.07 | 68.02 |
+| N recall | 57.04 | 58.07 | 57.00 |
+| False N (lower is better) | 1.17 | 1.27 | 1.08 |
+| GuitarSet Tetrads | 26.47 | 27.32 | 27.04 |
+| SWD Tetrads | 57.30 | 58.45 | 61.82 |
+
+#### `7` alone, and other seventh amounts: reported only, they decide nothing
+
+`7` alone, in points:
+
+| Comparison | Raw recall | At its own equal count | 95% song interval | Lowest … highest seed |
+|---|---|---|---|---|
+| R − C0 | +4.94 | +3.67 | [0.81, 6.16] | +1.89 … +5.39 |
+| RB − C0 | +12.12 | +6.28 | [1.86, 10.93] | +3.73 … +10.18 |
+| RB − R | +7.17 | +1.76 | [−1.01, 4.86] | +0.28 … +3.52 |
+
+The sevenths score with all arms moved to the same share of seventh time:
+
+| Comparison | 10% | 12% | 15% | 20% |
+|---|---|---|---|---|
+| R − C0 | +4.46 | +5.16 | +6.11 | +7.05 |
+| RB − C0 | +5.56 | +6.13 | +7.01 | +7.84 |
+| RB − R | +1.10 | +0.97 | +0.91 | +0.79 |
+
+Same-root mix-ups, C0 / R / RB, averages over the 6 seeds of the receipt's figures:
+
+- True `min7` written as `min`: 57.12 / 39.96 / 41.72%. True `min` written as `min7`: 4.96 / 9.22 / 7.95%.
+- True `7` written as `maj`: 58.66 / 54.14 / 47.88%. True `maj` written as `7`: 2.46 / 2.44 / 3.13%.
+
+F says `dim`, `dim7` and `hdim7` for about 0.1% of the time or less in every arm.
+
+#### What this means
+
+- **RWC's gain repeats on six new seeds,** on the same 110 songs: R − C0 is +5.89 here and +4.83 in F-RWC-v1. The recipes are not identical: here R also has 4 replayed windows.
+- **R − C0 alone cannot separate RWC from eight extra windows of any kind.** That reading rests on F-RWC-v1, where RWC beat extra replay by 4.31.
+- **For BPSD the result is "no gain shown", not "BPSD does nothing".** The song interval reaches about 2.35 to each side; the protocol had expected 0.8 to 1.3. So the test was weaker than planned: even a true gain of +1.0 could hardly have passed P2.
+- **Some numbers rose with BPSD:** `7` recall by 7.17, SWD by 3.37, overall Tetrads by 0.40 (song interval [−0.08, 0.91]). `min7` recall fell in all 6 seeds. **This does not reopen the decision.**
+- **Forecast against outcome:** songs + RWC was the expected case, in about 8 of 10. BPSD added was guessed at about 1 of 7.
+
+#### What is fixed now
+
+- **Official training set for F: songs + RWC-Pop, as in arm R.** Per update: 16 song windows, 4 RWC windows and 4 replayed song windows, for 8,000 updates. This is a data recipe. It does not replace the teacher.
+- **BPSD is closed for F.** No other ratio, mask, seed or training follows.
+- **Every F trained on this set, and every student of it, is non-commercial** ([licences](#16-licences-and-credit)).
+
+| Candidate | Value |
+|---|---|
+| Model | arm R, seed 20320110, update 8,000 (`last.pt`), fixed before the run |
+| State sha256 | `00b4da46efa88797a2a43e96a5ce6ac91d7d321dfa7962c03621408072777094` |
+| Where | in the results ZIP, `full/20320110/R/` |
+| Rights | **NON-COMMERCIAL** |
+
+It follows F-RWC-v1's candidate, which stays as a record. **It does not replace the teacher.** The [existing conditions](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) stay and are not scheduled.
+
+#### What the verifier checked
+
+There is no `result-verification.json`; the verifier's record is its handoff note.
+
+- Integrity, pairing, draws, parity and limits on time: pass for 18 of 18 runs.
+- **BPSD's input, rebuilt with its own reader:** 5,096 windows, 0 label differences.
+- A replay of the 18 last and 18 selected checkpoints: 2 frames differ.
+- Both steps, all limits and the notes, with its own scorer: no difference from `verdict.json`.
+
+What it could not check is in [section 17](#not-verified).
+
+#### Next step
+
+**Open, PhatLavar decides.** Do not run t08 again.
 
 ## Appendix A: locked protocol
 

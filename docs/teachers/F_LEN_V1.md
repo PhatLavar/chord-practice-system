@@ -2,7 +2,7 @@
 
 [Tiếng Việt](F_LEN_V1-VIE.md)
 
-**Status (26 December 2026): run on Kaggle and independently verified. Verdict: LONGER HELPS, STILL IMPROVING. Base recipe for later data comparisons: L8 (8,000 updates), "not shown to have converged". The frozen F + HMM teacher does not change.** See [results](#12-results-26-december-2026). Protocol LOCKED by PhatLavar on 2026-12-26, copied in full in the [appendix](#appendix-a-locked-protocol-v1). It was written after seeing the F-AUX results, so it is not blind.
+**Status (26 December 2026): run on Kaggle and independently verified. Verdict: LONGER HELPS, STILL IMPROVING. Base recipe for later data comparisons: L8 (8,000 updates), "not shown to have converged". The frozen F + HMM teacher does not change.** See [results](#12-results-26-december-2026). Protocol LOCKED by PhatLavar on 2026-12-26, copied in full in the [appendix](#appendix-a-locked-protocol-v1). It was written after seeing the F-AUX results, so it is not blind. **Update, 30 December 2026:** F's official training set is now songs + RWC-Pop, decided in [F-MIX-v1](F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted); the length of 8,000 updates stays.
 
 | Item | Path |
 |---|---|

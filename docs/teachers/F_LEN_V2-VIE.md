@@ -4,7 +4,7 @@
 
 **Trạng thái (27/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: NO USEFUL GAIN, tức học 16.000 lượt không đủ lợi so với 8.000 lượt. Cách train làm gốc vẫn là L8 (8.000 lượt), và không được nói là F đã học hết mức.** Xem [kết quả](#14-kết-quả-27122026). Protocol LOCKED by PhatLavar ngày 26/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_LEN_V2.md#appendix-a-locked-protocol-v2). Thí nghiệm được thiết kế sau khi đã biết toàn bộ [kết quả F-LEN-v1](F_LEN_V1-VIE.md#12-kết-quả-26122026), trên cùng 110 bài hát.
 
-**Những gì giữ nguyên:** teacher đang dùng vẫn là F + HMM hiện tại. Cách train làm gốc khi thử dữ liệu mới vẫn là L8 (8.000 lượt) của F-LEN-v1.
+**Những gì giữ nguyên:** teacher đang dùng vẫn là F + HMM hiện tại. Cách train làm gốc khi thử dữ liệu mới vẫn là L8 (8.000 lượt) của F-LEN-v1. **Cập nhật ngày 30/12/2026:** bộ train chính thức của F nay là bài hát + RWC-Pop, theo [F-MIX-v1](F_MIX_V1-VIE.md#train-30122026-bài-hát--rwc-không-nhận-bpsd); độ dài 8.000 lượt vẫn giữ.
 
 | Mục | Đường dẫn |
 |---|---|

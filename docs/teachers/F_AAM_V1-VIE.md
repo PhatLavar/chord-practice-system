@@ -6,7 +6,7 @@
 
 **Việc tiếp theo, chưa được duyệt:** một protocol ngắn để chỉnh lại HMM cho F mới, rồi so với F + HMM hiện tại ([chi tiết](#bước-tiếp-theo)). **Cập nhật 28/12/2026:** PhatLavar chưa chọn làm bước này nên nó vẫn để mở và chưa được duyệt; thay vào đó, PhatLavar cho tìm tiếp dữ liệu train cho F ([khảo sát](../baselines/F_AUXILIARY_DATA_PLAN-VIE.md#khảo-sát-dataset-mới--28-december-2026)).
 
-**Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. HMM là bước làm mượt, giúp chuỗi hợp âm bớt nhảy lung tung. Cách train làm gốc vẫn là L8 (8.000 lượt trên bài hát). GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
+**Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. HMM là bước làm mượt, giúp chuỗi hợp âm bớt nhảy lung tung. Cách train làm gốc vẫn là L8 (8.000 lượt trên bài hát). GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín. **Cập nhật ngày 30/12/2026:** bộ train chính thức của F nay là bài hát + RWC-Pop, theo [F-MIX-v1](F_MIX_V1-VIE.md#train-30122026-bài-hát--rwc-không-nhận-bpsd); độ dài 8.000 lượt vẫn giữ.
 
 | Mục | Đường dẫn |
 |---|---|

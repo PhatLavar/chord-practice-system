@@ -2,7 +2,7 @@
 
 [English](AUX_AUDIT_V4.md)
 
-**Trạng thái (29/12/2026): đã chạy và đã được result-verifier kiểm tra bằng code riêng. BPSD v3 được nhận (ADMIT): vào danh sách chờ train chung sau này. JazzSAMBA chưa kết luận được (INCONCLUSIVE): chưa vào danh sách, nhưng cũng không bị loại.** Chưa train gì, và chưa có việc train nào được duyệt.
+**Trạng thái (29/12/2026): đã chạy và đã được result-verifier kiểm tra bằng code riêng. BPSD v3 được nhận (ADMIT): vào danh sách chờ train chung sau này. JazzSAMBA chưa kết luận được (INCONCLUSIVE): chưa vào danh sách, nhưng cũng không bị loại.** Lần kiểm tra này không train gì. **Cập nhật ngày 30/12/2026:** BPSD đã được thử trong [F-MIX-v1](../teachers/F_MIX_V1-VIE.md#train-30122026-bài-hát--rwc-không-nhận-bpsd) và không được nhận cho F.
 
 ## Tóm tắt
 
@@ -104,8 +104,8 @@ MIDI là file ghi lại người chơi bấm nốt nào, lúc nào.
 
 | Dataset | Tình trạng |
 |---|---|
-| RWC-Pop | đạt yêu cầu, và đã giúp F trong [F-RWC-v1](../teachers/F_RWC_V1-VIE.md); việc đưa vào bộ train được để sau |
-| BPSD v3 | đạt yêu cầu; chưa từng train |
+| RWC-Pop | đạt yêu cầu, và đã giúp F trong [F-RWC-v1](../teachers/F_RWC_V1-VIE.md); đã vào bộ train chính thức của F từ F-MIX-v1 |
+| BPSD v3 | đạt yêu cầu; đã thử trong F-MIX-v1, không được nhận, thôi dùng cho F |
 | JazzSAMBA | chưa kết luận được; chưa vào danh sách |
 
-**Cập nhật ngày 29/12/2026:** thí nghiệm train chung là [F-MIX-v1](../teachers/F_MIX_V1-VIE.md), LOCKED by PhatLavar, dùng RWC-Pop và BPSD v3; chưa train. F + HMM hiện tại vẫn là teacher của dự án.
+**Cập nhật ngày 30/12/2026:** thí nghiệm train chung [F-MIX-v1](../teachers/F_MIX_V1-VIE.md) đã chạy và đã kiểm chứng: [bài hát + RWC-Pop, không có BPSD](../teachers/F_MIX_V1-VIE.md#train-30122026-bài-hát--rwc-không-nhận-bpsd). Bước tiếp theo còn mở, PhatLavar quyết định. F + HMM hiện tại vẫn là teacher của dự án.

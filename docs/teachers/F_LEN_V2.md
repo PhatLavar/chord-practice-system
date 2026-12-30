@@ -4,7 +4,7 @@
 
 **Status (27 December 2026): run on Kaggle and independently verified. Verdict: NO USEFUL GAIN. The base recipe stays L8 (8,000 updates), and F must not be called converged.** See [results](#14-results-27-december-2026). Protocol LOCKED by PhatLavar on 2026-12-26, copied in full in the [appendix](#appendix-a-locked-protocol-v2). The design is not blind: it was written after seeing all [F-LEN-v1 results](F_LEN_V1.md#12-results-26-december-2026), on the same 110 songs.
 
-**What stays the same:** the teacher in use is the frozen F + HMM. The base recipe for later data comparisons is still F-LEN-v1's L8 (8,000 updates).
+**What stays the same:** the teacher in use is the frozen F + HMM. The base recipe for later data comparisons is still F-LEN-v1's L8 (8,000 updates). **Update, 30 December 2026:** F's official training set is now songs + RWC-Pop, decided in [F-MIX-v1](F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted); the length of 8,000 updates stays.
 
 | Item | Path |
 |---|---|

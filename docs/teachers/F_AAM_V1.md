@@ -6,7 +6,7 @@
 
 **Next step, not approved yet:** a short protocol that recalibrates the HMM for the new F and compares it with the frozen F + HMM ([details](#next-step)). **Update, 28 December 2026:** PhatLavar did not take this step up, so it stays open and unapproved, and reopened the search for training data for F instead ([survey](../baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026)).
 
-**What stays the same:** the teacher in use is the frozen F + HMM. The base recipe is L8 (8,000 updates on songs). GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
+**What stays the same:** the teacher in use is the frozen F + HMM. The base recipe is L8 (8,000 updates on songs). GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed. **Update, 30 December 2026:** F's official training set is now songs + RWC-Pop, decided in [F-MIX-v1](F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted); the length of 8,000 updates stays.
 
 | Item | Path |
 |---|---|

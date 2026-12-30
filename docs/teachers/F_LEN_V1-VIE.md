@@ -2,7 +2,7 @@
 
 [English](F_LEN_V1.md)
 
-**Trạng thái (26/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: LONGER HELPS, STILL IMPROVING, tức học lâu hơn có ích và vẫn còn tăng. Cách train làm gốc khi thử dữ liệu mới sau này là L8 (8.000 lượt), kèm ghi chú "chưa chứng minh được là đã học hết mức". Teacher F + HMM hiện tại không thay đổi.** Xem [kết quả](#12-kết-quả-26122026). Protocol LOCKED by PhatLavar ngày 26/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_LEN_V1.md#appendix-a-locked-protocol-v1). Thí nghiệm được thiết kế sau khi đã biết kết quả F-AUX.
+**Trạng thái (26/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: LONGER HELPS, STILL IMPROVING, tức học lâu hơn có ích và vẫn còn tăng. Cách train làm gốc khi thử dữ liệu mới sau này là L8 (8.000 lượt), kèm ghi chú "chưa chứng minh được là đã học hết mức". Teacher F + HMM hiện tại không thay đổi.** Xem [kết quả](#12-kết-quả-26122026). Protocol LOCKED by PhatLavar ngày 26/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_LEN_V1.md#appendix-a-locked-protocol-v1). Thí nghiệm được thiết kế sau khi đã biết kết quả F-AUX. **Cập nhật ngày 30/12/2026:** bộ train chính thức của F nay là bài hát + RWC-Pop, theo [F-MIX-v1](F_MIX_V1-VIE.md#train-30122026-bài-hát--rwc-không-nhận-bpsd); độ dài 8.000 lượt vẫn giữ.
 
 | Mục | Đường dẫn |
 |---|---|

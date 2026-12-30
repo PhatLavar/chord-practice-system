@@ -2,18 +2,18 @@
 
 [English](F_MIX_V1.md)
 
-**Trạng thái (29/12/2026): đã viết code, bước chuẩn bị dữ liệu đạt cả 7 phép kiểm tra, dữ liệu để train đã được ghim mã. Chưa train gì nên chưa có kết quả nào.** Protocol LOCKED by PhatLavar ngày 29/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_MIX_V1.md#appendix-a-locked-protocol).
+**Trạng thái (30/12/2026): đã chạy trên Kaggle và đã được kiểm chứng độc lập. Kết luận: SONGS + RWC. Bộ train chính thức của F là bài hát + RWC-Pop, như nhánh R; BPSD v3 không được nhận. Đây là công thức dữ liệu, không phải việc thay teacher.** Xem [kết quả](#train-30122026-bài-hát--rwc-không-nhận-bpsd). Protocol LOCKED by PhatLavar ngày 29/12/2026; nguyên văn ở [phụ lục, tiếng Anh](F_MIX_V1.md#appendix-a-locked-protocol).
 
-**Việc tiếp theo: PhatLavar chạy t08 trên Kaggle** ([bước c](#13-các-bước-chạy)).
+**Bước tiếp theo: còn mở, PhatLavar quyết định.** Không chạy lại t08.
 
-**Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. Cách train làm gốc vẫn là L8 (8.000 lượt trên bài hát). GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
+**Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. Độ dài train vẫn là 8.000 lượt như L8. GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
 
 | Mục | Đường dẫn |
 |---|---|
 | Config | [f-mix-v1.json](../../configs/teachers/f-mix-v1.json) |
 | Notebook | [t08_f_mix.ipynb](../../notebooks/teachers/t08_f_mix.ipynb), ghim ở tag `exp/f-mix-v1` (tag là tên ghim một phiên bản code) |
-| Commit | `045d3b4` (code, test, notebook), `21090b4` (chuẩn bị dữ liệu và ghim mã). Tag `exp/f-mix-v1` trỏ vào `21090b4` |
-| Receipt | [data-stage.json](../../reports/teachers/f-mix-v1/data-stage.json), [setup-verification.json](../../reports/teachers/f-mix-v1/setup-verification.json) |
+| Commit | `045d3b4` (code, test, notebook), `21090b4` (chuẩn bị dữ liệu và ghim mã). Tag `exp/f-mix-v1` trỏ vào `21090b4`. Kết luận: `50d6aa9` |
+| Receipt | dữ liệu và code: [data-stage.json](../../reports/teachers/f-mix-v1/data-stage.json), [setup-verification.json](../../reports/teachers/f-mix-v1/setup-verification.json); train: [verdict.json](../../reports/teachers/f-mix-v1/verdict.json), [parity.json](../../reports/teachers/f-mix-v1/returned/parity.json), [input-check.json](../../reports/teachers/f-mix-v1/returned/input-check.json) |
 
 **Các từ dùng trong trang này.**
 
@@ -39,7 +39,7 @@ Bộ dữ liệu train chính thức của F nên là **bài hát + RWC-Pop + BP
 | Dữ liệu | Tình trạng |
 |---|---|
 | RWC-Pop | đã giúp F trong [F-RWC-v1](F_RWC_V1-VIE.md#train-29122026-rwc-helps-chỉ-là-ứng-viên): hơn C1 4,31 điểm và hơn C0 4,83 điểm ở cùng số lượng, trên đúng 110 bài này |
-| BPSD v3 | đã qua kiểm tra ([AUX-AUDIT-v4](../baselines/AUX_AUDIT_V4-VIE.md)) nhưng chưa từng train. Qua kiểm tra không có nghĩa là sẽ giúp F |
+| BPSD v3 | đã qua kiểm tra ([AUX-AUDIT-v4](../baselines/AUX_AUDIT_V4-VIE.md)), và trước thí nghiệm này chưa từng train. Qua kiểm tra không có nghĩa là sẽ giúp F |
 | AAM | cũng từng qua kiểm tra mà không giúp được ([F-AAM-v1](F_AAM_V1-VIE.md#train-28122026-no-useful-gain)) |
 
 Coordinator (phiên chính) đã xem hai dự án liên quan trên GitHub, không chép code. Cả hai đều gộp nhiều bộ dữ liệu để train, nhưng không so sánh có và không có từng bộ ([chi tiết, tiếng Anh](F_MIX_V1.md#2-what-is-known)).
@@ -195,7 +195,7 @@ P2 không nằm trong bảng và có thể còn khó đạt hơn. Điều có l�
 |---|---|
 | Tải dữ liệu | không có |
 | Chuẩn bị dữ liệu | **đã xong**: 21,5 giây |
-| GPU trên Kaggle | 18 lần chạy, khoảng 7 giờ (ước tính); tệ nhất là 8,3 giờ* |
+| GPU trên Kaggle | 18 lần chạy: **đã dùng 6,76 giờ**. Ước tính trước khi chạy: khoảng 7 giờ, tệ nhất là 8,3 giờ* |
 | Giới hạn GPU (cố định) | 45 phút mỗi lần chạy, tổng 9 giờ |
 | Một phiên Kaggle | khoảng 7,6 giờ, tính cả phần chuẩn bị (ước tính). Sau 9,5 giờ thì không bắt đầu seed mới |
 
@@ -205,10 +205,10 @@ P2 không nằm trong bảng và có thể còn khó đạt hơn. Điều có l�
 |---|---|---|---|
 | a | coordinator (phiên chính) | chuẩn bị dữ liệu | xong ngày 29/12/2026, đạt 7 trên 7 |
 | b | coordinator | ghim mã, commit, đặt tag `exp/f-mix-v1`, đưa lên GitHub | xong: `21090b4`, tag đã có trên GitHub |
-| c | PhatLavar | chạy t08 trên Kaggle | **việc tiếp theo** |
-| d | PhatLavar | gửi lại file kết quả | chờ bước c |
+| c | PhatLavar | chạy t08 trên Kaggle | xong cả 18 lần chạy; không chạy lại |
+| d | PhatLavar | gửi lại file kết quả | xong; đã kiểm chứng ngày 30/12/2026, `50d6aa9` |
 
-PhatLavar không phải nghe hay kiểm tra gì bằng tay.
+PhatLavar không phải nghe hay kiểm tra gì bằng tay. Các bước dưới đây được giữ để lưu.
 
 **Bước c, trên Kaggle.** Notebook tự lấy code từ GitHub ở tag `exp/f-mix-v1`.
 
@@ -269,12 +269,16 @@ Config ghi 24 mục `implementer_readings`. Các mục chính:
 
 ### CHƯA kiểm chứng
 
-- Mọi lần chạy trên GPU hoặc Kaggle, và t08 từ đầu đến cuối.
-- BPSD, hay RWC cùng BPSD, có giúp F hay không.
-- Thời gian và bộ nhớ khi mỗi lượt có thêm tám đoạn.
-- Phần mềm chấm điểm trên các lần chạy thật của R và RB.
 - Các số có dấu *: không có receipt. Khả năng đạt và khả năng báo động nhầm đều tính từ các lần chạy không có BPSD.
-- Chưa có verifier độc lập nào chạy lại bước chuẩn bị dữ liệu.
+- Bộ train này có ích trên bài hát nằm ngoài 110 bài đó hay không.
+
+Sau khi chạy, verifier còn để ngỏ:
+
+- Chưa train lại trên GPU để đối chiếu.
+- Chưa biết kết quả khi dùng cùng HMM.
+- Chưa tính lại đặc trưng từ audio.
+
+Đã được kiểm tra trong [lần chạy và bước kiểm chứng](#train-30122026-bài-hát--rwc-không-nhận-bpsd): việc chạy trên GPU và Kaggle, t08 từ đầu đến cuối, thời gian và bộ nhớ khi có thêm tám đoạn, phần mềm chấm điểm trên các lần chạy thật, và việc dựng lại độc lập dữ liệu đầu vào của BPSD.
 
 ## 18. Kết quả
 
@@ -299,6 +303,162 @@ Receipt: [data-stage.json](../../reports/teachers/f-mix-v1/data-stage.json), ch�
 - **Toàn bộ test trước khi commit,** do phiên chính chạy: 58 file, 830 test, bỏ qua 4, không lỗi. Sáu file liên quan được chạy lại sau khi ghim mã, cũng không lỗi. Trong một bản sao sạch, không có dữ liệu trên máy, các test mà notebook gọi đều đạt (46 test, bỏ qua 16). Các lần chạy này không có receipt.
 - **Các thí nghiệm cũ không bị ảnh hưởng:** phần mềm chấm điểm của F-RWC-v1 vẫn cho đúng kết luận đã lưu ([receipt](../../reports/teachers/f-mix-v1/setup-verification.json)).
 
-### Train
+### Train (30/12/2026): bài hát + RWC; không nhận BPSD
 
-**Đang chờ. Chưa chạy.**
+**Kết luận: SONGS + RWC. Bộ dữ liệu train chính thức của F từ nay là bài hát + RWC-Pop, như nhánh R. BPSD không được nhận, và thôi dùng BPSD cho F. Lý do ghi trong receipt: không đủ lợi, chỉ hơn 0,88 điểm; khoảng tin cậy vẫn chạm mức 1.** F + HMM hiện tại vẫn là teacher của dự án. Result-verifier dùng code riêng và đã ghi lại cùng kết luận này trước khi có file kết quả chính thức.
+
+**Đây vẫn là 110 bài cũ, được dùng lần thứ bảy trong loạt thí nghiệm này. Kết quả không nói gì về bài mới.**
+
+**Lần chạy.** Cả 18 lần chạy đều xong trên Kaggle (một GPU Tesla T4), ở phiên bản code `21090b4`, không phải chạy lại lần nào.
+
+| Mục | Giá trị |
+|---|---|
+| Thời gian GPU | 24.321 giây, tức 6,76 giờ; giới hạn là 9 giờ |
+| Mỗi lần chạy | C0 989 đến 1.007 giây, R 1.498 đến 1.561 giây, RB 1.496 đến 1.555 giây; giới hạn 2.700 giây |
+| Bộ nhớ GPU dùng nhiều nhất, theo bản ghi của các lần chạy | C0 447.879.680 byte, R và RB 426.949.120 byte |
+| Tính lại đặc trưng của mười đoạn AAM | đạt, chênh lệch lớn nhất là 0 |
+| Kiểm tra dữ liệu đầu vào | đạt ([kết quả kiểm tra](../../reports/teachers/f-mix-v1/returned/)) |
+| File kết quả | `runs/imports/f-mix-v1-results.zip`, 598.617.259 byte, sha256 `46550ccdd91736790cbe3798937a3f79ee9a6bb436575e4fffdc9beb75e0cd6b` |
+| Receipt | [verdict.json](../../reports/teachers/f-mix-v1/verdict.json), commit `50d6aa9` |
+
+#### Bước 1: có hơn chỉ dùng bài hát không? Cả hai đều hơn
+
+Trung bình 6 seed, tính bằng điểm phần trăm:
+
+| Điều kiện | R so với C0 | RB so với C0 | |
+|---|---|---|---|
+| B1, điểm hợp âm bốn nốt ở cùng số lượng, hơn ít nhất 2,0 | **+5,89** | **+7,03** | cả hai đạt, ở cả 6 seed |
+| B2, khoảng tin cậy 95% nằm hẳn trên 0 | [3,21; 8,79] | [4,46; 9,87] | cả hai đạt |
+| B3, điểm chung không kém | +1,84 | +2,23 | cả hai đạt |
+| B4, mười giới hạn | giữ được hết | giữ được hết | cả hai đạt |
+
+#### Bước 2: BPSD có thêm được gì không? Chưa cho thấy đủ
+
+| Điều kiện | RB so với R | |
+|---|---|---|
+| **P1**, điểm hợp âm bốn nốt ở cùng số lượng, hơn ít nhất 1,0 | **+0,88** | **không đạt**, thiếu 0,12 |
+| P2, khoảng tin cậy 95% nằm hẳn trên 0 | [−1,44; 3,26] | **không đạt** |
+| P3, điểm chung không kém | +0,40 | đạt |
+| P4, như P1 ở checkpoint được chọn, không kém | +1,27 | đạt |
+| P5, mười giới hạn so với R | nhận ra `min7`: −2,84; giới hạn −2,0 | **không đạt**; khả năng do may rủi 0,0%* |
+| P6, RB đạt B1 đến B4 | có | đạt |
+
+- **0,88 là không đạt theo luật đã chốt từ trước, dù khá sát.** Quyết định không chỉ dựa vào P1: P2 và P5 cũng không đạt.
+- Ghi chú "chỉ nhờ vài bài" chỉ dùng khi P1 đạt. Nếu bỏ năm bài có nhiều hợp âm bốn nốt nhất thì RB hơn R 1,11 điểm.
+- Ghi chú "nói ít hơn" không áp dụng: RB nói "bốn nốt" nhiều hơn R.
+
+#### Chênh lệch ở từng seed
+
+Bốn cột đầu là điểm hợp âm bốn nốt ở cùng số lượng, ba cột cuối là điểm chung. Số âm nghĩa là kém hơn:
+
+| Seed | R hơn C0 (B1) | RB hơn C0 (B1) | RB hơn R (P1) | RB hơn R, được chọn (P4) | Điểm chung, R hơn C0 | Điểm chung, RB hơn C0 | Điểm chung, RB hơn R |
+|---|---|---|---|---|---|---|---|
+| 20320110 | +5,70 | +6,55 | +0,67 | +0,46 | +1,63 | +2,30 | +0,68 |
+| 20320120 | +4,26 | +5,32 | +0,76 | +2,29 | +1,23 | +1,54 | +0,32 |
+| 20320130 | +5,31 | +7,53 | +2,04 | +0,58 | +1,79 | +2,17 | +0,38 |
+| 20320140 | +7,13 | +6,56 | −0,89 | +0,43 | +2,35 | +2,35 | +0,00 |
+| 20320150 | +7,70 | +9,37 | +1,30 | +2,44 | +2,28 | +2,73 | +0,45 |
+| 20320160 | +5,26 | +6,87 | +1,43 | +1,43 | +1,75 | +2,31 | +0,56 |
+| **Trung bình** | **+5,89** | **+7,03** | **+0,88** | **+1,27** | **+1,84** | **+2,23** | **+0,40** |
+| Khoảng tin cậy 95% theo bài | [3,21; 8,79] | [4,46; 9,87] | [−1,44; 3,26] | [−1,22; 3,76] | [1,04; 2,67] | [1,38; 3,15] | [−0,08; 0,91] |
+
+#### Mười giới hạn, trong cả ba phép so sánh
+
+Ở checkpoint cuối, tính bằng điểm phần trăm: mức trung bình, trong ngoặc là seed tệ nhất. Giới hạn tính trên mức trung bình. Mục không đạt được in đậm:
+
+| Mục | Giới hạn | R so với C0 | RB so với C0 | RB so với R |
+|---|---|---|---|---|
+| điểm trên GuitarSet | −1,0 | +0,85 (+0,25) | +0,57 (+0,34) | −0,28 (−0,88) |
+| điểm trên SWD | −1,0 | +1,15 (−0,19) | +4,52 (+2,34) | +3,37 (+2,53) |
+| nhận ra `maj` | −3,0 | −0,45 (−1,30) | −0,79 (−1,19) | −0,34 (−1,13) |
+| nhận ra `min` | −5,0 | −2,84 (−6,16) | −1,28 (−4,18) | +1,56 (−0,22) |
+| đúng hợp âm thứ | −3,0 | +2,64 (−0,04) | +2,58 (−1,29) | −0,05 (−1,25) |
+| nhận ra chỗ không có hợp âm, N | −3,0 | +1,03 (−1,10) | −0,05 (−3,63) | −1,08 (−5,08) |
+| nhận ra `7` | −5,0 | +4,94 (+1,73) | +12,12 (+9,57) | +7,17 (+5,31) |
+| nhận ra `min7` | −2,0 | +22,10 (+17,84) | +19,26 (+17,14) | **−2,84 (−5,40)** |
+| điểm hợp âm bốn nốt, chưa chỉnh số lượng | −2,5 | +12,18 (+9,74) | +14,43 (+12,03) | +2,25 (+1,16) |
+| nói nhầm là không có hợp âm (giới hạn trên) | +1,0 | +0,09 (+0,46) | −0,09 (+0,49) | −0,19 (+0,30) |
+
+#### Điểm số
+
+Tính bằng phần trăm, trung bình 6 seed, ở checkpoint cuối (trừ khi ghi khác), giữ nguyên câu trả lời của F. Đo trên Billboard dev, trừ hai dòng cuối:
+
+| Thước đo | C0 (bài hát) | R (bài hát + RWC) | RB (bài hát + RWC + BPSD) |
+|---|---|---|---|
+| **Đúng trọn hợp âm, Billboard dev (điểm chung)** | 53,82 | 55,66 | 56,06 |
+| Điểm chung, checkpoint được chọn | 53,72 | 55,63 | 56,05 |
+| **Điểm hợp âm bốn nốt, chưa chỉnh số lượng** | 17,61 | 29,79 | 32,04 |
+| Phần thời gian F nói "bốn nốt" | 9,88 | 14,34 | 15,19 |
+| Nhận ra `min7` | 12,48 | 34,57 | 31,73 |
+| Nhận ra `7` | 25,34 | 30,28 | 37,46 |
+| Nhận ra `maj7` (quá ít dữ liệu để kết luận) | 0,53 | 7,99 | 6,72 |
+| Nhận ra `maj` | 77,20 | 76,74 | 76,41 |
+| Nhận ra `min` | 57,09 | 54,25 | 55,81 |
+| Đúng hợp âm thứ | 65,43 | 68,07 | 68,02 |
+| Nhận ra chỗ không có hợp âm, N | 57,04 | 58,07 | 57,00 |
+| Có hợp âm mà F nói "không có" (càng thấp càng tốt) | 1,17 | 1,27 | 1,08 |
+| Điểm trên GuitarSet | 26,47 | 27,32 | 27,04 |
+| Điểm trên SWD | 57,30 | 58,45 | 61,82 |
+
+#### Riêng `7`, và khi nói "bốn nốt" nhiều hay ít: chỉ báo cáo, không quyết định gì
+
+Riêng hợp âm `7`, tính bằng điểm phần trăm:
+
+| So sánh | Chưa chỉnh số lượng | Ở cùng số lượng `7` | Khoảng tin cậy 95% theo bài | Seed thấp nhất … cao nhất |
+|---|---|---|---|---|
+| R − C0 | +4,94 | +3,67 | [0,81; 6,16] | +1,89 … +5,39 |
+| RB − C0 | +12,12 | +6,28 | [1,86; 10,93] | +3,73 … +10,18 |
+| RB − R | +7,17 | +1,76 | [−1,01; 4,86] | +0,28 … +3,52 |
+
+Điểm hợp âm bốn nốt khi cho mọi nhánh nói "bốn nốt" ở cùng một phần thời gian:
+
+| So sánh | 10% | 12% | 15% | 20% |
+|---|---|---|---|---|
+| R − C0 | +4,46 | +5,16 | +6,11 | +7,05 |
+| RB − C0 | +5,56 | +6,13 | +7,01 | +7,84 |
+| RB − R | +1,10 | +0,97 | +0,91 | +0,79 |
+
+Nhầm giữa các hợp âm cùng nốt gốc, theo thứ tự C0 / R / RB, trung bình 6 seed của các số trong receipt:
+
+- Bài có `min7` mà F ghi `min`: 57,12 / 39,96 / 41,72%. Bài có `min` mà F ghi `min7`: 4,96 / 9,22 / 7,95%.
+- Bài có `7` mà F ghi `maj`: 58,66 / 54,14 / 47,88%. Bài có `maj` mà F ghi `7`: 2,46 / 2,44 / 3,13%.
+
+Ở mọi nhánh, F nói `dim`, `dim7` hoặc `hdim7` nhiều nhất khoảng 0,1% thời gian cho mỗi loại.
+
+#### Kết quả này nghĩa là gì
+
+- **Phần lợi của RWC lặp lại trên sáu seed mới,** vẫn trên 110 bài cũ: ở đây R hơn C0 5,89 điểm, ở F-RWC-v1 là 4,83. Hai công thức không giống hệt nhau: ở đây R còn có 4 đoạn bài hát học lại.
+- **Chỉ so R với C0 thì không biết phần lợi đến từ RWC hay từ tám đoạn thêm bất kỳ.** Câu đó dựa vào F-RWC-v1, nơi RWC hơn việc chỉ học lại bài cũ 4,31 điểm.
+- **Với BPSD, kết quả là "chưa cho thấy có lợi", không phải "BPSD vô ích".** Khoảng tin cậy trải khoảng 2,35 điểm về mỗi phía, trong khi protocol dự tính 0,8 đến 1,3. Vì vậy phép thử yếu hơn dự tính: dù BPSD thật sự hơn 1,0 điểm thì cũng khó đạt P2.
+- **Có vài số tăng khi thêm BPSD:** nhận ra `7` tăng 7,17, điểm SWD tăng 3,37, điểm chung tăng 0,40 (khoảng tin cậy theo bài [−0,08; 0,91]). Ngược lại, nhận ra `min7` giảm ở cả 6 seed. **Điều này không mở lại quyết định.**
+- **So với dự báo:** bài hát + RWC đúng là trường hợp được đoán nhiều nhất, khoảng 8 trên 10. Trường hợp thêm BPSD được đoán khoảng 1 trên 7.
+
+#### Những gì đã chốt
+
+- **Bộ train chính thức của F: bài hát + RWC-Pop, như nhánh R.** Mỗi lượt gồm 16 đoạn bài hát, 4 đoạn RWC và 4 đoạn bài hát học lại; tổng cộng 8.000 lượt. Đây là công thức dữ liệu, không phải việc thay teacher.
+- **Thôi dùng BPSD cho F.** Không thử tỷ lệ khác, cách bỏ nhãn khác, seed khác hay lần train nào khác.
+- **Mọi F học từ bộ này, và mọi student của nó, đều là phi thương mại** ([licence](#16-licence-và-ghi-công)).
+
+| Ứng viên | Giá trị |
+|---|---|
+| Model | nhánh R, seed 20320110, lượt 8.000 (`last.pt`), đã chọn từ trước khi chạy |
+| Mã trạng thái | `00b4da46efa88797a2a43e96a5ce6ac91d7d321dfa7962c03621408072777094` |
+| Nằm ở đâu | trong file ZIP kết quả, `full/20320110/R/` |
+| Quyền sử dụng | **PHI THƯƠNG MẠI** |
+
+Ứng viên này nối tiếp ứng viên của F-RWC-v1; bản cũ được giữ để lưu. **Nó chưa thay teacher.** [Các điều kiện đã định](F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại) vẫn giữ nguyên và chưa được lên lịch.
+
+#### Verifier đã kiểm tra gì
+
+Không có file `result-verification.json`; ghi chép của verifier nằm trong handoff.
+
+- Tính nguyên vẹn của file, việc ghép cặp, thứ tự các đoạn đã học, đặc trưng trên Kaggle và giới hạn thời gian: đạt ở cả 18 lần chạy.
+- **Dựng lại dữ liệu đầu vào của BPSD bằng chương trình đọc riêng:** 5.096 đoạn, không nhãn nào khác.
+- Chạy lại 18 checkpoint cuối và 18 checkpoint được chọn: chỉ 2 thời điểm khác.
+- Cả hai bước, mọi giới hạn và các ghi chú, bằng phần mềm chấm điểm riêng: không khác `verdict.json`.
+
+Những gì verifier không kiểm tra được thì xem ở [mục 17](#chưa-kiểm-chứng).
+
+#### Bước tiếp theo
+
+**Còn mở, PhatLavar quyết định.** Không chạy lại t08.
