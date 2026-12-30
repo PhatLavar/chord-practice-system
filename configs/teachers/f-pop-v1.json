@@ -1,0 +1,613 @@
+{
+  "protocol": "f-pop-v1",
+  "kind": "Teacher F (BTC, NNLS24): does a first training phase on POP909-CL, rendered here, help? Stage 1 only: the data and its 13 checks. The arms of stage 2 are added after stage 1.",
+  "tag": "exp/f-pop-v1",
+  "locked": {
+    "date": "2026-12-30",
+    "by": "PhatLavar",
+    "protocol_notes": [
+      {
+        "path": ".claude/handoff/01-protocol-designer-fpop-v1.md",
+        "sha256": "80eb72b50a8286668820fe9730bc4e6f495745359f6f6ee436a8d8f9449b7f60"
+      }
+    ],
+    "decisions": "FPOP-D1 to FPOP-D6 as recommended",
+    "not_approved": "any other download, uploading RWC or rendered audio, protected data, replacing the frozen teacher, or any further data run for F"
+  },
+  "pop909": {
+    "source": "POP909-CL at 0e06063995ef237585c2ad48336cfae1b960beae, MIT",
+    "attribution": "POP909-CL (AndyWeasley2004/POP909-CL-Dataset), MIT, human-corrected POP909. Changes: rendered with FluidSynth 2.6.4, FluidR3 (MIT) and GeneralUser GS 2.0.3; chroma extracted; chord labels named by our own rules. No MIDI and no audio is included.",
+    "files": {
+      "pop909-cl": {
+        "path": "data/raw/aux/pop909-cl/download/POP909_processed.zip",
+        "bytes": 4814351,
+        "sha256": "d18882cb5f4a633fe607bcb69c76c47021032d74b9c3b143aa3d34b85269b4a7",
+        "git_blob": "0d0e326f3b8a1161a632b42201620f4d1753ee1e"
+      },
+      "fluidsynth": {
+        "path": "data/raw/aux/fluidsynth/download/fluidsynth-v2.6.4-win10-x64-cpp11.zip",
+        "bytes": 2731260,
+        "sha256": "c61d0a5df1228b67efed6d7265ca51075153f6d7edb5d38bbb5fc4b806282ac4",
+        "git_blob": "bd5f00e5721092d4e468d5cf7528b33783711dc1"
+      },
+      "fluidr3": {
+        "path": "data/raw/aux/fluidr3/download/fluid-soundfont.tar.gz",
+        "bytes": 130294103,
+        "sha256": "c815769e44d86f1507b946a6c48c997c7f650699aea1ec4b11ba66e3415c26b9",
+        "git_blob": "18dc7e79a9596ce69305ea051657cca57ec63f17"
+      },
+      "generaluser-gs": {
+        "path": "data/raw/aux/generaluser-gs/download/GeneralUser-GS.sf2",
+        "bytes": 32319396,
+        "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe",
+        "git_blob": "298b552d2e9d1307e03e5c5c99d2c046aaed9ec3"
+      }
+    },
+    "unpacked": {
+      "fluidsynth": {
+        "folder": "data/raw/aux/fluidsynth/extracted",
+        "files": {
+          "fluidsynth-v2.6.4-win10-x64-cpp11/bin/fluidsynth.exe": "1274ed3a2280d77e1f7c91dd8adaa1ffa1f88fbf77dc4b6225d52ef1e63ca758",
+          "fluidsynth-v2.6.4-win10-x64-cpp11/bin/SDL3.dll": "2dfe1c60557c3e054ddda61bf7f29fdfd462c10faddf04dc6864961f43960df6",
+          "fluidsynth-v2.6.4-win10-x64-cpp11/bin/libfluidsynth-3.dll": "d9825b9b57cf6667691d6b7cedc5d792bffa16032fbf99364310ba1437ee8c7f",
+          "fluidsynth-v2.6.4-win10-x64-cpp11/bin/sndfile.dll": "4e3bd2de8e1485110eaebef8e1239471f73d608773831c323bf528e05645655e"
+        }
+      },
+      "fluidr3": {
+        "folder": "data/raw/aux/fluidr3/extracted",
+        "files": {
+          "FluidR3 GM2-2.SF2": "2ae766ab5c5deb6f7fffacd6316ec9f3699998cce821df3163e7b10a78a64066"
+        }
+      }
+    },
+    "tools": {
+      "fluidsynth": "data/raw/aux/fluidsynth/extracted/fluidsynth-v2.6.4-win10-x64-cpp11/bin/fluidsynth.exe",
+      "soundfonts": {
+        "fluidr3": "data/raw/aux/fluidr3/extracted/FluidR3 GM2-2.SF2",
+        "generaluser-gs": "data/raw/aux/generaluser-gs/download/GeneralUser-GS.sf2"
+      }
+    },
+    "seed": 20330100,
+    "inventory": {
+      "songs": 906,
+      "other_members": [
+        "POP909_processed/metadata.csv"
+      ],
+      "tempo_events": 1
+    },
+    "label_code": {
+      "minimum_marker_share": 0.999,
+      "different_frames": 0
+    },
+    "note_check": {
+      "minimum_share": 0.7,
+      "minimum_hours": 0.1,
+      "minimum_songs": 10,
+      "must_pass": [
+        "maj",
+        "min"
+      ],
+      "maximum_songs_at_another_pitch": 20,
+      "errors": {
+        "roots_up": 1,
+        "below_share": 0.5,
+        "moved_songs": 20,
+        "moved_semitones": 3,
+        "minimum_named": 18
+      }
+    },
+    "preset_check": {
+      "minimum_per_role": 2
+    },
+    "pilot": {
+      "songs": 12,
+      "maximum_hours": 5.0
+    },
+    "bad_files": {
+      "end_seconds": 0.1,
+      "minimum_peak": 0.01,
+      "maximum_full_scale_share": 0.01,
+      "maximum_empty_chroma_share": 0.02,
+      "maximum_songs": 20
+    },
+    "timing": {
+      "margin": 0.05,
+      "within": 0.1,
+      "minimum_share": 0.8,
+      "minimum_caught": 0.9
+    },
+    "pitch_check": {
+      "minimum_win_share": 0.8,
+      "maximum_flagged_share": 0.02
+    },
+    "controls": {
+      "K1_songs": 100,
+      "K1_minimum_followed_share": 0.9
+    },
+    "allowed_level": [
+      -0.53,
+      4.96
+    ],
+    "minimum_hours": {
+      "labelled": 30.0,
+      "maj7": 0.5,
+      "sus": 1.0
+    },
+    "rendering": {
+      "tempos": [
+        80,
+        90,
+        100,
+        110,
+        125
+      ],
+      "settings": {
+        "options": {
+          "synth.sample-rate": 44100,
+          "synth.gain": 0.2,
+          "synth.cpu-cores": 1,
+          "synth.polyphony": 1024,
+          "synth.midi-bank-select": "gs",
+          "synth.min-note-length": 10,
+          "synth.dynamic-sample-loading": 0,
+          "synth.limiter.active": 0,
+          "synth.reverb.active": 1,
+          "synth.reverb.engine": "dat",
+          "synth.reverb.damp": 0.2,
+          "synth.reverb.level": 0.7,
+          "synth.reverb.room-size": 0.5,
+          "synth.reverb.width": 0.8,
+          "synth.chorus.active": 0,
+          "player.timing-source": "sample",
+          "player.reset-synth": 1,
+          "audio.period-size": 512
+        },
+        "timeout_seconds": 600,
+        "rms_dbfs": -20.0,
+        "maximum_peak": 0.99,
+        "gain_correction_db": 0.0
+      },
+      "instruments": {
+        "MELODY": {
+          "voice_like": {
+            "share": 0.5,
+            "programs": [
+              52,
+              53,
+              54,
+              85
+            ]
+          },
+          "lead": {
+            "share": 0.5,
+            "programs": [
+              65,
+              66,
+              73,
+              80,
+              81
+            ]
+          }
+        },
+        "BRIDGE": {
+          "any": {
+            "share": 1.0,
+            "programs": [
+              11,
+              24,
+              26,
+              46,
+              48,
+              68,
+              71,
+              73
+            ]
+          }
+        },
+        "PIANO": {
+          "piano": {
+            "share": 0.4,
+            "programs": [
+              0,
+              1
+            ]
+          },
+          "electric_piano": {
+            "share": 0.2,
+            "programs": [
+              2,
+              4,
+              5
+            ]
+          },
+          "guitar": {
+            "share": 0.2,
+            "programs": [
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "strings": {
+            "share": 0.1,
+            "programs": [
+              48,
+              49,
+              50,
+              51
+            ]
+          },
+          "organ": {
+            "share": 0.1,
+            "programs": [
+              16,
+              17,
+              19
+            ]
+          }
+        },
+        "BASS": {
+          "any": {
+            "share": 1.0,
+            "programs": [
+              32,
+              33,
+              34,
+              35,
+              38,
+              39
+            ]
+          }
+        }
+      },
+      "bass": {
+        "share": 0.5,
+        "below_midi": 48
+      },
+      "drums": {
+        "share": 0.75,
+        "meters": [
+          "4/4",
+          "3/4"
+        ],
+        "patterns": 3,
+        "program": 0,
+        "hit_parts_of_a_beat": 4,
+        "bars": {
+          "4": [
+            [
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  38,
+                  95
+                ],
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  38,
+                  95
+                ],
+                [
+                  42,
+                  70
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  38,
+                  95
+                ],
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  46,
+                  75
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  51,
+                  75
+                ]
+              ],
+              [
+                [
+                  38,
+                  95
+                ],
+                [
+                  51,
+                  75
+                ]
+              ],
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  51,
+                  75
+                ]
+              ],
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  38,
+                  95
+                ],
+                [
+                  51,
+                  75
+                ]
+              ]
+            ]
+          ],
+          "3": [
+            [
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  38,
+                  95
+                ],
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  38,
+                  95
+                ],
+                [
+                  42,
+                  70
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  42,
+                  70
+                ]
+              ],
+              [
+                [
+                  38,
+                  95
+                ],
+                [
+                  42,
+                  70
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  51,
+                  75
+                ]
+              ],
+              [
+                [
+                  51,
+                  75
+                ]
+              ],
+              [
+                [
+                  36,
+                  100
+                ],
+                [
+                  38,
+                  95
+                ],
+                [
+                  51,
+                  75
+                ]
+              ]
+            ]
+          ]
+        }
+      },
+      "probe": {
+        "midi": 60,
+        "bass_midi": 36,
+        "velocity": 90,
+        "seconds": 2
+      }
+    },
+    "timing_meter": {
+      "config": {
+        "path": "configs/auxaudit/aux-audit-v3.json",
+        "sha256_lf": "da6d1a3f21614ca5fda88be4c62e300cf84182add624dbe4ab1c4155993e4432"
+      },
+      "receipt": {
+        "path": "reports/aux-audit-v3/b-meters.json",
+        "sha256_lf": "26e08bac80b972d93ada408e8453a8965d9e95f4903d7f08312b2babb0b9fdef"
+      }
+    },
+    "pitch_config": {
+      "path": "configs/auxaudit/aux-audit-v1.2.1.json",
+      "sha256_lf": "b1f5ca5360a668141ed88ca459dba2004c6ea0b8e7d3e73ea208988edea50e52"
+    },
+    "earlier_input": {
+      "path": "runs/exports/f-mix-v1-inputs.zip",
+      "sha256": "9f175e50c8d667cbf4cfe7ba68b402b174531388463ffb2613fcec7a7127bc70",
+      "excerpts": {
+        "0537": "5ae83c9298dbfa9953d38b930b2b97d009519e92f501c8822c42b9de541030af",
+        "0642": "d31cace04dbc0ac7315f7d98418e4b80efdfe2eaa23d8ff546b53e0120bba686",
+        "0779": "fe8fdd123238613c480db1158f747841805ae969c92a3251521613da30b7d857",
+        "0819": "82e159466b2d075416b7f3162e69b5edcb53a8cbd0d59bdffc042d4723f814a5",
+        "0827": "8994184132ed8a1b493078f750be1fb269b1e92b029bf40f1e3194d9a83ed6c2",
+        "0849": "0429a1e4244a0622ad995bc3571530981330e3a8acc6ab15bbdd58b328f8cd69",
+        "0855": "48b8ee372989effb022fcdbb4a6835080f6f9b2b7d10bea05ad65c2fd8c41422",
+        "0902": "dc8e86757bdf61233c530c25f090aa6603b93bbe9ab902a7323f798ae41c93d7",
+        "0934": "8805ab3ec885d14eb692c22766585424e20fdcdb3c384a4a1e962d580b71bd37",
+        "0967": "6c26558006b7a6bc311a73a47f683b1aeac15c5144904d601e4b05f36ae3f3a7"
+      },
+      "reference_sha256": "b128c86eddf9a791e48745b09e815eb19aa35ea36e525355b2abd5564627a5a2",
+      "attribution": "RWC Music Database: Popular Music (Goto et al. 2002; RWC 2.0, Balke et al. 2026), chord labels by Cho and Bello 2011 from rwc-annotations, CC BY-NC 4.0. Changes: chroma extracted, labels mapped to F's classes.\n\nAAM: Artificial Audio Multitracks Dataset v1.1.0, Fabian Ostermann and Igor Vatolkin, doi 10.5281/zenodo.5794629, CC BY 4.0. Changes: short excerpts cut."
+    },
+    "compute": {
+      "workers": 6,
+      "cap_seconds": 18000,
+      "allowance_seconds": 600
+    }
+  },
+  "normalization": {
+    "mean": 0.4142470895443604,
+    "std": 0.7744170711982774,
+    "fit_partition": "train",
+    "refit_check_tolerance": 1e-06
+  },
+  "protected": {
+    "guitarset_players": [
+      "04"
+    ],
+    "billboard_partitions": [
+      "test",
+      "train_hidden"
+    ],
+    "rule": "never opened, scored or packaged"
+  },
+  "tools": {
+    "root": "runs/external/nnls-billboard",
+    "base_root": "runs/external/nnls-tools",
+    "host_sha256": "fd4d8c2bb62ff8c05d9fa5b7c89ebf43076c8ade452f123b966074966f7a1fd6",
+    "host_binary_sha256": "45a87177f3907ddc5e04309033f0abef5fe78e421c5b3c2410fbf492b0f3fc25",
+    "plugin_commit": "4c5f214a75cb354f8d8c933e161377c5b4d83713",
+    "transform_sha256_lf": "f93d582ba52b2b64392652a790f9798596779cf0d4f79a3e5afa541d850d3702",
+    "spectral_rollon_percent": 1
+  },
+  "frozen_sources": {
+    "src/acr/data/chroma.py": "3f2f4e5f04b6421769ff42e52857ad426669c2f541ae66b918eeb9988a45e2e2",
+    "src/acr/data/nnls.py": "a4f45db37908df5e3b7f9cb8210fcf81f5d0ad2cc553adf2e57d24ad66b298fa",
+    "src/acr/data/windows.py": "352798ae2a312eef9e86ed304ce85ee053d40cb4b9bdb3db59e85e86e522c4fb",
+    "src/acr/vocabulary.py": "58d529f9f54eaff1c13ef33ab4283654431041535bd4b93e873e8aa87c342187",
+    "src/acr/data/auxaudit/played.py": "d50d3d864b212f059508098b92bf207e68a5eddc7d8cf6de6b7f780247ecd254",
+    "src/acr/data/auxaudit/pitch.py": "c2c8edd7b89d3e58c7d576c0abe24d672ac86ccadfa98804f4328d32e2a65f4d",
+    "src/acr/data/auxaudit/meters.py": "cc5ecef9a366a28287221d2cb30b7334b0dd4afe9264d4059711e0b91f3c4747",
+    "src/acr/experiments/auxaudit/pitch_check.py": "b788b3ad6de90aaadb702c0305d0b6a90aa760a9a713df360b477a8511e7e505",
+    "src/acr/experiments/auxaudit/v3_audit.py": "c7fe45b2e6dd3fe2bf6c31de7114a34941cf4b8f279e5f94770e4ed2e436f83d",
+    "src/acr/experiments/f_aux/cache.py": "1802d365556516acda841e9cda35e61fd7e572b64c308519906a092b72ad0e0a",
+    "configs/teachers/f-mix-v1.json": "b1f85de3d6eef6840e99b8bce08d22792feaec0df00905c87bd0b1f43f3ca1f3",
+    "configs/teachers/f-rwc-v1.json": "60533438a5147f3b6036d1c4233b66aa3fcd6634b9657180e299202ea3930510"
+  },
+  "data_stage": {
+    "tag": "exp/f-pop-v1-data",
+    "work": "data/processed/f-pop-v1",
+    "reports": "reports/teachers/f-pop-v1",
+    "input": "runs/exports/f-pop-v1-inputs.zip",
+    "trial_root": "runs/f-pop-v1-trial"
+  },
+  "inputs_name": "f-pop-v1-inputs",
+  "implementer_readings": [
+    "'Sounds' means that a key is down, as in the audit's MIDI reader, for the note check of 5.4 and for the piano's lowest note in the sus test. For N, a piano or bridge note that only the pedal holds counts as sounding too, which gives less N and never more.",
+    "N where only the melody sounds stays N: the table names CHORDS, PIANO and BRIDGE only.",
+    "Time after the last released key of the four tracks is ignored. FluidSynth adds about two seconds there.",
+    "`minmaj7`, `hdim7` and `dim7` have no claim in 5.4. Only the minimum of 0.1 h and 10 songs of judged time applies to them. On the real files all three fall below it, so the question has no effect.",
+    "Check 4 first excludes songs that fit another pitch better, then measures the types on the songs that are left.",
+    "'Longer than either third' is longer than each of the two thirds. Equal lengths are not longer.",
+    "Hours and seconds are counted at the tempo each song is rendered in.",
+    "The instrument lists, the three drum patterns per meter and the test notes of check 5 are the implementer's: the note asks for fixed lists in the config and does not give them. Check 5 plays C4, and C2 for the bass instruments.",
+    "Check 5: the strongest pitch class is the largest value of the pitch check's own chroma over the two seconds in which the key is down. Each family of the PIANO part counts as a role of its own, which is stricter.",
+    "Half of the songs and 75% of the songs are exact counts in a drawn order. Tempo and instruments are drawn song by song.",
+    "'Known beats' are the beats of the file's meters. Drums play on beats only. A song in which any other meter occurs gets no drums.",
+    "The bass part copies keys and velocities and gets no pedal.",
+    "The seed has one stream for tempo and one for the rest, so labels do not depend on which presets check 5 leaves.",
+    "FluidSynth writes raw floats without a header, because its WAV header holds the time of the run. 'Byte-identical' is then tested on the finished 16-bit WAV.",
+    "synth.polyphony is 1024 instead of 256, so that no held note is cut off.",
+    "Songs that check 9 flags are left out, as in F-AAM-v1.",
+    "Check 8 counts a put-in error as caught when the song's offset or its drift leaves the limits, as in AUX-AUDIT-v3. A song without a drift value therefore counts as caught; their number is reported.",
+    "Check 11 uses the fixed range of the note, -0.53 to 4.96.",
+    "POP909-CL's MIDI files are read inside their ZIP and never unpacked.",
+    "A gain correction after check 6 is a new value of gain_correction_db in this config. It needs an empty work folder, and a second failure ends the trial.",
+    "The drawn 80 to 125 beats per minute replace the file's beat of 0.6 s, whatever note that beat is. Quarter notes per minute are the drawn number x 600,000 / the file's own tempo: half in the 13 files with 1,200,000 microseconds per quarter, x 1.5 in 092 with 400,000. The rendered file holds whole microseconds per quarter, and labels and spans use that same number."
+  ]
+}
