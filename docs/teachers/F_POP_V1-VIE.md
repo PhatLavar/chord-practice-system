@@ -163,7 +163,7 @@ Q3 đến Q6 còn làm con số này thấp hơn. **Nếu lợi ích chỉ cỡ 
 | **NOT ADOPTED** (không nhận) | một trong Q1 đến Q6 không đạt | bài hát + RWC-Pop | các bước về teacher, với R |
 
 - **R ở đây là** nhánh R của F-MIX-v1, seed 20320110, lượt 8.000.
-- **Các bước về teacher** là [ba điều kiện đã có](F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại). Chúng cần được duyệt riêng.
+- **Các bước về teacher** là [ba điều kiện đã có](F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại). Chúng cần được duyệt riêng. **Cập nhật ngày 31/12/2026:** PhatLavar đã khóa các bước này thành [T10](T10_TEACHER_REPLACEMENT-VIE.md). T10 chỉ bắt đầu sau khi kết quả của thí nghiệm này được kiểm chứng.
 - **Kết luận nào cũng không dẫn đến một lần thử dữ liệu khác.** Không thử tỷ lệ khác hay seed khác. Nếu S hơn R thì chỉ ghi lại.
 - **Máy bị dừng giữa chừng không phải là kết quả:** seed đó chạy lại từ đầu. Nếu hết giờ mà chưa đủ sáu seed thì kết luận là NOT ADOPTED, lý do "chưa xong".
 
@@ -185,6 +185,8 @@ Q3 đến Q6 còn làm con số này thấp hơn. **Nếu lợi ích chỉ cỡ 
 | b | phiên chính | bước 1: tải file, đặt nhãn, tạo âm thanh, kiểm tra | xong ngày 30/12/2026, đạt 13 trên 13 |
 | c | PhatLavar | tải một file ZIP **PRIVATE** lên Kaggle và chạy t09 | **việc tiếp theo** |
 | d | PhatLavar | gửi lại một file ZIP | chờ bước c |
+
+**Đang chờ giờ GPU (31/12/2026):** chưa bắt đầu chạy. PhatLavar còn hơn 4 giờ GPU cho tuần này và chờ hạn mức của tuần mới, dự kiến khoảng ngày 02/01/2027.
 
 **Bước c, trên Kaggle.** Notebook tự lấy code từ GitHub ở tag `exp/f-pop-v1`.
 

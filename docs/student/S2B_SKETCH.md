@@ -91,6 +91,8 @@ With s = 4.5 h (assumption S4), the CC ladder is 4.5 / 18 / 72 h.
 
 The Billboard test set is spent: scored once by S2a, and also scored by T1. It cannot confirm anything new. **Do not score S2b on Billboard test, not even as a report-only row.**
 
+**Note, 31 December 2026:** Billboard test gets one more scoring, of two teachers only, in [T10](../teachers/T10_TEACHER_REPLACEMENT.md#3-protected-songs-what-phatlavar-allowed) (LOCKED by PhatLavar, not run yet). The rule above stays. A student of the new teacher may claim no result on these songs, because they helped to choose its teacher.
+
 | Option | For | Against |
 |---|---|---|
 | **E-A (recommended): fresh Billboard H-test.** Split `train_hidden` 146 → H-pool 73 (≈4.5 h, the anchor pool, so s = 4.5 h) + H-test 73. Seeded and group-wise, fixed before any label read | In-domain mixed songs (the application); F never trained on them; their labels were never opened (S2a read features only, `full.tar.xz` never opened) | Needs a new split version (`billboard-v2`) locked by PhatLavar. 73 songs gives wider CIs than 111. S2a students saw H-test features with F labels, so S2a checkpoints must never be scored on it |

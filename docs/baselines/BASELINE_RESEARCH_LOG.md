@@ -1137,3 +1137,16 @@ Draw dry run, labelled hours over the whole run for R / S / P, mean of six seeds
 Correction to section 7 of the locked note: `metadata.csv` does hold titles and artists. No normalized title matches a Billboard title, but only 4 titles are in Latin letters, so covers under other titles cannot be excluded. No rule depends on it.
 
 Input `runs/exports/f-pop-v1-inputs.zip`, 141,491,173 bytes, sha256 `9d04e47863f648cef559af3d27a7875344283fbefc0738c96c90f00676b584fe`, PRIVATE. Next: PhatLavar runs t09 at `exp/f-pop-v1` on Kaggle (18 runs, about 8.6 GPU-hours by estimate, cap 10 h) and returns `f-pop-v1-results.zip`.
+
+## 2026-12-31 — T10 locked: may a new F replace the frozen F + HMM teacher? (nothing run)
+
+`t10-teacher-replacement-v1`, LOCKED by PhatLavar on 2026-12-31 with T10-D1 to T10-D7 as recommended (note sha256 `7acd58a1…b005`). [Protocol](../teachers/T10_TEACHER_REPLACEMENT.md), [Vietnamese](../teachers/T10_TEACHER_REPLACEMENT-VIE.md). No code, no run, no result.
+
+- **Candidate:** exactly one, named by F-POP-v1's verified verdict: arm P at seed 20330110 after ADOPT, F-MIX-v1's arm R at seed 20320110 after NOT ADOPTED. F-LEN-v1's L8 at seed 20280110 is superseded.
+- **HMM:** the candidate's λ gives as many chord changes on dev as the teacher in use makes; no label is read.
+- **Rule against the frozen F + HMM:** Tetrads at least +1.0 and sevenths at least +2.0, both 95% song intervals above 0, no clear loss in boundaries or common chord types. First on the 110 dev songs; only after a pass, once on the 111 Billboard test songs.
+- **Protected data:** PhatLavar explicitly allowed one more opening of the 111 songs, only for this comparison. It is their third scoring, after T1 and S2a. `train_hidden` and GuitarSet player 04 stay sealed.
+- **Relaxed limit:** `maj` from 3.0 to 5.0, proposed with dev numbers known, put to PhatLavar as a relaxation and approved. A new limit of 3.0 on "major chord right" was added.
+- **Rights:** every student of a new teacher is non-commercial, and may claim no result on the 111 songs.
+
+F-POP-v1's Kaggle run has not started: a little over 4 GPU-hours are left this week, and it waits for the weekly quota, expected around 2 January 2027. Order: F-POP-v1's result, its verification, then T10.

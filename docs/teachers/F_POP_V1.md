@@ -164,7 +164,7 @@ Q3 to Q6 lower this further. **If the gain is only as large as in earlier trials
 | **NOT ADOPTED** | any of Q1 to Q6 fails | songs + RWC-Pop | teacher steps with R |
 
 - **R here means** F-MIX-v1's arm R, seed 20320110, update 8,000.
-- **The teacher steps** are the [three existing conditions](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher). They need their own approval.
+- **The teacher steps** are the [three existing conditions](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher). They need their own approval. **Update, 31 December 2026:** PhatLavar has locked them as [T10](T10_TEACHER_REPLACEMENT.md). It starts only after this study's result is verified.
 - **No outcome leads to another data run,** ratio, seed or rescue. If S beats R, this is only reported.
 - **A crash is not an outcome:** the same seed starts again. If the six seeds are not complete within the time limit, the verdict is NOT ADOPTED, reason "not finished".
 
@@ -186,6 +186,8 @@ Q3 to Q6 lower this further. **If the gain is only as large as in earlier trials
 | b | main session | stage 1: downloads, labels, rendering, checks | done on 30 December 2026: 13 of 13 checks pass |
 | c | PhatLavar | upload one **PRIVATE** ZIP and run t09 on Kaggle | **next** |
 | d | PhatLavar | return one ZIP | waits for c |
+
+**Waiting for GPU time (31 December 2026):** the run has not started. PhatLavar has a little over 4 GPU-hours left this week and waits for the weekly quota, expected around 2 January 2027.
 
 **Step c.** The notebook takes its code from GitHub at tag `exp/f-pop-v1`.
 

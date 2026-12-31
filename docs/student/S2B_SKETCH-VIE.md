@@ -91,6 +91,8 @@ Với s = 4.5 h (giả định S4), thang CC là 4.5 / 18 / 72 h.
 
 Billboard test đã dùng hết: S2a đã chấm một lần, và T1 cũng đã chấm. Nó không thể xác nhận điều gì mới. **Không chấm S2b trên Billboard test, kể cả như một dòng chỉ để báo cáo.**
 
+**Ghi chú ngày 31/12/2026:** Billboard test sẽ được chấm thêm một lần, chỉ cho hai teacher, trong [T10](../teachers/T10_TEACHER_REPLACEMENT-VIE.md#3-dữ-liệu-giữ-kín-phatlavar-đã-cho-phép-điều-gì) (LOCKED by PhatLavar, chưa chạy). Luật ở trên vẫn giữ nguyên. Student của teacher mới không được công bố kết quả trên các bài này, vì chúng đã góp phần chọn teacher.
+
 | Phương án | Ủng hộ | Phản đối |
 |---|---|---|
 | **E-A (khuyến nghị): H-test Billboard mới.** Chia `train_hidden` 146 → H-pool 73 (≈4.5 h, pool mốc, nên s = 4.5 h) + H-test 73. Có seed và chia theo nhóm, cố định trước khi đọc nhãn nào | Bài hát mix trong miền (đúng ứng dụng); F chưa từng train trên chúng; nhãn của chúng chưa từng được mở (S2a chỉ đọc feature, chưa mở `full.tar.xz`) | Cần một phiên bản split mới (`billboard-v2`) do PhatLavar khóa. 73 bài cho CI rộng hơn 111. Student S2a đã thấy feature của H-test kèm nhãn F, nên không bao giờ được chấm checkpoint S2a trên nó |

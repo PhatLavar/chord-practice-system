@@ -375,7 +375,7 @@ By the locked exit (FLEN2-D5), there is no 32,000-update study before AAM, and t
 
 **Followed up on 27 December 2026:** the AAM protocol, at 8,000 updates with a fresh control, is [F-AAM-v1](F_AAM_V1.md), LOCKED by PhatLavar and implemented. It fixes in advance that the last checkpoint decides, for all arms. PhatLavar approved the AAM download (`0001-1000-audio-mixes.zip`, Zenodo 5794629, 14,710,551,938 bytes) for it on 27 December 2026. It was run and verified on 28 December 2026: [NO USEFUL GAIN](F_AAM_V1.md#training-28-december-2026-no-useful-gain), so L8 on songs stays the base recipe and auxiliary data for F is closed. **Update, 28 December 2026:** PhatLavar reopened the search for other training data for F the same day ([survey](../baselines/F_AUXILIARY_DATA_PLAN.md#new-dataset-survey--28-december-2026)).
 
-The representative model stays F-LEN-v1's L8 at seed 20280110, state sha256 `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. [The conditions for replacing the frozen teacher](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) are all still open. Nothing protected was opened.
+The representative model stays F-LEN-v1's L8 at seed 20280110, state sha256 `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. [The conditions for replacing the frozen teacher](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) are all still open. Nothing protected was opened. **Update, 31 December 2026:** this candidate is superseded, see [T10](T10_TEACHER_REPLACEMENT.md).
 
 ## Appendix A: locked protocol v2
 

@@ -462,7 +462,7 @@ What it could not check is in [section 17](#17-not-verified).
 
 By the locked rules ([section 9](#9-verdicts-in-this-order) and FAAM-D9), there is no ratio sweep, second ZIP, extra seed or rescue by the selected checkpoint. Do not run t06 again.
 
-**Next, fixed in section 6 of the locked note: a short protocol that recalibrates the HMM for the new F and compares it with the frozen F + HMM.** The new F is F-LEN-v1's L8 at seed 20280110, state sha256 `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. **This step is not approved yet; it needs PhatLavar's own approval.** Until then the frozen F + HMM stays the project teacher, and [the conditions for replacing it](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) are all still open.
+**Next, fixed in section 6 of the locked note: a short protocol that recalibrates the HMM for the new F and compares it with the frozen F + HMM.** The new F is F-LEN-v1's L8 at seed 20280110, state sha256 `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`. **This step is not approved yet; it needs PhatLavar's own approval.** Until then the frozen F + HMM stays the project teacher, and [the conditions for replacing it](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) are all still open. **Update, 31 December 2026:** that protocol now exists and is LOCKED by PhatLavar, with a newer candidate: [T10](T10_TEACHER_REPLACEMENT.md).
 
 ## Appendix A: locked protocol v1
 

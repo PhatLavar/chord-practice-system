@@ -457,7 +457,7 @@ F says `dim`, `dim7` and `hdim7` for about 0.1% of the time or less in every arm
 | Where | in the results ZIP, `full/20320110/R/` |
 | Rights | **NON-COMMERCIAL** |
 
-It follows F-RWC-v1's candidate, which stays as a record. **It does not replace the teacher.** The [existing conditions](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) stay and are not scheduled.
+It follows F-RWC-v1's candidate, which stays as a record. **It does not replace the teacher.** The [existing conditions](F_LEN_V1.md#before-a-new-f-could-replace-the-frozen-teacher) stay and are not scheduled. **Update, 31 December 2026:** they are now tested by [T10](T10_TEACHER_REPLACEMENT.md), which uses this model only if F-POP-v1 is not adopted.
 
 #### What the verifier checked
 

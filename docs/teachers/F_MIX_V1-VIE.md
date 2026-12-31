@@ -446,7 +446,7 @@ Nhầm giữa các hợp âm cùng nốt gốc, theo thứ tự C0 / R / RB, tru
 | Nằm ở đâu | trong file ZIP kết quả, `full/20320110/R/` |
 | Quyền sử dụng | **PHI THƯƠNG MẠI** |
 
-Ứng viên này nối tiếp ứng viên của F-RWC-v1; bản cũ được giữ để lưu. **Nó chưa thay teacher.** [Các điều kiện đã định](F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại) vẫn giữ nguyên và chưa được lên lịch.
+Ứng viên này nối tiếp ứng viên của F-RWC-v1; bản cũ được giữ để lưu. **Nó chưa thay teacher.** [Các điều kiện đã định](F_LEN_V1-VIE.md#còn-cần-gì-trước-khi-một-f-mới-thay-teacher-hiện-tại) vẫn giữ nguyên và chưa được lên lịch. **Cập nhật ngày 31/12/2026:** nay chúng được kiểm tra trong [T10](T10_TEACHER_REPLACEMENT-VIE.md); T10 chỉ dùng model này nếu F-POP-v1 không được nhận.
 
 #### Verifier đã kiểm tra gì
 

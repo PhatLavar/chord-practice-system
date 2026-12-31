@@ -311,6 +311,8 @@ From section 6 of the locked note, all still open. **Update, 30 December 2026:**
 
 The representative model is L8 at seed 20280110, selected at its final update (8,000), state sha256 `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`.
 
+**Update, 31 December 2026: this candidate is superseded.** [T10](T10_TEACHER_REPLACEMENT.md), LOCKED by PhatLavar, now fixes how the three conditions are tested. The candidate is the one named by [F-POP-v1](F_POP_V1.md)'s verified verdict: its arm P, or F-MIX-v1's arm R at seed 20320110. T10 has not been run, so the conditions are still not met.
+
 ### NOT verified after the run
 
 - A replay of the GPU training.

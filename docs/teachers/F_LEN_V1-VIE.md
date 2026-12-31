@@ -311,6 +311,8 @@ Theo mục 6 của bản khóa, tất cả đều chưa làm. **Cập nhật ng�
 
 Model đại diện là L8 với seed 20280110, checkpoint được chọn ở lượt cuối (8.000), mã sha256 của trọng số `fa32924821e5dbca683c5ac3d17c052470662a7be5408fc4d07a0f5ca5a20094`.
 
+**Cập nhật ngày 31/12/2026: ứng viên này đã được thay.** [T10](T10_TEACHER_REPLACEMENT-VIE.md), LOCKED by PhatLavar, nay quy định cách kiểm tra ba điều kiện trên. Ứng viên là model do kết luận đã kiểm chứng của [F-POP-v1](F_POP_V1-VIE.md) chỉ định: nhánh P của thí nghiệm đó, hoặc nhánh R của F-MIX-v1 với seed 20320110. T10 chưa chạy, nên các điều kiện vẫn chưa đạt.
+
 ### CHƯA kiểm chứng sau khi chạy
 
 - Train lại trên GPU để xem có ra cùng kết quả không.
