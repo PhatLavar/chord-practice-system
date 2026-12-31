@@ -1150,3 +1150,11 @@ Input `runs/exports/f-pop-v1-inputs.zip`, 141,491,173 bytes, sha256 `9d04e47863f
 - **Rights:** every student of a new teacher is non-commercial, and may claim no result on the 111 songs.
 
 F-POP-v1's Kaggle run has not started: a little over 4 GPU-hours are left this week, and it waits for the weekly quota, expected around 2 January 2027. Order: F-POP-v1's result, its verification, then T10.
+
+## 2027-01-01 — T10 amendment 1: `maj` limit back to 3.0; code ready, candidate not run
+
+[T10](../teachers/T10_TEACHER_REPLACEMENT.md), [Vietnamese](../teachers/T10_TEACHER_REPLACEMENT-VIE.md). Changed by PhatLavar before any candidate score of the study existed: `maj` may be at most 3.0 lower than the teacher in use, not 5.0. Everything else stays. This corrects the "relaxed limit" of the entry of 2026-12-31. Note sha256 now `f1d02d0d…1f33` (before: `7acd58a1…b005`).
+
+**Why:** the 3.1-point gap behind the relaxation mixed two ways of counting. The teacher's 79.4 was T1's count, which ignores the bass; arm R's 76.3 was the F studies', which does not. In the F studies' count the teacher has `maj` 78.4, `min` 51.1 and `7` 2.0 (from the locked note, no receipt), so arm R lies 2.1 below in `maj`, 1.7 in the mean of six seeds. T10 counts both systems with T1's comparison; arm R's `maj` in that count is not known.
+
+**Code:** `src/acr/experiments/t10/`, config and tests in `32fba7b`, which still holds 5.0; amended code follows. 43 new tests passed ([setup receipt](../../reports/teachers/t10-teacher-replacement-v1/setup-verification.json)). An existing test hashed the 114 files of the sealed Billboard test folder; nothing was parsed or scored. The run waits for F-POP-v1's verdict and its verification file.

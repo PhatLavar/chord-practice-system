@@ -1,44 +1,48 @@
 {
   "protocol": "t10-teacher-replacement-v1",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "status": "code, config and tests only; the comparison has not run",
-  "base_revision": "50f3ed5f72d51e11f74e6f924251d2de858cbebc",
+  "base_revision": "32fba7b5bb282e438303903ac4b0ca7436d7947b",
   "sha256_lf": {
-    "configs/teachers/t10-teacher-replacement-v1.json": "9df1b26fc39f4104b4a743a9f0962974fd3b5b142a106cf7b7db098017eebefc",
+    "configs/teachers/t10-teacher-replacement-v1.json": "52ec4af00368fcc2d19d815382264445e2b7195a2d0d5d2bdad7b7ece893adc3",
     "src/acr/experiments/t10/__init__.py": "b872f72dbb94ab1646800c9032d021c9ff02765d07436fe25d342f94f1d107ee",
     "src/acr/experiments/t10/candidate.py": "b8d74fa073e0d4a5b31a74d6f0a49c37ce5a1882906e367314e9db5ac8a411ba",
-    "src/acr/experiments/t10/export.py": "53812425616fe43691b28df2ac76e95face4bece5f964fbc84c5e209cbc56795",
-    "src/acr/experiments/t10/protocol.py": "f671df8ed54467543d81299c238e6d2f5ad704861170022f103dfd6f937e9500",
+    "src/acr/experiments/t10/export.py": "032ad994d72bf847c71133613ba5da59fb1fee38322ed27f8479bfa26d231555",
+    "src/acr/experiments/t10/protocol.py": "878df258ed44efddb3959f4c8bd355e5b7e7ad4497d4553db86d6ddc0e4f3725",
     "src/acr/experiments/t10/rules.py": "7df6691d1a9ef3f071065e51802592e795920f56b019909cb96de6abf4b23123",
     "src/acr/experiments/t10/run.py": "a663632e7f0b5fd5582225498d6fcd9b11ba5267f562ed511f3fa6d7072831bc",
     "src/acr/experiments/t10/scoring.py": "8ee9ff6f8a8a588ce14b91ce0448444332cb87a590404e8b039993ce912bb615",
     "src/acr/experiments/t10/sealed.py": "5d64edd1f9e3a2ff675184908c9c36a89b1598f29927792e5eeac442c5c1f814",
     "src/acr/experiments/t10/sources.py": "192bf4f9dcd6302555a0b129f1357b9e852ded8426e27cc29b3a64261a4c5de1",
-    "tests/test_t10_rules.py": "1a4e2e7dd83e9afa7c1ce06ac7da9f6ec003b74400fd05ebc62c50d00ace8706",
+    "tests/test_t10_rules.py": "3d28e98adf66b6cd7755368761b9383dcbc8e4ca461dfb3a2a04ffa1d3236b56",
     "tests/test_t10_run.py": "ee31f3bb49d0d1cee65f49e923cab8ae9b5167e79987d3808cd1d5e8e35faf98"
   },
   "tests": [
     {
       "command": "python -m unittest test_t10_rules test_t10_run",
       "ran": 43,
-      "failed": 0
+      "failed": 0,
+      "when": "after amendment 1"
     },
     {
       "command": "python -m unittest test_t01_frozen_teacher test_s2a_heldout test_s2a_verify test_f_rwc test_f_aux",
       "ran": 125,
       "failed": 0,
-      "skipped": 1
+      "skipped": 1,
+      "when": "before amendment 1, 2026-12-31; not repeated by the implementer"
     },
     {
       "command": "python -m unittest test_f_hmm_control test_f_mix test_f_pop_stage2",
       "ran": 75,
       "failed": 0,
-      "skipped": 1
+      "skipped": 1,
+      "when": "before amendment 1, 2026-12-31; not repeated by the implementer"
     },
     {
       "command": "11 deliberate breaks of the rules, the locks, the naming and the export",
       "caught": 11,
-      "missed": 0
+      "missed": 0,
+      "when": "before amendment 1, 2026-12-31; not repeated by the implementer"
     }
   ],
   "real_data_used": {
@@ -50,5 +54,6 @@
     "the real run and its rehearsal on dev songs",
     "F-POP-v1's verdict, its verification file and arm P's checkpoint",
     "the time the real run takes"
-  ]
+  ],
+  "amendment": "1 (2027-01-01): R4 `maj` limit 3.0; T1's comparison for both systems is part of the protocol"
 }

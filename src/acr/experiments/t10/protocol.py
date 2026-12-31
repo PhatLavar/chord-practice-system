@@ -21,7 +21,7 @@ BOOTSTRAP = dict(resamples=10_000, seed=20261119, interval=[2.5, 97.5])
 CORPORA = ("billboard", "guitarset", "swd")
 LOCKED = dict(
     protocol=PROTOCOL,
-    note=dict(sha256="7acd58a16548d20ae9755c5823b7d501f2a93b7d1a0872d2c57b3e807feeb005"),
+    note=dict(sha256="f1d02d0de271ea822f49f95faca0067847a7336ebfd0a0c3623b9d82c04d1f33"),
     teacher=dict(
         seed=20261119,
         update=2000,
@@ -87,7 +87,7 @@ LOCKED = dict(
         R2=dict(metric="sevenths", minimum=2.0),
         R3=dict(boundary_f1=1.0, seg=1.0),
         R4=dict(
-            maj=5.0, major_chord=3.0, min=5.0, minor_chord=3.0, dominant=0.0, N=3.0, false_N=1.0
+            maj=3.0, major_chord=3.0, min=5.0, minor_chord=3.0, dominant=0.0, N=3.0, false_N=1.0
         ),
         rises=["false_N"],
     ),

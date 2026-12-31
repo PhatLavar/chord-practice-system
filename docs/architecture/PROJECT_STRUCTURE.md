@@ -45,6 +45,7 @@ src/acr/
     f_rwc/               # F-RWC-v1: RWC-Pop for teacher F (run = local data stage and pins, relabel = second label reader, equal_count, score); training runs through f_aux/run.py with configs/teachers/f-rwc-v1.json. Notebook t07, receipt in reports/teachers/f-rwc-v1/
     f_mix/               # F-MIX-v1: songs, songs + RWC, or songs + RWC + BPSD for teacher F (run = local data stage and pins, relabel = second BPSD label reader, draws = BPSD by work and length, score); training runs through f_aux/run.py with configs/teachers/f-mix-v1.json. Notebook t08, receipts in reports/teachers/f-mix-v1/
     f_pop/               # F-POP-v1: POP909-CL, rendered to audio, as a first phase for teacher F (run = local data stage, labels, relabel = second label reader, render, pins, draws, rare = rare types, score); training runs through f_aux/run.py with configs/teachers/f-pop-v1.json. Notebook t09, receipts in reports/teachers/f-pop-v1/
+    t10/                 # T10: may the F named by F-POP-v1 replace the frozen F + HMM teacher? (candidate = name and pin it, sources, rules, scoring, sealed = access to the 111 test songs, run, export), CPU only, config configs/teachers/t10-teacher-replacement-v1.json. No notebook, not run yet
   vendor/btc/            # Pinned upstream code and MIT/provenance files, unchanged
 tools/verify_structure.py  # The only tool left in tools/
 ```

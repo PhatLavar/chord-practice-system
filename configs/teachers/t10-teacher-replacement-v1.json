@@ -5,13 +5,23 @@
     "date": "2026-12-31",
     "by": "PhatLavar",
     "words": "Duyệt, khóa đi",
-    "decisions": "T10-D1 to T10-D7 as recommended, including `maj` at most 5.0 lower, a relaxation proposed with dev numbers known",
+    "decisions": "T10-D1 to T10-D7 as recommended, except the `maj` limit of T10-D5: see amendments",
     "sealed": "PhatLavar allows one more opening of the 111 Billboard test songs, only for this comparison and only after the dev gate has passed",
-    "not_approved": "train_hidden, GuitarSet player 04, any download, any training of F or a student"
+    "not_approved": "train_hidden, GuitarSet player 04, any download, any training of F or a student",
+    "amendments": [
+      {
+        "number": 1,
+        "date": "2027-01-01",
+        "by": "PhatLavar",
+        "words": "vậy dùng mức 3 sẽ đảm bảo cân bằng giữa major và 7 nhỉ",
+        "changed": "R4: `maj` may be at most 3.0 lower, not 5.0. Stricter; decided before any candidate score of this study existed. Every per-type number uses T1's comparison for both systems. Everything else stays.",
+        "why": "The gap of 3.1 behind the 5.0 mixed two ways of counting. Counted alike, as in the F studies, it is 2.1."
+      }
+    ]
   },
   "note": {
     "path": ".claude/handoff/01-protocol-designer-teacher-v2.md",
-    "sha256": "7acd58a16548d20ae9755c5823b7d501f2a93b7d1a0872d2c57b3e807feeb005"
+    "sha256": "f1d02d0de271ea822f49f95faca0067847a7336ebfd0a0c3623b9d82c04d1f33"
   },
   "teacher": {
     "t1_plan": "configs/teachers/t01-frozen-teacher-baseline.json",
@@ -162,7 +172,7 @@
       "seg": 1.0
     },
     "R4": {
-      "maj": 5.0,
+      "maj": 3.0,
       "major_chord": 3.0,
       "min": 5.0,
       "minor_chord": 3.0,
@@ -213,7 +223,7 @@
     "C-equal: a candidate with fewer changes than T + HMM without any HMM gets argmax. One already within 1% at penalty 0 gets argmax too.",
     "'The paired song bootstrap' redraws recordings in all three corpora. T1 grouped GuitarSet's comp and solo of one take and SWD's versions; the note names songs only.",
     "R1 and R2 need an interval strictly above 0. A clear loss needs the interval strictly on the bad side of 0; an interval that ends at 0 is a warning.",
-    "Per-type numbers (`maj`, `min`, `7`, N, sevenths, Major and Minor chord right) use T1's comparison for both systems, because the note says the evaluator is T1's. T1 ignores the bass: `C:maj/2` answered `C:maj` is right. The F studies used mir_eval's, which calls it wrong. The note's 79.4 for T is T1's and its 76.3 for R is the F studies', so its gap of 3.1 mixes both; in the F studies' comparison T + HMM has 78.4.",
+    "No longer a reading but part of the protocol (amendment 1): per-type numbers (`maj`, `min`, `7`, N, sevenths, Major and Minor chord right) use T1's comparison for both systems. T1 ignores the bass: `C:maj/2` answered `C:maj` is right. The F studies used mir_eval's, which calls it wrong. T + HMM's `maj` on dev is 79.4 in T1's count and 78.4 in the F studies'; R's 76.3 is the F studies', and its value in T1's count is not known.",
     "False N is F-MIX-v1's: the share of true vocabulary chord time that is answered N.",
     "On the sealed songs T runs first. If it misses its recorded Tetrads, the candidate is not scored and the run is INVALID.",
     "Sealed files are not even hashed before the dev gate has passed; the note would allow hashing earlier.",

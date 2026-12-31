@@ -2,15 +2,18 @@
 
 [English](T10_TEACHER_REPLACEMENT.md)
 
-**Trạng thái (31/12/2026): LOCKED by PhatLavar ngày 31/12/2026, tên `t10-teacher-replacement-v1`. Chưa chạy gì và chưa có kết quả.** Thí nghiệm này chờ kết luận đã kiểm chứng của F-POP-v1. Nguyên văn protocol ở [phụ lục, tiếng Anh](T10_TEACHER_REPLACEMENT.md#appendix-a-locked-protocol).
+**Trạng thái (01/01/2027): LOCKED by PhatLavar ngày 31/12/2026, tên `t10-teacher-replacement-v1`, kèm sửa đổi 1 ngày 01/01/2027 (giới hạn của `maj` trở lại 3,0). Code đã có. Chưa chạy gì trên ứng viên và chưa có kết quả.** Thí nghiệm này chờ kết luận đã kiểm chứng của F-POP-v1. Nguyên văn protocol ở [phụ lục, tiếng Anh](T10_TEACHER_REPLACEMENT.md#appendix-a-locked-protocol).
 
 **Teacher đang dùng chưa thay đổi.** Vẫn là F + HMM hiện tại.
 
 | Mục | Tình trạng |
 |---|---|
-| Config, code, test | chưa viết; dự kiến nằm ở `src/acr/experiments/t10/` |
+| Config | [t10-teacher-replacement-v1.json](../../configs/teachers/t10-teacher-replacement-v1.json) |
+| Code | `src/acr/experiments/t10/` |
+| Test | `tests/test_t10_rules.py`, `tests/test_t10_run.py` |
 | Notebook | không có; chạy bằng CPU trên máy của PhatLavar |
-| Commit, tag, receipt | chưa có |
+| Commit | `32fba7b`. **Bản này vẫn ghi giới hạn 5,0 cho `maj`;** config và test đã sửa sẽ có ở commit sau |
+| Receipt | [setup-verification.json](../../reports/teachers/t10-teacher-replacement-v1/setup-verification.json), chỉ nói về code |
 
 ## 1. Tóm tắt
 
@@ -47,7 +50,7 @@ Model đại diện trước đây, L8 của F-LEN-v1 với seed 20280110, **đ�
 
 **Những số đã biết trước khi khóa.** Protocol được viết khi đã thấy các số này, nên trên 110 bài quen, điểm chung và điểm hợp âm bốn nốt gần như đã rõ. Chưa có số nào cho ứng viên có HMM, hay cho ứng viên trên 111 bài.
 
-| | T, dev | T, 111 bài test | Nhánh R chưa có HMM, dev, trung bình 6 seed | Nhánh R, seed 20320110 |
+| | T, dev (đếm kiểu T1) | T, 111 bài test (đếm kiểu T1) | Nhánh R chưa có HMM, dev, trung bình 6 seed (đếm kiểu thí nghiệm F) | Nhánh R, seed 20320110, dev (đếm kiểu thí nghiệm F) |
 |---|---|---|---|---|
 | Điểm chung (Tetrads) | 50,14 | 47,73 | 55,66 | 55,41 |
 | Đúng chỗ đổi hợp âm (0,2 giây) / độ khớp các đoạn (Seg) | 52,12 / 78,52 | 51,29 / 76,97 | chưa đo | chưa đo |
@@ -56,6 +59,23 @@ Model đại diện trước đây, L8 của F-LEN-v1 với seed 20280110, **đ�
 | Nhận ra N | 53,4 | 58,4 | 58,1 | 59,7 |
 
 Nguồn: [T1](T1_FROZEN_TEACHER_BASELINE-VIE.md) và [kết luận của F-MIX-v1](../../reports/teachers/f-mix-v1/verdict.json).
+
+### Hai cách đếm khác nhau
+
+**Ở các dòng "nhận ra" trong bảng trên, không được so T với R.** Hai loại cột đếm khác nhau:
+
+- **Kiểu T1** bỏ qua nốt thấp nhất: đáp án là `C:maj/2` (đô trưởng với nốt rê ở dưới cùng) mà model trả lời `C:maj` thì vẫn tính đúng.
+- **Kiểu thí nghiệm F** tính câu trả lời đó là sai.
+
+Nếu cùng đếm theo kiểu thí nghiệm F, trên 110 bài:
+
+| | T | Nhánh R, seed 20320110, chưa có HMM | Chênh lệch |
+|---|---|---|---|
+| `maj` | 78,4 | 76,3 | −2,1 |
+| `min` | 51,1 | 54,1 | +3,0 |
+| `7` | 2,0 | 28,0 | +26,0 |
+
+**Trong thí nghiệm này, cả hai hệ thống đều được đếm theo kiểu T1,** cho mọi loại hợp âm. Chưa biết điểm `maj` của nhánh R theo kiểu đó. Hai số 78,4 và 51,1 của T lấy từ bản khóa, không có receipt.
 
 ## 3. Dữ liệu giữ kín: PhatLavar đã cho phép điều gì
 
@@ -101,7 +121,7 @@ Lấy điểm của ứng viên trừ điểm của T. 110 bài dùng để qua 
 
 | Mục | Được giảm nhiều nhất |
 |---|---|
-| Nhận ra `maj` | **5,0 (nới từ 3,0)** |
+| Nhận ra `maj` | **3,0** (sửa đổi 1; lúc khóa là 5,0) |
 | Đúng hợp âm trưởng, tính cả `7` và `maj7` đúng nốt gốc | 3,0, giới hạn mới |
 | Nhận ra `min` | 5,0 |
 | Đúng hợp âm thứ | 3,0 |
@@ -111,14 +131,13 @@ Lấy điểm của ứng viên trừ điểm của T. 110 bài dùng để qua 
 
 Nếu mức trung bình vượt giới hạn nhưng khoảng tin cậy vẫn chạm 0 thì đó là **cảnh báo**. PhatLavar sẽ thấy cảnh báo trước khi quyết định.
 
-### Giới hạn của `maj` đã được nới
+### Giới hạn của `maj` đã thay đổi thế nào
 
-- **Thay đổi:** từ 3,0 lên 5,0 điểm.
-- **Đề xuất này được đưa ra khi đã biết điểm trên 110 bài.** Ở seed của ứng viên, nhánh R chưa có HMM đang thấp hơn T 3,1 điểm; trung bình sáu seed thì thấp hơn 2,7. Chỉ 111 bài là chưa ai biết kết quả khi chọn mức này.
-- **Lý do được nêu:** T gần như không bao giờ gọi hợp âm bốn nốt, nên điểm `maj` của nó cao hơn thực lực. Giới hạn mới 3,0 cho "đúng hợp âm trưởng" giữ phần mà riêng `maj` không còn giữ.
-- **PhatLavar được hỏi rõ đây là một lần nới luật, và đã duyệt** (T10-D5).
+1. **Lúc khóa (31/12/2026): nới từ 3,0 lên 5,0** (T10-D5). PhatLavar được hỏi rõ đây là một lần nới luật, đề xuất khi đã biết điểm trên 110 bài, và đã duyệt. Lý do chính: nhánh R có vẻ thấp hơn T 3,1 điểm.
+2. **Mức chênh đó sai,** vì nó trộn [hai cách đếm](#hai-cách-đếm-khác-nhau). Tính theo cùng một cách, ở seed của ứng viên nhánh R thấp hơn T 2,1 điểm (76,3 so với 78,4), còn trung bình sáu seed thì thấp hơn 1,7. Như vậy vẫn nằm trong mức 3,0.
+3. **Sửa đổi 1 (01/01/2027): trở lại 3,0.** PhatLavar đổi mức này trước khi có bất kỳ điểm nào của ứng viên trong thí nghiệm này. Luật mới chặt hơn. Mọi thứ khác giữ nguyên, kể cả mức 3,0 cho "đúng hợp âm trưởng".
 
-Ở đây, câu "hợp âm trưởng, thứ và `7` phải giữ được mức hiện nay" được kiểm tra so với T. F-POP-v1 kiểm tra câu đó so với nhánh R, và ở đó giới hạn của `maj` vẫn là 3,0.
+Ở đây, câu "hợp âm trưởng, thứ và `7` phải giữ được mức hiện nay" được kiểm tra so với T. F-POP-v1 kiểm tra câu đó so với nhánh R, và ở đó giới hạn của `maj` cũng là 3,0. Đó là một luật riêng.
 
 ## 7. Các kết luận có thể có
 
@@ -159,6 +178,26 @@ Nếu mức trung bình vượt giới hạn nhưng khoảng tin cậy vẫn ch�
 
 **F-POP-v1 chưa bắt đầu chạy trên Kaggle.** Ngày 31/12/2026, PhatLavar còn hơn 4 giờ GPU cho tuần này, trong khi cần khoảng 8,6 giờ*. Lần chạy đó chờ hạn mức của tuần mới, dự kiến khoảng ngày 02/01/2027.
 
+### Tình trạng code
+
+- **Test trước khi commit:** 43 test mới đều đạt, và cả 11 lỗi cố ý đưa vào đều bị phát hiện ([receipt](../../reports/teachers/t10-teacher-replacement-v1/setup-verification.json)). Các test này chạy khi giới hạn còn là 5,0.
+- **T đã được chạy lại trên 110 bài** và cho đúng các số của T1. Nhánh R chỉ được mở ra để kiểm tra mã, chưa trả lời bài nào và chưa có điểm.
+- **Một sơ suất:** một test có sẵn đã tính mã của 114 file trong thư mục Billboard test đang giữ kín. Nội dung các file đó không được đọc hiểu hay chấm điểm.
+- Cách hiểu những chỗ bản khóa còn để ngỏ nằm ở `implementer_readings` trong [config](../../configs/teachers/t10-teacher-replacement-v1.json).
+
+### Các bước chạy
+
+PhatLavar không phải chạy gì. Các lệnh nằm ở [bản tiếng Anh](T10_TEACHER_REPLACEMENT.md#run-steps).
+
+1. F-POP-v1 được chấm và kiểm chứng. Verifier ghi **file kiểm chứng 1:** `reports/teachers/f-pop-v1/result-verification.json`.
+2. Chương trình đọc file đó để ghi tên ứng viên vào config, rồi commit.
+3. Chạy thử với 3 bài trong 110 bài quen, dùng thay cho bài giữ kín.
+4. Chạy thật, đúng một lần.
+5. Kiểm chứng độc lập. Verifier ghi **file kiểm chứng 2:** `reports/teachers/t10-teacher-replacement-v1/result-verification.json`.
+6. Chỉ khi kết luận là REPLACE và PhatLavar đồng ý lần cuối: xuất teacher mới.
+
+**Thiếu một trong hai file kiểm chứng thì chương trình không chạy tiếp.**
+
 ## 10. Các quyết định đã khóa
 
 PhatLavar đã duyệt cả bảy quyết định theo đề xuất.
@@ -169,7 +208,7 @@ PhatLavar đã duyệt cả bảy quyết định theo đề xuất.
 | **T10-D2** | Mở 111 bài Billboard test thêm một lần, chỉ để so hai teacher |
 | **T10-D3** | Chỉnh HMM để ứng viên đổi hợp âm nhiều bằng T, không xem đáp án |
 | **T10-D4** | Chỉ thay nếu hơn ít nhất 1 điểm, rõ hơn may rủi, và không mất rõ ràng ở phần khác |
-| **T10-D5** | `maj` được giảm tối đa 5 điểm (trước là 3), nếu "đúng hợp âm trưởng" không giảm quá 3 |
+| **T10-D5** | `maj` được giảm tối đa 5 điểm (trước là 3), nếu "đúng hợp âm trưởng" không giảm quá 3. **Đã đổi bởi sửa đổi 1: `maj` được giảm tối đa 3** |
 | **T10-D6** | Mọi student của teacher mới đều là phi thương mại |
 | **T10-D7** | Sau REPLACE, PhatLavar xác nhận thêm một lần |
 
@@ -191,7 +230,9 @@ PhatLavar đã duyệt cả bảy quyết định theo đề xuất.
 - Dữ liệu trên máy này có cho lại đúng điểm của model train trên Kaggle, lệch không quá 0,05, hay không.
 - 111 bài có trùng bài hát lại hay nghệ sĩ nào với RWC-Pop hoặc POP909-CL không. [Phép so tên với POP909-CL](F_POP_V1-VIE.md#đính-chính-bộ-tải-về-có-tên-bài) khá yếu.
 - Cách hiểu licence.
+- Lần chạy thật, lần chạy thử trên 110 bài, và file model của nhánh P.
+- Điểm `maj`, `min` và `7` của nhánh R khi đếm theo kiểu T1.
 
 ## 13. Kết quả
 
-**Đang chờ. Chưa chạy, chưa mở và chưa chấm gì.**
+**Đang chờ. Ứng viên chưa được chạy hay chấm, và chưa bài giữ kín nào được đọc hay chấm.**

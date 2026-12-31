@@ -26,7 +26,7 @@ from acr.models.btc import BTCFrame
 from acr.vocabulary import QUALITIES
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTE = "7acd58a16548d20ae9755c5823b7d501f2a93b7d1a0872d2c57b3e807feeb005"
+NOTE = "f1d02d0de271ea822f49f95faca0067847a7336ebfd0a0c3623b9d82c04d1f33"
 
 
 class Config(unittest.TestCase):
@@ -99,6 +99,11 @@ class Config(unittest.TestCase):
                 write_json(path, changed)
                 with self.assertRaisesRegex(ValueError, section):
                     load_plan(path)
+            changed = copy.deepcopy(plan)
+            changed["decision"]["R4"]["maj"] = 5.0  # the limit before amendment 1
+            write_json(path, changed)
+            with self.assertRaisesRegex(ValueError, r"locked t10.*: decision\.R4\.maj$"):
+                load_plan(path)
             changed = copy.deepcopy(plan)
             changed["decision"]["R4"]["min7"] = 2.0
             write_json(path, changed)
@@ -365,7 +370,7 @@ class Judgement(unittest.TestCase):
     def test_clear_loss_needs_both_and_luck_only_warns(self):
         names = {"boundary_f1", "seg", "maj", "major_chord", "min", "minor_chord", "dominant"}
         self.assertEqual(set(LOSSES), names | {"N", "false_N"})
-        self.assertEqual((LOSSES["maj"], LOSSES["major_chord"], LOSSES["dominant"]), (5, 3, 0))
+        self.assertEqual((LOSSES["maj"], LOSSES["major_chord"], LOSSES["dominant"]), (3, 3, 0))
         for metric, limit in LOSSES.items():
             sign = 1 if metric == "false_N" else -1
 

@@ -2,15 +2,18 @@
 
 [Tiếng Việt](T10_TEACHER_REPLACEMENT-VIE.md)
 
-**Status (31 December 2026): LOCKED by PhatLavar on 2026-12-31 as `t10-teacher-replacement-v1`. Nothing has been run and there is no result.** It waits for F-POP-v1's verified verdict. The locked protocol is copied in full in the [appendix](#appendix-a-locked-protocol).
+**Status (1 January 2027): LOCKED by PhatLavar on 2026-12-31 as `t10-teacher-replacement-v1`, with amendment 1 of 2027-01-01 (`maj` limit back to 3.0). The code exists. Nothing has been run on the candidate and there is no result.** It waits for F-POP-v1's verified verdict. The locked protocol is copied in full in the [appendix](#appendix-a-locked-protocol).
 
 **The teacher in use does not change now.** It is still the frozen F + HMM.
 
 | Item | State |
 |---|---|
-| Config, code, tests | not written yet; planned as `src/acr/experiments/t10/` |
+| Config | [t10-teacher-replacement-v1.json](../../configs/teachers/t10-teacher-replacement-v1.json) |
+| Code | `src/acr/experiments/t10/` |
+| Tests | `tests/test_t10_rules.py`, `tests/test_t10_run.py` |
 | Notebook | none; it runs on the CPU of PhatLavar's computer |
-| Commits, tag, receipts | none yet |
+| Commits | `32fba7b`. **It still holds the `maj` limit of 5.0;** the amended config and tests follow in a later commit |
+| Receipts | [setup-verification.json](../../reports/teachers/t10-teacher-replacement-v1/setup-verification.json), about the code only |
 
 ## 1. In short
 
@@ -41,7 +44,7 @@ The earlier representative, F-LEN-v1's L8 at seed 20280110, is **superseded** an
 
 **Known before the lock.** The protocol was written with these numbers in view, so dev is nearly decided for Tetrads and sevenths. No number exists yet for a candidate with an HMM, or for a candidate on the 111 songs.
 
-| | T, dev | T, test | Arm R without HMM, dev, 6-seed mean | Arm R, seed 20320110 |
+| | T, dev (T1's count) | T, test (T1's count) | Arm R without HMM, dev, 6-seed mean (F studies' count) | Arm R, seed 20320110, dev (F studies' count) |
 |---|---|---|---|---|
 | Tetrads | 50.14 | 47.73 | 55.66 | 55.41 |
 | Boundary F1 at 0.2 s / Seg | 52.12 / 78.52 | 51.29 / 76.97 | not measured | not measured |
@@ -50,6 +53,23 @@ The earlier representative, F-LEN-v1's L8 at seed 20280110, is **superseded** an
 | N recall | 53.4 | 58.4 | 58.1 | 59.7 |
 
 Sources: [T1](T1_FROZEN_TEACHER_BASELINE.md) and [F-MIX-v1's verdict](../../reports/teachers/f-mix-v1/verdict.json).
+
+### Two ways of counting
+
+**The recall rows above must not be compared across T and R.** The two kinds of columns count differently:
+
+- **T1's count** ignores the bass: `C:maj/2` answered `C:maj` is right.
+- **The F studies' count** calls that answer wrong.
+
+In one count, the F studies', on the 110 dev songs:
+
+| | T | Arm R, seed 20320110, without HMM | Difference |
+|---|---|---|---|
+| `maj` | 78.4 | 76.3 | −2.1 |
+| `min` | 51.1 | 54.1 | +3.0 |
+| `7` | 2.0 | 28.0 | +26.0 |
+
+**In this study both systems are counted with T1's comparison,** for every chord type. Arm R's `maj` in that count is not known yet. T's 78.4 and 51.1 come from the locked note and have no receipt.
 
 ## 3. Protected songs: what PhatLavar allowed
 
@@ -95,7 +115,7 @@ The candidate's system minus T, in points, on dev as the gate and on the 111 son
 
 | Measure | May be lower by at most |
 |---|---|
-| `maj` recall | **5.0 (relaxed from 3.0)** |
+| `maj` recall | **3.0** (amendment 1; 5.0 at the lock) |
 | Major chord right (`maj`, `7` or `maj7` on the right root) | 3.0, new |
 | `min` recall | 5.0 |
 | Minor chord right | 3.0 |
@@ -105,14 +125,13 @@ The candidate's system minus T, in points, on dev as the gate and on the 111 son
 
 A mean beyond its limit whose interval still reaches 0 is a **warning**. PhatLavar sees it before the final word.
 
-### The `maj` limit was relaxed
+### Short history of the `maj` limit
 
-- **What changed:** from 3.0 to 5.0 points.
-- **It was proposed with the dev numbers known.** At the candidate seed, arm R lies 3.1 points below T on dev, before any HMM; the mean of six seeds lies 2.7 below. Only the 111 songs are blind to this choice.
-- **Reason given:** T hardly ever says a seventh, so its `maj` recall is flattered. The new limit of 3.0 on "major chord right" guards what `maj` alone no longer does.
-- **PhatLavar was asked about it as a relaxation, and approved it** (T10-D5).
+1. **At the lock (31 December 2026): relaxed from 3.0 to 5.0** (T10-D5). It was put to PhatLavar as a relaxation, proposed with the dev numbers known, and approved. The main reason: arm R seemed to lie 3.1 points below T.
+2. **That gap was wrong.** It mixed the [two ways of counting](#two-ways-of-counting). Counted in one way, arm R lies 2.1 below T at the candidate seed (78.4 against 76.3), and 1.7 below in the mean of six seeds. That is inside 3.0.
+3. **Amendment 1 (1 January 2027): back to 3.0,** changed by PhatLavar before any candidate score of this study existed. This is stricter. Nothing else changed; "major chord right" stays at 3.0.
 
-This is how "major, minor and dominant 7 must keep their level" is tested here: against T. F-POP-v1 tests it against arm R, where the `maj` limit stays 3.0.
+This is how "major, minor and dominant 7 must keep their level" is tested here: against T. F-POP-v1 tests it against arm R, where the `maj` limit is also 3.0. That is a separate rule.
 
 ## 7. Outcomes
 
@@ -153,6 +172,33 @@ This is how "major, minor and dominant 7 must keep their level" is tested here: 
 
 **F-POP-v1's Kaggle run has not started.** On 31 December 2026 PhatLavar had a little over 4 GPU-hours left for the week, and the run needs about 8.6*. It waits for the weekly quota, expected around 2 January 2027.
 
+### State of the code
+
+- **Tests before the commit:** 43 new tests pass, and 11 of 11 deliberate breaks were caught ([receipt](../../reports/teachers/t10-teacher-replacement-v1/setup-verification.json)). They were run with the 5.0 limit.
+- **T was replayed on dev** and gave T1's numbers again. Arm R was only loaded and hashed: no answer, no score.
+- **One slip:** an existing test hashed the 114 files of the sealed Billboard test folder. Nothing in them was parsed or scored.
+- The implementer's readings of open points are in `implementer_readings` in the [config](../../configs/teachers/t10-teacher-replacement-v1.json).
+
+### Run steps
+
+PhatLavar has nothing to run. Commands are run from the repository root.
+
+| Step | What | Needs |
+|---|---|---|
+| 1 | F-POP-v1 is scored and verified | `reports/teachers/f-pop-v1/verdict.json` and **verification file 1** |
+| 2 | `python -m acr.experiments.t10.candidate`, then commit the pins | step 1 |
+| 3 | `python -m acr.experiments.t10.run --rehearsal 3 --output <new folder>` | step 2; dev songs stand in for the sealed ones |
+| 4 | `python -m acr.experiments.t10.run --full`, the one real run | step 3 |
+| 5 | independent verification | **verification file 2** |
+| 6 | `python -m acr.experiments.t10.export --final-yes "<PhatLavar's words>" --date YYYY-MM-DD` | only after REPLACE, file 2 and PhatLavar's final yes |
+
+**The verifier must write both verification files;** the programs refuse to continue without them.
+
+| File | Must hold |
+|---|---|
+| 1. `reports/teachers/f-pop-v1/result-verification.json` | `protocol`, `status` = `verified`, `verdict`, `verdict_sha256_lf`; after ADOPT also `results_sha256` |
+| 2. `reports/teachers/t10-teacher-replacement-v1/result-verification.json` | `protocol`, `status` = `verified`, `verdict`, `summary_sha256` |
+
 ## 10. Locked decisions
 
 All seven were approved by PhatLavar as recommended.
@@ -163,7 +209,7 @@ All seven were approved by PhatLavar as recommended.
 | **T10-D2** | Open the 111 Billboard test songs once more, only to compare the two teachers |
 | **T10-D3** | Set the HMM so that the candidate changes chords as often as T, without reading labels |
 | **T10-D4** | Replace only with at least +1 point, clearly beyond luck, and no clear loss elsewhere |
-| **T10-D5** | `maj` may fall by up to 5 points (was 3) if "major chord right" falls by no more than 3 |
+| **T10-D5** | `maj` may fall by up to 5 points (was 3) if "major chord right" falls by no more than 3. **Changed by amendment 1: `maj` by up to 3** |
 | **T10-D6** | Every student of the new teacher is non-commercial |
 | **T10-D7** | After REPLACE, PhatLavar confirms once more |
 
@@ -185,16 +231,20 @@ All seven were approved by PhatLavar as recommended.
 - That this computer's data repeat the Kaggle model's scores within 0.05.
 - That the 111 songs share no cover or artist with RWC-Pop or POP909-CL. The [POP909-CL title check](F_POP_V1.md#correction-the-download-does-hold-song-titles) was weak.
 - The licence reading.
+- The real run, its rehearsal on dev songs and arm P's checkpoint.
+- Arm R's `maj`, `min` and `7` in T1's count.
 
 ## 13. Results
 
-**Pending. Nothing has been run, opened or scored.**
+**Pending. The candidate has not been run or scored, and no sealed song has been read or scored.**
 
 ## Appendix A: locked protocol
 
-Copied word for word from the gitignored note `.claude/handoff/01-protocol-designer-teacher-v2.md` (sha256 `7acd58a16548d20ae9755c5823b7d501f2a93b7d1a0872d2c57b3e807feeb005`). Only the title line is dropped and heading levels are shifted. It contains a summary in Vietnamese for PhatLavar.
+Copied word for word from the gitignored note `.claude/handoff/01-protocol-designer-teacher-v2.md` (sha256 `f1d02d0de271ea822f49f95faca0067847a7336ebfd0a0c3623b9d82c04d1f33`). Only the title line is dropped and heading levels are shifted. It contains a summary in Vietnamese for PhatLavar.
 
-**Status: LOCKED by PhatLavar on 2026-12-31, see section 13.** Written 2026-12-30 by protocol-designer. Identity `t10-teacher-replacement-v1` (section 11 says why not `t02`). At the lock nothing had been run, opened or scored, and F-POP-v1's result did not exist. It runs after that result.
+**Amendment 1, section 14 at the end, overrides the `maj` limit of 5.0** wherever the older text names it. Before the amendment the note had sha256 `7acd58a16548d20ae9755c5823b7d501f2a93b7d1a0872d2c57b3e807feeb005`; only its status line changed and section 14 was added.
+
+**Status: LOCKED by PhatLavar on 2026-12-31, see section 13. Amendment 1 of 2027-01-01, section 14, sets the `maj` limit back to 3.0 and overrides sections 6 and 13 there.** Written 2026-12-30 by protocol-designer. Identity `t10-teacher-replacement-v1` (section 11 says why not `t02`). At the lock nothing had been run, opened or scored, and F-POP-v1's result did not exist. It runs after that result.
 
 #### Tóm tắt cho PhatLavar
 
@@ -405,3 +455,19 @@ CPU on this PC only; no Kaggle, download or manual check. T1 took 1,295 s [M]. T
 #### 13. Lock
 
 > LOCKED by PhatLavar on 2026-12-31 ("Duyệt, khóa đi"). T10-D1 to T10-D7 as recommended, including `maj` at most 5.0 lower (T10-D5), which was named in the question as a relaxation proposed with dev numbers known. **PhatLavar explicitly allows one more opening of the 111 Billboard test songs, only for this comparison and only after the dev gate has passed.** The lock covers code, tests, the CPU run and, after REPLACE and PhatLavar's final yes, the export. Not approved: `train_hidden`, GuitarSet player 04, any download, any training of F or a student.
+
+#### 14. Amendment 1 (2027-01-01)
+
+> Changed by PhatLavar on 2027-01-01, before any candidate score of this study existed. Asked whether to use 3 points, PhatLavar answered: "vậy dùng mức 3 sẽ đảm bảo cân bằng giữa major và 7 nhỉ". **R4: `maj` may be at most 3.0 lower, not 5.0.** This is stricter. Everything else stays, "Major chord right" at 3.0 included.
+
+**Why.** Section 6 said that R lies 3.1 below T + HMM in `maj` (2.7 in the six-seed mean). That mixed two ways of counting: 79.4 for T is T1's, which ignores the bass, and 76.3 for R is the F studies', which calls `C:maj/2` answered `C:maj` wrong. Counted as in the F studies [M]:
+
+| Dev, 110 songs | T + HMM | R, candidate seed, without HMM | Difference |
+|---|---|---|---|
+| `maj` | 78.4 | 76.3 | -2.1 |
+| `min` | 51.1 | 54.1 | +3.0 |
+| `7` | 2.0 | 28.0 | +26.0 |
+
+Against the six-seed mean of R (76.7) the difference in `maj` is -1.7 [A]. The candidate was therefore not beyond 3.0, and the main reason for the relaxation was wrong.
+
+**Counting, made explicit.** Every per-type number of this study uses T1's comparison for both systems. R's `maj` in that count is not known. The other per-type numbers for T in section 2 are T1's count, those for R the F studies'.

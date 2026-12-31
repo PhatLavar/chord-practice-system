@@ -1,9 +1,9 @@
 """Package the new teacher: only after REPLACE, its independent verification and PhatLavar's yes.
 
-    python -m acr.experiments.t10.export --final-yes "<his words>" --date YYYY-MM-DD
+    python -m acr.experiments.t10.export --final-yes "<PhatLavar's words>" --date YYYY-MM-DD
 
-`--final-yes` holds PhatLavar's own words after he saw the verdict and its warnings (T10-D7). It has
-no default, and nobody else may fill it in: the program cannot check who typed it. The ZIP is
+`--final-yes` holds PhatLavar's own words, given after seeing the verdict and its warnings (T10-D7).
+It has no default, and nobody else may fill it in: the program cannot check who typed it. The ZIP is
 private and never enters Git. It is kept only if a replay from the ZIP itself equals the dev result.
 """
 
