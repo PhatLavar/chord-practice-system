@@ -29,6 +29,8 @@ Last updated: **1 January 2027**, Asia/Bangkok. S1 training baseline: `421d83d` 
 - **Code:** `src/acr/experiments/t10/`, [config](configs/teachers/t10-teacher-replacement-v1.json), committed in `32fba7b`, which still holds 5.0; amended config and tests follow and must be committed before any run.
 - **The run waits** for F-POP-v1's verdict and for the verifier's file `reports/teachers/f-pop-v1/result-verification.json` ([run steps](docs/teachers/T10_TEACHER_REPLACEMENT.md#run-steps)). CPU only.
 
+**IDEA, NOT LOCKED, NOTHING AUTHORIZED (PHATLAVAR, 2027-01-01): three phases for F,** single chords, then machine-made music, then real songs. [Page](docs/teachers/F_THREE_PHASE_IDEA.md) ([Vietnamese](docs/teachers/F_THREE_PHASE_IDEA-VIE.md)). Planning starts only after F-POP-v1's final result. It would reopen the stopping rule below, which only PhatLavar can do; not done. Do not design or run it now.
+
 **F-MIX-V1: SONGS + RWC, VERIFIED; BPSD NOT ADOPTED; THE TEACHER DOES NOT CHANGE (2026-12-30).** Which data goes into teacher F's official training set? [Results, limits and locked protocol](docs/teachers/F_MIX_V1.md#training-30-december-2026-songs--rwc-bpsd-not-adopted) ([Vietnamese](docs/teachers/F_MIX_V1-VIE.md#train-30122026-bài-hát--rwc-không-nhận-bpsd)), [config](configs/teachers/f-mix-v1.json), [verdict](reports/teachers/f-mix-v1/verdict.json). **The project teacher is still the frozen F + HMM.**
 
 - **Official training set for F: songs + RWC-Pop, as in arm R.** Per update 16 song windows, 4 RWC windows and 4 replayed song windows, for 8,000 updates. It replaces "L8 on songs" as the data recipe; the training length stays L8's. It does not replace the teacher.
@@ -490,6 +492,7 @@ Update this file **in the same work unit** when user direction, active task, not
 | 2026-12-30 | F-POP-v1 data stage complete at `exp/f-pop-v1-data` (`88972f9`): 13 of 13 checks pass, 904 of 906 songs, 49.32 h, 18,511 windows, 2.42 h of computing. Stage 2 (code `f7587cc`, notebook t09, tag `exp/f-pop-v1`) waits for PhatLavar's Kaggle run: 18 runs, about 8.6 GPU-hours (estimate), cap 10 h. No training result. |
 | 2026-12-31 | T10 (`t10-teacher-replacement-v1`) LOCKED by PhatLavar, T10-D1 to D7 as recommended: one candidate, named by F-POP-v1's verified verdict, against the frozen F + HMM. One more opening of the 111 Billboard test songs is allowed, only for this comparison and only after the dev gate; `maj` limit relaxed from 3.0 to 5.0 and approved as a relaxation. Nothing run. F-POP-v1's Kaggle run has not started; it waits for the weekly GPU quota, expected around 2 January 2027. Docs: `docs/teachers/T10_TEACHER_REPLACEMENT.md` + `-VIE.md`. |
 | 2027-01-01 | T10 amendment 1 by PhatLavar: R4's `maj` limit back from 5.0 to 3.0, before any candidate score. The 3.1-point gap given for the relaxation mixed T1's count with the F studies'; in one count it is 2.1. T10's code, config and tests are in `32fba7b` (still 5.0; amended code follows). Nothing run on the candidate. |
+| 2027-01-01 | PhatLavar's idea of three phases for F (single chords, machine-made music, real songs) written down as an idea only: `docs/teachers/F_THREE_PHASE_IDEA.md` + `-VIE.md`. Not locked, nothing authorized; planning waits for F-POP-v1's final result. The stopping rule of 2026-12-30 still holds. |
 
 ## 10. Copyable onboarding prompt
 

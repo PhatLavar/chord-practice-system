@@ -6,6 +6,8 @@
 
 **Đây là lần thử dữ liệu cuối cùng cho F** ([luật dừng của PhatLavar](../baselines/F_AUXILIARY_DATA_PLAN-VIE.md#luật-dừng-cho-dữ-liệu-của-f-phatlavar-30122026)). Kết quả thế nào thì công thức dữ liệu của F cũng chốt luôn.
 
+**Ghi thêm ngày 01/01/2027:** ý tưởng [dạy F theo ba pha](F_THREE_PHASE_IDEA-VIE.md) của PhatLavar chờ kết quả của thí nghiệm này. Ý tưởng đó không thay đổi gì ở đây.
+
 **Những gì giữ nguyên:** teacher (model "thầy" của dự án) đang dùng vẫn là F + HMM hiện tại. Bộ train chính thức của F là bài hát + RWC-Pop. GuitarSet người chơi 04, Billboard test và Billboard `train_hidden` vẫn được giữ kín.
 
 | Mục | Tình trạng |

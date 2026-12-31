@@ -523,3 +523,5 @@ PhatLavar đã chọn POP909-CL làm lần thử dữ liệu cuối cùng cho F,
 **Quyết định này chưa cho phép:** tải dữ liệu, train, dùng dữ liệu đang giữ kín hay thay teacher. Sau đó trong cùng ngày, bản khóa riêng của F-POP-v1 đã cho phép tải bốn file và train theo protocol đó.
 
 **Các mục còn lại:** không mở lại JazzSAMBA và các bộ đang tạm dừng. Ý tưởng rút gọn `sus4(b7)` hoặc `maj9` về các loại F có vẫn chỉ được ghi lại; PhatLavar chưa quyết định.
+
+**Ghi thêm một ý tưởng, 01/01/2027:** [dạy F theo ba pha](../teachers/F_THREE_PHASE_IDEA-VIE.md) của PhatLavar (hợp âm đơn, nhạc do máy chơi, bài hát thật). Đây mới chỉ là ý tưởng. Luật dừng ở trên vẫn có hiệu lực; chỉ PhatLavar mới mở lại được.

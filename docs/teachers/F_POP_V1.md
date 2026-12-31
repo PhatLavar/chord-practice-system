@@ -6,6 +6,8 @@
 
 **This is the last data trial for F** ([PhatLavar's stopping rule](../baselines/F_AUXILIARY_DATA_PLAN.md#stopping-rule-for-fs-data-phatlavar-30-december-2026)). Whatever comes out, F's data recipe is then settled.
 
+**Noted on 1 January 2027:** PhatLavar's idea of [three phases for F](F_THREE_PHASE_IDEA.md) waits for this study's result. It changes nothing here.
+
 **What stays the same:** the teacher in use is the frozen F + HMM. F's official training set is songs + RWC-Pop. GuitarSet player 04, Billboard test and Billboard `train_hidden` stay sealed.
 
 | Item | State |

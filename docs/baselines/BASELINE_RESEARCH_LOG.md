@@ -1158,3 +1158,11 @@ F-POP-v1's Kaggle run has not started: a little over 4 GPU-hours are left this w
 **Why:** the 3.1-point gap behind the relaxation mixed two ways of counting. The teacher's 79.4 was T1's count, which ignores the bass; arm R's 76.3 was the F studies', which does not. In the F studies' count the teacher has `maj` 78.4, `min` 51.1 and `7` 2.0 (from the locked note, no receipt), so arm R lies 2.1 below in `maj`, 1.7 in the mean of six seeds. T10 counts both systems with T1's comparison; arm R's `maj` in that count is not known.
 
 **Code:** `src/acr/experiments/t10/`, config and tests in `32fba7b`, which still holds 5.0; amended code follows. 43 new tests passed ([setup receipt](../../reports/teachers/t10-teacher-replacement-v1/setup-verification.json)). An existing test hashed the 114 files of the sealed Billboard test folder; nothing was parsed or scored. The run waits for F-POP-v1's verdict and its verification file.
+
+## 2027-01-01 — Idea noted: three phases for teacher F (not locked, nothing run)
+
+PhatLavar's idea, [written down](../teachers/F_THREE_PHASE_IDEA.md) ([Vietnamese](../teachers/F_THREE_PHASE_IDEA-VIE.md)) at PhatLavar's request: F learns single chords, then machine-made music, then real songs. Only the order of the data would change. Proposed data: jazznet and isolated-guitar-chords; POP909-CL; Billboard, RWC-Pop, GuitarSet and SWD. Known so far: phase 1 before songs was not confirmed (F-AUX-v2, +0.721 against +1.0 needed); F-POP-v1 tests phase 2 before songs and has no result; all three in a row were never tried.
+
+**Closest earlier work:** Rowe and Tzanetakis, [ISMIR 2021](https://archives.ismir.net/ismir2021/paper/000073.pdf) (repository RLuke22/curriculum-learning-acr, code not released; results tables not checked). It teaches common chord types first and then gives rare types more weight, on one set of real songs with CQT input and the same 170 chords. So curriculum learning for chord recognition is not new and must not be claimed; what may be new is the order of accessible data sources, on chroma. No full search was done.
+
+Nothing is authorized and no design exists. Planning starts after F-POP-v1's final result. The idea would reopen the stopping rule of 30 December 2026, which only PhatLavar can do; this has not been done.

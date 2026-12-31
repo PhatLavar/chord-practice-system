@@ -514,3 +514,5 @@ PhatLavar chose POP909-CL as the last data trial for F, see below. **Its protoco
 **Not approved by this decision:** any download, training, use of protected data or replacement of the teacher. F-POP-v1's own lock, later the same day, approves its four downloads and its training.
 
 **Other open items:** JazzSAMBA and the other paused sets are not reopened. The idea of reducing `sus4(b7)` or `maj9` to F's classes stays noted; PhatLavar has not decided on it.
+
+**Idea noted, 1 January 2027:** PhatLavar's [three phases for F](../teachers/F_THREE_PHASE_IDEA.md) (single chords, machine-made music, real songs). It is only an idea. The stopping rule above still holds; only PhatLavar can reopen it.
