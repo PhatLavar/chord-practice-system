@@ -1,0 +1,225 @@
+{
+  "protocol": "t10-teacher-replacement-v1",
+  "kind": "Zero-training CPU comparison: the candidate F with its own HMM against the frozen F + HMM teacher (T).",
+  "locked": {
+    "date": "2026-12-31",
+    "by": "PhatLavar",
+    "words": "Duyệt, khóa đi",
+    "decisions": "T10-D1 to T10-D7 as recommended, including `maj` at most 5.0 lower, a relaxation proposed with dev numbers known",
+    "sealed": "PhatLavar allows one more opening of the 111 Billboard test songs, only for this comparison and only after the dev gate has passed",
+    "not_approved": "train_hidden, GuitarSet player 04, any download, any training of F or a student"
+  },
+  "note": {
+    "path": ".claude/handoff/01-protocol-designer-teacher-v2.md",
+    "sha256": "7acd58a16548d20ae9755c5823b7d501f2a93b7d1a0872d2c57b3e807feeb005"
+  },
+  "teacher": {
+    "t1_plan": "configs/teachers/t01-frozen-teacher-baseline.json",
+    "seed": 20261119,
+    "update": 2000,
+    "bundle_sha256": "829b8fae54750bf6614d2933cea5bd04bf553486e18fa364f2bc9c96d9fe295d",
+    "checkpoint_sha256": "8e0b61a34df388956069e6d8e302864583ce2141bcb8437d19ad10a1050a0b10",
+    "state_sha256": "99eb953d49ff989c9f9ab7739729a309423f4253b1cf8e80f89e59d22cba5570",
+    "penalty": 3.034423828125,
+    "normalization": {
+      "mean": 0.4142470895443604,
+      "std": 0.7744170711982774
+    }
+  },
+  "candidate_source": {
+    "protocol": "f-pop-v1",
+    "plan": "configs/teachers/f-pop-v1.json",
+    "verdict": "reports/teachers/f-pop-v1/verdict.json",
+    "verification": "reports/teachers/f-pop-v1/result-verification.json",
+    "verdict_sha256_lf": null,
+    "verification_sha256_lf": null,
+    "filled_by": "python -m acr.experiments.t10.candidate, once F-POP-v1 is verified"
+  },
+  "candidates": {
+    "P": {
+      "protocol": "f-pop-v1",
+      "when": "ADOPT POP909-CL",
+      "seed": 20330110,
+      "update": 8000,
+      "results": "runs/imports/f-pop-v1-results.zip",
+      "plan": "configs/teachers/f-pop-v1.json",
+      "normalization": {
+        "mean": 0.4142470895443604,
+        "std": 0.7744170711982774
+      },
+      "results_sha256": null,
+      "state_sha256": null
+    },
+    "R": {
+      "protocol": "f-mix-v1",
+      "when": "NOT ADOPTED",
+      "seed": 20320110,
+      "update": 8000,
+      "results": "runs/imports/f-mix-v1-results.zip",
+      "results_sha256": "46550ccdd91736790cbe3798937a3f79ee9a6bb436575e4fffdc9beb75e0cd6b",
+      "state_sha256": "00b4da46efa88797a2a43e96a5ce6ac91d7d321dfa7962c03621408072777094",
+      "plan": "configs/teachers/f-mix-v1.json",
+      "verdict": "reports/teachers/f-mix-v1/verdict.json",
+      "normalization": {
+        "mean": 0.4142470895443604,
+        "std": 0.7744170711982774
+      }
+    }
+  },
+  "data": {
+    "dev_recordings": 110,
+    "test_recordings": 111,
+    "train_recordings": 367
+  },
+  "sources": {
+    "test_cache": "data/processed/t01-billboard-test-nnls1",
+    "test_cache_metadata_sha256": "c07f4b0e30197dc6d8b8734b733aff84f4b5e6c44dd366ce08724892ff6529d4",
+    "test_cache_note": "Sealed. Its file hashes are T1's committed ones, in t1_summary.",
+    "t1_summary": "reports/teachers/t01-frozen-teacher-baseline/analysis/summary.json",
+    "billboard_split": "splits/billboard-v1.csv",
+    "cache_metadata_sha256": {
+      "billboard": "762a4a0aa1d98eeab008e16ae489a28bd38e6259d763a49318a03ad97891ee41",
+      "guitarset": "66382fb45cf25668bbedffd778931ae7357a8a3b5b9a3d5fade26ec4e131baf2",
+      "swd": "69889a2cd7538f8ab90b536f538a561644f56c5116cf1574957fd956998b48d2"
+    }
+  },
+  "forbidden_paths": [
+    "data/raw/full.tar.xz",
+    "data/raw/billboard-2.0-chordino.tar.xz"
+  ],
+  "protected": {
+    "guitarset_players": [
+      "04"
+    ],
+    "billboard_partitions": [
+      "test",
+      "train_hidden"
+    ]
+  },
+  "frozen_sources": {
+    "configs/teachers/t01-frozen-teacher-baseline.json": "10a5c1ceab80cc607a02399a5e4005dd4384376c89b900e6e1ed3efdc35351fd",
+    "reports/teachers/t01-frozen-teacher-baseline/analysis/summary.json": "3dea065f4705b349afde761f8722123aeb6168f1616c0ee569c37fb72a9f6455",
+    "splits/billboard-v1.csv": "b5015fb99982eb7fef3705faa5328c6dd49347fdcc31704fae13b71d8f36e0f0",
+    "splits/swd-composition-v1.csv": "f5ec3fd326d708fcd90581a11260c6d9c8378588f6417f76b76dc479bca90558",
+    "splits/guitarset-player-v1.csv": "05766ef46700310d94e77539b947ef5c024ab4a90d20853d69afe6a8cb7dcd36",
+    "configs/teachers/f-mix-v1.json": "b1f85de3d6eef6840e99b8bce08d22792feaec0df00905c87bd0b1f43f3ca1f3",
+    "configs/teachers/f-pop-v1.json": "01df2813c914526ee7eeef07bbe1f40260773e7a7df5987048b03129546a1497",
+    "reports/teachers/f-mix-v1/verdict.json": "6223f7cca3732dfb23d892b09af7fecdfdcecf3d74b5acc0e6f78c4298d2cccb",
+    "reports/baselines/billboard-mixture/result-verification.json": "d00e772104b78622a32a6178c30ebd761785752b973a0afa3f635ecaa4ae6ba9",
+    "src/acr/decoding/hmm.py": "b4eaf472a2752bff2b7a2f3f516db30c2fb47758af99c00c41cc54bc3ea4156c",
+    "src/acr/data/chroma.py": "3f2f4e5f04b6421769ff42e52857ad426669c2f541ae66b918eeb9988a45e2e2"
+  },
+  "replay": {
+    "tolerance_points": 0.05,
+    "teacher_dev": {
+      "argmax": 49.80084593914364,
+      "hmm": 50.142140345169175
+    },
+    "teacher_sealed": {
+      "argmax": 47.301900311849266,
+      "hmm": 47.726360699858
+    }
+  },
+  "calibration": {
+    "rule": "C-equal",
+    "grid": [
+      0,
+      0.5,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "bisection_steps": 12,
+    "count_tolerance": 0.01,
+    "report_only": {
+      "rule": "C-train",
+      "target_changes": 33645
+    }
+  },
+  "hmm_choice": {
+    "tetrads_fall": 0.5,
+    "seg_fall": 1.0,
+    "boundary_f1_fall": 0.0
+  },
+  "decision": {
+    "R1": {
+      "metric": "tetrads",
+      "minimum": 1.0
+    },
+    "R2": {
+      "metric": "sevenths",
+      "minimum": 2.0
+    },
+    "R3": {
+      "boundary_f1": 1.0,
+      "seg": 1.0
+    },
+    "R4": {
+      "maj": 5.0,
+      "major_chord": 3.0,
+      "min": 5.0,
+      "minor_chord": 3.0,
+      "dominant": 0.0,
+      "N": 3.0,
+      "false_N": 1.0
+    },
+    "rises": [
+      "false_N"
+    ]
+  },
+  "dev_guards": {
+    "guitarset": 1.0,
+    "swd": 1.0
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261119,
+    "interval": [
+      2.5,
+      97.5
+    ]
+  },
+  "metrics": {
+    "boundary_tolerances_seconds": [
+      0.1,
+      0.2,
+      0.5
+    ],
+    "gate_boundary_tolerance_seconds": 0.2
+  },
+  "budget": {
+    "device": "cpu",
+    "max_cpu_hours": 4
+  },
+  "test_guard": {
+    "ledger": "reports/teachers/t10-teacher-replacement-v1/test-ledger.json"
+  },
+  "outputs": {
+    "analysis": "reports/teachers/t10-teacher-replacement-v1/analysis",
+    "invalid": "reports/teachers/t10-teacher-replacement-v1/invalid",
+    "verification": "reports/teachers/t10-teacher-replacement-v1/result-verification.json",
+    "bundle": "runs/exports/t10-frozen-teacher-v2.zip"
+  },
+  "implementer_readings": [
+    "'Verified' needs a file: reports/teachers/f-pop-v1/result-verification.json with protocol, status 'verified', verdict, verdict_sha256_lf and, after ADOPT, results_sha256. The runner writes neither it nor F-POP-v1's verdict.",
+    "A change of chord in C-equal is an inner boundary of the merged timeline, the count behind T + HMM's 93.52 per song (10,287). C-train counts frame labels, as T's old rule did.",
+    "C-equal: a candidate with fewer changes than T + HMM without any HMM gets argmax. One already within 1% at penalty 0 gets argmax too.",
+    "'The paired song bootstrap' redraws recordings in all three corpora. T1 grouped GuitarSet's comp and solo of one take and SWD's versions; the note names songs only.",
+    "R1 and R2 need an interval strictly above 0. A clear loss needs the interval strictly on the bad side of 0; an interval that ends at 0 is a warning.",
+    "Per-type numbers (`maj`, `min`, `7`, N, sevenths, Major and Minor chord right) use T1's comparison for both systems, because the note says the evaluator is T1's. T1 ignores the bass: `C:maj/2` answered `C:maj` is right. The F studies used mir_eval's, which calls it wrong. The note's 79.4 for T is T1's and its 76.3 for R is the F studies', so its gap of 3.1 mixes both; in the F studies' comparison T + HMM has 78.4.",
+    "False N is F-MIX-v1's: the share of true vocabulary chord time that is answered N.",
+    "On the sealed songs T runs first. If it misses its recorded Tetrads, the candidate is not scored and the run is INVALID.",
+    "Sealed files are not even hashed before the dev gate has passed; the note would allow hashing earlier.",
+    "The recorded Tetrads of the candidate are those of its last checkpoint in its study's verdict file (verdict_numbers, tetrads).",
+    "GuitarSet's and SWD's recorded Tetrads of T are not a replay condition: the note names dev, 49.80 and 50.14, only.",
+    "An INVALID run before the opening is kept without its dev scores, and may be repeated after a fix. A finished analysis or a ledger blocks every further run.",
+    "The rehearsal forces the way through every step and saves no score."
+  ]
+}

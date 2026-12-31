@@ -1,0 +1,54 @@
+{
+  "protocol": "t10-teacher-replacement-v1",
+  "date": "2026-12-31",
+  "status": "code, config and tests only; the comparison has not run",
+  "base_revision": "50f3ed5f72d51e11f74e6f924251d2de858cbebc",
+  "sha256_lf": {
+    "configs/teachers/t10-teacher-replacement-v1.json": "9df1b26fc39f4104b4a743a9f0962974fd3b5b142a106cf7b7db098017eebefc",
+    "src/acr/experiments/t10/__init__.py": "b872f72dbb94ab1646800c9032d021c9ff02765d07436fe25d342f94f1d107ee",
+    "src/acr/experiments/t10/candidate.py": "b8d74fa073e0d4a5b31a74d6f0a49c37ce5a1882906e367314e9db5ac8a411ba",
+    "src/acr/experiments/t10/export.py": "53812425616fe43691b28df2ac76e95face4bece5f964fbc84c5e209cbc56795",
+    "src/acr/experiments/t10/protocol.py": "f671df8ed54467543d81299c238e6d2f5ad704861170022f103dfd6f937e9500",
+    "src/acr/experiments/t10/rules.py": "7df6691d1a9ef3f071065e51802592e795920f56b019909cb96de6abf4b23123",
+    "src/acr/experiments/t10/run.py": "a663632e7f0b5fd5582225498d6fcd9b11ba5267f562ed511f3fa6d7072831bc",
+    "src/acr/experiments/t10/scoring.py": "8ee9ff6f8a8a588ce14b91ce0448444332cb87a590404e8b039993ce912bb615",
+    "src/acr/experiments/t10/sealed.py": "5d64edd1f9e3a2ff675184908c9c36a89b1598f29927792e5eeac442c5c1f814",
+    "src/acr/experiments/t10/sources.py": "192bf4f9dcd6302555a0b129f1357b9e852ded8426e27cc29b3a64261a4c5de1",
+    "tests/test_t10_rules.py": "1a4e2e7dd83e9afa7c1ce06ac7da9f6ec003b74400fd05ebc62c50d00ace8706",
+    "tests/test_t10_run.py": "ee31f3bb49d0d1cee65f49e923cab8ae9b5167e79987d3808cd1d5e8e35faf98"
+  },
+  "tests": [
+    {
+      "command": "python -m unittest test_t10_rules test_t10_run",
+      "ran": 43,
+      "failed": 0
+    },
+    {
+      "command": "python -m unittest test_t01_frozen_teacher test_s2a_heldout test_s2a_verify test_f_rwc test_f_aux",
+      "ran": 125,
+      "failed": 0,
+      "skipped": 1
+    },
+    {
+      "command": "python -m unittest test_f_hmm_control test_f_mix test_f_pop_stage2",
+      "ran": 75,
+      "failed": 0,
+      "skipped": 1
+    },
+    {
+      "command": "11 deliberate breaks of the rules, the locks, the naming and the export",
+      "caught": 11,
+      "missed": 0
+    }
+  ],
+  "real_data_used": {
+    "teacher_T": "Forward pass on the exposed dev songs only. Tetrads, Seg, boundary F1, changes and recall of maj, min, 7 and N equal T1's committed summary (difference below 1e-12 points): Billboard dev argmax and HMM (19,370 and 10,287 changes), GuitarSet dev and SWD dev argmax. Train labels: 33,645 changes.",
+    "arm_R": "Weights loaded and hashed, equal to the pin. No forward pass, decoding or score."
+  },
+  "limit_broken": "The existing test test_s2a_heldout...test_real_test_cache_bytes_match_the_pins_by_hashing_only hashed the 114 files of data/processed/t01-billboard-test-nnls1 during the related tests. Nothing was parsed or scored. The task had said not to read that folder.",
+  "not_verified": [
+    "the real run and its rehearsal on dev songs",
+    "F-POP-v1's verdict, its verification file and arm P's checkpoint",
+    "the time the real run takes"
+  ]
+}
